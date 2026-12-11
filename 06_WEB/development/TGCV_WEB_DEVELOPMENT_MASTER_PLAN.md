@@ -177,6 +177,23 @@ Cada encargo de Codex delimitará SHA base, rama, archivos y entregables exclusi
 
 La evaluación PT0-TRANS-06 acreditó planificación y simulación de procesos locales concurrentes, bloqueo por dependencias y replanificación. Dirección aprobó D01–D06. La transferencia, persistencia y concurrencia entre sesiones Codex se medirán en el piloto real; no son requisitos de automatización para iniciar el desarrollo.
 
+#### Distribución de responsabilidades entre Work y Codex
+
+| Responsabilidad | Work | Codex |
+|---|:---:|:---:|
+| Planificación y WBS | ✓ | |
+| Cronograma y camino crítico | ✓ | |
+| Asignación y concurrencia | ✓ | |
+| Seguimiento y replanificación | ✓ | |
+| Diagnóstico técnico | | ✓ |
+| Diseño e implementación | | ✓ |
+| Pruebas técnicas | | ✓ |
+| Preparación de candidatos | | ✓ |
+| Contrato de intercambio | ✓ | ✓ |
+| Trazabilidad y evidencias | ✓ | ✓ |
+
+Dirección conserva las autorizaciones y la aceptación. Work prepara las asignaciones, sin conceder permisos de ejecución. GitHub continúa siendo la fuente de verdad; GitHub Actions realiza la validación hospedada autorizada y la revisión humana interpreta sus resultados. Las responsabilidades compartidas se ejercen conforme al contrato operativo, sin duplicar la autoridad documental.
+
 #### Ciclo operativo y control de concurrencia
 
 Work mantiene la WBS, previsión y estados por ID. Dirección autoriza cada alcance y permiso por separado. El coordinador humano entrega la ficha versionada y su huella a Codex, registra sesión y acuse; Codex comprueba admisión, ejecuta y devuelve candidato y evidencias. QA valida cuando está autorizado; el revisor interpreta resultados y Dirección acepta. Work actualiza restante, carga, holguras y dependencias; el responsable autorizado consolida y verifica el commit remoto.
