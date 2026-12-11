@@ -1,83 +1,35 @@
-# TGCV — Paquetes de trabajo
+# TGCV — Plan de trabajo y paquetes
 
-Este documento organiza alcance, dependencias, entregables y puertas de aceptación. El [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md) establece la arquitectura; [Codex Workflow](TGCV_WEB_CODEX_WORKFLOW.md) establece el procedimiento; Development Progress registra el estado efectivo. Ninguna ficha histórica ni esta planificación constituye una autorización nueva.
+## 1. Cómo leer el plan
 
-## Visión de conjunto
+El proyecto se organiza en seis fases y cuatro subproyectos. Cada paquete produce un resultado verificable, pero su numeración no equivale a una autorización de ejecución. La ficha aprobada fija objetivos, fuentes, límites y criterios de cierre.
 
-| Fase | Resultado | Puerta de avance |
-|---|---|---|
-| F0 | Entorno Cloud-first acreditado y documentación operativa | PT0.7 y aceptación expresa |
-| F1 / SP1 | Web principal bilingüe | Diagnóstico inicial autorizado y aceptación por página |
-| F2 / SP2 | Contenidos, libro y sincronización editorial | Fidelidad editorial y técnica |
-| F3 / SP3 | Expedientes científicos trazables | Aprobación científica y permisos por artefacto |
-| F4 / SP4 | Playground, Demostrador Integrado TGCV y exploradores de Learning | Diseño aprobado y aceptación de cada experiencia |
-| F5 | Validación integrada | Aceptación de candidato; publicación separada |
+El desarrollo se realiza en Codex Cloud; la validación de navegadores se obtiene mediante GitHub Actions sobre candidatos autorizados. Los resultados se revisan de forma humana y, cuando hay fallos, se trasladan a Codex para corregir y volver a validar.
 
-![Planificación general del desarrollo](figures/planificacion-general.svg)
+![Planificación general](figures/planificacion-general.svg)
 
-Se mantienen 41 paquetes de primer nivel y cinco SP2-IE aprobados. El desglose de Learning es provisional. El número de paquetes no mide duración ni avance.
+Los 41 paquetes originales se complementan con cinco paquetes permanentes de integración editorial. Los desgloses de PT1.1 y los exploradores Learning no deben interpretarse como nuevos paquetes aprobados.
 
-### Ejecución de los paquetes
+## 2. F0 · Preparación de la plataforma
 
-Cada paquete define su alcance, fuentes, entregables y controles. Codex Cloud realiza la ingeniería; las pruebas de navegador aplicables se ejecutan en GitHub Actions sobre el candidato identificado. La revisión humana traslada los resultados a Codex para corregir y revalidar. Las autorizaciones de ejecución, integración y publicación son independientes.
+F0 establece las fuentes, las instrucciones, las herramientas y el procedimiento antes de que comience la implementación. Las comprobaciones de navegador realizadas históricamente acreditaron el runner, pero no convierten en aprobada la cobertura de los futuros paquetes.
 
-## F0 — Preparación del entorno y de Codex
+| Paquete | Resultado |
+|---|---|
+| PT0.1 | Repositorio y referencias de partida comprobados |
+| PT0.2 | Inventario de documentación, código y activos |
+| PT0.3 | Mapa de fuentes autorizadas |
+| PT0.4 | Instrucciones AGENTS.md raíz y web |
+| PT0.5 | Comandos y herramientas de desarrollo |
+| PT0.6 | Línea base técnica y visual |
+| PT0.7 | Consolidación documental y aceptación del entorno |
 
-PT0.7 incluye una auditoría exhaustiva de los doce documentos de desarrollo y los dos AGENTS.md activos (14/14): estructura, integridad, coherencia normativa y operativa, referencias cruzadas, separación de estados históricos y vigentes, autorizaciones, continuidad independiente desde GitHub y correspondencia con la línea base técnica acreditada. Resolver discrepancias y verificar remotamente las correcciones antes de solicitar aceptación expresa de dirección y autorización de F1. La revisión documental anterior no sustituye este control.
+La última actividad es **PT0-TRANS-05**: revisión de los documentos, verificación del workflow de navegadores y su cobertura E2E/axe, formalización del relevo humano y aceptación expresa de PT0. El circuito autónomo de corrección no bloquea esta puerta y permanece congelado. F1 requiere autorización propia después de PT0.
 
-Objetivo: preparar y acreditar el entorno Cloud-first, las fuentes y las instrucciones antes de F1. El diagnóstico inicial de Codex es un paquete de solo lectura reservado a F1 tras cierre PT0 y autorización expresa. Entregable de fase: entorno preparado, instrucciones persistentes y conocimiento verificable del repositorio.
+## 3. F1 · Web principal (SP1)
 
 | Paquete | Alcance |
-| --- | --- |
-| PT0.1 | Verificar repositorio, rama y referencia autorizada (respaldo local histórico) |
-| PT0.2 | Inventariar documentación y código |
-| PT0.3 | Construir el mapa de fuentes autorizadas |
-| PT0.4 | Preparar AGENTS.md raíz y específico de web |
-| PT0.5 | Identificar comandos de desarrollo y validación |
-| PT0.6 | Establecer la línea base técnica y visual de la Home |
-| PT0.7 | Consolidar el plan maestro y las instrucciones |
-
-
-### Modelo de ejecución de F0
-
-Arquitectura B (DEC-PT0-CLOUD-004): Codex Cloud realiza ingeniería y corrección; GitHub es fuente de verdad; GitHub Actions ejecuta las pruebas de navegador autorizadas; la realimentación es humana. Chrome gestionado es apoyo opcional, no sustituye Playwright. Sin API correctiva ni circuito autónomo activo. PT0 pendiente de aceptación; F1 requiere autorización expresa.
-
-| Paso | Estado |
 |---|---|
-| 1–3 | Preparación histórica realizada; reconciliación final pendiente |
-| 4 | Navegadores acreditados históricamente |
-| 4B | Congelado, no bloqueante |
-| 5 | PT0-TRANS-05: verificar workflow permanente y referencia acreditada, disparadores/permisos, cobertura E2E y axe actual, procedimiento humano, instrucciones y 14 documentos; registrar carencias y resolver o someter a decisión explícita. No exigir J04/R03 ni API para F1. No iniciar F1 automáticamente. |
-
-### PT0-TRANS-04 — Resultado vigente
-
-La validación de navegadores se completó y fue aceptada el 8 de diciembre. Se comprobó que Chromium puede funcionar con su aislamiento de seguridad activo y que los tres motores de navegador pueden ejecutar las pruebas previstas.
-
-| Comprobación | Resultado |
-|---|---|
-| Funcionamiento de la web (E2E) | 330 pruebas superadas |
-| Accesibilidad automatizada | 51 pruebas superadas |
-| Pruebas fallidas | 0 |
-| Exclusiones justificadas | 42 |
-
-Las exclusiones corresponden a combinaciones de pruebas y dispositivos que no eran aplicables. No equivalen a pruebas superadas. Se verificaron los metadatos y registros de ejecución, pero no el contenido de los archivos ZIP de informes. Esta acreditación corresponde al entorno de validación, no a la aceptación de la web completa.
-
-Consultar el [anexo técnico A.1](#a1-referencias-de-validación-de-navegadores) para las referencias exactas y [Development Progress](TGCV_WEB_DEVELOPMENT_PROGRESS.md) para el seguimiento.
-
-C03 cerrado técnicamente. No repetir diagnóstico ni full sin nueva autorización. Los registros de candidato y C01 se conservan en el archivo histórico. Paso 4B congelado; no es dependencia de F1.
-
-### PT0-TRANS-04B — Mejora futura congelada
-
-Los antecedentes técnicos se conservan en el [registro histórico](https://github.com/jcarmonabastida-pixel/TGCV/tree/56d15f0b5dfc1e9f45e2e304b8d72a65c272d7d2/06_WEB/development).
-
-### PT0.7 — Consolidación y aceptación
-
-PT0-TRANS-05: verificar workflow permanente y referencia acreditada, disparadores/permisos, cobertura E2E y axe actual, procedimiento humano, instrucciones y 14 documentos; registrar carencias y resolver o someter a decisión explícita. No exigir J04/R03 ni API para F1. No iniciar F1 automáticamente.
-
-## F1 — Layout y páginas estáticas — SP1
-
-| Paquete | Alcance |
-| --- | --- |
 | PT1.1 | Infraestructura compartida: layout general, cabecera, identidad, navegación, footer, enlaces legales, componentes editoriales, sistema de diseño, tipografía, rutas bilingües, conexión Starlight, metadatos y accesibilidad. Extraer elementos comunes de Home sin alterar su apariencia aprobada. |
 | PT1.2 | Explora: comprender propuesta, propósito y conceptos TGCV; priorizar comprensión conceptual y descubrimiento. |
 | PT1.3 | Investiga: formulación, preguntas científicas, métodos y evidencia; conexión con investigación detallada y expedientes. |
@@ -86,22 +38,20 @@ PT0-TRANS-05: verificar workflow permanente y referencia acreditada, disparadore
 | PT1.6 | Conecta: programa, gobernanza, participación, contribución y contacto; formulario pendiente de definición funcional. |
 | PT1.7 | Verificar las seis páginas principales, navegación, coherencia visual, responsive, rendimiento, SEO y accesibilidad. |
 
-### Desglose de PT1.1 — Infraestructura compartida y Home bilingüe
+### PT1.1 · Infraestructura compartida y Home bilingüe
 
 | Actividad | Alcance y entregable |
-| --- | --- |
+|---|---|
 | PT1.1.1 | Infraestructura compartida completa del paquete padre; rutas y gestión de idioma, selector ES/EN funcional entre páginas equivalentes disponibles, navegación, cabecera, footer, metadatos y componentes reutilizables. |
 | PT1.1.2 | Home EN implementada con los mismos componentes, estilos, ilustraciones e iconos que Home ES; parametrizar textos y destinos por idioma, reconciliar copy inglés con decisiones vigentes de Home Experience y obtener aceptación editorial. |
 | PT1.1.3 | Validación integral Cloud-first de Home ES/EN: escritorio, tableta, móvil, accesibilidad, navegación, cambio de idioma, metadatos, compilación y ausencia de regresiones en Home ES. Registrar destinos futuros pendientes sin simular funcionalidad ni anticipar SP4. |
 
-Cerrar y aceptar PT1.1 antes de iniciar PT1.2. Para PT1.2–PT1.6 implementar y validar cada página en ambos idiomas antes de iniciar la siguiente. No alterar diseño aprobado ni autorizar publicación.
+PT1.1 se acepta antes de iniciar PT1.2. Después se desarrollan y revisan las parejas de páginas ES/EN de forma sucesiva. La Home ES aprobada no se rediseña; los componentes y estilos compartidos se reutilizan.
 
-Entregable F1: web principal completa en estructura y contenidos estáticos, preparada para recibir documentación y demostradores. Para PT1.2–PT1.6 aplicar el procedimiento común: recuperar históricos autorizados, seleccionar información clave, redactar propuesta de densidad y claridad comparables a Home, obtener aprobación editorial, diseñar composición, implementar con Codex y verificar conforme a Acceptance Criteria. No trasladar automáticamente textos históricos ni modificar Home aprobada.
-
-## F2 — Contenidos detallados, integración editorial y aprendizaje — SP2
+## 4. F2 · Contenidos y aprendizaje (SP2)
 
 | Paquete | Alcance |
-| --- | --- |
+|---|---|
 | PT2.1 | Arquitectura, identidad y navegación Starlight |
 | PT2.2 | Fundamentos: pensamiento sistémico, ingeniería de sistemas, inteligencia transformacional y construcción de valor; referencia principal por concepto, sin duplicar definiciones. |
 | PT2.3 | Investigación: visión y posicionamiento, concepto y Core, evidencias y preguntas abiertas, impacto y transferencia, mapa de oportunidades, guía de investigación y evidencias. |
@@ -121,22 +71,14 @@ Entregable F1: web principal completa en estructura y contenidos estáticos, pre
 
 SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la primera versión de la web.
 
-Condiciones comunes de integración editorial F2/SP2: fuentes canónicas de strategy/transformational-value-learning, capítulos y recursos aprobados, PoC histórica de los cuatro capítulos (referencia técnica, no límite de la base editorial), maestros web y reglas completas de web/AGENTS.md §8, incorporadas en CD1.4 y conservadas como referencia en Codex Workflow. Excluir escritura editorial desde web, borradores no aprobados, segunda web de producción, fusión completa de rama editorial y publicación no autorizada. Consolidar en rama de trabajo derivada de la integración web, con referencias Git, informe de cambios, pruebas y aprobación; correcciones editoriales en rama del libro. La plataforma es Astro + Starlight; el mecanismo técnico de sincronización editorial se decide tras auditar la PoC, no se presupone.
+La fuente del libro es la rama editorial. **La base de partida es la Parte I completa, capítulos 1–6 ES/EN**, con síntesis, ilustraciones y glosario. La PoC Starlight de cuatro capítulos solo sirve para estudiar mecanismos técnicos.
 
-1. Identificar capítulos nuevos o actualizados en la rama editorial.
-2. Comprobar su estado de aprobación.
-3. Recuperar los contenidos y recursos asociados a una referencia Git concreta.
-4. Adaptar automáticamente rutas, referencias, metadatos y formatos técnicos cuando sea necesario.
-5. Actualizar la navegación y los índices de Starlight.
-6. Validar que no se ha alterado el contenido editorial aprobado.
-7. Generar un informe de cambios y solicitar aceptación antes de consolidar.
+La sincronización será unidireccional: se selecciona una revisión editorial aprobada, se recuperan los recursos, se integra su presentación y se valida que el significado no cambió. Las correcciones del manuscrito se realizan en el proyecto editorial, no en la web. SP2-IE.5 mantiene esta capacidad después del primer despliegue.
 
-Revisar los mecanismos de preparación de contenidos de la PoC Starlight del libro antes de elegir tecnología. No asumir que hay que crear una herramienta nueva. La sincronización es unidireccional desde strategy/transformational-value-learning hacia la representación derivada en Astro; las correcciones editoriales se realizan en la fuente original y se sincronizan después de aprobarse. No fusionar ramas editoriales completas. Integrar no autoriza publicar. El proyecto editorial conserva arquitectura conceptual, redacción, revisión científica/editorial, traducción, figuras, recursos y aprobación; SP2 asume integración Starlight, navegación, fórmulas y diagramas, búsqueda, glosario, referencias, accesibilidad, responsive y sincronización. Verificar la propagación de DEC-SP2-EDITORIAL-001 a la arquitectura editorial canónica; cualquier modificación de la rama editorial requiere autorización separada. SP2 identifica los recursos interactivos aprobados y sus objetivos didácticos; SP4 implementa los exploradores.
-
-## F3 — Evidencias científicas — SP3
+## 5. F3 · Evidencias científicas (SP3)
 
 | Paquete | Alcance |
-| --- | --- |
+|---|---|
 | PT3.1 | Inventario completo de la matriz de evidencias |
 | PT3.2 | Localización y auditoría de expedientes |
 | PT3.3 | Diseño de plantilla pública de evidencia por ID estable e idioma, compartida entre Aprende, Investiga y Experimenta |
@@ -145,16 +87,14 @@ Revisar los mecanismos de preparación de contenidos de la PoC Starlight del lib
 | PT3.6 | Integración en Starlight, referencias del mismo idioma y rutas reutilizables |
 | PT3.7 | Revisión de coherencia científica y trazabilidad |
 
-Cada expediente debe contener pregunta científica, hipótesis o proposición, método, resultados, interpretación, limitaciones, estado de evidencia, reproducibilidad y trazabilidad, conforme a Acceptance Criteria §3. La interpretación científica requiere aprobación de la dirección; distinguir evidencia sintética, empírica, aceptación funcional y validación científica. Identificadores internos solo para trazabilidad, no denominación pública.
+Cada expediente debe explicar pregunta, método, resultados, interpretación, límites y procedencia. La matriz vigente determina el alcance de las afirmaciones. Los artefactos originales se publican solo cuando existen permisos y destino adecuados; en los demás casos se informa de la limitación sin inventar enlaces.
 
-### Contrato transversal SP2/SP3 de publicación selectiva
+SP2 y SP3 comparten identificadores estables y fichas ES/EN. La distribución organizativa es selectiva y no reproduce íntegramente los repositorios de investigación.
 
-Aplicar la arquitectura del [Plan Maestro §2.1](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#21-arquitectura-de-publicación-organizativa-y-selectiva). SP2 prepara fichas científicas reutilizables ES/EN y referencias por ID; SP3 verifica originales, permisos, selección y manifiesto de publicación. F5 comprueba resolución de URLs organizativas, paridad lingüística, ausencia de material restringido y trazabilidad. No clonar el repositorio completo ni ejecutar transferencia o publicación sin autorización específica.
-
-## F4 — Experiencias interactivas — SP4
+## 6. F4 · Experiencias interactivas (SP4)
 
 | Paquete | Alcance |
-| --- | --- |
+|---|---|
 | PT4.1 | Auditoría del experimento de referencia |
 | PT4.2 | Diseño funcional del Playground: comparación antes/después, intervención guiada sobre condición del sistema, observación de transformaciones accesibles; evaluar escenarios precalculados, resultados reproducibles o modelo ligero fiel antes de elegir implementación. No presentar esquemas como resultados reales. |
 | PT4.3 | Implementación e integración en Home |
@@ -176,121 +116,47 @@ Aplicar la arquitectura del [Plan Maestro §2.1](TGCV_WEB_DEVELOPMENT_MASTER_PLA
 | SP4-LR.3 | Implementar recursos aprobados en Astro/Starlight, con ES/EN, accesibilidad y responsive. |
 | SP4-LR.4 | Validar funcionamiento, fidelidad didáctica, navegación y sincronización; obtener aceptación e integrar. |
 
-Los identificadores LR son provisionales y no incrementan todavía el catálogo aprobado de 46 paquetes. Recuperación parcial acreditada el 2026-12-10: tres recursos del capítulo 6 especificados, catálogo global y aprobación integral pendientes. Consultar [Plan Maestro §6.3](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#63-exploradores-conceptuales-de-learning--integración-del-libro-y-recursos-complementarios) para arquitectura, dependencias, requisitos, pruebas y carencias, y la [fuente editorial](https://github.com/jcarmonabastida-pixel/TGCV/blob/f6d7638d675eed11900fb6b4a56f28d9c254bcda/05_ASSETS/TRANSFORMATIONAL_VALUE/learning-resources/interactive/TV_INTERACTIVE_RESOURCES_SPECIFICATION.md). No inventar recursos ni autorizar implementación antes de cerrar las especificaciones y obtener autorización. SP2 conserva autoridad editorial; SP4 asume desarrollo técnico. PT2.4 y SP2-IE aportan fuentes y contrato de sincronización; PT2.7 depende de la aceptación del demostrador, no de todos los exploradores.
+El Playground ofrece una introducción al cambio de posibilidades accesibles; el Demostrador Integrado reúne el motor Full Chain y el recorrido VALUE en una interfaz única. El Value Explorer no tiene implementación anterior, por lo que su funcionalidad deberá diseñarse dentro de ese demostrador.
 
-## F5 — Validación integrada y preparación para publicación
+Los exploradores didácticos se vinculan al libro. El siguiente desglose es una propuesta de planificación y requiere aprobar las especificaciones y el diseño de cada experiencia.
+
+| Desglose provisional | Resultado |
+|---|---|
+| SP4-LR.1 | Catálogo, fuentes, estado editorial y activos recuperados |
+| SP4-LR.2 | Diseño funcional y didáctico aprobado |
+| SP4-LR.3 | Implementación Astro/Starlight autorizada |
+| SP4-LR.4 | Pruebas, aceptación e integración |
+
+Las pruebas, dependencias y reglas de sincronización están descritas en el [contrato de exploradores](technical/TGCV_WEB_LEARNING_EXPLORERS_CONTRACT.md). No es necesario terminar el demostrador para implementar exploradores cuyas fuentes y dependencias propias estén resueltas.
+
+## 7. F5 · Aceptación integrada
 
 | Paquete | Alcance |
-| --- | --- |
+|---|---|
 | PT5.1 | Validación integrada de la candidata, manifiesto, enlaces, paridad ES/EN e independencia organizativa conforme a §2.1 del Plan Maestro; infraestructura pendiente bloquea publicación, no desarrollo previo; sin autorización implícita de publicación |
 
-## Dependencias y reglas de ejecución
+F5 verifica el conjunto de la candidata: recorridos, correspondencia ES/EN, rendimiento, SEO, accesibilidad, coherencia científica y editorial, seguridad, enlaces y manifiesto de distribución. Su aceptación no autoriza publicar.
+
+## 8. Dependencias que gobiernan la secuencia
 
 ```mermaid
 flowchart TD
- F0["F0 · Preparación y aceptación"] --> D["Diagnóstico inicial autorizado"]
- D --> F1["F1 · SP1 Web principal"]
- F1 --> F2["F2 · SP2 Editorial"]
- F1 --> F3["F3 · SP3 Evidencias"]
- F1 --> P["SP4 · Playground"]
- F1 --> I["SP4 · Demostrador integrado"]
- F2 --> L["SP4 · Exploradores Learning"]
- P --> F5["F5 · Validación integrada"]
- I --> F5
- L --> F5
+ F0[F0 Preparación aceptada] --> F1[F1 Web principal]
+ F1 --> F2[F2 Starlight y libro]
+ F1 --> F3[F3 Evidencias]
+ F2 --> F4[F4 Experiencias interactivas]
+ F3 --> F5[F5 Validación integrada]
+ F4 --> F5
  F2 --> F5
- F3 --> F5
+ F1 --> F5
 ```
 
-El esquema muestra dependencias de integración, no autorización de ejecución paralela. Mantener secuencia aprobada de fases; auditorías científicas y de motores pueden adelantarse solo con autorización y sin integración. PT2.7 puede prepararse antes, pero su cierre depende de SP4. Aplicar los siete pasos y seleccionar modalidad de validación por paquete. No repetir evidencias válidas ni reabrir experimentos cerrados.
+Las auditorías y diseños pueden adelantarse cuando el paquete lo autorice. La integración depende de contar con componentes, fuentes y contratos adecuados. PT2.7 se cierra después del demostrador, y la publicación espera también los destinos y permisos institucionales.
 
-### Secuencia técnica SP4
+## 9. Contrato de cada paquete
 
-| Etapa | Trabajo |
-|---|---|
-| 4.1 | Auditoría del software existente: motor Python, implementación web, contratos, fixtures y pruebas |
-| 4.2 | Migración y equivalencia funcional: adaptación a TypeScript/JavaScript y Astro sin cambiar comportamiento |
-| 4.3 | Adaptación de Full Chain: sistema de diseño TGCV, navegación, interacción, accesibilidad y experiencia guiada; coordinar con diseño integrado |
-| 4.4 | Diseño funcional conjunto y desarrollo de capacidades de interacción según marco VALUE, dentro de la interfaz única; diseño aprobado antes de desarrollar |
-| 4.5 | Implementación y verificación del flujo integrado, estado compartido y trazabilidad entre transformaciones, alternativas, decisiones y valor |
-| 4.6 | Playground de Home: experiencia ligera basada en evidencia sintética, componentes reutilizables cuando proceda |
-| 4.7 | Validación integral: pruebas funcionales, fidelidad científica, rendimiento y revisión visual |
+La ficha operativa incluirá objetivo, alcance y exclusiones; fuentes y revisión Git; dependencias; entregables; validación; aceptación; consolidación y autorizaciones. No se ejecutan pruebas, escrituras o despliegues que no estén comprendidos en el permiso aplicable.
 
-Esta secuencia de ejecución no renumera todavía los identificadores PT4 originales. Aplicar DEC-SP4-INTEGRATED-001 al alcance y dependencias antes de implementar. El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python como referencia, verificar equivalencia antes de cambios funcionales, auditar JavaScript existente y justificar cualquier framework adicional. Playground introductorio diferenciado. Mantener continuidad Home (descubrimiento de posibilidades) → Playground (experimentación sencilla) → demostrador completo en Experimenta (cadena TGCV y fases VALUE) → Starlight (fundamentos, metodología, evidencias y guía). El usuario no debe percibir transición entre dos aplicaciones; preservar las distinciones científicas entre transformación y valoración.
+Al cerrar, se comparan resultados con la ficha, se documentan carencias, se conserva la evidencia necesaria y se verifican los cambios remotos. El [procedimiento](TGCV_WEB_CODEX_WORKFLOW.md), la [línea base](TGCV_WEB_TECHNICAL_BASELINE.md) y los [criterios de aceptación](TGCV_WEB_ACCEPTANCE_CRITERIA.md) desarrollan estas reglas.
 
-### Procedimiento SP3
-
-Procedimiento común PT3.1–PT3.7: partir de matriz vigente y alcance; recuperar manuscrito y protocolo; localizar artefactos en GitHub, local y Actions; comprobar procedencia, identidad e integridad; seleccionar material público autorizado; construir expediente Starlight con resultados, límites y trazabilidad. Registrar los diez campos de Evidence Artifact Register. No repetir experimentos cerrados; ante ausencia registrar limitación y estudiar recuperación, sin inventar hashes, resultados o descargas. Preservar originales y separar activos científicos de divulgativos.
-
-Conforme a DEC-SP3-ARTIFACT-PUBLICATION-001, PT3.4 verifica originales y propone destino público y permisos por artefacto; PT3.5 incorpora referencias públicas versionadas o limitaciones de acceso; PT3.6 integra enlaces y copias seleccionadas solo tras autorización expresa de subida pública; PT3.7 comprueba enlaces, versión, correspondencia, integridad y permisos. Reutilizar enlaces públicos existentes de GitHub o repositorios científicos; para artefactos solo locales, seleccionar copias verificadas autorizadas, preferir repositorios científicos para grandes datasets y paquetes. No exponer rutas locales ni duplicar todos los originales. Aplicar Evidence Artifact Register §4; no autorizar ejecución ni publicación en CD1.
-
-## Ficha de ejecución y seguimiento
-
-Tres niveles: AGENTS.md raíz, web/AGENTS.md y ficha por paquete. Redactar archivos permanentes en inglés técnico, preservar instrucciones válidas existentes, mantener planificación y seguimiento en español. Aplicar autonomía técnica dentro del alcance autorizado, según tabla y textos completos de Codex Workflow. Codex puede leer fuentes autorizadas, analizar código y documentación, implementar paquetes autorizados, ejecutar pruebas autorizadas y corregir errores dentro de alcance. Requiere autorización para modificar diseño aprobado, alcance, ejecutar experimentos o publicar; cualquier nueva dependencia o actualización requiere aprobación previa conforme a PT0.5.4.3. Los cuatro modos conceptuales de trabajo (auditoría, desarrollo, recuperación de activos y consolidación) no equivalen a cuatro perfiles técnicos: solo audit/dev y consolidación supervisada, conforme a PT0.5.3. La ficha operativa completa es:
-
-| Campo | Función |
-|---|---|
-| Identificador | Fase, subproyecto y paquete |
-| Objetivo | Resultado esperado |
-| Alcance autorizado | Qué puede hacer Codex |
-| Exclusiones | Qué no debe modificar |
-| Fuentes | Documentos, código y artefactos autorizados |
-| Dependencias | Paquetes previos necesarios |
-| Entregables | Resultados concretos |
-| Validación | Pruebas y comprobaciones |
-| Aceptación | Condiciones de cierre |
-| Consolidación | Rama, commits y documentación |
-
-Incluir procedimiento ejecutable, referencia Git exacta, modalidad, permisos, allowlist, límites de tiempo, iteraciones y presupuesto, evidencia y destino de custodia. Registrar autorización, estado y resultado en Development Progress; persistir avances y verificar relectura remota. No crear una plantilla incompatible.
-
-**DEC-CLOUD-EXCHANGE-002.** TGCV-Exchange es el canal privado auxiliar de intercambio temporal bidireccional Codex Cloud–ChatGPT, acreditado para texto inocuo en T04; preferir entrega nativa cuando se acredite. TGCV-Evidence se reserva exclusivamente a custodia permanente autorizada; TGCV conserva autoridad canónica. La ficha delimita archivos, dirección, destino y límites; no concede acceso general ni ejecución. Confirmar privacidad, acceso mínimo y Actions deshabilitado (confirmación administrativa si API indisponible); detener ante falta de confirmación o integridad. Usar rutas únicas, registrar origen, tamaño, SHA-256, manifiesto cuando proceda y commit; recuperar por commit y verificar bytes y rutas seguras. Sin secretos, sobrescritura, publicación, ejecución no autorizada ni ampliación de permisos. Clasificar al cierre: temporal, canónico o evidencia permanente; no eliminar automáticamente ni asumir borrado del historial Git. No usar Base64 manual como canal ordinario. Políticas: [intercambio](https://github.com/jcarmonabastida-pixel/TGCV-Exchange/blob/f17cae82a5f9a71daf6ea2845d6d2ec8b7f9dda1/EXCHANGE_POLICY.md) y [custodia](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/blob/f1691655055b07c99a6c941e249e01b68cf99fa3/CUSTODY_POLICY.md). Incluir explícitamente el alcance de intercambio en la ficha.
-
-## Referencias de paquetes preparatorios
-
-Los procedimientos detallados PT0.1–PT0.7, PT0.5.6 y las regresiones de transición se conservan íntegros en la [instantánea histórica de Work Packages](archive/2026-12-09/development/TGCV_WEB_WORK_PACKAGES.md). Recuperar únicamente procedimientos compatibles con el modelo vigente y con autorización propia. Consultar Technical Baseline para comandos y capacidades acreditadas, Development Progress para cierres y Evidence Artifact Register para custodia. No convertir instrucciones históricas en encargos activos.
-
-Candidato pendiente de auditoría exhaustiva de cobertura y aceptación integral.
-
-
-## Anexo A. Referencias y condiciones técnicas
-
-### A.1 Referencias de validación de navegadores
-
-| Elemento | Referencia o resultado |
-|---|---|
-| C03.4 | [Run 48132749450](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48132749450): perfil específico, UID ordinario, PID anidado y seccomp |
-| C03.5 | [Run 48134895690](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48134895690), job 147720644781 |
-| E2E | 330/369 PASS |
-| Accesibilidad | 51/54 PASS; A04 6/6 PASS |
-| Exclusiones | F18–F26 escritorio, F33–F34 tableta/móvil, A04 escritorio; 42 en total |
-| Candidato | `8314cbf205619f75f4a2222a5835eefdd1cbdcff` |
-| Workflow main | `6d0c02b02fd1095ed309533a5798d76f0b5fa88e` |
-| Informes | 16201093024 y 16200448566; retención siete días |
-| Verificación | Metadatos y logs verificados; ZIP no inspeccionados |
-
-### A.2 Realimentación humana
-
-1. Fijar paquete, SHA candidato, workflow y alcance autorizados.
-2. Codex Cloud ejecuta validación técnica y prepara pruebas; registrar resultados.
-3. Dirección autoriza ejecución Actions aplicable; verificar permisos, disparadores y coste.
-4. Recuperar run, intento, SHA, informes y artefactos; verificar identidad, integridad, cobertura y exclusiones.
-5. Trasladar fallos a Codex Cloud mediante relevo humano; corregir dentro del alcance y solicitar revalidación autorizada.
-6. Revisar resultados, aceptar y consolidar en GitHub con relectura remota. No confundir aceptación con publicación.
-
-Los antecedentes técnicos se conservan en el [registro histórico](https://github.com/jcarmonabastida-pixel/TGCV/tree/56d15f0b5dfc1e9f45e2e304b8d72a65c272d7d2/06_WEB/development).
-
-### A.3 Referencia histórica de PT0.2
-
-| Campo | Especificación |
-|---|---|
-| Entregables | Source Inventory con rutas, referencias y carencias |
-| Validación | Diez controles siguientes |
-| Aceptación | Diez controles resueltos; carencias explícitamente asignadas |
-| Consolidación | Source Inventory y Development Progress; cierre histórico 10/10 |
-
- Procedimiento y validación mediante diez controles: (1) árboles de las cuatro ramas sin truncamiento, (2) maestros e históricos web, (3) componentes Astro, (4) libro y PoC, (5) matriz vigente mediante puntero canónico de main, (6) familias experimentales, (7) código Playground, (8) Full Chain Python/web, contratos y pruebas, (9) estado de Value Explorer sin código implementado, (10) gobernanza y carencias legales. Registrar ramas, commits, rutas y limitaciones en Source Inventory; aceptar cierre estructural cuando los diez controles estén resueltos, incluso si se identifican carencias que se trasladan a paquetes posteriores. Resultado histórico 10/10; cerrado. Licencias y contribución pendientes de definición y aprobación antes de publicación, no bloquean desarrollo. No exigir localizar el caso clínico, excluido posteriormente.
-
-
-## Actualización de la base editorial de Learning — 2026-12-11
-
-Base editorial vigente (2026-12-11): Parte I completa de TRANSFORMATIONAL VALUE, capítulos 1–6 ES/EN, síntesis y reflexión (12 preguntas), 89 parejas de ilustraciones y 43 conceptos bilingües del glosario, con cierre editorial interno aprobado. Fuente canónica: strategy/transformational-value-learning, commit b3ee04d82a155049cd319d3228cb78df942509c7, 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_PART_I_INTEGRATED_EDITORIAL_REVIEW_v0.1.md. PT2.4 y SP2-IE.1–IE.5 deben contemplar esta base completa, con verificación individual de fuentes y fidelidad; no implica integración web realizada, aprobación de exploradores, publicación ni ampliación de paquetes. Las 17 obligaciones de transferencia a Parte II permanecen abiertas. La PoC histórica de cuatro capítulos sigue siendo referencia técnica, no límite editorial.
+El seguimiento del estado actual reside en [Development Progress](TGCV_WEB_DEVELOPMENT_PROGRESS.md). Las actuaciones preparatorias y autorizaciones anteriores se conservan en el [Expediente histórico fijado](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development).

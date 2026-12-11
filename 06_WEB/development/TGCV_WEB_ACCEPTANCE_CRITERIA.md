@@ -1,138 +1,64 @@
-# TGCV — Criterios de aceptación
+# TGCV — Criterios de aceptación de la web
 
-## 1. Aplicación
+## 1. Principio de aceptación
 
-Validar cada paquete conforme a su ficha autorizada y referencia candidata: ejecución en Codex Cloud, ejecución auxiliar de pruebas de navegador mediante GitHub Actions cuando sea aplicable y autorizada, revisión y aceptación por dirección, consolidación y verificación remota. Validar cada paquete conforme a su alcance y realizar en F5 una revisión integrada de la versión candidata. La compilación correcta es necesaria, no suficiente. La aceptación corresponde a la dirección del proyecto. Mantener revisión privada hasta autorización expresa de publicación.
+La aceptación comprueba que un resultado satisface su función, conserva la fidelidad científica y editorial y puede mantenerse. **Compilar no basta**: cada paquete necesita las pruebas y revisiones adecuadas a su alcance.
 
-Cuando el paquete incluya intercambio, exigir identidad, alcance autorizado, privacidad, SHA-256 y recuperación por commit; TGCV-Exchange para temporales y TGCV-Evidence solo para custodia permanente. T04 acredita texto inocuo, no binarios voluminosos.
-
-### 1.1 Aplicación al modelo operativo
-
-El paquete autorizado es la unidad de trabajo. Codex Cloud realiza la ingeniería principal; GitHub Actions proporciona validación de navegadores; la realimentación es humana. El entorno local es un respaldo excepcional, de alcance mínimo y autorizado.
-
-La aceptación exige resultados efectivos, revisión humana y verificación de la consolidación en GitHub. No equivale a autorización de publicación.
+La validación técnica se realiza en Codex Cloud. Las pruebas de navegador se ejecutan en GitHub Actions cuando corresponda y estén autorizadas. Un revisor humano examina evidencias y exclusiones y devuelve los fallos a Codex para su corrección.
 
 ![Niveles de aceptación](figures/niveles-aceptacion.svg)
 
-| Nivel | Condición de aceptación |
+| Nivel | Qué se acepta |
 |---|---|
-| Paquete | Entregables y controles de su ficha autorizada satisfechos |
-| Subproyecto | Paquetes aceptados, integración y objetivos del subproyecto verificados |
-| Versión integrada | F5 comprueba el conjunto de la web; publicación requiere autorización separada |
+| Paquete | Entregables, pruebas, documentación y límites de la ficha |
+| Subproyecto | Integración y cumplimiento del propósito global del área |
+| Candidata F5 | Recorridos completos y coherencia de la plataforma |
+| Publicación | Disponibilidad pública, permisos, destinos y condiciones legales, por decisión separada |
 
-### 1.2 Acreditación del entorno
+## 2. Calidad transversal
 
-PoC del 11-12: validación técnica PASS y 8/8 unitarias; 0/3 motores Playwright navegables con controles exigidos; Chrome gestionado 6/6 fixture funcional/responsive/axe, sin integración runner acreditada. Logs temporales no custodiados independientemente. [Informe](work-packages/PT0/PT0-CLOUD-NATIVE-POC-001-RESULT.md). Acreditación histórica Actions: 330 E2E, 51 axe, 0 fallos, 42 exclusiones justificadas; no equivale a cobertura actual.
+| Dimensión | Evidencia esperada |
+|---|---|
+| Técnica | Tipos, lint, formato, unitarias y build sin fallos pendientes |
+| Funcional | Interacciones, estados, errores y recuperación verificados |
+| E2E | Flujos reales en navegadores aplicables, sin omitir fallos |
+| Responsive | Escritorio, tableta y móvil, sin pérdida de contenido o control |
+| Accesibilidad | axe-core más revisión humana de teclado, foco y lectura; objetivo WCAG 2.2 AA |
+| Bilingüismo | ES/EN completos, equivalentes y con navegación correspondiente |
+| Editorial | Texto natural y fidelidad a las versiones aprobadas |
+| Científica | Conceptos, resultados y límites conformes a fuentes canónicas |
+| Seguridad y privacidad | Dependencias, exposición de datos, permisos y rutas evaluados |
+| Rendimiento y SEO | Evaluación proporcional al paquete, integral en F5 |
+| Trazabilidad | SHA, fuentes, runs, artefactos, exclusiones y aceptación recuperables |
 
-PT0-TRANS-05: verificar workflow permanente y referencia acreditada, disparadores/permisos, cobertura E2E y axe actual, procedimiento humano, instrucciones y 14 documentos; registrar carencias y resolver o someter a decisión explícita. No exigir J04/R03 ni API para F1. No iniciar F1 automáticamente.
+Ninguna prueba no ejecutada cuenta como PASS. La automatización de accesibilidad no certifica por sí sola WCAG. Las capturas, pruebas visuales y revisiones manuales completan las comprobaciones cuando corresponde.
 
-Los antecedentes técnicos se conservan en el [registro histórico](https://github.com/jcarmonabastida-pixel/TGCV/tree/56d15f0b5dfc1e9f45e2e304b8d72a65c272d7d2/06_WEB/development).
+## 3. Aceptación por subproyecto
 
-## 2. Dimensiones de validación
+**SP1.** La navegación, Home y páginas principales conservan la identidad y el comportamiento aprobados. Las parejas ES/EN funcionan con componentes compartidos, cambio de idioma, rutas equivalentes, diseño responsive y accesibilidad. La Home ES no se modifica sin decisión de diseño. PT1.1 se acepta antes de comenzar la siguiente página.
 
-| Dimensión | Verificación |
-| --- | --- |
-| Técnica | Build, tipos, dependencias y errores de ejecución |
-| Visual | Coherencia entre Astro, Starlight y demostradores |
-| Responsive | Escritorio, tableta y móvil |
-| Accesibilidad | WCAG 2.2 AA como objetivo |
-| Rendimiento | Lighthouse y Core Web Vitals |
-| SEO | Metadatos, indexabilidad, sitemap y enlaces |
-| Editorial | Claridad, coherencia y ausencia de duplicidades |
-| Científica | Fidelidad al Core, alcance y trazabilidad |
-| Bilingüe | Correspondencia y redacción natural ES/EN |
-| Seguridad | Dependencias, formularios y exposición de datos |
-| Legal | Licencias, privacidad y atribuciones |
-| Funcional | Recorridos completos y experiencias interactivas |
+**SP2.** Starlight presenta el libro, fundamentos y guías con navegación, búsqueda, glosario, fórmulas y referencias utilizables. Los capítulos y figuras se integran desde una revisión editorial aprobada; se valida la equivalencia ES/EN y que ninguna transformación técnica modifica el contenido. La integración editorial es reproducible y mantiene una sola fuente canónica.
 
-## 3. Criterios por subproyecto
+**SP3.** Cada ficha se vincula a una afirmación delimitada de la matriz vigente, identifica métodos, resultados, limitaciones, procedencia y estado de acceso. Se distingue evidencia sintética, empírica y demostración funcional. Los enlaces públicos y artefactos se verifican antes de ofrecerlos.
 
-**SP1.** Seis páginas principales revisadas, navegación coherente, contenido histórico seleccionado y reescrito con aprobación editorial, calidad y densidad comparables a Home, reutilización de componentes, responsive, rendimiento, SEO y accesibilidad. Home no alterada sin aprobación.
+**SP4.** El Playground debe explicar una intervención y sus posibilidades sin inventar resultados. El Demostrador Integrado combina Full Chain y VALUE en una experiencia coherente y verificable; requiere equivalencia funcional y trazabilidad. Los exploradores didácticos deben satisfacer los invariantes, pruebas y objetivos del [contrato de Learning](technical/TGCV_WEB_LEARNING_EXPLORERS_CONTRACT.md), además de accesibilidad y ES/EN.
 
-**Puerta PT1.1 → PT1.2.** Home ES y EN implementadas y aceptadas conforme al modelo Cloud-first; correspondencia editorial natural, componentes y estilos compartidos, rutas equivalentes y selector funcional en ambos sentidos, idioma del documento y metadatos correctos, navegación y enlaces disponibles verificados, destinos futuros identificados sin simular funcionalidad, compilación satisfactoria, revisión escritorio/tableta/móvil y accesibilidad, ausencia de regresiones visuales o funcionales en Home ES. Registrar evidencias y limitaciones, sin exigir implementación anticipada de demostradores o páginas futuras. Cada página PT1.2–PT1.6 debe superar aceptación ES/EN antes de iniciar la siguiente. Aceptación del candidato no equivale a autorización de publicación.
+## 4. Aceptación del entorno y de PT0
 
-**SP2.** Starlight comparte identidad, colores, tipografía y navegación con Astro; fundamentos, investigación, libro, guías y legal accesibles. Capítulos revisados preservados; adaptación web, referencias cruzadas, diagramas y legibilidad comprobados. Definiciones no duplicadas; referencias principales enlazadas. Guía del demostrador aceptada tras SP4.
+La infraestructura de tres navegadores tiene una acreditación histórica, pero la PoC en Codex Cloud no pudo navegar con Playwright en ninguno de los motores. El fixture de Chrome gestionado fue positivo, aunque no sustituye la suite web real.
 
-**SP3.** Todos los expedientes identificados en matriz y vinculados a fuentes originales. Cada ficha contiene:
+Para aceptar PT0 se revisarán conjuntamente los catorce documentos de desarrollo e instrucciones, la coherencia entre ellos, la referencia del workflow disponible, sus disparadores y permisos, la existencia y cobertura actual de E2E y axe y el relevo humano de informes. Cualquier carencia debe resolverse o quedar sometida a una decisión expresa.
 
-| Campo | Contenido |
-| --- | --- |
-| Pregunta científica | Qué se investiga |
-| Hipótesis o proposición | Qué se pretende contrastar |
-| Método | Diseño experimental o analítico |
-| Resultados | Qué se ha observado |
-| Interpretación | Qué permiten concluir los resultados |
-| Limitaciones | Qué no permiten concluir |
-| Estado de evidencia | Nivel y alcance de validación |
-| Reproducibilidad | Código, datos y procedimientos disponibles |
-| Trazabilidad | Versiones, commits y artefactos de origen |
+El corrector autónomo permanece congelado. Su R03 abierta no bloquea la aceptación de la vía humana, y su existencia tampoco acredita calidad del producto. **F1 no comienza por inferencia: necesita aceptación de PT0 y autorización propia.**
 
-Verificar artefactos, resultados, alcance y trazabilidad. Interpretación científica aprobada; distinguir evidencia sintética, empírica, aceptación funcional y validación científica. Identificadores internos para trazabilidad, no denominación pública. Conforme a DEC-SP3-ARTIFACT-PUBLICATION-001, verificar destino público, enlace accesible y versionado, correspondencia e integridad de copias seleccionadas, permisos de publicación y ausencia de rutas locales expuestas; documentar limitaciones de acceso cuando no exista artefacto público autorizado. No exigir duplicación masiva ni confundir autorización de subida con despliegue web.
+## 5. Aceptación de la candidata y publicación
 
-**SP4.** Playground breve y fiel al modelo, comparación antes/después e intervención comprensible; no confundir esquema con resultado real. Demostrador completo guiado, integrado en Experimenta, con guía Starlight y aceptación funcional. El demostrador TGCV será único e integrado desde el diseño. Full Chain proporciona el motor del sistema modelado, espacio de transformaciones accesibles, exploración y selección de trayectorias y restantes operaciones TGCV. VALUE estructura el recorrido por sus fases y habilita interacciones de contexto, propósito, criterios de valor, evaluación de alternativas y decisiones. Value Explorer no es un segundo motor ni aplicación. El caso clínico queda excluido como fuente de requisitos. Diseñar conjuntamente interfaz, flujo, estado compartido y trazabilidad antes de desarrollar nuevas interacciones. La correspondencia exacta de fases VALUE y operaciones TGCV y el reparto de cálculos requieren diseño funcional posterior basado en fuentes canónicas. Preservar Python y verificar equivalencia antes de evolución. Playground introductorio diferenciado. Comprobar recorrido único sin tránsito perceptible entre aplicaciones, continuidad de estado y trazabilidad de transformaciones, alternativas, decisiones y valor. Verificar que la especificación funcional aprobada relaciona fases VALUE y operaciones TGCV antes de desarrollar nuevas interacciones. Auditar código, dependencias, licencias, entradas, salidas y reutilización antes de integrar. Verificar correspondencia de paquete e interfaz antes de afirmar disponibilidad pública. No confundir reglas sintéticas con función científica canónica o predicción causal.
+F5 reúne las comprobaciones técnicas y funcionales con el examen de editorial, investigación, enlaces, disponibilidad, privacidad, licencias, rendimiento, SEO y coherencia visual. La aceptación de la candidata no despliega la web.
 
-**Exploradores conceptuales de Learning (SP4).** Fuente canónica editorial: [TV_INTERACTIVE_RESOURCES_SPECIFICATION.md](https://github.com/jcarmonabastida-pixel/TGCV/blob/f6d7638d675eed11900fb6b4a56f28d9c254bcda/05_ASSETS/TRANSFORMATIONAL_VALUE/learning-resources/interactive/TV_INTERACTIVE_RESOURCES_SPECIFICATION.md), rama strategy/transformational-value-learning, directorio 05_ASSETS/TRANSFORMATIONAL_VALUE/learning-resources/interactive/. Versión 1.0: TV-CE-001, TV-CE-002 y TV-CE-003 identificados y especificados; catálogo global y aprobación integral pendientes, sin código ejecutable recuperado ni implementación acreditada. Fijar revisión autorizada por paquete; SP2 autoridad editorial, SP4 implementación técnica. Verificar que cada recurso responde a una especificación editorial aprobada de TRANSFORMATIONAL VALUE, está vinculado a capítulos y objetivos didácticos, conserva significado y equivalencia ES/EN, funciona en Astro/Starlight y supera controles de interacción, accesibilidad y responsive. SP2 acepta fidelidad editorial y SP4 acredita implementación técnica; Dirección acepta el resultado. Identificar ejemplos didácticos como tales. No inventar el catálogo ni confundir una demostración con evidencia científica. El desglose de paquetes permanece provisional.
+La publicación selectiva requiere un manifiesto de evidencias y recursos con ID estable, idioma, revisión de origen, integridad cuando proceda, licencia, permisos, destino y enlaces comprobados. Los destinos organizativos y las transferencias se aprueban por separado.
 
-### 3.1 Aceptación de integración editorial SP2
+## 6. Evidencias y excepciones
 
-<a id="aceptación-de-integración-editorial-sp2"></a>
+Cada informe debe especificar qué se ejecutó y con qué referencia; distinguir resultados, exclusiones justificadas y pruebas bloqueadas. Un error no se suprime para conseguir un PASS aparente. El [registro de evidencias](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md) indica dónde conservar originales e informes.
 
-Comprobar fuente canónica única, aprobación previa, referencia Git explícita, procedencia y trazabilidad de versión. Validar que las transformaciones técnicas preservan significado, estructura, alcance científico e integridad del contenido aprobado. Comprobar capítulos, traducciones, figuras, glosarios, referencias y recursos; navegación e índices Starlight, referencias cruzadas, notación matemática, diagramas, accesibilidad, diseño responsive y equivalencia ES/EN. Detectar discrepancias y generar informe de integración y validación antes de solicitar aceptación. No integrar borradores no aprobados, modificar fuente canónica desde web ni crear versiones editoriales competidoras. Verificar capacidad permanente de incorporar futuras versiones. La integración no autoriza publicación.
-
-## 4. Cierre
-
-### 4.1 Aceptación de PT0.7
-
-<a id="aceptación-de-pt07"></a>
-
-PT0.7 incluye una auditoría exhaustiva de los doce documentos de desarrollo y los dos AGENTS.md activos (14/14): estructura, integridad, coherencia normativa y operativa, referencias cruzadas, separación de estados históricos y vigentes, autorizaciones, continuidad independiente desde GitHub y correspondencia con la línea base técnica acreditada. Resolver discrepancias y verificar remotamente las correcciones antes de solicitar aceptación expresa de dirección y autorización de F1. La revisión documental anterior no sustituye este control.
-
-Registrar pruebas y resultados reales, discrepancias y limitaciones. Resolver incumplimientos o someterlos a decisión explícita antes de cerrar. La validación integrada prepara una versión candidata, no autoriza despliegue público.
-
-## 5. Aceptación PT0.1
-
-Verificar acceso GitHub, rama y commit remoto, cinco maestros, carpetas históricas, estructura y dependencias Astro, AGENTS.md existentes, sincronización y compilación acreditadas en la ejecución histórica de PT0.1. Node compatible, dependencias instaladas correctamente, build salida 0 sin errores y árbol limpio. Registrar advertencias conocidas y asignar tratamiento a fase correspondiente sin resolver prematuramente. La línea base técnica no sustituye la aceptación visual PT0.6.
-
-## 6. Equivalencia y reutilización SP4
-
-Auditar motor Python, web, contratos, fixtures y pruebas. Verificar equivalencia funcional de la migración JS/TS/Astro antes de evolución funcional. Preservar Python como referencia; justificar tecnologías adicionales. Validar experiencia guiada, accesibilidad, fidelidad científica, rendimiento y revisión visual. No confundir presencia de archivos con funcionamiento o distribución verificados.
-
-## 7. Integridad de artefactos y publicación
-
-Consultar únicamente ubicaciones autorizadas en solo lectura. PT0.3 acredita localización, no integridad material; SP3 verifica cada artefacto. No seleccionar distribuciones Full Chain por nombre o prefijo de commit sin comprobar correspondencia.
-
-Acreditar procedencia, identidad, integridad y correspondencia con manuscritos. Seleccionar material público conforme a permisos; registrar carencias sin inventar resultados ni repetir experimentos cerrados. Definir y aprobar licencias de investigación, contenidos y software, y guía pública de contribución antes de publicación.
-
-### Aceptación de publicación organizativa
-
-Comprobar selección autorizada, manifiesto, paridad ES/EN, reutilización de fichas por ID, enlaces públicos estables, trazabilidad a originales y ausencia de dependencia obligatoria de la cuenta personal o exposición de material restringido. Si la infraestructura organizativa aún no está aprobada o provisionada, registrar bloqueo de publicación sin declarar acreditada la independencia ni impedir desarrollo previo autorizado. No confundir aceptación editorial con autorización de despliegue. Véase [Plan Maestro §2.1](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#21-arquitectura-de-publicación-organizativa-y-selectiva).
-
-## Anexo A. Controles técnicos de aceptación
-
-### A.1 Entorno Cloud-first y navegador
-
-Acreditar rama y SHA correctos, versiones y lockfile, aislamiento efectivo lectura/escritura/red, ausencia de exposición de credenciales, instalación reproducible, npm ci y npm run validate, descubrimiento y ejecución de pruebas aplicables, ciclo servidor, preview privada, recuperación íntegra de evidencias y continuidad independiente sin equipo local. Distinguir PASS, FAIL, BLOCKED y NOT RUN; ninguna prueba no ejecutada es PASS.
-
-Aplicar [Plan Maestro, capítulo 9 y anexo A](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md) y Codex Workflow capítulo 6. Para navegador: revisión estática del workflow y seguridad, instalación y lanzamiento seguro Chromium, Firefox y WebKit, nueve combinaciones de motor y dimensión, DOM, captura, axe efectivo, control positivo/restauración, suite A01–A08, resultados funcionales y exclusiones justificadas, informes estándar, SHA candidato y Run ID, limpieza y retención inicial siete días. Distinguir defecto de producto, infraestructura y cobertura. No exigir G01–G10 históricos ni declarar conformidad WCAG integral. Sandbox Chromium obligatorio, protecciones predeterminadas Firefox/WebKit, runner efímero, permisos mínimos, sin credenciales persistentes ni relajación global AppArmor. Revisar amenazas ante cambios de alcance, contenido no confiable o actualización de navegador. No reducir controles sin decisión expresa.
-
-### A.2 Realimentación humana
-
-1. Fijar paquete, SHA candidato, workflow y alcance autorizados.
-2. Codex Cloud ejecuta validación técnica y prepara pruebas; registrar resultados.
-3. Dirección autoriza ejecución Actions aplicable; verificar permisos, disparadores y coste.
-4. Recuperar run, intento, SHA, informes y artefactos; verificar identidad, integridad, cobertura y exclusiones.
-5. Trasladar fallos a Codex Cloud mediante relevo humano; corregir dentro del alcance y solicitar revalidación autorizada.
-6. Revisar resultados, aceptar y consolidar en GitHub con relectura remota. No confundir aceptación con publicación.
-
-Exigir evidencia real de las pruebas aplicables; no aceptar ausencia de pruebas como PASS. Los antecedentes técnicos se conservan en el [registro histórico](https://github.com/jcarmonabastida-pixel/TGCV/tree/56d15f0b5dfc1e9f45e2e304b8d72a65c272d7d2/06_WEB/development).
-
-### A.3 Preparación documental y fuentes
-
-PT0.3 exige ocho controles resueltos, autoridad por ámbito, referencias exactas y carencias explícitas; localizar no acredita integridad material ni permisos efectivos. PT0.4 exige AGENTS raíz y web, ficha de diez campos e Initial Prompt reconciliados, preservación de instrucciones válidas y aceptación antes de activar. PT0.7 exige auditoría independiente 14/14 y aceptación expresa. No ejecutar diagnóstico F1 antes del cierre PT0.
-
-### A.4 Referencias históricas
-
-La [versión histórica íntegra](archive/2026-12-09/development/TGCV_WEB_ACCEPTANCE_CRITERIA.md) conserva los criterios específicos de PT0.1–PT0.7, CD1, PT0.5.6 y EXEC-004. Los procedimientos y autorizaciones consumidas no constituyen órdenes vigentes. Recuperar requisitos compatibles durante la auditoría de cobertura; consultar Technical Baseline, Work Packages y Development Progress. No ampliar EXEC-004.
-
-Candidato pendiente de auditoría exhaustiva de cobertura y aceptación integral.
-
+Las protecciones del navegador y del ejecutor no se relajan para salvar una prueba. La revalidación se solicita según su autorización específica; el procedimiento técnico se desarrolla en el [contrato de navegadores](technical/TGCV_WEB_BROWSER_VALIDATION_CONTRACT.md).
