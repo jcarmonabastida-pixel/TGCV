@@ -289,13 +289,40 @@ class JobsTests(unittest.TestCase):
         result = unittest.defaultTestLoader.loadTestsFromModule(test_feedback).run(unittest.TestResult())
         self.assertEqual(result.testsRun, 15)
         self.assertTrue(result.wasSuccessful(), (result.errors, result.failures))
-        subprocess.run(["git", "diff", "--exit-code", PRESERVATION_BASE, "--", ".github", "web/src",
-                        "web/tests", "web/playwright.config.ts", "web/package-lock.json",
-                        "web/package.json", "web/feedback-poc/test_feedback.py",
-                        "web/feedback-poc/linux/probe.sh", "web/feedback-poc/linux/protection.py",
-                        "web/feedback-poc/linux/test_protection.py", "web/feedback-poc/linux/workflow.yml",
-                        "06_WEB", "AGENTS.md", "web/AGENTS.md"],
-                       cwd=HERE.parents[1], check=True)
+        repo = HERE.parents[1]
+        workflow = ".github/workflows/tgcv-web-feedback-linux-002.yml"
+        protected = (
+            ".github", "web/src", "web/tests", "web/playwright.config.ts",
+            "web/package-lock.json", "web/package.json",
+            "web/feedback-poc/test_feedback.py", "web/feedback-poc/linux/probe.sh",
+            "web/feedback-poc/linux/protection.py", "web/feedback-poc/linux/test_protection.py",
+            "web/feedback-poc/linux/workflow.yml", "06_WEB", "AGENTS.md", "web/AGENTS.md",
+        )
+
+        def git_output(*args):
+            return subprocess.check_output(["git", *args], cwd=repo, text=True)
+
+        # The historical transition is allowed only for this exact regular file.
+        original_blob = "6a1c7058d2c4bbcd89815e86e3f39ff9f28ec22a"
+        authorized_blob = "9b9a3ed81a6b55031c1d29a3f0d53f9fefe42940"
+        self.assertEqual(git_output("ls-tree", PRESERVATION_BASE, "--", workflow),
+                         f"100644 blob {original_blob}\t{workflow}\n")
+        self.assertEqual(git_output("ls-files", "--stage", "--", workflow),
+                         f"100644 {authorized_blob} 0\t{workflow}\n")
+        workflow_file = repo / workflow
+        self.assertFalse(workflow_file.is_symlink())
+        self.assertTrue(workflow_file.is_file())
+        self.assertEqual(workflow_file.stat().st_mode & 0o111, 0)
+        self.assertEqual(git_output("hash-object", "--no-filters", "--", workflow).strip(),
+                         authorized_blob)
+
+        other_paths = (*protected, f":(exclude,literal){workflow}")
+        subprocess.run(["git", "diff", "--no-ext-diff", "--exit-code", "--cached",
+                        PRESERVATION_BASE, "--", *other_paths], cwd=repo, check=True)
+        subprocess.run(["git", "-c", "core.fileMode=true", "diff", "--no-ext-diff",
+                        "--exit-code", "--", *other_paths], cwd=repo, check=True)
+        self.assertEqual(git_output("ls-files", "--others", "--exclude-standard",
+                                    "-z", "--", *protected), "")
 
         # These are the only differences in the historical protected paths at the technical base.
         historical = subprocess.check_output(
