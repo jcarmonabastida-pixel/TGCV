@@ -4,7 +4,7 @@
 
 El modelo aprobado es **Cloud-first con realimentación humana**. Codex Cloud realiza el desarrollo; GitHub conserva los candidatos; GitHub Actions ejecuta las pruebas de navegador y el revisor humano examina sus resultados. El circuito autónomo permanece congelado y no es una dependencia del desarrollo.
 
-**La validación técnica de PT0 es satisfactoria, pero aún no se ha aceptado su cierre.** La ejecución [48833531571, intento 1](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48833531571/attempts/1) verificó el candidato `8f7ced8950c7d56b567f3ddc253e2acece273ddc` y terminó con 330 E2E y 51 pruebas de accesibilidad superadas, sin fallos ni resultados inestables, y 42 omisiones previstas. Se recuperaron íntegramente los dos ZIP originales y se inspeccionaron nueve capturas de Home.
+**La validación técnica de PT0 es satisfactoria y Dirección ha aceptado el cierre de PT0 y F0.** La ejecución [48833531571, intento 1](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48833531571/attempts/1) verificó el candidato `8f7ced8950c7d56b567f3ddc253e2acece273ddc` y terminó con 330 E2E y 51 pruebas de accesibilidad superadas, sin fallos ni resultados inestables, y 42 omisiones previstas. Se recuperaron íntegramente los dos ZIP originales y se inspeccionaron nueve capturas de Home.
 
 | Componente | Situación |
 |---|---|
@@ -24,7 +24,7 @@ El resultado técnico no acredita funcionalidades futuras ni sustituye la aproba
 
 Los dos originales del [run 48833531571](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48833531571/attempts/1) están custodiados de forma permanente en TGCV-Evidence. Su [acta de custodia](work-packages/PT0/PT0-TRANS-05-CUSTODY-RECEIPT.md) verifica el commit remoto, el alcance exacto de tres altas y la igualdad de los identificadores Git con los ZIP previamente contrastados por SHA-256. El [informe independiente](work-packages/PT0/PT0-TRANS-05-INDEPENDENT-REVIEW.md) documenta las pruebas y la revisión de capturas/axe.
 
-La validación de infraestructura y su custodia están completadas. La reconciliación operativa de los catorce documentos e instrucciones se recoge en el [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md); la advertencia axe `incomplete / serious` del selector de idioma queda asignada por aprobación de Dirección a PT1.1 como corrección obligatoria. PT0-TRANS-06 (planificación integrada y evaluación de Work) y PT0-TRANS-07 (backup y LB0) están cerrados por Dirección. Dirección debe aprobar PT0 mediante una decisión expresa. Los permisos para implementar F1, F3 y F4 se conceden por separado.
+La validación de infraestructura y su custodia están completadas. La reconciliación operativa de los catorce documentos e instrucciones se recoge en el [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md); la advertencia axe `incomplete / serious` del selector de idioma queda asignada por aprobación de Dirección a PT1.1 como corrección obligatoria. PT0-TRANS-06 (planificación integrada y evaluación de Work) y PT0-TRANS-07 (backup y LB0) están cerrados por Dirección. Dirección ha aprobado PT0 mediante decisión expresa. Los permisos para implementar F1, F3 y F4 se conceden por separado.
 
 ## 3. Estado del producto
 
@@ -47,9 +47,14 @@ La cronología completa anterior a esta consolidación permanece fijada en el [E
 
 ### Decisión PT0-TRANS-06 · 2026-12-11
 
-D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). Modelo operativo documentado en [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). PT0-TRANS-06 cerrado por Dirección; PT0 permanece abierto.
+D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). Modelo operativo documentado en [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). PT0-TRANS-06 cerrado por Dirección; PT0 y F0 están cerrados.
 
 
 ### Cierre PT0-TRANS-07 · 2026-12-11
 
-Dirección acepta y cierra PT0-TRANS-07. LB0 queda custodiada en TGCV-Evidence (commit `3a3286281a489acf4e7f3371562bc1b353ae3cf3`) y descargada localmente por Dirección. Restauración desde custodia PASS reportado por Codex; recepción independiente confirma cuatro archivos y tamaños. [Acta de cierre PT0-TRANS-07](work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md). PT0-TRANS-06 está cerrado; PT0 sigue abierto, pendiente de aceptación global expresa.
+Dirección acepta y cierra PT0-TRANS-07. LB0 queda custodiada en TGCV-Evidence (commit `3a3286281a489acf4e7f3371562bc1b353ae3cf3`) y descargada localmente por Dirección. Restauración desde custodia PASS reportado por Codex; recepción independiente confirma cuatro archivos y tamaños. [Acta de cierre PT0-TRANS-07](work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md). PT0-TRANS-06 está cerrado; PT0 y F0 están cerrados por aceptación global expresa.
+
+
+### Aceptación global · 2026-12-11
+
+PT0 y F0: CERRADOS por Dirección con reservas controladas. [Acta de cierre global](work-packages/PT0/PT0-FINAL-CLOSURE.md). No se autoriza todavía la implementación ni nuevos despachos.
