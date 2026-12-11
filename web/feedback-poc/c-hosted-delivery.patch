@@ -1,0 +1,11 @@
+--- a/web/src/lib/social-links.ts
++++ b/web/src/lib/social-links.ts
+@@ -8,7 +8,7 @@
+ export function selectSocialChannels(channels: SocialChannel[], development: boolean) {
+   const activeChannels = channels.filter((channel) => /^https:\/\/[^\s]+$/.test(channel.href));
+ 
+-  const preview = development && activeChannels.length === 0;
++  const preview = development && activeChannels.length === 1;
+ 
+   const items = preview
+     ? (['linkedin', 'github', 'youtube'] as Platform[]).map((platform) => ({
