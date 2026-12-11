@@ -1079,6 +1079,27 @@ Véase el diagrama de [B.1 Función de Codex Workflow en la arquitectura documen
 El Plan Maestro define la arquitectura y el modelo operativo. Workflow, Work Packages y Acceptance Criteria concretan el procedimiento, alcance y aceptación. Los AGENTS establecen reglas permanentes; el Initial Prompt se utiliza exclusivamente para el diagnóstico inicial autorizado de solo lectura. Los paquetes autorizados gobiernan la ingeniería principal en Codex Cloud y, cuando proceda, el contrato auxiliar J02. El diagnóstico inicial no activa J02. El esquema expresa relaciones de autoridad y aplicación, no una secuencia de ejecución ni una autorización.
 
 
+#### Arquitectura documental y selección de realimentación
+
+```mermaid
+flowchart TD
+ M["Plan Maestro · arquitectura y política"] --> W["Codex Workflow · procedimiento"]
+ M --> A["Acceptance Criteria · controles"]
+ W --> P["Initial Prompt · contexto"]
+ W --> G["AGENTS raíz y web · reglas"]
+ A --> F["Work Packages · modalidad y presupuesto"]
+ P --> F
+ G --> F
+ T["Technical Baseline · capacidades"] --> F
+ F --> E["Ejecución · Plus / API selectiva"]
+ E --> D["Development Progress · continuidad"]
+ E --> R["Decision Register · decisiones"]
+ D -. actualización .-> M
+ R -. decisiones vigentes .-> M
+```
+
+La ficha concreta ambas modalidades; los documentos permanentes no conceden gasto ni ejecución.
+
 ### B.7 Arquitectura de capacidades técnicas
 
 ![Arquitectura de capacidades técnicas](figures/capacidades-tecnicas.svg)
