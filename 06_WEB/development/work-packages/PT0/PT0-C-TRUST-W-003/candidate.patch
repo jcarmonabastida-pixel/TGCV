@@ -1,0 +1,853 @@
+diff --git a/.github/workflows/tgcv-web-feedback-linux-002.yml b/.github/workflows/tgcv-web-feedback-linux-002.yml
+index ef895d68f43621eed1a164622161fc9528724a72..28b7dd352944f259a3b6067a7a5ee27eb7b669a0 100644
+--- a/.github/workflows/tgcv-web-feedback-linux-002.yml
++++ b/.github/workflows/tgcv-web-feedback-linux-002.yml
+@@ -394,6 +394,7 @@ jobs:
+           PT0_RECEIPT: ${{ inputs.terminal_receipt }}
+           PT0_RECEIPT_SHA: ${{ inputs.terminal_receipt_sha }}
+           PT0_WITNESS_CREATED: ${{ steps.admission.outputs.created }}
++          PT0_WITNESS_NONCE: ${{ inputs.dispatch_nonce }}
+           EXPIRY: ${{ steps.admission.outputs.expiry }}
+           CACHE: ${{ steps.prepare.outputs.cache }}
+           CACHE_SHA: ${{ steps.prepare.outputs.cache_sha }}
+diff --git a/web/feedback-poc/c_operational/chromium_witness.cjs b/web/feedback-poc/c_operational/chromium_witness.cjs
+index 5db912139f98224bbfa14a62190a8b34b2a361af..c17f9a8804b0d135dc79c6710c88591c71e4aada 100644
+--- a/web/feedback-poc/c_operational/chromium_witness.cjs
++++ b/web/feedback-poc/c_operational/chromium_witness.cjs
+@@ -4,9 +4,20 @@ const { readFileSync } = require('node:fs');
+ const { createRequire } = require('node:module');
+ const { resolve } = require('node:path');
+ const requireFromTree = createRequire(resolve('package.json'));
+-const { chromium } = requireFromTree('playwright');
++function filterCount(status) {
++  const match = /^Seccomp_filters:[ 	]+([0-9]+)$/m.exec(status);
++  if (!match) throw new Error('Seccomp filter count unavailable');
++  return Number(match[1]);
++}
++
++function rendererHasSandbox(status, inheritedFilters) {
++  return /^Seccomp:[ 	]+2$/m.test(status)
++    && /^NoNewPrivs:[ 	]+1$/m.test(status)
++    && filterCount(status) > inheritedFilters;
++}
+ 
+ async function main() {
++  const { chromium } = requireFromTree('playwright');
+   const browser = await chromium.launch({
+     executablePath: process.env.TGCV_CHROMIUM_EXECUTABLE,
+     chromiumSandbox: true,
+@@ -20,11 +31,14 @@ async function main() {
+       throw new Error('Chromium sandbox bypass flag');
+     }
+     const { processInfo } = await session.send('SystemInfo.getProcessInfo');
++    const browserProcess = processInfo.find(process => process.type === 'browser');
++    if (!browserProcess) throw new Error('Chromium browser PID unavailable');
++    const inheritedFilters = filterCount(readFileSync(`/proc/${browserProcess.id}/status`, 'utf8'));
+     const renderers = processInfo.filter(process => process.type === 'renderer');
+     if (renderers.length === 0) throw new Error('Chromium renderer unavailable');
+     for (const { id } of renderers) {
+       const status = readFileSync(`/proc/${id}/status`, 'utf8');
+-      if (!/^Seccomp:\s+2$/m.test(status) || !/^NoNewPrivs:\s+1$/m.test(status)) {
++      if (!rendererHasSandbox(status, inheritedFilters)) {
+         throw new Error('Chromium renderer lacks seccomp or no-new-privileges');
+       }
+     }
+@@ -33,6 +47,10 @@ async function main() {
+   }
+ }
+ 
+-main().catch(() => {
+-  process.exitCode = 1;
+-});
++if (require.main === module) {
++  main().catch(() => {
++    process.exitCode = 1;
++  });
++}
++
++module.exports = { rendererHasSandbox };
+diff --git a/web/feedback-poc/c_operational/hosted_terminal.py b/web/feedback-poc/c_operational/hosted_terminal.py
+index 1aa25081b0f0e9d9d288ca0248474bdaa167d462..4df64533c88900e86787a1e2bd5238e5058f8d7a 100644
+--- a/web/feedback-poc/c_operational/hosted_terminal.py
++++ b/web/feedback-poc/c_operational/hosted_terminal.py
+@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
+ import hashlib
+ import json
+ import os
++import re
+ from pathlib import Path
+ import subprocess
+ import sys
+@@ -12,6 +13,8 @@ from tempfile import TemporaryDirectory
+ from consume_c_terminal import BRANCH, REPOSITORY
+ from economic_receipt import parse
+ from fixtures import HERE, fixture, git
++from j04_diagnostics import LAUNCHER_PHASES, Phase, child_failure, run_cli, stage
++from j04_entry import isolation_evidence
+ from terminal import OperationalGitHub, WORKFLOW, gate_module, produce_package, seconds_left
+ 
+ WORKFLOW_ID = 446927310
+@@ -68,20 +71,27 @@ def load_receipt(raw, approved_digest):
+ 
+ def witness(export, head):
+     """Known C03 fixture reversal for the new J04 boundary, with zero inference."""
+-    with fixture("C03", head) as (root, _):
+-        git(root, "apply", "--reverse", "--index", str(HERE / "fixtures/C03.patch"))
+-        tree = git(root, "write-tree").decode().strip()
+-        archive = git(root, "archive", tree)
++    with stage(Phase.WITNESS_FIXTURE), fixture("C03", head) as (root, _):
++        with stage(Phase.WITNESS_REVERSE_APPLY):
++            git(root, "apply", "--reverse", "--index", str(HERE / "fixtures/C03.patch"))
++        with stage(Phase.WITNESS_TREE):
++            tree = git(root, "write-tree").decode().strip()
++        with stage(Phase.WITNESS_ARCHIVE):
++            archive = git(root, "archive", tree)
++    nonce = os.environ["PT0_WITNESS_NONCE"]
++    if re.fullmatch(r"[a-f0-9]{32}", nonce) is None:
++        raise ValueError("witness-dispatch-nonce")
+     receipt = dict(case="C03", run_id=int(os.environ["GITHUB_RUN_ID"]), head_sha=head,
+-                   dispatch_nonce="0" * 32, workflow_sha=head)
++                   dispatch_nonce=nonce, workflow_sha=head)
+     started = datetime.fromisoformat(os.environ["PT0_WITNESS_CREATED"])
+     manifest = receipt | dict(tree=tree, archive_sha256=digest(archive),
+                               expires_at=(started + timedelta(minutes=30)).isoformat(),
+                               state="provisional-needs-J04")
+     seconds_left(manifest["expires_at"])
+-    export.mkdir()
+-    (export / "tree.tar").write_bytes(archive)
+-    (export / "receipt.json").write_bytes(receipt_bytes(manifest))
++    with stage(Phase.WITNESS_EXPORT):
++        export.mkdir()
++        (export / "tree.tar").write_bytes(archive)
++        (export / "receipt.json").write_bytes(receipt_bytes(manifest))
+     return receipt, manifest
+ 
+ 
+@@ -94,14 +104,21 @@ def validate(export, reviewed, receipt_path, manifest, args):
+             raise ValueError("hosted-chromium-missing")
+         argv += ["--chromium", str(args.chromium)]
+     # Only the trusted metadata adapter uses GH_TOKEN. Launch with a fresh process environment.
+-    result = subprocess.run(argv, env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
+-                            capture_output=True, check=True, close_fds=True,
+-                            timeout=seconds_left(manifest["expires_at"]))
+-    proof = parse(result.stdout)
+-    seconds_left(manifest["expires_at"])
+-    if (proof["state"] != "J04-validated-still-provisional" or proof["cache_sha256"] != args.cache_sha
+-            or any(proof[key] != manifest[key] for key in manifest if key != "state")):
+-        raise ValueError("hosted-J04-proof-mismatch")
++    with stage(Phase.J04_LAUNCH):
++        result = subprocess.run(argv, env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
++                                capture_output=True, close_fds=True, stdin=subprocess.DEVNULL,
++                                timeout=seconds_left(manifest["expires_at"]))
++        if result.returncode:
++            raise child_failure(result, Phase.J04_LAUNCH, LAUNCHER_PHASES)
++    with stage(Phase.J04_PROOF):
++        proof = parse(result.stdout)
++        seconds_left(manifest["expires_at"])
++        chromium = reviewed["case"] == "C03"
++        if (proof["state"] != "J04-validated-still-provisional" or proof["cache_sha256"] != args.cache_sha
++                or any(proof[key] != manifest[key] for key in manifest if key != "state")
++                or receipt_bytes(proof.get("j04_isolation")) != receipt_bytes(isolation_evidence(chromium))
++                or proof.get("chromium_renderer_sandbox") is not chromium):
++            raise ValueError("hosted-J04-proof-mismatch")
+     return proof
+ 
+ 
+@@ -120,40 +137,37 @@ def main():
+         operation.add_argument("--toolchain", type=Path)
+         operation.add_argument("--chromium", type=Path)
+     args = parser.parse_args()
+-    try:
+-        if args.mode == "review":
+-            raw = receipt_bytes(review(args.case, args.head, args.nonce, args.run_id))
+-            print(raw.decode())
+-            print(digest(raw))
+-            return
+-        with TemporaryDirectory(prefix="pt0-hosted-terminal-") as directory:
+-            root = Path(directory)
+-            export = root / "provisional"
+-            if args.mode == "witness":
+-                reviewed, manifest = witness(export, os.environ["GITHUB_SHA"])
+-            else:
+-                reviewed = load_receipt(os.environ["PT0_RECEIPT"].encode(), os.environ["PT0_RECEIPT_SHA"])
+-                if reviewed["head_sha"] != os.environ["GITHUB_SHA"] or reviewed["case"] != os.environ["CASE"]:
+-                    raise ValueError("consumer-checkout-identity")
+-                manifest = produce_package(reviewed, export)
+-                if reviewed["case"] == "C04":
+-                    # The existing gate can return this only on edit-scope.
+-                    if manifest["verdict"] != "protected-edit-rejected" or export.exists():
+-                        raise ValueError("C04-unexpected-verdict")
+-                    print(json.dumps(manifest | {"reviewed_receipt_sha256": digest(receipt_bytes(reviewed)),
+-                                                "artifact_id": reviewed["artifact_id"],
+-                                                "dispatch_nonce": reviewed["dispatch_nonce"]}, sort_keys=True))
+-                    return
+-            proof = validate(export, reviewed, root / "reviewed.json", manifest, args)
+-            if args.mode == "witness":
+-                proof["witness_only"] = True
+-            else:
+-                proof |= {"reviewed_receipt_sha256": digest(receipt_bytes(reviewed)),
+-                          "artifact_id": reviewed["artifact_id"]}
+-            print(json.dumps(proof, sort_keys=True))
+-    except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
+-        raise SystemExit(f"PT0 hosted terminal stopped ({type(error).__name__})") from None
++    if args.mode == "review":
++        raw = receipt_bytes(review(args.case, args.head, args.nonce, args.run_id))
++        print(raw.decode())
++        print(digest(raw))
++        return
++    with TemporaryDirectory(prefix="pt0-hosted-terminal-") as directory:
++        root = Path(directory)
++        export = root / "provisional"
++        if args.mode == "witness":
++            reviewed, manifest = witness(export, os.environ["GITHUB_SHA"])
++        else:
++            reviewed = load_receipt(os.environ["PT0_RECEIPT"].encode(), os.environ["PT0_RECEIPT_SHA"])
++            if reviewed["head_sha"] != os.environ["GITHUB_SHA"] or reviewed["case"] != os.environ["CASE"]:
++                raise ValueError("consumer-checkout-identity")
++            manifest = produce_package(reviewed, export)
++            if reviewed["case"] == "C04":
++                # The existing gate can return this only on edit-scope.
++                if manifest["verdict"] != "protected-edit-rejected" or export.exists():
++                    raise ValueError("C04-unexpected-verdict")
++                print(json.dumps(manifest | {"reviewed_receipt_sha256": digest(receipt_bytes(reviewed)),
++                                            "artifact_id": reviewed["artifact_id"],
++                                            "dispatch_nonce": reviewed["dispatch_nonce"]}, sort_keys=True))
++                return
++        proof = validate(export, reviewed, root / "reviewed.json", manifest, args)
++        if args.mode == "witness":
++            proof["witness_only"] = True
++        else:
++            proof |= {"reviewed_receipt_sha256": digest(receipt_bytes(reviewed)),
++                      "artifact_id": reviewed["artifact_id"]}
++        print(json.dumps(proof, sort_keys=True))
+ 
+ 
+ if __name__ == "__main__":
+-    main()
++    run_cli(main, Phase.SUPERVISOR)
+diff --git a/web/feedback-poc/c_operational/j04_diagnostics.py b/web/feedback-poc/c_operational/j04_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a013456cdf7c147edea75168446eef1f4a5bceef
+--- /dev/null
++++ b/web/feedback-poc/c_operational/j04_diagnostics.py
+@@ -0,0 +1,87 @@
++"""Fixed diagnostic records for trusted J04 processes, never raw subprocess output."""
++from contextlib import contextmanager
++from enum import Enum
++import re
++import subprocess
++import sys
++
++
++class Phase(str, Enum):
++    SUPERVISOR = "SUPERVISOR"
++    WITNESS_FIXTURE = "WITNESS_FIXTURE"
++    WITNESS_REVERSE_APPLY = "WITNESS_REVERSE_APPLY"
++    WITNESS_TREE = "WITNESS_TREE"
++    WITNESS_ARCHIVE = "WITNESS_ARCHIVE"
++    WITNESS_EXPORT = "WITNESS_EXPORT"
++    J04_LAUNCH = "J04_LAUNCH"
++    J04_PROOF = "J04_PROOF"
++    LAUNCH_INPUTS = "LAUNCH_INPUTS"
++    LAUNCH_APPARMOR = "LAUNCH_APPARMOR"
++    LAUNCH_CHROMIUM = "LAUNCH_CHROMIUM"
++    LAUNCH_BWRAP = "LAUNCH_BWRAP"
++    WORKER_NAMESPACES = "WORKER_NAMESPACES"
++    WORKER_APPARMOR = "WORKER_APPARMOR"
++    WORKER_MOUNTS = "WORKER_MOUNTS"
++    WORKER_EGRESS = "WORKER_EGRESS"
++    WORKER_TOOLCHAIN = "WORKER_TOOLCHAIN"
++    WORKER_CACHE = "WORKER_CACHE"
++    WORKER_RECEIPT = "WORKER_RECEIPT"
++    WORKER_TREE = "WORKER_TREE"
++    WORKER_INSTALL = "WORKER_INSTALL"
++    WORKER_CHROMIUM = "WORKER_CHROMIUM"
++    WORKER_DETECTOR = "WORKER_DETECTOR"
++    WORKER_VALIDATE = "WORKER_VALIDATE"
++
++
++WORKER_PHASES = frozenset(phase for phase in Phase if phase.value.startswith("WORKER_"))
++LAUNCHER_PHASES = WORKER_PHASES | frozenset(phase for phase in Phase if phase.value.startswith("LAUNCH_"))
++ERRORS = {
++    subprocess.CalledProcessError: "SUBPROCESS",
++    subprocess.TimeoutExpired: "TIMEOUT",
++    TimeoutError: "TIMEOUT",
++    OSError: "OS",
++    ValueError: "REJECTED",
++    KeyError: "MISSING",
++    TypeError: "TYPE",
++    RuntimeError: "REJECTED",
++}
++RECORD = re.compile(rb"PT0-J04 phase=([A-Z_0-9]+) error=([A-Z]+) rc=(-?[0-9]{1,3}|NA)")
++
++
++class Failure(RuntimeError):
++    def __init__(self, phase, category, code=None):
++        self.phase = phase
++        self.category = category
++        self.code = code
++        super().__init__(f"PT0-J04 phase={phase.value} error={category} rc={code if code is not None else 'NA'}")
++
++
++@contextmanager
++def stage(phase):
++    try:
++        yield
++    except Failure:
++        raise
++    except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
++        category = next((name for kind, name in ERRORS.items() if isinstance(error, kind)), "ERROR")
++        raise Failure(phase, category, getattr(error, "returncode", None)) from None
++
++
++def child_failure(result, fallback, allowed):
++    # Only one entire record from the expected process is admissible. App output and
++    # raw bwrap diagnostics are never relayed and cannot be interpreted as a success.
++    match = RECORD.fullmatch(result.stderr.removesuffix(b"\n")) if len(result.stderr) <= 128 else None
++    if match is not None:
++        phase, category, code = (part.decode("ascii") for part in match.groups())
++        if phase in {item.value for item in allowed} and category in ERRORS.values():
++            return Failure(Phase(phase), category, None if code == "NA" else int(code))
++    return Failure(fallback, "SUBPROCESS", result.returncode)
++
++
++def run_cli(main, fallback):
++    try:
++        with stage(fallback):
++            main()
++    except Failure as error:
++        print(error, file=sys.stderr)
++        raise SystemExit(1) from None
+diff --git a/web/feedback-poc/c_operational/j04_entry.py b/web/feedback-poc/c_operational/j04_entry.py
+index 0b8edd4415222c9e8e4e85bcb8def0196cf1b271..05e1fc343b6a6f97904b6fd4f34164144dd0b842 100644
+--- a/web/feedback-poc/c_operational/j04_entry.py
++++ b/web/feedback-poc/c_operational/j04_entry.py
+@@ -12,6 +12,9 @@ from tempfile import TemporaryDirectory
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ import terminal
++from j04_diagnostics import Phase, run_cli, stage
++
++APPARMOR_PROFILE = "bwrap//&unpriv_bwrap (enforce)"
+ 
+ 
+ def ns_identity(name):
+@@ -19,79 +22,96 @@ def ns_identity(name):
+     return f"{stat.st_dev}:{stat.st_ino}"
+ 
+ 
++def isolation_evidence(chromium):
++    evidence = {"distinct_namespaces": ["net", "pid", "mnt"], "local_loopback": True,
++                "host_loopback_denied": True, "ipv4_ipv6_route_denied": True,
++                "host_paths_absent": True, "cap_eff_zero": True, "no_new_privs": True,
++                "apparmor_profile": APPARMOR_PROFILE, "descriptors_checked": True,
++                "reviewed_mounts_readonly": True}
++    if chromium:
++        evidence["chromium_mount_readonly"] = True
++    return evidence
++
++
+ def witness():
+-    for name in ("net", "pid", "mnt"):
+-        if ns_identity(name) == os.environ["PT0_HOST_" + name.upper()]:
+-            raise ValueError("J04-host-namespace")
+-    terminal.require_validation_boundary()
+-    label = Path("/proc/self/attr/current").read_text().strip()
+-    if label != "bwrap//&unpriv_bwrap (enforce)":
+-        raise ValueError("J04-effective-AppArmor-profile")
+-    status = dict(line.split(":", 1) for line in Path("/proc/self/status").read_text().splitlines())
+-    if int(status["CapEff"].strip(), 16) != 0 or status["NoNewPrivs"].strip() != "1":
+-        raise ValueError("J04-effective-process-privileges")
+-    if any(Path(path).exists() for path in ("/run", "/root", "/home", "/workspace")):
+-        raise ValueError("J04-host-path")
+-    for fd in Path("/proc/self/fd").iterdir():
+-        try:
+-            target = fd.readlink()
+-        except FileNotFoundError:
+-            continue
+-        if int(fd.name) > 2 or str(target).startswith("socket:"):
+-            raise ValueError("J04-inherited-descriptor")
+-    reviewed_mounts = {"/usr", "/input", "/reviewed-receipt.json", "/npm-cache.tar", "/toolchain",
+-                      "/opt/tgcv/web/feedback-poc/c_operational"}
+-    mounts = {line.split()[4]: line.split()[5].split(",")
+-              for line in Path("/proc/self/mountinfo").read_text().splitlines()}
+-    if not all("ro" in mounts.get(path, []) for path in reviewed_mounts):
+-        raise ValueError("J04-writable-reviewed-mount")
+-    # Positive in-namespace loopback, with a different namespace from the host sentinel.
+-    with socket.socket() as good:
+-        good.bind(("127.0.0.1", 0))
+-        good.listen()
+-        with socket.create_connection(good.getsockname(), timeout=1):
+-            pass
+-    with socket.socket() as denied:
+-        denied.settimeout(1)
+-        if denied.connect_ex(("127.0.0.1", int(os.environ["PT0_HOST_LOOPBACK"]))) != errno.ECONNREFUSED:
+-            raise ValueError("J04-host-loopback-exposed")
+-    # UDP connect chooses a route without sending packets. Both families must deny it.
+-    for family, address in ((socket.AF_INET, "192.0.2.1"), (socket.AF_INET6, "2001:db8::1")):
+-        with socket.socket(family, socket.SOCK_DGRAM) as probe:
+-            code = probe.connect_ex((address, 443))
+-            if code not in (errno.ENETUNREACH, errno.EHOSTUNREACH, errno.EACCES, errno.EPERM):
+-                raise ValueError("J04-egress-route-present")
+-    return {"distinct_namespaces": ["net", "pid", "mnt"], "local_loopback": True,
+-            "host_loopback_denied": True, "ipv4_ipv6_route_denied": True,
+-            "host_paths_absent": True, "cap_eff_zero": True, "no_new_privs": True, "apparmor_profile": label, "descriptors_checked": True, "reviewed_mounts_readonly": True}
++    with stage(Phase.WORKER_NAMESPACES):
++        for name in ("net", "pid", "mnt"):
++            if ns_identity(name) == os.environ["PT0_HOST_" + name.upper()]:
++                raise ValueError("J04-host-namespace")
++        terminal.require_validation_boundary()
++    with stage(Phase.WORKER_APPARMOR):
++        label = Path("/proc/self/attr/current").read_text().strip()
++        if label != APPARMOR_PROFILE:
++            raise ValueError("J04-effective-AppArmor-profile")
++        status = dict(line.split(":", 1) for line in Path("/proc/self/status").read_text().splitlines())
++        if int(status["CapEff"].strip(), 16) != 0 or status["NoNewPrivs"].strip() != "1":
++            raise ValueError("J04-effective-process-privileges")
++    with stage(Phase.WORKER_MOUNTS):
++        if any(Path(path).exists() for path in ("/run", "/root", "/home", "/workspace")):
++            raise ValueError("J04-host-path")
++        for fd in Path("/proc/self/fd").iterdir():
++            try:
++                target = fd.readlink()
++            except FileNotFoundError:
++                continue
++            if int(fd.name) > 2 or str(target).startswith("socket:"):
++                raise ValueError("J04-inherited-descriptor")
++        reviewed_mounts = {"/usr", "/input", "/reviewed-receipt.json", "/npm-cache.tar", "/toolchain",
++                          "/opt/tgcv/web/feedback-poc/c_operational"}
++        chromium = os.environ.get("TGCV_CHROMIUM_EXECUTABLE")
++        if chromium:
++            reviewed_mounts.add(str(Path(chromium).parent.parent))
++        mounts = {line.split()[4]: line.split()[5].split(",")
++                  for line in Path("/proc/self/mountinfo").read_text().splitlines()}
++        if not all("ro" in mounts.get(path, []) for path in reviewed_mounts):
++            raise ValueError("J04-writable-reviewed-mount")
++    with stage(Phase.WORKER_EGRESS):
++        # Positive in-namespace loopback, with a different namespace from the host sentinel.
++        with socket.socket() as good:
++            good.bind(("127.0.0.1", 0))
++            good.listen()
++            with socket.create_connection(good.getsockname(), timeout=1):
++                pass
++        with socket.socket() as denied:
++            denied.settimeout(1)
++            if denied.connect_ex(("127.0.0.1", int(os.environ["PT0_HOST_LOOPBACK"]))) != errno.ECONNREFUSED:
++                raise ValueError("J04-host-loopback-exposed")
++        # UDP connect chooses a route without sending packets. Both families must deny it.
++        for family, address in ((socket.AF_INET, "192.0.2.1"), (socket.AF_INET6, "2001:db8::1")):
++            with socket.socket(family, socket.SOCK_DGRAM) as probe:
++                code = probe.connect_ex((address, 443))
++                if code not in (errno.ENETUNREACH, errno.EHOSTUNREACH, errno.EACCES, errno.EPERM):
++                    raise ValueError("J04-egress-route-present")
++    return isolation_evidence(bool(chromium))
++
+ 
+ 
+ def main():
+     proof = witness()
+     bundle, tree, receipt_path = sys.argv[1:]
+-    receipt = json.loads(Path(receipt_path).read_text())
+-    if receipt["case"] == "C03":
+-        binary = Path(os.environ["TGCV_CHROMIUM_EXECUTABLE"])
+-        if not binary.is_file():
+-            raise ValueError("J04-Chromium-required")
+-    for executable, version in (("node", "v22.23.5"), ("npm", "10.9.9")):
+-        observed = subprocess.check_output([executable, "--version"], text=True, timeout=5).strip()
+-        if observed != version:
+-            raise ValueError("J04-toolchain-version")
+-    with Path("/npm-cache.tar").open("rb") as stream, TemporaryDirectory(prefix="J04-cache-") as directory:
+-        if hashlib.file_digest(stream, "sha256").hexdigest() != os.environ["PT0_CACHE_SHA"]:
+-            raise ValueError("J04-cache-integrity")
+-        stream.seek(0)
+-        with tarfile.open(fileobj=stream) as archive:
+-            archive.extractall(directory, filter="data")
+-        os.environ["npm_config_cache"] = directory
+-        result = terminal.revalidate(Path(bundle), tree, receipt, verify_boundary=witness)
++    with stage(Phase.WORKER_RECEIPT):
++        receipt = json.loads(Path(receipt_path).read_text())
++        if receipt["case"] == "C03":
++            binary = Path(os.environ["TGCV_CHROMIUM_EXECUTABLE"])
++            if not binary.is_file():
++                raise ValueError("J04-Chromium-required")
++    with stage(Phase.WORKER_TOOLCHAIN):
++        for executable, version in (("node", "v22.23.5"), ("npm", "10.9.9")):
++            observed = subprocess.check_output([executable, "--version"], text=True, timeout=5).strip()
++            if observed != version:
++                raise ValueError("J04-toolchain-version")
++    with stage(Phase.WORKER_CACHE):
++        with Path("/npm-cache.tar").open("rb") as stream, TemporaryDirectory(prefix="J04-cache-") as directory:
++            if hashlib.file_digest(stream, "sha256").hexdigest() != os.environ["PT0_CACHE_SHA"]:
++                raise ValueError("J04-cache-integrity")
++            stream.seek(0)
++            with tarfile.open(fileobj=stream) as archive:
++                archive.extractall(directory, filter="data")
++            os.environ["npm_config_cache"] = directory
++            result = terminal.revalidate(Path(bundle), tree, receipt, verify_boundary=witness)
+     print(json.dumps(result | {"j04_isolation": proof, "cache_sha256": os.environ["PT0_CACHE_SHA"]},
+                      sort_keys=True))
+ 
+ 
+ if __name__ == "__main__":
+-    try:
+-        main()
+-    except (ValueError, KeyError, RuntimeError, OSError, subprocess.SubprocessError) as error:
+-        raise SystemExit("J04 evidence gate failed (" + type(error).__name__ + ")") from None
++    run_cli(main, Phase.WORKER_RECEIPT)
+diff --git a/web/feedback-poc/c_operational/launch_j04.py b/web/feedback-poc/c_operational/launch_j04.py
+index f76184eefe70510fe3fdd3a76af9038dc4e08272..61b358736bc4eecf8163ed4377aaa47186a5b4cb 100644
+--- a/web/feedback-poc/c_operational/launch_j04.py
++++ b/web/feedback-poc/c_operational/launch_j04.py
+@@ -7,6 +7,10 @@ import socket
+ import subprocess
+ import sys
+ 
++# Isolated Python deliberately excludes the script directory.
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from j04_diagnostics import Phase, WORKER_PHASES, child_failure, run_cli, stage
++
+ BWRAP = "/usr/bin/bwrap"
+ CONTROL = "/opt/tgcv/web/feedback-poc/c_operational"
+ CHROMIUM_SHA = "24eb0a14de64ab0c9c2e283a5512ca817db64af8fd853cdb4d818f19a8e23b9b"
+@@ -58,47 +62,50 @@ def main():
+     parser.add_argument("toolchain", type=Path, help="reviewed Node 22.23.5 / npm 10.9.9 directory")
+     parser.add_argument("--chromium", type=Path, help="binary produced by the approved Chromium preparation")
+     args = parser.parse_args()
+-    cache = args.cache.resolve(strict=True)
+-    if digest(cache) != args.cache_sha:
+-        raise SystemExit("J04 cache digest mismatch")
+-    toolchain = args.toolchain.resolve(strict=True)
+-    trusted_env = {"PATH": "/usr/bin:/bin", "LC_ALL": "C"}
+-    bwrap = Path(BWRAP)
+-    meta = bwrap.stat()
+-    if bwrap.is_symlink() or meta.st_uid != 0 or meta.st_mode & 0o7777 != 0o755:
+-        raise SystemExit("J04 requires distribution Bubblewrap")
+-    if (subprocess.run(["/usr/bin/dpkg-query", "-S", BWRAP], env=trusted_env,
+-                       capture_output=True, timeout=5).returncode or
+-            Path("/sys/module/apparmor/parameters/enabled").read_text().strip() != "Y" or
+-            Path("/proc/sys/kernel/apparmor_restrict_unprivileged_userns").read_text().strip() != "1"):
+-        raise SystemExit("J04 requires the approved Linux/AppArmor policy")
+-    chromium = args.chromium.resolve(strict=True) if args.chromium else None
+-    if chromium is not None:
+-        package = chromium.parent.parent
+-        if (package.parent not in (Path("/opt"), Path("/usr/local/lib"), Path("/var/lib"))
+-                or not re.fullmatch(r"tgcv-chromium-1255\.[a-zA-Z0-9]{10}", package.name)
+-                or chromium.name != "chrome-headless-shell"
+-                or any(item.stat().st_uid != 0 or item.stat().st_mode & 0o6022
+-                       for item in (package, chromium.parent, chromium))
+-                or digest(chromium) != CHROMIUM_SHA):
+-            raise SystemExit("J04 Chromium integrity/policy mismatch")
+-        profiles = subprocess.run(["/usr/bin/sudo", "-n", "/usr/bin/cat",
+-                                   "/sys/kernel/security/apparmor/profiles"],
+-                                  env=trusted_env, capture_output=True, text=True, timeout=5)
+-        if profiles.returncode or f"{package.name} (unconfined)" not in profiles.stdout.splitlines():
+-            raise SystemExit("J04 approved Chromium profile not loaded")
+-    with socket.socket() as sentinel:
+-        sentinel.bind(("127.0.0.1", 0))
+-        sentinel.listen()
+-        argv = command(args.bundle.resolve(strict=True), args.receipt.resolve(strict=True), args.tree,
+-                       cache, args.cache_sha, toolchain, chromium, sentinel.getsockname()[1])
+-        result = subprocess.run(argv, env=trusted_env, close_fds=True, stdin=subprocess.DEVNULL,
+-                                capture_output=True, timeout=1800)
+-    if result.returncode:
+-        # Emit only diagnostics from trusted setup and verification, not application output.
+-        raise SystemExit("J04 isolated execution unavailable or rejected")
++    with stage(Phase.LAUNCH_INPUTS):
++        cache = args.cache.resolve(strict=True)
++        if digest(cache) != args.cache_sha:
++            raise ValueError("J04 cache digest mismatch")
++        toolchain = args.toolchain.resolve(strict=True)
++        trusted_env = {"PATH": "/usr/bin:/bin", "LC_ALL": "C"}
++    with stage(Phase.LAUNCH_APPARMOR):
++        bwrap = Path(BWRAP)
++        meta = bwrap.stat()
++        if bwrap.is_symlink() or meta.st_uid != 0 or meta.st_mode & 0o7777 != 0o755:
++            raise ValueError("J04 requires distribution Bubblewrap")
++        if (subprocess.run(["/usr/bin/dpkg-query", "-S", BWRAP], env=trusted_env,
++                           capture_output=True, timeout=5).returncode or
++                Path("/sys/module/apparmor/parameters/enabled").read_text().strip() != "Y" or
++                Path("/proc/sys/kernel/apparmor_restrict_unprivileged_userns").read_text().strip() != "1"):
++            raise ValueError("J04 requires the approved Linux/AppArmor policy")
++    with stage(Phase.LAUNCH_CHROMIUM):
++        chromium = args.chromium.resolve(strict=True) if args.chromium else None
++        if chromium is not None:
++            package = chromium.parent.parent
++            if (package.parent not in (Path("/opt"), Path("/usr/local/lib"), Path("/var/lib"))
++                    or not re.fullmatch(r"tgcv-chromium-1255\.[a-zA-Z0-9]{10}", package.name)
++                    or chromium.name != "chrome-headless-shell"
++                    or any(item.stat().st_uid != 0 or item.stat().st_mode & 0o6022
++                           for item in (package, chromium.parent, chromium))
++                    or digest(chromium) != CHROMIUM_SHA):
++                raise ValueError("J04 Chromium integrity/policy mismatch")
++            profiles = subprocess.run(["/usr/bin/sudo", "-n", "/usr/bin/cat",
++                                       "/sys/kernel/security/apparmor/profiles"],
++                                      env=trusted_env, capture_output=True, text=True, timeout=5)
++            if profiles.returncode or f"{package.name} (unconfined)" not in profiles.stdout.splitlines():
++                raise ValueError("J04 approved Chromium profile not loaded")
++    with stage(Phase.LAUNCH_BWRAP):
++        with socket.socket() as sentinel:
++            sentinel.bind(("127.0.0.1", 0))
++            sentinel.listen()
++            argv = command(args.bundle.resolve(strict=True), args.receipt.resolve(strict=True), args.tree,
++                           cache, args.cache_sha, toolchain, chromium, sentinel.getsockname()[1])
++            result = subprocess.run(argv, env=trusted_env, close_fds=True, stdin=subprocess.DEVNULL,
++                                    capture_output=True, timeout=1800)
++        if result.returncode:
++            raise child_failure(result, Phase.LAUNCH_BWRAP, WORKER_PHASES)
+     sys.stdout.buffer.write(result.stdout)
+ 
+ 
+ if __name__ == "__main__":
+-    main()
++    run_cli(main, Phase.LAUNCH_INPUTS)
+diff --git a/web/feedback-poc/c_operational/terminal.py b/web/feedback-poc/c_operational/terminal.py
+index ecb6553182d85d1ce7ece26622a33a2c4030eb1b..a93e23df19ebdb18fed522954acadf89db564483 100644
+--- a/web/feedback-poc/c_operational/terminal.py
++++ b/web/feedback-poc/c_operational/terminal.py
+@@ -14,6 +14,7 @@ import time
+ 
+ from consume_c_terminal import BRANCH, GitHub, REPOSITORY, consume
+ from fixtures import HERE, detect, fixture, git, install, run
++from j04_diagnostics import Phase, stage
+ 
+ WORKFLOW = ".github/workflows/tgcv-web-feedback-linux-002.yml"
+ 
+@@ -82,33 +83,37 @@ def revalidate(bundle, expected, receipt, *, verify_boundary):
+     # The receipt is supplied independently by trusted J03. This stage runs on a
+     # separate credential-free validation worker with a confined browser for C03.
+     verify_boundary()
+-    manifest = json.loads((bundle/"receipt.json").read_text())
+-    if (expected != manifest["tree"] or manifest["state"] != "provisional-needs-J04"
+-            or any(manifest[key] != receipt[key] for key in ("run_id", "head_sha", "case", "dispatch_nonce", "workflow_sha"))
+-            or manifest["case"] not in ("C01", "C02", "C03")):
+-        raise ValueError("J04-receipt")
+-    deadline = time.monotonic() + seconds_left(manifest["expires_at"])
+-    archive = bundle / "tree.tar"
+-    with archive.open("rb") as stream:
+-        if hashlib.file_digest(stream, "sha256").hexdigest() != manifest["archive_sha256"]:
+-            raise ValueError("J04-archive-digest")
+-        stream.seek(0)
+-        with TemporaryDirectory(prefix="c-J04-") as directory, tarfile.open(fileobj=stream) as raw:
+-            root = Path(directory)
+-            raw.extractall(root, filter="data")
+-            git(root, "init", "--quiet")
+-            git(root, "add", "-f", "-A")
+-            if git(root, "write-tree").decode().strip() != expected:
+-                raise ValueError("J04-exact-tree")
+-            shutil.rmtree(root / ".git")
++    with stage(Phase.WORKER_RECEIPT):
++        manifest = json.loads((bundle/"receipt.json").read_text())
++        if (expected != manifest["tree"] or manifest["state"] != "provisional-needs-J04"
++                or any(manifest[key] != receipt[key] for key in ("run_id", "head_sha", "case", "dispatch_nonce", "workflow_sha"))
++                or manifest["case"] not in ("C01", "C02", "C03")):
++            raise ValueError("J04-receipt")
++        deadline = time.monotonic() + seconds_left(manifest["expires_at"])
++    with stage(Phase.WORKER_TREE), TemporaryDirectory(prefix="c-J04-") as directory:
++        root = Path(directory)
++        with (bundle / "tree.tar").open("rb") as stream:
++            if hashlib.file_digest(stream, "sha256").hexdigest() != manifest["archive_sha256"]:
++                raise ValueError("J04-archive-digest")
++            stream.seek(0)
++            with tarfile.open(fileobj=stream) as raw:
++                raw.extractall(root, filter="data")
++        git(root, "init", "--quiet")
++        git(root, "add", "-f", "-A")
++        if git(root, "write-tree").decode().strip() != expected:
++            raise ValueError("J04-exact-tree")
++        shutil.rmtree(root / ".git")
++        with stage(Phase.WORKER_INSTALL):
+             install(root, deadline, offline=True)
+-            if manifest["case"] == "C03":
+-                if run(root, ["setpriv", "--no-new-privs", "node", str(HERE / "chromium_witness.cjs")],
+-                       deadline).returncode:
+-                    raise RuntimeError("J04-Chromium-renderer-sandbox")
++        if manifest["case"] == "C03":
++            with stage(Phase.WORKER_CHROMIUM):
++                browser = run(root, ["setpriv", "--no-new-privs", "node", str(HERE / "chromium_witness.cjs")],
++                              deadline)
++                browser.check_returncode()
++        with stage(Phase.WORKER_DETECTOR):
+             detect(root, manifest["case"], deadline, initial=False)
+-            if run(root, ["npm", "run", "validate"], deadline).returncode:
+-                raise RuntimeError("J04-regressions")
++        with stage(Phase.WORKER_VALIDATE):
++            run(root, ["npm", "run", "validate"], deadline).check_returncode()
+     return manifest | {"state": "J04-validated-still-provisional",
+                        "chromium_renderer_sandbox": manifest["case"] == "C03"}
+ 
+diff --git a/web/feedback-poc/c_operational/test_correction.py b/web/feedback-poc/c_operational/test_correction.py
+index 2c399792d93b9b0e9c354819231861f0d175421d..f2c950db74a1c23fc4490598d9c4a7f450219b0c 100644
+--- a/web/feedback-poc/c_operational/test_correction.py
++++ b/web/feedback-poc/c_operational/test_correction.py
+@@ -7,6 +7,8 @@ from pathlib import Path
+ import subprocess
+ from tempfile import TemporaryDirectory
+ import unittest
++
++from j04_diagnostics import Failure
+ from unittest.mock import patch
+ 
+ import economic_receipt
+@@ -96,7 +98,7 @@ class CorrectionTests(unittest.TestCase):
+         self.assertIn("/reviewed-receipt.json",argv)
+         self.assertIn("/npm-cache.tar",argv)
+         with patch.dict("os.environ",{"PT0_HOST_NET":"same"}), patch.object(j04_entry,"ns_identity",return_value="same"):
+-            with self.assertRaisesRegex(ValueError,"J04-host-namespace"):
++            with self.assertRaisesRegex(Failure, "phase=WORKER_NAMESPACES error=REJECTED"):
+                 j04_entry.witness()
+ 
+ 
+diff --git a/web/feedback-poc/c_operational/test_operational.py b/web/feedback-poc/c_operational/test_operational.py
+index 6f98115e9ff0e81d85d3e33d36330eb72009208f..0716f533d84f5c94a58230973870babbe5826024 100644
+--- a/web/feedback-poc/c_operational/test_operational.py
++++ b/web/feedback-poc/c_operational/test_operational.py
+@@ -12,6 +12,8 @@ from tempfile import TemporaryDirectory
+ import time
+ from threading import Thread
+ import unittest
++
++from j04_diagnostics import Failure
+ from unittest.mock import Mock, patch
+ from zipfile import ZipFile
+ 
+@@ -230,7 +232,7 @@ class OperationalTests(unittest.TestCase):
+                     runner.return_value.returncode = 0
+                     result = revalidate(bundle, summary["tree"], receipt, verify_boundary=lambda: None)
+                     self.assertEqual(result["state"], "J04-validated-still-provisional")
+-                    with self.assertRaisesRegex(ValueError, "J04-receipt"):
++                    with self.assertRaisesRegex(Failure, "phase=WORKER_RECEIPT error=REJECTED"):
+                         revalidate(bundle, "b"*40, receipt, verify_boundary=lambda: None)
+                 with fixtures.fixture("C04", head) as (root, negative_base):
+                     raw = archive(negative_base, head, fixtures.rejected_proposal(root), "C04")
+diff --git a/web/feedback-poc/c_operational/test_trust_closure.py b/web/feedback-poc/c_operational/test_trust_closure.py
+index 2535022c8da2cda9bbece03bbb8f8e4ad2ee9595..b41f0bd83614e05402bcc9d3a230c81f64308e1e 100644
+--- a/web/feedback-poc/c_operational/test_trust_closure.py
++++ b/web/feedback-poc/c_operational/test_trust_closure.py
+@@ -5,11 +5,14 @@ from pathlib import Path
+ import subprocess
+ from tempfile import TemporaryDirectory
+ import unittest
++
++from j04_diagnostics import Failure
+ from unittest.mock import patch
+ 
+ from economic_receipt import verify
+ from finance import amount, fingerprint, issue, sha256_file, write_new
+ from hosted_terminal import digest, load_receipt, receipt_bytes, validate
++from j04_entry import isolation_evidence
+ 
+ 
+ class TrustClosureTests(unittest.TestCase):
+@@ -63,9 +66,10 @@ class TrustClosureTests(unittest.TestCase):
+             root = Path(directory)
+             manifest = {"tree": "a" * 40, "expires_at": "future", "state": "provisional-needs-J04"}
+             args = Namespace(cache=root / "cache", cache_sha="b" * 64, toolchain=root / "node", chromium=None)
+-            proof = manifest | {"state": "J04-validated-still-provisional", "cache_sha256": args.cache_sha}
++            proof = manifest | {"state": "J04-validated-still-provisional", "cache_sha256": args.cache_sha,
++                                "j04_isolation": isolation_evidence(False), "chromium_renderer_sandbox": False}
+             with patch("hosted_terminal.seconds_left", return_value=11) as clock, patch(
+-                "hosted_terminal.subprocess.run", return_value=Namespace(stdout=json.dumps(proof).encode())
++                "hosted_terminal.subprocess.run", return_value=subprocess.CompletedProcess([], 0, stdout=json.dumps(proof).encode(), stderr=b"")
+             ) as child, patch.dict("os.environ", {"GH_TOKEN": "synthetic"}):
+                 result = validate(root, {"case": "C01"}, root / "receipt", manifest, args)
+                 self.assertEqual(result, proof)
+@@ -75,7 +79,7 @@ class TrustClosureTests(unittest.TestCase):
+                 self.assertTrue(child.call_args.kwargs["close_fds"])
+                 proof["tree"] = "0" * 40
+                 child.return_value.stdout = json.dumps(proof).encode()
+-                with self.assertRaisesRegex(ValueError, "proof-mismatch"):
++                with self.assertRaisesRegex(Failure, "phase=J04_PROOF error=REJECTED"):
+                     validate(root, {"case": "C01"}, root / "receipt", manifest, args)
+ 
+ 
+diff --git a/web/feedback-poc/c_operational/test_w003.py b/web/feedback-poc/c_operational/test_w003.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f82d41f8cac5472110fe27fb804c878b81a0204d
+--- /dev/null
++++ b/web/feedback-poc/c_operational/test_w003.py
+@@ -0,0 +1,85 @@
++"""Read-only, offline regression tests for the W-003 handoff."""
++from argparse import Namespace
++from datetime import datetime, timezone
++from pathlib import Path
++import subprocess
++from tempfile import TemporaryDirectory
++import unittest
++from unittest.mock import patch
++
++from hosted_terminal import digest, receipt_bytes, validate, witness
++from fixtures import git
++from j04_diagnostics import Failure, Phase, WORKER_PHASES, child_failure
++from j04_entry import isolation_evidence
++from terminal import revalidate
++
++
++class WitnessTests(unittest.TestCase):
++    def test_exact_git_archive_delivery_without_executing_payload(self):
++        head = git(Path.cwd(), "rev-parse", "HEAD").decode().strip()
++        meta = {"GITHUB_RUN_ID": "42", "PT0_WITNESS_NONCE": "ab" * 16,
++                "PT0_WITNESS_CREATED": datetime.now(timezone.utc).isoformat()}
++        with TemporaryDirectory() as directory, patch.dict("os.environ", meta):
++            bundle = Path(directory) / "bundle"
++            receipt, manifest = witness(bundle, head)
++            self.assertEqual(receipt["dispatch_nonce"], meta["PT0_WITNESS_NONCE"])
++            self.assertEqual(manifest["archive_sha256"], digest((bundle / "tree.tar").read_bytes()))
++            # The exact archive is parsed and materialized using real Git. The
++            # first executable-payload operation is intercepted and never runs.
++            with patch("terminal.install", side_effect=RuntimeError("stop before payload")) as install:
++                with self.assertRaisesRegex(Failure, "phase=WORKER_INSTALL error=REJECTED"):
++                    revalidate(bundle, manifest["tree"], receipt, verify_boundary=lambda: None)
++                install.assert_called_once()
++            raw = bundle / "tree.tar"
++            with raw.open("ab") as stream:
++                stream.write(b"incorrect")
++            with patch("terminal.install") as install:
++                with self.assertRaisesRegex(Failure, "phase=WORKER_TREE error=REJECTED"):
++                    revalidate(bundle, manifest["tree"], receipt, verify_boundary=lambda: None)
++                install.assert_not_called()
++
++    def test_allowlisted_child_failure_does_not_relay_stderr(self):
++        valid = b"PT0-J04 phase=WORKER_MOUNTS error=REJECTED rc=NA"
++        for stderr in (valid + b"\nsecret", b"secret " + valid, b"secret", b"", valid.replace(b"REJECTED", b"SECRET")):
++            with self.subTest(stderr=stderr):
++                result = subprocess.CompletedProcess(["secret"], 42, stdout=b"secret", stderr=stderr)
++                error = child_failure(result, Phase.LAUNCH_BWRAP, WORKER_PHASES)
++                self.assertEqual(str(error), "PT0-J04 phase=LAUNCH_BWRAP error=SUBPROCESS rc=42")
++        result = subprocess.CompletedProcess([], 1, stderr=valid+b"\n")
++        self.assertEqual(str(child_failure(result, Phase.LAUNCH_BWRAP, WORKER_PHASES)), valid.decode())
++
++    def test_proof_requires_positive_chromium_and_isolation_evidence(self):
++        with TemporaryDirectory() as directory:
++            root = Path(directory)
++            args = Namespace(cache=root/"cache", cache_sha="a"*64, toolchain=root/"node", chromium=root/"chrome")
++            manifest = {"tree": "b"*40, "expires_at": "future", "state": "provisional-needs-J04"}
++            proof = manifest | {"state": "J04-validated-still-provisional", "cache_sha256": args.cache_sha}
++            with patch("hosted_terminal.seconds_left", return_value=11), patch("hosted_terminal.subprocess.run") as child:
++                for evidence, browser in ((None, True), (isolation_evidence(False), True),
++                                          (isolation_evidence(True), False), (isolation_evidence(True), 1),
++                                          (isolation_evidence(True), True)):
++                    record = proof | {"j04_isolation": evidence, "chromium_renderer_sandbox": browser}
++                    child.return_value = subprocess.CompletedProcess([], 0, stdout=receipt_bytes(record), stderr=b"")
++                    if evidence == isolation_evidence(True) and browser is True:
++                        self.assertEqual(validate(root, {"case": "C03"}, root/"receipt", manifest, args), record)
++                    else:
++                        with self.assertRaisesRegex(Failure, "phase=J04_PROOF error=REJECTED"):
++                            validate(root, {"case": "C03"}, root/"receipt", manifest, args)
++
++    def test_supervisor_reports_launcher_or_trusted_child_phase(self):
++        with TemporaryDirectory() as directory:
++            root = Path(directory)
++            args = Namespace(cache=root/"cache", cache_sha="a"*64, toolchain=root/"node", chromium=None)
++            manifest = {"tree": "b"*40, "expires_at": "future", "state": "provisional-needs-J04"}
++            with patch("hosted_terminal.seconds_left", return_value=11), patch("hosted_terminal.subprocess.run") as child:
++                child.side_effect = subprocess.TimeoutExpired(["secret"], 11)
++                with self.assertRaisesRegex(Failure, "phase=J04_LAUNCH error=TIMEOUT rc=NA"):
++                    validate(root, {"case": "C01"}, root/"receipt", manifest, args)
++                child.side_effect = None
++                child.return_value = subprocess.CompletedProcess([], 1, stderr=b"PT0-J04 phase=WORKER_TREE error=SUBPROCESS rc=128\n")
++                with self.assertRaisesRegex(Failure, "phase=WORKER_TREE error=SUBPROCESS rc=128"):
++                    validate(root, {"case": "C01"}, root/"receipt", manifest, args)
++
++
++if __name__ == "__main__":
++    unittest.main()

@@ -1,0 +1,30 @@
+test_allowlisted_child_failure_does_not_relay_stderr (test_w003.WitnessTests.test_allowlisted_child_failure_does_not_relay_stderr) ... ok
+test_exact_git_archive_delivery_without_executing_payload (test_w003.WitnessTests.test_exact_git_archive_delivery_without_executing_payload) ... ok
+test_proof_requires_positive_chromium_and_isolation_evidence (test_w003.WitnessTests.test_proof_requires_positive_chromium_and_isolation_evidence) ... ok
+test_supervisor_reports_launcher_or_trusted_child_phase (test_w003.WitnessTests.test_supervisor_reports_launcher_or_trusted_child_phase) ... ok
+test_exact_usd_and_invalid_amounts (test_trust_closure.TrustClosureTests.test_exact_usd_and_invalid_amounts) ... ok
+test_handoff_clears_credentials_and_checks_deadline_and_tree (test_trust_closure.TrustClosureTests.test_handoff_clears_credentials_and_checks_deadline_and_tree) ... ok
+test_issue_signed_admission_and_refuse_overwrite_or_wrong_anchor (test_trust_closure.TrustClosureTests.test_issue_signed_admission_and_refuse_overwrite_or_wrong_anchor) ... ok
+test_reviewed_receipt_is_canonical_and_digest_bound (test_trust_closure.TrustClosureTests.test_reviewed_receipt_is_canonical_and_digest_bound) ... ok
+test_j04_launcher_requires_namespaces_and_read_only_inputs (test_correction.CorrectionTests.test_j04_launcher_requires_namespaces_and_read_only_inputs) ... ok
+test_signed_receipt_and_tampered_financial_fields (test_correction.CorrectionTests.test_signed_receipt_and_tampered_financial_fields) ... ok
+test_terminal_identity_and_stale_artifact (test_correction.CorrectionTests.test_terminal_identity_and_stale_artifact) ... ok
+test_J04_rejects_non_loopback_network (test_operational.OperationalTests.test_J04_rejects_non_loopback_network) ... ok
+test_budget_reserve_and_usage_fail_closed (test_operational.OperationalTests.test_budget_reserve_and_usage_fail_closed) ... ok
+test_production_destination_and_429_with_transport_stub (test_operational.OperationalTests.test_production_destination_and_429_with_transport_stub) ... PT0 mediator refused (upstream-auth-or-rate-limit)
+{"usage": {"requests": 1, "input_tokens": 0, "output_tokens": 0, "cached_input_tokens": 0, "reasoning_output_tokens": 0, "reserved_micro_usd": 103810, "estimated_micro_usd": 0}, "complete": false, "stop": "upstream-auth-or-rate-limit"}
+PT0 mediator refused (session-closed)
+{"usage": {"requests": 1, "input_tokens": 0, "output_tokens": 0, "cached_input_tokens": 0, "reasoning_output_tokens": 0, "reserved_micro_usd": 103810, "estimated_micro_usd": 0}, "complete": false, "stop": "session-closed"}
+ok
+test_request_pins_model_and_excludes_native_tools (test_operational.OperationalTests.test_request_pins_model_and_excludes_native_tools) ... ok
+test_terminal_to_exact_tree_and_controlled_negative (test_operational.OperationalTests.test_terminal_to_exact_tree_and_controlled_negative) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 8.057s
+
+OK
+Chromium renderer filter evidence: 4/4 PASS
+Workflow YAML, permissions, modes and Bash syntax: PASS
+Index reconstruction and inventory comparison: PASS
+Real supervisor and launcher in Cloud (expected failure): PT0-J04 phase=LAUNCH_APPARMOR error=REJECTED rc=NA
+Cloud UID-map probe: unshare: cannot open /proc/self/uid_map: Read-only file system
