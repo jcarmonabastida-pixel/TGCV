@@ -1,0 +1,7 @@
+# PT0-CLOUD-NATIVE-REASSESSMENT-001
+
+Dirección aprueba el 2026-12-11 la reevaluación ágil de ingeniería integral en Codex Cloud, sin eternizar PT0, y acepta mayor intervención humana como alternativa si no hay realimentación automática.
+
+Arquitectura preferente A: ingeniería integral Codex Cloud (desarrollo, unitarias, integración, funcionales, E2E, accesibilidad, corrección y regresión); GitHub fuente de verdad; Actions control independiente/publicación. Alternativa B: Codex Cloud desarrolla/corrige, Actions ejecuta pruebas de navegador y coordinación humana transfiere resultados. C: circuito autónomo avanzado como mejora posterior no bloqueante, conservar activos y evidencias.
+
+Propuesta de ejecución acotada: una sesión de investigación y contraste de antecedentes, un único ciclo experimental si existe vía prometedora (sujeto a autorización de ejecución), una sesión de dictamen. Si no hay vía clara, recomendar B y desbloquear desarrollo tras comprobar criterios mínimos y decisión de Dirección. No confundir automatización con calidad: mantener requisitos funcionales, E2E, accesibilidad y aceptación. Suspender temporalmente PT0-C-MOUNT-CONTRACT-001 y nuevas iteraciones del circuito auxiliar; no cerrar R03 ni declarar acreditación C. Sin nuevas VM, API real, cambios técnicos ni despachos en esta actuación documental. 7/11 consumidos, cuatro reservados; conservar restricciones vigentes. Revisar maestros y criterios de salida de PT0 antes de iniciar F1.
