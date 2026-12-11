@@ -704,3 +704,10 @@ Structural review status: 10 of 10 questions resolved. This closes the ten-quest
 - **v1.2 — 2026-12-01:** Records owner decision SR-10, defines Learning as a broader evolving learning environment beyond the reference book, and closes the ten-question structural review subject to dependency and content-gap verification.
 
 - **v1.3 — 2026-12-01:** Records the approved editorial identity TV-CASE-001, its single canonical content identity across the book and Learning, source provenance, planned bilingual status and phase-linked presentation.
+
+
+## Part II design decision — 2026-12-11
+
+Owner approved primary destinations TR06-01–17 respectively: 9.4, 9.3, 10.4, 14.3, 15.6, 12.5, 13.2, 13.4, 14.2, 14.3, 14.3, 12.6, 16.3, 7.6, 14.3, 14.2, 13.9. Retain secondary links and refinements. Eleven chapters remain provisional; no section renumbering. Distribute evaluation foundations across chapters 7–12, evidence in 13, decision integration in 14 and monitoring/learning in 15–17. External bibliographic passage checks remain pending.
+
+Decision source: [approved transfer register](metadata/reviews/TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), commit `b8db09c7afa54ae06e357323c2a970fdc5e093f9`. No VALUE methodology change, scientific claim upgrade or publication authorised.
