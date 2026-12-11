@@ -41,9 +41,13 @@ La rama de integración es `strategy/tgcv-web-master`. `main` no se modifica sin
 
 La investigación científica, los manuscritos aprobados y los experimentos cerrados mantienen su gobernanza propia. El proyecto web no puede reinterpretarlos unilateralmente.
 
+## 3.1. Planificación y línea base previa al desarrollo
+
+Dirección aprueba el 11 de diciembre de 2026 incorporar PT0-TRANS-06 y PT0-TRANS-07: evaluar Work como coordinación integrada con Codex, preparar WBS y cronograma exportable, y conservar una línea base Git completa con restauración verificada. El alcance se establece en §§7.1 y 8.1 del Plan Maestro. La adopción definitiva de Work depende de la evaluación; la custodia del backup requiere destino autorizado. No se autoriza todavía F1 ni se declara cerrado PT0.
+
 ## 4. Estado de aplicación
 
-La validación técnica de PT0 es PASS en el candidato `8f7ced8950c7d56b567f3ddc253e2acece273ddc` y la custodia permanente de los dos originales de Actions también es PASS, con commit remoto exacto en TGCV-Evidence. El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) consolida los resultados. **La aceptación formal de PT0 sigue pendiente de decisión de Dirección**, al igual que el tratamiento expresamente aprobado de la observación axe `incomplete / serious` del selector de idioma; se propone incluir su corrección obligatoria en PT1.1.
+La validación técnica de PT0 es PASS en el candidato `8f7ced8950c7d56b567f3ddc253e2acece273ddc` y la custodia permanente de los dos originales de Actions también es PASS, con commit remoto exacto en TGCV-Evidence. El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) consolida los resultados. **La aceptación formal de PT0 sigue pendiente de decisión de Dirección**, y queda condicionada a completar PT0-TRANS-06 y PT0-TRANS-07. Dirección aprobó el tratamiento de la observación axe `incomplete / serious` como corrección obligatoria de PT1.1.
 
 La preparación técnica no concede automáticamente ejecución de F1, F3 o F4 ni nuevos dispatches. Se mantiene la arquitectura humana aprobada. El corrector autónomo conserva sus activos y ensayos como antecedentes: J04 no se acreditó completamente, R03 sigue abierta y C01–C04 permanecen en STOP, sin ser una puerta bloqueante de F1.
 

@@ -12,7 +12,7 @@ Los 41 paquetes originales se complementan con cinco paquetes permanentes de int
 
 ## 2. F0 · Preparación de la plataforma
 
-F0 establece las fuentes, instrucciones, herramientas y controles antes de la implementación. La arquitectura Cloud-first ha superado las pruebas de integración técnica en el candidato actual. Los originales de las suites se recuperaron, contrastaron y quedaron custodiados de forma permanente en TGCV-Evidence; únicamente permanece pendiente la decisión formal de aceptación de F0 y el tratamiento expreso de una advertencia de accesibilidad.
+F0 establece las fuentes, instrucciones, herramientas y controles antes de la implementación. La arquitectura Cloud-first ha superado las pruebas de integración técnica en el candidato actual. Los originales de las suites se recuperaron, contrastaron y quedaron custodiados de forma permanente en TGCV-Evidence; quedan pendientes las dos actuaciones finales de planificación y backup, y la aceptación formal de F0.
 
 | Paquete | Resultado |
 |---|---|
@@ -24,7 +24,16 @@ F0 establece las fuentes, instrucciones, herramientas y controles antes de la im
 | PT0.6 | Línea base técnica y visual |
 | PT0.7 | Consolidación documental y aceptación del entorno |
 
-PT0-TRANS-05 ya acredita la validación de navegadores y la [custodia íntegra de los ZIP](work-packages/PT0/PT0-TRANS-05-CUSTODY-RECEIPT.md). El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) reúne la reconciliación documental y propone resolver la observación ARIA como requisito de PT1.1, sujeto a aprobación expresa. El circuito autónomo no bloquea esta puerta. Dirección decide por separado aceptar PT0 y autorizar los primeros paquetes de F1, F3 o F4.
+PT0-TRANS-05 ya acredita la validación de navegadores y la [custodia íntegra de los ZIP](work-packages/PT0/PT0-TRANS-05-CUSTODY-RECEIPT.md). El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) reúne la reconciliación documental y registra la observación ARIA, cuya corrección Dirección ha aprobado como requisito obligatorio de PT1.1. El circuito autónomo no bloquea esta puerta. Dirección decide por separado aceptar PT0 y autorizar los primeros paquetes de F1, F3 o F4.
+
+### Actuaciones finales de preparación
+
+| Actuación | Entregable y condición de cierre |
+|---|---|
+| PT0-TRANS-06 | Paquete integral Work, WBS, dependencias, Excel/CSV, cronograma, concurrencia y evaluación de viabilidad; modelo consolidado y decisión de adopción |
+| PT0-TRANS-07 | Mirror, bundle, inventario, manifiesto, custodia y restauración verificada de LB0; después de consolidar PT0-TRANS-06 |
+
+Ambas actuaciones están aprobadas por Dirección y preceden a la aceptación formal de PT0. No alteran los 46 paquetes canónicos. Véanse §§7.1 y 8.1 del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md).
 
 ## 3. F1 · Web principal (SP1)
 
@@ -45,6 +54,8 @@ PT0-TRANS-05 ya acredita la validación de navegadores y la [custodia íntegra d
 | PT1.1.1 | Infraestructura compartida completa del paquete padre; rutas y gestión de idioma, selector ES/EN funcional entre páginas equivalentes disponibles, navegación, cabecera, footer, metadatos y componentes reutilizables. |
 | PT1.1.2 | Home EN implementada con los mismos componentes, estilos, ilustraciones e iconos que Home ES; parametrizar textos y destinos por idioma, reconciliar copy inglés con decisiones vigentes de Home Experience y obtener aceptación editorial. |
 | PT1.1.3 | Validación integral Cloud-first de Home ES/EN: escritorio, tableta, móvil, accesibilidad, navegación, cambio de idioma, metadatos, compilación y ausencia de regresiones en Home ES. Registrar destinos futuros pendientes sin simular funcionalidad ni anticipar SP4. |
+
+La corrección de la observación axe `aria-prohibited-attr` (incomplete/serious) del selector de idioma es obligatoria en PT1.1. Se revisará la semántica, corregirá y revalidará en los tres motores y tamaños antes de aceptar el paquete.
 
 PT1.1 se acepta antes de iniciar PT1.2. Después se desarrollan y revisan las parejas de páginas ES/EN de forma sucesiva. La Home ES aprobada no se rediseña; los componentes y estilos compartidos se reutilizan.
 

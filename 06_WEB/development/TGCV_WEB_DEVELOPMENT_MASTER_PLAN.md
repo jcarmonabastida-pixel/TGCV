@@ -131,6 +131,52 @@ Los diagramas expresan orden relativo y dependencias, no fechas ni duraciones co
 
 La planificación mantiene **41 paquetes originales y cinco paquetes de integración editorial**, un total de 46 identificadores de primer nivel. El [catálogo de paquetes](TGCV_WEB_WORK_PACKAGES.md) desarrolla alcance y puertas de aceptación; los subdesgloses internos no modifican por sí mismos ese total.
 
+### 7.1. Gestión integrada del proyecto con Work y Codex
+
+El modelo de gestión separa la coordinación del proyecto de la ejecución técnica. ChatGPT Work se evaluará como espacio de planificación, documentación, seguimiento y preparación de encargos; Codex ejecutará los paquetes autorizados que requieran trabajar sobre repositorios, arquitectura o implementación. GitHub seguirá siendo la fuente de verdad. Dirección conserva prioridades, autorizaciones y aceptación; Actions valida los candidatos y la revisión humana realimenta el plan. La transferencia automática entre Work y Codex no se presupone disponible.
+
+![Modelo integrado Work y Codex](figures/gestion-work-codex.svg)
+
+El alcance incluye F1 (web principal), F2 (contenidos y aprendizaje en Starlight), F3 (evidencias), F4 (experiencias en dos etapas) y F5 (integración y aceptación). F2 comienza cuando dispone de infraestructura común, sin esperar al cierre de F1; los exploradores de F4 etapa 2 esperan la Parte I integrada y aceptada.
+
+| Entregable de planificación | Contenido |
+|---|---|
+| Análisis y alcance | Objetivos, activos, exclusiones, restricciones y resultados |
+| WBS | 46 paquetes canónicos, desgloses PT1.1 y SP4-LR diferenciados, actuaciones preparatorias e hitos |
+| Matriz de dependencias | Predecesores, sucesores, interfaces, condiciones de integración y aceptación |
+| Responsabilidades y concurrencia | Dirección, Work, Codex, Actions; ramas, propietarios de archivos y entregables |
+| Estimaciones | Esfuerzo humano, tiempo de agente, duración de calendario, incertidumbre y costes separados |
+| Cronograma | Gantt, fechas tempranas/tardías, holguras y ruta crítica |
+| Seguimiento | Avance real, riesgos, bloqueos, desviaciones, cambios y replanificación |
+| Protocolo Work–Codex | Encargo, autorización, ejecución, recepción, validación y aceptación |
+| Evaluación de viabilidad | Capacidades comprobadas, limitaciones y alternativa humana |
+
+![Cronograma conceptual concurrente](figures/cronograma-work.svg)
+
+El cronograma inicial expresa dependencias, no fechas comprometidas. Se estimarán esfuerzos por actividad ejecutable sin sumar dos veces los paquetes padre y sus hijos. Las relaciones se modelarán por entregable y no solo por fase; las dependencias propuestas se distinguirán de las aprobadas. Se calculará la ruta crítica mediante una red acíclica, con calendario y capacidad explícitos; las restricciones de recursos pueden cambiarla. Se actualizarán estimaciones con tiempos reales y se conservará el histórico de revisiones.
+
+#### Libro Excel de gestión
+
+| Hoja | Función |
+|---|---|
+| Dashboard | Avance, hitos, bloqueos y desviaciones por subproyecto |
+| WBS | ID, padre, alcance, entregable, responsable, estado, fuente y aceptación |
+| Dependencias | ID predecesor/sucesor, tipo, desfase, condición y estado |
+| Estimaciones | Horas humanas, agente, duración, rangos, real y restante |
+| Cronograma | Gantt calculado y calendario |
+| Ruta crítica | Inicio/fin temprano y tardío, holgura y camino crítico |
+| Recursos y costes | Capacidad, tarifas editables, consumo y sumas por subproyecto |
+| Ramas y concurrencia | SHA base, rama, archivos reservados, interfaces y responsable |
+| Riesgos | Probabilidad, impacto, mitigación y seguimiento |
+| Aceptación | Entregables, pruebas, evidencias y aprobaciones |
+| Histórico | Cambios de alcance, estimaciones y decisiones |
+
+El libro será exportable a XLSX y las matrices a CSV. Las fórmulas agregarán horas y costes sin duplicidades y señalarán dependencias críticas; los valores desconocidos no se sustituirán por cero. La planificación no otorga permisos de ejecución.
+
+Cada encargo de Codex delimitará SHA base, rama, archivos y entregables exclusivos, interfaces compartidas, pruebas, condiciones de integración, autorización y coste. Se evitarán escrituras simultáneas sobre el mismo activo; los cambios comunes se asignarán a un responsable y se integrarán antes de consumirlos. Las tareas independientes podrán ejecutarse concurrentemente; las automatizaciones se usarán solo cuando estén acreditadas y autorizadas. Dirección supervisará dependencias críticas y cuellos de botella.
+
+La actuación PT0-TRANS-06 prepara el paquete integral y realiza una prueba de concepto acotada de Work: gestión de encargos concurrentes, contexto, programación, actualización de entregables, dependencias, exportación y transferencia de resultados a Codex. Si una capacidad no está disponible, se conservará el relevo humano. El resultado será una decisión de adopción basada en evidencia, no una nueva infraestructura experimental.
+
 ## 8. Gobernanza, seguridad y continuidad
 
 Cada trabajo comienza con una ficha que fija objetivo, fuentes, referencia Git, alcance, exclusiones, entregables, pruebas y aceptación. El inicio de un paquete no autoriza por sí solo escrituras remotas, cambios en main, despliegues ni gastos.
@@ -140,6 +186,27 @@ El repositorio TGCV es público. Por ello, se comprueba la clasificación del ma
 Las consultas administrativas de webhooks y Apps pueden estar limitadas por permisos de lectura. En ese caso se aplica el [protocolo específico de continuidad](technical/TGCV_WEB_GIT_CONTINUITY_PROTOCOL.md), que distingue falta de visibilidad de fallos sustantivos y exige comprobaciones antes y después de cada escritura autorizada. Esa excepción no reduce el aislamiento ni concede permisos nuevos.
 
 Las instrucciones ejecutables se distribuyen entre [AGENTS.md raíz](../../AGENTS.md), [web/AGENTS.md](../../web/AGENTS.md), [Codex Workflow](TGCV_WEB_CODEX_WORKFLOW.md) y el paquete autorizado. El [Initial Prompt](TGCV_WEB_CODEX_INITIAL_PROMPT.md) se limita al diagnóstico inicial de solo lectura y solo se utiliza después de aceptar PT0 y autorizar F1.
+
+### 8.1. Backup completo y línea base LB0
+
+Antes de iniciar la implementación concurrente se conservará una línea base recuperable del repositorio TGCV. PT0-TRANS-07 se realizará después de consolidar la planificación de PT0-TRANS-06, para incluir sus documentos canónicos.
+
+![Backup y restauración de LB0](figures/backup-linea-base.svg)
+
+| Alcance | Tratamiento |
+|---|---|
+| Main, todas las ramas, tags y objetos Git alcanzables | Clonación mirror completa, inventario de referencias y SHA |
+| Backup portable | Git bundle y mirror comprimido, manifiesto SHA-256 |
+| Git LFS | Inventariar y recuperar objetos si existen; verificar disponibilidad |
+| Submódulos | Inventariar y respaldar repositorios necesarios si existen y están autorizados |
+| Releases y adjuntos, issues y pull requests | Exportación complementaria según acceso |
+| Configuración, protecciones y permisos | Inventario complementario; declarar consultas inaccesibles |
+| Secretos y credenciales | Excluidos; no conservar tokens ni credenciales en archivos o configuración |
+| Evidencias privadas | Referencias a custodia independiente; no copiar sin autorización específica |
+
+Codex realizará una clonación mirror sin modificar el origen, contrastará las referencias remotas antes y después y registrará cualquier cambio concurrente. Se comprobarán integridad Git, hashes, inventario de ramas y etiquetas y restauración en un destino aislado. La prueba de restauración deberá reproducir todas las referencias respaldadas y permitir recuperar los commits y archivos. Los metadatos de GitHub no forman parte del bundle: sus exportaciones y carencias se registrarán por separado.
+
+El destino permanente, acceso, retención y transferencia del backup se fijarán antes del depósito; no se publicará el archivo ni se asumirá permiso para copiar repositorios privados. LB0 se identificará mediante manifiesto, fecha, referencias exactas y resultado de restauración. El cierre exige custodia verificable y recuperabilidad, no solo creación de un ZIP. No se modificarán ramas de origen, main ni configuraciones administrativas, ni se despacharán workflows para esta actuación.
 
 ## 9. Calidad, aceptación y publicación
 
@@ -153,9 +220,9 @@ El cierre de un paquete, la aceptación de un subproyecto, la aceptación de la 
 
 La preparación técnica ha superado su validación integrada. El [run 48833531571](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48833531571/attempts/1) confirmó la identidad del candidato y concluyó con 330 E2E y 51 pruebas de accesibilidad aprobadas, cero fallos y 42 exclusiones previstas en tres motores y tres tamaños de pantalla. Los informes originales y las nueve capturas fueron examinados. La [custodia privada de los originales](work-packages/PT0/PT0-TRANS-05-CUSTODY-RECEIPT.md) está acreditada mediante hashes y referencias Git verificadas.
 
-La revisión detectó una advertencia axe `incomplete / serious` relativa a la semántica del selector de idioma. Es una evaluación pendiente, no una infracción confirmada, y requiere tratamiento explícito. Se propone incluir su corrección como requisito de PT1.1, sin reabrir el runner ni el circuito autónomo. El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) documenta el estado de cada condición de PT0.
+La revisión detectó una advertencia axe `incomplete / serious` relativa a la semántica del selector de idioma. Es una evaluación pendiente, no una infracción confirmada, y requiere tratamiento explícito. Dirección ha aprobado incluir su corrección como requisito obligatorio de PT1.1, sin reabrir el runner ni el circuito autónomo. El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) documenta el estado de cada condición de PT0.
 
-**PT0 permanece a la espera de la decisión formal de Dirección.** Su aceptación no inicia automáticamente las implementaciones ni concede permisos para nuevos despliegues o pruebas. Conforme a la planificación aprobada, F1, F3 y F4 etapa 1 pueden prepararse en paralelo después de F0, sujetos a sus permisos específicos. F2 arranca al disponer de la infraestructura Starlight y F4 etapa 2 exige la integración aceptada de la Parte I. El [seguimiento operativo](TGCV_WEB_DEVELOPMENT_PROGRESS.md) y el [registro de decisiones](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) conservan los estados y las autorizaciones.
+**PT0 permanece abierto hasta completar PT0-TRANS-06 (planificación y evaluación de Work), PT0-TRANS-07 (backup y LB0) y la aceptación formal de Dirección.** Su aceptación no inicia automáticamente las implementaciones ni concede permisos para nuevos despliegues o pruebas. Conforme a la planificación aprobada, F1, F3 y F4 etapa 1 pueden prepararse en paralelo después de F0, sujetos a sus permisos específicos. F2 arranca al disponer de la infraestructura Starlight y F4 etapa 2 exige la integración aceptada de la Parte I. El [seguimiento operativo](TGCV_WEB_DEVELOPMENT_PROGRESS.md) y el [registro de decisiones](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) conservan los estados y las autorizaciones.
 
 ## Anexo · Diagramas de arquitectura
 
