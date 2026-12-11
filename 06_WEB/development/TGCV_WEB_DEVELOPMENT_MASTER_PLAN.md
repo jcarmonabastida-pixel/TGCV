@@ -162,7 +162,7 @@ SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la pri
 6. Validar que no se ha alterado el contenido editorial aprobado.
 7. Generar un informe de cambios y solicitar aceptación antes de consolidar.
 
-Revisar los mecanismos de preparación de contenidos de la PoC Starlight del libro (los cuatro capítulos ya construidos y revisados) antes de elegir tecnología. Evaluar la reutilización de configuración Astro, scripts de preparación y verificación en navegador, navegación por capítulos, representación matemática y configuración de colecciones dentro de web/, sin mantener dos plataformas independientes. No asumir que hay que crear una herramienta nueva. La sincronización es unidireccional desde strategy/transformational-value-learning hacia la representación derivada en Astro; las correcciones editoriales se realizan en la fuente original y se sincronizan después de aprobarse. No fusionar ramas editoriales completas. Integrar no autoriza publicar.
+Revisar los mecanismos de preparación de contenidos de la PoC Starlight del libro (los cuatro capítulos de la PoC histórica; la base editorial vigente comprende los seis capítulos de la Parte I) antes de elegir tecnología. Evaluar la reutilización de configuración Astro, scripts de preparación y verificación en navegador, navegación por capítulos, representación matemática y configuración de colecciones dentro de web/, sin mantener dos plataformas independientes. No asumir que hay que crear una herramienta nueva. La sincronización es unidireccional desde strategy/transformational-value-learning hacia la representación derivada en Astro; las correcciones editoriales se realizan en la fuente original y se sincronizan después de aprobarse. No fusionar ramas editoriales completas. Integrar no autoriza publicar.
 
 ## 5. SP3 — Evidencias científicas
 
@@ -515,7 +515,7 @@ Ubicación canónica editorial ya creada: learning-resources/interactive/TV_INTE
 | Sistema de diseño | Astro, Starlight y demostradores |
 | Documentación histórica web | Nuevos contenidos editoriales |
 | PoC tecnológica Starlight de TRANSFORMATIONAL VALUE | Evaluar reutilización de la infraestructura de publicación de los cuatro primeros capítulos revisados ES/EN en el único proyecto Astro, extensible a la biblioteca detallada |
-| Cuatro capítulos revisados ES/EN, glosario y recursos del libro | Integración editorial fiel, sin reescritura innecesaria |
+| Parte I completa aprobada ES/EN (capítulos 1–6), síntesis, glosario, ilustraciones y recursos aprobados | Integración editorial fiel, sin reescritura innecesaria |
 | Matriz de evidencias vigente | Catálogo científico |
 | Código experimental sintético | Playground |
 | Recursos didácticos de TRANSFORMATIONAL VALUE | Exploradores conceptuales de Learning; evaluar reutilización de componentes y modelos |
@@ -1139,3 +1139,8 @@ Priorizar fuentes remotas autorizadas; recurrir al equipo local únicamente ante
 ![Ciclo de evidencias](figures/ciclo-evidencias.svg)
 
 Consultar [Evidence Artifact Register](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md). Distinguir evidencias científicas, de desarrollo y de infraestructura; verificar identidad e integridad y separar custodia, aceptación y publicación.
+
+
+## Actualización de la base editorial de Learning — 2026-12-11
+
+Base editorial vigente (2026-12-11): Parte I completa de TRANSFORMATIONAL VALUE, capítulos 1–6 ES/EN, síntesis y reflexión (12 preguntas), 89 parejas de ilustraciones y 43 conceptos bilingües del glosario, con cierre editorial interno aprobado. Fuente canónica: strategy/transformational-value-learning, commit b3ee04d82a155049cd319d3228cb78df942509c7, 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_PART_I_INTEGRATED_EDITORIAL_REVIEW_v0.1.md. PT2.4 y SP2-IE.1–IE.5 deben contemplar esta base completa, con verificación individual de fuentes y fidelidad; no implica integración web realizada, aprobación de exploradores, publicación ni ampliación de paquetes. Las 17 obligaciones de transferencia a Parte II permanecen abiertas. La PoC histórica de cuatro capítulos sigue siendo referencia técnica, no límite editorial.
