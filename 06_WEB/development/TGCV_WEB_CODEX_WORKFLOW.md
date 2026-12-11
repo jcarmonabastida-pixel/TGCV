@@ -179,6 +179,12 @@ C03.5 acredita navegador. B12 y CF03/B10 cuentan con dictámenes independientes 
 
 En C01–C04 registrar modelo, tokens disponibles sin doble cómputo, duración, invocaciones, resultado, coste real o estimación fechada, acumulado y coste por éxito. Comprobar margen antes y después; 429/autenticación detienen sin integración. Solo J02 recibe secreto gestionado; comandos del agente sin acceso a credencial ni red general. Evaluar alternativas soportadas sin nuevos despachos ni consumo.
 
+### 6.4 Preflight sistémico de la cadena terminal C (propuesta pendiente de integración)
+
+**PT0-C-INTEGRATED-BLOCKER-DIAGNOSIS-001 · revisión independiente del bloqueo W-001/002/003 (2026-12-11):** [Diagnóstico sistémico](work-packages/PT0/PT0-C-INTEGRATED-BLOCKER-DIAGNOSIS-001.md). W-003 [run 48796482215](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48796482215) FAIL `WITNESS_FIXTURE/SUBPROCESS/128` antes de J04. En el log de Actions el checkout real empleó `--depth=1`; `fixtures.py` importa ese checkout shallow mediante `git fetch <local> <SHA>` sin profundidad explícita. Experimento independiente con Git 2.47.3 reprodujo fetch con advertencia de raíz shallow rechazada y checkout `FETCH_HEAD` rc128; `git fetch --depth=1`, `--update-shallow` o fuente completa dieron PASS. **Causa histórica probable de W-003, no demostrada sin stderr del Git hospedado**; posible antecedente W-002. Riesgo transversal a W/J01/J02/C04 y terminal. Exigir **una sola corrección integrada y validación de contrato Git shallow/full**, preflight de fixture antes de npm/Chromium, prueba sintética completa de capas, diagnóstico seguro por subcomando y evidencia FAIL separada de prueba positiva J04, sin relajar aislamiento. **No se autoriza otro despacho, código ni publicación**: 6/10 consumidos, 4 productores reservados; C01–C04 y publicación operativa STOP, R03 pendiente, PT0 abierto, Fase 1 no iniciada.
+
+**Criterio previo a futuro mandato:** una sola propuesta de código validada en repositorios Git shallow y completos, pruebas negativas de identidad y árbol, diagnósticos por subcomando confidenciales, revisión independiente y preflight de fuente/fixture **antes** de instalar npm/Chromium; distinguir artefactos de fallo de evidencias de PASS. Ninguna acción automática, API o nuevo despacho queda autorizada por este texto.
+
 ## 7. Autonomía y límites
 
 | Actuación | Autonomía |
