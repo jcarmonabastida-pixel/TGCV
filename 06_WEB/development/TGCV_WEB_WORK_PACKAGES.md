@@ -12,7 +12,7 @@ Los 41 paquetes originales se complementan con cinco paquetes permanentes de int
 
 ## 2. F0 · Preparación de la plataforma
 
-F0 establece las fuentes, instrucciones, herramientas y controles antes de la implementación. La arquitectura Cloud-first ha superado las pruebas de integración técnica en el candidato actual. Los originales de las suites se recuperaron, contrastaron y quedaron custodiados de forma permanente en TGCV-Evidence; quedan pendientes las dos actuaciones finales de planificación y backup, y la aceptación formal de F0.
+F0 establece las fuentes, instrucciones, herramientas y controles antes de la implementación. La arquitectura Cloud-first ha superado las pruebas de integración técnica en el candidato actual. Los originales de las suites se recuperaron, contrastaron y quedaron custodiados de forma permanente en TGCV-Evidence; las actuaciones finales de planificación y backup están cerradas y F0 ha sido aceptada formalmente.
 
 | Paquete | Resultado |
 |---|---|
@@ -24,7 +24,7 @@ F0 establece las fuentes, instrucciones, herramientas y controles antes de la im
 | PT0.6 | Línea base técnica y visual |
 | PT0.7 | Consolidación documental y aceptación del entorno |
 
-PT0-TRANS-05 ya acredita la validación de navegadores y la [custodia íntegra de los ZIP](work-packages/PT0/PT0-TRANS-05-CUSTODY-RECEIPT.md). El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) reúne la reconciliación documental y registra la observación ARIA, cuya corrección Dirección ha aprobado como requisito obligatorio de PT1.1. El circuito autónomo no bloquea esta puerta. Dirección decide por separado aceptar PT0 y autorizar los primeros paquetes de F1, F3 o F4.
+PT0-TRANS-05 ya acredita la validación de navegadores y la [custodia íntegra de los ZIP](work-packages/PT0/PT0-TRANS-05-CUSTODY-RECEIPT.md). El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) reúne la reconciliación documental y registra la observación ARIA, cuya corrección Dirección ha aprobado como requisito obligatorio de PT1.1. El circuito autónomo no bloquea esta puerta. Dirección ha aceptado PT0 y decidirá por separado autorizar los primeros paquetes de F1, F3 o F4.
 
 ### Actuaciones finales de preparación
 
@@ -172,4 +172,9 @@ El seguimiento del estado actual reside en [Development Progress](TGCV_WEB_DEVEL
 
 ### Cierre PT0-TRANS-07 · 2026-12-11
 
-Dirección acepta y cierra PT0-TRANS-07. LB0 queda custodiada en TGCV-Evidence (commit `3a3286281a489acf4e7f3371562bc1b353ae3cf3`) y descargada localmente por Dirección. Restauración desde custodia PASS reportado por Codex; recepción independiente confirma cuatro archivos y tamaños. [Acta de cierre PT0-TRANS-07](work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md). PT0-TRANS-06 está cerrado; PT0 sigue abierto, pendiente de aceptación global expresa.
+Dirección acepta y cierra PT0-TRANS-07. LB0 queda custodiada en TGCV-Evidence (commit `3a3286281a489acf4e7f3371562bc1b353ae3cf3`) y descargada localmente por Dirección. Restauración desde custodia PASS reportado por Codex; recepción independiente confirma cuatro archivos y tamaños. [Acta de cierre PT0-TRANS-07](work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md). PT0-TRANS-06 está cerrado; PT0 y F0 están cerrados por aceptación global expresa.
+
+
+### Aceptación global · 2026-12-11
+
+PT0 y F0: CERRADOS por Dirección con reservas controladas. [Acta de cierre global](work-packages/PT0/PT0-FINAL-CLOSURE.md). No se autoriza todavía la implementación ni nuevos despachos.
