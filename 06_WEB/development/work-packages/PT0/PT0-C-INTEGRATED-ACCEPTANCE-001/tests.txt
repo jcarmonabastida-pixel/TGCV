@@ -1,0 +1,45 @@
+git version 2.56.1
+Git real reference archive: 3290 files, 211 directories, 8 local PAX path headers, 94507145 payload bytes. Exact tree PASS.
+Workflow, permissions, ordered preflight and differentiated artifacts: PASS
+Gate with synthetic GitHub metadata, real Git/TAR and launcher STOP: PASS
+PT0-J04 phase=LAUNCH_APPARMOR error=REJECTED rc=NA; success stdout empty; admission digest matched.
+test_admission_bound_to_context_instead_of_format_only (test_acceptance_closure.AcceptanceClosureTests.test_admission_bound_to_context_instead_of_format_only) ... ok
+test_all_archive_limits_are_effective (test_acceptance_closure.AcceptanceClosureTests.test_all_archive_limits_are_effective) ... ok
+test_invalid_admission_cannot_launch_child_or_emit_stop (test_acceptance_closure.AcceptanceClosureTests.test_invalid_admission_cannot_launch_child_or_emit_stop) ... ok
+test_real_git_tree_and_worker_materialization_without_git_filters (test_acceptance_closure.AcceptanceClosureTests.test_real_git_tree_and_worker_materialization_without_git_filters) ... ok
+test_rejects_paths_links_special_entries_and_malformed_tar (test_acceptance_closure.AcceptanceClosureTests.test_rejects_paths_links_special_entries_and_malformed_tar) ... ok
+test_j02_rejects_mismatched_shallow_base_before_inference (test_integrated_preflight.IntegratedPreflight.test_j02_rejects_mismatched_shallow_base_before_inference) ... ok
+test_malformed_tar_is_sanitized_even_with_matching_digest (test_integrated_preflight.IntegratedPreflight.test_malformed_tar_is_sanitized_even_with_matching_digest) ... ok
+test_old_fetch_can_succeed_without_fetch_head_and_fix_preserves_all_fixtures (test_integrated_preflight.IntegratedPreflight.test_old_fetch_can_succeed_without_fetch_head_and_fix_preserves_all_fixtures) ... ok
+test_producer_detect_and_c04_negative_in_a_shallow_checkout (test_integrated_preflight.IntegratedPreflight.test_producer_detect_and_c04_negative_in_a_shallow_checkout) ... ok
+test_stop_record_is_sanitized_and_separate_from_success (test_integrated_preflight.IntegratedPreflight.test_stop_record_is_sanitized_and_separate_from_success) ... ok
+test_witness_preflight_checks_tree_and_finish_rejects_tampered_state (test_integrated_preflight.IntegratedPreflight.test_witness_preflight_checks_tree_and_finish_rejects_tampered_state) ... ok
+test_wrong_head_and_missing_fetch_head_stop_in_distinct_phases (test_integrated_preflight.IntegratedPreflight.test_wrong_head_and_missing_fetch_head_stop_in_distinct_phases) ... ok
+test_allowlisted_child_failure_does_not_relay_stderr (test_w003.WitnessTests.test_allowlisted_child_failure_does_not_relay_stderr) ... ok
+test_exact_git_archive_delivery_without_executing_payload (test_w003.WitnessTests.test_exact_git_archive_delivery_without_executing_payload) ... ok
+test_proof_requires_positive_chromium_and_isolation_evidence (test_w003.WitnessTests.test_proof_requires_positive_chromium_and_isolation_evidence) ... ok
+test_supervisor_reports_launcher_or_trusted_child_phase (test_w003.WitnessTests.test_supervisor_reports_launcher_or_trusted_child_phase) ... ok
+test_j04_launcher_requires_namespaces_and_read_only_inputs (test_correction.CorrectionTests.test_j04_launcher_requires_namespaces_and_read_only_inputs) ... ok
+test_signed_receipt_and_tampered_financial_fields (test_correction.CorrectionTests.test_signed_receipt_and_tampered_financial_fields) ... ok
+test_terminal_identity_and_stale_artifact (test_correction.CorrectionTests.test_terminal_identity_and_stale_artifact) ... ok
+test_exact_usd_and_invalid_amounts (test_trust_closure.TrustClosureTests.test_exact_usd_and_invalid_amounts) ... ok
+test_handoff_clears_credentials_and_checks_deadline_and_tree (test_trust_closure.TrustClosureTests.test_handoff_clears_credentials_and_checks_deadline_and_tree) ... ok
+test_issue_signed_admission_and_refuse_overwrite_or_wrong_anchor (test_trust_closure.TrustClosureTests.test_issue_signed_admission_and_refuse_overwrite_or_wrong_anchor) ... ok
+test_reviewed_receipt_is_canonical_and_digest_bound (test_trust_closure.TrustClosureTests.test_reviewed_receipt_is_canonical_and_digest_bound) ... ok
+test_J04_rejects_non_loopback_network (test_operational.OperationalTests.test_J04_rejects_non_loopback_network) ... ok
+test_budget_reserve_and_usage_fail_closed (test_operational.OperationalTests.test_budget_reserve_and_usage_fail_closed) ... ok
+test_production_destination_and_429_with_transport_stub (test_operational.OperationalTests.test_production_destination_and_429_with_transport_stub) ... PT0 mediator refused (upstream-auth-or-rate-limit)
+{"usage": {"requests": 1, "input_tokens": 0, "output_tokens": 0, "cached_input_tokens": 0, "reasoning_output_tokens": 0, "reserved_micro_usd": 103810, "estimated_micro_usd": 0}, "complete": false, "stop": "upstream-auth-or-rate-limit"}
+PT0 mediator refused (session-closed)
+{"usage": {"requests": 1, "input_tokens": 0, "output_tokens": 0, "cached_input_tokens": 0, "reasoning_output_tokens": 0, "reserved_micro_usd": 103810, "estimated_micro_usd": 0}, "complete": false, "stop": "session-closed"}
+ok
+test_request_pins_model_and_excludes_native_tools (test_operational.OperationalTests.test_request_pins_model_and_excludes_native_tools) ... ok
+test_terminal_to_exact_tree_and_controlled_negative (test_operational.OperationalTests.test_terminal_to_exact_tree_and_controlled_negative) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 31.676s
+
+OK
+Chromium renderer filter evidence: 4/4 PASS
+Index reconstruction and inventory comparison: PASS
+Cloud UID-map probe: unshare: cannot open /proc/self/uid_map: Read-only file system

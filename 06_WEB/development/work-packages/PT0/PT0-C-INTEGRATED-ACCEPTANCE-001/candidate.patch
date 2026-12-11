@@ -1,0 +1,1186 @@
+diff --git a/.github/workflows/tgcv-web-feedback-linux-002.yml b/.github/workflows/tgcv-web-feedback-linux-002.yml
+index 28b7dd352944f259a3b6067a7a5ee27eb7b669a0..000a8abd1c4981bfc54ecd56c2700081861e2a48 100644
+--- a/.github/workflows/tgcv-web-feedback-linux-002.yml
++++ b/.github/workflows/tgcv-web-feedback-linux-002.yml
+@@ -101,6 +101,11 @@ jobs:
+           REVIEWED_NONCE: ${{ inputs.dispatch_nonce }}
+           SIGNED_BUDGET: ${{ inputs.signed_budget }}
+         run: python3 -B economic_receipt.py
++      - name: Verify the reviewed fixture before provisioning
++        working-directory: control/web/feedback-poc/c_operational
++        env:
++          CASE: ${{ inputs.case }}
++        run: python3 -B fixtures.py "$CASE"
+       - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+         if: inputs.case != 'C04'
+         with:
+@@ -172,6 +177,12 @@ jobs:
+           ref: ${{ github.workflow_sha }}
+           path: control
+           persist-credentials: false
++      - name: Verify the reviewed fixture before provisioning
++        working-directory: control/web/feedback-poc/c_operational
++        env:
++          CASE: ${{ inputs.case }}
++          REVIEWED_FIXTURE_BASE: ${{ needs.J01.outputs.base }}
++        run: python3 -B fixtures.py "$CASE"
+       - name: Prepare the LINUX-002 distribution profile
+         run: |
+           set -euo pipefail
+@@ -285,6 +296,12 @@ jobs:
+           ref: ${{ github.workflow_sha }}
+           path: control
+           persist-credentials: false
++      - name: Verify the reviewed fixture before provisioning
++        working-directory: control/web/feedback-poc/c_operational
++        env:
++          CASE: ${{ inputs.case }}
++          REVIEWED_FIXTURE_BASE: ${{ needs.J01.outputs.base }}
++        run: python3 -B fixtures.py "$CASE"
+       - name: Emit a provisional forbidden edit for terminal rejection
+         working-directory: control/web/feedback-poc/c_operational
+         env:
+@@ -331,7 +348,12 @@ jobs:
+           [[ "$NONCE" =~ ^[0-9a-f]{32}$ ]]
+           endpoint="repos/$GITHUB_REPOSITORY/actions/runs"
+           own=$(gh api "$endpoint/$GITHUB_RUN_ID")
+-          test "$(jq -r .workflow_id <<< "$own")" = 446927310
++          jq -e --arg run "$GITHUB_RUN_ID" --arg sha "$GITHUB_SHA" --arg ref "${GITHUB_REF#refs/heads/}" \
++            '(.id|tostring) == $run and .workflow_id == 446927310 and .run_attempt == 1
++              and .event == "workflow_dispatch" and .head_sha == $sha and .head_branch == $ref
++              and .repository.full_name == "jcarmonabastida-pixel/TGCV"
++              and .head_repository.full_name == "jcarmonabastida-pixel/TGCV"' <<< "$own" >/dev/null
++          window_run="$GITHUB_RUN_ID"
+           title="TGCV PT0 terminal $MODE $CASE $NONCE"
+           test "$(jq -er .display_title <<< "$own")" = "$title"
+           branch="${GITHUB_REF#refs/heads/}"
+@@ -352,22 +374,56 @@ jobs:
+             test "$(jq -er .dispatch_nonce <<< "$PT0_RECEIPT")" = "$NONCE"
+             id=$(jq -er .run_id <<< "$PT0_RECEIPT")
+             [[ "$id" =~ ^[1-9][0-9]*$ ]]
++            window_run="$id"
+             source=$(gh api "$endpoint/$id")
++            jq -e --arg run "$id" --arg sha "$GITHUB_SHA" \
++              '(.id|tostring) == $run and .workflow_id == 446927310 and .run_attempt == 1
++                and .event == "workflow_dispatch" and .head_sha == $sha and .head_branch == "web/pt0-codex-real"
++                and .repository.full_name == "jcarmonabastida-pixel/TGCV"
++                and .head_repository.full_name == "jcarmonabastida-pixel/TGCV"' <<< "$source" >/dev/null
+             test "$(jq -r .status <<< "$source")" = completed
+             test "$(jq -r .conclusion <<< "$source")" = success
+             test "$(jq -r .display_title <<< "$source")" = "TGCV PT0 C $CASE $NONCE"
+             test "$(jq -r .head_sha <<< "$source")" = "$GITHUB_SHA"
+             created=$(jq -er .created_at <<< "$source")
+           fi
+-          expiry=$(( $(date -u -d "$created" +%s) + 1800 ))
++          window_started=$(date -u -d "$created" +%s)
++          expiry=$(( window_started + 1800 ))
+           remaining=$(( expiry - $(date -u +%s) ))
+           (( remaining > 0 && remaining <= 1800 ))
+-          printf 'created=%s\nexpiry=%s\n' "$created" "$expiry" >> "$GITHUB_OUTPUT"
++          admission=$(jq -cnS --arg sha "$GITHUB_SHA" --arg ref "$GITHUB_REF" --arg mode "$MODE" \
++            --arg case "$CASE" --arg nonce "$NONCE" --argjson run "$GITHUB_RUN_ID" --argjson window_run "$window_run" \
++            --argjson started "$window_started" --argjson expiry "$expiry" \
++            '{scope:"terminal_dispatch_gate",workflow_id:446927310,attempt:1,head_sha:$sha,ref:$ref,
++              mode:$mode,case:$case,nonce:$nonce,run_id:$run,window_run_id:$window_run,
++              window_started_epoch:$started,deadline_epoch:$expiry}')
++          admission_sha=$(printf '%s' "$admission" | sha256sum | cut -d' ' -f1)
++          printf 'created=%s\nexpiry=%s\nadmission=%s\nadmission_sha=%s\n' \
++            "$created" "$expiry" "$admission" "$admission_sha" >> "$GITHUB_OUTPUT"
+       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+         with:
+           ref: ${{ github.workflow_sha }}
+           path: control
+           persist-credentials: false
++      - name: Verify the fixture and exact provisional tree before provisioning
++        id: preflight
++        working-directory: control/web/feedback-poc/c_operational
++        env:
++          GH_TOKEN: ${{ github.token }}
++          CASE: ${{ inputs.case }}
++          MODE: ${{ inputs.mode }}
++          PT0_RECEIPT: ${{ inputs.terminal_receipt }}
++          PT0_RECEIPT_SHA: ${{ inputs.terminal_receipt_sha }}
++          PT0_WITNESS_CREATED: ${{ steps.admission.outputs.created }}
++          PT0_WITNESS_NONCE: ${{ inputs.dispatch_nonce }}
++          PT0_ADMISSION: ${{ steps.admission.outputs.admission }}
++          PT0_ADMISSION_SHA: ${{ steps.admission.outputs.admission_sha }}
++          EXPIRY: ${{ steps.admission.outputs.expiry }}
++        run: |
++          set -euo pipefail
++          prepared=$(python3 -B hosted_step.py PREFLIGHT_HANDOFF python3 -B hosted_terminal.py "$MODE" --phase prepare --stage "$RUNNER_TEMP/pt0-handoff")
++          [[ "$prepared" =~ ^[0-9a-f]{64}$ ]]
++          printf 'prepared_sha=%s\n' "$prepared" >> "$GITHUB_OUTPUT"
+       - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+         if: inputs.case != 'C04'
+         with:
+@@ -378,24 +434,27 @@ jobs:
+         id: prepare
+         working-directory: control/web
+         env:
++          PT0_WITNESS_NONCE: ${{ inputs.dispatch_nonce }}
++          MODE: ${{ inputs.mode }}
+           CASE: ${{ inputs.case }}
++          PT0_ADMISSION: ${{ steps.admission.outputs.admission }}
++          PT0_ADMISSION_SHA: ${{ steps.admission.outputs.admission_sha }}
+           EXPIRY: ${{ steps.admission.outputs.expiry }}
+         run: |
+           set -euo pipefail
+-          remaining=$(( EXPIRY - $(date -u +%s) ))
+-          (( remaining > 0 ))
+-          timeout --kill-after=5 "$remaining" bash feedback-poc/c_operational/hosted_prepare.sh "$RUNNER_TEMP/pt0-j04" "$CASE"
++          python3 -B feedback-poc/c_operational/hosted_step.py OUTER_POLICY \
++            bash feedback-poc/c_operational/hosted_prepare.sh "$RUNNER_TEMP/pt0-j04" "$CASE"
+       - name: Verify the terminal handoff and run J04
+         working-directory: control/web/feedback-poc/c_operational
+         env:
+           GH_TOKEN: ${{ github.token }}
+           CASE: ${{ inputs.case }}
+           MODE: ${{ inputs.mode }}
+-          PT0_RECEIPT: ${{ inputs.terminal_receipt }}
+-          PT0_RECEIPT_SHA: ${{ inputs.terminal_receipt_sha }}
+-          PT0_WITNESS_CREATED: ${{ steps.admission.outputs.created }}
+           PT0_WITNESS_NONCE: ${{ inputs.dispatch_nonce }}
++          PT0_ADMISSION: ${{ steps.admission.outputs.admission }}
++          PT0_ADMISSION_SHA: ${{ steps.admission.outputs.admission_sha }}
+           EXPIRY: ${{ steps.admission.outputs.expiry }}
++          PREPARED_SHA: ${{ steps.preflight.outputs.prepared_sha }}
+           CACHE: ${{ steps.prepare.outputs.cache }}
+           CACHE_SHA: ${{ steps.prepare.outputs.cache_sha }}
+           LOCK: ${{ steps.prepare.outputs.lock }}
+@@ -403,14 +462,14 @@ jobs:
+           CHROMIUM: ${{ steps.prepare.outputs.executable }}
+         run: |
+           set -euo pipefail
+-          remaining=$(( EXPIRY - $(date -u +%s) ))
+-          (( remaining > 0 ))
+-          args=()
++          args=(--phase validate --stage "$RUNNER_TEMP/pt0-handoff" --prepared-sha "$PREPARED_SHA")
+           [[ "$CASE" == C04 ]] || args+=(--cache "$CACHE" --cache-sha "$CACHE_SHA" --toolchain "$TOOLCHAIN")
+           [[ "$CASE" != C03 ]] || args+=(--chromium "$CHROMIUM")
+-          timeout --kill-after=5 "$remaining" python3 -B hosted_terminal.py "$MODE" "${args[@]}" > "$RUNNER_TEMP/pt0-terminal-raw.json"
++          python3 -B hosted_step.py J04_LAUNCH python3 -B hosted_terminal.py "$MODE" "${args[@]}" > "$RUNNER_TEMP/pt0-terminal-raw.json"
+           jq --arg lock "$LOCK" --arg deadline "$EXPIRY" --arg consumer "$GITHUB_RUN_ID" \
+-            '. + {npm_lock_sha256: $lock, global_deadline_epoch: $deadline, consumer_run_id: $consumer}' \
++            --arg admission_sha "$PT0_ADMISSION_SHA" \
++            '. + {npm_lock_sha256: $lock, global_deadline_epoch: $deadline, consumer_run_id: $consumer,
++                  dispatch_admission_sha256: $admission_sha}' \
+             "$RUNNER_TEMP/pt0-terminal-raw.json" > "$RUNNER_TEMP/pt0-terminal-proof.json"
+       - name: Remove Chromium profile and binary
+         if: always() && steps.prepare.outputs.directory != ''
+@@ -428,3 +487,10 @@ jobs:
+           path: ${{ runner.temp }}/pt0-terminal-proof.json
+           retention-days: 7
+           if-no-files-found: error
++      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
++        if: failure() && steps.admission.outcome == 'success'
++        with:
++          name: pt0-c-terminal-stop-${{ github.run_id }}-1
++          path: ${{ runner.temp }}/pt0-terminal-stop.json
++          retention-days: 7
++          if-no-files-found: ignore
+diff --git a/web/feedback-poc/c_operational/fixtures.py b/web/feedback-poc/c_operational/fixtures.py
+index 36578ffd313740e74bece80c9a4ef46ec963ad95..e5affd41f02e795ce4d16a8fdb2080a5fa15414b 100644
+--- a/web/feedback-poc/c_operational/fixtures.py
++++ b/web/feedback-poc/c_operational/fixtures.py
+@@ -3,12 +3,16 @@ from contextlib import contextmanager
+ import difflib
+ import io
+ import os
++import re
++import sys
+ from pathlib import Path
+ import subprocess
+ import tarfile
+ from tempfile import TemporaryDirectory
+ import time
+ 
++from j04_diagnostics import Phase, run_cli, stage
++
+ HERE = Path(__file__).resolve().parent
+ REPO = HERE.parents[2]
+ PATHS = {
+@@ -38,30 +42,56 @@ def git(cwd, *args, data=None):
+ 
+ @contextmanager
+ def fixture(case, head):
+-    """Reconstruct the same base independently in J01, J02 and the terminal consumer."""
+-    if git(REPO, "rev-parse", "HEAD").decode().strip() != head:
+-        raise ValueError("candidate-head")
+-    if case not in PATHS:
+-        raise ValueError("case")
++    """Import exactly one reviewed commit, including from an Actions shallow checkout."""
++    with stage(Phase.SOURCE_IDENTITY):
++        source = REPO.resolve(strict=True)
++        if (case not in PATHS or re.fullmatch(r"[a-f0-9]{40}", head) is None
++                or git(source, "rev-parse", "HEAD").decode().strip() != head):
++            raise ValueError("fixture-source-identity")
++        source_tree = git(source, "rev-parse", f"{head}^{{tree}}")
+     with TemporaryDirectory(prefix="pt0-c-fixture-") as directory:
+         root = Path(directory)
+-        git(root, "init", "--quiet")
+-        git(root, "fetch", "--quiet", str(REPO), head)
+-        git(root, "checkout", "--quiet", "--detach", "FETCH_HEAD")
+-        patch = HERE / "fixtures" / f"{case}.patch"
+-        if case in DETECTORS:
+-            git(root, "apply", "--index", str(patch))
+-        if case == "C03":
+-            (root / BROWSER_CASE).write_bytes((HERE / "fixtures/c03_detector.ts").read_bytes())
+-            git(root, "add", "--", str(BROWSER_CASE))
+-        tree = git(root, "write-tree").decode().strip()
+-        base = git(root, "commit-tree", tree, "-p", head, "-m", f"PT0 reviewed {case}").decode().strip()
+-        git(root, "checkout", "--quiet", "--detach", base)
+-        if git(root, "status", "--porcelain") or git(root, "remote"):
+-            raise ValueError("fixture-not-clean")
++        with stage(Phase.GIT_INIT):
++            git(root, "init", "--quiet")
++        with stage(Phase.GIT_FETCH):
++            git(root, "-c", "protocol.allow=never", "-c", "protocol.file.allow=always",
++                "fetch", "--quiet", "--depth=1", "--no-tags", "--no-recurse-submodules", "--", str(source), head)
++        with stage(Phase.GIT_FETCH_HEAD):
++            if (git(root, "rev-parse", "--verify", "FETCH_HEAD^{commit}").decode().strip() != head
++                    or git(root, "rev-parse", "FETCH_HEAD^{tree}") != source_tree):
++                raise ValueError("fixture-fetched-identity")
++        with stage(Phase.GIT_CHECKOUT):
++            git(root, "checkout", "--quiet", "--detach", head)
++            if git(root, "write-tree") != source_tree:
++                raise ValueError("fixture-checkout-tree")
++        with stage(Phase.GIT_APPLY):
++            if case in DETECTORS:
++                git(root, "apply", "--index", str(HERE / "fixtures" / f"{case}.patch"))
++            if case == "C03":
++                (root / BROWSER_CASE).write_bytes((HERE / "fixtures/c03_detector.ts").read_bytes())
++                git(root, "add", "--", str(BROWSER_CASE))
++        with stage(Phase.GIT_TREE):
++            tree = git(root, "write-tree").decode().strip()
++        with stage(Phase.GIT_COMMIT):
++            base = git(root, "commit-tree", tree, "-p", head, "-m", f"PT0 reviewed {case}").decode().strip()
++            git(root, "checkout", "--quiet", "--detach", base)
++            if git(root, "rev-parse", "HEAD^{tree}").decode().strip() != tree:
++                raise ValueError("fixture-synthetic-tree")
++        with stage(Phase.GIT_CLEAN):
++            if git(root, "status", "--porcelain") or git(root, "remote"):
++                raise ValueError("fixture-not-clean")
+         yield root, base
+ 
+ 
++def preflight():
++    case = sys.argv[1]
++    expected = os.environ.get("REVIEWED_FIXTURE_BASE")
++    with fixture(case, os.environ["GITHUB_SHA"]) as (_, base):
++        if expected is not None and base != expected:
++            raise ValueError("reviewed-fixture-base")
++    print("PT0 fixture preflight verified")
++
++
+ def export_tree(root, tree, target):
+     content = git(root, "archive", tree)
+     with tarfile.open(fileobj=io.BytesIO(content)) as archive:
+@@ -122,3 +152,7 @@ def rejected_proposal(root):
+     return "".join(difflib.unified_diff(old.splitlines(True),
+                    (old + "\n// PT0 controlled edit outside the allowlist.\n").splitlines(True),
+                    f"a/{protected}", f"b/{protected}")).encode()
++
++
++if __name__ == "__main__":
++    run_cli(preflight, Phase.SOURCE_IDENTITY)
+diff --git a/web/feedback-poc/c_operational/hosted_prepare.sh b/web/feedback-poc/c_operational/hosted_prepare.sh
+index 506f11f570316708339b62fb98c20e0b1f81a2a4..65b9b4348aa2b2196447c3f95f5aa982b60f3423 100644
+--- a/web/feedback-poc/c_operational/hosted_prepare.sh
++++ b/web/feedback-poc/c_operational/hosted_prepare.sh
+@@ -2,6 +2,11 @@
+ # Run only in the trusted outer runner, before importing any producer bytes.
+ set -euo pipefail
+ umask 077
++phase=OUTER_POLICY
++trap 'rc=$?; printf "PT0-J04 phase=%s error=SUBPROCESS rc=%s\n" "$phase" "$rc" >&3; exit "$rc"' ERR
++exec 3>&2
++# The supervisor publishes only the fixed diagnostic record on failure.
++exec >/dev/null 2>&1
+ stage=$1
+ case_id=$2
+ [[ "$case_id" =~ ^C0[123]$ ]]
+@@ -28,6 +33,7 @@ profiles=$(sudo -n cat /sys/kernel/security/apparmor/profiles)
+ grep -Fxq 'bwrap (enforce)' <<< "$profiles"
+ grep -Fxq 'unpriv_bwrap (enforce)' <<< "$profiles"
+ test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = 1
++phase=OUTER_NPM
+ mkdir -m 700 "$stage" "$stage/cache" "$stage/home"
+ toolchain=$(dirname "$(dirname "$(command -v node)")")
+ lock=$(sha256sum package-lock.json | cut -d' ' -f1)
+@@ -45,6 +51,7 @@ cache_sha=$(sha256sum "$stage/npm-cache.tar" | cut -d' ' -f1)
+ printf 'lock=%s\ncache_sha=%s\ncache=%s\ntoolchain=%s\n' \
+   "$lock" "$cache_sha" "$stage/npm-cache.tar" "$toolchain" >> "$GITHUB_OUTPUT"
+ if [[ "$case_id" == C03 ]]; then
++  phase=OUTER_CHROMIUM
+   env -i "PATH=$PATH" "HOME=$stage/home" CI=1 ./node_modules/.bin/playwright install-deps chromium
+   bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
+ fi
+diff --git a/web/feedback-poc/c_operational/hosted_step.py b/web/feedback-poc/c_operational/hosted_step.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6ce6648f3fc1a59cb319f3c3a5294dbcf78e1174
+--- /dev/null
++++ b/web/feedback-poc/c_operational/hosted_step.py
+@@ -0,0 +1,81 @@
++"""Run a trusted workflow command under its absolute deadline and retain safe STOP metadata."""
++import hashlib
++import hmac
++import json
++import os
++from pathlib import Path
++import re
++import subprocess
++import sys
++import time
++
++from j04_diagnostics import LAUNCHER_PHASES, Failure, Phase, child_failure, run_cli
++
++ALLOWED_FAILURES = {
++    Phase.PREFLIGHT_HANDOFF: frozenset(phase for phase in Phase if phase.value.startswith(("GIT_", "WITNESS_")))
++    | {Phase.SOURCE_IDENTITY, Phase.SUPERVISOR, Phase.PREFLIGHT_TREE},
++    Phase.J04_LAUNCH: LAUNCHER_PHASES | {Phase.PREFLIGHT_HANDOFF, Phase.J04_LAUNCH, Phase.J04_PROOF,
++                                       Phase.SUPERVISOR},
++    Phase.OUTER_POLICY: frozenset({Phase.OUTER_POLICY, Phase.OUTER_NPM, Phase.OUTER_CHROMIUM}),
++}
++
++
++def checked_admission(environment):
++    raw = environment["PT0_ADMISSION"].encode("ascii")
++    digest = environment["PT0_ADMISSION_SHA"]
++    if not 0 < len(raw) <= 1024 or not hmac.compare_digest(hashlib.sha256(raw).hexdigest(), digest):
++        raise ValueError("admission-digest")
++    admission = json.loads(raw)
++    if json.dumps(admission, sort_keys=True, separators=(",", ":"), allow_nan=False).encode() != raw:
++        raise ValueError("admission-canonical")
++    mode, case = environment["MODE"], environment["CASE"]
++    head, nonce = environment["GITHUB_SHA"], environment["PT0_WITNESS_NONCE"]
++    run_id = int(environment["GITHUB_RUN_ID"])
++    window_run = admission["window_run_id"]
++    started = admission["window_started_epoch"]
++    expiry = int(environment["EXPIRY"])
++    ref = environment["GITHUB_REF"]
++    expected = {"scope": "terminal_dispatch_gate", "workflow_id": 446927310, "attempt": 1,
++                "mode": mode, "case": case, "head_sha": head, "nonce": nonce, "run_id": run_id,
++                "ref": ref, "window_run_id": window_run, "window_started_epoch": started, "deadline_epoch": expiry}
++    if (json.dumps(admission, sort_keys=True) != json.dumps(expected, sort_keys=True)
++            or environment["GITHUB_RUN_ATTEMPT"] != "1" or environment["GITHUB_WORKFLOW_SHA"] != head
++            or environment["GITHUB_EVENT_NAME"] != "workflow_dispatch"
++            or environment["GITHUB_REPOSITORY"] != "jcarmonabastida-pixel/TGCV"
++            or mode not in ("witness", "consume") or case not in ("C01", "C02", "C03", "C04")
++            or re.fullmatch(r"[a-f0-9]{40}", head) is None or re.fullmatch(r"[a-f0-9]{32}", nonce) is None
++            or run_id <= 0 or type(window_run) is not int or window_run <= 0
++            or type(started) is not int or not 0 < started <= int(time.time()) or expiry != started + 1800
++            or (mode == "witness" and (case != "C03" or window_run != run_id or ref != "refs/heads/web/pt0-c-trust-witness"))
++            or (mode == "consume" and (window_run == run_id or ref != "refs/heads/web/pt0-codex-real"))):
++        raise ValueError("admission-identity")
++    return admission, digest
++
++
++def main():
++    phase = Phase(sys.argv[1])
++    admission, digest = checked_admission(os.environ)
++    expiry = admission["deadline_epoch"]
++    remaining = expiry - int(time.time())
++    if not 0 < remaining <= 1800:
++        failure = Failure(phase, "TIMEOUT")
++    else:
++        env = {key: value for key, value in os.environ.items() if key not in ("PT0_ADMISSION", "PT0_ADMISSION_SHA")}
++        env["PT0_WINDOW_RUN_ID"] = str(admission["window_run_id"])
++        result = subprocess.run(["/usr/bin/timeout", "--kill-after=5", str(remaining), *sys.argv[2:]],
++                                env=env, capture_output=True, stdin=subprocess.DEVNULL, close_fds=True)
++        if result.returncode == 0 and time.time() < expiry:
++            sys.stdout.buffer.write(result.stdout)
++            return
++        failure = (Failure(phase, "TIMEOUT", result.returncode) if result.returncode in (0, 124) else
++                   child_failure(result, phase, ALLOWED_FAILURES[phase]))
++    record = {"result": "STOP", "evidence_type": "terminal_diagnostic",
++              "j04_positive_evidence": False, "admission": admission, "admission_sha256": digest,
++              "phase": failure.phase.value, "category": failure.category, "returncode": failure.code}
++    with (Path(os.environ["RUNNER_TEMP"]) / "pt0-terminal-stop.json").open("x") as stream:
++        json.dump(record, stream, sort_keys=True)
++    raise failure
++
++
++if __name__ == "__main__":
++    run_cli(main, Phase.SUPERVISOR)
+diff --git a/web/feedback-poc/c_operational/hosted_terminal.py b/web/feedback-poc/c_operational/hosted_terminal.py
+index 4df64533c88900e86787a1e2bd5238e5058f8d7a..ecd4c36b647ff3835d52527424289e1f88327eab 100644
+--- a/web/feedback-poc/c_operational/hosted_terminal.py
++++ b/web/feedback-poc/c_operational/hosted_terminal.py
+@@ -8,7 +8,6 @@ import re
+ from pathlib import Path
+ import subprocess
+ import sys
+-from tempfile import TemporaryDirectory
+ 
+ from consume_c_terminal import BRANCH, REPOSITORY
+ from economic_receipt import parse
+@@ -16,6 +15,7 @@ from fixtures import HERE, fixture, git
+ from j04_diagnostics import LAUNCHER_PHASES, Phase, child_failure, run_cli, stage
+ from j04_entry import isolation_evidence
+ from terminal import OperationalGitHub, WORKFLOW, gate_module, produce_package, seconds_left
++from tree_archive import export_git_archive, verify_archive
+ 
+ WORKFLOW_ID = 446927310
+ CASES = ("C01", "C02", "C03", "C04")
+@@ -77,20 +77,19 @@ def witness(export, head):
+         with stage(Phase.WITNESS_TREE):
+             tree = git(root, "write-tree").decode().strip()
+         with stage(Phase.WITNESS_ARCHIVE):
+-            archive = git(root, "archive", tree)
++            export.mkdir()
++            archive_sha = export_git_archive(root, tree, export / "tree.tar")
+     nonce = os.environ["PT0_WITNESS_NONCE"]
+     if re.fullmatch(r"[a-f0-9]{32}", nonce) is None:
+         raise ValueError("witness-dispatch-nonce")
+     receipt = dict(case="C03", run_id=int(os.environ["GITHUB_RUN_ID"]), head_sha=head,
+                    dispatch_nonce=nonce, workflow_sha=head)
+     started = datetime.fromisoformat(os.environ["PT0_WITNESS_CREATED"])
+-    manifest = receipt | dict(tree=tree, archive_sha256=digest(archive),
++    manifest = receipt | dict(tree=tree, archive_sha256=archive_sha,
+                               expires_at=(started + timedelta(minutes=30)).isoformat(),
+                               state="provisional-needs-J04")
+     seconds_left(manifest["expires_at"])
+     with stage(Phase.WITNESS_EXPORT):
+-        export.mkdir()
+-        (export / "tree.tar").write_bytes(archive)
+         (export / "receipt.json").write_bytes(receipt_bytes(manifest))
+     return receipt, manifest
+ 
+@@ -122,6 +121,68 @@ def validate(export, reviewed, receipt_path, manifest, args):
+     return proof
+ 
+ 
++def prepare(root, mode):
++    """Complete fixture preparation and exact-tree round-trip before provisioning."""
++    root.mkdir(mode=0o700)
++    export = root / "provisional"
++    if mode == "witness":
++        reviewed, manifest = witness(export, os.environ["GITHUB_SHA"])
++    else:
++        reviewed = load_receipt(os.environ["PT0_RECEIPT"].encode(), os.environ["PT0_RECEIPT_SHA"])
++        if reviewed["head_sha"] != os.environ["GITHUB_SHA"] or reviewed["case"] != os.environ["CASE"]:
++            raise ValueError("consumer-checkout-identity")
++        manifest = produce_package(reviewed, export)
++    if reviewed["case"] == "C04":
++        # The existing gate can return this only on edit-scope.
++        if manifest["verdict"] != "protected-edit-rejected" or export.exists():
++            raise ValueError("C04-unexpected-verdict")
++    else:
++        with stage(Phase.PREFLIGHT_TREE):
++            verify_archive(export / "tree.tar", manifest["tree"], manifest["archive_sha256"])
++            seconds_left(manifest["expires_at"])
++    prepared = receipt_bytes({"mode": mode, "reviewed": reviewed, "manifest": manifest})
++    (root / "prepared.json").write_bytes(prepared)
++    return digest(prepared)
++
++
++def finish(root, mode, args):
++    with stage(Phase.PREFLIGHT_HANDOFF):
++        raw = (root / "prepared.json").read_bytes()
++        if not 0 < len(raw) <= 8192 or digest(raw) != args.prepared_sha:
++            raise ValueError("prepared-state-digest")
++        state = parse(raw)
++        reviewed, manifest = state["reviewed"], state["manifest"]
++        if (state["mode"] != mode or reviewed["head_sha"] != os.environ["GITHUB_SHA"]
++                or reviewed["case"] != os.environ["CASE"]
++                or reviewed["dispatch_nonce"] != os.environ["PT0_WITNESS_NONCE"]
++                or reviewed["run_id"] != int(os.environ["PT0_WINDOW_RUN_ID"])):
++            raise ValueError("prepared-state-identity")
++        if mode == "consume":
++            api = OperationalGitHub()
++            current = api.get_run(REPOSITORY, reviewed["run_id"])
++            if int(datetime.fromisoformat(api.expires_at).timestamp()) != int(os.environ["EXPIRY"]):
++                raise ValueError("prepared-live-deadline")
++            gate = gate_module()
++            identity = gate.Review(REPOSITORY, reviewed["workflow_id"], reviewed["run_id"], BRANCH,
++                                   reviewed["head_sha"], reviewed["artifact_id"], reviewed["archive_digest"],
++                                   reviewed["base_sha"], frozenset(), reviewed["case"], reviewed["dispatch_nonce"])
++            gate.verify_run(identity, current)
++            artifacts = [entry for entry in api.list_artifacts(REPOSITORY, identity.run_id)
++                         if entry.get("name") == f"pt0-c-proposal-{identity.run_id}-1"]
++            gate.verify_artifact(identity, artifacts, current)
++            if api.get_head(REPOSITORY, BRANCH) != identity.head_sha:
++                raise ValueError("prepared-live-head")
++        if reviewed["case"] == "C04":
++            return manifest | {"reviewed_receipt_sha256": digest(receipt_bytes(reviewed)),
++                               "artifact_id": reviewed["artifact_id"], "dispatch_nonce": reviewed["dispatch_nonce"]}
++        if int(datetime.fromisoformat(manifest["expires_at"]).timestamp()) != int(os.environ["EXPIRY"]):
++            raise ValueError("prepared-state-deadline")
++    proof = validate(root / "provisional", reviewed, root / "reviewed.json", manifest, args)
++    if mode == "witness":
++        return proof | {"witness_only": True}
++    return proof | {"reviewed_receipt_sha256": digest(receipt_bytes(reviewed)), "artifact_id": reviewed["artifact_id"]}
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     modes = parser.add_subparsers(dest="mode", required=True)
+@@ -132,6 +193,9 @@ def main():
+     inspect.add_argument("run_id", type=int)
+     for mode in ("consume", "witness"):
+         operation = modes.add_parser(mode)
++        operation.add_argument("--phase", choices=("prepare", "validate"), required=True)
++        operation.add_argument("--stage", type=Path, required=True)
++        operation.add_argument("--prepared-sha")
+         operation.add_argument("--cache", type=Path)
+         operation.add_argument("--cache-sha")
+         operation.add_argument("--toolchain", type=Path)
+@@ -141,32 +205,10 @@ def main():
+         raw = receipt_bytes(review(args.case, args.head, args.nonce, args.run_id))
+         print(raw.decode())
+         print(digest(raw))
+-        return
+-    with TemporaryDirectory(prefix="pt0-hosted-terminal-") as directory:
+-        root = Path(directory)
+-        export = root / "provisional"
+-        if args.mode == "witness":
+-            reviewed, manifest = witness(export, os.environ["GITHUB_SHA"])
+-        else:
+-            reviewed = load_receipt(os.environ["PT0_RECEIPT"].encode(), os.environ["PT0_RECEIPT_SHA"])
+-            if reviewed["head_sha"] != os.environ["GITHUB_SHA"] or reviewed["case"] != os.environ["CASE"]:
+-                raise ValueError("consumer-checkout-identity")
+-            manifest = produce_package(reviewed, export)
+-            if reviewed["case"] == "C04":
+-                # The existing gate can return this only on edit-scope.
+-                if manifest["verdict"] != "protected-edit-rejected" or export.exists():
+-                    raise ValueError("C04-unexpected-verdict")
+-                print(json.dumps(manifest | {"reviewed_receipt_sha256": digest(receipt_bytes(reviewed)),
+-                                            "artifact_id": reviewed["artifact_id"],
+-                                            "dispatch_nonce": reviewed["dispatch_nonce"]}, sort_keys=True))
+-                return
+-        proof = validate(export, reviewed, root / "reviewed.json", manifest, args)
+-        if args.mode == "witness":
+-            proof["witness_only"] = True
+-        else:
+-            proof |= {"reviewed_receipt_sha256": digest(receipt_bytes(reviewed)),
+-                      "artifact_id": reviewed["artifact_id"]}
+-        print(json.dumps(proof, sort_keys=True))
++    elif args.phase == "prepare":
++        print(prepare(args.stage, args.mode))
++    else:
++        print(json.dumps(finish(args.stage, args.mode, args), sort_keys=True))
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/web/feedback-poc/c_operational/j04_diagnostics.py b/web/feedback-poc/c_operational/j04_diagnostics.py
+index a013456cdf7c147edea75168446eef1f4a5bceef..641e7818b54a7bffa93e8d7c9a706b2a18b97071 100644
+--- a/web/feedback-poc/c_operational/j04_diagnostics.py
++++ b/web/feedback-poc/c_operational/j04_diagnostics.py
+@@ -4,10 +4,27 @@ from enum import Enum
+ import re
+ import subprocess
+ import sys
++import tarfile
++import zipfile
+ 
+ 
+ class Phase(str, Enum):
+     SUPERVISOR = "SUPERVISOR"
++    SOURCE_IDENTITY = "SOURCE_IDENTITY"
++    GIT_INIT = "GIT_INIT"
++    GIT_FETCH = "GIT_FETCH"
++    GIT_FETCH_HEAD = "GIT_FETCH_HEAD"
++    GIT_CHECKOUT = "GIT_CHECKOUT"
++    GIT_APPLY = "GIT_APPLY"
++    GIT_TREE = "GIT_TREE"
++    GIT_COMMIT = "GIT_COMMIT"
++    GIT_ARCHIVE = "GIT_ARCHIVE"
++    GIT_CLEAN = "GIT_CLEAN"
++    PREFLIGHT_TREE = "PREFLIGHT_TREE"
++    PREFLIGHT_HANDOFF = "PREFLIGHT_HANDOFF"
++    OUTER_POLICY = "OUTER_POLICY"
++    OUTER_NPM = "OUTER_NPM"
++    OUTER_CHROMIUM = "OUTER_CHROMIUM"
+     WITNESS_FIXTURE = "WITNESS_FIXTURE"
+     WITNESS_REVERSE_APPLY = "WITNESS_REVERSE_APPLY"
+     WITNESS_TREE = "WITNESS_TREE"
+@@ -44,6 +61,8 @@ ERRORS = {
+     KeyError: "MISSING",
+     TypeError: "TYPE",
+     RuntimeError: "REJECTED",
++    tarfile.TarError: "REJECTED",
++    zipfile.BadZipFile: "REJECTED",
+ }
+ RECORD = re.compile(rb"PT0-J04 phase=([A-Z_0-9]+) error=([A-Z]+) rc=(-?[0-9]{1,3}|NA)")
+ 
+@@ -62,7 +81,7 @@ def stage(phase):
+         yield
+     except Failure:
+         raise
+-    except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
++    except tuple(ERRORS) as error:
+         category = next((name for kind, name in ERRORS.items() if isinstance(error, kind)), "ERROR")
+         raise Failure(phase, category, getattr(error, "returncode", None)) from None
+ 
+diff --git a/web/feedback-poc/c_operational/producer.py b/web/feedback-poc/c_operational/producer.py
+index 0df240a8501af24d5ee3c15ab7ae0c82e0582bb5..0059c4c06314628cb2a1e16eaa109c87f9562e90 100644
+--- a/web/feedback-poc/c_operational/producer.py
++++ b/web/feedback-poc/c_operational/producer.py
+@@ -13,6 +13,7 @@ import time
+ 
+ from economic_receipt import verify as verify_economy
+ from fixtures import HERE, PATHS, detect, fixture, install, rejected_proposal
++from j04_diagnostics import Phase, run_cli
+ 
+ BOUNDARY = HERE.parent / "c_boundary"
+ CLI_SHA = "b8c20a7af7f4608bd02dea61981fa42de10e49101ae19bfa9bff1ed6bc400ec0"
+@@ -177,8 +178,4 @@ def main():
+ 
+ 
+ if __name__ == "__main__":
+-    try:
+-        main()
+-    except (ValueError, KeyError, RuntimeError, subprocess.SubprocessError, OSError) as exc:
+-        # Never print raw subprocess output or exception text from credential-handling code.
+-        raise SystemExit("PT0 producer stopped (" + type(exc).__name__ + ")") from None
++    run_cli(main, Phase.SUPERVISOR)
+diff --git a/web/feedback-poc/c_operational/terminal.py b/web/feedback-poc/c_operational/terminal.py
+index a93e23df19ebdb18fed522954acadf89db564483..a4dbb838076511508f27a4e53c8e21a85e0ed5c4 100644
+--- a/web/feedback-poc/c_operational/terminal.py
++++ b/web/feedback-poc/c_operational/terminal.py
+@@ -1,20 +1,17 @@
+ """External terminal consumer J03 and isolated exact-tree J04."""
+ from datetime import datetime, timezone
+-import hashlib
+ from importlib.util import module_from_spec, spec_from_file_location
+ import json
+ import os
+ from pathlib import Path
+-import shutil
+ import socket
+ import sys
+-import tarfile
+-from tempfile import TemporaryDirectory
+ import time
+ 
+ from consume_c_terminal import BRANCH, GitHub, REPOSITORY, consume
+-from fixtures import HERE, detect, fixture, git, install, run
++from fixtures import HERE, detect, fixture, install, run
+ from j04_diagnostics import Phase, stage
++from tree_archive import export_git_archive, prepared_tree
+ 
+ WORKFLOW = ".github/workflows/tgcv-web-feedback-linux-002.yml"
+ 
+@@ -63,11 +60,9 @@ def produce_package(receipt, export):
+             raise ValueError("negative-must-not-integrate")
+         seconds_left(adapter.expires_at)
+         export.mkdir()
+-        archive = git(root, "archive", integrated["tree"])
+-        bundle = export / "tree.tar"
+-        bundle.write_bytes(archive)
+-        summary = integrated | {"archive_sha256": hashlib.sha256(archive).hexdigest(),
+-                                "expires_at": adapter.expires_at}
++        with stage(Phase.GIT_ARCHIVE):
++            archive_sha = export_git_archive(root, integrated["tree"], export / "tree.tar")
++        summary = integrated | {"archive_sha256": archive_sha, "expires_at": adapter.expires_at}
+         (export / "receipt.json").write_text(json.dumps(summary, sort_keys=True) + "\n")
+         return summary
+ 
+@@ -90,19 +85,7 @@ def revalidate(bundle, expected, receipt, *, verify_boundary):
+                 or manifest["case"] not in ("C01", "C02", "C03")):
+             raise ValueError("J04-receipt")
+         deadline = time.monotonic() + seconds_left(manifest["expires_at"])
+-    with stage(Phase.WORKER_TREE), TemporaryDirectory(prefix="c-J04-") as directory:
+-        root = Path(directory)
+-        with (bundle / "tree.tar").open("rb") as stream:
+-            if hashlib.file_digest(stream, "sha256").hexdigest() != manifest["archive_sha256"]:
+-                raise ValueError("J04-archive-digest")
+-            stream.seek(0)
+-            with tarfile.open(fileobj=stream) as raw:
+-                raw.extractall(root, filter="data")
+-        git(root, "init", "--quiet")
+-        git(root, "add", "-f", "-A")
+-        if git(root, "write-tree").decode().strip() != expected:
+-            raise ValueError("J04-exact-tree")
+-        shutil.rmtree(root / ".git")
++    with prepared_tree(bundle, expected, manifest, phase=Phase.WORKER_TREE) as root:
+         with stage(Phase.WORKER_INSTALL):
+             install(root, deadline, offline=True)
+         if manifest["case"] == "C03":
+diff --git a/web/feedback-poc/c_operational/test_acceptance_closure.py b/web/feedback-poc/c_operational/test_acceptance_closure.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7e230d6baddc7aa76ea258e400ef89b0266fced
+--- /dev/null
++++ b/web/feedback-poc/c_operational/test_acceptance_closure.py
+@@ -0,0 +1,150 @@
++"""Contract checks for the bounded trusted preflight and admitted STOP evidence."""
++import hashlib
++import io
++import json
++import os
++from pathlib import Path
++import subprocess
++from tempfile import TemporaryDirectory
++import tarfile
++import time
++import unittest
++from unittest.mock import patch
++
++from hosted_step import checked_admission
++from fixtures import git
++from tree_archive import export_git_archive, verify_archive
++
++ZERO_TREE = "0" * 40
++
++
++def admission_environment(head, *, now=None):
++    now = int(time.time()) if now is None else now
++    ref = "refs/heads/web/pt0-c-trust-witness"
++    nonce = "ef" * 16
++    record = {"scope": "terminal_dispatch_gate", "workflow_id": 446927310, "attempt": 1,
++              "head_sha": head, "ref": ref, "run_id": 42, "window_run_id": 42,
++              "window_started_epoch": now - 60, "deadline_epoch": now + 1740,
++              "mode": "witness", "case": "C03", "nonce": nonce}
++    raw = json.dumps(record, sort_keys=True, separators=(",", ":"))
++    return {"PT0_ADMISSION": raw, "PT0_ADMISSION_SHA": hashlib.sha256(raw.encode()).hexdigest(),
++            "GITHUB_SHA": head, "GITHUB_WORKFLOW_SHA": head, "GITHUB_RUN_ID": "42", "GITHUB_RUN_ATTEMPT": "1",
++            "GITHUB_REF": ref, "GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_REPOSITORY": "jcarmonabastida-pixel/TGCV",
++            "PT0_WITNESS_NONCE": nonce, "EXPIRY": str(now + 1740), "MODE": "witness", "CASE": "C03"}
++
++
++def tar_bytes(members, *, fmt=tarfile.USTAR_FORMAT):
++    buffer = io.BytesIO()
++    with tarfile.open(fileobj=buffer, mode="w", format=fmt) as archive:
++        for name, kind, data in members:
++            entry = tarfile.TarInfo(name)
++            entry.type = kind
++            entry.size = len(data)
++            if kind in (tarfile.SYMTYPE, tarfile.LNKTYPE):
++                entry.linkname = "/outside"
++            archive.addfile(entry, io.BytesIO(data))
++    return buffer.getvalue()
++
++
++class AcceptanceClosureTests(unittest.TestCase):
++    def test_real_git_tree_and_worker_materialization_without_git_filters(self):
++        with TemporaryDirectory() as tmp:
++            root = Path(tmp)
++            checkout = root / "repo"
++            checkout.mkdir()
++            git(checkout, "init", "--quiet")
++            folder = checkout / "dir"
++            folder.mkdir()
++            # Git emits a bounded path-only PAX record for a long final component.
++            long_name = "n" * 140
++            (folder / long_name).write_bytes(b"opaque candidate content\n")
++            executable = checkout / "dir-file"
++            executable.write_bytes(b"not executed\n")
++            executable.chmod(0o755)
++            git(checkout, "add", ".")
++            tree = git(checkout, "write-tree").decode().strip()
++            archive = root / "input.tar"
++            digest = export_git_archive(checkout, tree, archive)
++            target = root / "target"
++            target.mkdir()
++            with patch("tree_archive.subprocess.run") as subprocess_call:
++                verify_archive(archive, tree, digest)
++                verify_archive(archive, tree, digest, target=target)
++                subprocess_call.assert_not_called()
++            self.assertEqual((target / "dir" / long_name).read_bytes(), b"opaque candidate content\n")
++            self.assertEqual((target / "dir-file").stat().st_mode & 0o777, 0o700)
++            self.assertFalse((target / ".git").exists())
++            for wrong_tree, wrong_digest in ((ZERO_TREE, digest), (tree, "0"*64)):
++                with self.assertRaises(ValueError):
++                    verify_archive(archive, wrong_tree, wrong_digest)
++
++    def test_rejects_paths_links_special_entries_and_malformed_tar(self):
++        good = tar_bytes([("a", tarfile.REGTYPE, b"x")])
++        cases = [
++            (tar_bytes([(name, tarfile.REGTYPE, b"x")]), "archive-path")
++            for name in ("/absolute", "../escape", "./relative", ".GiT/config", "drive:x", "a\\b")
++        ] + [
++            (tar_bytes([("a", kind, b"")]), "archive-format-or-entry-type")
++            for kind in (tarfile.SYMTYPE, tarfile.LNKTYPE, tarfile.FIFOTYPE, tarfile.CHRTYPE)
++        ] + [
++            (tar_bytes([("a", tarfile.REGTYPE, b"x"), ("a", tarfile.REGTYPE, b"y")]), "archive-entry-contract"),
++            (tar_bytes([("a/b", tarfile.REGTYPE, b"x")]), "archive-entry-contract"),
++            (tar_bytes([("a", tarfile.DIRTYPE, b"x")]), "archive-directory-size"),
++            (good[:512], "archive-size-or-type"),
++            (good[:-512] + b"x"*512, "archive-trailing-data"),
++            (good[:256] + bytes([good[256] ^ 1]) + good[257:], "checksum"),
++            (tar_bytes([("m"*120+"\n", tarfile.REGTYPE, b"x")], fmt=tarfile.PAX_FORMAT), "archive-path"),
++        ]
++        with TemporaryDirectory() as tmp:
++            archive = Path(tmp) / "in.tar"
++            for data, reason in cases:
++                with self.subTest(reason=reason):
++                    archive.write_bytes(data)
++                    with self.assertRaisesRegex((ValueError, tarfile.TarError), reason):
++                        verify_archive(archive, ZERO_TREE, hashlib.sha256(data).hexdigest())
++            link = archive.with_name("link.tar")
++            link.symlink_to(archive)
++            with self.assertRaises(OSError):
++                verify_archive(link, ZERO_TREE, "0"*64)
++
++    def test_all_archive_limits_are_effective(self):
++        data = tar_bytes([("a", tarfile.REGTYPE, b"aaa"), ("b", tarfile.REGTYPE, b"bbb")])
++        with TemporaryDirectory() as tmp:
++            archive = Path(tmp) / "in.tar"
++            archive.write_bytes(data)
++            for limit, value, reason in (("MAX_TAR_BYTES", len(data)-1, "archive-size"),
++                                          ("MAX_ENTRIES", 1, "archive-entry-count"),
++                                          ("MAX_FILE_BYTES", 2, "archive-entry-contract"),
++                                          ("MAX_PAYLOAD_BYTES", 5, "archive-payload-limit")):
++                with self.subTest(limit=limit), patch("tree_archive."+limit, value):
++                    with self.assertRaisesRegex(ValueError, reason):
++                        verify_archive(archive, ZERO_TREE, hashlib.sha256(data).hexdigest())
++
++    def test_admission_bound_to_context_instead_of_format_only(self):
++        env = admission_environment("a"*40)
++        admitted, digest = checked_admission(env)
++        self.assertEqual(digest, env["PT0_ADMISSION_SHA"])
++        self.assertEqual(admitted["scope"], "terminal_dispatch_gate")
++        for field, value in (("GITHUB_SHA", "b"*40), ("GITHUB_RUN_ID", "43"), ("GITHUB_RUN_ATTEMPT", "2"),
++                             ("PT0_WITNESS_NONCE", "00"*16), ("EXPIRY", "1"), ("CASE", "C02"),
++                             ("GITHUB_REF", "refs/heads/another"), ("GITHUB_EVENT_NAME", "push"),
++                             ("PT0_ADMISSION_SHA", "0"*64), ("PT0_ADMISSION", "{}")):
++            with self.subTest(field=field), self.assertRaises(ValueError):
++                checked_admission(env | {field: value})
++        for field in ("PT0_ADMISSION", "PT0_ADMISSION_SHA"):
++            missing = dict(env)
++            del missing[field]
++            with self.subTest(field=field), self.assertRaises(KeyError):
++                checked_admission(missing)
++
++    def test_invalid_admission_cannot_launch_child_or_emit_stop(self):
++        with TemporaryDirectory() as tmp:
++            proof = Path(tmp) / "pt0-terminal-stop.json"
++            sentinel = Path(tmp) / "started"
++            env = admission_environment("a"*40) | {"GITHUB_RUN_ID": "99", "RUNNER_TEMP": tmp}
++            response = subprocess.run(["python3", "-B", str(Path(__file__).with_name("hosted_step.py")),
++                                       "PREFLIGHT_HANDOFF", "/usr/bin/touch", str(sentinel)],
++                                      env=os.environ | env, capture_output=True)
++            self.assertEqual(response.returncode, 1)
++            self.assertFalse(sentinel.exists())
++            self.assertFalse(proof.exists())
+diff --git a/web/feedback-poc/c_operational/test_integrated_preflight.py b/web/feedback-poc/c_operational/test_integrated_preflight.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f10a2baf22858c678ddc20b90cadb5e87430e4ae
+--- /dev/null
++++ b/web/feedback-poc/c_operational/test_integrated_preflight.py
+@@ -0,0 +1,155 @@
++"""Git-real tests of the shared shallow contract and the terminal split."""
++from argparse import Namespace
++from datetime import datetime, timezone
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import time
++from tempfile import TemporaryDirectory
++import unittest
++from unittest.mock import patch
++
++import fixtures
++import producer
++from hosted_terminal import digest, finish, prepare, receipt_bytes
++from terminal import prepared_tree
++from j04_diagnostics import Failure, Phase
++from test_acceptance_closure import admission_environment
++
++
++class IntegratedPreflight(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.scratch = TemporaryDirectory()
++        cls.addClassCleanup(cls.scratch.cleanup)
++        cls.root = Path(cls.scratch.name)
++        cls.full = fixtures.REPO
++        cls.head = fixtures.git(cls.full, "rev-parse", "HEAD").decode().strip()
++        cls.shallow = cls.root / "shallow"
++        fixtures.git(cls.root, "clone", "--quiet", "--depth=1", cls.full.as_uri(), str(cls.shallow))
++        assert fixtures.git(cls.shallow, "rev-parse", "--is-shallow-repository") == b"true\n"
++
++    def test_old_fetch_can_succeed_without_fetch_head_and_fix_preserves_all_fixtures(self):
++        old = self.root / "old"
++        old.mkdir()
++        fixtures.git(old, "init", "--quiet")
++        result = subprocess.run(["git", "fetch", "--quiet", str(self.shallow), self.head],
++                                cwd=old, env=fixtures.GIT_ENV, capture_output=True, check=True)
++        self.assertIn(b"shallow roots", result.stderr)
++        with self.assertRaises(subprocess.CalledProcessError) as failed:
++            fixtures.git(old, "checkout", "--quiet", "--detach", "FETCH_HEAD")
++        self.assertEqual(failed.exception.returncode, 128)
++        for case in fixtures.PATHS:
++            with self.subTest(case=case):
++                expected = []
++                for source in (self.full, self.shallow):
++                    with patch.object(fixtures, "REPO", source), fixtures.fixture(case, self.head) as (clone, commit):
++                        expected.append((commit, fixtures.git(clone, "write-tree")))
++                        self.assertEqual(fixtures.git(clone, "remote"), b"")
++                        self.assertEqual(fixtures.git(clone, "status", "--porcelain"), b"")
++                self.assertEqual(*expected)
++
++    def test_wrong_head_and_missing_fetch_head_stop_in_distinct_phases(self):
++        with patch.object(fixtures, "REPO", self.shallow):
++            with self.assertRaisesRegex(Failure, "phase=SOURCE_IDENTITY error=REJECTED"):
++                with fixtures.fixture("C01", "0" * 40):
++                    self.fail("unexpected fixture")
++            real_git = fixtures.git
++            def git_without_fetch(cwd, *args, **kwargs):
++                if args and args[0] == "-c":
++                    return b""
++                return real_git(cwd, *args, **kwargs)
++            with patch.object(fixtures, "git", side_effect=git_without_fetch):
++                with self.assertRaisesRegex(Failure, "phase=GIT_FETCH_HEAD error=SUBPROCESS"):
++                    with fixtures.fixture("C01", self.head):
++                        self.fail("unexpected fixture")
++
++    def test_witness_preflight_checks_tree_and_finish_rejects_tampered_state(self):
++        env = {"GITHUB_SHA": self.head, "GITHUB_RUN_ID": "42", "CASE": "C03",
++               "PT0_WITNESS_NONCE": "ef" * 16,
++               "PT0_WITNESS_CREATED": datetime.now(timezone.utc).isoformat(), "PT0_WINDOW_RUN_ID": "42"}
++        with TemporaryDirectory() as tmp, patch.dict(os.environ, env), patch.object(fixtures, "REPO", self.shallow):
++            root = Path(tmp)/"stage"
++            prepared_sha = prepare(root, "witness")
++            prepared = root/"prepared.json"
++            original = prepared.read_bytes()
++            self.assertEqual(digest(original), prepared_sha)
++            args = Namespace(prepared_sha=prepared_sha)
++            deadline = str(int(datetime.fromisoformat(json.loads(original)["manifest"]["expires_at"]).timestamp()))
++            with patch.dict(os.environ, {"EXPIRY": deadline}), patch("hosted_terminal.validate", return_value={"verified": True}) as launch:
++                self.assertEqual(finish(root, "witness", args), {"verified": True, "witness_only": True})
++                launch.assert_called_once()
++            state = json.loads(original)
++            state["reviewed"]["dispatch_nonce"] = "ee" * 16
++            prepared.write_bytes(receipt_bytes(state))
++            with patch("hosted_terminal.validate") as launch:
++                with self.assertRaisesRegex(Failure, "phase=PREFLIGHT_HANDOFF error=REJECTED"):
++                    finish(root, "witness", args)
++                args.prepared_sha = digest(prepared.read_bytes())
++                with self.assertRaisesRegex(Failure, "phase=PREFLIGHT_HANDOFF error=REJECTED"):
++                    finish(root, "witness", args)
++                launch.assert_not_called()
++
++    def test_producer_detect_and_c04_negative_in_a_shallow_checkout(self):
++        with TemporaryDirectory() as tmp, patch.object(fixtures, "REPO", self.shallow):
++            root = Path(tmp)
++            env = {"GITHUB_SHA": self.head, "GITHUB_RUN_ID": "42", "GITHUB_RUN_ATTEMPT": "1",
++                   "REVIEWED_NONCE": "ef" * 16, "REVIEWED_WORKFLOW_SHA": self.head,
++                   "REVIEWED_EXPIRY": str(int(time.time()) + 600),
++                   "RUNNER_TEMP": str(root), "GITHUB_OUTPUT": str(root/"output")}
++            with patch.dict(os.environ, env), patch.object(sys, "argv", ["producer.py", "detect", "C04"]):
++                producer.main()
++            detection = json.loads((root/"c-detection.json").read_bytes())
++            self.assertEqual(detection["verdict"], "controlled-forbidden-proposal")
++            env["REVIEWED_FIXTURE_BASE"] = detection["base"]
++            with patch.dict(os.environ, env), patch.object(sys, "argv", ["producer.py", "negative", "C04"]):
++                producer.main()
++            proposal = json.loads((root/"c-proposal/manifest.json").read_bytes())
++            self.assertEqual(proposal["base_sha"], detection["base"])
++            self.assertEqual(proposal["patch_sha256"], digest((root/"c-proposal/proposal.patch").read_bytes()))
++
++    def test_j02_rejects_mismatched_shallow_base_before_inference(self):
++        env = {"GITHUB_SHA": self.head, "GITHUB_RUN_ID": "42", "GITHUB_RUN_ATTEMPT": "1",
++               "REVIEWED_NONCE": "ef" * 16, "REVIEWED_WORKFLOW_SHA": self.head,
++               "REVIEWED_EXPIRY": str(int(time.time()) + 600), "REVIEWED_FIXTURE_BASE": "0"*40}
++        with patch.object(fixtures, "REPO", self.shallow), patch.dict(os.environ, env), patch.object(
++            sys, "argv", ["producer.py", "correct", "C01", "unused"]
++        ), patch("producer.orchestrate") as infer:
++            with self.assertRaisesRegex(ValueError, "J01-fixture-identity"):
++                producer.main()
++            infer.assert_not_called()
++
++    def test_malformed_tar_is_sanitized_even_with_matching_digest(self):
++        with TemporaryDirectory() as tmp:
++            root = Path(tmp)
++            data = b"private malformed archive"
++            (root/"tree.tar").write_bytes(data)
++            with self.assertRaisesRegex(Failure, "phase=PREFLIGHT_TREE error=REJECTED rc=NA"):
++                with prepared_tree(root, "a"*40, {"archive_sha256": digest(data)}, phase=Phase.PREFLIGHT_TREE):
++                    self.fail("unexpected tree")
++
++    def test_stop_record_is_sanitized_and_separate_from_success(self):
++        runner = Path(__file__).with_name("hosted_step.py")
++        with TemporaryDirectory() as tmp:
++            root = Path(tmp)
++            env = admission_environment(self.head) | {"RUNNER_TEMP": str(root)}
++            response = subprocess.run([sys.executable, "-B", runner, "PREFLIGHT_HANDOFF", sys.executable,
++                                       "-c", "import sys; print('private'); sys.stderr.write('private'); sys.exit(128)"],
++                                      env=env, capture_output=True)
++            self.assertEqual(response.returncode, 1)
++            self.assertEqual(response.stdout, b"")
++            self.assertEqual(response.stderr, b"PT0-J04 phase=PREFLIGHT_HANDOFF error=SUBPROCESS rc=128\n")
++            stop = json.loads((root/"pt0-terminal-stop.json").read_bytes())
++            self.assertEqual(stop["result"], "STOP")
++            self.assertEqual(stop["returncode"], 128)
++            self.assertEqual(stop["admission"]["nonce"], env["PT0_WITNESS_NONCE"])
++            self.assertEqual(stop["admission_sha256"], env["PT0_ADMISSION_SHA"])
++            self.assertNotIn("identity_verified", stop)
++            self.assertIs(stop["j04_positive_evidence"], False)
++            self.assertNotIn("private", json.dumps(stop))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/web/feedback-poc/c_operational/tree_archive.py b/web/feedback-poc/c_operational/tree_archive.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..991947175d4dfd89585e276b80296114644fb3ff
+--- /dev/null
++++ b/web/feedback-poc/c_operational/tree_archive.py
+@@ -0,0 +1,164 @@
++"""Bounded Git TAR reader. Verify the raw Git tree without running Git filters."""
++from contextlib import contextmanager, nullcontext
++import hashlib
++import hmac
++import os
++from pathlib import Path
++import stat
++import subprocess
++import tarfile
++from tempfile import TemporaryDirectory
++
++from fixtures import GIT_ENV
++from j04_diagnostics import stage
++
++BLOCK = 512
++MAX_TAR_BYTES = 128 * 1024**2
++MAX_FILE_BYTES = 32 * 1024**2
++MAX_PAYLOAD_BYTES = 112 * 1024**2
++MAX_ENTRIES = 8192
++MAX_DEPTH = 32
++MAX_PAX_PATH_RECORD = 1024
++
++
++def export_git_archive(root, tree, path):
++    """Write from trusted Git with a kernel file-size cap and no raw diagnostics."""
++    with path.open("xb") as output:
++        subprocess.run(["/usr/bin/prlimit", f"--fsize={MAX_TAR_BYTES}:{MAX_TAR_BYTES}", "--",
++                        "git", "archive", "--format=tar", tree], cwd=root, env=GIT_ENV,
++                       stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.PIPE,
++                       close_fds=True, timeout=30, check=True)
++    with path.open("rb") as stream:
++        return hashlib.file_digest(stream, "sha256").hexdigest()
++
++
++def object_hash(kind, size):
++    return hashlib.sha1(f"{kind} {size}\0".encode("ascii"), usedforsecurity=False)
++
++
++def path_parts(member):
++    # TarInfo removes the directory's trailing slash. Check before any IO.
++    parts = member.name.split("/")
++    if (len(parts) > MAX_DEPTH or any(part in ("", ".", "..") or part.casefold() == ".git"
++                                      for part in parts)
++            or any(ord(char) < 32 or ord(char) == 127 or char in "\\:" for char in member.name)):
++        raise ValueError("archive-path")
++    return tuple(parts)
++
++
++def verify_archive(path, tree, digest, *, target=None):
++    """Validate Git USTAR with bounded path-only PAX records."""
++    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
++    with os.fdopen(os.open(path, flags), "rb") as stream:
++        metadata = os.fstat(stream.fileno())
++        size = metadata.st_size
++        if not stat.S_ISREG(metadata.st_mode) or not 2 * BLOCK <= size <= MAX_TAR_BYTES or size % BLOCK:
++            raise ValueError("archive-size-or-type")
++        archive_hash = hashlib.sha256()
++        remaining = size
++
++        def read(count):
++            nonlocal remaining
++            if count > remaining:
++                raise ValueError("archive-truncated")
++            data = stream.read(count)
++            if len(data) != count:
++                raise ValueError("archive-truncated")
++            remaining -= count
++            archive_hash.update(data)
++            return data
++
++        directories = {(): {}}
++        count = payload = 0
++        pax_path = None
++        while True:
++            header = read(BLOCK)
++            if not any(header):
++                if pax_path is not None or any(read(BLOCK)):
++                    raise ValueError("archive-trailer")
++                while remaining:
++                    if any(read(min(65536, remaining))):
++                        raise ValueError("archive-trailing-data")
++                if stream.read(1):
++                    raise ValueError("archive-grew")
++                break
++            count += 1
++            if count > MAX_ENTRIES:
++                raise ValueError("archive-entry-count")
++            if header[257:265] != b"ustar\x0000" or header[156:157] not in (
++                    tarfile.REGTYPE, tarfile.DIRTYPE, tarfile.XHDTYPE):
++                raise ValueError("archive-format-or-entry-type")
++            member = tarfile.TarInfo.frombuf(header, "utf-8", "strict")
++            if member.type == tarfile.XHDTYPE:
++                if pax_path is not None or not 0 < member.size <= MAX_PAX_PATH_RECORD or member.linkname:
++                    raise ValueError("archive-pax-contract")
++                record = read(member.size)
++                prefix = str(member.size).encode("ascii") + b" path="
++                if not record.startswith(prefix) or not record.endswith(b"\n") or any(read(-member.size % BLOCK)):
++                    raise ValueError("archive-pax-record")
++                pax_path = record[len(prefix):-1].decode("utf-8", "strict")
++                continue
++            if pax_path is not None:
++                member.name = pax_path.removesuffix("/") if member.isdir() else pax_path
++                pax_path = None
++            parts = path_parts(member)
++            parent = directories.get(parts[:-1])
++            name = parts[-1].encode("utf-8")
++            if parent is None or name in parent or member.mode & ~0o777 or (
++                    member.linkname or member.size < 0 or member.size > MAX_FILE_BYTES):
++                raise ValueError("archive-entry-contract")
++            destination = target.joinpath(*parts) if target is not None else None
++            if member.isdir():
++                if member.size:
++                    raise ValueError("archive-directory-size")
++                directories[parts] = {}
++                parent[name] = (b"40000", parts)
++                if destination is not None:
++                    destination.mkdir(mode=0o700)
++                continue
++            payload += member.size
++            if payload > MAX_PAYLOAD_BYTES:
++                raise ValueError("archive-payload-limit")
++            blob = object_hash("blob", member.size)
++            with (destination.open("xb") if destination is not None else nullcontext()) as output:
++                left = member.size
++                while left:
++                    data = read(min(65536, left))
++                    blob.update(data)
++                    if output is not None:
++                        output.write(data)
++                    left -= len(data)
++            if any(read(-member.size % BLOCK)):
++                raise ValueError("archive-nonzero-padding")
++            executable = bool(member.mode & 0o100)
++            parent[name] = (b"100755" if executable else b"100644", blob.digest())
++            if destination is not None:
++                destination.chmod(0o700 if executable else 0o600)
++        if not hmac.compare_digest(archive_hash.hexdigest(), digest):
++            raise ValueError("archive-digest")
++
++    hashes = {}
++    for location, entries in reversed(directories.items()):
++        if not entries:
++            raise ValueError("archive-empty-directory")
++        records = []
++        # Git sorts directories as names with a virtual trailing slash.
++        for name, (mode, child) in sorted(entries.items(), key=lambda entry: entry[0] + (
++                b"/" if entry[1][0] == b"40000" else b"")):
++            oid = hashes[child] if mode == b"40000" else child
++            records.append(mode + b" " + name + b"\0" + oid)
++        raw = b"".join(records)
++        calculated = object_hash("tree", len(raw))
++        calculated.update(raw)
++        hashes[location] = calculated.digest()
++    if not hmac.compare_digest(hashes[()].hex(), tree):
++        raise ValueError("archive-tree")
++
++
++@contextmanager
++def prepared_tree(bundle, expected, manifest, *, phase):
++    with TemporaryDirectory(prefix="c-J04-") as directory:
++        root = Path(directory)
++        with stage(phase):
++            verify_archive(bundle / "tree.tar", expected, manifest["archive_sha256"], target=root)
++        yield root
