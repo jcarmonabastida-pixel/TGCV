@@ -5,9 +5,9 @@ title: "Conditions, Relations and Constraints"
 language: en
 content_type: chapter
 status: approved
-version: 0.3
+version: 0.4
 created: 2026-12-01
-updated: 2026-12-07
+updated: 2026-12-11
 authors: []
 reviewers: []
 summary: "Examines how conditions, resources, information, relationships and constraints affect the accessibility of candidate transformations, and how changes in system configuration may reconfigure available possibilities."
@@ -719,6 +719,36 @@ Prepare a structured assessment sheet covering:
 8. **Conclusion and limitations:** state, for each configuration, whether accessibility is identified, the predicate is not satisfied under the specified conditions, or accessibility cannot be identified. If the comparison shows a difference, consider alternative explanations and explain why temporal sequence alone is insufficient to attribute causality to the installation of the channel, the procedure revision or the updated authorisations.
 
 **Expected output:** a reasoned accessibility-assessment sheet making the conditions, assumptions, available evidence, uncertainties and limits of the conclusion explicit. The case is fictional and does not constitute industrial evidence. The exercise is a learning activity, not a validated TGCV procedure or a substitute for VALUE.
+
+### Reasoned answer guidance
+
+The following is one possible assessment sheet. Compare your reasoning with it after completing the exercise.
+
+1. **System and criterion.** Delimit the inspection process from image acquisition to receipt of usable images within the operating window. The candidate transformation is performing that remote inspection under the stipulated requirements; processing images later would be a different candidate if the criterion changes.
+2. **Conditions.** Timely transfer is necessary for the chosen criterion. The camera and trained personnel are enabling contributions whose sufficiency has not been established. Initial connectivity is limiting. The alternative channel may remove that limitation, but installation does not demonstrate timely operation.
+3. **Resources and dependencies.** Identify the camera, personnel, power supply, transmission and receiving facilities. Check availability, compatibility and effective capacity. The alternative channel could substitute for the initial link if it meets the same requirements; that equivalence is not assumed.
+4. **Information.** Adequate image quality, identification and timing data, receipt requirements and transfer records are needed. The staff responsible for analysis must be able to access and interpret them. The scenario does not establish the new channel's quality, integrity or latency.
+5. **Actors and relationships.** Identify inspection, communications, analysis and access-authorisation roles. Verify who may authorise, operate and receive information, and how these roles are coordinated. Updated authorisations do not by themselves establish that all permissions are sufficient or effective.
+6. **Constraints and combinations.** The operating window is a stipulated requirement; initial connectivity is a bottleneck for timely transfer. Camera, transmission and reception are complementary contributions. The channels could substitute for each other or provide redundancy if their operation is verified; possible capacity or security conflicts require further evidence.
+7. **Comparison.** The initial configuration does not satisfy the timely-transfer criterion. The channel, procedure and authorisations change in the later configuration; continued satisfaction of other conditions is not established. Use transfer tests, records, procedure review and effective authorisations to check whether the combined conditions are sufficient.
+8. **Conclusion.** The candidate is initially inaccessible under the stipulated criterion; its accessibility in the later configuration is undetermined on the available evidence. If all sufficient conditions are verified, it can be identified as accessible. Even then, the comparison would not isolate the causal effect of the channel from the procedure and authorisations. It does not establish execution, diagnosis, repair or value.
+
+This guidance illustrates reasoning conditional on the scenario, not an industrial assessment or validated procedure.
+
+### Learning self-assessment
+
+Check whether you can justify each statement without consulting the answer guidance:
+
+1. I justify the roles of necessary, enabling and limiting conditions.
+2. I distinguish existence from effective availability of resources and capabilities, and identify dependencies.
+3. I identify required, available and interpretable information and its uncertainties.
+4. I analyse actors, responsibilities, authority and institutional conditions.
+5. I distinguish interfaces, coordination and interdependence.
+6. I identify constraints, bottlenecks and competing requirements without confusing them with preferences or assumptions.
+7. I justify complementarity, substitution or conflict without presuming accessibility.
+8. I compare configurations and distinguish accessibility, realisation, trajectory, value and causal attribution.
+
+If any criterion is not met, revisit the relevant section and revise your reasoning.
 
 ## References
 
