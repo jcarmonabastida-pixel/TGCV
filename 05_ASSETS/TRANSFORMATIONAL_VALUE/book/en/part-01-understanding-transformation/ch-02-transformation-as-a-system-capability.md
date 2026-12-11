@@ -5,9 +5,9 @@ title: "Transformation as a System Capability"
 language: en
 content_type: chapter
 status: approved
-version: 0.5
+version: 0.6
 created: 2026-11-30
-updated: 2026-12-10
+updated: 2026-12-11
 authors: []
 reviewers: []
 summary: "Distinguishes change, action, operation and transformation as a foundation for understanding the changes a system can perform."
@@ -723,6 +723,18 @@ Do not assume that pressure recovery proves the pipeline was repaired or that th
 3. **Description:** the scope is the affected network area; the incident and alternative route are starting conditions; the modification is diversion; planned operations include isolation, opening and pumping adjustment. Valve positions and observed flow support the outcome; actual pumping adjustment is not confirmed.
 4. **Capability and dependencies:** valves, pipelines, pumping, sensors, procedures and operating competencies support the manoeuvre. The mechanism depends on route availability, energy, information and coordination. These are relevant conditions, not all verified by the exercise.
 5. **Evidence:** the procedure supports planning; commands and valve positions support performed actions; flow confirms diversion. Pressure recovery alone does not establish full service restoration or repair. Inspection of the section and measurements assessed against service criteria are required.
+
+### Learning self-assessment
+
+Check whether you can justify each statement without consulting the answer guidance:
+
+1. I distinguish change, action, operation and transformation using justified examples.
+2. I compare states and transitions using equivalent properties, scope and time horizon.
+3. I describe initial conditions, modification, operations, resulting state and evidence.
+4. I identify capabilities, resources, competencies, relationships, mechanisms and dependencies.
+5. I separate possibility, planning, attempt, execution and confirmation, and distinguish intention, anticipation, desirability and emergence.
+
+If any criterion is not met, revisit the relevant section and revise your reasoning.
 
 ### Transition to the next chapter
 
