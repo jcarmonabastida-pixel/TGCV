@@ -149,6 +149,8 @@ Verificar identidad, procedencia, digest, esquema, tamaño, rutas, alcance, prue
 
 ### 6.4 Estado y puerta de avance
 
+El consumidor terminal externo entrega a J03 solo un artefacto con identidad, digest y conclusión de run verificadas; J04 revalida el árbol exacto sin habilitar promoción automática. El candidato mediador/broker sigue pendiente de prueba positiva con LINUX-002 en el mismo recorrido. [Resolución de frontera C](work-packages/PT0/PT0-C-BOUNDARY-RESOLUTION-001-REPORT.md).
+
 El adaptador preparado de C consume únicamente un run terminal por ID, relee intento y head al descargar y devuelve un árbol provisional para J04. Su conexión al workflow operativo está pendiente de acreditación. [Frontera CLI y conexión terminal](work-packages/PT0/PT0-CLOSURE-C-BOUNDARY-001.md).
 
 El productor hospedado emite una propuesta provisional. En el preflight hospedado el integrador externo solo admitió el artefacto por ID tras conclusión terminal satisfactoria, SHA, intento, digest y vigencia verificados. El workflow de C debe aplicar esta regla y acreditar la frontera obligatoria de sus comandos. [Resultado del preflight hospedado](work-packages/PT0/PT0-C-PREFLIGHT-HOSTED-001-REPORT.md).

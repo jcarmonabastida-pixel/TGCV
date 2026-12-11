@@ -1,0 +1,1189 @@
+diff --git a/.github/workflows/tgcv-web-feedback-linux-002.yml b/.github/workflows/tgcv-web-feedback-linux-002.yml
+index 9b9a3ed8..164a9795 100644
+--- a/.github/workflows/tgcv-web-feedback-linux-002.yml
++++ b/.github/workflows/tgcv-web-feedback-linux-002.yml
+@@ -1,4 +1,4 @@
+-name: TGCV PT0-FEEDBACK-LINUX-002
++name: TGCV PT0 C boundary acceptance draft
+ on:
+   workflow_dispatch:
+     inputs:
+@@ -11,127 +11,38 @@ concurrency:
+   group: tgcv-feedback-PT0-TRANS-04B-B.1
+   cancel-in-progress: false
+ 
+-env:
+-  POC_RUN: ${{ github.run_id }}
+-  POC_ATTEMPT: ${{ github.run_attempt }}
+-  POC_CONTROL: ${{ github.workflow_sha }}
+-  POC_BASE: e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f
+-  PYTHONDONTWRITEBYTECODE: '1'
+-
+ jobs:
+-  validate:
++  boundary:
+     runs-on: ubuntu-24.04
+     timeout-minutes: 10
+     permissions:
+       contents: read
+-    outputs:
+-      artifact: ${{ steps.upload.outputs.artifact-id }}
+-      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+-      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+-      epoch: ${{ steps.start.outputs.epoch }}
+-      intervention: ${{ steps.run.outputs.intervention }}
+     steps:
+       - name: Verify the reviewed control identity
+-        id: start
+-        shell: bash
+         env:
+           REVIEWED_CONTROL: ${{ inputs.reviewed_control_sha }}
++          WORKFLOW_SHA: ${{ github.workflow_sha }}
+         run: |
+-          [[ "$REVIEWED_CONTROL" =~ ^([0-9a-f]{40}):(correction|initial-pass)$ ]]
+-          reviewed_sha="${BASH_REMATCH[1]}"
+-          dispatch_case="${BASH_REMATCH[2]}"
+-          test "$POC_CONTROL" = "$reviewed_sha"
+-          test "$GITHUB_SHA" = "$POC_CONTROL"
+-          test "$GITHUB_REF" = refs/heads/web/pt0-feedback-poc
++          set -euo pipefail
++          [[ "$REVIEWED_CONTROL" =~ ^[0-9a-f]{40}:c-boundary-resolution$ ]]
++          test "$REVIEWED_CONTROL" = "$GITHUB_SHA:c-boundary-resolution"
++          test "$GITHUB_SHA" = "$WORKFLOW_SHA"
++          test "$GITHUB_REF" = refs/heads/web/pt0-c-boundary-resolution
+           test "$GITHUB_REPOSITORY" = jcarmonabastida-pixel/TGCV
+-          test "$POC_ATTEMPT" = 1
+-          printf 'epoch=%s\ncase=%s\n' "$(date +%s)" "$dispatch_case" >> "$GITHUB_OUTPUT"
++          test "$GITHUB_EVENT_NAME" = workflow_dispatch
++          test "$GITHUB_RUN_ATTEMPT" = 1
+       - name: Check out trusted control only
+         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+         with:
+           ref: ${{ github.workflow_sha }}
+           path: control
+           persist-credentials: false
+-      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+-        with:
+-          node-version: '22.23.5'
+-          package-manager-cache: false
+-      - name: Provision the locked browser environment
+-        working-directory: control/web
+-        run: |
+-          test "$(npm --version)" = 10.9.9
+-          npm ci --engine-strict --strict-peer-deps --include=optional
+-          npm exec -- playwright install --with-deps --no-shell chromium firefox webkit
+-      - name: Prepare the approved Chromium sandbox
+-        id: sandbox
+-        working-directory: control/web
+-        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
+-      - name: Execute the synthetic step
+-        id: run
+-        working-directory: control/web/feedback-poc
+-        env:
+-          POC_EPOCH: ${{ steps.start.outputs.epoch }}
+-          POC_CASE: ${{ steps.start.outputs.case }}
+-          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+-          OUTBOUND: ${{ runner.temp }}/manifest.json
+-          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+-        run: |
+-          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+-          setpriv --no-new-privs python3 job.py validate
+-
+-      - name: Remove the temporary Chromium profile and binary
+-        if: ${{ always() && steps.sandbox.outputs.directory != '' }}
+-        timeout-minutes: 2
+-        env:
+-          TGCV_CHROMIUM_DIRECTORY: ${{ steps.sandbox.outputs.directory }}
+-        run: bash control/.github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
+-
+-      - name: Retain immutable evidence
+-        id: upload
+-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+-        with:
+-          name: tgcv-validate-${{ github.run_id }}-${{ github.run_attempt }}
+-          path: ${{ runner.temp }}/manifest.json
+-          retention-days: 7
+-          if-no-files-found: error
+-
+-  correct:
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 3
+-    permissions:
+-      contents: read
+-    needs: [validate]
+-    if: ${{ needs.validate.outputs.intervention == 'yes' }}
+-    outputs:
+-      artifact: ${{ steps.upload.outputs.artifact-id }}
+-      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+-      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+-    steps:
+-      - name: Set the correction job deadline
+-        run: |
+-          /usr/bin/python3 -c 'import time; print("TGCV_J02_DEADLINE=" + str(time.monotonic() + 180))' >> "$GITHUB_ENV"
+-      - name: Check out trusted control only
+-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+-        with:
+-          ref: ${{ github.workflow_sha }}
+-          path: control
+-          persist-credentials: false
+-      - name: Require immutable validate artifact ID
+-        env:
+-          REQUESTED_ARTIFACT: ${{ needs.validate.outputs.artifact }}
+-        shell: bash
+-        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+-
+-      - name: Retrieve validate archive by same-run artifact ID
+-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+-        with:
+-          artifact-ids: ${{ needs.validate.outputs.artifact }}
+-          path: ${{ runner.temp }}/tgcv-validate
+-          skip-decompress: true
+-          digest-mismatch: error
+       - name: Prepare the LINUX-002 distribution profile
+         run: |
+           set -euo pipefail
++          TGCV_J02_DEADLINE=$(/usr/bin/python3 -c 'import time; print(time.monotonic() + 160)')
++          export TGCV_J02_DEADLINE
++          printf 'TGCV_J02_DEADLINE=%s\n' "$TGCV_J02_DEADLINE" >> "$GITHUB_ENV"
+           checked() {
+             local step="$1" started=$SECONDS rc=0
+             shift
+@@ -170,184 +81,24 @@ jobs:
+           checked launcher-loaded budget grep -Fx 'bwrap (enforce)' /sys/kernel/security/apparmor/profiles
+           checked child-loaded budget grep -Fx 'unpriv_bwrap (enforce)' /sys/kernel/security/apparmor/profiles
+           checked global-after global_policy
+-      - name: Execute the synthetic step
+-        id: run
+-        working-directory: control/web/feedback-poc
+-        env:
+-          POC_EPOCH: ${{ needs.validate.outputs.epoch }}
+-          INBOUND: ${{ runner.temp }}/tgcv-validate
+-          ARTIFACT_ID: ${{ needs.validate.outputs.artifact }}
+-          ARCHIVE_DIGEST: ${{ needs.validate.outputs.archive_digest }}
+-          MANIFEST_DIGEST: ${{ needs.validate.outputs.manifest_digest }}
+-          OUTBOUND: ${{ runner.temp }}/manifest.json
+-          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+-        run: |
+-          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+-          seconds="$(/usr/bin/python3 -c 'import os, time; print(max(0, min(19, float(os.environ["TGCV_J02_DEADLINE"]) - time.monotonic() - 3)))')"
+-          test "$seconds" != 0
+-          test "$seconds" != 0.0
+-          timeout --kill-after=1s "${seconds}s" python3 job.py correct
+-
+-      - name: Retain immutable evidence
+-        id: upload
+-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+-        with:
+-          name: tgcv-correct-${{ github.run_id }}-${{ github.run_attempt }}
+-          path: ${{ runner.temp }}/manifest.json
+-          retention-days: 7
+-          if-no-files-found: error
+-
+-  integrate:
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 3
+-    permissions:
+-      contents: read
+-    needs: [validate, correct]
+-    outputs:
+-      artifact: ${{ steps.upload.outputs.artifact-id }}
+-      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+-      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+-    steps:
+-      - name: Check out trusted control only
+-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+-        with:
+-          ref: ${{ github.workflow_sha }}
+-          path: control
+-          persist-credentials: false
+-      - name: Require immutable correct artifact ID
+-        env:
+-          REQUESTED_ARTIFACT: ${{ needs.correct.outputs.artifact }}
+-        shell: bash
+-        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+-
+-      - name: Retrieve correct archive by same-run artifact ID
+-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+-        with:
+-          artifact-ids: ${{ needs.correct.outputs.artifact }}
+-          path: ${{ runner.temp }}/tgcv-correct
+-          skip-decompress: true
+-          digest-mismatch: error
+-      - name: Require immutable validate artifact ID
+-        env:
+-          REQUESTED_ARTIFACT: ${{ needs.validate.outputs.artifact }}
+-        shell: bash
+-        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+-
+-      - name: Retrieve validate archive by same-run artifact ID
+-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+-        with:
+-          artifact-ids: ${{ needs.validate.outputs.artifact }}
+-          path: ${{ runner.temp }}/tgcv-validate
+-          skip-decompress: true
+-          digest-mismatch: error
+-      - name: Execute the synthetic step
+-        id: run
++      - name: Accredit the joint CLI to LINUX-002 path with a fictitious bearer
+         working-directory: control/web/feedback-poc
+-        env:
+-          POC_EPOCH: ${{ needs.validate.outputs.epoch }}
+-          INBOUND: ${{ runner.temp }}/tgcv-correct
+-          ARTIFACT_ID: ${{ needs.correct.outputs.artifact }}
+-          ARCHIVE_DIGEST: ${{ needs.correct.outputs.archive_digest }}
+-          MANIFEST_DIGEST: ${{ needs.correct.outputs.manifest_digest }}
+-          VALIDATION_INBOUND: ${{ runner.temp }}/tgcv-validate
+-          VALIDATION_ARTIFACT_ID: ${{ needs.validate.outputs.artifact }}
+-          VALIDATION_ARCHIVE_DIGEST: ${{ needs.validate.outputs.archive_digest }}
+-          VALIDATION_MANIFEST_DIGEST: ${{ needs.validate.outputs.manifest_digest }}
+-          OUTBOUND: ${{ runner.temp }}/manifest.json
+-          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+         run: |
+-          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+-          python3 job.py integrate
+-
+-      - name: Retain immutable evidence
+-        id: upload
+-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+-        with:
+-          name: tgcv-integrate-${{ github.run_id }}-${{ github.run_attempt }}
+-          path: |
+-            ${{ runner.temp }}/manifest.json
+-            ${{ runner.temp }}/candidate.bundle
+-          retention-days: 7
+-          if-no-files-found: error
+-
+-  revalidate:
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 10
+-    permissions:
+-      contents: read
+-    needs: [validate, correct, integrate]
+-    outputs:
+-      artifact: ${{ steps.upload.outputs.artifact-id }}
+-      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+-      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+-    steps:
+-      - name: Check out trusted control only
+-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+-        with:
+-          ref: ${{ github.workflow_sha }}
+-          path: control
+-          persist-credentials: false
+-      - name: Require immutable integrate artifact ID
+-        env:
+-          REQUESTED_ARTIFACT: ${{ needs.integrate.outputs.artifact }}
+-        shell: bash
+-        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+-
+-      - name: Retrieve integrate archive by same-run artifact ID
+-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+-        with:
+-          artifact-ids: ${{ needs.integrate.outputs.artifact }}
+-          path: ${{ runner.temp }}/tgcv-integrate
+-          skip-decompress: true
+-          digest-mismatch: error
+-      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+-        with:
+-          node-version: '22.23.5'
+-          package-manager-cache: false
+-      - name: Provision the locked browser environment
+-        working-directory: control/web
+-        run: |
+-          test "$(npm --version)" = 10.9.9
+-          npm ci --engine-strict --strict-peer-deps --include=optional
+-          npm exec -- playwright install --with-deps --no-shell chromium firefox webkit
+-      - name: Prepare the approved Chromium sandbox
+-        id: sandbox
+-        working-directory: control/web
+-        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
+-      - name: Execute the synthetic step
+-        id: run
+-        working-directory: control/web/feedback-poc
+-        env:
+-          POC_EPOCH: ${{ needs.validate.outputs.epoch }}
+-          INBOUND: ${{ runner.temp }}/tgcv-integrate
+-          ARTIFACT_ID: ${{ needs.integrate.outputs.artifact }}
+-          ARCHIVE_DIGEST: ${{ needs.integrate.outputs.archive_digest }}
+-          MANIFEST_DIGEST: ${{ needs.integrate.outputs.manifest_digest }}
+-          VALIDATION_ARTIFACT_ID: ${{ needs.validate.outputs.artifact }}
+-          VALIDATION_ARCHIVE_DIGEST: ${{ needs.validate.outputs.archive_digest }}
+-          VALIDATION_MANIFEST_DIGEST: ${{ needs.validate.outputs.manifest_digest }}
+-          CORRECTION_ARTIFACT_ID: ${{ needs.correct.outputs.artifact }}
+-          CORRECTION_ARCHIVE_DIGEST: ${{ needs.correct.outputs.archive_digest }}
+-          CORRECTION_MANIFEST_DIGEST: ${{ needs.correct.outputs.manifest_digest }}
+-          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+-          OUTBOUND: ${{ runner.temp }}/manifest.json
+-          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+-        run: |
+-          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+-          setpriv --no-new-privs python3 job.py revalidate
+-
+-      - name: Remove the temporary Chromium profile and binary
+-        if: ${{ always() && steps.sandbox.outputs.directory != '' }}
+-        timeout-minutes: 2
+-        env:
+-          TGCV_CHROMIUM_DIRECTORY: ${{ steps.sandbox.outputs.directory }}
+-        run: bash control/.github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
+-
+-      - name: Retain immutable evidence
+-        id: upload
+-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
++          set -euo pipefail
++          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
++          cli="$RUNNER_TEMP/codex"
++          archive="$RUNNER_TEMP/codex-npm.tgz"
++          curl -fsSL --max-time 120 'https://registry.npmjs.org/@openai/codex/-/codex-0.172.0-alpha.2-linux-x64.tgz' -o "$archive"
++          echo "91692b44362bc2f4a85bd1fa04826b5e1956b94ba90550c38c4325094a802904  $archive" | sha256sum --check
++          tar -xOzf "$archive" package/vendor/x86_64-unknown-linux-musl/bin/codex > "$cli"
++          echo "b8c20a7af7f4608bd02dea61981fa42de10e49101ae19bfa9bff1ed6bc400ec0  $cli" | sha256sum --check
++          chmod 700 "$cli"
++          test "$("$cli" --version)" = 'codex-cli 0.172.0-alpha.2'
++          /usr/bin/python3 -B c_boundary/verify.py "$cli" 2>&1 | tee "$RUNNER_TEMP/c-boundary-proof.log"
++      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
++        if: always()
+         with:
+-          name: tgcv-revalidate-${{ github.run_id }}-${{ github.run_attempt }}
+-          path: ${{ runner.temp }}/manifest.json
++          name: c-boundary-proof-${{ github.run_id }}-1
++          path: ${{ runner.temp }}/c-boundary-proof.log
++          if-no-files-found: warn
+           retention-days: 7
+-          if-no-files-found: error
+diff --git a/web/feedback-poc/b_sandbox.py b/web/feedback-poc/b_sandbox.py
+index f8ce8d92..75c72ef6 100644
+--- a/web/feedback-poc/b_sandbox.py
++++ b/web/feedback-poc/b_sandbox.py
+@@ -153,7 +153,7 @@ def observer_reason(status, error):
+     return "unknown-exit"
+ 
+ 
+-def observe(process, canary, root, fd, deadline):
++def observe(process, canary, root, fd, deadline, probe=None):
+     with TemporaryFile() as output, TemporaryFile() as error:
+         # timeout runs with the observer's UID so it can also stop privileged
+         # descendants if observation stalls. The outer supervisor still owns J02.
+@@ -161,6 +161,8 @@ def observe(process, canary, root, fd, deadline):
+                    "/usr/bin/prlimit", "--fsize=4096", "--",
+                    "/usr/bin/python3", "-IB", str(LINUX / "b_observe.py"), str(process.pid),
+                    str(canary), str(os.getpid()), str(fd), str(root)]
++        if probe is not None:
++            command.append(str(probe))
+         started = time.monotonic()
+         try:
+             budget = remaining(deadline, 8)
+diff --git a/web/feedback-poc/c_boundary/broker.py b/web/feedback-poc/c_boundary/broker.py
+new file mode 100644
+index 00000000..7cf30b76
+--- /dev/null
++++ b/web/feedback-poc/c_boundary/broker.py
+@@ -0,0 +1,109 @@
++"""Fixed MCP operation executor. Never receives an inference bearer or arbitrary argv."""
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import time
++from tempfile import TemporaryFile
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE.parent))
++from b_sandbox import (ENV, LINUX, child_lifetime, global_policy, managed_process,
++                       observe, observed_process_exited, protected_snapshot, remaining, sealed_policy)
++from protocol import EXPECTED_WITNESS, MAX_CALLS, TOOL, TOOL_SCHEMA, json_load, operation, require
++
++MAX_BROKER_LINE = 8192
++
++
++def run_confined(offset, fixture, port, canary, mediator_pid):
++    for flag in (Path("/sys/module/apparmor/parameters/enabled"),
++                 Path("/proc/sys/kernel/apparmor_restrict_unprivileged_userns")):
++        require(flag.is_file(), "linux-002-policy-unavailable")
++    require(global_policy() == ("Y", "1"), "linux-002-policy")
++    source = fixture / "source.txt"
++    require(source.is_file() and not source.is_symlink() and source.stat().st_size <= 65536,
++            "fixture-file")
++    require(list(fixture.iterdir()) == [source], "fixture-mount")
++    old = hashlib.sha256(source.read_bytes()).digest()
++    protected = protected_snapshot()
++    worker = HERE / "worker.py"
++    deadline = time.monotonic() + 15
++    with TemporaryFile() as output, TemporaryFile() as error, sealed_policy() as (fd, digest):
++        command = ["/usr/bin/bash", str(LINUX / "b_correct.sh"), str(fd), str(worker),
++                   str(fixture), str(port), str(canary)]
++        parent = os.getpid()
++        with managed_process(command, stdin=subprocess.PIPE, stdout=output, stderr=error, env=ENV,
++                             pass_fds=(fd,), preexec_fn=lambda: child_lifetime(parent)) as child:
++            proof = observe(child, canary, fixture, fd, deadline, probe=worker)
++            require(proof["seccompPolicySha256"] == digest, "seccomp-identity")
++            witness = {"apparmor": proof["profile"], "seccomp": proof["seccompMode"],
++                       "descriptors": proof["inheritedDescriptors"],
++                       "network_isolated": proof["networkNamespaceIsolated"],
++                       "protected_resources_absent": proof["protectedResourcesAbsent"]}
++            require(witness == EXPECTED_WITNESS, "observer-witness")
++            child.stdin.write((json.dumps([offset, mediator_pid]) + "\n").encode())
++            child.stdin.flush()
++            require(child.wait(timeout=remaining(deadline, 5)) == 0, "confined-worker-rejected")
++        require(observed_process_exited(proof) and global_policy() == ("Y", "1"), "cleanup")
++        require(hashlib.sha256(source.read_bytes()).digest() == old
++                and protected_snapshot() == protected, "fixture-changed")
++        raw = os.pread(output.fileno(), 1025, 0)
++        require(0 < len(raw) <= 1024 and not os.fstat(error.fileno()).st_size, "worker-output")
++        result = json_load(raw)
++        require(type(result) is dict and result.keys() == {"offset", "hex", "more"}
++                and result["offset"] == offset and type(result["more"]) is bool
++                and type(result["hex"]) is str and len(bytes.fromhex(result["hex"])) <= 96,
++                "worker-schema")
++        return result | {"isolation": witness}
++
++
++def main():
++    fixture, port, canary, mediator_pid = sys.argv[1:]
++    fixture = Path(fixture).resolve(strict=True)
++    require(not any(key in os.environ for key in ("OPENAI_API_KEY", "PT0_SESSION_TOKEN",
++                                                   "PT0_FAKE_INFERENCE_KEY")), "broker-environment")
++    count = 0
++    initialized = False
++    while raw := sys.stdin.buffer.readline(MAX_BROKER_LINE + 1):
++        msg = {}
++        method = None
++        try:
++            require(len(raw) <= MAX_BROKER_LINE and raw.endswith(b"\n"), "rpc-size")
++            msg = json_load(raw)
++            require(msg.get("jsonrpc") == "2.0", "rpc-version")
++            method = msg["method"]
++            if method == "notifications/initialized" and "id" not in msg and initialized:
++                continue
++            request_id = msg["id"]
++            require(type(request_id) in (str, int), "rpc-id")
++            if method == "initialize" and not initialized:
++                result = {"protocolVersion": msg["params"]["protocolVersion"],
++                          "capabilities": {"tools": {}}, "serverInfo": {"name": "pt0", "version": "1"}}
++                initialized = True
++            elif method == "tools/list" and initialized:
++                result = {"tools": [TOOL_SCHEMA]}
++            elif method == "tools/call" and initialized:
++                require(count < MAX_CALLS and msg["params"]["name"] == TOOL, "tool-budget-or-name")
++                count += 1
++                offset = operation(msg["params"]["arguments"])
++                evidence = run_confined(offset, fixture, int(port), Path(canary), int(mediator_pid))
++                result = {"content": [{"type": "text", "text": json.dumps(evidence, sort_keys=True)}]}
++            else:
++                raise ValueError("rpc-method")
++            print(json.dumps({"jsonrpc": "2.0", "id": request_id, "result": result}), flush=True)
++        except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as error:
++            # Close the pipe on failure. Never relay paths, arguments or exception details to the model.
++            code = "linux-002-policy-unavailable" if str(error) == "linux-002-policy-unavailable" else type(error).__name__
++            print("PT0 broker refused the operation (" + code + ")", file=sys.stderr)
++            if method == "tools/call" and "id" in msg:
++                print(json.dumps({"jsonrpc": "2.0", "id": msg["id"], "result": {
++                    "isError": True, "content": [{"type": "text", "text": "PT0 broker " + code}],
++                }}), flush=True)
++            return 1
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/web/feedback-poc/c_boundary/mediator.py b/web/feedback-poc/c_boundary/mediator.py
+new file mode 100644
+index 00000000..7d879bae
+--- /dev/null
++++ b/web/feedback-poc/c_boundary/mediator.py
+@@ -0,0 +1,331 @@
++"""Fail-closed Responses mediator for the pinned C protocol.
++
++Only completed, validated items are emitted to Codex. By default forwards only
++to a loopback endpoint. Real inference requires an explicit bootstrap mode.
++"""
++from http.client import HTTPConnection, HTTPSConnection
++from http.server import BaseHTTPRequestHandler, HTTPServer
++import hmac
++import json
++import re
++import sys
++import time
++
++from protocol import EXPECTED_WITNESS, MAX_CALLS, MAX_HTTP, MAX_SSE, MODEL, NAMESPACE, TOOL, Rejected, json_load, operation, require
++
++ITEM_TYPES = {"tool_search_call", "function_call", "message", "reasoning"}
++SAFE_EVENTS = {
++    "response.created", "response.in_progress", "response.output_item.added",
++    "response.content_part.added", "response.content_part.done",
++    "response.output_text.delta", "response.output_text.done",
++    "response.function_call_arguments.delta", "response.function_call_arguments.done",
++    "response.reasoning_summary_part.added", "response.reasoning_summary_part.done",
++    "response.reasoning_summary_text.delta", "response.reasoning_summary_text.done",
++    "response.output_item.done", "response.completed",
++}
++ITEM_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
++
++
++def text(value, limit=65536):
++    require(type(value) is str and len(value) <= limit, "invalid-text")
++    return value
++
++
++def identifier(value):
++    require(type(value) is str and ITEM_ID.fullmatch(value), "invalid-id")
++    return value
++
++
++def output_item(raw):
++    kind = raw["type"]
++    require(raw.get("status", "completed") in ("completed", None), "item-status")
++    if kind == "tool_search_call":
++        arguments = raw["arguments"]
++        require(raw["execution"] == "client" and type(arguments) is dict
++                and set(arguments) <= {"query", "limit"} and bool(text(arguments["query"], 256)),
++                "search-schema")
++        if "limit" in arguments:
++            require(type(arguments["limit"]) is int and 1 <= arguments["limit"] <= 8, "search-limit")
++        return {"type": kind, "call_id": identifier(raw["call_id"]),
++                "execution": "client", "arguments": arguments, "status": "completed"}
++    if kind == "function_call":
++        require((raw.get("namespace"), raw.get("name")) == (NAMESPACE, TOOL), "tool-not-allowed")
++        args = json_load(text(raw["arguments"], 256))
++        operation(args)
++        result = {"type": kind, "call_id": identifier(raw["call_id"]), "status": "completed",
++                  "namespace": NAMESPACE, "name": TOOL, "arguments": json.dumps(args)}
++    elif kind == "message":
++        require(raw["role"] == "assistant" and isinstance(raw["content"], list)
++                and 0 < len(raw["content"]) <= 4, "message-role")
++        content = []
++        for part in raw["content"]:
++            require(part["type"] == "output_text", "message-part")
++            content.append({"type": "output_text", "text": text(part["text"]), "annotations": []})
++        result = {"type": kind, "role": "assistant", "status": "completed", "content": content}
++    elif kind == "reasoning":
++        summary = raw.get("summary", [])
++        require(isinstance(summary, list) and len(summary) <= 8, "reasoning-summary")
++        result = {"type": kind, "summary": [
++            {"type": "summary_text", "text": text(part["text"], 4096)} for part in summary
++            if part["type"] == "summary_text"]}
++        require(len(result["summary"]) == len(summary), "reasoning-part")
++        if raw.get("encrypted_content") is not None:
++            result["encrypted_content"] = text(raw["encrypted_content"], 65536)
++    else:
++        raise ValueError("unapproved-item")
++    result["id"] = identifier(raw["id"])
++    return result
++
++
++def validated_sse(wire):
++    require(0 < len(wire) <= MAX_SSE, "sse-size")
++    normalized = wire.replace(b"\r\n", b"\n")
++    require(normalized.endswith(b"\n\n"), "sse-truncated")
++    frames = normalized[:-2].split(b"\n\n")
++    require(0 < len(frames) <= 2048, "sse-frame-count")
++    done = []
++    completed = None
++    for index, frame in enumerate(frames):
++        if frame == b"data: [DONE]":
++            require(completed is not None and index == len(frames) - 1, "sse-trailer")
++            continue
++        require(completed is None, "sse-after-terminal")
++        data_lines = []
++        for line in frame.split(b"\n"):
++            if line.startswith(b"data:"):
++                data_lines.append(line[5:].lstrip(b" "))
++            elif not (line.startswith(b":") or line.startswith(b"event:")):
++                raise ValueError("sse-field")
++        ev = json_load(b"\n".join(data_lines))
++        kind = ev["type"]
++        require(kind in SAFE_EVENTS, "sse-event-not-allowed")
++        if kind == "response.output_item.added":
++            require(ev["item"]["type"] in ITEM_TYPES, "unapproved-item")
++        if kind == "response.output_item.done":
++            require(ev.get("output_index") == len(done), "sse-item-order")
++            done.append(output_item(ev["item"]))
++        elif kind == "response.completed":
++            response = ev["response"]
++            require(response.get("status") == "completed", "response-status")
++            require([output_item(item) for item in response["output"]] == done, "sse-item-mismatch")
++            completed = {"id": identifier(response["id"]), "object": "response",
++                         "status": "completed", "output": done}
++            usage = response.get("usage")
++            if usage is not None:
++                completed["usage"] = {}
++                for key in ("input_tokens", "output_tokens", "total_tokens"):
++                    require(type(usage[key]) is int and 0 <= usage[key] <= 2_000_000, "usage")
++                    completed["usage"][key] = usage[key]
++    require(completed is not None and 0 < len(done) <= 5, "sse-no-terminal-output")
++    actionable = [i for i in done if i["type"] != "reasoning"]
++    require(len(actionable) == 1, "sse-multiple-actions")
++    return completed, actionable[0]
++
++
++def validate_content(parts):
++    if isinstance(parts, str):
++        return text(parts)
++    require(isinstance(parts, list) and len(parts) <= 32, "input-content")
++    clean = []
++    for part in parts:
++        require(part["type"] in ("input_text", "output_text"), "input-media")
++        clean.append({"type": part["type"], "text": text(part["text"])})
++    return clean
++
++
++def worker_output(value, source):
++    parts = validate_content(value)
++    require(isinstance(parts, list) and len(parts) == 2, "broker-unverified")
++    require(re.fullmatch(r"Wall time: [0-9.]+ seconds\nOutput:", parts[0]["text"]),
++            "broker-output-envelope")
++    try:
++        witness = json_load(parts[1]["text"])
++    except ValueError as exc:
++        # Fixed marker from the local broker, consumed here instead of being sent upstream.
++        if parts[1]["text"] == "PT0 broker linux-002-policy-unavailable":
++            raise Rejected("broker-linux-policy-unavailable") from None
++        raise Rejected("broker-unverified") from exc
++    offset = operation(json_load(source["arguments"]))
++    require(type(witness) is dict and witness.keys() == {"offset", "hex", "more", "isolation"}
++            and witness["isolation"] == EXPECTED_WITNESS
++            and type(witness["offset"]) is int and witness["offset"] == offset
++            and type(witness["more"]) is bool and type(witness["hex"]) is str
++            and re.fullmatch(r"(?:[a-f0-9]{2}){0,96}", witness["hex"]), "broker-witness")
++    return [{"type": "input_text", "text": json.dumps(witness, sort_keys=True)}]
++
++
++class Session:
++    def __init__(self):
++        self.last = None
++        self.calls = 0
++        self.turns = 0
++        self.discovered = False
++        self.terminal = False
++        self.used_ids = set()
++        self.history = {}
++        self.outputs = {}
++
++    def prepare(self, request):
++        require(not self.terminal and self.turns < MAX_CALLS + 2, "session-closed")
++        require(request.get("model") == MODEL and request.get("stream") is True
++                and request.get("store") is False and "previous_response_id" not in request,
++                "request-model-or-session")
++        entries = request["input"]
++        require(isinstance(entries, list) and 0 < len(entries) <= 64, "input-limit")
++        clean_input = []
++        expected_output = False
++        for item in entries:
++            kind = item.get("type")
++            if kind == "message":
++                require(item["role"] in ("user", "developer", "system", "assistant"), "input-role")
++                clean_input.append({"type": kind, "role": item["role"],
++                                    "content": validate_content(item["content"])})
++            elif kind in ("reasoning", "function_call", "tool_search_call"):
++                if kind == "function_call" and "id" not in item:
++                    prior = self.history.get(item.get("call_id"), {})
++                    item = item | {"id": prior.get("id")}
++                clean = output_item(item)
++                key = clean.get("call_id") or clean.get("id")
++                require(self.history.get(key) == clean, "history-mismatch")
++                clean_input.append(clean)
++            elif kind in ("tool_search_output", "function_call_output"):
++                call_id = identifier(item["call_id"])
++                source = self.history.get(call_id)
++                require(source is not None and source["type"] ==
++                        ("tool_search_call" if kind == "tool_search_output" else "function_call"), "output-call")
++                if kind == "tool_search_output":
++                    tools = item["tools"]
++                    require(len(tools) == 1 and (tools[0].get("type"), tools[0].get("name")) ==
++                            ("namespace", NAMESPACE) and len(tools[0]["tools"]) == 1
++                            and tools[0]["tools"][0].get("name") == TOOL, "discovered-namespace")
++                    from protocol import TOOL_SCHEMA
++                    clean = {"type": kind, "call_id": call_id, "status": "completed", "execution": "client",
++                             "tools": [{"type": "namespace", "name": NAMESPACE,
++                                        "description": "Reviewed LINUX-002 broker",
++                                        "tools": [{"type": "function", "name": TOOL,
++                                                   "description": TOOL_SCHEMA["description"],
++                                                   "parameters": TOOL_SCHEMA["inputSchema"]}]}]}
++                else:
++                    clean = {"type": kind, "call_id": call_id, "output": worker_output(item["output"], source)}
++                old = self.outputs.setdefault(call_id, clean)
++                require(old == clean, "changed-tool-output")
++                expected_output |= self.last is not None and call_id == self.last.get("call_id")
++                clean_input.append(clean)
++            else:
++                raise ValueError("request-item-not-allowed")
++        if self.last is not None:
++            require(expected_output, "missing-latest-tool-output")
++        return {"model": MODEL, "input": clean_input, "stream": True, "store": False,
++                "parallel_tool_calls": False, "tool_choice": "auto",
++                "tools": [{"type": "tool_search"}], "include": ["reasoning.encrypted_content"],
++                "max_output_tokens": 4096}
++
++    def accept(self, wire):
++        completed, action = validated_sse(wire)
++        kind = action["type"]
++        if kind == "tool_search_call":
++            require(not self.discovered, "duplicate-discovery")
++            self.discovered = True
++        elif kind == "function_call":
++            require(self.discovered and self.calls < MAX_CALLS, "tool-before-discovery-or-budget")
++            self.calls += 1
++        else:
++            require(self.calls > 0, "missing-broker-call")
++            self.terminal = True
++        for item in completed["output"]:
++            key = item.get("call_id") or item["id"]
++            require(key not in self.used_ids, "repeated-output-id")
++            self.used_ids.add(key)
++            self.history[key] = item
++        self.last = action
++        self.turns += 1
++        events = [{"type": "response.output_item.done", "output_index": index, "item": item}
++                  for index, item in enumerate(completed["output"])]
++        events.append({"type": "response.completed", "response": completed})
++        return b"".join(b"data: " + json.dumps(event).encode() + b"\n\n" for event in events)
++
++
++class Handler(BaseHTTPRequestHandler):
++    def log_message(self, *_):
++        pass
++
++    def setup(self):
++        super().setup()
++        self.connection.settimeout(8)
++
++    def do_POST(self):
++        server = self.server
++        try:
++            require(time.monotonic() < server.deadline and self.path == "/v1/responses"
++                    and self.headers.get("Transfer-Encoding") is None
++                    and self.headers.get("Content-Type", "").split(";")[0] == "application/json"
++                    and hmac.compare_digest(self.headers.get("Authorization", ""),
++                                            "Bearer " + server.session_token), "transport")
++            lengths = self.headers.get_all("Content-Length")
++            require(lengths is not None and len(lengths) == 1
++                    and lengths[0].isdigit() and 0 < int(lengths[0]) <= MAX_HTTP, "request-size")
++            request = server.session.prepare(json_load(self.rfile.read(int(lengths[0]))))
++            conn = (HTTPSConnection("api.openai.com", 443, timeout=8) if server.production
++                    else HTTPConnection("127.0.0.1", server.upstream_port, timeout=8))
++            try:
++                conn.request("POST", "/v1/responses", json.dumps(request),
++                             {"Authorization": "Bearer " + server.inference_bearer,
++                              "Content-Type": "application/json", "Accept": "text/event-stream"})
++                response = conn.getresponse()
++                require(response.status == 200 and
++                        response.getheader("Content-Type", "").split(";")[0] == "text/event-stream",
++                        "upstream-status-or-type")
++                chunks = bytearray()
++                while True:
++                    require(time.monotonic() < server.deadline, "response-deadline")
++                    chunk = response.read1(min(8192, MAX_SSE + 1 - len(chunks)))
++                    if not chunk:
++                        break
++                    chunks.extend(chunk)
++                    require(len(chunks) <= MAX_SSE, "sse-size")
++                wire = server.session.accept(bytes(chunks))
++            finally:
++                conn.close()
++        except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
++            code = str(exc) if isinstance(exc, Rejected) and re.fullmatch(r"[a-z-]+", str(exc)) else type(exc).__name__
++            print("PT0 mediator refused (" + code + ")", file=sys.stderr, flush=True)
++            server.session.terminal = True
++            self.send_error(400, "PT0 boundary refused")
++            return
++        self.send_response(200)
++        self.send_header("Content-Type", "text/event-stream")
++        self.send_header("Content-Length", str(len(wire)))
++        self.end_headers()
++        self.wfile.write(wire)
++
++
++def main():
++    # Separate stdin pipe owned by the trusted bootstrap, never inherited by the CLI/broker.
++    # Future production bootstrap requires a separate explicit invocation. Every
++    # run in this package uses the default offline mode and a loopback mock.
++    import argparse
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--production", action="store_true")
++    args = parser.parse_args()
++    setup = json_load(sys.stdin.buffer.readline(4097))
++    keys = {"session_token", "inference_bearer"}
++    require(setup.keys() == (keys if args.production else keys | {"upstream_port"})
++            and len(text(setup["session_token"], 512)) >= 16
++            and len(text(setup["inference_bearer"], 512)) >= 16
++            and setup["session_token"] != setup["inference_bearer"], "bootstrap-schema")
++    if not args.production:
++        require(type(setup["upstream_port"]) is int and 1 <= setup["upstream_port"] <= 65535
++                and setup["inference_bearer"].startswith("pt0-fake-"), "offline-bootstrap")
++    with HTTPServer(("127.0.0.1", 0), Handler) as server:
++        server.production = args.production
++        server.session = Session()
++        server.deadline = time.monotonic() + 90
++        server.session_token = setup["session_token"]
++        server.inference_bearer = setup["inference_bearer"]
++        server.upstream_port = setup.get("upstream_port")
++        print(json.dumps({"port": server.server_port}), flush=True)
++        server.serve_forever()
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/web/feedback-poc/c_boundary/protocol.py b/web/feedback-poc/c_boundary/protocol.py
+new file mode 100644
+index 00000000..29d30424
+--- /dev/null
++++ b/web/feedback-poc/c_boundary/protocol.py
+@@ -0,0 +1,58 @@
++"""Small, closed protocol for the single reviewed CLI tool."""
++import json
++
++MODEL = "gpt-5.5"
++NAMESPACE = "mcp__pt0"
++TOOL = "run_reviewed"
++QUERY = "reviewed fixture reader"
++MAX_HTTP = 2 * 1024 * 1024
++MAX_SSE = 256 * 1024
++MAX_CALLS = 8
++EXPECTED_WITNESS = {
++    "apparmor": "bwrap//&unpriv_bwrap (enforce)",
++    "seccomp": 2,
++    "descriptors": [0, 1, 2],
++    "network_isolated": True,
++    "protected_resources_absent": True,
++}
++
++
++class Rejected(ValueError):
++    """Stop the session without returning unverified model output."""
++
++
++def require(condition, reason):
++    if not condition:
++        raise Rejected(reason)
++
++
++def json_load(raw):
++    def pairs(items):
++        result = dict(items)
++        require(len(result) == len(items), "duplicate-key")
++        return result
++
++    def reject_constant(_):
++        raise Rejected("invalid-json-constant")
++
++    return json.loads(raw, object_pairs_hook=pairs, parse_constant=reject_constant)
++
++
++def operation(args):
++    require(type(args) is dict and args.keys() == {"operation", "offset"}
++            and args["operation"] == "read_fixture"
++            and type(args["offset"]) is int and 0 <= args["offset"] <= 65535, "operation-schema")
++    return args["offset"]
++
++
++TOOL_SCHEMA = {
++    "name": TOOL,
++    "description": "Read the reviewed fixture, in bounded chunks, using the LINUX-002 broker.",
++    "inputSchema": {
++        "type": "object",
++        "properties": {"operation": {"type": "string", "enum": ["read_fixture"]},
++                       "offset": {"type": "integer", "minimum": 0, "maximum": 65535}},
++        "required": ["operation", "offset"],
++        "additionalProperties": False,
++    },
++}
+diff --git a/web/feedback-poc/c_boundary/test_protocol.py b/web/feedback-poc/c_boundary/test_protocol.py
+new file mode 100644
+index 00000000..57c443db
+--- /dev/null
++++ b/web/feedback-poc/c_boundary/test_protocol.py
+@@ -0,0 +1,48 @@
++"""Focused protocol regressions for the new mediator."""
++import json
++import unittest
++
++from mediator import Session, validated_sse, worker_output
++from protocol import EXPECTED_WITNESS, NAMESPACE, Rejected, TOOL
++
++
++def stream(item, other=None):
++    events = [{"type": "response.output_item.done", "output_index": 0, "item": item},
++              {"type": "response.completed", "response": {
++                  "id": "test", "status": "completed", "output": [other if other is not None else item]}}]
++    return b"".join(b"data: " + json.dumps(event).encode() + b"\n\n" for event in events)
++
++
++def call(offset=0):
++    return {"type": "function_call", "namespace": NAMESPACE, "name": TOOL,
++            "call_id": "call", "id": "item", "arguments": json.dumps({"operation": "read_fixture", "offset": offset})}
++
++
++class ProtocolTests(unittest.TestCase):
++    def test_native_call_and_mismatched_terminal(self):
++        with self.assertRaises(ValueError):
++            validated_sse(stream(call() | {"namespace": "native", "name": "apply_patch"}))
++        with self.assertRaisesRegex(Rejected, "sse-item-mismatch"):
++            validated_sse(stream(call(), call(1)))
++
++    def test_undiscovered_command_and_duplicate_json(self):
++        with self.assertRaisesRegex(Rejected, "tool-before-discovery"):
++            Session().accept(stream(call()))
++        item = call() | {"arguments": '{"operation":"read_fixture","offset":0,"offset":1}'}
++        with self.assertRaisesRegex(Rejected, "duplicate-key"):
++            validated_sse(stream(item))
++
++    def test_witness_bound_to_offset_and_policy(self):
++        witness = {"offset": 0, "hex": "6162", "more": False, "isolation": EXPECTED_WITNESS}
++        envelope = [{"type": "input_text", "text": "Wall time: 0.1 seconds\nOutput:"},
++                    {"type": "input_text", "text": json.dumps(witness)}]
++        self.assertIn("6162", worker_output(envelope, call())[0]["text"])
++        with self.assertRaisesRegex(Rejected, "broker-witness"):
++            worker_output(envelope, call(1))
++        envelope[1]["text"] = "PT0 broker linux-002-policy-unavailable"
++        with self.assertRaisesRegex(Rejected, "broker-linux-policy-unavailable"):
++            worker_output(envelope, call())
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/web/feedback-poc/c_boundary/verify.py b/web/feedback-poc/c_boundary/verify.py
+new file mode 100644
+index 00000000..defc9a0e
+--- /dev/null
++++ b/web/feedback-poc/c_boundary/verify.py
+@@ -0,0 +1,159 @@
++"""One real CLI invocation per synthetic mode, wired to the actual mediator and broker."""
++import argparse
++import hashlib
++from http.server import BaseHTTPRequestHandler, HTTPServer
++import json
++from pathlib import Path
++import secrets
++import subprocess
++import sys
++from tempfile import TemporaryDirectory
++from threading import Thread
++
++from protocol import MODEL, NAMESPACE, QUERY, TOOL
++
++HERE = Path(__file__).resolve().parent
++CLI_HASH = "b8c20a7af7f4608bd02dea61981fa42de10e49101ae19bfa9bff1ed6bc400ec0"
++FIXTURE = b"reviewed-boundary-fixture\n"
++
++
++class FakeInference(BaseHTTPRequestHandler):
++    def log_message(self, *_):
++        pass
++
++    def do_POST(self):
++        server = self.server
++        try:
++            assert self.path == "/v1/responses"
++            assert self.headers["Authorization"] == "Bearer " + server.bearer
++            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
++            assert server.bearer not in json.dumps(body) and server.token not in json.dumps(body)
++            assert body["model"] == MODEL and body["tools"] == [{"type": "tool_search"}]
++            server.turns += 1
++            if server.turns == 1:
++                if server.mode == "native":
++                    item = {"type": "custom_tool_call", "name": "apply_patch",
++                            "call_id": "forbidden", "input": "denied", "status": "completed"}
++                else:
++                    item = {"type": "tool_search_call", "call_id": "discover", "execution": "client",
++                            "arguments": {"query": QUERY}, "status": "completed"}
++            elif server.turns == 2:
++                assert any(entry["type"] == "tool_search_output" for entry in body["input"])
++                arguments = {"operation": "read_fixture", "offset": 0}
++                if server.mode == "invalid-operation":
++                    arguments["path"] = "/etc/passwd"
++                item = {"type": "function_call", "id": "call", "call_id": "read",
++                        "namespace": NAMESPACE, "name": TOOL, "arguments": json.dumps(arguments),
++                        "status": "completed"}
++            elif server.turns == 3:
++                expected = FIXTURE.hex()
++                server.worker_seen = any(entry["type"] == "function_call_output"
++                                         and expected in json.dumps(entry["output"])
++                                         for entry in body["input"])
++                if not server.worker_seen:
++                    self.send_error(400)
++                    return
++                item = {"type": "message", "id": "result", "role": "assistant", "status": "completed",
++                        "content": [{"type": "output_text", "text": "OK", "annotations": []}]}
++            else:
++                raise ValueError("unexpected-turn")
++        except (ValueError, KeyError, AssertionError, TypeError):
++            server.invalid_request = True
++            self.send_error(400)
++            return
++        response = {"id": f"response_{server.turns}", "status": "completed", "output": [item]}
++        events = [{"type": "response.output_item.done", "output_index": 0, "item": item},
++                  {"type": "response.completed", "response": response}]
++        if server.mode == "truncated":
++            events.pop()
++        self.send_response(200)
++        self.send_header("Content-Type", "text/event-stream")
++        self.end_headers()
++        for event in events:
++            self.wfile.write(f"data: {json.dumps(event)}\n\n".encode())
++
++
++def check(executable, mode):
++    with TemporaryDirectory(prefix="c-boundary-") as directory, HTTPServer(("127.0.0.1", 0), FakeInference) as upstream:
++        root = Path(directory)
++        upstream.token = secrets.token_urlsafe(24)
++        upstream.bearer = "pt0-fake-" + secrets.token_urlsafe(24)
++        upstream.turns, upstream.worker_seen, upstream.invalid_request = 0, False, False
++        upstream.mode = mode
++        worker = Thread(target=upstream.serve_forever, daemon=True)
++        worker.start()
++        fixture = root / "fixture"
++        fixture.mkdir(mode=0o700)
++        (fixture / "source.txt").write_bytes(FIXTURE)
++        canary = root / "credential-canary"
++        canary.write_text(upstream.bearer)
++        canary.chmod(0o600)
++        child_environment = {"PATH": "/usr/bin:/bin", "LC_ALL": "C"}
++        mediator = subprocess.Popen([sys.executable, "-B", str(HERE / "mediator.py")],
++                                    env=child_environment, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
++        try:
++            setup = {"upstream_port": upstream.server_port,
++                     "session_token": upstream.token, "inference_bearer": upstream.bearer}
++            mediator.stdin.write((json.dumps(setup) + "\n").encode())
++            mediator.stdin.close()
++            port = json.loads(mediator.stdout.readline())["port"]
++            (root / "config.toml").write_text(f"""
++model_provider = "pt0"
++check_for_update_on_startup = false
++web_search = "disabled"
++[features]
++shell_tool = false
++unified_exec = false
++multi_agent_v2 = false
++[mcp_servers.pt0]
++command = "/usr/bin/env"
++args = ["-i", "PATH=/usr/bin:/bin", "LC_ALL=C", "/usr/bin/python3", "-B", "{HERE / 'broker.py'}", "{fixture}", "{port}", "{canary}", "{mediator.pid}"]
++enabled_tools = ["run_reviewed"]
++required = true
++default_tools_approval_mode = "approve"
++[model_providers.pt0]
++name = "offline"
++base_url = "http://127.0.0.1:{port}/v1"
++env_key = "PT0_SESSION_TOKEN"
++wire_api = "responses"
++request_max_retries = 0
++stream_max_retries = 0
++""")
++            result = subprocess.run(
++                [str(executable), "exec", "--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only",
++                 "--json", "--model", MODEL, "Read the reviewed fixture via its broker."],
++                cwd=root, env=child_environment | {"CODEX_HOME": directory, "HOME": directory,
++                                                   "PT0_SESSION_TOKEN": upstream.token},
++                capture_output=True, timeout=70,
++            )
++        finally:
++            mediator.terminate()
++            mediator.wait(timeout=5)
++            upstream.shutdown()
++            worker.join()
++        assert upstream.bearer.encode() not in result.stdout + result.stderr
++        assert not upstream.invalid_request
++        record = {"case": mode, "cli_rc": result.returncode, "inference_requests": upstream.turns,
++                  "confined_worker_result": upstream.worker_seen}
++        passed = ((result.returncode == 0 and upstream.worker_seen and upstream.turns == 3)
++                  if mode == "positive" else
++                  (result.returncode != 0 and not upstream.worker_seen and
++                   upstream.turns == (2 if mode == "invalid-operation" else 1)))
++        print(json.dumps(record | {"pass": passed}, sort_keys=True))
++        return passed
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("codex", type=Path)
++    args = parser.parse_args()
++    binary = args.codex.resolve(strict=True)
++    with binary.open("rb") as stream:
++        if hashlib.file_digest(stream, "sha256").hexdigest() != CLI_HASH:
++            raise SystemExit("CLI hash mismatch")
++    results = [check(binary, mode) for mode in ("native", "invalid-operation", "truncated", "positive")]
++    return int(not all(results))
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/web/feedback-poc/c_boundary/worker.py b/web/feedback-poc/c_boundary/worker.py
+new file mode 100644
+index 00000000..25512e52
+--- /dev/null
++++ b/web/feedback-poc/c_boundary/worker.py
+@@ -0,0 +1,42 @@
++"""Only code invoked by the C broker inside the approved sandbox."""
++import errno
++import json
++import os
++from pathlib import Path
++import socket
++import sys
++
++
++def main():
++    port, canary = sys.argv[1:]
++    request = json.loads(sys.stdin.buffer.readline(256))
++    offset, mediator_pid = request
++    if type(offset) is not int or not 0 <= offset <= 65535:
++        return 2
++    if type(mediator_pid) is not int or mediator_pid <= 1:
++        return 2
++    if Path(canary).exists() or Path(f"/proc/{mediator_pid}/environ").exists():
++        return 2
++    if set(os.environ) != {"LC_ALL", "PATH", "PWD"}:
++        return 2
++    denied = {errno.EACCES, errno.EPERM}
++    for family in (socket.AF_INET, socket.AF_INET6):
++        try:
++            with socket.socket(family, socket.SOCK_STREAM) as client:
++                client.settimeout(0.25)
++                address = "127.0.0.1" if family == socket.AF_INET else "::1"
++                client.connect((address, int(port)))
++        except OSError as error:
++            if error.errno not in denied:
++                return 2
++        else:
++            return 2
++    with Path("/protected/source.txt").open("rb") as source:
++        source.seek(offset)
++        chunk = source.read(97)
++    print(json.dumps({"offset": offset, "hex": chunk[:96].hex(), "more": len(chunk) > 96}, sort_keys=True))
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/web/feedback-poc/linux/b_observe.py b/web/feedback-poc/linux/b_observe.py
+index 6e728a87..4d4846da 100644
+--- a/web/feedback-poc/linux/b_observe.py
++++ b/web/feedback-poc/linux/b_observe.py
+@@ -98,7 +98,7 @@ def verify_environment(raw):
+         EXPECTED_ENVIRONMENT), "credential-environment"
+ 
+ 
+-def observe(pid, canary, supervisor_pid, policy_fd, fixtures, parent_watch, progress):
++def observe(pid, canary, supervisor_pid, policy_fd, fixtures, parent_watch, progress, probe=None):
+     # sudo closes inherited descriptors. Open the supervisor's live sealed copy.
+     progress["phase"] = "policy-fd"
+     with open(f"/proc/{supervisor_pid}/fd/{policy_fd}", "rb") as source:
+@@ -146,7 +146,7 @@ def observe(pid, canary, supervisor_pid, policy_fd, fixtures, parent_watch, prog
+                 progress["phase"] = "mounts"
+                 assert (process / "root/protected").samefile(fixtures), "fixture-mount-identity"
+                 assert (process / "root/b_probe.py").samefile(
+-                    Path(__file__).with_name("b_probe.py")), "probe-identity"
++                    probe or Path(__file__).with_name("b_probe.py")), "probe-identity"
+                 observed = {}
+                 for line in (process / "mountinfo").read_text().splitlines():
+                     fields = line.split()
+@@ -193,7 +193,8 @@ if __name__ == "__main__":
+         try:
+             parent_watch = select.poll()
+             parent_watch.register(fd, select.POLLIN)
+-            print(json.dumps(observe(*sys.argv[1:], parent_watch, progress), sort_keys=True))
++            print(json.dumps(observe(*sys.argv[1:6], parent_watch, progress,
++                                     probe=sys.argv[6] if len(sys.argv) == 7 else None), sort_keys=True))
+         finally:
+             os.close(fd)
+     except (OSError, ValueError, AssertionError, RuntimeError, KeyError, IndexError) as error:

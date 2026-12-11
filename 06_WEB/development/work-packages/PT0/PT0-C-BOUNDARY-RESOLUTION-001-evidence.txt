@@ -1,0 +1,16 @@
+test_native_call_and_mismatched_terminal (test_protocol.ProtocolTests.test_native_call_and_mismatched_terminal) ... ok
+test_undiscovered_command_and_duplicate_json (test_protocol.ProtocolTests.test_undiscovered_command_and_duplicate_json) ... ok
+test_witness_bound_to_offset_and_policy (test_protocol.ProtocolTests.test_witness_bound_to_offset_and_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+PT0 mediator refused (ValueError)
+PT0 mediator refused (operation-schema)
+PT0 mediator refused (sse-no-terminal-output)
+PT0 mediator refused (broker-linux-policy-unavailable)
+{"case": "native", "cli_rc": 1, "confined_worker_result": false, "inference_requests": 1, "pass": true}
+{"case": "invalid-operation", "cli_rc": 1, "confined_worker_result": false, "inference_requests": 2, "pass": true}
+{"case": "truncated", "cli_rc": 1, "confined_worker_result": false, "inference_requests": 1, "pass": true}
+{"case": "positive", "cli_rc": 1, "confined_worker_result": false, "inference_requests": 2, "pass": false}

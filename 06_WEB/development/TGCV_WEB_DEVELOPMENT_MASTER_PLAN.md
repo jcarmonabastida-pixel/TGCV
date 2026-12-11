@@ -803,7 +803,7 @@ Criterios B01–B12 en Acceptance Criteria A.2; plan B.1–B.4 en Work Packages.
 
 ### 9.9 Arquitectura de seguridad objetivo de la etapa C — mediación de inferencia y ejecución confinada
 
-**Estado:** arquitectura objetivo aprobada mediante DEC-PT0-C-BOUNDARY-RESOLUTION-001 (2026-12-11); implementación y acreditación integral pendientes. Aplica exclusivamente a la modalidad auxiliar selectiva con API de pago. Codex Cloud mediante Plus continúa siendo la modalidad preferente.
+**Estado:** arquitectura objetivo aprobada mediante DEC-PT0-C-BOUNDARY-RESOLUTION-001 (2026-12-11); candidato de implementación disponible, acreditación integral pendiente. Aplica exclusivamente a la modalidad auxiliar selectiva con API de pago. Codex Cloud mediante Plus continúa siendo la modalidad preferente.
 
 ```mermaid
 flowchart TD
@@ -834,6 +834,8 @@ flowchart TD
 | Broker MCP LINUX-002 | Operaciones tipadas y acotadas al caso, sin shell ni rutas arbitrarias; ejecución exclusivamente mediante el lanzador obligatorio y comprobación de identidad del proceso. |
 | Entorno confinado | Bubblewrap de distribución, AppArmor enforce, seccomp, namespaces, montajes y descriptores acotados, red aislada. Sin acceso a credencial, transporte de inferencia ni recursos protegidos. |
 | Consumidor terminal y J03/J04 | Propuesta como dato no confiable. Consumidor externo al run productor: exige conclusión satisfactoria, identidad, intento, SHA, vigencia y digest; revalida identidad tras descarga. J03 integra solo rutas autorizadas en índice desechable; J04 revalida el árbol exacto. No escritura remota automática ni promoción sin controles y aceptación aplicables. |
+
+Candidato de mediador SSE y broker LINUX-002 implementado. Tres negativos conjuntos PASS con CLI fijado. El recorrido positivo alcanzó el broker y cerró en precheck por falta de soporte AppArmor/Linux local; ejecución confinada positiva pendiente. C01–C04 con API real siguen STOP, 2/6 despachos consumidos. [Resolución de frontera C](work-packages/PT0/PT0-C-BOUNDARY-RESOLUTION-001-REPORT.md).
 
 **Puertas de aceptación:** demostrar en una misma invocación del CLI fijado, con credencial ficticia, la selección de la herramienta autorizada, el paso obligatorio por el broker y la ejecución confinada; rechazar herramientas nativas, SSE inválido y accesos al canario o al transporte. Acreditar protección efectiva de rama, permisos mínimos, modelo y margen del proyecto; incorporar el consumidor terminal al circuito C. Los resultados parciales de H01–H06 y del prototipo MCP no sustituyen esta acreditación integrada.
 

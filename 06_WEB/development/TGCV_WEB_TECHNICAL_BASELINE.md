@@ -31,7 +31,9 @@ Preflight de C parcial. Codex CLI local 0.172.0-alpha.2 hizo una única petició
 
 CF03/B10 PASS hospedado en el vencimiento interno del run 48685796796, intento 1, 44 s, evidencia 16474576545 verificada. Contención ante cancelación externa acreditada parcialmente. C01–C04 NOT RUN y C sigue STOP. [Ejecución hospedada CF03/B10](work-packages/PT0/PT0-CLOSURE-CF03-48685796796.md).
 
-Preflight hospedado sin API completado en el run 48688579260, intento 1, 63 s. H02 PASS en binario/configuración ensayados; H05 PASS de entrega e integración provisional, H06 PASS Playwright/axe en Chromium tablet y móvil. H01, H03 y H04 parciales. C01–C04 con API real siguen STOP. Despachos consumidos 2/6. [Resultado del preflight hospedado](work-packages/PT0/PT0-C-PREFLIGHT-HOSTED-001-REPORT.md). Preparación posterior al preflight hospedado. Codex CLI invocó el MCP de prueba con credencial ficticia y el filtro rechazó una herramienta nativa. El adaptador de entrega terminal pasó cinco comprobaciones locales nuevas. Falta acreditar la conexión obligatoria a LINUX-002, la protección de escritura y disponibilidad/margen del proyecto. C01–C04 con API real siguen STOP, 2/6 despachos consumidos. [Frontera CLI y conexión terminal](work-packages/PT0/PT0-CLOSURE-C-BOUNDARY-001.md).
+Preflight hospedado sin API completado en el run 48688579260, intento 1, 63 s. H02 PASS en binario/configuración ensayados; H05 PASS de entrega e integración provisional, H06 PASS Playwright/axe en Chromium tablet y móvil. H01, H03 y H04 parciales. C01–C04 con API real siguen STOP. Despachos consumidos 2/6. [Resultado del preflight hospedado](work-packages/PT0/PT0-C-PREFLIGHT-HOSTED-001-REPORT.md).
+
+Candidato de mediador SSE y broker LINUX-002 implementado. Tres negativos conjuntos PASS con CLI fijado. El recorrido positivo alcanzó el broker y cerró en precheck por falta de soporte AppArmor/Linux local; ejecución confinada positiva pendiente. C01–C04 con API real siguen STOP, 2/6 despachos consumidos. [Resolución de frontera C](work-packages/PT0/PT0-C-BOUNDARY-RESOLUTION-001-REPORT.md).
 
 ## 2. Herramientas y versiones
 
