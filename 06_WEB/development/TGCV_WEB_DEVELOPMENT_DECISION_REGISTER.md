@@ -56,3 +56,8 @@ La preparación técnica no concede automáticamente ejecución de F1, F3 o F4 n
 Las autorizaciones, run IDs, hashes y diagnósticos anteriores están disponibles en el [registro de decisiones de la revisión fijada](https://github.com/jcarmonabastida-pixel/TGCV/blob/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development/TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) y en los expedientes individuales de `work-packages/PT0/`. No se borran ni se presentan como mandatos actuales.
 
 Cuando una nueva decisión cambie este registro, deberá modificarse la sección conceptual correspondiente del Plan Maestro o de las instrucciones operativas, no añadirse al documento una crónica acumulativa.
+
+
+### Decisión PT0-TRANS-06 · 2026-12-11
+
+D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). Pendiente consolidación de artefactos y controles de cierre; PT0 permanece abierto.

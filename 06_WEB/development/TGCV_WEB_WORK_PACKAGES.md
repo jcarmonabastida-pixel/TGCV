@@ -124,6 +124,8 @@ Los paquetes existentes de estas dos experiencias pueden comenzar en paralelo co
 
 El Playground ofrece una introducción al cambio de posibilidades accesibles; el Demostrador Integrado reúne el motor Full Chain y el recorrido VALUE en una interfaz única. El Value Explorer no tiene implementación anterior, por lo que su funcionalidad deberá diseñarse dentro de ese demostrador.
 
+PT4.3-AUTO es la actividad interna aprobada de implementación autónoma; PT4.3 conserva el montaje y aceptación. PT2.7-PREP anticipa la preparación de la guía; PT2.7 conserva su cierre tras PT4.11. SP2-IE.5 converge en PT2.8 sin bloquear la aceptación inicial de Parte I. No cambia el catálogo canónico. Véase [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md).
+
 ### Etapa 2 · Exploradores conceptuales
 
 La implementación comienza tras aceptar la integración de la Parte I completa en Starlight (F2), con diseño y paquete autorizados. Los exploradores didácticos se vinculan al libro. El siguiente desglose es una propuesta de planificación y requiere aprobar las especificaciones y el diseño de cada experiencia.

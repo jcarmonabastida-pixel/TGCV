@@ -43,3 +43,8 @@ No se ejecutan C01–C04, no se altera `main` y no se autoriza publicación por 
 Los informes de la PoC, el ensayo hospedado, la validación de navegadores y la custodia se encuentran referenciados en el [Evidence Artifact Register](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md). Las decisiones vigentes están en el [Decision Register](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md).
 
 La cronología completa anterior a esta consolidación permanece fijada en el [Expediente histórico fijado](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development). Ese expediente permite reproducir las transiciones sin convertir el seguimiento diario en un diario de cientos de autorizaciones.
+
+
+### Decisión PT0-TRANS-06 · 2026-12-11
+
+D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). Pendiente consolidación de artefactos y controles de cierre; PT0 permanece abierto.

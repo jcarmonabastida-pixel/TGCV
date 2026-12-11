@@ -19,6 +19,8 @@ El modelo de gestión y LB0 se definen en §§7.1 y 8.1 del Plan Maestro. PT0-TR
 
 El proceso no activa el corrector autónomo. Tampoco presupone navegación Playwright dentro del ejecutor de Codex Cloud.
 
+Dirección ha aprobado el relevo humano como protocolo operativo inicial. La concurrencia real entre sesiones Codex, la persistencia y el despacho automático no están acreditados; se medirán durante el piloto autorizado. Véase [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md).
+
 ## 2. Inicio de un paquete
 
 Antes de trabajar se recuperan desde GitHub la ficha autorizada, el Plan Maestro, los AGENTS pertinentes, las fuentes y los criterios de aceptación. Se verifica el repositorio, la referencia de integración y el estado del checkout. Se contrasta la referencia con el manifiesto LB0 y la planificación vigente, sin restaurar ni alterar la línea base. La ficha identifica ID, predecesores, rama, SHA, archivos exclusivos, interfaces, entregables, pruebas, límites y condiciones de integración. Una divergencia o modificación ajena se conserva y se comunica, no se elimina automáticamente.

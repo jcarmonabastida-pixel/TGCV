@@ -177,6 +177,8 @@ Cada encargo de Codex delimitará SHA base, rama, archivos y entregables exclusi
 
 La actuación PT0-TRANS-06 prepara el paquete integral y realiza una prueba de concepto acotada de Work: gestión de encargos concurrentes, contexto, programación, actualización de entregables, dependencias, exportación y transferencia de resultados a Codex. Si una capacidad no está disponible, se conservará el relevo humano. El resultado será una decisión de adopción basada en evidencia, no una nueva infraestructura experimental.
 
+La planificación de referencia adopta tres líneas concurrentes con relevo humano, dos como alternativa. El escenario integral incluye Learning provisional y estima 57 días hábiles nivelados (CPM 41), sujeto a capacidad real y replanificación. Véase [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md).
+
 ## 8. Gobernanza, seguridad y continuidad
 
 Cada trabajo comienza con una ficha que fija objetivo, fuentes, referencia Git, alcance, exclusiones, entregables, pruebas y aceptación. El inicio de un paquete no autoriza por sí solo escrituras remotas, cambios en main, despliegues ni gastos.

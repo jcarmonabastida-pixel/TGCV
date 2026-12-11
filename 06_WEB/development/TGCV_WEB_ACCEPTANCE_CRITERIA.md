@@ -64,3 +64,8 @@ La publicación selectiva requiere un manifiesto de evidencias y recursos con ID
 Cada informe debe especificar qué se ejecutó y con qué referencia; distinguir resultados, exclusiones justificadas y pruebas bloqueadas. Un error no se suprime para conseguir un PASS aparente. El [registro de evidencias](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md) indica dónde conservar originales e informes.
 
 Las protecciones del navegador y del ejecutor no se relajan para salvar una prueba. La revalidación se solicita según su autorización específica; el procedimiento técnico se desarrolla en el [contrato de navegadores](technical/TGCV_WEB_BROWSER_VALIDATION_CONTRACT.md).
+
+
+### Decisión PT0-TRANS-06 · 2026-12-11
+
+D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). Pendiente consolidación de artefactos y controles de cierre; PT0 permanece abierto.
