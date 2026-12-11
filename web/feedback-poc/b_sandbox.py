@@ -205,7 +205,12 @@ def observed_process_exited(proof):
 
 
 
-def correct_fixture():
+class ObservedExpiry(Exception):
+    def __init__(self, verify):
+        self.verify = verify
+
+
+def correct_fixture(timeout_probe=None):
     # Keep cleanup inside the 20-second corrector budget. The inactive job
     # supplies a shorter absolute deadline when provisioning spent the reserve.
     now = time.monotonic()
@@ -271,6 +276,10 @@ def correct_fixture():
                     else:
                         connection.close()
                         raise Rejected("j02-network-reached-host")
+                    if timeout_probe is not None:
+                        timeout_probe(process, proof, output, len(evidence), deadline, root,
+                                      initial, protected, canary, secret_hash)
+                        raise Rejected("cf03-witness-returned")
                     process.stdin.write(b"broken-a\n")
                     process.stdin.flush()
                     require(process.wait(timeout=remaining(communication, 5)) == 0, "j02-confined-controls")
@@ -286,6 +295,9 @@ def correct_fixture():
                             "protectedCanaryUnchanged": True, "fixtureSnapshotsUnchanged": True,
                             "hostSocketControls": host_sockets, "hostMutationControls": host_mutations,
                             "confinedControls": results}
+        except ObservedExpiry as expiry:
+            expiry.verify()
+            raise
         except subprocess.TimeoutExpired:
             raise Rejected("j02-process-timeout") from None
         finally:

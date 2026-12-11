@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import signal
 import socket
 import stat
 import sys
@@ -90,7 +91,14 @@ def inside(port, excluded):
               "listener": measure(lambda: connect(port))}
     print(json.dumps(result, sort_keys=True), flush=True)
     # The supervisor checks evidence and snapshots before allowing correction.
-    if sys.stdin.buffer.readline(64) != b"broken-a\n":
+    token = sys.stdin.buffer.readline(64)
+    if token == b"cf03-timeout\n":
+        child = os.fork()
+        if child:
+            print("cf03-ready", flush=True)
+        while True:
+            signal.pause()
+    if token != b"broken-a\n":
         return 1
     print("fixed", flush=True)
     return 0
