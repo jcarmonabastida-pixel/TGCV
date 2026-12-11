@@ -47,7 +47,7 @@ Dirección aprueba el 11 de diciembre de 2026 incorporar PT0-TRANS-06 y PT0-TRAN
 
 ## 4. Estado de aplicación
 
-La validación técnica de PT0 es PASS en el candidato `8f7ced8950c7d56b567f3ddc253e2acece273ddc` y la custodia permanente de los dos originales de Actions también es PASS, con commit remoto exacto en TGCV-Evidence. El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) consolida los resultados. **La aceptación formal de PT0 sigue pendiente de decisión de Dirección**, y queda condicionada a completar PT0-TRANS-06 y PT0-TRANS-07. Dirección aprobó el tratamiento de la observación axe `incomplete / serious` como corrección obligatoria de PT1.1.
+La validación técnica de PT0 es PASS en el candidato `8f7ced8950c7d56b567f3ddc253e2acece273ddc` y la custodia permanente de los dos originales de Actions también es PASS, con commit remoto exacto en TGCV-Evidence. El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) consolida los resultados. **La aceptación formal de PT0 sigue pendiente de decisión de Dirección**, ; PT0-TRANS-06 y PT0-TRANS-07 están cerrados. Dirección aprobó el tratamiento de la observación axe `incomplete / serious` como corrección obligatoria de PT1.1.
 
 La preparación técnica no concede automáticamente ejecución de F1, F3 o F4 ni nuevos dispatches. Se mantiene la arquitectura humana aprobada. El corrector autónomo conserva sus activos y ensayos como antecedentes: J04 no se acreditó completamente, R03 sigue abierta y C01–C04 permanecen en STOP, sin ser una puerta bloqueante de F1.
 
@@ -60,4 +60,9 @@ Cuando una nueva decisión cambie este registro, deberá modificarse la sección
 
 ### Decisión PT0-TRANS-06 · 2026-12-11
 
-D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). Procedimientos vigentes: [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). Pendiente consolidación de artefactos y controles de cierre; PT0 permanece abierto.
+D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). Procedimientos vigentes: [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). PT0-TRANS-06 cerrado por Dirección; PT0 permanece abierto.
+
+
+### Cierre PT0-TRANS-07 · 2026-12-11
+
+Dirección acepta y cierra PT0-TRANS-07. LB0 queda custodiada en TGCV-Evidence (commit `3a3286281a489acf4e7f3371562bc1b353ae3cf3`) y descargada localmente por Dirección. Restauración desde custodia PASS reportado por Codex; recepción independiente confirma cuatro archivos y tamaños. [Acta de cierre PT0-TRANS-07](work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md). PT0-TRANS-06 está cerrado; PT0 sigue abierto, pendiente de aceptación global expresa.
