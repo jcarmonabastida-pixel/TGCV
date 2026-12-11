@@ -4,6 +4,9 @@ Candidato de consolidación documental integral · 2026-12-09
 
 Este documento organiza alcance, dependencias, entregables y puertas de aceptación. El [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md) establece la arquitectura; [Codex Workflow](TGCV_WEB_CODEX_WORKFLOW.md) establece el procedimiento; Development Progress registra el estado efectivo. Ninguna ficha histórica ni esta planificación constituye una autorización nueva.
 
+
+**Actualización administrativa vigente (2026-12-11).** [Recepción y dictamen](work-packages/PT0/PT0-C-ADMINISTRATIVE-EVIDENCE-001.md): ruleset activo con cuatro reglas y excepción administrador, rama todavía inexistente; entorno y cuenta de servicio acreditados visualmente; gpt-5.5 permitido; proyecto 0/10 USD con límite estricto. Permisos visibles de clave coherentes, inventario completo pendiente. C01–C04 STOP hasta protección efectiva, permisos efectivos, transporte productivo y conexión terminal J03/J04. 3/7 despachos consumidos, cuatro reservados C; Plus-first. Sin nueva autorización de gasto, publicación técnica ni despacho. PT0 abierto, F1 no iniciada.
+
 ## Visión de conjunto
 
 | Fase | Resultado | Puerta de avance |
