@@ -7,6 +7,8 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
+
+from j04_diagnostics import Failure
 from unittest.mock import patch
 
 import economic_receipt
@@ -96,7 +98,7 @@ class CorrectionTests(unittest.TestCase):
         self.assertIn("/reviewed-receipt.json",argv)
         self.assertIn("/npm-cache.tar",argv)
         with patch.dict("os.environ",{"PT0_HOST_NET":"same"}), patch.object(j04_entry,"ns_identity",return_value="same"):
-            with self.assertRaisesRegex(ValueError,"J04-host-namespace"):
+            with self.assertRaisesRegex(Failure, "phase=WORKER_NAMESPACES error=REJECTED"):
                 j04_entry.witness()
 
 

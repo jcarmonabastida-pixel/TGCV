@@ -7,6 +7,10 @@ import socket
 import subprocess
 import sys
 
+# Isolated Python deliberately excludes the script directory.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from j04_diagnostics import Phase, WORKER_PHASES, child_failure, run_cli, stage
+
 BWRAP = "/usr/bin/bwrap"
 CONTROL = "/opt/tgcv/web/feedback-poc/c_operational"
 CHROMIUM_SHA = "24eb0a14de64ab0c9c2e283a5512ca817db64af8fd853cdb4d818f19a8e23b9b"
@@ -58,47 +62,50 @@ def main():
     parser.add_argument("toolchain", type=Path, help="reviewed Node 22.23.5 / npm 10.9.9 directory")
     parser.add_argument("--chromium", type=Path, help="binary produced by the approved Chromium preparation")
     args = parser.parse_args()
-    cache = args.cache.resolve(strict=True)
-    if digest(cache) != args.cache_sha:
-        raise SystemExit("J04 cache digest mismatch")
-    toolchain = args.toolchain.resolve(strict=True)
-    trusted_env = {"PATH": "/usr/bin:/bin", "LC_ALL": "C"}
-    bwrap = Path(BWRAP)
-    meta = bwrap.stat()
-    if bwrap.is_symlink() or meta.st_uid != 0 or meta.st_mode & 0o7777 != 0o755:
-        raise SystemExit("J04 requires distribution Bubblewrap")
-    if (subprocess.run(["/usr/bin/dpkg-query", "-S", BWRAP], env=trusted_env,
-                       capture_output=True, timeout=5).returncode or
-            Path("/sys/module/apparmor/parameters/enabled").read_text().strip() != "Y" or
-            Path("/proc/sys/kernel/apparmor_restrict_unprivileged_userns").read_text().strip() != "1"):
-        raise SystemExit("J04 requires the approved Linux/AppArmor policy")
-    chromium = args.chromium.resolve(strict=True) if args.chromium else None
-    if chromium is not None:
-        package = chromium.parent.parent
-        if (package.parent not in (Path("/opt"), Path("/usr/local/lib"), Path("/var/lib"))
-                or not re.fullmatch(r"tgcv-chromium-1255\.[a-zA-Z0-9]{10}", package.name)
-                or chromium.name != "chrome-headless-shell"
-                or any(item.stat().st_uid != 0 or item.stat().st_mode & 0o6022
-                       for item in (package, chromium.parent, chromium))
-                or digest(chromium) != CHROMIUM_SHA):
-            raise SystemExit("J04 Chromium integrity/policy mismatch")
-        profiles = subprocess.run(["/usr/bin/sudo", "-n", "/usr/bin/cat",
-                                   "/sys/kernel/security/apparmor/profiles"],
-                                  env=trusted_env, capture_output=True, text=True, timeout=5)
-        if profiles.returncode or f"{package.name} (unconfined)" not in profiles.stdout.splitlines():
-            raise SystemExit("J04 approved Chromium profile not loaded")
-    with socket.socket() as sentinel:
-        sentinel.bind(("127.0.0.1", 0))
-        sentinel.listen()
-        argv = command(args.bundle.resolve(strict=True), args.receipt.resolve(strict=True), args.tree,
-                       cache, args.cache_sha, toolchain, chromium, sentinel.getsockname()[1])
-        result = subprocess.run(argv, env=trusted_env, close_fds=True, stdin=subprocess.DEVNULL,
-                                capture_output=True, timeout=1800)
-    if result.returncode:
-        # Emit only diagnostics from trusted setup and verification, not application output.
-        raise SystemExit("J04 isolated execution unavailable or rejected")
+    with stage(Phase.LAUNCH_INPUTS):
+        cache = args.cache.resolve(strict=True)
+        if digest(cache) != args.cache_sha:
+            raise ValueError("J04 cache digest mismatch")
+        toolchain = args.toolchain.resolve(strict=True)
+        trusted_env = {"PATH": "/usr/bin:/bin", "LC_ALL": "C"}
+    with stage(Phase.LAUNCH_APPARMOR):
+        bwrap = Path(BWRAP)
+        meta = bwrap.stat()
+        if bwrap.is_symlink() or meta.st_uid != 0 or meta.st_mode & 0o7777 != 0o755:
+            raise ValueError("J04 requires distribution Bubblewrap")
+        if (subprocess.run(["/usr/bin/dpkg-query", "-S", BWRAP], env=trusted_env,
+                           capture_output=True, timeout=5).returncode or
+                Path("/sys/module/apparmor/parameters/enabled").read_text().strip() != "Y" or
+                Path("/proc/sys/kernel/apparmor_restrict_unprivileged_userns").read_text().strip() != "1"):
+            raise ValueError("J04 requires the approved Linux/AppArmor policy")
+    with stage(Phase.LAUNCH_CHROMIUM):
+        chromium = args.chromium.resolve(strict=True) if args.chromium else None
+        if chromium is not None:
+            package = chromium.parent.parent
+            if (package.parent not in (Path("/opt"), Path("/usr/local/lib"), Path("/var/lib"))
+                    or not re.fullmatch(r"tgcv-chromium-1255\.[a-zA-Z0-9]{10}", package.name)
+                    or chromium.name != "chrome-headless-shell"
+                    or any(item.stat().st_uid != 0 or item.stat().st_mode & 0o6022
+                           for item in (package, chromium.parent, chromium))
+                    or digest(chromium) != CHROMIUM_SHA):
+                raise ValueError("J04 Chromium integrity/policy mismatch")
+            profiles = subprocess.run(["/usr/bin/sudo", "-n", "/usr/bin/cat",
+                                       "/sys/kernel/security/apparmor/profiles"],
+                                      env=trusted_env, capture_output=True, text=True, timeout=5)
+            if profiles.returncode or f"{package.name} (unconfined)" not in profiles.stdout.splitlines():
+                raise ValueError("J04 approved Chromium profile not loaded")
+    with stage(Phase.LAUNCH_BWRAP):
+        with socket.socket() as sentinel:
+            sentinel.bind(("127.0.0.1", 0))
+            sentinel.listen()
+            argv = command(args.bundle.resolve(strict=True), args.receipt.resolve(strict=True), args.tree,
+                           cache, args.cache_sha, toolchain, chromium, sentinel.getsockname()[1])
+            result = subprocess.run(argv, env=trusted_env, close_fds=True, stdin=subprocess.DEVNULL,
+                                    capture_output=True, timeout=1800)
+        if result.returncode:
+            raise child_failure(result, Phase.LAUNCH_BWRAP, WORKER_PHASES)
     sys.stdout.buffer.write(result.stdout)
 
 
 if __name__ == "__main__":
-    main()
+    run_cli(main, Phase.LAUNCH_INPUTS)

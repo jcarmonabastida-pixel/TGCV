@@ -12,6 +12,8 @@ from tempfile import TemporaryDirectory
 import time
 from threading import Thread
 import unittest
+
+from j04_diagnostics import Failure
 from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
@@ -230,7 +232,7 @@ class OperationalTests(unittest.TestCase):
                     runner.return_value.returncode = 0
                     result = revalidate(bundle, summary["tree"], receipt, verify_boundary=lambda: None)
                     self.assertEqual(result["state"], "J04-validated-still-provisional")
-                    with self.assertRaisesRegex(ValueError, "J04-receipt"):
+                    with self.assertRaisesRegex(Failure, "phase=WORKER_RECEIPT error=REJECTED"):
                         revalidate(bundle, "b"*40, receipt, verify_boundary=lambda: None)
                 with fixtures.fixture("C04", head) as (root, negative_base):
                     raw = archive(negative_base, head, fixtures.rejected_proposal(root), "C04")

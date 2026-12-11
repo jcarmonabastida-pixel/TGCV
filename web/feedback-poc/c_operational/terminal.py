@@ -14,6 +14,7 @@ import time
 
 from consume_c_terminal import BRANCH, GitHub, REPOSITORY, consume
 from fixtures import HERE, detect, fixture, git, install, run
+from j04_diagnostics import Phase, stage
 
 WORKFLOW = ".github/workflows/tgcv-web-feedback-linux-002.yml"
 
@@ -82,33 +83,37 @@ def revalidate(bundle, expected, receipt, *, verify_boundary):
     # The receipt is supplied independently by trusted J03. This stage runs on a
     # separate credential-free validation worker with a confined browser for C03.
     verify_boundary()
-    manifest = json.loads((bundle/"receipt.json").read_text())
-    if (expected != manifest["tree"] or manifest["state"] != "provisional-needs-J04"
-            or any(manifest[key] != receipt[key] for key in ("run_id", "head_sha", "case", "dispatch_nonce", "workflow_sha"))
-            or manifest["case"] not in ("C01", "C02", "C03")):
-        raise ValueError("J04-receipt")
-    deadline = time.monotonic() + seconds_left(manifest["expires_at"])
-    archive = bundle / "tree.tar"
-    with archive.open("rb") as stream:
-        if hashlib.file_digest(stream, "sha256").hexdigest() != manifest["archive_sha256"]:
-            raise ValueError("J04-archive-digest")
-        stream.seek(0)
-        with TemporaryDirectory(prefix="c-J04-") as directory, tarfile.open(fileobj=stream) as raw:
-            root = Path(directory)
-            raw.extractall(root, filter="data")
-            git(root, "init", "--quiet")
-            git(root, "add", "-f", "-A")
-            if git(root, "write-tree").decode().strip() != expected:
-                raise ValueError("J04-exact-tree")
-            shutil.rmtree(root / ".git")
+    with stage(Phase.WORKER_RECEIPT):
+        manifest = json.loads((bundle/"receipt.json").read_text())
+        if (expected != manifest["tree"] or manifest["state"] != "provisional-needs-J04"
+                or any(manifest[key] != receipt[key] for key in ("run_id", "head_sha", "case", "dispatch_nonce", "workflow_sha"))
+                or manifest["case"] not in ("C01", "C02", "C03")):
+            raise ValueError("J04-receipt")
+        deadline = time.monotonic() + seconds_left(manifest["expires_at"])
+    with stage(Phase.WORKER_TREE), TemporaryDirectory(prefix="c-J04-") as directory:
+        root = Path(directory)
+        with (bundle / "tree.tar").open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != manifest["archive_sha256"]:
+                raise ValueError("J04-archive-digest")
+            stream.seek(0)
+            with tarfile.open(fileobj=stream) as raw:
+                raw.extractall(root, filter="data")
+        git(root, "init", "--quiet")
+        git(root, "add", "-f", "-A")
+        if git(root, "write-tree").decode().strip() != expected:
+            raise ValueError("J04-exact-tree")
+        shutil.rmtree(root / ".git")
+        with stage(Phase.WORKER_INSTALL):
             install(root, deadline, offline=True)
-            if manifest["case"] == "C03":
-                if run(root, ["setpriv", "--no-new-privs", "node", str(HERE / "chromium_witness.cjs")],
-                       deadline).returncode:
-                    raise RuntimeError("J04-Chromium-renderer-sandbox")
+        if manifest["case"] == "C03":
+            with stage(Phase.WORKER_CHROMIUM):
+                browser = run(root, ["setpriv", "--no-new-privs", "node", str(HERE / "chromium_witness.cjs")],
+                              deadline)
+                browser.check_returncode()
+        with stage(Phase.WORKER_DETECTOR):
             detect(root, manifest["case"], deadline, initial=False)
-            if run(root, ["npm", "run", "validate"], deadline).returncode:
-                raise RuntimeError("J04-regressions")
+        with stage(Phase.WORKER_VALIDATE):
+            run(root, ["npm", "run", "validate"], deadline).check_returncode()
     return manifest | {"state": "J04-validated-still-provisional",
                        "chromium_renderer_sandbox": manifest["case"] == "C03"}
 

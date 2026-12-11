@@ -5,11 +5,14 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
+
+from j04_diagnostics import Failure
 from unittest.mock import patch
 
 from economic_receipt import verify
 from finance import amount, fingerprint, issue, sha256_file, write_new
 from hosted_terminal import digest, load_receipt, receipt_bytes, validate
+from j04_entry import isolation_evidence
 
 
 class TrustClosureTests(unittest.TestCase):
@@ -63,9 +66,10 @@ class TrustClosureTests(unittest.TestCase):
             root = Path(directory)
             manifest = {"tree": "a" * 40, "expires_at": "future", "state": "provisional-needs-J04"}
             args = Namespace(cache=root / "cache", cache_sha="b" * 64, toolchain=root / "node", chromium=None)
-            proof = manifest | {"state": "J04-validated-still-provisional", "cache_sha256": args.cache_sha}
+            proof = manifest | {"state": "J04-validated-still-provisional", "cache_sha256": args.cache_sha,
+                                "j04_isolation": isolation_evidence(False), "chromium_renderer_sandbox": False}
             with patch("hosted_terminal.seconds_left", return_value=11) as clock, patch(
-                "hosted_terminal.subprocess.run", return_value=Namespace(stdout=json.dumps(proof).encode())
+                "hosted_terminal.subprocess.run", return_value=subprocess.CompletedProcess([], 0, stdout=json.dumps(proof).encode(), stderr=b"")
             ) as child, patch.dict("os.environ", {"GH_TOKEN": "synthetic"}):
                 result = validate(root, {"case": "C01"}, root / "receipt", manifest, args)
                 self.assertEqual(result, proof)
@@ -75,7 +79,7 @@ class TrustClosureTests(unittest.TestCase):
                 self.assertTrue(child.call_args.kwargs["close_fds"])
                 proof["tree"] = "0" * 40
                 child.return_value.stdout = json.dumps(proof).encode()
-                with self.assertRaisesRegex(ValueError, "proof-mismatch"):
+                with self.assertRaisesRegex(Failure, "phase=J04_PROOF error=REJECTED"):
                     validate(root, {"case": "C01"}, root / "receipt", manifest, args)
 
 

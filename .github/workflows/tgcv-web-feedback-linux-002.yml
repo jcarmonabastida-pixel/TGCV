@@ -394,6 +394,7 @@ jobs:
           PT0_RECEIPT: ${{ inputs.terminal_receipt }}
           PT0_RECEIPT_SHA: ${{ inputs.terminal_receipt_sha }}
           PT0_WITNESS_CREATED: ${{ steps.admission.outputs.created }}
+          PT0_WITNESS_NONCE: ${{ inputs.dispatch_nonce }}
           EXPIRY: ${{ steps.admission.outputs.expiry }}
           CACHE: ${{ steps.prepare.outputs.cache }}
           CACHE_SHA: ${{ steps.prepare.outputs.cache_sha }}
