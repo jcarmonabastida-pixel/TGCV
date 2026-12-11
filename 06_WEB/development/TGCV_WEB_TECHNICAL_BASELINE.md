@@ -27,6 +27,8 @@ La consulta GitHub confirmó el entorno y su única política de rama exacta. La
 
 Configuración API reportada por Dirección: proyecto TGCV-Web, cuenta tgcv-web-codex, entorno tgcv-codex-feedback limitado a web/pt0-codex-real, secreto OPENAI_API_KEY. Solo J02; preflight acredita protección de rama, credencial y red, compatibilidad CLI/modelo y permisos mínimos. No registrar valor secreto; límite económico no garantiza techo instantáneo.
 
+Preflight de C parcial. Codex CLI local 0.172.0-alpha.2 hizo una única petición a un proveedor loopback desechable y terminó con error ante cada 401, 403 y 429 con ambos reintentos configurados a cero. La protección de la rama técnica, aislamiento de la credencial y compatibilidad del binario definitivo siguen pendientes. [Continuación DEC-PT0-CLOSURE-RESIDUAL-01](work-packages/PT0/PT0-CLOSURE-RESIDUAL-01-REPORT.md).
+
 ## 2. Herramientas y versiones
 
 Versiones declaradas en [web/package.json](../../web/package.json) de la referencia auditada. No confundir declaración con instalación efectiva.

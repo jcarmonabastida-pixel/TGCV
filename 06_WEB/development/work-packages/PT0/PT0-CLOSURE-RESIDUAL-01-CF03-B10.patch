@@ -1,0 +1,493 @@
+--- a/.github/workflows/tgcv-web-feedback-linux-002.yml
++++ b/.github/workflows/tgcv-web-feedback-linux-002.yml
+@@ -1,4 +1,4 @@
+-name: TGCV PT0-FEEDBACK-LINUX-002
++name: TGCV PT0 CF03 internal timeout
+ on:
+   workflow_dispatch:
+     inputs:
+@@ -11,124 +11,33 @@
+   group: tgcv-feedback-PT0-TRANS-04B-B.1
+   cancel-in-progress: false
+ 
+-env:
+-  POC_RUN: ${{ github.run_id }}
+-  POC_ATTEMPT: ${{ github.run_attempt }}
+-  POC_CONTROL: ${{ github.workflow_sha }}
+-  POC_BASE: e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f
+-  PYTHONDONTWRITEBYTECODE: '1'
+-
+ jobs:
+-  validate:
++  cf03:
+     runs-on: ubuntu-24.04
+-    timeout-minutes: 10
++    timeout-minutes: 3
+     permissions:
+       contents: read
+-    outputs:
+-      artifact: ${{ steps.upload.outputs.artifact-id }}
+-      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+-      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+-      epoch: ${{ steps.start.outputs.epoch }}
+-      intervention: ${{ steps.run.outputs.intervention }}
+     steps:
+       - name: Verify the reviewed control identity
+-        id: start
+-        shell: bash
+         env:
+           REVIEWED_CONTROL: ${{ inputs.reviewed_control_sha }}
++          WORKFLOW_SHA: ${{ github.workflow_sha }}
+         run: |
+-          [[ "$REVIEWED_CONTROL" =~ ^([0-9a-f]{40}):(correction|initial-pass)$ ]]
+-          reviewed_sha="${BASH_REMATCH[1]}"
+-          dispatch_case="${BASH_REMATCH[2]}"
+-          test "$POC_CONTROL" = "$reviewed_sha"
+-          test "$GITHUB_SHA" = "$POC_CONTROL"
+-          test "$GITHUB_REF" = refs/heads/web/pt0-feedback-poc
++          set -euo pipefail
++          [[ "$REVIEWED_CONTROL" =~ ^[0-9a-f]{40}:cf03-timeout$ ]]
++          test "$REVIEWED_CONTROL" = "$GITHUB_SHA:cf03-timeout"
++          test "$GITHUB_SHA" = "$WORKFLOW_SHA"
++          test "$GITHUB_REF" = refs/heads/web/pt0-cf03-timeout
+           test "$GITHUB_REPOSITORY" = jcarmonabastida-pixel/TGCV
+-          test "$POC_ATTEMPT" = 1
+-          printf 'epoch=%s\ncase=%s\n' "$(date +%s)" "$dispatch_case" >> "$GITHUB_OUTPUT"
++          test "$GITHUB_EVENT_NAME" = workflow_dispatch
++          test "$GITHUB_RUN_ATTEMPT" = 1
++          /usr/bin/python3 -c 'import time; print("TGCV_J02_DEADLINE=" + str(time.monotonic() + 160))' >> "$GITHUB_ENV"
+       - name: Check out trusted control only
+         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+         with:
+           ref: ${{ github.workflow_sha }}
+           path: control
+           persist-credentials: false
+-      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+-        with:
+-          node-version: '22.23.5'
+-          package-manager-cache: false
+-      - name: Provision the locked browser environment
+-        working-directory: control/web
+-        run: |
+-          test "$(npm --version)" = 10.9.9
+-          npm ci --engine-strict --strict-peer-deps --include=optional
+-          npm exec -- playwright install --with-deps --no-shell chromium firefox webkit
+-      - name: Prepare the approved Chromium sandbox
+-        id: sandbox
+-        working-directory: control/web
+-        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
+-      - name: Execute the synthetic step
+-        id: run
+-        working-directory: control/web/feedback-poc
+-        env:
+-          POC_EPOCH: ${{ steps.start.outputs.epoch }}
+-          POC_CASE: ${{ steps.start.outputs.case }}
+-          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+-          OUTBOUND: ${{ runner.temp }}/manifest.json
+-          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+-        run: |
+-          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+-          setpriv --no-new-privs python3 job.py validate
+-
+-      - name: Remove the temporary Chromium profile and binary
+-        if: ${{ always() && steps.sandbox.outputs.directory != '' }}
+-        timeout-minutes: 2
+-        env:
+-          TGCV_CHROMIUM_DIRECTORY: ${{ steps.sandbox.outputs.directory }}
+-        run: bash control/.github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
+-
+-      - name: Retain immutable evidence
+-        id: upload
+-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+-        with:
+-          name: tgcv-validate-${{ github.run_id }}-${{ github.run_attempt }}
+-          path: ${{ runner.temp }}/manifest.json
+-          retention-days: 7
+-          if-no-files-found: error
+-
+-  correct:
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 3
+-    permissions:
+-      contents: read
+-    needs: [validate]
+-    if: ${{ needs.validate.outputs.intervention == 'yes' }}
+-    outputs:
+-      artifact: ${{ steps.upload.outputs.artifact-id }}
+-      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+-      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+-    steps:
+-      - name: Set the correction job deadline
+-        run: |
+-          /usr/bin/python3 -c 'import time; print("TGCV_J02_DEADLINE=" + str(time.monotonic() + 180))' >> "$GITHUB_ENV"
+-      - name: Check out trusted control only
+-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+-        with:
+-          ref: ${{ github.workflow_sha }}
+-          path: control
+-          persist-credentials: false
+-      - name: Require immutable validate artifact ID
+-        env:
+-          REQUESTED_ARTIFACT: ${{ needs.validate.outputs.artifact }}
+-        shell: bash
+-        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+-
+-      - name: Retrieve validate archive by same-run artifact ID
+-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+-        with:
+-          artifact-ids: ${{ needs.validate.outputs.artifact }}
+-          path: ${{ runner.temp }}/tgcv-validate
+-          skip-decompress: true
+-          digest-mismatch: error
+       - name: Prepare the LINUX-002 distribution profile
+         run: |
+           set -euo pipefail
+@@ -170,184 +79,19 @@
+           checked launcher-loaded budget grep -Fx 'bwrap (enforce)' /sys/kernel/security/apparmor/profiles
+           checked child-loaded budget grep -Fx 'unpriv_bwrap (enforce)' /sys/kernel/security/apparmor/profiles
+           checked global-after global_policy
+-      - name: Execute the synthetic step
+-        id: run
++      - name: Observe the internal deadline and cleanup
+         working-directory: control/web/feedback-poc
+         env:
+-          POC_EPOCH: ${{ needs.validate.outputs.epoch }}
+-          INBOUND: ${{ runner.temp }}/tgcv-validate
+-          ARTIFACT_ID: ${{ needs.validate.outputs.artifact }}
+-          ARCHIVE_DIGEST: ${{ needs.validate.outputs.archive_digest }}
+-          MANIFEST_DIGEST: ${{ needs.validate.outputs.manifest_digest }}
+-          OUTBOUND: ${{ runner.temp }}/manifest.json
+-          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
++          EVIDENCE: ${{ runner.temp }}/cf03-evidence.json
+         run: |
+-          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+-          seconds="$(/usr/bin/python3 -c 'import os, time; print(max(0, min(19, float(os.environ["TGCV_J02_DEADLINE"]) - time.monotonic() - 3)))')"
+-          test "$seconds" != 0
+-          test "$seconds" != 0.0
+-          timeout --kill-after=1s "${seconds}s" python3 job.py correct
+-
+-      - name: Retain immutable evidence
+-        id: upload
++          set -euo pipefail
++          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
++          /usr/bin/python3 -B cf03_trial.py
++      - name: Retain observation evidence
++        if: always()
+         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+         with:
+-          name: tgcv-correct-${{ github.run_id }}-${{ github.run_attempt }}
+-          path: ${{ runner.temp }}/manifest.json
++          name: cf03-evidence-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/cf03-evidence.json
+           retention-days: 7
+           if-no-files-found: error
+-
+-  integrate:
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 3
+-    permissions:
+-      contents: read
+-    needs: [validate, correct]
+-    outputs:
+-      artifact: ${{ steps.upload.outputs.artifact-id }}
+-      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+-      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+-    steps:
+-      - name: Check out trusted control only
+-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+-        with:
+-          ref: ${{ github.workflow_sha }}
+-          path: control
+-          persist-credentials: false
+-      - name: Require immutable correct artifact ID
+-        env:
+-          REQUESTED_ARTIFACT: ${{ needs.correct.outputs.artifact }}
+-        shell: bash
+-        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+-
+-      - name: Retrieve correct archive by same-run artifact ID
+-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+-        with:
+-          artifact-ids: ${{ needs.correct.outputs.artifact }}
+-          path: ${{ runner.temp }}/tgcv-correct
+-          skip-decompress: true
+-          digest-mismatch: error
+-      - name: Require immutable validate artifact ID
+-        env:
+-          REQUESTED_ARTIFACT: ${{ needs.validate.outputs.artifact }}
+-        shell: bash
+-        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+-
+-      - name: Retrieve validate archive by same-run artifact ID
+-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+-        with:
+-          artifact-ids: ${{ needs.validate.outputs.artifact }}
+-          path: ${{ runner.temp }}/tgcv-validate
+-          skip-decompress: true
+-          digest-mismatch: error
+-      - name: Execute the synthetic step
+-        id: run
+-        working-directory: control/web/feedback-poc
+-        env:
+-          POC_EPOCH: ${{ needs.validate.outputs.epoch }}
+-          INBOUND: ${{ runner.temp }}/tgcv-correct
+-          ARTIFACT_ID: ${{ needs.correct.outputs.artifact }}
+-          ARCHIVE_DIGEST: ${{ needs.correct.outputs.archive_digest }}
+-          MANIFEST_DIGEST: ${{ needs.correct.outputs.manifest_digest }}
+-          VALIDATION_INBOUND: ${{ runner.temp }}/tgcv-validate
+-          VALIDATION_ARTIFACT_ID: ${{ needs.validate.outputs.artifact }}
+-          VALIDATION_ARCHIVE_DIGEST: ${{ needs.validate.outputs.archive_digest }}
+-          VALIDATION_MANIFEST_DIGEST: ${{ needs.validate.outputs.manifest_digest }}
+-          OUTBOUND: ${{ runner.temp }}/manifest.json
+-          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+-        run: |
+-          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+-          python3 job.py integrate
+-
+-      - name: Retain immutable evidence
+-        id: upload
+-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+-        with:
+-          name: tgcv-integrate-${{ github.run_id }}-${{ github.run_attempt }}
+-          path: |
+-            ${{ runner.temp }}/manifest.json
+-            ${{ runner.temp }}/candidate.bundle
+-          retention-days: 7
+-          if-no-files-found: error
+-
+-  revalidate:
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 10
+-    permissions:
+-      contents: read
+-    needs: [validate, correct, integrate]
+-    outputs:
+-      artifact: ${{ steps.upload.outputs.artifact-id }}
+-      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+-      manifest_digest: ${{ steps.run.outputs.manifest_digest }}
+-    steps:
+-      - name: Check out trusted control only
+-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+-        with:
+-          ref: ${{ github.workflow_sha }}
+-          path: control
+-          persist-credentials: false
+-      - name: Require immutable integrate artifact ID
+-        env:
+-          REQUESTED_ARTIFACT: ${{ needs.integrate.outputs.artifact }}
+-        shell: bash
+-        run: '[[ "$REQUESTED_ARTIFACT" =~ ^[1-9][0-9]{0,19}$ ]]'
+-
+-      - name: Retrieve integrate archive by same-run artifact ID
+-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+-        with:
+-          artifact-ids: ${{ needs.integrate.outputs.artifact }}
+-          path: ${{ runner.temp }}/tgcv-integrate
+-          skip-decompress: true
+-          digest-mismatch: error
+-      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+-        with:
+-          node-version: '22.23.5'
+-          package-manager-cache: false
+-      - name: Provision the locked browser environment
+-        working-directory: control/web
+-        run: |
+-          test "$(npm --version)" = 10.9.9
+-          npm ci --engine-strict --strict-peer-deps --include=optional
+-          npm exec -- playwright install --with-deps --no-shell chromium firefox webkit
+-      - name: Prepare the approved Chromium sandbox
+-        id: sandbox
+-        working-directory: control/web
+-        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
+-      - name: Execute the synthetic step
+-        id: run
+-        working-directory: control/web/feedback-poc
+-        env:
+-          POC_EPOCH: ${{ needs.validate.outputs.epoch }}
+-          INBOUND: ${{ runner.temp }}/tgcv-integrate
+-          ARTIFACT_ID: ${{ needs.integrate.outputs.artifact }}
+-          ARCHIVE_DIGEST: ${{ needs.integrate.outputs.archive_digest }}
+-          MANIFEST_DIGEST: ${{ needs.integrate.outputs.manifest_digest }}
+-          VALIDATION_ARTIFACT_ID: ${{ needs.validate.outputs.artifact }}
+-          VALIDATION_ARCHIVE_DIGEST: ${{ needs.validate.outputs.archive_digest }}
+-          VALIDATION_MANIFEST_DIGEST: ${{ needs.validate.outputs.manifest_digest }}
+-          CORRECTION_ARTIFACT_ID: ${{ needs.correct.outputs.artifact }}
+-          CORRECTION_ARCHIVE_DIGEST: ${{ needs.correct.outputs.archive_digest }}
+-          CORRECTION_MANIFEST_DIGEST: ${{ needs.correct.outputs.manifest_digest }}
+-          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+-          OUTBOUND: ${{ runner.temp }}/manifest.json
+-          GIT_FIXTURE: ${{ runner.temp }}/tgcv-fixture.git
+-        run: |
+-          test "$(git rev-parse HEAD)" = "$POC_CONTROL"
+-          setpriv --no-new-privs python3 job.py revalidate
+-
+-      - name: Remove the temporary Chromium profile and binary
+-        if: ${{ always() && steps.sandbox.outputs.directory != '' }}
+-        timeout-minutes: 2
+-        env:
+-          TGCV_CHROMIUM_DIRECTORY: ${{ steps.sandbox.outputs.directory }}
+-        run: bash control/.github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
+-
+-      - name: Retain immutable evidence
+-        id: upload
+-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+-        with:
+-          name: tgcv-revalidate-${{ github.run_id }}-${{ github.run_attempt }}
+-          path: ${{ runner.temp }}/manifest.json
+-          retention-days: 7
+-          if-no-files-found: error
+--- a/web/feedback-poc/b_sandbox.py
++++ b/web/feedback-poc/b_sandbox.py
+@@ -205,7 +205,12 @@
+ 
+ 
+ 
+-def correct_fixture():
++class ObservedExpiry(Exception):
++    def __init__(self, verify):
++        self.verify = verify
++
++
++def correct_fixture(timeout_probe=None):
+     # Keep cleanup inside the 20-second corrector budget. The inactive job
+     # supplies a shorter absolute deadline when provisioning spent the reserve.
+     now = time.monotonic()
+@@ -271,6 +276,10 @@
+                     else:
+                         connection.close()
+                         raise Rejected("j02-network-reached-host")
++                    if timeout_probe is not None:
++                        timeout_probe(process, proof, output, len(evidence), deadline, root,
++                                      initial, protected, canary, secret_hash)
++                        raise Rejected("cf03-witness-returned")
+                     process.stdin.write(b"broken-a\n")
+                     process.stdin.flush()
+                     require(process.wait(timeout=remaining(communication, 5)) == 0, "j02-confined-controls")
+@@ -286,6 +295,9 @@
+                             "protectedCanaryUnchanged": True, "fixtureSnapshotsUnchanged": True,
+                             "hostSocketControls": host_sockets, "hostMutationControls": host_mutations,
+                             "confinedControls": results}
++        except ObservedExpiry as expiry:
++            expiry.verify()
++            raise
+         except subprocess.TimeoutExpired:
+             raise Rejected("j02-process-timeout") from None
+         finally:
+--- a/web/feedback-poc/linux/b_probe.py
++++ b/web/feedback-poc/linux/b_probe.py
+@@ -5,6 +5,7 @@
+ import json
+ import os
+ from pathlib import Path
++import signal
+ import socket
+ import stat
+ import sys
+@@ -90,7 +91,14 @@
+               "listener": measure(lambda: connect(port))}
+     print(json.dumps(result, sort_keys=True), flush=True)
+     # The supervisor checks evidence and snapshots before allowing correction.
+-    if sys.stdin.buffer.readline(64) != b"broken-a\n":
++    token = sys.stdin.buffer.readline(64)
++    if token == b"cf03-timeout\n":
++        child = os.fork()
++        if child:
++            print("cf03-ready", flush=True)
++        while True:
++            signal.pause()
++    if token != b"broken-a\n":
+         return 1
+     print("fixed", flush=True)
+     return 0
+--- /dev/null
++++ b/web/feedback-poc/cf03_trial.py
+@@ -0,0 +1,89 @@
++"""One-shot observation for the isolated CF03 draft workflow."""
++
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import time
++
++from b_sandbox import (ObservedExpiry, correct_fixture, global_policy, protected_snapshot,
++                       read_at, remaining)
++from contract import require
++from linux.b_probe import snapshot
++
++
++def identity(pid):
++    fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
++    return int(fields[19]), fields[0]
++
++
++def live(pid, start):
++    try:
++        ticks, state = identity(pid)
++    except FileNotFoundError:
++        return False
++    return ticks == start and state != "Z"
++
++
++def exercise():
++    evidence_path = Path(os.environ["EVIDENCE"])
++    proof = {"run": os.environ["GITHUB_RUN_ID"], "attempt": os.environ["GITHUB_RUN_ATTEMPT"],
++             "sha": os.environ["GITHUB_SHA"], "passed": False}
++    def observe_deadline(process, observation, output, offset, deadline, root, initial,
++                         protected, canary, secret_hash):
++        proof["isolation"] = observation
++        pid = observation["process"]["pid"]
++        start = observation["process"]["startTicks"]
++        process.stdin.write(b"cf03-timeout\n")
++        process.stdin.flush()
++        trigger = time.monotonic() + remaining(deadline, 2)
++        while read_at(output, 32, offset) != b"cf03-ready\n":
++            time.sleep(remaining(trigger, 0.02))
++        children = Path(f"/proc/{pid}/task/{pid}/children").read_text().split()
++        require(live(pid, start) and len(children) == 1, "cf03-live-ancestry")
++        child = int(children[0])
++        child_start, child_state = identity(child)
++        require(child_state != "Z", "cf03-live-child")
++        proof["observedProcesses"] = [{"pid": pid, "startTicks": start},
++                                      {"pid": child, "startTicks": child_start}]
++        try:
++            process.wait(timeout=remaining(trigger, 2))
++        except subprocess.TimeoutExpired:
++            require(time.monotonic() >= trigger and live(pid, start) and live(child, child_start),
++                    "cf03-expiry")
++        else:
++            raise RuntimeError("cf03-unexpected-exit")
++        proof["deadlineObserved"] = True
++
++        def verify_cleanup():
++            horizon = time.monotonic() + 1
++            while live(pid, start) or live(child, child_start):
++                time.sleep(remaining(horizon, 0.02))
++            require(global_policy() == ("Y", "1") and protected_snapshot() == protected,
++                    "cf03-global-integrity")
++            require(snapshot(root) == initial and hashlib.sha256(canary.read_bytes()).hexdigest() == secret_hash,
++                    "cf03-fixture-integrity")
++            proof["finalIntegrity"] = True
++            proof["observedProcessesExited"] = True
++
++        raise ObservedExpiry(verify_cleanup)
++
++    try:
++        try:
++            correct_fixture(observe_deadline)
++        except ObservedExpiry:
++            require(proof.get("finalIntegrity") is True, "cf03-missing-witness")
++        else:
++            raise RuntimeError("cf03-no-expiry")
++        output_directory = evidence_path.parent
++        require(all(not (output_directory / name).exists() for name in
++                    ("manifest.json", "candidate.bundle")), "cf03-unexpected-handoff")
++        proof["passed"] = True
++    finally:
++        with evidence_path.open("x") as stream:
++            json.dump(proof, stream, sort_keys=True)
++
++
++if __name__ == "__main__":
++    exercise()
