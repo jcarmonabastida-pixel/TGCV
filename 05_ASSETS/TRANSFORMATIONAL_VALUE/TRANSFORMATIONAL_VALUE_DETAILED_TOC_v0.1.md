@@ -713,3 +713,8 @@ Owner approved primary destinations TR06-01–17 respectively: 9.4, 9.3, 10.4, 1
 Decision source: [approved transfer register](metadata/reviews/TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), commit `b8db09c7afa54ae06e357323c2a970fdc5e093f9`. No VALUE methodology change, scientific claim upgrade or publication authorised.
 
 Full approved [Part II conceptual and methodological correspondence matrix](metadata/reviews/TV_PART_II_CONCEPTUAL_METHODOLOGICAL_MAPPING_v0.1.md) — chapter/source mapping, all 17 transfers, depth and progression.
+
+
+## Part II conceptual programme — owner approval 2026-12-11
+
+Approved five didactic blocks (7–8, 9–11, 12–14, 15–16, 17), thirteen global learning objectives OA-II-01–13, seven transversal axes and integrated application outcome. See [complete approved programme, matrices and diagrams](metadata/reviews/TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md). Chapter design and review must trace objectives and axes, preserve all 17 transfer obligations, bilingual parity and canonical VALUE boundaries. Blocks are didactic, not new formal divisions or mandatory lifecycle sequence. Step 3 approved; next step: narrative continuity. No publication or methodology change.
