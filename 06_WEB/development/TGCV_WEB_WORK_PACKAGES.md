@@ -12,7 +12,7 @@ Los 41 paquetes originales se complementan con cinco paquetes permanentes de int
 
 ## 2. F0 · Preparación de la plataforma
 
-F0 establece las fuentes, instrucciones, herramientas y controles antes de la implementación. La arquitectura Cloud-first ha superado las pruebas de integración técnica en el candidato actual. Los originales de las suites se recuperaron íntegros, pero su depósito permanente y la aceptación formal de F0 siguen pendientes.
+F0 establece las fuentes, instrucciones, herramientas y controles antes de la implementación. La arquitectura Cloud-first ha superado las pruebas de integración técnica en el candidato actual. Los originales de las suites se recuperaron, contrastaron y quedaron custodiados de forma permanente en TGCV-Evidence; únicamente permanece pendiente la decisión formal de aceptación de F0 y el tratamiento expreso de una advertencia de accesibilidad.
 
 | Paquete | Resultado |
 |---|---|
@@ -24,7 +24,7 @@ F0 establece las fuentes, instrucciones, herramientas y controles antes de la im
 | PT0.6 | Línea base técnica y visual |
 | PT0.7 | Consolidación documental y aceptación del entorno |
 
-PT0-TRANS-05 se completa con la custodia de los ZIP del run 48833531571, su recuperación verificada desde TGCV-Evidence, el tratamiento de la observación ARIA y la reconciliación documental final. El [expediente de revisión](work-packages/PT0/PT0-TRANS-05-INDEPENDENT-REVIEW.md) distingue el PASS técnico de las condiciones pendientes. El circuito autónomo no bloquea esta puerta. Dirección debe aceptar PT0 y autorizar por separado el inicio de los paquetes de desarrollo, que podrán organizarse concurrentemente conforme al plan.
+PT0-TRANS-05 ya acredita la validación de navegadores y la [custodia íntegra de los ZIP](work-packages/PT0/PT0-TRANS-05-CUSTODY-RECEIPT.md). El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) reúne la reconciliación documental y propone resolver la observación ARIA como requisito de PT1.1, sujeto a aprobación expresa. El circuito autónomo no bloquea esta puerta. Dirección decide por separado aceptar PT0 y autorizar los primeros paquetes de F1, F3 o F4.
 
 ## 3. F1 · Web principal (SP1)
 
@@ -110,15 +110,6 @@ Los paquetes existentes de estas dos experiencias pueden comenzar en paralelo co
 | PT4.9 | Implementación de la interfaz interactiva |
 | PT4.10 | Integración en Experimenta |
 | PT4.11 | Guía de uso y aceptación funcional del Demostrador Integrado TGCV |
-
-### Exploradores conceptuales de Learning — propuesta de desglose
-
-| Identificador provisional | Alcance y entregable |
-|---|---|
-| SP4-LR.1 | Recuperar catálogo canónico de TRANSFORMATIONAL VALUE, objetivos, capítulos, estado editorial y activos reutilizables; registrar carencias. |
-| SP4-LR.2 | Diseñar los exploradores y su integración con SP2, aprobar interacción, fidelidad conceptual y criterios de aceptación. |
-| SP4-LR.3 | Implementar recursos aprobados en Astro/Starlight, con ES/EN, accesibilidad y responsive. |
-| SP4-LR.4 | Validar funcionamiento, fidelidad didáctica, navegación y sincronización; obtener aceptación e integrar. |
 
 El Playground ofrece una introducción al cambio de posibilidades accesibles; el Demostrador Integrado reúne el motor Full Chain y el recorrido VALUE en una interfaz única. El Value Explorer no tiene implementación anterior, por lo que su funcionalidad deberá diseñarse dentro de ese demostrador.
 

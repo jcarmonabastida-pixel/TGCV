@@ -12,7 +12,7 @@ El modelo aprobado es **Cloud-first con realimentación humana**. Codex Cloud re
 | Navegadores en Actions | PASS actual en Chromium, Firefox y WebKit, tres tamaños |
 | Informes E2E y axe | Recuperados y contrastados, cero violaciones de axe confirmadas |
 | Revisión de accesibilidad | Advertencia `incomplete / serious` de axe sobre selector de idioma, pendiente |
-| Custodia permanente | ZIP originales no depositados todavía en TGCV-Evidence |
+| Custodia permanente | **PASS**: ZIP y manifiesto privados en TGCV-Evidence, commit `cbcf316b9b5c2f0953bca01765eeb1b36b3a81d1` |
 | Playwright directo en Codex Cloud | No acreditado en PoC, no bloqueante |
 | Corrección autónoma | Congelada; R03 abierta, C01–C04 STOP |
 | F1, F3 y F4 etapa 1 | Planificados en paralelo, implementación pendiente de autorización |
@@ -22,9 +22,9 @@ El resultado técnico no acredita funcionalidades futuras ni sustituye la aproba
 
 ## 2. Trabajo inmediato: PT0-TRANS-05
 
-El [informe de revisión independiente](work-packages/PT0/PT0-TRANS-05-INDEPENDENT-REVIEW.md) recoge los hashes verificados, la inspección de capturas, el análisis de axe y las condiciones pendientes. Deben depositarse los originales en el repositorio privado TGCV-Evidence, verificarse tras su recuperación por commit y conservarse sus referencias. La opción `Disable actions` fue confirmada administrativamente por Dirección los días 9 y 10 de diciembre de 2026; el 403 de la API administrativa no desmiente la confirmación.
+Los dos originales del [run 48833531571](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48833531571/attempts/1) están custodiados de forma permanente en TGCV-Evidence. Su [acta de custodia](work-packages/PT0/PT0-TRANS-05-CUSTODY-RECEIPT.md) verifica el commit remoto, el alcance exacto de tres altas y la igualdad de los identificadores Git con los ZIP previamente contrastados por SHA-256. El [informe independiente](work-packages/PT0/PT0-TRANS-05-INDEPENDENT-REVIEW.md) documenta las pruebas y la revisión de capturas/axe.
 
-También debe resolverse técnicamente o clasificarse expresamente como deuda delimitada de F1 la advertencia ARIA del selector de idioma, y completar la auditoría de coherencia de los catorce documentos e instrucciones. Después se presentará un único expediente para la aceptación de PT0; no se infiere de ella autorización para ejecutar F1, F3 o F4.
+La validación de infraestructura y su custodia están completadas. La reconciliación operativa de los catorce documentos e instrucciones se recoge en el [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md); la advertencia axe `incomplete / serious` del selector de idioma aún necesita resolución o aceptación explícita como deuda obligatoria de PT1.1. Dirección debe aprobar PT0 mediante una decisión expresa. Los permisos para implementar F1, F3 y F4 se conceden por separado.
 
 ## 3. Estado del producto
 

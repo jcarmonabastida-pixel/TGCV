@@ -43,9 +43,9 @@ La investigación científica, los manuscritos aprobados y los experimentos cerr
 
 ## 4. Estado de aplicación
 
-**PT0 está pendiente de aceptación.** Antes de F1 deben revisarse documentos e instrucciones, workflow y cobertura E2E/a11y, procedimiento de informes y puertas de aceptación.
+La validación técnica de PT0 es PASS en el candidato `8f7ced8950c7d56b567f3ddc253e2acece273ddc` y la custodia permanente de los dos originales de Actions también es PASS, con commit remoto exacto en TGCV-Evidence. El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) consolida los resultados. **La aceptación formal de PT0 sigue pendiente de decisión de Dirección**, al igual que el tratamiento expresamente aprobado de la observación axe `incomplete / serious` del selector de idioma; se propone incluir su corrección obligatoria en PT1.1.
 
-El circuito de corrección autónoma conserva sus activos y ensayos como antecedentes. La prueba hospedada de J04 no acreditó su funcionamiento completo; R03 continúa abierta y C01–C04 permanecen en STOP. Nada de ello constituye una puerta de F1 bajo la arquitectura aprobada.
+La preparación técnica no concede automáticamente ejecución de F1, F3 o F4 ni nuevos dispatches. Se mantiene la arquitectura humana aprobada. El corrector autónomo conserva sus activos y ensayos como antecedentes: J04 no se acreditó completamente, R03 sigue abierta y C01–C04 permanecen en STOP, sin ser una puerta bloqueante de F1.
 
 ## 5. Custodia del expediente histórico
 

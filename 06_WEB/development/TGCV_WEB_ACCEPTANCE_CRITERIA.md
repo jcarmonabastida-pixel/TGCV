@@ -47,11 +47,11 @@ La aceptación de paquetes concurrentes es independiente y se limita a su alcanc
 
 ## 4. Aceptación del entorno y de PT0
 
-La validación técnica está acreditada para el candidato `8f7ced8950c7d56b567f3ddc253e2acece273ddc`, mediante el run 48833531571: 330 E2E y 51 pruebas de accesibilidad superadas, cero fallos y 42 exclusiones previstas. Los originales se recuperaron e inspeccionaron, según el [informe independiente](work-packages/PT0/PT0-TRANS-05-INDEPENDENT-REVIEW.md). Esta ejecución valida la infraestructura y los casos existentes; no certifica por anticipado las funcionalidades que se desarrollarán.
+La validación técnica del candidato `8f7ced8950c7d56b567f3ddc253e2acece273ddc` terminó con 330 E2E y 51 pruebas de accesibilidad aprobadas, cero fallos y 42 exclusiones justificadas en el [run 48833531571](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48833531571/attempts/1). La [custodia permanente de ambos originales](work-packages/PT0/PT0-TRANS-05-CUSTODY-RECEIPT.md) ha sido verificada en TGCV-Evidence y el procedimiento de revisión humana se ha utilizado sobre los informes y nueve capturas.
 
-La aceptación final de PT0 requiere conservar ambos ZIP en TGCV-Evidence con hash y recuperación comprobados; revisar la advertencia axe `incomplete / serious` sobre el selector de idioma y resolverla o aceptar expresamente su tratamiento como deuda de F1; y completar la coherencia de los documentos maestros, Initial Prompt y ambos AGENTS.md. **Un resultado axe con cero violaciones confirmadas no equivale por sí solo a conformidad WCAG 2.2 AA**.
+La evaluación de axe contiene una observación `incomplete / serious` en el selector de idioma, pese a no registrar violaciones confirmadas. La propuesta es tratarla como requisito pendiente, acotado y obligatorio de PT1.1, previa aprobación de Dirección; deberá corregirse y verificarse antes de aceptar ese paquete. No se certifica conformidad WCAG 2.2 AA por el mero PASS de axe.
 
-El corrector autónomo continúa congelado; su R03 no bloquea la vía humana aprobada. Dirección acepta PT0 mediante decisión expresa. La ejecución de F1, F3 o F4 exige autorización de implementación propia.
+El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) reúne el contraste de la documentación, Initial Prompt, ambos AGENTS.md, workflow, cobertura, evidencias y límites. El corrector autónomo continúa congelado, sin bloquear la arquitectura humana. **PT0 requiere decisión formal de Dirección**, y su cierre no autoriza automáticamente iniciar F1, F3 o F4 ni despachar nuevos workflows.
 
 ## 5. Aceptación de la candidata y publicación
 
