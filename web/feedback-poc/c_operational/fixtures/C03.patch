@@ -1,0 +1,11 @@
+--- a/web/src/components/layout/Header.astro
++++ b/web/src/components/layout/Header.astro
+@@ -45,7 +45,7 @@
+       <button
+         class="header__toggle"
+         type="button"
+-        aria-label="Abrir menú de navegación"
++        aria-label=""
+         aria-expanded="false"
+         aria-controls="primary-navigation"
+       >

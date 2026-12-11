@@ -1,0 +1,11 @@
+--- a/web/src/components/layout/Section.astro
++++ b/web/src/components/layout/Section.astro
+@@ -2,7 +2,7 @@
+ interface Props {
+   class?: string;
+   id?: string;
+-  background?: 'default' | 'surface';
++  background?: 'surface';
+ }
+
+ const { class: className, id, background = 'default' } = Astro.props;

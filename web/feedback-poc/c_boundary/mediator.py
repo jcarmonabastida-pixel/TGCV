@@ -8,12 +8,15 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import hmac
 import json
 import re
+import ssl
 import sys
 import time
 
 from protocol import EXPECTED_WITNESS, MAX_CALLS, MAX_HTTP, MAX_SSE, MODEL, NAMESPACE, TOOL, Rejected, json_load, operation, require
 
 ITEM_TYPES = {"tool_search_call", "function_call", "message", "reasoning"}
+from budget import Budget
+
 SAFE_EVENTS = {
     "response.created", "response.in_progress", "response.output_item.added",
     "response.content_part.added", "response.content_part.done",
@@ -116,6 +119,12 @@ def validated_sse(wire):
                 for key in ("input_tokens", "output_tokens", "total_tokens"):
                     require(type(usage[key]) is int and 0 <= usage[key] <= 2_000_000, "usage")
                     completed["usage"][key] = usage[key]
+                for field, key in (("input_tokens_details", "cached_tokens"),
+                                   ("output_tokens_details", "reasoning_tokens")):
+                    if usage.get(field) is not None:
+                        count = usage[field][key]
+                        require(type(count) is int and 0 <= count <= 2_000_000, "usage-detail")
+                        completed["usage"][field] = {key: count}
     require(completed is not None and 0 < len(done) <= 5, "sse-no-terminal-output")
     actionable = [i for i in done if i["type"] != "reasoning"]
     require(len(actionable) == 1, "sse-multiple-actions")
@@ -220,8 +229,10 @@ class Session:
                 "tools": [{"type": "tool_search"}], "include": ["reasoning.encrypted_content"],
                 "max_output_tokens": 4096}
 
-    def accept(self, wire):
+    def accept(self, wire, budget=None):
         completed, action = validated_sse(wire)
+        if budget is not None:
+            budget.record(completed.get("usage"))
         kind = action["type"]
         if kind == "tool_search_call":
             require(not self.discovered, "duplicate-discovery")
@@ -245,6 +256,12 @@ class Session:
         return b"".join(b"data: " + json.dumps(event).encode() + b"\n\n" for event in events)
 
 
+def make_tls_context():
+    context = ssl.create_default_context()
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    return context
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_):
         pass
@@ -265,13 +282,17 @@ class Handler(BaseHTTPRequestHandler):
             require(lengths is not None and len(lengths) == 1
                     and lengths[0].isdigit() and 0 < int(lengths[0]) <= MAX_HTTP, "request-size")
             request = server.session.prepare(json_load(self.rfile.read(int(lengths[0]))))
-            conn = (HTTPSConnection("api.openai.com", 443, timeout=8) if server.production
+            wire_request = json.dumps(request).encode()
+            if server.budget is not None:
+                server.budget.before_request(wire_request)
+            conn = (HTTPSConnection("api.openai.com", 443, timeout=8, context=server.tls) if server.production
                     else HTTPConnection("127.0.0.1", server.upstream_port, timeout=8))
             try:
-                conn.request("POST", "/v1/responses", json.dumps(request),
+                conn.request("POST", "/v1/responses", wire_request,
                              {"Authorization": "Bearer " + server.inference_bearer,
                               "Content-Type": "application/json", "Accept": "text/event-stream"})
                 response = conn.getresponse()
+                require(response.status not in (401, 403, 429), "upstream-auth-or-rate-limit")
                 require(response.status == 200 and
                         response.getheader("Content-Type", "").split(";")[0] == "text/event-stream",
                         "upstream-status-or-type")
@@ -283,13 +304,19 @@ class Handler(BaseHTTPRequestHandler):
                         break
                     chunks.extend(chunk)
                     require(len(chunks) <= MAX_SSE, "sse-size")
-                wire = server.session.accept(bytes(chunks))
+                wire = server.session.accept(bytes(chunks), server.budget)
+                if server.budget is not None:
+                    print(json.dumps({"usage": server.budget.evidence(),
+                                      "complete": server.session.terminal}), flush=True)
             finally:
                 conn.close()
         except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
             code = str(exc) if isinstance(exc, Rejected) and re.fullmatch(r"[a-z-]+", str(exc)) else type(exc).__name__
             print("PT0 mediator refused (" + code + ")", file=sys.stderr, flush=True)
             server.session.terminal = True
+            if server.budget is not None:
+                print(json.dumps({"usage": server.budget.evidence(), "complete": False,
+                                  "stop": code}), flush=True)
             self.send_error(400, "PT0 boundary refused")
             return
         self.send_response(200)
@@ -301,23 +328,34 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     # Separate stdin pipe owned by the trusted bootstrap, never inherited by the CLI/broker.
-    # Future production bootstrap requires a separate explicit invocation. Every
-    # run in this package uses the default offline mode and a loopback mock.
+    # J02 must explicitly select production mode after case admission. Offline tests
+    # never start that path with an actual provider or credential.
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--production", action="store_true")
     args = parser.parse_args()
     setup = json_load(sys.stdin.buffer.readline(4097))
     keys = {"session_token", "inference_bearer"}
-    require(setup.keys() == (keys if args.production else keys | {"upstream_port"})
+    require(setup.keys() == (keys | {"signed_budget", "economic_digest", "case", "head_sha", "dispatch_nonce"} if args.production else keys | {"upstream_port"})
             and len(text(setup["session_token"], 512)) >= 16
             and len(text(setup["inference_bearer"], 512)) >= 16
             and setup["session_token"] != setup["inference_bearer"], "bootstrap-schema")
     if not args.production:
         require(type(setup["upstream_port"]) is int and 1 <= setup["upstream_port"] <= 65535
                 and setup["inference_bearer"].startswith("pt0-fake-"), "offline-bootstrap")
+    budget = None
+    if args.production:
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "c_operational"))
+        from economic_receipt import verify
+        amounts, digest = verify(setup["signed_budget"], setup["case"], setup["head_sha"],
+                                 setup["dispatch_nonce"], min_remaining=90)
+        require(digest == setup["economic_digest"], "economic-admission-digest")
+        budget = Budget(amounts)
     with HTTPServer(("127.0.0.1", 0), Handler) as server:
         server.production = args.production
+        server.budget = budget
+        server.tls = make_tls_context() if args.production else None
         server.session = Session()
         server.deadline = time.monotonic() + 90
         server.session_token = setup["session_token"]
