@@ -396,3 +396,8 @@ Dirección dispone incorporar al mandato integrado PT0, sin reabrir pruebas ni a
 ### PT0-CLOSURE-INTEGRATED-01 · Ejecución y puertas pendientes (2026-12-11)
 
 B12 reproducido en Cloud sobre fc7e9a93. PASS 67/67 regresiones, 11/11 Linux y ocho negativas. Árbol 818a4c10952f8534167bf7f0dd14ac73171abb95. Publicación NOT RUN por visibilidad incompleta de disparadores externos y revisión independiente pendiente. CF03/B10 hospedado NOT RUN por ausencia de workflow manual compatible. C01–C04 NOT RUN y Fase 1 pendiente. [Informe de ejecución](work-packages/PT0/PT0-CLOSURE-INTEGRATED-01-REPORT.md).
+
+
+## Actualización de la base editorial de Learning — 2026-12-11
+
+Base editorial vigente (2026-12-11): Parte I completa de TRANSFORMATIONAL VALUE, capítulos 1–6 ES/EN, síntesis y reflexión (12 preguntas), 89 parejas de ilustraciones y 43 conceptos bilingües del glosario, con cierre editorial interno aprobado. Fuente canónica: strategy/transformational-value-learning, commit b3ee04d82a155049cd319d3228cb78df942509c7, 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_PART_I_INTEGRATED_EDITORIAL_REVIEW_v0.1.md. PT2.4 y SP2-IE.1–IE.5 deben contemplar esta base completa, con verificación individual de fuentes y fidelidad; no implica integración web realizada, aprobación de exploradores, publicación ni ampliación de paquetes. Las 17 obligaciones de transferencia a Parte II permanecen abiertas. La PoC histórica de cuatro capítulos sigue siendo referencia técnica, no límite editorial.
