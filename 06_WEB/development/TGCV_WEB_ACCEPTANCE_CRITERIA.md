@@ -51,7 +51,7 @@ La validación técnica del candidato `8f7ced8950c7d56b567f3ddc253e2acece273ddc`
 
 La evaluación de axe contiene una observación `incomplete / serious` en el selector de idioma, pese a no registrar violaciones confirmadas. Dirección ha aprobado tratarla como requisito pendiente, acotado y obligatorio de PT1.1; deberá corregirse y verificarse antes de aceptar ese paquete. No se certifica conformidad WCAG 2.2 AA por el mero PASS de axe.
 
-El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) reúne el contraste de la documentación, Initial Prompt, ambos AGENTS.md, workflow, cobertura, evidencias y límites. El corrector autónomo continúa congelado, sin bloquear la arquitectura humana. Además, PT0 exige completar el paquete de planificación y evaluación de Work (PT0-TRANS-06) y la línea base LB0 con custodia y restauración verificadas (PT0-TRANS-07), conforme al Plan Maestro. **PT0 requiere decisión formal de Dirección**, y su cierre no autoriza automáticamente iniciar F1, F3 o F4 ni despachar nuevos workflows.
+El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) reúne el contraste de la documentación, Initial Prompt, ambos AGENTS.md, workflow, cobertura, evidencias y límites. El corrector autónomo continúa congelado, sin bloquear la arquitectura humana. Además, PT0 exige completar el paquete de planificación y evaluación de Work (PT0-TRANS-06) y la línea base LB0 con custodia y restauración verificadas (PT0-TRANS-07), conforme al Plan Maestro. **PT0 ha sido aceptado formalmente por Dirección**, y su cierre no autoriza automáticamente iniciar F1, F3 o F4 ni despachar nuevos workflows.
 
 ## 5. Aceptación de la candidata y publicación
 
@@ -68,9 +68,14 @@ Las protecciones del navegador y del ejecutor no se relajan para salvar una prue
 
 ### Decisión PT0-TRANS-06 · 2026-12-11
 
-D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). PT0-TRANS-06 está cerrado con reservas operativas conforme a su acta; aplicar [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). Las capacidades automáticas no acreditadas se evalúan durante el piloto, sin reducir puertas de autorización; PT0 permanece abierto.
+D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). PT0-TRANS-06 está cerrado con reservas operativas conforme a su acta; aplicar [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). Las capacidades automáticas no acreditadas se evalúan durante el piloto, sin reducir puertas de autorización; PT0 y F0 están cerrados.
 
 
 ### Reconciliación posterior · 2026-12-11
 
-PT0-TRANS-06 cerrado con reservas operativas conforme al [acta de Dirección](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/decisions/PT0-TRANS-06_ACTA_DE_CIERRE.md); PT0-TRANS-07 cerrado conforme a su acta en `06_WEB/development/work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md`. Las condiciones históricas de cierre de ambos paquetes han sido satisfechas a efectos de recepción. Reservas de planificación: actualizar D01–D06 en versión operativa derivada, descontar esfuerzo completado y calibrar capacidades, festivos y esperas antes de fijar fechas. La observación ARIA se traslada obligatoriamente a PT1.1 por decisión ya aprobada. PT0 sigue abierto hasta aceptación global expresa; no se autoriza implementación ni nuevos despachos.
+PT0-TRANS-06 cerrado con reservas operativas conforme al [acta de Dirección](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/decisions/PT0-TRANS-06_ACTA_DE_CIERRE.md); PT0-TRANS-07 cerrado conforme a su acta en `06_WEB/development/work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md`. Las condiciones históricas de cierre de ambos paquetes han sido satisfechas a efectos de recepción. Reservas de planificación: actualizar D01–D06 en versión operativa derivada, descontar esfuerzo completado y calibrar capacidades, festivos y esperas antes de fijar fechas. La observación ARIA se traslada obligatoriamente a PT1.1 por decisión ya aprobada. PT0 y F0 están cerrados por aceptación global expresa; no se autoriza implementación ni nuevos despachos.
+
+
+### Aceptación global · 2026-12-11
+
+PT0 y F0: CERRADOS por Dirección con reservas controladas. [Acta de cierre global](work-packages/PT0/PT0-FINAL-CLOSURE.md). No se autoriza todavía la implementación ni nuevos despachos.
