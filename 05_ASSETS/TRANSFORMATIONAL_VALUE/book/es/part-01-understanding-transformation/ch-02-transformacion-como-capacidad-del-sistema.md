@@ -5,9 +5,9 @@ title: "La transformación como capacidad del sistema"
 language: es
 content_type: chapter
 status: approved
-version: 0.5
+version: 0.6
 created: 2026-11-30
-updated: 2026-12-10
+updated: 2026-12-11
 authors: []
 reviewers: []
 summary: "Distingue cambio, acción, operación y transformación como base para comprender qué cambios puede realizar un sistema."
@@ -723,6 +723,18 @@ No supongas que recuperar la presión demuestra la reparación de la conducción
 3. **Descripción:** el alcance es la zona afectada de la red; la incidencia y la ruta alternativa son condiciones iniciales; la modificación es el desvío; las operaciones previstas incluyen aislamiento, apertura y ajuste del bombeo. Las posiciones de válvulas y el caudal observado respaldan el resultado; el ajuste efectivo del bombeo no está confirmado.
 4. **Capacidad y dependencias:** válvulas, conducciones, bombeo, sensores, procedimientos y competencias de operación sustentan la maniobra. El mecanismo depende de la disponibilidad de la ruta, energía, información y coordinación. Son condiciones pertinentes, no todas verificadas por el enunciado.
 5. **Evidencia:** el procedimiento acredita planificación; las órdenes y posiciones acreditan acciones realizadas; el caudal confirma el desvío. La recuperación de presión no acredita por sí sola el restablecimiento completo del servicio ni la reparación. Se requieren inspección del tramo y mediciones contrastadas con criterios de servicio.
+
+### Autoevaluación del aprendizaje
+
+Comprueba si puedes justificar cada afirmación sin consultar la resolución:
+
+1. Distingo cambio, acción, operación y transformación mediante ejemplos justificados.
+2. Comparo estados y transiciones con propiedades, alcance y horizonte equivalentes.
+3. Describo condiciones iniciales, modificación, operaciones, estado resultante y evidencia.
+4. Identifico capacidades, recursos, competencias, relaciones, mecanismos y dependencias.
+5. Separo posibilidad, planificación, intento, ejecución y confirmación; no confundo intención, anticipación, deseabilidad y emergencia.
+
+Si algún criterio no se cumple, vuelve al apartado correspondiente y revisa tu razonamiento.
 
 ### Transición al capítulo siguiente
 
