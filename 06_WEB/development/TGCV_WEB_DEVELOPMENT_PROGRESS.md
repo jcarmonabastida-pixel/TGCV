@@ -15,6 +15,8 @@
 
 ### 1.1 Estado de realimentación
 
+**Revisión independiente del ensayo hospedado C (2026-12-11):** run 48692932227, commit técnico 1c44bba, 48 s, intento 1, job success y artefacto con digest cotejado. Tres negativos PASS y positivo CLI→mediador→broker→LINUX-002→worker PASS **en topología ficticia**. El confinamiento conjunto sintético queda acreditado dentro de este alcance; transporte OpenAI productivo, protección efectiva de rama/permisos, disponibilidad del modelo y margen, y conexión terminal J03/J04 continúan pendientes. **C01–C04 API real STOP; 3/7 despachos consumidos, 4 reservados para C; Plus-first y USD 10 objetivo.** [Dictamen independiente](work-packages/PT0/PT0-C-BOUNDARY-HOSTED-INDEPENDENT-REVIEW-001.md).
+
 **DEC-PT0-C-BOUNDARY-HOSTED-001 — Resultado operativo.** Ensayo hospedado de frontera C PASS con credencial ficticia, run 48692932227, intento 1, 48 s. Recorrido conjunto CLI–mediador–MCP–LINUX-002–worker verificado y tres negativos rechazados. El PASS se limita a la arquitectura ensayada. C01–C04 API real siguen STOP por puertas administrativas, transporte productivo y conexión terminal. Tres de siete despachos consumidos, cuatro reservados a C. [Resultado del ensayo conjunto CLI–LINUX-002](work-packages/PT0/PT0-C-BOUNDARY-HOSTED-001-REPORT.md).
 
 El informe de resolución conserva el resultado local previo y el expediente de preparación. El candidato autorizado quedó publicado en la rama auxiliar para el ensayo hospedado consignado arriba. [Resolución local](work-packages/PT0/PT0-C-BOUNDARY-RESOLUTION-001-REPORT.md).
