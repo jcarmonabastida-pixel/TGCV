@@ -1,0 +1,13 @@
+M	.github/workflows/tgcv-web-feedback-linux-002.yml
+A	web/feedback-poc/c_boundary/budget.py
+M	web/feedback-poc/c_boundary/mediator.py
+A	web/feedback-poc/c_operational/consume_c_terminal.py
+A	web/feedback-poc/c_operational/fixtures.py
+A	web/feedback-poc/c_operational/fixtures/C01.patch
+A	web/feedback-poc/c_operational/fixtures/C02.patch
+A	web/feedback-poc/c_operational/fixtures/C03.patch
+A	web/feedback-poc/c_operational/fixtures/c03_detector.ts
+A	web/feedback-poc/c_operational/producer.py
+A	web/feedback-poc/c_operational/terminal-integration.py
+A	web/feedback-poc/c_operational/terminal.py
+A	web/feedback-poc/c_operational/test_operational.py

@@ -149,9 +149,11 @@ Verificar identidad, procedencia, digest, esquema, tamaño, rutas, alcance, prue
 
 ### 6.4 Estado y puerta de avance
 
+Candidato operativo C preparado para revisión independiente. El parche conecta mediador de presupuesto y TLS, productor J01/J02 y consumidor terminal externo J03/J04. Validación local sin API; producción pendiente. C01–C04 operativos siguen STOP. Tres de siete despachos consumidos, cuatro C reservados. [Candidato operativo y matriz de puertas](work-packages/PT0/PT0-C-OPERATIONAL-INTEGRATION-001-REPORT.md).
+
 Ensayo hospedado de frontera C PASS con credencial ficticia, run 48692932227, intento 1, 48 s. Recorrido conjunto CLI–mediador–MCP–LINUX-002–worker verificado y tres negativos rechazados. El PASS se limita a la arquitectura ensayada. C01–C04 API real siguen STOP por puertas administrativas, transporte productivo y conexión terminal. Tres de siete despachos consumidos, cuatro reservados a C. [Resultado del ensayo conjunto CLI–LINUX-002](work-packages/PT0/PT0-C-BOUNDARY-HOSTED-001-REPORT.md).
 
-El consumidor terminal externo entrega a J03 solo un artefacto con identidad, digest y conclusión de run verificadas; J04 revalida el árbol exacto sin habilitar promoción automática. El candidato mediador/broker sigue pendiente de prueba positiva con LINUX-002 en el mismo recorrido. [Resolución de frontera C](work-packages/PT0/PT0-C-BOUNDARY-RESOLUTION-001-REPORT.md).
+El consumidor terminal externo entrega a J03 solo un artefacto con identidad, digest y conclusión de run verificadas. J04 reconstruye el árbol exacto y exige host separado, solo loopback y dependencias offline. La frontera conjunta ya se ensayó con credencial ficticia. El circuito C operativo queda pendiente de acreditación. [Candidato operativo y matriz de puertas](work-packages/PT0/PT0-C-OPERATIONAL-INTEGRATION-001-REPORT.md).
 
 El adaptador preparado de C consume únicamente un run terminal por ID, relee intento y head al descargar y devuelve un árbol provisional para J04. Su conexión al workflow operativo está pendiente de acreditación. [Frontera CLI y conexión terminal](work-packages/PT0/PT0-CLOSURE-C-BOUNDARY-001.md).
 
@@ -159,7 +161,7 @@ El productor hospedado emite una propuesta provisional. En el preflight hospedad
 
 Antes de admitir un árbol provisional para entrega posterior, el control terminal coteja run, intento, workflow, rama, SHA, conclusión y artefacto por ID y digest con la fuente GitHub de confianza. El ensayo local de este control está registrado en el informe y su conexión al despliegue hospedado queda pendiente. [Informe del preflight C](work-packages/PT0/PT0-CLOSURE-C-PREFLIGHT-001.md).
 
-C03.5 acredita navegador. H.1 PASS 18/18 acredita confinamiento sintético Linux; H.2 custodia y H.3 documentación cerradas, H.4 cerrado APTO (2026-12-09). B: recorridos hospedados 48603795806 y 48607741068 acreditados; B.3 abierto, B12 y CF03/B10 pendientes de aceptación. C: preparación autorizada, ejecución STOP hasta aceptación B12, evidencia hospedada CF03/B10, resolución expresa de cancelación externa y preflight de seguridad. Integración local/artefacto; escritura remota automática no autorizada. Mandato PT0-CLOSURE-INTEGRATED-01: cinco despachos máximos, 30 min, un intento y una invocación correctora por caso, cero reintentos del circuito, presupuesto objetivo 10 USD; no gasto posterior ni F1. DIAG-003 suspendido, preservar antecedentes y candidato; custodia pendiente. PT0 abierto, F1 no autorizada. No usar antiguas fichas de LINUX-001/002 o macOS como autorizaciones vigentes.
+C03.5 acredita navegador. B12 y CF03/B10 cuentan con dictámenes independientes en su alcance. Mantener el límite operativo de siete despachos, tres consumidos y cuatro reservados C, 30 min por caso, intento único y cero reintentos, objetivo USD 10. DIAG-003 suspendido y Fase 1 no autorizada.
 
 En C01–C04 registrar modelo, tokens disponibles sin doble cómputo, duración, invocaciones, resultado, coste real o estimación fechada, acumulado y coste por éxito. Comprobar margen antes y después; 429/autenticación detienen sin integración. Solo J02 recibe secreto gestionado; comandos del agente sin acceso a credencial ni red general. Evaluar alternativas soportadas sin nuevos despachos ni consumo.
 

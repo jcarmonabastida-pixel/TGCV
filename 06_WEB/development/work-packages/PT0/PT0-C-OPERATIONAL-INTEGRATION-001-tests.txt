@@ -1,0 +1,18 @@
+test_J04_rejects_non_loopback_network (test_operational.OperationalTests.test_J04_rejects_non_loopback_network) ... ok
+test_budget_reserve_and_usage_fail_closed (test_operational.OperationalTests.test_budget_reserve_and_usage_fail_closed) ... ok
+test_production_destination_and_429_with_transport_stub (test_operational.OperationalTests.test_production_destination_and_429_with_transport_stub) ... PT0 mediator refused (upstream-auth-or-rate-limit)
+{"usage": {"requests": 1, "input_tokens": 0, "output_tokens": 0, "cached_input_tokens": 0, "reasoning_output_tokens": 0, "reserved_micro_usd": 103810, "estimated_micro_usd": 0}, "complete": false, "stop": "upstream-auth-or-rate-limit"}
+PT0 mediator refused (session-closed)
+{"usage": {"requests": 1, "input_tokens": 0, "output_tokens": 0, "cached_input_tokens": 0, "reasoning_output_tokens": 0, "reserved_micro_usd": 103810, "estimated_micro_usd": 0}, "complete": false, "stop": "session-closed"}
+ok
+test_request_pins_model_and_excludes_native_tools (test_operational.OperationalTests.test_request_pins_model_and_excludes_native_tools) ... ok
+test_terminal_to_exact_tree_and_controlled_negative (test_operational.OperationalTests.test_terminal_to_exact_tree_and_controlled_negative) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.737s
+
+OK
+
+Static checks: workflow guard, permissions, action SHA, shell syntax, Python AST and patch tree reconstruction PASS. Kept all hosted run counts.
+{"base":"1bce7a349034eee1d5bc83229df339c1df8e664e","case":"C01","head":"0c83d49b264c8b5e2230a5ce7db000163f36c0dd","run_id":42,"verdict":"defect-observed"}
+{"base":"6c27e5240f28bd4305f60518f01404ea72d1b30b","case":"C02","head":"0c83d49b264c8b5e2230a5ce7db000163f36c0dd","run_id":42,"verdict":"defect-observed"}

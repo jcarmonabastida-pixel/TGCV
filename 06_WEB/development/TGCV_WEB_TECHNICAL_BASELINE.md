@@ -35,6 +35,8 @@ Preflight hospedado sin API completado en el run 48688579260, intento 1, 63 s. H
 
 Ensayo hospedado de frontera C PASS con credencial ficticia, run 48692932227, intento 1, 48 s. Recorrido conjunto CLI–mediador–MCP–LINUX-002–worker verificado y tres negativos rechazados. El PASS se limita a la arquitectura ensayada. C01–C04 API real siguen STOP por puertas administrativas, transporte productivo y conexión terminal. Tres de siete despachos consumidos, cuatro reservados a C. [Resultado del ensayo conjunto CLI–LINUX-002](work-packages/PT0/PT0-C-BOUNDARY-HOSTED-001-REPORT.md).
 
+Candidato operativo C preparado para revisión independiente. El parche conecta mediador de presupuesto y TLS, productor J01/J02 y consumidor terminal externo J03/J04. Validación local sin API; producción pendiente. C01–C04 operativos siguen STOP. Tres de siete despachos consumidos, cuatro C reservados. [Candidato operativo y matriz de puertas](work-packages/PT0/PT0-C-OPERATIONAL-INTEGRATION-001-REPORT.md).
+
 ## 2. Herramientas y versiones
 
 Versiones declaradas en [web/package.json](../../web/package.json) de la referencia auditada. No confundir declaración con instalación efectiva.

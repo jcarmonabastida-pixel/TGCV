@@ -837,7 +837,7 @@ flowchart TD
 
 Ensayo hospedado de frontera C PASS con credencial ficticia, run 48692932227, intento 1, 48 s. Recorrido conjunto CLI–mediador–MCP–LINUX-002–worker verificado y tres negativos rechazados. El PASS se limita a la arquitectura ensayada. C01–C04 API real siguen STOP por puertas administrativas, transporte productivo y conexión terminal. Tres de siete despachos consumidos, cuatro reservados a C. [Resultado del ensayo conjunto CLI–LINUX-002](work-packages/PT0/PT0-C-BOUNDARY-HOSTED-001-REPORT.md).
 
-**Puertas de aceptación.** El ensayo hospedado acreditó el recorrido conjunto con credencial ficticia y los tres rechazos. Para operar C quedan pendientes la configuración del transporte productivo, la protección efectiva de rama, permisos mínimos, modelo y margen del proyecto, y la conexión y validación del consumidor terminal en el circuito C.
+**Puertas de aceptación.** La frontera conjunta con credencial ficticia está acreditada. El candidato integra los componentes productivos y la entrega terminal. Se exige revisión independiente, evidencia administrativa y verificación operativa en su topología autorizada. [Candidato operativo y matriz de puertas](work-packages/PT0/PT0-C-OPERATIONAL-INTEGRATION-001-REPORT.md).
 
 **Perímetro vigente:** C01–C04 API real STOP. Tres de siete despachos consumidos, cuatro reservados a C; presupuesto objetivo USD 10. El ensayo adicional autorizado se consumió. No hay autorización para repetirlo ni modificar main, secretos, permisos, reglas o infraestructura. PT0 abierto; Fase 1 no iniciada.
 
