@@ -242,3 +242,8 @@ La habilitación de fuentes externas se realiza selectivamente, en lectura, medi
 Registrar rama, SHA, ruta, autoridad, aprobación, acceso efectivo y, cuando proceda, digest y licencia. No confundir localización, vigencia, integridad y permiso de publicación. La etapa A LINUX-002 tiene custodia permanente acreditada; DIAG-003 permanece suspendido con custodia pendiente. H.4 cerrado APTO; B y C pendientes. Consultar Plan Maestro capítulo 11 y Evidence Artifact Register. La verificación individual PT0.3 sigue pendiente (7/8 en el registro histórico); esta revisión documental no la cierra.
 
 [Versión histórica íntegra](archive/2026-12-09/development/TGCV_WEB_AUTHORIZED_SOURCE_MAP.md). Candidato pendiente de auditoría exhaustiva y aceptación integral.
+
+
+## Actualización de la base editorial de Learning — 2026-12-11
+
+Base editorial vigente (2026-12-11): Parte I completa de TRANSFORMATIONAL VALUE, capítulos 1–6 ES/EN, síntesis y reflexión (12 preguntas), 89 parejas de ilustraciones y 43 conceptos bilingües del glosario, con cierre editorial interno aprobado. Fuente canónica: strategy/transformational-value-learning, commit b3ee04d82a155049cd319d3228cb78df942509c7, 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_PART_I_INTEGRATED_EDITORIAL_REVIEW_v0.1.md. PT2.4 y SP2-IE.1–IE.5 deben contemplar esta base completa, con verificación individual de fuentes y fidelidad; no implica integración web realizada, aprobación de exploradores, publicación ni ampliación de paquetes. Las 17 obligaciones de transferencia a Parte II permanecen abiertas. La PoC histórica de cuatro capítulos sigue siendo referencia técnica, no límite editorial.
