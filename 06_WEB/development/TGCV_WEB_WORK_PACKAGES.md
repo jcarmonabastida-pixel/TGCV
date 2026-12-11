@@ -21,6 +21,8 @@ Se mantienen 41 paquetes de primer nivel y cinco SP2-IE aprobados. El desglose d
 
 ### Selección operativa por paquete
 
+**Revisión independiente del preflight C (2026-12-11):** APTO para continuar preparación sin API, no para ejecutar C01–C04. Código remoto de control terminal y pruebas reproducibles inspeccionado, 17/17 atribuibles al productor, integración hospedada no acreditada; CLI y credencial simulados, C03 navegador bloqueado. Persisten STOP de seguridad, permisos, rama y conexión real. [Dictamen independiente](work-packages/PT0/PT0-C-PREFLIGHT-INDEPENDENT-REVIEW-001.md).
+
 **CF03/B10 — revisión independiente (2026-12-11):** PASS/APTO restringido al vencimiento interno hospedado y limpieza de los dos procesos observados; run 48685796796, intento 1, 44 segundos, único artefacto JSON. [Dictamen independiente](work-packages/PT0/PT0-CF03-INDEPENDENT-REVIEW-001.md). Cancelación externa: contención PARCIAL (control de solo lectura y cancelación simulada, no ruta efectiva). C01–C04 NOT RUN y en STOP hasta completar aislamiento de credenciales/transporte, protección de rama, modelo/CLI y contención efectiva. PT0 abierto; sin gasto API de este ensayo.
 
 Plus es la modalidad preferente de realimentación; Codex CLI en Actions con API de pago es auxiliar selectiva, acreditada y expresamente autorizada por paquete/caso. Páginas estáticas y detalle Starlight sin dependencia de API de pago; demás activos Plus por defecto. Playground y demostrador integrado son prioridades de eventual inversión, no autorización de gasto. No escalado automático a pago por fallo o cuota agotada. Retorno automático a Cloud no acreditado; distinguir intervención humana. No credenciales personales Plus en CI.
