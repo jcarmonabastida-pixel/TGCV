@@ -1,5 +1,8 @@
 # TGCV — Seguimiento de desarrollo
 
+
+**Actualización administrativa vigente (2026-12-11).** [Recepción y dictamen](work-packages/PT0/PT0-C-ADMINISTRATIVE-EVIDENCE-001.md): ruleset activo con cuatro reglas y excepción administrador, rama todavía inexistente; entorno y cuenta de servicio acreditados visualmente; gpt-5.5 permitido; proyecto 0/10 USD con límite estricto. Permisos visibles de clave coherentes, inventario completo pendiente. C01–C04 STOP hasta protección efectiva, permisos efectivos, transporte productivo y conexión terminal J03/J04. 3/7 despachos consumidos, cuatro reservados C; Plus-first. Sin nueva autorización de gasto, publicación técnica ni despacho. PT0 abierto, F1 no iniciada.
+
 ## 1. Punto único de continuidad operativa · 2026-12-11
 
 **PT0 abierto. Fase 1 no iniciada ni autorizada.** Arquitectura híbrida Cloud-first (DEC-PT0-CLOUD-003, RA04–RA06). Codex Cloud realiza ingeniería; GitHub Actions ejecuta validaciones independientes y aloja el circuito auxiliar objetivo. GitHub es fuente de verdad; entorno local exclusivamente auxiliar autorizado. El paquete autorizado es la unidad de trabajo. Consultar [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md), [Work Packages](TGCV_WEB_WORK_PACKAGES.md), [Decision Register](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) y [Acceptance Criteria](TGCV_WEB_ACCEPTANCE_CRITERIA.md) antes de operar.
