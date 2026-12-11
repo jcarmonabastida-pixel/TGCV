@@ -4,10 +4,27 @@ from enum import Enum
 import re
 import subprocess
 import sys
+import tarfile
+import zipfile
 
 
 class Phase(str, Enum):
     SUPERVISOR = "SUPERVISOR"
+    SOURCE_IDENTITY = "SOURCE_IDENTITY"
+    GIT_INIT = "GIT_INIT"
+    GIT_FETCH = "GIT_FETCH"
+    GIT_FETCH_HEAD = "GIT_FETCH_HEAD"
+    GIT_CHECKOUT = "GIT_CHECKOUT"
+    GIT_APPLY = "GIT_APPLY"
+    GIT_TREE = "GIT_TREE"
+    GIT_COMMIT = "GIT_COMMIT"
+    GIT_ARCHIVE = "GIT_ARCHIVE"
+    GIT_CLEAN = "GIT_CLEAN"
+    PREFLIGHT_TREE = "PREFLIGHT_TREE"
+    PREFLIGHT_HANDOFF = "PREFLIGHT_HANDOFF"
+    OUTER_POLICY = "OUTER_POLICY"
+    OUTER_NPM = "OUTER_NPM"
+    OUTER_CHROMIUM = "OUTER_CHROMIUM"
     WITNESS_FIXTURE = "WITNESS_FIXTURE"
     WITNESS_REVERSE_APPLY = "WITNESS_REVERSE_APPLY"
     WITNESS_TREE = "WITNESS_TREE"
@@ -44,6 +61,8 @@ ERRORS = {
     KeyError: "MISSING",
     TypeError: "TYPE",
     RuntimeError: "REJECTED",
+    tarfile.TarError: "REJECTED",
+    zipfile.BadZipFile: "REJECTED",
 }
 RECORD = re.compile(rb"PT0-J04 phase=([A-Z_0-9]+) error=([A-Z]+) rc=(-?[0-9]{1,3}|NA)")
 
@@ -62,7 +81,7 @@ def stage(phase):
         yield
     except Failure:
         raise
-    except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
+    except tuple(ERRORS) as error:
         category = next((name for kind, name in ERRORS.items() if isinstance(error, kind)), "ERROR")
         raise Failure(phase, category, getattr(error, "returncode", None)) from None
 

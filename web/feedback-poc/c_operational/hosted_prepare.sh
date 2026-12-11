@@ -2,6 +2,11 @@
 # Run only in the trusted outer runner, before importing any producer bytes.
 set -euo pipefail
 umask 077
+phase=OUTER_POLICY
+trap 'rc=$?; printf "PT0-J04 phase=%s error=SUBPROCESS rc=%s\n" "$phase" "$rc" >&3; exit "$rc"' ERR
+exec 3>&2
+# The supervisor publishes only the fixed diagnostic record on failure.
+exec >/dev/null 2>&1
 stage=$1
 case_id=$2
 [[ "$case_id" =~ ^C0[123]$ ]]
@@ -28,6 +33,7 @@ profiles=$(sudo -n cat /sys/kernel/security/apparmor/profiles)
 grep -Fxq 'bwrap (enforce)' <<< "$profiles"
 grep -Fxq 'unpriv_bwrap (enforce)' <<< "$profiles"
 test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = 1
+phase=OUTER_NPM
 mkdir -m 700 "$stage" "$stage/cache" "$stage/home"
 toolchain=$(dirname "$(dirname "$(command -v node)")")
 lock=$(sha256sum package-lock.json | cut -d' ' -f1)
@@ -45,6 +51,7 @@ cache_sha=$(sha256sum "$stage/npm-cache.tar" | cut -d' ' -f1)
 printf 'lock=%s\ncache_sha=%s\ncache=%s\ntoolchain=%s\n' \
   "$lock" "$cache_sha" "$stage/npm-cache.tar" "$toolchain" >> "$GITHUB_OUTPUT"
 if [[ "$case_id" == C03 ]]; then
+  phase=OUTER_CHROMIUM
   env -i "PATH=$PATH" "HOME=$stage/home" CI=1 ./node_modules/.bin/playwright install-deps chromium
   bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
 fi

@@ -13,6 +13,7 @@ import time
 
 from economic_receipt import verify as verify_economy
 from fixtures import HERE, PATHS, detect, fixture, install, rejected_proposal
+from j04_diagnostics import Phase, run_cli
 
 BOUNDARY = HERE.parent / "c_boundary"
 CLI_SHA = "b8c20a7af7f4608bd02dea61981fa42de10e49101ae19bfa9bff1ed6bc400ec0"
@@ -177,8 +178,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (ValueError, KeyError, RuntimeError, subprocess.SubprocessError, OSError) as exc:
-        # Never print raw subprocess output or exception text from credential-handling code.
-        raise SystemExit("PT0 producer stopped (" + type(exc).__name__ + ")") from None
+    run_cli(main, Phase.SUPERVISOR)

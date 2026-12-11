@@ -3,11 +3,15 @@ from contextlib import contextmanager
 import difflib
 import io
 import os
+import re
+import sys
 from pathlib import Path
 import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
 import time
+
+from j04_diagnostics import Phase, run_cli, stage
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -38,28 +42,54 @@ def git(cwd, *args, data=None):
 
 @contextmanager
 def fixture(case, head):
-    """Reconstruct the same base independently in J01, J02 and the terminal consumer."""
-    if git(REPO, "rev-parse", "HEAD").decode().strip() != head:
-        raise ValueError("candidate-head")
-    if case not in PATHS:
-        raise ValueError("case")
+    """Import exactly one reviewed commit, including from an Actions shallow checkout."""
+    with stage(Phase.SOURCE_IDENTITY):
+        source = REPO.resolve(strict=True)
+        if (case not in PATHS or re.fullmatch(r"[a-f0-9]{40}", head) is None
+                or git(source, "rev-parse", "HEAD").decode().strip() != head):
+            raise ValueError("fixture-source-identity")
+        source_tree = git(source, "rev-parse", f"{head}^{{tree}}")
     with TemporaryDirectory(prefix="pt0-c-fixture-") as directory:
         root = Path(directory)
-        git(root, "init", "--quiet")
-        git(root, "fetch", "--quiet", str(REPO), head)
-        git(root, "checkout", "--quiet", "--detach", "FETCH_HEAD")
-        patch = HERE / "fixtures" / f"{case}.patch"
-        if case in DETECTORS:
-            git(root, "apply", "--index", str(patch))
-        if case == "C03":
-            (root / BROWSER_CASE).write_bytes((HERE / "fixtures/c03_detector.ts").read_bytes())
-            git(root, "add", "--", str(BROWSER_CASE))
-        tree = git(root, "write-tree").decode().strip()
-        base = git(root, "commit-tree", tree, "-p", head, "-m", f"PT0 reviewed {case}").decode().strip()
-        git(root, "checkout", "--quiet", "--detach", base)
-        if git(root, "status", "--porcelain") or git(root, "remote"):
-            raise ValueError("fixture-not-clean")
+        with stage(Phase.GIT_INIT):
+            git(root, "init", "--quiet")
+        with stage(Phase.GIT_FETCH):
+            git(root, "-c", "protocol.allow=never", "-c", "protocol.file.allow=always",
+                "fetch", "--quiet", "--depth=1", "--no-tags", "--no-recurse-submodules", "--", str(source), head)
+        with stage(Phase.GIT_FETCH_HEAD):
+            if (git(root, "rev-parse", "--verify", "FETCH_HEAD^{commit}").decode().strip() != head
+                    or git(root, "rev-parse", "FETCH_HEAD^{tree}") != source_tree):
+                raise ValueError("fixture-fetched-identity")
+        with stage(Phase.GIT_CHECKOUT):
+            git(root, "checkout", "--quiet", "--detach", head)
+            if git(root, "write-tree") != source_tree:
+                raise ValueError("fixture-checkout-tree")
+        with stage(Phase.GIT_APPLY):
+            if case in DETECTORS:
+                git(root, "apply", "--index", str(HERE / "fixtures" / f"{case}.patch"))
+            if case == "C03":
+                (root / BROWSER_CASE).write_bytes((HERE / "fixtures/c03_detector.ts").read_bytes())
+                git(root, "add", "--", str(BROWSER_CASE))
+        with stage(Phase.GIT_TREE):
+            tree = git(root, "write-tree").decode().strip()
+        with stage(Phase.GIT_COMMIT):
+            base = git(root, "commit-tree", tree, "-p", head, "-m", f"PT0 reviewed {case}").decode().strip()
+            git(root, "checkout", "--quiet", "--detach", base)
+            if git(root, "rev-parse", "HEAD^{tree}").decode().strip() != tree:
+                raise ValueError("fixture-synthetic-tree")
+        with stage(Phase.GIT_CLEAN):
+            if git(root, "status", "--porcelain") or git(root, "remote"):
+                raise ValueError("fixture-not-clean")
         yield root, base
+
+
+def preflight():
+    case = sys.argv[1]
+    expected = os.environ.get("REVIEWED_FIXTURE_BASE")
+    with fixture(case, os.environ["GITHUB_SHA"]) as (_, base):
+        if expected is not None and base != expected:
+            raise ValueError("reviewed-fixture-base")
+    print("PT0 fixture preflight verified")
 
 
 def export_tree(root, tree, target):
@@ -122,3 +152,7 @@ def rejected_proposal(root):
     return "".join(difflib.unified_diff(old.splitlines(True),
                    (old + "\n// PT0 controlled edit outside the allowlist.\n").splitlines(True),
                    f"a/{protected}", f"b/{protected}")).encode()
+
+
+if __name__ == "__main__":
+    run_cli(preflight, Phase.SOURCE_IDENTITY)

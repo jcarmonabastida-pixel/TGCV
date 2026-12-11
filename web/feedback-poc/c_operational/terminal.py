@@ -1,20 +1,17 @@
 """External terminal consumer J03 and isolated exact-tree J04."""
 from datetime import datetime, timezone
-import hashlib
 from importlib.util import module_from_spec, spec_from_file_location
 import json
 import os
 from pathlib import Path
-import shutil
 import socket
 import sys
-import tarfile
-from tempfile import TemporaryDirectory
 import time
 
 from consume_c_terminal import BRANCH, GitHub, REPOSITORY, consume
-from fixtures import HERE, detect, fixture, git, install, run
+from fixtures import HERE, detect, fixture, install, run
 from j04_diagnostics import Phase, stage
+from tree_archive import export_git_archive, prepared_tree
 
 WORKFLOW = ".github/workflows/tgcv-web-feedback-linux-002.yml"
 
@@ -63,11 +60,9 @@ def produce_package(receipt, export):
             raise ValueError("negative-must-not-integrate")
         seconds_left(adapter.expires_at)
         export.mkdir()
-        archive = git(root, "archive", integrated["tree"])
-        bundle = export / "tree.tar"
-        bundle.write_bytes(archive)
-        summary = integrated | {"archive_sha256": hashlib.sha256(archive).hexdigest(),
-                                "expires_at": adapter.expires_at}
+        with stage(Phase.GIT_ARCHIVE):
+            archive_sha = export_git_archive(root, integrated["tree"], export / "tree.tar")
+        summary = integrated | {"archive_sha256": archive_sha, "expires_at": adapter.expires_at}
         (export / "receipt.json").write_text(json.dumps(summary, sort_keys=True) + "\n")
         return summary
 
@@ -90,19 +85,7 @@ def revalidate(bundle, expected, receipt, *, verify_boundary):
                 or manifest["case"] not in ("C01", "C02", "C03")):
             raise ValueError("J04-receipt")
         deadline = time.monotonic() + seconds_left(manifest["expires_at"])
-    with stage(Phase.WORKER_TREE), TemporaryDirectory(prefix="c-J04-") as directory:
-        root = Path(directory)
-        with (bundle / "tree.tar").open("rb") as stream:
-            if hashlib.file_digest(stream, "sha256").hexdigest() != manifest["archive_sha256"]:
-                raise ValueError("J04-archive-digest")
-            stream.seek(0)
-            with tarfile.open(fileobj=stream) as raw:
-                raw.extractall(root, filter="data")
-        git(root, "init", "--quiet")
-        git(root, "add", "-f", "-A")
-        if git(root, "write-tree").decode().strip() != expected:
-            raise ValueError("J04-exact-tree")
-        shutil.rmtree(root / ".git")
+    with prepared_tree(bundle, expected, manifest, phase=Phase.WORKER_TREE) as root:
         with stage(Phase.WORKER_INSTALL):
             install(root, deadline, offline=True)
         if manifest["case"] == "C03":
