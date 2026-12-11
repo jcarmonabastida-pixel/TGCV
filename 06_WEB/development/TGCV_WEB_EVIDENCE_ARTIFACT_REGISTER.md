@@ -24,15 +24,16 @@ La matriz científica vigente y el procedimiento de actualización gobiernan la 
 
 ## 4. Acreditación de ingeniería y navegadores
 
-| Evidencia | Resultado y alcance | Estado de custodia |
-|---|---|---|
-| Validación técnica de Cloud | `npm ci`, `validate` y 8/8 unitarias PASS comunicados | Diagnóstico de PoC; logs temporales no depositados de forma independiente |
-| PoC Playwright en Cloud | 0/3 motores con navegación bajo controles exigidos | Limitación del ejecutor observado, no imposibilidad universal |
-| Chrome gestionado | 6/6 comprobaciones funcionales/responsive/axe en fixture | Parcial; no sustituye suite TGCV |
-| Actions C03.5 | 330 E2E, 51 accesibilidad PASS, cero FAIL y 42 exclusiones justificadas | Acreditación histórica del runner; ZIP no revisados íntegramente |
-| Circuito autónomo | Ensayos sintéticos y hospedados parciales; J04/R03 no cerrados | Activo congelado, C01–C04 STOP |
+La referencia actual de validación técnica es el candidato `8f7ced8950c7d56b567f3ddc253e2acece273ddc`. En el [run 48833531571](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48833531571/attempts/1), intento 1, GitHub Actions comprobó su identidad y superó 330 E2E y 51 pruebas de accesibilidad, con cero fallos y 42 omisiones justificadas. Abarcó Chromium, Firefox y WebKit en escritorio, tableta y móvil, incluida la preparación y limpieza del sandbox.
 
-El [informe de la PoC](work-packages/PT0/PT0-CLOUD-NATIVE-POC-001-RESULT.md) distingue los resultados observados de lo que quedó sin acreditar. El [contrato de navegador](technical/TGCV_WEB_BROWSER_VALIDATION_CONTRACT.md) define las evidencias que deben producir los paquetes futuros.
+| Evidencia | ID GitHub | Tamaño | SHA-256 medido |
+|---|---:|---:|---|
+| ZIP E2E | 16551130474 | 376225 bytes | `edf12e9873e4321a55947d9731cf8c57d3a56817ec1eaa11d4bff949ddbd9249` |
+| ZIP accesibilidad | 16551710314 | 1234088 bytes | `f673eb724f44f05df4e7388c40f06d32985e13e0f4b3cf1e2d3bf05f583142ee` |
+
+Los ZIP originales pasaron verificación independiente de SHA-256 y estructura CRC; se extrajeron los informes Playwright y se examinaron nueve capturas. Las quince auditorías axe contienen cero violaciones confirmadas, pero una observación `incomplete / serious` de `aria-prohibited-attr` en dos elementos del selector de idioma. La revisión técnica de esta advertencia sigue abierta. **La custodia permanente aún no se ha completado**: faltan commit en TGCV-Evidence, enlaces permanentes y recuperación de los bytes. Los artefactos temporales de origen vencen, según GitHub, el 18 de diciembre de 2026.
+
+El [informe independiente de PT0-TRANS-05](work-packages/PT0/PT0-TRANS-05-INDEPENDENT-REVIEW.md) documenta detalles y límites. Como antecedentes se conservan la [PoC Cloud](work-packages/PT0/PT0-CLOUD-NATIVE-POC-001-RESULT.md), donde Playwright directo no pudo navegar los tres motores pero Chrome gestionado pasó un fixture 6/6, y la validación histórica C03.5. El circuito autónomo permanece congelado y no reemplaza estas evidencias.
 
 ## 5. De un resultado a una ficha pública
 

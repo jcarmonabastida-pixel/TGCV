@@ -66,9 +66,9 @@ Ejecutar desde `web/` y dentro del paquete autorizado. Para instalaciones reprod
 
 ## 4. Pruebas de navegador
 
-El procedimiento independiente usa Chromium, Firefox y WebKit, con dimensiones de escritorio, tableta y móvil según la suite. En la ejecución de infraestructura aceptada el 8 de diciembre se comunicaron 330 casos funcionales y 51 de accesibilidad superados, ningún fallo y 42 exclusiones justificadas. La recuperación de metadatos y logs no equivale a una inspección independiente de todos los ZIP.
+Las suites utilizan Chromium, Firefox y WebKit en escritorio, tableta y móvil. La [ejecución 48833531571, intento 1](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48833531571/attempts/1), sobre el candidato `8f7ced8950c7d56b567f3ddc253e2acece273ddc`, superó 330 pruebas E2E y 51 de accesibilidad sin fallos, con 42 exclusiones justificadas. La preparación y retirada del sandbox temporal también finalizaron correctamente. Los ZIP originales se recuperaron, se contrastaron mediante SHA-256 y se inspeccionaron.
 
-El resultado acredita el runner y el contrato ensayado, no las pruebas de productos futuros. El [contrato técnico](technical/TGCV_WEB_BROWSER_VALIDATION_CONTRACT.md) conserva los requisitos de sandbox, workflow, cobertura, informes y autorización. No se usa `--no-sandbox` ni se aceptan pruebas ausentes como superadas.
+Axe registró cero violaciones confirmadas, pero una comprobación `incomplete / serious` sobre `aria-label` en dos elementos del selector de idioma. Está pendiente su valoración técnica. La ejecución no valida productos futuros ni sustituye revisiones manuales. El [expediente de revisión](work-packages/PT0/PT0-TRANS-05-INDEPENDENT-REVIEW.md) distingue integridad local, custodia privada pendiente y aceptación. El [contrato técnico](technical/TGCV_WEB_BROWSER_VALIDATION_CONTRACT.md) conserva los requisitos de sandbox, cobertura, informes y autorización.
 
 ## 5. Inicio seguro y fuentes
 

@@ -12,7 +12,7 @@ Los 41 paquetes originales se complementan con cinco paquetes permanentes de int
 
 ## 2. F0 · Preparación de la plataforma
 
-F0 establece las fuentes, las instrucciones, las herramientas y el procedimiento antes de que comience la implementación. Las comprobaciones de navegador realizadas históricamente acreditaron el runner, pero no convierten en aprobada la cobertura de los futuros paquetes.
+F0 establece las fuentes, instrucciones, herramientas y controles antes de la implementación. La arquitectura Cloud-first ha superado las pruebas de integración técnica en el candidato actual. Los originales de las suites se recuperaron íntegros, pero su depósito permanente y la aceptación formal de F0 siguen pendientes.
 
 | Paquete | Resultado |
 |---|---|
@@ -24,7 +24,7 @@ F0 establece las fuentes, las instrucciones, las herramientas y el procedimiento
 | PT0.6 | Línea base técnica y visual |
 | PT0.7 | Consolidación documental y aceptación del entorno |
 
-La última actividad es **PT0-TRANS-05**: revisión de los documentos, verificación del workflow de navegadores y su cobertura E2E/axe, formalización del relevo humano y aceptación expresa de PT0. El circuito autónomo de corrección no bloquea esta puerta y permanece congelado. F1 requiere autorización propia después de PT0.
+PT0-TRANS-05 se completa con la custodia de los ZIP del run 48833531571, su recuperación verificada desde TGCV-Evidence, el tratamiento de la observación ARIA y la reconciliación documental final. El [expediente de revisión](work-packages/PT0/PT0-TRANS-05-INDEPENDENT-REVIEW.md) distingue el PASS técnico de las condiciones pendientes. El circuito autónomo no bloquea esta puerta. Dirección debe aceptar PT0 y autorizar por separado el inicio de los paquetes de desarrollo, que podrán organizarse concurrentemente conforme al plan.
 
 ## 3. F1 · Web principal (SP1)
 

@@ -151,9 +151,11 @@ El cierre de un paquete, la aceptación de un subproyecto, la aceptación de la 
 
 ## 10. Situación actual y próximos pasos
 
-La arquitectura operativa está definida y los principales activos están inventariados. **PT0 sigue abierto; F1 no se ha iniciado**. Para completar la preparación deben verificarse el workflow de navegador realmente disponible, la cobertura actual de las suites E2E y accesibilidad, el procedimiento humano de informes y la consistencia documental. El circuito autónomo no forma parte de esta puerta.
+La infraestructura Cloud-first con realimentación humana ha superado su validación integrada. El [run 48833531571](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48833531571/attempts/1) comprobó el SHA del candidato vigente y concluyó con 330 E2E y 51 pruebas de accesibilidad superadas en tres motores y tres tamaños de pantalla, cero fallos y 42 omisiones justificadas. Se recuperaron los ZIP originales, se contrastaron los hashes y se examinaron las nueve capturas de Home.
 
-La documentación de referencia se mantiene en [Development Progress](TGCV_WEB_DEVELOPMENT_PROGRESS.md). El [Registro de Decisiones](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) conserva la autoridad de las decisiones, sin trasladar su cronología al cuerpo de este plan. Los antecedentes técnicos completos siguen disponibles en el [Expediente histórico fijado](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development).
+El cierre de PT0 todavía exige depositar los originales en TGCV-Evidence y verificar su recuperación por commit remoto, además de resolver o registrar expresamente una advertencia de axe `incomplete / serious` sobre el selector de idioma. La coherencia de maestros e instrucciones se revisará en el expediente final. El [informe independiente](work-packages/PT0/PT0-TRANS-05-INDEPENDENT-REVIEW.md) identifica resultados, límites y pendientes. El circuito autónomo sigue congelado y no bloquea la arquitectura aprobada.
+
+Una vez completadas estas condiciones, Dirección decidirá la aceptación de PT0. La planificación permite preparar F1, F3 y F4 etapa 1 en paralelo, con autorizaciones separadas. F2 comienza al disponer de infraestructura Starlight y F4 etapa 2 depende de la integración aceptada de la Parte I. El [estado de desarrollo](TGCV_WEB_DEVELOPMENT_PROGRESS.md) mantiene la situación operativa y el [registro de decisiones](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) conserva la autoridad.
 
 ## Anexo · Diagramas de arquitectura
 

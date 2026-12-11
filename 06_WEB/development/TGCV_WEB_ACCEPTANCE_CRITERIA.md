@@ -47,11 +47,11 @@ La aceptación de paquetes concurrentes es independiente y se limita a su alcanc
 
 ## 4. Aceptación del entorno y de PT0
 
-La infraestructura de tres navegadores tiene una acreditación histórica, pero la PoC en Codex Cloud no pudo navegar con Playwright en ninguno de los motores. El fixture de Chrome gestionado fue positivo, aunque no sustituye la suite web real.
+La validación técnica está acreditada para el candidato `8f7ced8950c7d56b567f3ddc253e2acece273ddc`, mediante el run 48833531571: 330 E2E y 51 pruebas de accesibilidad superadas, cero fallos y 42 exclusiones previstas. Los originales se recuperaron e inspeccionaron, según el [informe independiente](work-packages/PT0/PT0-TRANS-05-INDEPENDENT-REVIEW.md). Esta ejecución valida la infraestructura y los casos existentes; no certifica por anticipado las funcionalidades que se desarrollarán.
 
-Para aceptar PT0 se revisarán conjuntamente los catorce documentos de desarrollo e instrucciones, la coherencia entre ellos, la referencia del workflow disponible, sus disparadores y permisos, la existencia y cobertura actual de E2E y axe y el relevo humano de informes. Cualquier carencia debe resolverse o quedar sometida a una decisión expresa.
+La aceptación final de PT0 requiere conservar ambos ZIP en TGCV-Evidence con hash y recuperación comprobados; revisar la advertencia axe `incomplete / serious` sobre el selector de idioma y resolverla o aceptar expresamente su tratamiento como deuda de F1; y completar la coherencia de los documentos maestros, Initial Prompt y ambos AGENTS.md. **Un resultado axe con cero violaciones confirmadas no equivale por sí solo a conformidad WCAG 2.2 AA**.
 
-El corrector autónomo permanece congelado. Su R03 abierta no bloquea la aceptación de la vía humana, y su existencia tampoco acredita calidad del producto. **F1 no comienza por inferencia: necesita aceptación de PT0 y autorización propia.**
+El corrector autónomo continúa congelado; su R03 no bloquea la vía humana aprobada. Dirección acepta PT0 mediante decisión expresa. La ejecución de F1, F3 o F4 exige autorización de implementación propia.
 
 ## 5. Aceptación de la candidata y publicación
 
