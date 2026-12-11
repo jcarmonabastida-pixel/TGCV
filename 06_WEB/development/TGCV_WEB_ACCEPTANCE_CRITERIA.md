@@ -165,4 +165,4 @@ La [versión histórica íntegra](archive/2026-12-09/development/TGCV_WEB_ACCEPT
 
 Candidato pendiente de auditoría exhaustiva de cobertura y aceptación integral.
 
-**PT0-C-TRUST-W-001 · STOP de preflight.** Árbol candidato y 23 rutas verificados. Persiste la falta de constatación de disparadores externos para la publicación auxiliar. W sigue sin publicar y el despacho no se consumió (3/8 consumidos, cuatro productores reservados y W condicionado). C01–C04 STOP. [Dictamen W](work-packages/PT0/PT0-C-TRUST-W-001.md).
+**PT0-C-TRUST-W-001 · W ejecutado, J04 no ejecutado.** Aplicadas DEC-PT0-C-TRUST-W-RESIDUAL-001 y DEC-DEV-ADMIN-CONTINUITY-001. Rama auxiliar y árbol verificados, sin actividad inesperada visible antes del despacho. Run 48786842075, intento 1, FAIL antes de J04 por doble carga de `/dev/null` en la configuración npm. Cero artefactos, cero API y cero reintentos. 4/8 consumidos y cuatro productores reservados. C01–C04 STOP, publicación operativa STOP, Plus-first, USD 10, PT0 abierto y Fase 1 sin iniciar. [Dictamen W](work-packages/PT0/PT0-C-TRUST-W-001.md).
