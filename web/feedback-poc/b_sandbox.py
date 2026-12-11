@@ -153,7 +153,7 @@ def observer_reason(status, error):
     return "unknown-exit"
 
 
-def observe(process, canary, root, fd, deadline):
+def observe(process, canary, root, fd, deadline, probe=None):
     with TemporaryFile() as output, TemporaryFile() as error:
         # timeout runs with the observer's UID so it can also stop privileged
         # descendants if observation stalls. The outer supervisor still owns J02.
@@ -161,6 +161,8 @@ def observe(process, canary, root, fd, deadline):
                    "/usr/bin/prlimit", "--fsize=4096", "--",
                    "/usr/bin/python3", "-IB", str(LINUX / "b_observe.py"), str(process.pid),
                    str(canary), str(os.getpid()), str(fd), str(root)]
+        if probe is not None:
+            command.append(str(probe))
         started = time.monotonic()
         try:
             budget = remaining(deadline, 8)

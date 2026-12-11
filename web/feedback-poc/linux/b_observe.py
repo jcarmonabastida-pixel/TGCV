@@ -98,7 +98,7 @@ def verify_environment(raw):
         EXPECTED_ENVIRONMENT), "credential-environment"
 
 
-def observe(pid, canary, supervisor_pid, policy_fd, fixtures, parent_watch, progress):
+def observe(pid, canary, supervisor_pid, policy_fd, fixtures, parent_watch, progress, probe=None):
     # sudo closes inherited descriptors. Open the supervisor's live sealed copy.
     progress["phase"] = "policy-fd"
     with open(f"/proc/{supervisor_pid}/fd/{policy_fd}", "rb") as source:
@@ -146,7 +146,7 @@ def observe(pid, canary, supervisor_pid, policy_fd, fixtures, parent_watch, prog
                 progress["phase"] = "mounts"
                 assert (process / "root/protected").samefile(fixtures), "fixture-mount-identity"
                 assert (process / "root/b_probe.py").samefile(
-                    Path(__file__).with_name("b_probe.py")), "probe-identity"
+                    probe or Path(__file__).with_name("b_probe.py")), "probe-identity"
                 observed = {}
                 for line in (process / "mountinfo").read_text().splitlines():
                     fields = line.split()
@@ -193,7 +193,8 @@ if __name__ == "__main__":
         try:
             parent_watch = select.poll()
             parent_watch.register(fd, select.POLLIN)
-            print(json.dumps(observe(*sys.argv[1:], parent_watch, progress), sort_keys=True))
+            print(json.dumps(observe(*sys.argv[1:6], parent_watch, progress,
+                                     probe=sys.argv[6] if len(sys.argv) == 7 else None), sort_keys=True))
         finally:
             os.close(fd)
     except (OSError, ValueError, AssertionError, RuntimeError, KeyError, IndexError) as error:
