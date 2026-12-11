@@ -711,3 +711,5 @@ Structural review status: 10 of 10 questions resolved. This closes the ten-quest
 Owner approved primary destinations TR06-01–17 respectively: 9.4, 9.3, 10.4, 14.3, 15.6, 12.5, 13.2, 13.4, 14.2, 14.3, 14.3, 12.6, 16.3, 7.6, 14.3, 14.2, 13.9. Retain secondary links and refinements. Eleven chapters remain provisional; no section renumbering. Distribute evaluation foundations across chapters 7–12, evidence in 13, decision integration in 14 and monitoring/learning in 15–17. External bibliographic passage checks remain pending.
 
 Decision source: [approved transfer register](metadata/reviews/TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), commit `b8db09c7afa54ae06e357323c2a970fdc5e093f9`. No VALUE methodology change, scientific claim upgrade or publication authorised.
+
+Full approved [Part II conceptual and methodological correspondence matrix](metadata/reviews/TV_PART_II_CONCEPTUAL_METHODOLOGICAL_MAPPING_v0.1.md) — chapter/source mapping, all 17 transfers, depth and progression.
