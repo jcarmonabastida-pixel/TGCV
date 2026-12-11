@@ -1,6 +1,6 @@
 # TGCV — Seguimiento de desarrollo
 
-## 1. Punto único de continuidad operativa · 2026-12-09
+## 1. Punto único de continuidad operativa · 2026-12-11
 
 **PT0 abierto. Fase 1 no iniciada ni autorizada.** Arquitectura híbrida Cloud-first (DEC-PT0-CLOUD-003, RA04–RA06). Codex Cloud realiza ingeniería; GitHub Actions ejecuta validaciones independientes y aloja el circuito auxiliar objetivo. GitHub es fuente de verdad; entorno local exclusivamente auxiliar autorizado. El paquete autorizado es la unidad de trabajo. Consultar [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md), [Work Packages](TGCV_WEB_WORK_PACKAGES.md), [Decision Register](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) y [Acceptance Criteria](TGCV_WEB_ACCEPTANCE_CRITERIA.md) antes de operar.
 
@@ -15,11 +15,12 @@
 
 ### 1.1 Estado de realimentación
 
-- B.3 permanece en revisión humana. B.3.1 correction y B.3.2 initial-pass (B11) acreditados con custodia histórica. B.3-CLOSURE-01 preparado bajo la autorización 4e500e48: B12 PASS en el árbol local A, CF03/B10 residual hospedado NOT RUN y en STOP, salvedades B.3.2 pendientes de decisión. [Ficha y propuesta para Dirección](work-packages/PT0/PT0-TRANS-04B-B.3-CLOSURE-01.md).
+- B: runs 48603795806 y 48607741068 acreditados; B.3 abierto, B12 y CF03/B10 pendientes de aceptación. C: preparación autorizada, STOP de ejecución hasta aceptación B12, evidencia hospedada CF03/B10, resolución expresa de cancelación externa y preflight de seguridad. Integración local/artefacto; escritura remota automática no autorizada. Mandato PT0-CLOSURE-INTEGRATED-01: cinco despachos máximos, 30 min, un intento y una invocación correctora por caso, cero reintentos del circuito, presupuesto objetivo 10 USD; no gasto posterior ni F1. [Mandato vigente](work-packages/PT0/PT0-CLOSURE-INTEGRATED-01.md). B12 reproducido en Cloud: árbol e1bac5094137159e763cff333ab48c6537bb676f; publicación y revisión pendientes. CF03/B10 hospedado NOT RUN.
+- Plus es la modalidad preferente; Codex CLI en Actions con API de pago es auxiliar selectiva, acreditada y autorizada por paquete/caso. Estáticas y detalle Starlight sin dependencia API de pago; demás activos Plus por defecto. Playground y demostrador integrado prioridades de eventual inversión, no autorización de gasto. Sin escalado automático a pago; retorno desatendido Cloud no acreditado; no credenciales personales Plus en CI.
 - LINUX-001 (Landlock): cerrado BLOCKED; alternativa sustituida.
 - LINUX-002 (Codex CLI 0.175.0, Bubblewrap de distribución y perfil AppArmor específico): H.1 PASS sintético, H.2 custodia permanente y revisión APTO. H.3.5 integrada con autorización expresa en [52e7b8a](https://github.com/jcarmonabastida-pixel/TGCV/commit/52e7b8acd8145ac35f8b642aa8118d0a8d5db2cc). H.4 cerrado APTO (2026-12-09).
 - R02 [48308368089](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48308368089): FAIL CONTROLADO. R04 [48321191416](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48321191416): 18/18 PASS, candidato e3c9c84cf36f3b2bbe73bc4a0bdc3cca0d70928f. Custodia [TGCV-Evidence](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/tree/ac339be1285b0f6cba9ff8d579fdb6beb8222c10/06_WEB/PT0/PT0-FEEDBACK-LINUX-002).
-- B: recorridos sintéticos de cuatro jobs e initial-pass acreditados en su alcance, sin API, con verificación residual registrada arriba. C: inferencia real, protección de credenciales/red y escritura Git remota restringida pendientes de acreditación y autorización. La reconciliación local de B12 permanece pendiente de autorización de publicación.
+- B: recorridos sintéticos de cuatro jobs e initial-pass acreditados en su alcance, sin API, con verificación residual registrada arriba. C: inferencia real y protección efectiva pendientes de acreditación; ejecución condicionada. Publicación delimitada B12 autorizada, no realizada.
 - DIAG-003 suspendido; custodia permanente pendiente. PC04 cancelado; CI-004 descartado. No reactivar autorizaciones consumidas.
 
 ### 1.2 Pendientes adicionales para aceptación PT0
