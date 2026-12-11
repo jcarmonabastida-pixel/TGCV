@@ -117,13 +117,17 @@ Añadir referencia exacta de candidato y workflow cuando aplique, modalidad, lí
 | Auxiliar | Añade Actions para navegador; Codex Cloud recibe informes y corrige. Cada nueva ejecución requiere autorización aplicable. |
 | Realimentación automática | Circuito J01–J04 acotado, solo tras acreditación y autorización específica. |
 
+Plus es la modalidad preferente de realimentación; Codex CLI en Actions con API de pago es auxiliar selectiva, acreditada y expresamente autorizada por paquete/caso. Páginas estáticas y detalle Starlight sin dependencia de API de pago; demás activos Plus por defecto. Playground y demostrador integrado son prioridades de eventual inversión, no autorización de gasto. No escalado automático a pago por fallo o cuota agotada. Retorno automático a Cloud no acreditado; distinguir intervención humana. No credenciales personales Plus en CI.
+
+Registrar ambas modalidades, autorización económica, presupuesto, margen, iteraciones y evidencias en la ficha. Sin autorización API, corregir en Cloud y revalidar; escalar si no es viable continuar.
+
 ### 6.2 Navegadores
 
 Aplicar [Master Plan §9.2 y anexo A.1](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#92-validación-de-navegadores). Workflow TGCV Web Browser Validation, Ubuntu 24.04, rama y SHA exactos, e2e/a11y/full, matriz 3×3. Conservar sandbox Chromium, protecciones Firefox/WebKit, permisos mínimos y AppArmor global intacto. Usar informes estándar; no duplicar ordinariamente calidad técnica. Revisar disparadores antes de push; PT0 activación focal autorizada, desde F1 Run workflow manual. No reactivar CI-004.
 
 ### 6.3 Realimentación automática
 
-Aplicar [Master Plan §9.3 y anexo A.2](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#93-realimentación-automática).
+Aplicar [Master Plan §9.3 y anexo A.2](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#93-arquitectura-de-realimentación-selectiva).
 
 ```mermaid
 flowchart TD
@@ -143,7 +147,9 @@ Verificar identidad, procedencia, digest, esquema, tamaño, rutas, alcance, prue
 
 ### 6.4 Estado y puerta de avance
 
-C03.5 acredita navegador. H.1 PASS 18/18 acredita confinamiento sintético Linux; H.2 custodia y H.3 documentación cerradas, H.4 cerrado APTO (2026-12-09). Etapa B: cuatro jobs, defecto controlado, Git local y cero API, pendiente de autorización. Etapa C: API y escritura remota restringida pendientes de acreditación y autorización. DIAG-003 suspendido, preservar antecedentes y candidato; custodia pendiente. PT0 abierto, F1 no autorizada. No usar antiguas fichas de LINUX-001/002 o macOS como autorizaciones vigentes.
+C03.5 acredita navegador. H.1 PASS 18/18 acredita confinamiento sintético Linux; H.2 custodia y H.3 documentación cerradas, H.4 cerrado APTO (2026-12-09). B: recorridos hospedados 48603795806 y 48607741068 acreditados; B.3 abierto, B12 y CF03/B10 pendientes de aceptación. C: preparación autorizada, ejecución STOP hasta aceptación B12, evidencia hospedada CF03/B10, resolución expresa de cancelación externa y preflight de seguridad. Integración local/artefacto; escritura remota automática no autorizada. Mandato PT0-CLOSURE-INTEGRATED-01: cinco despachos máximos, 30 min, un intento y una invocación correctora por caso, cero reintentos del circuito, presupuesto objetivo 10 USD; no gasto posterior ni F1. DIAG-003 suspendido, preservar antecedentes y candidato; custodia pendiente. PT0 abierto, F1 no autorizada. No usar antiguas fichas de LINUX-001/002 o macOS como autorizaciones vigentes.
+
+En C01–C04 registrar modelo, tokens disponibles sin doble cómputo, duración, invocaciones, resultado, coste real o estimación fechada, acumulado y coste por éxito. Comprobar margen antes y después; 429/autenticación detienen sin integración. Solo J02 recibe secreto gestionado; comandos del agente sin acceso a credencial ni red general. Evaluar alternativas soportadas sin nuevos despachos ni consumo.
 
 ## 7. Autonomía y límites
 
