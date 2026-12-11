@@ -23,7 +23,9 @@ Plus es la modalidad preferente de realimentación; Codex CLI en Actions con API
 
 B: recorridos hospedados 48603795806 y 48607741068 acreditados; B.3 abierto, B12 y CF03/B10 pendientes de aceptación. C: preparación autorizada, ejecución STOP hasta aceptación B12, evidencia hospedada CF03/B10, resolución expresa de cancelación externa y preflight de seguridad. Integración local/artefacto; escritura remota automática no autorizada. Mandato PT0-CLOSURE-INTEGRATED-01: cinco despachos máximos, 30 min, un intento y una invocación correctora por caso, cero reintentos del circuito, presupuesto objetivo 10 USD; no gasto posterior ni F1.
 
-Configuración API reportada, no verificada independientemente: proyecto TGCV-Web, cuenta tgcv-web-codex, entorno tgcv-codex-feedback limitado a web/pt0-codex-real, secreto OPENAI_API_KEY. Solo J02; preflight acredita protección de rama, credencial y red, compatibilidad CLI/modelo y permisos mínimos. No registrar valor secreto; límite económico no garantiza techo instantáneo.
+La consulta GitHub confirmó el entorno y su única política de rama exacta. La rama técnica aún no existe y la consulta de normas aplicables devolvió una lista vacía. La consulta de metadatos del secreto devolvió HTTP 403. Protección efectiva, CLI/modelo, transporte API y aislamiento de comandos pendientes de acreditar. [Informe de ejecución](work-packages/PT0/PT0-CLOSURE-INTEGRATED-01-REPORT.md).
+
+Configuración API reportada por Dirección: proyecto TGCV-Web, cuenta tgcv-web-codex, entorno tgcv-codex-feedback limitado a web/pt0-codex-real, secreto OPENAI_API_KEY. Solo J02; preflight acredita protección de rama, credencial y red, compatibilidad CLI/modelo y permisos mínimos. No registrar valor secreto; límite económico no garantiza techo instantáneo.
 
 ## 2. Herramientas y versiones
 

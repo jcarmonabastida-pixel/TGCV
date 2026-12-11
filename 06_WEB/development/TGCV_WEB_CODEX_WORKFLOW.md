@@ -121,6 +121,8 @@ Plus es la modalidad preferente de realimentación; Codex CLI en Actions con API
 
 Registrar ambas modalidades, autorización económica, presupuesto, margen, iteraciones y evidencias en la ficha. Sin autorización API, corregir en Cloud y revalidar; escalar si no es viable continuar.
 
+Para retomar una corrección con Plus, el operador recupera el informe autorizado con run ID, intento, SHA, detector y digest, lo adjunta a un encargo Cloud fijado a ese SHA y continúa allí la corrección y revalidación. La reanudación desatendida sigue pendiente de acreditación. [Informe de ejecución](work-packages/PT0/PT0-CLOSURE-INTEGRATED-01-REPORT.md).
+
 ### 6.2 Navegadores
 
 Aplicar [Master Plan §9.2 y anexo A.1](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#92-validación-de-navegadores). Workflow TGCV Web Browser Validation, Ubuntu 24.04, rama y SHA exactos, e2e/a11y/full, matriz 3×3. Conservar sandbox Chromium, protecciones Firefox/WebKit, permisos mínimos y AppArmor global intacto. Usar informes estándar; no duplicar ordinariamente calidad técnica. Revisar disparadores antes de push; PT0 activación focal autorizada, desde F1 Run workflow manual. No reactivar CI-004.
