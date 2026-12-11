@@ -127,6 +127,9 @@ Aplicar [Plan Maestro, capítulo 9 y anexo A](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.m
 
 ### A.2 Realimentación automática
 
+**Control previo a acreditación hospedada J04 · PT0-C-INTEGRATED-RESOLUTION-001 (revisión independiente, 2026-12-11).** [Dictamen](work-packages/PT0/PT0-C-INTEGRATED-RESOLUTION-INDEPENDENT-REVIEW-001.md). El contrato Git superficial/completo y el árbol exacto del candidato se han contrastado independientemente y son aptos como preparación, pero no equivalen a ejecución positiva del worker. Antes de considerar R03 hospedado, comprobar expresamente que el TAR preanalizado por el runner confiable procede de la fuente revisada y está sujeto a límites efectivos de tamaño, número de entradas, enlaces y rutas; no ejecutar código de la propuesta durante esa fase. Interpretar la evidencia STOP `identity_verified` solo junto al resultado de la admisión GitHub previa. Exigir PASS real de namespaces, AppArmor, ausencia de credenciales, mounts readonly, instalación offline, Chromium y seccomp; mantener evidencia FAIL separada de prueba positiva. No relajar controles ni considerar esto autorización de publicación, Actions o API.
+
+
 | Etapa | Condición verificable |
 |---|---|
 | Simulación local | S01–S14 PASS, coordinador determinista acotado, contrato validado, separación de responsabilidades, workflow y pruebas acreditados intactos, controles técnicos y sintaxis PASS, cero API, persistencia y relectura remota |
