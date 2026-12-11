@@ -5,9 +5,9 @@ title: "El espacio de transformaciones accesibles"
 language: es
 content_type: chapter
 status: approved
-version: 0.31
+version: 0.32
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-11
 authors: []
 reviewers: []
 summary: "Explica cómo representar las transformaciones que están disponibles para su realización por un sistema bajo condiciones especificadas, y por qué accesibilidad, realización, trayectoria, resultado y valor deben mantenerse diferenciados."
@@ -491,6 +491,18 @@ El universo candidato es {A, B, C, D, E}. Para este ejercicio se supone que las 
 A persiste y B se retira. D está acreditada como accesible en el segundo momento, pero no puede afirmarse que se haya incorporado realmente sin resolver su condición inicial. Los conjuntos compatibles con la evidencia inicial son {A, B} y {A, B, D}; el posterior es {A, D}. En el primer caso, \(P_t=1\), \(G_t=1\), \(Q_t=1\), \(R_t=2\) y \(D_t=0\); en el segundo, \(P_t=2\), \(G_t=0\), \(Q_t=1\), \(R_t=1\) y \(D_t=-1\). La cardinalidad inicial es, por tanto, 2 o 3, no necesariamente 2.
 
 Este ejemplo muestra por qué la falta de evidencia no equivale a inaccesibilidad y por qué una comparación de conjuntos exige declarar la incertidumbre. No sabemos qué alternativa se seleccionó, si se ejecutó correctamente, cómo evolucionó el suministro ni qué valor produjo.
+
+### Autoevaluación del aprendizaje
+
+Comprueba si puedes justificar cada afirmación sin consultar la resolución:
+
+1. Delimito el universo candidato sin confundirlo con el conjunto accesible.
+2. Explicito el criterio de accesibilidad y sus condiciones.
+3. Distingo la condición de accesibilidad de la evidencia y justifico los casos indeterminados.
+4. Comparo incorporaciones, retiradas y persistencias, declarando incertidumbre y límites de la cardinalidad.
+5. Explico por qué la accesibilidad no demuestra selección, ejecución, trayectoria, resultado ni valor.
+
+Si algún criterio no se cumple, vuelve al apartado correspondiente y revisa tu razonamiento.
 
 ### Transición al siguiente capítulo
 
