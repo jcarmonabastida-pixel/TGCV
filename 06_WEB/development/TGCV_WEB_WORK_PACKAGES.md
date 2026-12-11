@@ -19,6 +19,12 @@ Este documento organiza alcance, dependencias, entregables y puertas de aceptaci
 
 Se mantienen 41 paquetes de primer nivel y cinco SP2-IE aprobados. El desglose de Learning es provisional. El número de paquetes no mide duración ni avance.
 
+### Selección operativa por paquete
+
+Plus es la modalidad preferente de realimentación; Codex CLI en Actions con API de pago es auxiliar selectiva, acreditada y expresamente autorizada por paquete/caso. Páginas estáticas y detalle Starlight sin dependencia de API de pago; demás activos Plus por defecto. Playground y demostrador integrado son prioridades de eventual inversión, no autorización de gasto. No escalado automático a pago por fallo o cuota agotada. Retorno automático a Cloud no acreditado; distinguir intervención humana. No credenciales personales Plus en CI.
+
+Cada ficha incluye modalidad de trabajo, modalidad de realimentación, autorización económica, presupuesto (cero API por defecto), límites y evidencias. No constituye un paquete adicional.
+
 ## F0 — Preparación del entorno y de Codex
 
 PT0.7 incluye una auditoría exhaustiva de los doce documentos de desarrollo y los dos AGENTS.md activos (14/14): estructura, integridad, coherencia normativa y operativa, referencias cruzadas, separación de estados históricos y vigentes, autorizaciones, continuidad independiente desde GitHub y correspondencia con la línea base técnica acreditada. Resolver discrepancias y verificar remotamente las correcciones antes de solicitar aceptación expresa de dirección y autorización de F1. La revisión documental anterior no sustituye este control.
@@ -46,10 +52,10 @@ PT0 se completa mediante los cinco pasos y la actividad intermedia 4B aprobados 
 | 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
 | 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y revisado; navegador acreditado en paso 4 |
 | 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Cerrado y aceptado por dirección (2026-12-08; C03.5 PASS) |
-| 4B | PT0-TRANS-04B: acreditación del ciclo autónomo | Simulación local aceptada. Aislamiento Linux acreditado; cierre formal y validación distribuida pendientes. |
+| 4B | PT0-TRANS-04B: acreditación del ciclo autónomo | B: recorridos hospedados 48603795806 y 48607741068 acreditados; B.3 abierto, B12 y CF03/B10 pendientes de aceptación. C: preparación autorizada, ejecución STOP hasta aceptación B12, evidencia hospedada CF03/B10, resolución expresa de cancelación externa y preflight de seguridad. Integración local/artefacto; escritura remota automática no autorizada. Mandato PT0-CLOSURE-INTEGRATED-01: cinco despachos máximos, 30 min, un intento y una invocación correctora por caso, cero reintentos del circuito, presupuesto objetivo 10 USD; no gasto posterior ni F1. |
 | 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
 
-PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 ni integrar infraestructura compleja anterior. Mantener alcance y criterios de producto SP1–SP4. Para la validación de producto, Codex Cloud mantiene el ciclo principal de ingeniería y GitHub Actions ejecuta la validación reproducible de navegadores cuando corresponda. En el modelo auxiliar 4B, GitHub Actions proporciona la infraestructura hospedada del circuito objetivo de realimentación distribuida conforme a RA04–RA06 y a las autorizaciones específicas de cada etapa. La acreditación sintética de la etapa A mantiene pendiente la acreditación operativa del circuito distribuido. Las autorizaciones de ejecución, consolidación y publicación permanecen separadas.
+PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 ni integrar infraestructura compleja anterior. Mantener alcance y criterios de producto SP1–SP4. Para la validación de producto, Codex Cloud mantiene el ciclo principal de ingeniería y GitHub Actions ejecuta la validación reproducible de navegadores cuando corresponda. En el modelo auxiliar 4B, GitHub Actions proporciona la infraestructura hospedada del circuito objetivo de realimentación distribuida conforme a RA04–RA06 y a las autorizaciones específicas de cada etapa. La acreditación distribuida sintética no acredita inferencia real; aplicar el mandato integrado. Las autorizaciones de ejecución, consolidación y publicación permanecen separadas.
 
 ### PT0-TRANS-04 — Resultado vigente
 
