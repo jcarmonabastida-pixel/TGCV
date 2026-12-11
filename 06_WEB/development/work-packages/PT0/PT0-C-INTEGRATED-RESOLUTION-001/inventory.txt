@@ -1,0 +1,9 @@
+M	.github/workflows/tgcv-web-feedback-linux-002.yml
+M	web/feedback-poc/c_operational/fixtures.py
+M	web/feedback-poc/c_operational/hosted_prepare.sh
+A	web/feedback-poc/c_operational/hosted_step.py
+M	web/feedback-poc/c_operational/hosted_terminal.py
+M	web/feedback-poc/c_operational/j04_diagnostics.py
+M	web/feedback-poc/c_operational/producer.py
+M	web/feedback-poc/c_operational/terminal.py
+A	web/feedback-poc/c_operational/test_integrated_preflight.py
