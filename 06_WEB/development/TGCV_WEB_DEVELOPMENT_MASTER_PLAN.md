@@ -801,6 +801,46 @@ Fuente: [expediente privado B.2.1](https://github.com/jcarmonabastida-pixel/TGCV
 
 Criterios B01–B12 en Acceptance Criteria A.2; plan B.1–B.4 en Work Packages. La aprobación documental no autoriza implementación ni ejecución.
 
+### 9.9 Arquitectura de seguridad objetivo de la etapa C — mediación de inferencia y ejecución confinada
+
+**Estado:** arquitectura objetivo aprobada mediante DEC-PT0-C-BOUNDARY-RESOLUTION-001 (2026-12-11); implementación y acreditación integral pendientes. Aplica exclusivamente a la modalidad auxiliar selectiva con API de pago. Codex Cloud mediante Plus continúa siendo la modalidad preferente.
+
+```mermaid
+flowchart TD
+  API["Servicio de inferencia OpenAI<br/>Modelo autorizado · presupuesto controlado"]
+  MED["Mediador de inferencia confiable<br/>Custodia de credencial · validación SSE · filtrado de herramientas"]
+  CLI["Codex CLI<br/>Binario fijado · herramientas autorizadas"]
+  BROKER["Broker obligatorio LINUX-002<br/>MCP · operaciones tipadas · validación de argumentos"]
+  subgraph ISO["Frontera de ejecución confinada"]
+    EXEC["Operaciones revisadas<br/>Bubblewrap · AppArmor enforce · seccomp · red aislada"]
+  end
+  OUT["Resultado estructurado y propuesta provisional"]
+  TERM["Consumidor de confianza externo al run<br/>Identidad · conclusión terminal · vigencia · digest"]
+  J3["J03 · Integración determinista en índice desechable"]
+  J4["J04 · Revalidación del árbol exacto"]
+  API <-->|"Transporte autorizado"| MED
+  MED <-->|"Sin credencial real"| CLI
+  CLI <-->|"MCP autorizado"| BROKER
+  BROKER <-->|"Única vía de ejecución"| EXEC
+  CLI --> OUT
+  OUT --> TERM
+  TERM --> J3 --> J4
+```
+
+| Componente | Responsabilidad y frontera de confianza |
+|---|---|
+| Mediador de inferencia | Único custodio de la credencial gestionada; endpoint y métodos revisados, modelo fijado, inventario de herramientas filtrado, validación de respuesta SSE antes de reenviar llamadas o deltas de ejecución; rechazo cerrado de tipos, argumentos, sesiones y transportes no autorizados. |
+| Codex CLI | Binario y hash fijados, sin acceso a la credencial real. Las opciones de deshabilitación de shell no bastan: apply_patch permanece en el inventario observado. El mediador impide el despacho de herramientas nativas no autorizadas. |
+| Broker MCP LINUX-002 | Operaciones tipadas y acotadas al caso, sin shell ni rutas arbitrarias; ejecución exclusivamente mediante el lanzador obligatorio y comprobación de identidad del proceso. |
+| Entorno confinado | Bubblewrap de distribución, AppArmor enforce, seccomp, namespaces, montajes y descriptores acotados, red aislada. Sin acceso a credencial, transporte de inferencia ni recursos protegidos. |
+| Consumidor terminal y J03/J04 | Propuesta como dato no confiable. Consumidor externo al run productor: exige conclusión satisfactoria, identidad, intento, SHA, vigencia y digest; revalida identidad tras descarga. J03 integra solo rutas autorizadas en índice desechable; J04 revalida el árbol exacto. No escritura remota automática ni promoción sin controles y aceptación aplicables. |
+
+**Puertas de aceptación:** demostrar en una misma invocación del CLI fijado, con credencial ficticia, la selección de la herramienta autorizada, el paso obligatorio por el broker y la ejecución confinada; rechazar herramientas nativas, SSE inválido y accesos al canario o al transporte. Acreditar protección efectiva de rama, permisos mínimos, modelo y margen del proyecto; incorporar el consumidor terminal al circuito C. Los resultados parciales de H01–H06 y del prototipo MCP no sustituyen esta acreditación integrada.
+
+**Perímetro vigente:** C01–C04 API real STOP. Dos de seis despachos consumidos, cuatro reservados a C; presupuesto objetivo USD 10. La resolución autorizada no incluye despacho adicional, API real, modificación de main, secretos, permisos, reglas o infraestructura permanente. PT0 abierto; Fase 1 no iniciada.
+
+Referencias: [Mandato integrado](work-packages/PT0/PT0-CLOSURE-INTEGRATED-01.md), [diseño de frontera CLI](work-packages/PT0/PT0-CLOSURE-C-BOUNDARY-001.md), [revisión independiente](work-packages/PT0/PT0-C-BOUNDARY-INDEPENDENT-REVIEW-001.md), [registro de decisiones](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md).
+
 ## 10. Gobernanza, agentes y autorizaciones
 
 Dirección autoriza y acepta; ChatGPT especifica y revisa; Codex Cloud ejecuta ingeniería; CLI remoto solo corrige dentro de allowlist y perímetro acreditado; J03 verifica e integra candidato bajo autorización específica. CLI local/WSL exclusivamente auxiliar. No desarrollo en main, ampliación de permisos, debilitamiento de pruebas, publicación ni despliegue implícitos. Separar autorización de implementación, ejecución, commit/push, integración y publicación. AGENTS no sustituye aislamiento efectivo.
