@@ -1022,3 +1022,7 @@ flowchart TD
 ### Version history
 
 - **v2.7 — 2026-12-10:** Records the owner-directed Part I closure plan and mandatory retrospective improvement blocks.
+
+## Part I editorial closure — owner decision 2026-12-11
+
+**CLOSED — internal editorial approval.** All five closure gates completed; Dirección explicitly approved the integrated Part I and authorised persistence and remote verification. See [integrated editorial review](metadata/reviews/TV_PART_I_INTEGRATED_EDITORIAL_REVIEW_v0.1.md). Six bilingual chapters, 89 illustration pairs, 43 glossary pairs and paired synthesis v0.4 are approved, including P1-INT-001–003. Part II design may proceed subject to reconciliation of all 17 open transfer units with authoritative VALUE sources and owner approval of destinations. Learning integration, accessibility and publication remain separate gates. No Core or scientific claim changes.
