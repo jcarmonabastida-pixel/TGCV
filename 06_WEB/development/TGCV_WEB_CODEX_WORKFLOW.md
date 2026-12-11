@@ -109,9 +109,9 @@ Añadir referencia exacta de candidato y workflow cuando aplique, modalidad, lí
 
 ## 6. Validación y corrección
 
-### 6.1 Selección de modalidad
+### 6.1 Selección de modalidades de trabajo y realimentación
 
-| Modalidad | Procedimiento |
+| Modalidad de trabajo | Procedimiento |
 |---|---|
 | Directa | Codex Cloud ejecuta controles técnicos, unitarias y build; corrige dentro del alcance. |
 | Auxiliar | Añade Actions para navegador; Codex Cloud recibe informes y corrige. Cada nueva ejecución requiere autorización aplicable. |
@@ -141,7 +141,7 @@ flowchart TD
  J4 --> R
 ```
 
-Todos los jobs Ubuntu 24.04. J01/J04 sin API ni escritura Git. J02 Codex CLI no interactivo con Bubblewrap y perfil AppArmor específico, sin sudo ni credenciales Git de escritura. J03 sin agente ni API; escritura remota únicamente acreditada y autorizada. No reanudar automáticamente la sesión Cloud original.
+Todos los jobs Ubuntu 24.04. J01/J04 sin API ni escritura Git. J02 Codex CLI no interactivo con Bubblewrap y perfil AppArmor específico, sin sudo ni credenciales Git de escritura. J03 sin agente ni API; escritura remota únicamente acreditada y autorizada. No presumir reanudación automática de la sesión Cloud original; en modalidad preferente retornar evidencias y continuar en Cloud, identificando intervención humana.
 
 Verificar identidad, procedencia, digest, esquema, tamaño, rutas, alcance, pruebas protegidas y SHA vigente. Tratar informes como datos no confiables. Rechazar parches fuera de alcance, enlaces simbólicos, cambios de modo, secretos, duplicados y referencias obsoletas. Concurrencia uno por paquete; límites fijados en ficha; fallo transitorio solo reintento autorizado. No force push ni ampliación de permisos. El coordinador decide transiciones; el agente propone parches.
 
