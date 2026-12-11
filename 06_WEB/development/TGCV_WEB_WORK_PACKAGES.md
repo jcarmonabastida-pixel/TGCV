@@ -1,13 +1,5 @@
 # TGCV — Paquetes de trabajo
 
-## Decisión operativa vigente — DEC-PT0-CLOUD-004 (2026-12-11)
-
-[Decisión aprobada por Dirección](work-packages/PT0/DEC-PT0-CLOUD-004.md). Arquitectura B vigente: Codex Cloud ingeniería y corrección; GitHub fuente de verdad; Actions navegador y control independiente; realimentación humana. Circuito autónomo PT0-TRANS-04B/C y PT0-C-MOUNT-CONTRACT-001 congelados, no bloqueantes para F1. Esta decisión prevalece sobre dependencias históricas contradictorias. R03 abierta, C01–C04 STOP, 7/11 despachos consumidos, cuatro reservados, API 0 USD reportado. PT0 pendiente de aceptación mínima por vía B; F1 no iniciada ni autorizada. Sin nuevos despachos ni cambios técnicos. Mantener todos los requisitos de calidad y aceptación.
-
-
-## 2026-12-11 · Recepción PT0-CLOUD-NATIVE-POC-001 (no equivale a aprobación de Dirección)
-
-**Evidencia comunicada y recepción documental:** [informe P01–P07](work-packages/PT0/PT0-CLOUD-NATIVE-POC-001-RESULT.md), recuperado como declaración del ejecutor; logs temporales no depositados ni revisados independientemente. Codex Cloud: validaciones técnicas PASS, 8/8 unitarias; 0/3 motores Playwright con navegación efectiva y sandbox exigido. Chrome gestionado: fixture funcional/responsive/axe 6/6 PASS, sin integración CDP/Playwright acreditada y sin suite TGCV E2E ejecutada. Arquitectura A **no acreditada**; arquitectura B (Codex Cloud + GitHub Actions navegador + realimentación humana) **recomendada, pendiente de decisión expresa de Dirección**. La automatización avanzada PT0-C/R03 queda no bloqueante si se acepta B, pero R03 abierta y C01–C04 operativos en STOP. 7/11 despachos consumidos, cuatro reservados, ninguno nuevo; API 0 USD. Antes de F1 comprobar workflow navegador, disparadores, suite/a11y, procedimiento de informes y aprobación de puerta. No alterar main ni ejecutar Actions por recepción documental.
 
 
 Candidato de consolidación documental integral · 2026-12-09
@@ -119,20 +111,14 @@ Objetivo: preparar y acreditar el entorno Cloud-first, las fuentes y las instruc
 
 ### Modelo de ejecución de F0
 
-PT0 se completa mediante los cinco pasos y la actividad intermedia 4B aprobados en DEC-PT0-CLOUD-003 y Plan Maestro capítulos 7–9 y anexo A, sin crear otra fase ni repetir evidencias válidas.
+Arquitectura B (DEC-PT0-CLOUD-004): Codex Cloud realiza ingeniería y corrección; GitHub es fuente de verdad; GitHub Actions ejecuta las pruebas de navegador autorizadas; la realimentación es humana. Chrome gestionado es apoyo opcional, no sustituye Playwright. Sin API correctiva ni circuito autónomo activo. PT0 pendiente de aceptación; F1 requiere autorización expresa.
 
-| Paso | Entregable | Estado |
-|---|---|---|
-| 1 | Maestros e instrucciones coherentes, esquema operativo y relectura remota | Cerrado en su momento; reconciliación integral en curso |
-| 2 | Configuración Cloud mínima y habilidad de inicio sincronizadas | Cerrado documentalmente |
-| 3 | Paquete Codex: workflow auxiliar estándar, integración Astro–Playwright y suite básica axe | Implementado y revisado; navegador acreditado en paso 4 |
-| 4 | Ejecución real segura de tres motores, DOM, captura y axe, con informes estándar | Cerrado y aceptado por dirección (2026-12-08; C03.5 PASS) |
-| 4B | PT0-TRANS-04B: acreditación del ciclo autónomo | B: recorridos hospedados 48603795806 y 48607741068 acreditados; B.3 abierto; B12 publicado y con dictamen independiente APTO; CF03/B10 hospedado pendiente. C: preparación autorizada, ejecución STOP hasta aceptación B12, evidencia hospedada CF03/B10, resolución expresa de cancelación externa y preflight de seguridad. Integración local/artefacto; escritura remota automática no autorizada. Mandato PT0-CLOSURE-INTEGRATED-01: cinco despachos máximos, 30 min, un intento y una invocación correctora por caso, cero reintentos del circuito, presupuesto objetivo 10 USD; no gasto posterior ni F1. |
-| 5 | Revisión documental, aceptación expresa PT0 y preparación del diagnóstico F1 | Pendiente |
-
-B12 publicado y releído en 917e73c, con dictamen independiente APTO. CF03/B10 PASS hospedado en el vencimiento interno del run 48685796796, intento 1, 44 s, evidencia 16474576545 verificada. Contención ante cancelación externa acreditada parcialmente. C01–C04 NOT RUN y C sigue STOP. [Ejecución hospedada CF03/B10](work-packages/PT0/PT0-CLOSURE-CF03-48685796796.md).
-
-PC01–PC03 históricos, PC04 cancelado, CI-004 descartado. No exigir G01–G10 ni integrar infraestructura compleja anterior. Mantener alcance y criterios de producto SP1–SP4. Para la validación de producto, Codex Cloud mantiene el ciclo principal de ingeniería y GitHub Actions ejecuta la validación reproducible de navegadores cuando corresponda. En el modelo auxiliar 4B, GitHub Actions proporciona la infraestructura hospedada del circuito objetivo de realimentación distribuida conforme a RA04–RA06 y a las autorizaciones específicas de cada etapa. La acreditación distribuida sintética no acredita inferencia real; aplicar el mandato integrado. Las autorizaciones de ejecución, consolidación y publicación permanecen separadas.
+| Paso | Estado |
+|---|---|
+| 1–3 | Preparación histórica realizada; reconciliación final pendiente |
+| 4 | Navegadores acreditados históricamente |
+| 4B | Congelado, no bloqueante |
+| 5 | PT0-TRANS-05: verificar workflow permanente y referencia acreditada, disparadores/permisos, cobertura E2E y axe actual, procedimiento humano, instrucciones y 14 documentos; registrar carencias y resolver o someter a decisión explícita. No exigir J04/R03 ni API para F1. No iniciar F1 automáticamente. |
 
 ### PT0-TRANS-04 — Resultado vigente
 
@@ -149,41 +135,17 @@ Las exclusiones corresponden a combinaciones de pruebas y dispositivos que no er
 
 Consultar el [anexo técnico A.1](#a1-referencias-de-validación-de-navegadores) para las referencias exactas y [Development Progress](TGCV_WEB_DEVELOPMENT_PROGRESS.md) para el seguimiento.
 
-C03 cerrado técnicamente. No repetir diagnóstico ni full sin nueva autorización. Los registros de candidato y C01 se conservan en el archivo histórico. Paso 4B requiere aceptación del paso 4 y autorización propia.
+C03 cerrado técnicamente. No repetir diagnóstico ni full sin nueva autorización. Los registros de candidato y C01 se conservan en el archivo histórico. Paso 4B congelado; no es dependencia de F1.
 
 
 
-### PT0-TRANS-04B — Realimentación automática
+### PT0-TRANS-04B — Mejora futura congelada
 
-Preflight hospedado sin API completado en el run 48688579260, intento 1, 63 s. H02 PASS en binario/configuración ensayados; H05 PASS de entrega e integración provisional, H06 PASS Playwright/axe en Chromium tablet y móvil. H01, H03 y H04 parciales. C01–C04 con API real siguen STOP. Despachos consumidos 2/6. [Resultado del preflight hospedado](work-packages/PT0/PT0-C-PREFLIGHT-HOSTED-001-REPORT.md).
-
-Ensayo hospedado de frontera C PASS con credencial ficticia, run 48692932227, intento 1, 48 s. Recorrido conjunto CLI–mediador–MCP–LINUX-002–worker verificado y tres negativos rechazados. El PASS se limita a la arquitectura ensayada. C01–C04 API real siguen STOP por puertas administrativas, transporte productivo y conexión terminal. Tres de siete despachos consumidos, cuatro reservados a C. [Resultado del ensayo conjunto CLI–LINUX-002](work-packages/PT0/PT0-C-BOUNDARY-HOSTED-001-REPORT.md).
-
-| Hito | Alcance | Estado y condición de avance |
-|---|---|---|
-| 4B.3a | Simulación S01–S14 | Aceptada; preservar regresión |
-| A / LINUX-002 | Confinamiento sintético Linux | H.1 PASS 18/18, H.2 custodia y H.3 documentación cerradas; H.4 cerrado APTO (2026-12-09) |
-| B | Cuatro jobs Ubuntu, transferencia, defecto controlado, Git local y cero API | Autorización propia tras cierre A; B01–B12 adaptados a Linux |
-| C | Circuito real, API y escritura remota restringida | Acreditar P01–P08 y obtener autorizaciones específicas |
-
-El modelo definitivo utiliza Linux en los cuatro jobs. Se ha comprobado el aislamiento del agente auxiliar mediante pruebas sintéticas; todavía falta acreditar la coordinación entre jobs y, posteriormente, el uso real de API y la escritura remota restringida. Las condiciones técnicas y referencias se recogen en el anexo A.2 de este documento.
-
-#### Plan operativo de etapa B
-
-| Actuación | Alcance y salida |
-|---|---|
-| B.1 Recuperación y adaptación | Inspeccionar candidato histórico 5a61d95825417d1c48f985c309ff8c8385086826 y rama web/pt0-feedback-poc; recuperar componentes, adaptar Linux y preparar candidato Cloud tras autorización de implementación. Primera actuación: inspección de solo lectura. |
-| B.2 Validación previa y revisión independiente | Unitarias, regresión S01–S14, seguridad, YAML, permisos, contratos y disparadores; dictamen de aptitud para ejecución hospedada. |
-| B.3 Ejecución controlada | GitHub Actions, escenarios B01–B12, previa autorización expresa del candidato, disparadores, límites y alcance. |
-| B.4 Evidencias y aceptación | Revisar resultados, preservar evidencias, consolidar maestros y solicitar aceptación formal. |
-
-Entregables previstos de B.1 (sujetos a ficha y autorización de implementación): E01 plantilla inactiva de cuatro jobs Linux; E02 lanzador confinado J02; E03 contrato de identidades y estados; E04 transferencia efectiva de objetos Git y manifiestos (Git bundle propuesto); E05 controles de concurrencia, deduplicación y parada; E06 pruebas B01–B12 y regresión S01–S14; E07 informe técnico, inventario de cambios y evidencias previas. Aplicar los requisitos de adaptación y diagrama de confinamiento del Plan Maestro.
-
-Aplicar arquitectura del Plan Maestro capítulo 9 y criterios B01–B12 de Acceptance Criteria A.2. Sin API, push del circuito ni cambios en main. Cada actuación técnica requiere autorización conforme a ficha; no reactivar macOS ni DIAG-003.
+Los contratos, autorizaciones, diagramas y evidencias anteriores se conservan íntegros en la [revisión histórica fijada](https://github.com/jcarmonabastida-pixel/TGCV/tree/5d9a16621051713ff03aea01916eb1546330dd19/06_WEB/development). No son instrucciones vigentes ni autorizaciones nuevas. R03 abierta; C01–C04 STOP; circuito congelado.
 
 ### PT0.7 — Consolidación y aceptación
 
-La consolidación integral de 14 documentos está cerrada y aceptada por Dirección (A07). Mantener actualización incremental y verificación remota. No iniciar F1 ni lanzar Initial Prompt antes del cierre PT0 y autorización F1. H.4 cerrado APTO; siguiente especificar B y obtener autorización expresa antes de ejecutar.
+PT0-TRANS-05: verificar workflow permanente y referencia acreditada, disparadores/permisos, cobertura E2E y axe actual, procedimiento humano, instrucciones y 14 documentos; registrar carencias y resolver o someter a decisión explícita. No exigir J04/R03 ni API para F1. No iniciar F1 automáticamente.
 
 ## F1 — Layout y páginas estáticas — SP1
 
@@ -381,9 +343,16 @@ Candidato pendiente de auditoría exhaustiva de cobertura y aceptación integral
 | Informes | 16201093024 y 16200448566; retención siete días |
 | Verificación | Metadatos y logs verificados; ZIP no inspeccionados |
 
-### A.2 Realimentación automática
+### A.2 Realimentación humana
 
-RA04–RA06 sustituyen macOS y Landlock. Aplicar J01–J04, C01–C08, V01–V08 y D01–D08 conforme al capítulo 9 y anexo A del Plan Maestro. Separar permisos, credenciales, identidad Git, evidencia y límites. No reactivar DIAG-003: conservar candidato y antecedentes, custodia pendiente. R02 y R04 están referenciados en el maestro y Evidence Artifact Register. H.3 consolidada en `52e7b8acd8145ac35f8b642aa8118d0a8d5db2cc`. La etapa A no acredita inferencia real ni escritura remota.
+1. Fijar paquete, SHA candidato, workflow y alcance autorizados.
+2. Codex Cloud ejecuta validación técnica y prepara pruebas; registrar resultados.
+3. Dirección autoriza ejecución Actions aplicable; verificar permisos, disparadores y coste.
+4. Recuperar run, intento, SHA, informes y artefactos; verificar identidad, integridad, cobertura y exclusiones.
+5. Trasladar fallos a Codex Cloud mediante relevo humano; corregir dentro del alcance y solicitar revalidación autorizada.
+6. Revisar resultados, aceptar y consolidar en GitHub con relectura remota. No confundir aceptación con publicación.
+
+Los contratos, autorizaciones, diagramas y evidencias anteriores se conservan íntegros en la [revisión histórica fijada](https://github.com/jcarmonabastida-pixel/TGCV/tree/5d9a16621051713ff03aea01916eb1546330dd19/06_WEB/development). No son instrucciones vigentes ni autorizaciones nuevas. R03 abierta; C01–C04 STOP; circuito congelado.
 
 ### A.3 Referencia histórica de PT0.2
 

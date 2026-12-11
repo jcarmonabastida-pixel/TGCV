@@ -1,13 +1,5 @@
 # TGCV — Línea base técnica y visual
 
-## Decisión operativa vigente — DEC-PT0-CLOUD-004 (2026-12-11)
-
-[Decisión aprobada por Dirección](work-packages/PT0/DEC-PT0-CLOUD-004.md). Arquitectura B vigente: Codex Cloud ingeniería y corrección; GitHub fuente de verdad; Actions navegador y control independiente; realimentación humana. Circuito autónomo PT0-TRANS-04B/C y PT0-C-MOUNT-CONTRACT-001 congelados, no bloqueantes para F1. Esta decisión prevalece sobre dependencias históricas contradictorias. R03 abierta, C01–C04 STOP, 7/11 despachos consumidos, cuatro reservados, API 0 USD reportado. PT0 pendiente de aceptación mínima por vía B; F1 no iniciada ni autorizada. Sin nuevos despachos ni cambios técnicos. Mantener todos los requisitos de calidad y aceptación.
-
-
-## 2026-12-11 · Recepción PT0-CLOUD-NATIVE-POC-001 (no equivale a aprobación de Dirección)
-
-**Evidencia comunicada y recepción documental:** [informe P01–P07](work-packages/PT0/PT0-CLOUD-NATIVE-POC-001-RESULT.md), recuperado como declaración del ejecutor; logs temporales no depositados ni revisados independientemente. Codex Cloud: validaciones técnicas PASS, 8/8 unitarias; 0/3 motores Playwright con navegación efectiva y sandbox exigido. Chrome gestionado: fixture funcional/responsive/axe 6/6 PASS, sin integración CDP/Playwright acreditada y sin suite TGCV E2E ejecutada. Arquitectura A **no acreditada**; arquitectura B (Codex Cloud + GitHub Actions navegador + realimentación humana) **recomendada, pendiente de decisión expresa de Dirección**. La automatización avanzada PT0-C/R03 queda no bloqueante si se acepta B, pero R03 abierta y C01–C04 operativos en STOP. 7/11 despachos consumidos, cuatro reservados, ninguno nuevo; API 0 USD. Antes de F1 comprobar workflow navegador, disparadores, suite/a11y, procedimiento de informes y aprobación de puerta. No alterar main ni ejecutar Actions por recepción documental.
 
 
 Candidato de consolidación documental integral · 2026-12-09
@@ -35,7 +27,7 @@ B: recorridos hospedados 48603795806 y 48607741068 acreditados; B.3 abierto, B12
 
 La consulta GitHub confirmó el entorno y su única política de rama exacta. La rama técnica aún no existe y la consulta de normas aplicables devolvió una lista vacía. La consulta de metadatos del secreto devolvió HTTP 403. Protección efectiva, CLI/modelo, transporte API y aislamiento de comandos pendientes de acreditar. [Informe de ejecución](work-packages/PT0/PT0-CLOSURE-INTEGRATED-01-REPORT.md).
 
-Configuración API reportada por Dirección: proyecto TGCV-Web, cuenta tgcv-web-codex, entorno tgcv-codex-feedback limitado a web/pt0-codex-real, secreto OPENAI_API_KEY. Solo J02; preflight acredita protección de rama, credencial y red, compatibilidad CLI/modelo y permisos mínimos. No registrar valor secreto; límite económico no garantiza techo instantáneo.
+Antecedente congelado, no operativo. Configuración API reportada por Dirección: proyecto TGCV-Web, cuenta tgcv-web-codex, entorno tgcv-codex-feedback limitado a web/pt0-codex-real, secreto OPENAI_API_KEY. Solo J02; preflight acredita protección de rama, credencial y red, compatibilidad CLI/modelo y permisos mínimos. No registrar valor secreto; límite económico no garantiza techo instantáneo.
 
 Preflight de C parcial. Codex CLI local 0.172.0-alpha.2 hizo una única petición a un proveedor loopback desechable y terminó con error ante cada 401, 403 y 429 con ambos reintentos configurados a cero. La protección de la rama técnica, aislamiento de la credencial y compatibilidad del binario definitivo siguen pendientes. [Continuación DEC-PT0-CLOSURE-RESIDUAL-01](work-packages/PT0/PT0-CLOSURE-RESIDUAL-01-REPORT.md).
 
@@ -110,15 +102,20 @@ El workflow manual permite elegir e2e, a11y o full. Se ejecuta en Ubuntu 24.04, 
 
 La ejecución full aceptada el 8 de diciembre obtuvo 330 pruebas funcionales y 51 de accesibilidad superadas, ninguna fallida y 42 exclusiones justificadas. Los metadatos y logs fueron verificados; los ZIP no se inspeccionaron. Véase Work Packages anexo A.1 y Development Progress. No repetir evidencia válida sin necesidad.
 
-## 6. Realimentación automática
+## 6. Realimentación humana
 
-El circuito auxiliar J01–J04 utiliza Linux. La etapa A acreditó el aislamiento sintético de Codex CLI con Bubblewrap y perfil AppArmor específico, sin relajar la restricción global. H.1–H.3 cerrados; H.4 cerrado APTO (2026-12-09). B debe acreditar transferencia y corrección distribuida sin API; C debe acreditar inferencia real, protección de credenciales y escritura remota restringida. No activar por defecto ni extrapolar resultados sintéticos. Aplicar Plan Maestro capítulo 9/anexo A, Acceptance Criteria A.2 y web/AGENTS.md. DIAG-003 suspendido; conservar antecedentes y candidato, custodia pendiente.
+Arquitectura B (DEC-PT0-CLOUD-004): Codex Cloud realiza ingeniería y corrección; GitHub es fuente de verdad; GitHub Actions ejecuta las pruebas de navegador autorizadas; la realimentación es humana. Chrome gestionado es apoyo opcional, no sustituye Playwright. Sin API correctiva ni circuito autónomo activo. PT0 pendiente de aceptación; F1 requiere autorización expresa.
 
-### 6.1 Riesgo de compatibilidad Git shallow en el circuito auxiliar (observación técnica)
+PoC del 11-12: validación técnica PASS y 8/8 unitarias; 0/3 motores Playwright navegables con controles exigidos; Chrome gestionado 6/6 fixture funcional/responsive/axe, sin integración runner acreditada. Logs temporales no custodiados independientemente. [Informe](work-packages/PT0/PT0-CLOUD-NATIVE-POC-001-RESULT.md). Acreditación histórica Actions: 330 E2E, 51 axe, 0 fallos, 42 exclusiones justificadas; no equivale a cobertura actual.
 
-**PT0-C-INTEGRATED-BLOCKER-DIAGNOSIS-001 · revisión independiente del bloqueo W-001/002/003 (2026-12-11):** [Diagnóstico sistémico](work-packages/PT0/PT0-C-INTEGRATED-BLOCKER-DIAGNOSIS-001.md). W-003 [run 48796482215](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48796482215) FAIL `WITNESS_FIXTURE/SUBPROCESS/128` antes de J04. En el log de Actions el checkout real empleó `--depth=1`; `fixtures.py` importa ese checkout shallow mediante `git fetch <local> <SHA>` sin profundidad explícita. Experimento independiente con Git 2.47.3 reprodujo fetch con advertencia de raíz shallow rechazada y checkout `FETCH_HEAD` rc128; `git fetch --depth=1`, `--update-shallow` o fuente completa dieron PASS. **Causa histórica probable de W-003, no demostrada sin stderr del Git hospedado**; posible antecedente W-002. Riesgo transversal a W/J01/J02/C04 y terminal. Exigir **una sola corrección integrada y validación de contrato Git shallow/full**, preflight de fixture antes de npm/Chromium, prueba sintética completa de capas, diagnóstico seguro por subcomando y evidencia FAIL separada de prueba positiva J04, sin relajar aislamiento. **No se autoriza otro despacho, código ni publicación**: 6/10 consumidos, 4 productores reservados; C01–C04 y publicación operativa STOP, R03 pendiente, PT0 abierto, Fase 1 no iniciada.
+1. Fijar paquete, SHA candidato, workflow y alcance autorizados.
+2. Codex Cloud ejecuta validación técnica y prepara pruebas; registrar resultados.
+3. Dirección autoriza ejecución Actions aplicable; verificar permisos, disparadores y coste.
+4. Recuperar run, intento, SHA, informes y artefactos; verificar identidad, integridad, cobertura y exclusiones.
+5. Trasladar fallos a Codex Cloud mediante relevo humano; corregir dentro del alcance y solicitar revalidación autorizada.
+6. Revisar resultados, aceptar y consolidar en GitHub con relectura remota. No confundir aceptación con publicación.
 
-**Base experimental:** Git local 2.47.3, no prueba de ejecución en el runner Git 2.56.1; preservar esta distinción en Acceptance Criteria y en cualquier dictamen de R03. La corrección integrada deberá mantener SHA/ref exactos y confinamiento, y demostrar compatibilidad del fixture con shallow checkout y full checkout sin red adicional ni excepciones permisivas.
+Los contratos, autorizaciones, diagramas y evidencias anteriores se conservan íntegros en la [revisión histórica fijada](https://github.com/jcarmonabastida-pixel/TGCV/tree/5d9a16621051713ff03aea01916eb1546330dd19/06_WEB/development). No son instrucciones vigentes ni autorizaciones nuevas. R03 abierta; C01–C04 STOP; circuito congelado.
 
 ## 7. Integración editorial
 
@@ -230,7 +227,7 @@ Informes Cloud comunicados por dirección el 2026-12-08: npm ci y validate acred
 
 Acreditar preview privada antes de uso. No continuar investigación del entorno de navegadores Cloud actual sin autorización. Los resultados locales no acreditan equivalencia remota.
 
-### A.3 Agente auxiliar
+### A.3 Agente auxiliar — antecedente congelado
 
 Ubuntu 24.04, Codex CLI 0.175.0, Bubblewrap 0.9.0-1ubuntu0.3, perfil de distribución bwrap-userns-restrict; AppArmor global intacto. Referencia de acreditación R04: [run 48321191416](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48321191416), 18/18 controles PASS. Consultar expediente y manifiesto en Evidence Artifact Register. J01/J04 sin API ni escritura Git; J02 sin sudo ni credenciales Git de escritura; J03 integración determinista sin agente ni API. Verificar identidad, allowlist, integridad, límites, deduplicación, red, protección de pruebas y parada. Mantener autorizaciones independientes de etapas y consumo API. No reactivar macOS ni Landlock.
 

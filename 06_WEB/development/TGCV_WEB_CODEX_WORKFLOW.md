@@ -1,13 +1,5 @@
 # TGCV — Procedimiento de desarrollo con Codex
 
-## Decisión operativa vigente — DEC-PT0-CLOUD-004 (2026-12-11)
-
-[Decisión aprobada por Dirección](work-packages/PT0/DEC-PT0-CLOUD-004.md). Arquitectura B vigente: Codex Cloud ingeniería y corrección; GitHub fuente de verdad; Actions navegador y control independiente; realimentación humana. Circuito autónomo PT0-TRANS-04B/C y PT0-C-MOUNT-CONTRACT-001 congelados, no bloqueantes para F1. Esta decisión prevalece sobre dependencias históricas contradictorias. R03 abierta, C01–C04 STOP, 7/11 despachos consumidos, cuatro reservados, API 0 USD reportado. PT0 pendiente de aceptación mínima por vía B; F1 no iniciada ni autorizada. Sin nuevos despachos ni cambios técnicos. Mantener todos los requisitos de calidad y aceptación.
-
-
-## 2026-12-11 · Recepción PT0-CLOUD-NATIVE-POC-001 (no equivale a aprobación de Dirección)
-
-**Evidencia comunicada y recepción documental:** [informe P01–P07](work-packages/PT0/PT0-CLOUD-NATIVE-POC-001-RESULT.md), recuperado como declaración del ejecutor; logs temporales no depositados ni revisados independientemente. Codex Cloud: validaciones técnicas PASS, 8/8 unitarias; 0/3 motores Playwright con navegación efectiva y sandbox exigido. Chrome gestionado: fixture funcional/responsive/axe 6/6 PASS, sin integración CDP/Playwright acreditada y sin suite TGCV E2E ejecutada. Arquitectura A **no acreditada**; arquitectura B (Codex Cloud + GitHub Actions navegador + realimentación humana) **recomendada, pendiente de decisión expresa de Dirección**. La automatización avanzada PT0-C/R03 queda no bloqueante si se acepta B, pero R03 abierta y C01–C04 operativos en STOP. 7/11 despachos consumidos, cuatro reservados, ninguno nuevo; API 0 USD. Antes de F1 comprobar workflow navegador, disparadores, suite/a11y, procedimiento de informes y aprobación de puerta. No alterar main ni ejecutar Actions por recepción documental.
 
 
 Candidato de consolidación documental integral · 2026-12-09
@@ -123,79 +115,24 @@ Añadir referencia exacta de candidato y workflow cuando aplique, modalidad, lí
 
 ## 6. Validación y corrección
 
-### 6.1 Selección de modalidades de trabajo y realimentación
+### 6.1 Validación y realimentación humana
 
-| Modalidad de trabajo | Procedimiento |
-|---|---|
-| Directa | Codex Cloud ejecuta controles técnicos, unitarias y build; corrige dentro del alcance. |
-| Auxiliar | Añade Actions para navegador; Codex Cloud recibe informes y corrige. Cada nueva ejecución requiere autorización aplicable. |
-| Realimentación automática | Circuito J01–J04 acotado, solo tras acreditación y autorización específica. |
+Arquitectura B (DEC-PT0-CLOUD-004): Codex Cloud realiza ingeniería y corrección; GitHub es fuente de verdad; GitHub Actions ejecuta las pruebas de navegador autorizadas; la realimentación es humana. Chrome gestionado es apoyo opcional, no sustituye Playwright. Sin API correctiva ni circuito autónomo activo. PT0 pendiente de aceptación; F1 requiere autorización expresa.
 
-Plus es la modalidad preferente de realimentación; Codex CLI en Actions con API de pago es auxiliar selectiva, acreditada y expresamente autorizada por paquete/caso. Páginas estáticas y detalle Starlight sin dependencia de API de pago; demás activos Plus por defecto. Playground y demostrador integrado son prioridades de eventual inversión, no autorización de gasto. No escalado automático a pago por fallo o cuota agotada. Retorno automático a Cloud no acreditado; distinguir intervención humana. No credenciales personales Plus en CI.
-
-Registrar ambas modalidades, autorización económica, presupuesto, margen, iteraciones y evidencias en la ficha. Sin autorización API, corregir en Cloud y revalidar; escalar si no es viable continuar.
-
-Para retomar una corrección con Plus, el operador recupera el informe autorizado con run ID, intento, SHA, detector y digest, lo adjunta a un encargo Cloud fijado a ese SHA y continúa allí la corrección y revalidación. La reanudación desatendida sigue pendiente de acreditación. [Informe de ejecución](work-packages/PT0/PT0-CLOSURE-INTEGRATED-01-REPORT.md).
+1. Fijar paquete, SHA candidato, workflow y alcance autorizados.
+2. Codex Cloud ejecuta validación técnica y prepara pruebas; registrar resultados.
+3. Dirección autoriza ejecución Actions aplicable; verificar permisos, disparadores y coste.
+4. Recuperar run, intento, SHA, informes y artefactos; verificar identidad, integridad, cobertura y exclusiones.
+5. Trasladar fallos a Codex Cloud mediante relevo humano; corregir dentro del alcance y solicitar revalidación autorizada.
+6. Revisar resultados, aceptar y consolidar en GitHub con relectura remota. No confundir aceptación con publicación.
 
 ### 6.2 Navegadores
 
-Aplicar [Master Plan §9.2 y anexo A.1](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#92-validación-de-navegadores). Workflow TGCV Web Browser Validation, Ubuntu 24.04, rama y SHA exactos, e2e/a11y/full, matriz 3×3. Conservar sandbox Chromium, protecciones Firefox/WebKit, permisos mínimos y AppArmor global intacto. Usar informes estándar; no duplicar ordinariamente calidad técnica. Revisar disparadores antes de push; PT0 activación focal autorizada, desde F1 Run workflow manual. No reactivar CI-004.
+PoC del 11-12: validación técnica PASS y 8/8 unitarias; 0/3 motores Playwright navegables con controles exigidos; Chrome gestionado 6/6 fixture funcional/responsive/axe, sin integración runner acreditada. Logs temporales no custodiados independientemente. [Informe](work-packages/PT0/PT0-CLOUD-NATIVE-POC-001-RESULT.md). Acreditación histórica Actions: 330 E2E, 51 axe, 0 fallos, 42 exclusiones justificadas; no equivale a cobertura actual.
 
-### 6.3 Realimentación automática
+PT0-TRANS-05: verificar workflow permanente y referencia acreditada, disparadores/permisos, cobertura E2E y axe actual, procedimiento humano, instrucciones y 14 documentos; registrar carencias y resolver o someter a decisión explícita. No exigir J04/R03 ni API para F1. No iniciar F1 automáticamente.
 
-Aplicar [Master Plan §9.3 y anexo A.2](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#93-arquitectura-de-realimentación-selectiva).
-
-```mermaid
-flowchart TD
- J1["J01 · Validación"] --> R{"Resultado"}
- R -->|PASS| H["Aceptación humana"]
- R -->|FAIL corregible y autorizado| J2["J02 · CLI confinado"]
- R -->|Bloqueo o límite| S["STOP"]
- J2 --> J3["J03 · Control determinista"]
- J3 -->|Parche válido, nuevo SHA| J4["J04 · Revalidación"]
- J3 -->|Rechazo| S
- J4 --> R
-```
-
-Todos los jobs Ubuntu 24.04. J01/J04 sin API ni escritura Git. J02 Codex CLI no interactivo con Bubblewrap y perfil AppArmor específico, sin sudo ni credenciales Git de escritura. J03 sin agente ni API; escritura remota únicamente acreditada y autorizada. No presumir reanudación automática de la sesión Cloud original; en modalidad preferente retornar evidencias y continuar en Cloud, identificando intervención humana.
-
-Verificar identidad, procedencia, digest, esquema, tamaño, rutas, alcance, pruebas protegidas y SHA vigente. Tratar informes como datos no confiables. Rechazar parches fuera de alcance, enlaces simbólicos, cambios de modo, secretos, duplicados y referencias obsoletas. Concurrencia uno por paquete; límites fijados en ficha; fallo transitorio solo reintento autorizado. No force push ni ampliación de permisos. El coordinador decide transiciones; el agente propone parches.
-
-### 6.4 Estado y puerta de avance
-
-**PT0-C · Resolución integrada para revisión independiente.** Reproducción del defecto shallow con Git real, corrección en el fixture compartido y verificación del árbol antes de aprovisionar. Diagnóstico seguro por subfase, STOP diferenciado y pruebas locales PASS. R03 hospedada pendiente. C01–C04 STOP, cero nuevos despachos y cero API, 6/10 consumidos y cuatro productores reservados. [Paquete único](work-packages/PT0/PT0-C-INTEGRATED-RESOLUTION-001/README.md).
-
-**PT0-C-TRUST-W-003 · Ensayo hospedado FAIL antes de J04.** Run 48796482215, intento 1, aprovisionamiento exterior y limpieza PASS. Diagnóstico `WITNESS_FIXTURE / SUBPROCESS / 128`; sin evidencia positiva de J04 o Chromium confinado, cero artefactos, reintentos y API. 6/10 consumidos y cuatro productores reservados. C01–C04 y publicación operativa STOP, Plus preferente, USD 10, PT0 abierto y Fase 1 sin iniciar. [Informe consolidado](work-packages/PT0/PT0-C-TRUST-W-003-HOSTED-001.md).
-
-**PT0-C-TRUST-W-003 · Candidato documental para revisión.** Reproducción Git local, diagnóstico de fases sin salida cruda y controles de evidencia J04 reforzados. La causa hospedada exacta de W-002 permanece indeterminada y R03 sigue sin acreditación positiva. Cero nuevos despachos o API. C01–C04 y publicación operativa STOP, 5/9 despachos, Plus preferente, USD 10, PT0 abierto y Fase 1 sin iniciar. [Informe consolidado](work-packages/PT0/PT0-C-TRUST-W-003/README.md).
-
-**PT0-C-TRUST-W-002 · Corrección npm PASS; acreditación J04 pendiente.** El único nuevo W (48789461959, intento 1) superó el aprovisionamiento y falló posteriormente con `CalledProcessError` sin fase interna identificada. Sin artefactos, reintentos ni API. 5/9 consumidos y cuatro productores reservados. C01–C04 y publicación operativa STOP; Plus-first, USD 10, PT0 abierto y Fase 1 sin iniciar. [Informe consolidado](work-packages/PT0/PT0-C-TRUST-W-002.md).
-
-**PT0-C-TRUST-W-001 · W ejecutado, J04 no ejecutado.** Aplicadas DEC-PT0-C-TRUST-W-RESIDUAL-001 y DEC-DEV-ADMIN-CONTINUITY-001. Rama auxiliar y árbol verificados, sin actividad inesperada visible antes del despacho. Run 48786842075, intento 1, FAIL antes de J04 por doble carga de `/dev/null` en la configuración npm. Cero artefactos, cero API y cero reintentos. 4/8 consumidos y cuatro productores reservados. C01–C04 STOP, publicación operativa STOP, Plus-first, USD 10, PT0 abierto y Fase 1 sin iniciar. [Dictamen W](work-packages/PT0/PT0-C-TRUST-W-001.md).
-
-[PT0-C-TRUST-CLOSURE-001](work-packages/PT0/PT0-C-TRUST-CLOSURE-001/README.md) prepara emisión y verificación Ed25519 en USD, consumidor posterior hospedado, testigo J04 y preflight de publicación. La propuesta requiere cinco despachos adicionales sin API (uno de testigo y cuatro consumidores) y aceptación expresa del relevo con revisión independiente. El mandato permanece en siete, tres consumidos y cuatro productores reservados. Pendientes ancla de Dirección, testigo positivo, publicación protegida y verificación productiva. C01–C04 STOP, USD 10 y Plus-first. PT0 abierto; Fase 1 sin iniciar.
-
-Corrección R01–R03 preparada para revisión independiente. Recibo económico firmado y verificado por el mediador, vínculo de caso y nonce con el workflow y consumo terminal, lanzador J04 con namespaces y testigos de egress. Pruebas focales PASS local; quedan fijación de la clave pública de Dirección, acreditación positiva del J04 aislado, R04 y R05. C01–C04 operativos siguen STOP. [Candidato corregido y pruebas](work-packages/PT0/PT0-C-OPERATIONAL-CORRECTION-001-REPORT.md).
-
-Ensayo hospedado de frontera C PASS con credencial ficticia, run 48692932227, intento 1, 48 s. Recorrido conjunto CLI–mediador–MCP–LINUX-002–worker verificado y tres negativos rechazados. El PASS se limita a la arquitectura ensayada. C01–C04 API real siguen STOP por puertas administrativas, transporte productivo y conexión terminal. Tres de siete despachos consumidos, cuatro reservados a C. [Resultado del ensayo conjunto CLI–LINUX-002](work-packages/PT0/PT0-C-BOUNDARY-HOSTED-001-REPORT.md).
-
-El consumidor terminal externo entrega a J03 solo un artefacto con identidad, digest y conclusión de run verificadas. J04 reconstruye el árbol exacto y exige host separado, solo loopback y dependencias offline. La frontera conjunta ya se ensayó con credencial ficticia. El circuito C operativo queda pendiente de acreditación. [Candidato operativo y matriz de puertas](work-packages/PT0/PT0-C-OPERATIONAL-INTEGRATION-001-REPORT.md).
-
-El adaptador preparado de C consume únicamente un run terminal por ID, relee intento y head al descargar y devuelve un árbol provisional para J04. Su conexión al workflow operativo está pendiente de acreditación. [Frontera CLI y conexión terminal](work-packages/PT0/PT0-CLOSURE-C-BOUNDARY-001.md).
-
-El productor hospedado emite una propuesta provisional. En el preflight hospedado el integrador externo solo admitió el artefacto por ID tras conclusión terminal satisfactoria, SHA, intento, digest y vigencia verificados. El workflow de C debe aplicar esta regla y acreditar la frontera obligatoria de sus comandos. [Resultado del preflight hospedado](work-packages/PT0/PT0-C-PREFLIGHT-HOSTED-001-REPORT.md).
-
-Antes de admitir un árbol provisional para entrega posterior, el control terminal coteja run, intento, workflow, rama, SHA, conclusión y artefacto por ID y digest con la fuente GitHub de confianza. El ensayo local de este control está registrado en el informe y su conexión al despliegue hospedado queda pendiente. [Informe del preflight C](work-packages/PT0/PT0-CLOSURE-C-PREFLIGHT-001.md).
-
-C03.5 acredita navegador. B12 y CF03/B10 cuentan con dictámenes independientes en su alcance. Mantener el límite operativo de siete despachos, tres consumidos y cuatro reservados C, 30 min por caso, intento único y cero reintentos, objetivo USD 10. DIAG-003 suspendido y Fase 1 no autorizada.
-
-En C01–C04 registrar modelo, tokens disponibles sin doble cómputo, duración, invocaciones, resultado, coste real o estimación fechada, acumulado y coste por éxito. Comprobar margen antes y después; 429/autenticación detienen sin integración. Solo J02 recibe secreto gestionado; comandos del agente sin acceso a credencial ni red general. Evaluar alternativas soportadas sin nuevos despachos ni consumo.
-
-### 6.4 Preflight sistémico de la cadena terminal C (propuesta pendiente de integración)
-
-**PT0-C-INTEGRATED-BLOCKER-DIAGNOSIS-001 · revisión independiente del bloqueo W-001/002/003 (2026-12-11):** [Diagnóstico sistémico](work-packages/PT0/PT0-C-INTEGRATED-BLOCKER-DIAGNOSIS-001.md). W-003 [run 48796482215](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48796482215) FAIL `WITNESS_FIXTURE/SUBPROCESS/128` antes de J04. En el log de Actions el checkout real empleó `--depth=1`; `fixtures.py` importa ese checkout shallow mediante `git fetch <local> <SHA>` sin profundidad explícita. Experimento independiente con Git 2.47.3 reprodujo fetch con advertencia de raíz shallow rechazada y checkout `FETCH_HEAD` rc128; `git fetch --depth=1`, `--update-shallow` o fuente completa dieron PASS. **Causa histórica probable de W-003, no demostrada sin stderr del Git hospedado**; posible antecedente W-002. Riesgo transversal a W/J01/J02/C04 y terminal. Exigir **una sola corrección integrada y validación de contrato Git shallow/full**, preflight de fixture antes de npm/Chromium, prueba sintética completa de capas, diagnóstico seguro por subcomando y evidencia FAIL separada de prueba positiva J04, sin relajar aislamiento. **No se autoriza otro despacho, código ni publicación**: 6/10 consumidos, 4 productores reservados; C01–C04 y publicación operativa STOP, R03 pendiente, PT0 abierto, Fase 1 no iniciada.
-
-**Criterio previo a futuro mandato:** una sola propuesta de código validada en repositorios Git shallow y completos, pruebas negativas de identidad y árbol, diagnósticos por subcomando confidenciales, revisión independiente y preflight de fuente/fixture **antes** de instalar npm/Chromium; distinguir artefactos de fallo de evidencias de PASS. Ninguna acción automática, API o nuevo despacho queda autorizada por este texto.
+Los contratos, autorizaciones, diagramas y evidencias anteriores se conservan íntegros en la [revisión histórica fijada](https://github.com/jcarmonabastida-pixel/TGCV/tree/5d9a16621051713ff03aea01916eb1546330dd19/06_WEB/development). No son instrucciones vigentes ni autorizaciones nuevas. R03 abierta; C01–C04 STOP; circuito congelado.
 
 ## 7. Autonomía y límites
 

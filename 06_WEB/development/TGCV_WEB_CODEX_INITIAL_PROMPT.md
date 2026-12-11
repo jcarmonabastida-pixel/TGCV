@@ -16,7 +16,7 @@ Instrucción ejecutable de diagnóstico inicial de solo lectura, una vez autoriz
 
 <a id="activación-y-alcance"></a>
 
-Este diagnóstico inicial se ejecuta en Codex Cloud únicamente después del cierre de PT0 y de la autorización expresa de F1, como paquete de auditoría de solo lectura. El Plan Maestro define la arquitectura híbrida Cloud-first (DEC-PT0-CLOUD-003) y el ciclo de siete pasos; Codex Workflow establece su procedimiento y Acceptance Criteria sus controles. La configuración de Cloud durante PT0 no autoriza este diagnóstico.
+Este diagnóstico inicial se ejecuta en Codex Cloud únicamente después del cierre de PT0 y de la autorización expresa de F1, como paquete de auditoría de solo lectura. El Plan Maestro define la arquitectura híbrida Cloud-first con realimentación humana (DEC-PT0-CLOUD-004) y el ciclo de siete pasos; Codex Workflow establece su procedimiento y Acceptance Criteria sus controles. La configuración de Cloud durante PT0 no autoriza este diagnóstico.
 
 Actúa como agente de ingeniería de software del programa TGCV.
 
@@ -93,6 +93,8 @@ Para Playground, Full Chain y los exploradores de Learning, identifica los activ
 Distingue los hechos verificados de las hipótesis técnicas.
 
 ### 3.6 Desarrollo y validación
+
+Contrasta estáticamente el workflow de navegador autorizado, informes, cobertura E2E/axe y procedimiento de relevo humano. El circuito autónomo está congelado y no bloquea F1. No activar API ni J02–J04. Chrome gestionado no sustituye Playwright.
 
 Identifica los comandos disponibles de desarrollo, compilación, comprobación de tipos y pruebas. Comprueba la rama de integración strategy/tgcv-web-master y el procedimiento de siete pasos de Codex Workflow. La compilación npm run build desde web/ será obligatoria en futuras tareas de implementación; no equivale a aceptación. Identifica carencias sin ejecutar cambios. Contrasta el orden de fases, las dependencias y las puertas de avance de Work Packages con el Plan Maestro y Acceptance Criteria. Distingue aceptación de paquete, subproyecto y versión integrada F5, así como acreditación del entorno y autorización separada de publicación. Comprueba que la guía PT2.7 depende de la aceptación del demostrador; no conviertas auditorías anticipadas en autorizaciones de implementación.
 

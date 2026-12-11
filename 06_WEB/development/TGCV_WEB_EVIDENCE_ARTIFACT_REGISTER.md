@@ -17,7 +17,7 @@ Candidato de consolidación documental integral · 2026-12-09
 
 Distinguir evidencia científica (afirmaciones de la matriz), de desarrollo (criterios de aceptación del producto) y de infraestructura (capacidad del entorno). Ninguna sustituye a otra. El registro documenta resultados y custodia, no concede autorizaciones. Los registros técnicos se vinculan al paquete autorizado y a los pasos 5–7 del modelo operativo; los científicos a su expediente canónico. La evidencia sintética de aislamiento no acredita inferencia real ni escritura remota.
 
-Para la validación web bajo DEC-PT0-CLOUD-003, conservar referencias de controles técnicos de Codex Cloud e informes estándar de Playwright/axe-core de Actions cuando proceda: candidato SHA, Run ID, alcance, resultados y enlace, retención y clasificación de acceso. No exigir colector personalizado ni G01–G10. La acreditación real de los tres navegadores quedó cerrada y aceptada por Dirección el 2026-12-08, mediante C03.5 PASS. Consultar Development Progress para su alcance y evidencias. PT0 permanece abierto. Esta regla no altera el registro ni la custodia de evidencias científicas.
+Para la validación web bajo DEC-PT0-CLOUD-004, conservar referencias de controles técnicos de Codex Cloud e informes estándar de Playwright/axe-core de Actions cuando proceda: candidato SHA, Run ID, alcance, resultados y enlace, retención y clasificación de acceso. No exigir colector personalizado ni G01–G10. La acreditación real de los tres navegadores quedó cerrada y aceptada por Dirección el 2026-12-08, mediante C03.5 PASS. Consultar Development Progress para su alcance y evidencias. PT0 permanece abierto. Esta regla no altera el registro ni la custodia de evidencias científicas.
 
 TGCV-Evidence es el depósito permanente privado y transversal del programa TGCV. Conservar allí los originales autorizados, con acceso mínimo y según [CUSTODY_POLICY.md](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/blob/f1691655055b07c99a6c941e249e01b68cf99fa3/CUSTODY_POLICY.md). Actions es el canal temporal de generación y recuperación inicial de artefactos. `TGCV` es el repositorio público de documentación normativa, código y referencias de trazabilidad. Los datos históricos pueden permanecer en su destino autorizado hasta un traslado expresamente aprobado.
 
@@ -29,7 +29,7 @@ El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuan
 
 
 
-El modelo operativo de TGCV Web es híbrido Cloud-first (DEC-PT0-CLOUD-003). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
+El modelo operativo de TGCV Web es híbrido Cloud-first con realimentación humana (DEC-PT0-CLOUD-004). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
 
 En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web disponible; validación auxiliar de tres navegadores acreditada, aceptación de producto pendiente. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial; VALUE sin código Value Explorer, Learning con catálogo concreto pendiente. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
 
@@ -58,6 +58,10 @@ Los artefactos Actions son temporales; no presuponer privacidad en repositorios 
 Interpretar los estados sin confundir localización con verificación: localizado acredita una ubicación candidata; verificado exige comprobar procedencia, identidad, integridad y correspondencia con el expediente; pendiente identifica comprobaciones o carencias no resueltas. Si SHA-256 no está disponible, registrar explícitamente la carencia y las comprobaciones realizadas, sin inventar valores ni dar por acreditada la integridad. La autorización de publicación del artefacto no sustituye la autorización general de publicación de la web.
 
 ## 3. Registro operativo
+
+PoC del 11-12: validación técnica PASS y 8/8 unitarias; 0/3 motores Playwright navegables con controles exigidos; Chrome gestionado 6/6 fixture funcional/responsive/axe, sin integración runner acreditada. Logs temporales no custodiados independientemente. [Informe](work-packages/PT0/PT0-CLOUD-NATIVE-POC-001-RESULT.md). Acreditación histórica Actions: 330 E2E, 51 axe, 0 fallos, 42 exclusiones justificadas; no equivale a cobertura actual.
+
+Registrar informes del relevo humano con SHA, run, intento, integridad, cobertura y custodia. Circuito autónomo congelado; sus evidencias conservan valor histórico, no acreditan operación productiva.
 
 ### 3.1 Evidencia científica confirmatoria preservada
 
