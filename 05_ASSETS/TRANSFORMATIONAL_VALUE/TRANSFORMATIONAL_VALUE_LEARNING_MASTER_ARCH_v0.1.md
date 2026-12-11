@@ -1033,3 +1033,5 @@ flowchart TD
 Owner decision: Part II architecture contrast and transfer destination matrix approved. Retain provisional chapters 7–17; distinguish TGCV foundations, canonical VALUE, complementary knowledge and separately governed methodological evolution. Teach progressively from evaluation foundations through evidence and decision to execution and learning. All 17 transfer obligations remain open for drafting and verification.
 
 Decision source: [approved transfer register](metadata/reviews/TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), commit `b8db09c7afa54ae06e357323c2a970fdc5e093f9`. No VALUE methodology change, scientific claim upgrade or publication authorised.
+
+Full approved [Part II conceptual and methodological correspondence matrix](metadata/reviews/TV_PART_II_CONCEPTUAL_METHODOLOGICAL_MAPPING_v0.1.md) — chapter/source mapping, all 17 transfers, depth and progression.
