@@ -448,3 +448,8 @@ Comprobación de rutas experimentales explícitas en el árbol main (existencia,
 | `03_EXPERIMENTS/VSL_SYNTHETIC_MIN_V001/` | Localizada |
 
 Release confirmatoria localizada con ambos activos; no se descargaron ni recalcularon sus hashes en esta revisión. Las carpetas locales, expedientes sin ruta exacta y artefactos individuales restantes no se verificaron materialmente. No cerrar PT0.3 ni sustituir el inventario material SP3.
+
+
+## Actualización de la base editorial de Learning — 2026-12-11
+
+Base editorial vigente (2026-12-11): Parte I completa de TRANSFORMATIONAL VALUE, capítulos 1–6 ES/EN, síntesis y reflexión (12 preguntas), 89 parejas de ilustraciones y 43 conceptos bilingües del glosario, con cierre editorial interno aprobado. Fuente canónica: strategy/transformational-value-learning, commit b3ee04d82a155049cd319d3228cb78df942509c7, 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_PART_I_INTEGRATED_EDITORIAL_REVIEW_v0.1.md. PT2.4 y SP2-IE.1–IE.5 deben contemplar esta base completa, con verificación individual de fuentes y fidelidad; no implica integración web realizada, aprobación de exploradores, publicación ni ampliación de paquetes. Las 17 obligaciones de transferencia a Parte II permanecen abiertas. La PoC histórica de cuatro capítulos sigue siendo referencia técnica, no límite editorial.
