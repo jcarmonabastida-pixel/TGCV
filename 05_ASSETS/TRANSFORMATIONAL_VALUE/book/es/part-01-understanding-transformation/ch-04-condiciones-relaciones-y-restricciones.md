@@ -5,9 +5,9 @@ title: "Condiciones, relaciones y restricciones"
 language: es
 content_type: chapter
 status: approved
-version: 0.3
+version: 0.4
 created: 2026-12-01
-updated: 2026-12-07
+updated: 2026-12-11
 authors: []
 reviewers: []
 summary: "Analiza cómo las condiciones, los recursos, la información, las relaciones y las restricciones afectan a la accesibilidad de transformaciones candidatas, y cómo los cambios de configuración pueden reconfigurar las posibilidades disponibles."
@@ -719,6 +719,36 @@ Prepara una ficha estructurada de evaluación que incluya:
 8. **Conclusión y límites:** indica, para cada configuración, si la accesibilidad está identificada, si el predicado no se satisface bajo las condiciones especificadas o si la accesibilidad no puede identificarse. Si la comparación muestra una diferencia, considera explicaciones alternativas y explica por qué la secuencia temporal no basta para atribuir causalidad a la instalación del canal, a la revisión del procedimiento o a la actualización de autorizaciones.
 
 **Resultado esperado:** una ficha razonada de evaluación de accesibilidad que explicite las condiciones, los supuestos, la evidencia disponible, las incertidumbres y los límites de la conclusión. El caso es ficticio y no constituye evidencia industrial. El ejercicio es una actividad de aprendizaje, no un procedimiento TGCV validado ni un sustituto de VALUE.
+
+### Guía razonada de resolución
+
+Una posible ficha de evaluación es la siguiente. Contrasta tu respuesta con ella después de realizar el ejercicio.
+
+1. **Sistema y criterio.** Delimita el proceso de inspección, desde la adquisición hasta la recepción de imágenes utilizables dentro de la ventana operativa. La transformación candidata es realizar esa inspección remota bajo los requisitos estipulados; una modalidad que permita procesar imágenes más tarde sería otra candidata si cambia el criterio.
+2. **Condiciones.** La transferencia en plazo es necesaria para el criterio elegido; la cámara y el personal capacitado son contribuciones habilitantes, cuya suficiencia no está establecida. La conectividad inicial es limitante. El canal alternativo puede eliminar esa limitación, pero su instalación no demuestra que funcione en plazo.
+3. **Recursos y dependencias.** Identifica cámara, personal, alimentación, transmisión y medios de recepción. Comprueba disponibilidad, compatibilidad y capacidad efectiva. El canal alternativo podría sustituir al enlace inicial si satisface los mismos requisitos; no se presume esa equivalencia.
+4. **Información.** Se necesitan imágenes con calidad suficiente, datos de identificación y tiempo, requisitos de recepción y registros de transferencia. El personal responsable del análisis debe poder acceder a ellos e interpretarlos. El enunciado no acredita calidad, integridad ni latencia del nuevo canal.
+5. **Actores y relaciones.** Identifica las funciones de inspección, comunicaciones, análisis y autorización de acceso. Verifica quién puede autorizar, operar y recibir información, y cómo se coordinan esas funciones. La actualización de autorizaciones no acredita por sí sola que todas sean suficientes o estén vigentes.
+6. **Restricciones y combinaciones.** La ventana operativa es un requisito estipulado; la conectividad inicial es un cuello de botella para la transferencia en plazo. Cámara, transmisión y recepción son contribuciones complementarias. Los canales podrían ser sustitutos o aportar redundancia si se verifica su funcionamiento; posibles conflictos de capacidad o seguridad requieren evidencia adicional.
+7. **Comparación.** En la configuración inicial no se satisface el criterio de transferencia en plazo. En la posterior cambian el canal, el procedimiento y las autorizaciones; no se acredita que las demás condiciones permanezcan satisfechas. Comprueba mediante pruebas de transferencia, registros, revisión del procedimiento y autorizaciones efectivas si el conjunto de condiciones es suficiente.
+8. **Conclusión.** La candidata no es accesible inicialmente bajo el criterio estipulado; en la configuración posterior su accesibilidad es indeterminada con la evidencia disponible. Si se verifican todas las condiciones suficientes, podrá identificarse como accesible. Incluso entonces, la comparación no aislaría el efecto causal del canal respecto del procedimiento y las autorizaciones. No demuestra ejecución, diagnóstico, reparación ni valor.
+
+Esta guía ilustra un razonamiento condicionado por el enunciado, no una evaluación industrial ni un procedimiento validado.
+
+### Autoevaluación del aprendizaje
+
+Comprueba si puedes justificar cada afirmación sin consultar la resolución:
+
+1. Justifico la función de las condiciones necesarias, habilitantes y limitantes.
+2. Distingo existencia y disponibilidad efectiva de recursos y capacidades, e identifico dependencias.
+3. Identifico la información necesaria, disponible e interpretable y sus incertidumbres.
+4. Analizo actores, responsabilidades, autoridad y condiciones institucionales.
+5. Distingo interfaces, coordinación e interdependencias.
+6. Identifico restricciones, cuellos de botella y requisitos en competencia sin confundirlos con preferencias o supuestos.
+7. Justifico complementariedad, sustitución o conflicto sin presuponer accesibilidad.
+8. Comparo configuraciones y separo accesibilidad, realización, trayectoria, valor y atribución causal.
+
+Si algún criterio no se cumple, vuelve al apartado correspondiente y revisa tu razonamiento.
 
 ## Referencias
 
