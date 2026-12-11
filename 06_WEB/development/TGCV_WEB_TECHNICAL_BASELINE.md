@@ -1,9 +1,5 @@
 # TGCV — Línea base técnica y visual
 
-
-
-Candidato de consolidación documental integral · 2026-12-09
-
 La línea base define las herramientas, configuración reproducible y capacidades acreditadas para desarrollar TGCV Web. El Plan Maestro establece la arquitectura y el modelo operativo; Codex Workflow regula su ejecución; Acceptance Criteria define la aceptación; Development Progress registra los resultados.
 
 ## 1. Plataforma y capacidades
@@ -15,31 +11,11 @@ La línea base define las herramientas, configuración reproducible y capacidade
 | Desarrollo Astro y Starlight | Codex Cloud | Proyecto existente; instalación y validate parcialmente aceptados |
 | Pruebas unitarias y compilación | Codex Cloud | Ejecuciones previas satisfactorias |
 | Pruebas funcionales y accesibilidad | GitHub Actions | Tres motores acreditados |
-| Corrección auxiliar automática | GitHub Actions / Codex CLI | Aislamiento y recorridos sintéticos hospedados acreditados; B.3 abierto; C condicionada, no ejecutada |
+| Realimentación | Revisión humana y Codex Cloud | Modelo operativo aprobado |
 | Preview privada | Cloud | Pendiente de acreditar |
 | Custodia e intercambio | TGCV / TGCV-Evidence / TGCV-Exchange | Autoridad canónica / custodia permanente / intercambio temporal privado |
 
-El entorno local es respaldo excepcional autorizado, no requisito de desarrollo. PT0 permanece abierto; F1 y publicación requieren autorización expresa. La acreditación del entorno no equivale a aceptación de producto ni certificación WCAG.
-
-Plus es la modalidad preferente de realimentación; Codex CLI en Actions con API de pago es auxiliar selectiva, acreditada y expresamente autorizada por paquete/caso. Páginas estáticas y detalle Starlight sin dependencia de API de pago; demás activos Plus por defecto. Playground y demostrador integrado son prioridades de eventual inversión, no autorización de gasto. No escalado automático a pago por fallo o cuota agotada. Retorno automático a Cloud no acreditado; distinguir intervención humana. No credenciales personales Plus en CI.
-
-B: recorridos hospedados 48603795806 y 48607741068 acreditados; B.3 abierto, B12 y CF03/B10 pendientes de aceptación. C: preparación autorizada, ejecución STOP hasta aceptación B12, evidencia hospedada CF03/B10, resolución expresa de cancelación externa y preflight de seguridad. Integración local/artefacto; escritura remota automática no autorizada. Mandato PT0-CLOSURE-INTEGRATED-01: cinco despachos máximos, 30 min, un intento y una invocación correctora por caso, cero reintentos del circuito, presupuesto objetivo 10 USD; no gasto posterior ni F1.
-
-La consulta GitHub confirmó el entorno y su única política de rama exacta. La rama técnica aún no existe y la consulta de normas aplicables devolvió una lista vacía. La consulta de metadatos del secreto devolvió HTTP 403. Protección efectiva, CLI/modelo, transporte API y aislamiento de comandos pendientes de acreditar. [Informe de ejecución](work-packages/PT0/PT0-CLOSURE-INTEGRATED-01-REPORT.md).
-
-Antecedente congelado, no operativo. Configuración API reportada por Dirección: proyecto TGCV-Web, cuenta tgcv-web-codex, entorno tgcv-codex-feedback limitado a web/pt0-codex-real, secreto OPENAI_API_KEY. Solo J02; preflight acredita protección de rama, credencial y red, compatibilidad CLI/modelo y permisos mínimos. No registrar valor secreto; límite económico no garantiza techo instantáneo.
-
-Preflight de C parcial. Codex CLI local 0.172.0-alpha.2 hizo una única petición a un proveedor loopback desechable y terminó con error ante cada 401, 403 y 429 con ambos reintentos configurados a cero. La protección de la rama técnica, aislamiento de la credencial y compatibilidad del binario definitivo siguen pendientes. [Continuación DEC-PT0-CLOSURE-RESIDUAL-01](work-packages/PT0/PT0-CLOSURE-RESIDUAL-01-REPORT.md).
-
-CF03/B10 PASS hospedado en el vencimiento interno del run 48685796796, intento 1, 44 s, evidencia 16474576545 verificada. Contención ante cancelación externa acreditada parcialmente. C01–C04 NOT RUN y C sigue STOP. [Ejecución hospedada CF03/B10](work-packages/PT0/PT0-CLOSURE-CF03-48685796796.md).
-
-Preflight hospedado sin API completado en el run 48688579260, intento 1, 63 s. H02 PASS en binario/configuración ensayados; H05 PASS de entrega e integración provisional, H06 PASS Playwright/axe en Chromium tablet y móvil. H01, H03 y H04 parciales. C01–C04 con API real siguen STOP. Despachos consumidos 2/6. [Resultado del preflight hospedado](work-packages/PT0/PT0-C-PREFLIGHT-HOSTED-001-REPORT.md).
-
-Ensayo hospedado de frontera C PASS con credencial ficticia, run 48692932227, intento 1, 48 s. Recorrido conjunto CLI–mediador–MCP–LINUX-002–worker verificado y tres negativos rechazados. El PASS se limita a la arquitectura ensayada. C01–C04 API real siguen STOP por puertas administrativas, transporte productivo y conexión terminal. Tres de siete despachos consumidos, cuatro reservados a C. [Resultado del ensayo conjunto CLI–LINUX-002](work-packages/PT0/PT0-C-BOUNDARY-HOSTED-001-REPORT.md).
-
-[PT0-C-TRUST-CLOSURE-001](work-packages/PT0/PT0-C-TRUST-CLOSURE-001/README.md) conserva el registro manual 446927310 como vía propuesta para un consumidor separado hospedado, con entorno J04 sin credenciales y caché offline. La preparación local no acredita el entorno hospedado operativo.
-
-Corrección R01–R03 preparada para revisión independiente. Recibo económico firmado y verificado por el mediador, vínculo de caso y nonce con el workflow y consumo terminal, lanzador J04 con namespaces y testigos de egress. Pruebas focales PASS local; quedan fijación de la clave pública de Dirección, acreditación positiva del J04 aislado, R04 y R05. C01–C04 operativos siguen STOP. [Candidato corregido y pruebas](work-packages/PT0/PT0-C-OPERATIONAL-CORRECTION-001-REPORT.md).
+El entorno local es un respaldo excepcional autorizado. La acreditación del entorno no equivale a aceptación de producto ni certificación WCAG. La ejecución directa de Playwright en Cloud no está acreditada; los navegadores se validan en Actions. El circuito autónomo permanece congelado y no forma parte de los requisitos de desarrollo.
 
 ## 2. Herramientas y versiones
 
@@ -115,7 +91,7 @@ PoC del 11-12: validación técnica PASS y 8/8 unitarias; 0/3 motores Playwright
 5. Trasladar fallos a Codex Cloud mediante relevo humano; corregir dentro del alcance y solicitar revalidación autorizada.
 6. Revisar resultados, aceptar y consolidar en GitHub con relectura remota. No confundir aceptación con publicación.
 
-Los contratos, autorizaciones, diagramas y evidencias anteriores se conservan íntegros en la [revisión histórica fijada](https://github.com/jcarmonabastida-pixel/TGCV/tree/5d9a16621051713ff03aea01916eb1546330dd19/06_WEB/development). No son instrucciones vigentes ni autorizaciones nuevas. R03 abierta; C01–C04 STOP; circuito congelado.
+Los antecedentes técnicos se conservan en el [registro histórico](https://github.com/jcarmonabastida-pixel/TGCV/tree/56d15f0b5dfc1e9f45e2e304b8d72a65c272d7d2/06_WEB/development).
 
 ## 7. Integración editorial
 
@@ -227,26 +203,9 @@ Informes Cloud comunicados por dirección el 2026-12-08: npm ci y validate acred
 
 Acreditar preview privada antes de uso. No continuar investigación del entorno de navegadores Cloud actual sin autorización. Los resultados locales no acreditan equivalencia remota.
 
-### A.3 Agente auxiliar — antecedente congelado
-
-Ubuntu 24.04, Codex CLI 0.175.0, Bubblewrap 0.9.0-1ubuntu0.3, perfil de distribución bwrap-userns-restrict; AppArmor global intacto. Referencia de acreditación R04: [run 48321191416](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48321191416), 18/18 controles PASS. Consultar expediente y manifiesto en Evidence Artifact Register. J01/J04 sin API ni escritura Git; J02 sin sudo ni credenciales Git de escritura; J03 integración determinista sin agente ni API. Verificar identidad, allowlist, integridad, límites, deduplicación, red, protección de pruebas y parada. Mantener autorizaciones independientes de etapas y consumo API. No reactivar macOS ni Landlock.
-
 ### A.4 Referencia y conservación histórica
 
 Referencia auditada de este candidato: `95db09b4b6a9c8b859ee2757063e2282f8ed1a7e`. Las versiones declaradas y configuraciones anteriores se recuperaron de esa referencia; no se ejecutaron pruebas nuevas. La [instantánea histórica íntegra](archive/2026-12-09/development/TGCV_WEB_TECHNICAL_BASELINE.md) conserva los procedimientos PT0.1–PT0.5.6.7, configuraciones locales, resultados, controles y regresiones. No ejecutar prescripciones históricas ni ampliar EXEC-004. Los requisitos todavía aplicables deben verificarse en la auditoría exhaustiva de cobertura antes de aceptar la consolidación.
 
-Candidato pendiente de auditoría exhaustiva y aceptación integral.
+La aceptación de PT0 se registra por separado.
 
-**PT0-C · Resolución integrada para revisión independiente.** Reproducción del defecto shallow con Git real, corrección en el fixture compartido y verificación del árbol antes de aprovisionar. Diagnóstico seguro por subfase, STOP diferenciado y pruebas locales PASS. R03 hospedada pendiente. C01–C04 STOP, cero nuevos despachos y cero API, 6/10 consumidos y cuatro productores reservados. [Paquete único](work-packages/PT0/PT0-C-INTEGRATED-RESOLUTION-001/README.md).
-
-**PT0-C-TRUST-W-003 · Ensayo hospedado FAIL antes de J04.** Run 48796482215, intento 1, aprovisionamiento exterior y limpieza PASS. Diagnóstico `WITNESS_FIXTURE / SUBPROCESS / 128`; sin evidencia positiva de J04 o Chromium confinado, cero artefactos, reintentos y API. 6/10 consumidos y cuatro productores reservados. C01–C04 y publicación operativa STOP, Plus preferente, USD 10, PT0 abierto y Fase 1 sin iniciar. [Informe consolidado](work-packages/PT0/PT0-C-TRUST-W-003-HOSTED-001.md).
-
-**PT0-C-TRUST-W-003 · Candidato documental para revisión.** Reproducción Git local, diagnóstico de fases sin salida cruda y controles de evidencia J04 reforzados. La causa hospedada exacta de W-002 permanece indeterminada y R03 sigue sin acreditación positiva. Cero nuevos despachos o API. C01–C04 y publicación operativa STOP, 5/9 despachos, Plus preferente, USD 10, PT0 abierto y Fase 1 sin iniciar. [Informe consolidado](work-packages/PT0/PT0-C-TRUST-W-003/README.md).
-
-**PT0-C-TRUST-W-002 · Corrección npm PASS; acreditación J04 pendiente.** El único nuevo W (48789461959, intento 1) superó el aprovisionamiento y falló posteriormente con `CalledProcessError` sin fase interna identificada. Sin artefactos, reintentos ni API. 5/9 consumidos y cuatro productores reservados. C01–C04 y publicación operativa STOP; Plus-first, USD 10, PT0 abierto y Fase 1 sin iniciar. [Informe consolidado](work-packages/PT0/PT0-C-TRUST-W-002.md).
-
-**PT0-C-TRUST-W-001 · W ejecutado, J04 no ejecutado.** Aplicadas DEC-PT0-C-TRUST-W-RESIDUAL-001 y DEC-DEV-ADMIN-CONTINUITY-001. Rama auxiliar y árbol verificados, sin actividad inesperada visible antes del despacho. Run 48786842075, intento 1, FAIL antes de J04 por doble carga de `/dev/null` en la configuración npm. Cero artefactos, cero API y cero reintentos. 4/8 consumidos y cuatro productores reservados. C01–C04 STOP, publicación operativa STOP, Plus-first, USD 10, PT0 abierto y Fase 1 sin iniciar. [Dictamen W](work-packages/PT0/PT0-C-TRUST-W-001.md).
-
-**PT0-C-INTEGRATED-HOSTED-001 · Acreditación hospedada FAIL en montajes.** Run 48810972658, intento 1. Gate, fixture/TAR exterior y preparación PASS; worker detuvo en `WORKER_MOUNTS / REJECTED / NA`. Artefacto STOP verificado y vinculado a la admisión. Sin prueba positiva J04, sin reintentos ni API. 7/11 consumidos y cuatro productores reservados. C01–C04 y publicación operativa STOP, R03 abierta, Plus preferente, USD 10, PT0 abierto y Fase 1 sin iniciar. [Informe y evaluación de viabilidad](work-packages/PT0/PT0-C-INTEGRATED-HOSTED-001.md).
-
-**PT0-C · Cautelas de aceptación verificadas localmente.** Candidato único con TAR Git acotado y verificación exterior sin extracción, y STOP ligado al registro y digest de admisión con evidencia positiva J04 explícitamente falsa. 28 pruebas Python y cuatro comprobaciones JavaScript PASS; R03 hospedada pendiente. C01–C04 y publicación operativa STOP, 6/10 despachos consumidos, cuatro productores reservados, cero API, Plus preferente y USD 10. [Paquete consolidado](work-packages/PT0/PT0-C-INTEGRATED-ACCEPTANCE-001/README.md).

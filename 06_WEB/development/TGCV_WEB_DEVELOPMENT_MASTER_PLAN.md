@@ -1,7 +1,5 @@
 # TGCV — Plan maestro de desarrollo e integración web
 
-
-
 ## 1. Propósito y alcance
 
 Completar la plataforma web del programa de investigación aplicada e innovación TGCV a partir de la Home ya implementada en Astro. Integrar navegación, aprendizaje, investigación, evidencias y experiencias interactivas en una plataforma coherente, bilingüe (ES/EN), accesible y mantenible.
@@ -103,7 +101,7 @@ Integrar el libro didáctico completo, respetando su organización editorial:
 - Parte III — Evolucionando el Valor.
 - Anexos: glosario, referencias, caso de uso, diagramas y otros recursos.
 
-Los capítulos ya revisados no deben reescribirse innecesariamente. Adaptar al formato web, navegación, referencias cruzadas, diagramas y legibilidad, preservando el contenido aprobado.
+La base editorial de partida es la Parte I completa (capítulos 1–6 ES/EN), con síntesis y reflexión, 89 parejas de ilustraciones y 43 conceptos bilingües del glosario. Los capítulos ya revisados no deben reescribirse innecesariamente. Adaptar al formato web, navegación, referencias cruzadas, diagramas y legibilidad, preservando el contenido aprobado.
 
 ### 4.4 Guías y contenidos institucionales
 
@@ -632,7 +630,7 @@ flowchart TD
 
 PT0-TRANS-05: verificar workflow permanente y referencia acreditada, disparadores/permisos, cobertura E2E y axe actual, procedimiento humano, instrucciones y 14 documentos; registrar carencias y resolver o someter a decisión explícita. No exigir J04/R03 ni API para F1. No iniciar F1 automáticamente.
 
-Los contratos, autorizaciones, diagramas y evidencias anteriores se conservan íntegros en la [revisión histórica fijada](https://github.com/jcarmonabastida-pixel/TGCV/tree/5d9a16621051713ff03aea01916eb1546330dd19/06_WEB/development). No son instrucciones vigentes ni autorizaciones nuevas. R03 abierta; C01–C04 STOP; circuito congelado.
+Los antecedentes técnicos se conservan en el [registro histórico](https://github.com/jcarmonabastida-pixel/TGCV/tree/56d15f0b5dfc1e9f45e2e304b8d72a65c272d7d2/06_WEB/development).
 
 ## 10. Gobernanza, agentes y autorizaciones
 
@@ -781,7 +779,7 @@ flowchart TD
 
 Al cierre formal de cada bloque, trasladar su carpeta de expedientes a `development/archive/<bloque>/`, previa comprobación de integridad, inventario de referencias y actualización de enlaces vigentes. Preservar el contenido de los expedientes, las autorizaciones y referencias históricas fijadas a commits; verificar las rutas y contenidos tras el commit. Los maestros permanecen vigentes y reflejan el estado consolidado.
 
-**Transición PT0 (2026-12-10):** crear ahora las cinco carpetas con README de propósito. Mantener los expedientes PT0 existentes en sus rutas actuales mientras B.2.7 esté activo. Tras su cierre, preparar la reorganización física con inventario de dependencias y verificación; no trasladar archivos en esta actuación. No modificar contratos activos, autorizaciones ni código.
+Los expedientes de PT0 permanecen en sus rutas actuales hasta su cierre formal. Su reorganización requiere inventario de referencias y comprobación de integridad.
 
 Las instrucciones de Codex se organizan en tres niveles:
 
@@ -807,7 +805,7 @@ Secuencia mínima: checkout del candidato, configuración Node/npm conforme a la
 
 Para el workflow manual de navegador no se requieren inventarios, supervisores, colectores personalizados, esquemas JSON ni controles G01–G10. PC01–PC03 se conservan como antecedentes, PC04 queda cancelado y CI-004 descartado. La rama web/pt0-validation se conserva como histórico sin integrar su infraestructura compleja.
 
-#### Contrato técnico y modalidades del workflow auxiliar
+#### Contrato técnico del workflow de navegadores
 
 Especificación de implementación PT0-TRANS-03, autorizada y lanzada según dirección. Nombre: TGCV Web Browser Validation; archivo .github/workflows/tgcv-web-browser-validation.yml; runner Ubuntu 24.04; activación objetivo workflow_dispatch; permisos contents: read y mínimo privilegio. Formulario manual: rama candidata, SHA completo autorizado y modalidad (e2e, a11y, full). Verificar coincidencia de rama y SHA antes de ejecutar; no utilizar entradas no confiables como código de shell. Modalidad e2e: funcional y responsive; a11y: accesibilidad; full: ambas. Las tres conservan la matriz de nueve proyectos; PT0 empleó full. No integrar en main para habilitar el lanzamiento sin autorización separada.
 
@@ -828,7 +826,7 @@ Paso 3 acredita implementación, controles técnicos y descubrimiento de pruebas
 5. Trasladar fallos a Codex Cloud mediante relevo humano; corregir dentro del alcance y solicitar revalidación autorizada.
 6. Revisar resultados, aceptar y consolidar en GitHub con relectura remota. No confundir aceptación con publicación.
 
-Los contratos, autorizaciones, diagramas y evidencias anteriores se conservan íntegros en la [revisión histórica fijada](https://github.com/jcarmonabastida-pixel/TGCV/tree/5d9a16621051713ff03aea01916eb1546330dd19/06_WEB/development). No son instrucciones vigentes ni autorizaciones nuevas. R03 abierta; C01–C04 STOP; circuito congelado.
+Los antecedentes técnicos se conservan en el [registro histórico](https://github.com/jcarmonabastida-pixel/TGCV/tree/56d15f0b5dfc1e9f45e2e304b8d72a65c272d7d2/06_WEB/development).
 
 ## Anexo B. Arquitectura documental e instrucciones de Codex
 
@@ -896,7 +894,7 @@ La ficha concreta el alcance de validación; los documentos permanentes no conce
 
 ![Arquitectura de capacidades técnicas](figures/capacidades-tecnicas.svg)
 
-La [línea base técnica](TGCV_WEB_TECHNICAL_BASELINE.md) distingue configuración declarada, capacidades acreditadas y pendientes. El circuito auxiliar no está activado por defecto.
+La [línea base técnica](TGCV_WEB_TECHNICAL_BASELINE.md) distingue configuración declarada, capacidades acreditadas y pendientes. La corrección se realiza en Codex Cloud tras la revisión humana de los informes.
 
 ### B.8 Niveles de aceptación
 
@@ -937,6 +935,4 @@ Consultar [Evidence Artifact Register](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md). 
 
 Base editorial vigente (2026-12-11): Parte I completa de TRANSFORMATIONAL VALUE, capítulos 1–6 ES/EN, síntesis y reflexión (12 preguntas), 89 parejas de ilustraciones y 43 conceptos bilingües del glosario, con cierre editorial interno aprobado. Fuente canónica: strategy/transformational-value-learning, commit b3ee04d82a155049cd319d3228cb78df942509c7, 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_PART_I_INTEGRATED_EDITORIAL_REVIEW_v0.1.md. PT2.4 y SP2-IE.1–IE.5 deben contemplar esta base completa, con verificación individual de fuentes y fidelidad; no implica integración web realizada, aprobación de exploradores, publicación ni ampliación de paquetes. Las 17 obligaciones de transferencia a Parte II permanecen abiertas. La PoC histórica de cuatro capítulos sigue siendo referencia técnica, no límite editorial.
 
-**PT0-C-INTEGRATED-HOSTED-001 · Acreditación hospedada FAIL en montajes.** Run 48810972658, intento 1. Gate, fixture/TAR exterior y preparación PASS; worker detuvo en `WORKER_MOUNTS / REJECTED / NA`. Artefacto STOP verificado y vinculado a la admisión. Sin prueba positiva J04, sin reintentos ni API. 7/11 consumidos y cuatro productores reservados. C01–C04 y publicación operativa STOP, R03 abierta, Plus preferente, USD 10, PT0 abierto y Fase 1 sin iniciar. [Informe y evaluación de viabilidad](work-packages/PT0/PT0-C-INTEGRATED-HOSTED-001.md).
 
-**PT0-C · Cautelas de aceptación verificadas localmente.** Candidato único con TAR Git acotado y verificación exterior sin extracción, y STOP ligado al registro y digest de admisión con evidencia positiva J04 explícitamente falsa. 28 pruebas Python y cuatro comprobaciones JavaScript PASS; R03 hospedada pendiente. C01–C04 y publicación operativa STOP, 6/10 despachos consumidos, cuatro productores reservados, cero API, Plus preferente y USD 10. [Paquete consolidado](work-packages/PT0/PT0-C-INTEGRATED-ACCEPTANCE-001/README.md).

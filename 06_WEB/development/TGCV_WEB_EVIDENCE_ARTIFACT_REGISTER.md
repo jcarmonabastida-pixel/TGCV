@@ -27,8 +27,6 @@ TGCV-Evidence es el depósito permanente privado y transversal del programa TGCV
 
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
-
-
 El modelo operativo de TGCV Web es híbrido Cloud-first con realimentación humana (DEC-PT0-CLOUD-004). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
 
 En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web disponible; validación auxiliar de tres navegadores acreditada, aceptación de producto pendiente. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial; VALUE sin código Value Explorer, Learning con catálogo concreto pendiente. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
@@ -133,8 +131,6 @@ B.2.1: [paquete privado](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/
 - No publicar datos o artefactos sin verificar sus permisos.
 - Registrar las discrepancias entre manuscritos y resultados materiales.
 - Mantener separados los activos científicos y los activos divulgativos.
-
-
 
 ### Manifiesto de publicación selectiva
 

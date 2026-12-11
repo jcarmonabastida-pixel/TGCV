@@ -20,7 +20,7 @@ Cada subproyecto utiliza las fuentes de su ámbito. Los documentos normativos es
 
 ## 1. Regla de autoridad
 
-Para pruebas auxiliares de navegador en Actions, distinguir la referencia Git del workflow de la referencia candidata autorizada. El Plan Maestro capítulos 9 y 11 define el contrato de ejecución y custodia; Technical Baseline, Work Packages y Development Progress fijan requisitos y estado vigente. Los informes Actions son evidencia de ejecución, no autoridad normativa ni autorización de nuevas ejecuciones. Recuperar únicamente artefactos autorizados y verificar Run ID, SHA, alcance de pruebas y procedencia. Los controles técnicos se generan en Codex Cloud o GitHub Actions según la modalidad autorizada. En realimentación automática, distinguir los resultados J01–J04 y verificar su procedencia e integridad conforme a Codex Workflow y Acceptance Criteria A.2.
+Para pruebas de navegador en Actions, distinguir la referencia Git del workflow de la referencia candidata autorizada. El Plan Maestro capítulos 9 y 11 define el contrato de ejecución y custodia; Technical Baseline, Work Packages y Development Progress fijan requisitos y estado vigente. Los informes Actions son evidencia de ejecución, no autoridad normativa ni autorización de nuevas ejecuciones. Recuperar únicamente artefactos autorizados y verificar Run ID, SHA, alcance de pruebas y procedencia. Los controles técnicos se generan en Codex Cloud o GitHub Actions según la modalidad autorizada. En realimentación automática, distinguir los resultados J01–J04 y verificar su procedencia e integridad conforme a Codex Workflow y Acceptance Criteria A.2.
 
 GitHub es la fuente de verdad. Identificar vigencia y autoridad antes de utilizar documentos. No tratar todos los Markdown como igualmente vigentes ni usar documentos históricos como especificaciones normativas. El mapa recoge el inventario y la verificación parcial realizados en F0; la verificación individual completa permanece pendiente.
 
@@ -37,8 +37,6 @@ GitHub es la fuente de verdad. Identificar vigencia y autoridad antes de utiliza
 <a id="aplicación-al-modelo-operativo"></a>
 
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
-
-
 
 El modelo operativo de TGCV Web es híbrido Cloud-first con realimentación humana (DEC-PT0-CLOUD-004). El paquete autorizado es la unidad de trabajo. PT0 comprende la preparación y acreditación del entorno; el diagnóstico inicial y el desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica por esta definición.
 
@@ -241,7 +239,7 @@ La habilitación de fuentes externas se realiza selectivamente, en lectura, medi
 
 Registrar rama, SHA, ruta, autoridad, aprobación, acceso efectivo y, cuando proceda, digest y licencia. No confundir localización, vigencia, integridad y permiso de publicación. La etapa A LINUX-002 tiene custodia permanente acreditada; DIAG-003 permanece suspendido con custodia pendiente. H.4 cerrado APTO; B y C pendientes. Consultar Plan Maestro capítulo 11 y Evidence Artifact Register. La verificación individual PT0.3 sigue pendiente (7/8 en el registro histórico); esta revisión documental no la cierra.
 
-[Versión histórica íntegra](archive/2026-12-09/development/TGCV_WEB_AUTHORIZED_SOURCE_MAP.md). Candidato pendiente de auditoría exhaustiva y aceptación integral.
+[Versión histórica íntegra](archive/2026-12-09/development/TGCV_WEB_AUTHORIZED_SOURCE_MAP.md). La aceptación de PT0 se registra por separado.
 
 
 ## Actualización de la base editorial de Learning — 2026-12-11

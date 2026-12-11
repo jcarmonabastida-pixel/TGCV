@@ -1,9 +1,5 @@
 # TGCV — Criterios de aceptación
 
-
-
-Candidato de consolidación documental integral · 2026-12-09
-
 ## 1. Aplicación
 
 Validar cada paquete conforme a su ficha autorizada y referencia candidata: ejecución en Codex Cloud, ejecución auxiliar de pruebas de navegador mediante GitHub Actions cuando sea aplicable y autorizada, revisión y aceptación por dirección, consolidación y verificación remota. Validar cada paquete conforme a su alcance y realizar en F5 una revisión integrada de la versión candidata. La compilación correcta es necesaria, no suficiente. La aceptación corresponde a la dirección del proyecto. Mantener revisión privada hasta autorización expresa de publicación.
@@ -30,7 +26,7 @@ PoC del 11-12: validación técnica PASS y 8/8 unitarias; 0/3 motores Playwright
 
 PT0-TRANS-05: verificar workflow permanente y referencia acreditada, disparadores/permisos, cobertura E2E y axe actual, procedimiento humano, instrucciones y 14 documentos; registrar carencias y resolver o someter a decisión explícita. No exigir J04/R03 ni API para F1. No iniciar F1 automáticamente.
 
-Los contratos, autorizaciones, diagramas y evidencias anteriores se conservan íntegros en la [revisión histórica fijada](https://github.com/jcarmonabastida-pixel/TGCV/tree/5d9a16621051713ff03aea01916eb1546330dd19/06_WEB/development). No son instrucciones vigentes ni autorizaciones nuevas. R03 abierta; C01–C04 STOP; circuito congelado.
+Los antecedentes técnicos se conservan en el [registro histórico](https://github.com/jcarmonabastida-pixel/TGCV/tree/56d15f0b5dfc1e9f45e2e304b8d72a65c272d7d2/06_WEB/development).
 
 ## 2. Dimensiones de validación
 
@@ -91,8 +87,6 @@ Comprobar fuente canónica única, aprobación previa, referencia Git explícita
 
 PT0.7 incluye una auditoría exhaustiva de los doce documentos de desarrollo y los dos AGENTS.md activos (14/14): estructura, integridad, coherencia normativa y operativa, referencias cruzadas, separación de estados históricos y vigentes, autorizaciones, continuidad independiente desde GitHub y correspondencia con la línea base técnica acreditada. Resolver discrepancias y verificar remotamente las correcciones antes de solicitar aceptación expresa de dirección y autorización de F1. La revisión documental anterior no sustituye este control.
 
-
-
 Registrar pruebas y resultados reales, discrepancias y limitaciones. Resolver incumplimientos o someterlos a decisión explícita antes de cerrar. La validación integrada prepara una versión candidata, no autoriza despliegue público.
 
 ## 5. Aceptación PT0.1
@@ -113,12 +107,6 @@ Acreditar procedencia, identidad, integridad y correspondencia con manuscritos. 
 
 Comprobar selección autorizada, manifiesto, paridad ES/EN, reutilización de fichas por ID, enlaces públicos estables, trazabilidad a originales y ausencia de dependencia obligatoria de la cuenta personal o exposición de material restringido. Si la infraestructura organizativa aún no está aprobada o provisionada, registrar bloqueo de publicación sin declarar acreditada la independencia ni impedir desarrollo previo autorizado. No confundir aceptación editorial con autorización de despliegue. Véase [Plan Maestro §2.1](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md#21-arquitectura-de-publicación-organizativa-y-selectiva).
 
-### PT0-C · cierre independiente de cautelas TAR y STOP (estado documental)
-
-**PT0-C-INTEGRATED-ACCEPTANCE-001 · revisión independiente (2026-12-11):** [dictamen final](work-packages/PT0/PT0-C-INTEGRATED-ACCEPTANCE-INDEPENDENT-REVIEW-001.md). Paquete [b2b572bd](https://github.com/jcarmonabastida-pixel/TGCV/tree/b2b572bd69b03eac986032849e0d11203ae6065e/06_WEB/development/work-packages/PT0/PT0-C-INTEGRATED-ACCEPTANCE-001) comprobado: cuatro SHA-256 PASS, inventario 11/11, objetos base 7/7, reconstrucción independiente de 11/11 blobs posteriores y árbol `43ed7475d54c1fce6621784ae1de7368ad380bc6` PASS. Las cautelas TAR exterior y semántica STOP se consideran resueltas **en diseño y pruebas locales**, no equivalen a ejecución positiva hospedada: parser USTAR/PAX con límites 128 MiB / 8192 cabeceras / 112 MiB payload / 32 MiB fichero, preflight sin extracción/ejecución y nueva verificación dentro de J04; Gate → registro canónico de admisión con digest/contexto → STOP `terminal_diagnostic` con `j04_positive_evidence=false` y evidencia de éxito separada. 28 Python y 4 JS PASS **reportadas por productor, no reejecutadas en revisión independiente**; Cloud bloquea correctamente `LAUNCH_APPARMOR`. **APTO condicionado para solicitar acreditación hospedada delimitada, NO autorización de publicación ni despacho; J04, Chromium, R03 siguen pendientes.** 6/10 despachos consumidos, 4 productores C reservados, 0 API real reportada, C01–C04 y publicación operativa STOP, PT0 abierto y F1 sin iniciar.
-
-**Criterio restante:** ejecutar futuro testigo hospedado solo tras preflight de seguridad/coste y autorización independiente, con aislamiento J04, instalación offline y Chromium/seccomp efectivos, y comprobar identidad/nonce del recibo positivo. STOP no acredita J04; falta de STOP no acredita PASS. Los cuatro productores permanecen reservados.
-
 ## Anexo A. Controles técnicos de aceptación
 
 ### A.1 Entorno Cloud-first y navegador
@@ -136,7 +124,7 @@ Aplicar [Plan Maestro, capítulo 9 y anexo A](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.m
 5. Trasladar fallos a Codex Cloud mediante relevo humano; corregir dentro del alcance y solicitar revalidación autorizada.
 6. Revisar resultados, aceptar y consolidar en GitHub con relectura remota. No confundir aceptación con publicación.
 
-Exigir evidencia real de las pruebas aplicables; no aceptar ausencia de pruebas como PASS. Los contratos, autorizaciones, diagramas y evidencias anteriores se conservan íntegros en la [revisión histórica fijada](https://github.com/jcarmonabastida-pixel/TGCV/tree/5d9a16621051713ff03aea01916eb1546330dd19/06_WEB/development). No son instrucciones vigentes ni autorizaciones nuevas. R03 abierta; C01–C04 STOP; circuito congelado.
+Exigir evidencia real de las pruebas aplicables; no aceptar ausencia de pruebas como PASS. Los antecedentes técnicos se conservan en el [registro histórico](https://github.com/jcarmonabastida-pixel/TGCV/tree/56d15f0b5dfc1e9f45e2e304b8d72a65c272d7d2/06_WEB/development).
 
 ### A.3 Preparación documental y fuentes
 
@@ -148,16 +136,3 @@ La [versión histórica íntegra](archive/2026-12-09/development/TGCV_WEB_ACCEPT
 
 Candidato pendiente de auditoría exhaustiva de cobertura y aceptación integral.
 
-**PT0-C · Resolución integrada para revisión independiente.** Reproducción del defecto shallow con Git real, corrección en el fixture compartido y verificación del árbol antes de aprovisionar. Diagnóstico seguro por subfase, STOP diferenciado y pruebas locales PASS. R03 hospedada pendiente. C01–C04 STOP, cero nuevos despachos y cero API, 6/10 consumidos y cuatro productores reservados. [Paquete único](work-packages/PT0/PT0-C-INTEGRATED-RESOLUTION-001/README.md).
-
-**PT0-C-TRUST-W-003 · Ensayo hospedado FAIL antes de J04.** Run 48796482215, intento 1, aprovisionamiento exterior y limpieza PASS. Diagnóstico `WITNESS_FIXTURE / SUBPROCESS / 128`; sin evidencia positiva de J04 o Chromium confinado, cero artefactos, reintentos y API. 6/10 consumidos y cuatro productores reservados. C01–C04 y publicación operativa STOP, Plus preferente, USD 10, PT0 abierto y Fase 1 sin iniciar. [Informe consolidado](work-packages/PT0/PT0-C-TRUST-W-003-HOSTED-001.md).
-
-**PT0-C-TRUST-W-003 · Candidato documental para revisión.** Reproducción Git local, diagnóstico de fases sin salida cruda y controles de evidencia J04 reforzados. La causa hospedada exacta de W-002 permanece indeterminada y R03 sigue sin acreditación positiva. Cero nuevos despachos o API. C01–C04 y publicación operativa STOP, 5/9 despachos, Plus preferente, USD 10, PT0 abierto y Fase 1 sin iniciar. [Informe consolidado](work-packages/PT0/PT0-C-TRUST-W-003/README.md).
-
-**PT0-C-TRUST-W-002 · Corrección npm PASS; acreditación J04 pendiente.** El único nuevo W (48789461959, intento 1) superó el aprovisionamiento y falló posteriormente con `CalledProcessError` sin fase interna identificada. Sin artefactos, reintentos ni API. 5/9 consumidos y cuatro productores reservados. C01–C04 y publicación operativa STOP; Plus-first, USD 10, PT0 abierto y Fase 1 sin iniciar. [Informe consolidado](work-packages/PT0/PT0-C-TRUST-W-002.md).
-
-**PT0-C-TRUST-W-001 · W ejecutado, J04 no ejecutado.** Aplicadas DEC-PT0-C-TRUST-W-RESIDUAL-001 y DEC-DEV-ADMIN-CONTINUITY-001. Rama auxiliar y árbol verificados, sin actividad inesperada visible antes del despacho. Run 48786842075, intento 1, FAIL antes de J04 por doble carga de `/dev/null` en la configuración npm. Cero artefactos, cero API y cero reintentos. 4/8 consumidos y cuatro productores reservados. C01–C04 STOP, publicación operativa STOP, Plus-first, USD 10, PT0 abierto y Fase 1 sin iniciar. [Dictamen W](work-packages/PT0/PT0-C-TRUST-W-001.md).
-
-**PT0-C-INTEGRATED-HOSTED-001 · Acreditación hospedada FAIL en montajes.** Run 48810972658, intento 1. Gate, fixture/TAR exterior y preparación PASS; worker detuvo en `WORKER_MOUNTS / REJECTED / NA`. Artefacto STOP verificado y vinculado a la admisión. Sin prueba positiva J04, sin reintentos ni API. 7/11 consumidos y cuatro productores reservados. C01–C04 y publicación operativa STOP, R03 abierta, Plus preferente, USD 10, PT0 abierto y Fase 1 sin iniciar. [Informe y evaluación de viabilidad](work-packages/PT0/PT0-C-INTEGRATED-HOSTED-001.md).
-
-**PT0-C · Cautelas de aceptación verificadas localmente.** Candidato único con TAR Git acotado y verificación exterior sin extracción, y STOP ligado al registro y digest de admisión con evidencia positiva J04 explícitamente falsa. 28 pruebas Python y cuatro comprobaciones JavaScript PASS; R03 hospedada pendiente. C01–C04 y publicación operativa STOP, 6/10 despachos consumidos, cuatro productores reservados, cero API, Plus preferente y USD 10. [Paquete consolidado](work-packages/PT0/PT0-C-INTEGRATED-ACCEPTANCE-001/README.md).

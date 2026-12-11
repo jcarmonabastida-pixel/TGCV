@@ -1,9 +1,5 @@
 # TGCV — Seguimiento de desarrollo
 
-
-
-**Actualización administrativa vigente (2026-12-11).** [Recepción y dictamen](work-packages/PT0/PT0-C-ADMINISTRATIVE-EVIDENCE-001.md): ruleset activo con cuatro reglas y excepción administrador, rama todavía inexistente; entorno y cuenta de servicio acreditados visualmente; gpt-5.5 permitido; proyecto 0/10 USD con límite estricto. Permisos visibles de clave coherentes, inventario completo pendiente. C01–C04 STOP hasta protección efectiva, permisos efectivos, transporte productivo y conexión terminal J03/J04. 6/10 despachos consumidos, cuatro productores C reservados; W-001/002/003 ejecutados, J04 pendiente y ningún W adicional autorizado; Plus-first. Sin autorización de API real ni publicación operativa. PT0 abierto, F1 no iniciada.
-
 ## 1. Punto único de continuidad operativa · 2026-12-11
 
 Arquitectura B (DEC-PT0-CLOUD-004): Codex Cloud realiza ingeniería y corrección; GitHub es fuente de verdad; GitHub Actions ejecuta las pruebas de navegador autorizadas; la realimentación es humana. Chrome gestionado es apoyo opcional, no sustituye Playwright. Sin API correctiva ni circuito autónomo activo. PT0 pendiente de aceptación; F1 requiere autorización expresa.
@@ -46,8 +42,6 @@ En cada avance registrar paquete, base y candidato SHA, autorización y consumo,
 Archivo histórico de los catorce maestros: [manifiesto](archive/2026-12-09/GIT_BLOB_MANIFEST.tsv). Recuperación de 30 activos originales en `d4b9f4cd5a2cc87b1af40425a849e93ccc42ada7`; reconciliación de doce maestros en `5fe7317228bef17e2924eaa62ff801dc57a6720b`. Ambas escrituras verificadas, cero ejecuciones Actions. Divergencia respecto de `6fc67f3972054af1d1fe07941a1214e2cea2172f` resuelta selectivamente en contenido, sin fusión ni reescritura del historial; A01 cerrado tras comprobar referencias externas y precisar los controles R04; auditoría integral y aceptación pendientes.
 
 El registro completo anterior se conserva **sin modificaciones** en [la versión Git fijada e00a536](https://github.com/jcarmonabastida-pixel/TGCV/blob/e00a5363dc39d5438f393b77a99132c7ee609dc9/06_WEB/development/TGCV_WEB_DEVELOPMENT_PROGRESS.md), blob `854f66389f2c9d5f0862dd8c952bc194d927c678`. Incluye los antecedentes PT0, CD1, autorizaciones, incidentes, pruebas, hashes, runs, decisiones y cierres. Esta referencia permanente evita duplicar casi 380.000 caracteres en el documento operativo. Las instrucciones y próximos pasos de aquel registro son históricos cuando contradicen el punto de continuidad actual. Las autorizaciones consumidas no se renuevan. Para nuevas entradas cronológicas, añadirlas en este apartado con fecha y referencia, actualizando simultáneamente el punto de continuidad.
-
-
 
 ### PT0-TRANS-04B · B.2.6 — autorización (2026-12-10)
 Dirección autoriza expresamente paquete integrado C01–C04 (ARQ01–03, SEG01–04, REG01–03), 60 minutos, tres ciclos técnicos, npm ci con dependencias declaradas, encargo Codex Cloud y persistencia documental. Ficha normativa del encargo [B.2.6](https://github.com/jcarmonabastida-pixel/TGCV/blob/08124a70f3f4c9a4dba2a1b9c06d25cedeaafb21/06_WEB/development/PT0-TRANS-04B-B.2.6.md), relectura exacta PASS. Siguiente: ejecución del encargo en Codex Cloud y revisión independiente; ejecución aún no acreditada. Sin commit/push del candidato, Actions, main, B.3 ni F1. Pendientes hospedados separados; transferencia binaria Exchange no acreditada.

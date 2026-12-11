@@ -47,8 +47,6 @@ Inventario histórico de infraestructura CI (2026-12-07; sustituida por DEC-PT0-
 
 El entorno local se utiliza exclusivamente como respaldo o recurso auxiliar cuando sea estrictamente necesario, con autorización expresa, alcance mínimo y registro del resultado en GitHub. No es requisito ordinario de ejecución ni de aceptación.
 
-
-
 El modelo operativo de TGCV Web es híbrido Cloud-first con realimentación humana (DEC-PT0-CLOUD-004). El paquete autorizado es la unidad de trabajo. PT0 comprende preparación y acreditación del entorno; diagnóstico inicial y desarrollo F1 requieren cierre PT0 y autorización expresa. No se amplía EXEC-004 ni se autoriza publicación o escritura técnica.
 
 En los pasos 1–3 del paquete autorizado, identificar fuentes, fijar referencias y comprobar acceso efectivo; en los pasos 5–7 conservar evidencias y verificar su recuperación. GitHub es autoridad para fuentes versionadas; recuperar referencias concretas sin cambiar rama activa ni fusionar ramas completas. SP1: base web disponible y validación de tres navegadores acreditada; aceptación del producto pendiente. SP2: libro y PoC localizados en Git, verificar recursos y aprobación editorial. SP3: expedientes Git y artefactos/datasets externos, disponibilidad parcial. SP4: código Git y distribuciones históricas, disponibilidad parcial. Las rutas locales inventariadas son referencias auxiliares, no accesos cloud ni permisos. Seleccionar activos por paquete, verificar procedencia, SHA256, licencia, confidencialidad y destino; preservar originales en lectura, transferir solo copias autorizadas, registrar referencia y verificar recuperación. No importar masivamente ni inventar disponibilidad.
@@ -427,7 +425,7 @@ PT0.3 identifica ubicaciones; SP3 realiza inventario material dirigido por matri
 | Intercambio temporal | TGCV-Exchange privado; no fuente canónica ni custodia; T04 acreditado para texto |
 | DIAG-003 | Suspendido; preservar candidato y antecedentes, custodia pendiente |
 
-No trasladar evidencias restringidas al repositorio público. Esta actualización no acredita acceso individual a cada activo, ni cierra PT0.3. Conservar [inventario histórico íntegro](archive/2026-12-09/development/TGCV_WEB_SOURCE_INVENTORY.md). Candidato pendiente de auditoría exhaustiva y aceptación integral.
+No trasladar evidencias restringidas al repositorio público. Esta actualización no acredita acceso individual a cada activo, ni cierra PT0.3. Conservar [inventario histórico íntegro](archive/2026-12-09/development/TGCV_WEB_SOURCE_INVENTORY.md). La aceptación de PT0 se registra por separado.
 
 
 ### 12.1 Contraste de continuidad científica (2026-12-09)

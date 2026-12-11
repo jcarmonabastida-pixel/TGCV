@@ -1,9 +1,5 @@
 # TGCV — Procedimiento de desarrollo con Codex
 
-
-
-Candidato de consolidación documental integral · 2026-12-09
-
 Este documento desarrolla el procedimiento ejecutable del [Development Master Plan](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md). Se aplica a SP1–SP4, incluidos Playground, Demostrador Integrado TGCV y exploradores conceptuales de Learning. No autoriza por sí mismo ninguna ejecución.
 
 ## 1. Entorno y responsabilidades
@@ -15,7 +11,7 @@ Codex Cloud es el entorno principal. Reutilizar el checkout autorizado, proyecto
 | Dirección | Autorizar alcance, límites y aceptación |
 | ChatGPT | Especificar, revisar y supervisar por hitos |
 | Codex Cloud | Ingeniería, pruebas, corrección y documentación |
-| GitHub Actions | Validación de navegador y, cuando se acredite y autorice, circuito auxiliar |
+| GitHub Actions | Validación independiente de navegadores |
 | GitHub | Fuentes, candidatos, trazabilidad y consolidación |
 
 Mantener Solo yo, red restringida, dominios de paquetes solo según necesidad autorizada, SSH deshabilitado, sin secretos ni puertos públicos. El repositorio es público: no transferir material restringido sin destino autorizado. Technical Baseline establece controles y versiones; no confundir instrucciones con aislamiento efectivo. Preview privada requiere verificación previa.
@@ -132,7 +128,7 @@ PoC del 11-12: validación técnica PASS y 8/8 unitarias; 0/3 motores Playwright
 
 PT0-TRANS-05: verificar workflow permanente y referencia acreditada, disparadores/permisos, cobertura E2E y axe actual, procedimiento humano, instrucciones y 14 documentos; registrar carencias y resolver o someter a decisión explícita. No exigir J04/R03 ni API para F1. No iniciar F1 automáticamente.
 
-Los contratos, autorizaciones, diagramas y evidencias anteriores se conservan íntegros en la [revisión histórica fijada](https://github.com/jcarmonabastida-pixel/TGCV/tree/5d9a16621051713ff03aea01916eb1546330dd19/06_WEB/development). No son instrucciones vigentes ni autorizaciones nuevas. R03 abierta; C01–C04 STOP; circuito congelado.
+Los antecedentes técnicos se conservan en el [registro histórico](https://github.com/jcarmonabastida-pixel/TGCV/tree/56d15f0b5dfc1e9f45e2e304b8d72a65c272d7d2/06_WEB/development).
 
 ## 7. Autonomía y límites
 
@@ -178,6 +174,4 @@ En paquetes afectados aplicar Plan Maestro §2.1 y DEC-PUB-ORG-001: especificar 
 
 [Versión histórica íntegra](archive/2026-12-09/development/TGCV_WEB_CODEX_WORKFLOW.md). Las regresiones, autorizaciones consumidas, perfiles locales y diagnósticos sustituidos se conservan allí. Este candidato requiere revisión cruzada con los restantes maestros y aceptación antes de integración.
 
-**PT0-C-INTEGRATED-HOSTED-001 · Acreditación hospedada FAIL en montajes.** Run 48810972658, intento 1. Gate, fixture/TAR exterior y preparación PASS; worker detuvo en `WORKER_MOUNTS / REJECTED / NA`. Artefacto STOP verificado y vinculado a la admisión. Sin prueba positiva J04, sin reintentos ni API. 7/11 consumidos y cuatro productores reservados. C01–C04 y publicación operativa STOP, R03 abierta, Plus preferente, USD 10, PT0 abierto y Fase 1 sin iniciar. [Informe y evaluación de viabilidad](work-packages/PT0/PT0-C-INTEGRATED-HOSTED-001.md).
 
-**PT0-C · Cautelas de aceptación verificadas localmente.** Candidato único con TAR Git acotado y verificación exterior sin extracción, y STOP ligado al registro y digest de admisión con evidencia positiva J04 explícitamente falsa. 28 pruebas Python y cuatro comprobaciones JavaScript PASS; R03 hospedada pendiente. C01–C04 y publicación operativa STOP, 6/10 despachos consumidos, cuatro productores reservados, cero API, Plus preferente y USD 10. [Paquete consolidado](work-packages/PT0/PT0-C-INTEGRATED-ACCEPTANCE-001/README.md).
