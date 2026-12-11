@@ -803,7 +803,7 @@ Criterios B01–B12 en Acceptance Criteria A.2; plan B.1–B.4 en Work Packages.
 
 ### 9.9 Arquitectura de seguridad objetivo de la etapa C — mediación de inferencia y ejecución confinada
 
-**Estado:** arquitectura objetivo aprobada mediante DEC-PT0-C-BOUNDARY-RESOLUTION-001 (2026-12-11); candidato de implementación disponible, acreditación integral pendiente. Aplica exclusivamente a la modalidad auxiliar selectiva con API de pago. Codex Cloud mediante Plus continúa siendo la modalidad preferente.
+**Estado:** arquitectura objetivo aprobada mediante DEC-PT0-C-BOUNDARY-RESOLUTION-001 (2026-12-11); candidato de implementación disponible y ensayo conjunto hospedado documentado. Aplica exclusivamente a la modalidad auxiliar selectiva con API de pago. Codex Cloud mediante Plus continúa siendo la modalidad preferente.
 
 ```mermaid
 flowchart TD
@@ -835,11 +835,11 @@ flowchart TD
 | Entorno confinado | Bubblewrap de distribución, AppArmor enforce, seccomp, namespaces, montajes y descriptores acotados, red aislada. Sin acceso a credencial, transporte de inferencia ni recursos protegidos. |
 | Consumidor terminal y J03/J04 | Propuesta como dato no confiable. Consumidor externo al run productor: exige conclusión satisfactoria, identidad, intento, SHA, vigencia y digest; revalida identidad tras descarga. J03 integra solo rutas autorizadas en índice desechable; J04 revalida el árbol exacto. No escritura remota automática ni promoción sin controles y aceptación aplicables. |
 
-Candidato de mediador SSE y broker LINUX-002 implementado. Tres negativos conjuntos PASS con CLI fijado. El recorrido positivo alcanzó el broker y cerró en precheck por falta de soporte AppArmor/Linux local; ejecución confinada positiva pendiente. C01–C04 con API real siguen STOP, 2/6 despachos consumidos. [Resolución de frontera C](work-packages/PT0/PT0-C-BOUNDARY-RESOLUTION-001-REPORT.md).
+Ensayo hospedado de frontera C PASS con credencial ficticia, run 48692932227, intento 1, 48 s. Recorrido conjunto CLI–mediador–MCP–LINUX-002–worker verificado y tres negativos rechazados. El PASS se limita a la arquitectura ensayada. C01–C04 API real siguen STOP por puertas administrativas, transporte productivo y conexión terminal. Tres de siete despachos consumidos, cuatro reservados a C. [Resultado del ensayo conjunto CLI–LINUX-002](work-packages/PT0/PT0-C-BOUNDARY-HOSTED-001-REPORT.md).
 
-**Puertas de aceptación:** demostrar en una misma invocación del CLI fijado, con credencial ficticia, la selección de la herramienta autorizada, el paso obligatorio por el broker y la ejecución confinada; rechazar herramientas nativas, SSE inválido y accesos al canario o al transporte. Acreditar protección efectiva de rama, permisos mínimos, modelo y margen del proyecto; incorporar el consumidor terminal al circuito C. Los resultados parciales de H01–H06 y del prototipo MCP no sustituyen esta acreditación integrada.
+**Puertas de aceptación.** El ensayo hospedado acreditó el recorrido conjunto con credencial ficticia y los tres rechazos. Para operar C quedan pendientes la configuración del transporte productivo, la protección efectiva de rama, permisos mínimos, modelo y margen del proyecto, y la conexión y validación del consumidor terminal en el circuito C.
 
-**Perímetro vigente:** C01–C04 API real STOP. Dos de seis despachos consumidos, cuatro reservados a C; presupuesto objetivo USD 10. La resolución autorizada no incluye despacho adicional, API real, modificación de main, secretos, permisos, reglas o infraestructura permanente. PT0 abierto; Fase 1 no iniciada.
+**Perímetro vigente:** C01–C04 API real STOP. Tres de siete despachos consumidos, cuatro reservados a C; presupuesto objetivo USD 10. El ensayo adicional autorizado se consumió. No hay autorización para repetirlo ni modificar main, secretos, permisos, reglas o infraestructura. PT0 abierto; Fase 1 no iniciada.
 
 Referencias: [Mandato integrado](work-packages/PT0/PT0-CLOSURE-INTEGRATED-01.md), [diseño de frontera CLI](work-packages/PT0/PT0-CLOSURE-C-BOUNDARY-001.md), [revisión independiente](work-packages/PT0/PT0-C-BOUNDARY-INDEPENDENT-REVIEW-001.md), [registro de decisiones](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md).
 

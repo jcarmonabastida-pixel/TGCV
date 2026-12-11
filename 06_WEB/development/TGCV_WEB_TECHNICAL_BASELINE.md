@@ -33,7 +33,7 @@ CF03/B10 PASS hospedado en el vencimiento interno del run 48685796796, intento 1
 
 Preflight hospedado sin API completado en el run 48688579260, intento 1, 63 s. H02 PASS en binario/configuración ensayados; H05 PASS de entrega e integración provisional, H06 PASS Playwright/axe en Chromium tablet y móvil. H01, H03 y H04 parciales. C01–C04 con API real siguen STOP. Despachos consumidos 2/6. [Resultado del preflight hospedado](work-packages/PT0/PT0-C-PREFLIGHT-HOSTED-001-REPORT.md).
 
-Candidato de mediador SSE y broker LINUX-002 implementado. Tres negativos conjuntos PASS con CLI fijado. El recorrido positivo alcanzó el broker y cerró en precheck por falta de soporte AppArmor/Linux local; ejecución confinada positiva pendiente. C01–C04 con API real siguen STOP, 2/6 despachos consumidos. [Resolución de frontera C](work-packages/PT0/PT0-C-BOUNDARY-RESOLUTION-001-REPORT.md).
+Ensayo hospedado de frontera C PASS con credencial ficticia, run 48692932227, intento 1, 48 s. Recorrido conjunto CLI–mediador–MCP–LINUX-002–worker verificado y tres negativos rechazados. El PASS se limita a la arquitectura ensayada. C01–C04 API real siguen STOP por puertas administrativas, transporte productivo y conexión terminal. Tres de siete despachos consumidos, cuatro reservados a C. [Resultado del ensayo conjunto CLI–LINUX-002](work-packages/PT0/PT0-C-BOUNDARY-HOSTED-001-REPORT.md).
 
 ## 2. Herramientas y versiones
 
