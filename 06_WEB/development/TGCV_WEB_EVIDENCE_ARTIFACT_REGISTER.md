@@ -35,6 +35,8 @@ Los ZIP originales pasaron verificación independiente de SHA-256 y estructura C
 
 El [informe independiente de PT0-TRANS-05](work-packages/PT0/PT0-TRANS-05-INDEPENDENT-REVIEW.md) documenta detalles y límites. Como antecedentes se conservan la [PoC Cloud](work-packages/PT0/PT0-CLOUD-NATIVE-POC-001-RESULT.md), donde Playwright directo no pudo navegar los tres motores pero Chrome gestionado pasó un fixture 6/6, y la validación histórica C03.5. El circuito autónomo permanece congelado y no reemplaza estas evidencias.
 
+PT0-TRANS-06: entrega de planificación y ensayo local recibida; D01–D06 aprobadas. Custodia definitiva pendiente; no atribuir al ensayo concurrencia real de sesiones Codex. Véase [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y el acta de Dirección.
+
 ## 5. De un resultado a una ficha pública
 
 SP3 identifica la afirmación y el expediente, contrasta originales y permisos y prepara una ficha ES/EN con ID estable. El manifiesto de publicación consigna fuente, idioma, revisión, digest cuando proceda, licencia, destino y comprobación de enlaces. La aceptación editorial y científica no constituye autorización de subir datos ni de desplegar.

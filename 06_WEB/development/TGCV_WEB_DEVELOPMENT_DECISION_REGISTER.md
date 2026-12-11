@@ -43,7 +43,7 @@ La investigación científica, los manuscritos aprobados y los experimentos cerr
 
 ## 3.1. Planificación y línea base previa al desarrollo
 
-Dirección aprueba el 11 de diciembre de 2026 incorporar PT0-TRANS-06 y PT0-TRANS-07: evaluar Work como coordinación integrada con Codex, preparar WBS y cronograma exportable, y conservar una línea base Git completa con restauración verificada. El alcance se establece en §§7.1 y 8.1 del Plan Maestro. La adopción definitiva de Work depende de la evaluación; la custodia del backup requiere destino autorizado. No se autoriza todavía F1 ni se declara cerrado PT0.
+Dirección aprueba el 11 de diciembre de 2026 incorporar PT0-TRANS-06 y PT0-TRANS-07: evaluar Work como coordinación integrada con Codex, preparar WBS y cronograma exportable, y conservar una línea base Git completa con restauración verificada. El alcance se establece en §§7.1 y 8.1 del Plan Maestro. La adopción con relevo humano se aprobó posteriormente mediante D01–D06; la custodia del backup requiere destino autorizado. No se autoriza todavía F1 ni se declara cerrado PT0.
 
 ## 4. Estado de aplicación
 
@@ -60,4 +60,4 @@ Cuando una nueva decisión cambie este registro, deberá modificarse la sección
 
 ### Decisión PT0-TRANS-06 · 2026-12-11
 
-D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). Pendiente consolidación de artefactos y controles de cierre; PT0 permanece abierto.
+D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). Procedimientos vigentes: [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). Pendiente consolidación de artefactos y controles de cierre; PT0 permanece abierto.

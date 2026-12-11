@@ -12,7 +12,9 @@ TGCV Web es una aplicación Astro con Starlight para descubrimiento, investigaci
 
 La ingeniería se realiza en Codex Cloud. GitHub es fuente de verdad y las pruebas E2E/accesibilidad se ejecutan en GitHub Actions mediante autorización específica. Los informes vuelven a Codex por revisión humana. El circuito de corrección autónoma está congelado y no condiciona F1.
 
-La coordinación mediante Work está aprobada para evaluación en PT0-TRANS-06, no como automatización acreditada. Antes del diagnóstico, comprobar la aceptación formal de PT0, el resultado de esa evaluación, la planificación vigente y el manifiesto de LB0 de PT0-TRANS-07. Contrastar la referencia autorizada del checkout con LB0 y explicar divergencias; no restaurar ni modificar referencias. Si falta una condición de inicio, detenerse y comunicarla.
+La coordinación mediante Work está adoptada con relevo humano (D01–D06), no como automatización acreditada. Antes del diagnóstico, comprobar la aceptación formal de PT0, el resultado de esa evaluación, la planificación vigente y el manifiesto de LB0 de PT0-TRANS-07. Contrastar la referencia autorizada del checkout con LB0 y explicar divergencias; no restaurar ni modificar referencias. Si falta una condición de inicio, detenerse y comunicarla.
+
+Consultar [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). El diagnóstico devuelve datos de planificación, no un candidato de implementación; registrar la revisión de ficha y el SHA admitido, y declarar sin candidato. No iniciar encargos sucesores.
 
 ## Reglas de la tarea
 

@@ -133,7 +133,7 @@ La planificación mantiene **41 paquetes originales y cinco paquetes de integrac
 
 ### 7.1. Gestión integrada del proyecto con Work y Codex
 
-El modelo de gestión separa la coordinación del proyecto de la ejecución técnica. ChatGPT Work se evaluará como espacio de planificación, documentación, seguimiento y preparación de encargos; Codex ejecutará los paquetes autorizados que requieran trabajar sobre repositorios, arquitectura o implementación. GitHub seguirá siendo la fuente de verdad. Dirección conserva prioridades, autorizaciones y aceptación; Actions valida los candidatos y la revisión humana realimenta el plan. La transferencia automática entre Work y Codex no se presupone disponible.
+El modelo de gestión separa la coordinación del proyecto de la ejecución técnica. ChatGPT Work se adopta con relevo humano como espacio de planificación, documentación, seguimiento y preparación de encargos; Codex ejecutará los paquetes autorizados que requieran trabajar sobre repositorios, arquitectura o implementación. GitHub seguirá siendo la fuente de verdad. Dirección conserva prioridades, autorizaciones y aceptación; Actions valida los candidatos y la revisión humana realimenta el plan. La transferencia automática entre Work y Codex no se presupone disponible.
 
 ![Modelo integrado Work y Codex](figures/gestion-work-codex.svg)
 
@@ -175,7 +175,19 @@ El libro será exportable a XLSX y las matrices a CSV. Las fórmulas agregarán 
 
 Cada encargo de Codex delimitará SHA base, rama, archivos y entregables exclusivos, interfaces compartidas, pruebas, condiciones de integración, autorización y coste. Se evitarán escrituras simultáneas sobre el mismo activo; los cambios comunes se asignarán a un responsable y se integrarán antes de consumirlos. Las tareas independientes podrán ejecutarse concurrentemente; las automatizaciones se usarán solo cuando estén acreditadas y autorizadas. Dirección supervisará dependencias críticas y cuellos de botella.
 
-La actuación PT0-TRANS-06 prepara el paquete integral y realiza una prueba de concepto acotada de Work: gestión de encargos concurrentes, contexto, programación, actualización de entregables, dependencias, exportación y transferencia de resultados a Codex. Si una capacidad no está disponible, se conservará el relevo humano. El resultado será una decisión de adopción basada en evidencia, no una nueva infraestructura experimental.
+La evaluación PT0-TRANS-06 acreditó planificación y simulación de procesos locales concurrentes, bloqueo por dependencias y replanificación. Dirección aprobó D01–D06. La transferencia, persistencia y concurrencia entre sesiones Codex se medirán en el piloto real; no son requisitos de automatización para iniciar el desarrollo.
+
+#### Ciclo operativo y control de concurrencia
+
+Work mantiene la WBS, previsión y estados por ID. Dirección autoriza cada alcance y permiso por separado. El coordinador humano entrega la ficha versionada y su huella a Codex, registra sesión y acuse; Codex comprueba admisión, ejecuta y devuelve candidato y evidencias. QA valida cuando está autorizado; el revisor interpreta resultados y Dirección acepta. Work actualiza restante, carga, holguras y dependencias; el responsable autorizado consolida y verifica el commit remoto.
+
+![Ciclo operativo Work–Codex](figures/ciclo-operativo-work-codex.svg)
+
+Cada encargo tiene archivos exclusivos, custodio e interfaces versionadas. Un cambio de base o interfaz bloquea solo consumidores afectados. Configuración, lockfile, layouts, estilos, rutas y suites comunes se coordinan por custodio. El acuse no equivale a aceptación. Los sucesores se liberan únicamente con las aceptaciones exigidas.
+
+El [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) desarrolla planificación y seguimiento; Codex Workflow desarrolla ingeniería. Ambos aplican el [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md), única especificación de los contratos de encargo y retorno. El Excel y CSV son instrumentos versionados, no autorizaciones. Cambios de topología exigen comprobar aciclicidad y regenerar nivelación; registrar previsión anterior, motivo y decisión.
+
+El escenario de tres líneas supone 6 h humanas y 12 h activas de agente al día; dos líneas, 4 y 8. Son hipótesis, no disponibilidad acreditada. CPM 41 días; nivelación 151/80/57 días con Learning provisional y 135/72/52 sin él. La nivelación es heurística, sin festivos ni esperas de aprobación calibradas. Tarifas desconocidas no son cero.
 
 La planificación de referencia adopta tres líneas concurrentes con relevo humano, dos como alternativa. El escenario integral incluye Learning provisional y estima 57 días hábiles nivelados (CPM 41), sujeto a capacidad real y replanificación. Véase [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md).
 

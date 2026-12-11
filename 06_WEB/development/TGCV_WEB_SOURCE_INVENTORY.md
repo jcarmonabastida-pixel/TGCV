@@ -45,6 +45,8 @@ El proyecto declara Vitest, Playwright y axe-core. Codex Cloud superó pruebas u
 
 TGCV conserva código y documentos; TGCV-Evidence custodia material privado autorizado; TGCV-Exchange permite intercambios temporales. Los artefactos de Actions están sujetos a caducidad. La [línea base técnica](TGCV_WEB_TECHNICAL_BASELINE.md) y el [registro de evidencias](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md) explican qué se ha verificado.
 
+El modelo de planificación Work–Codex comprende Excel, CSV, informe y evidencia de ensayo PT0-TRANS-06, pendientes de custodia definitiva. Procedimientos: [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md).
+
 ## 7. Cómo mantener este inventario
 
 Cada paquete actualiza únicamente los activos que ha contrastado: ruta, rama, SHA, utilidad, estado de aprobación, disponibilidad efectiva, integridad y restricciones. Los inventarios históricos extensos y las auditorías de 2026 se conservan en el [Expediente histórico fijado](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development).

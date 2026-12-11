@@ -68,4 +68,4 @@ Las protecciones del navegador y del ejecutor no se relajan para salvar una prue
 
 ### Decisión PT0-TRANS-06 · 2026-12-11
 
-D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). Pendiente consolidación de artefactos y controles de cierre; PT0 permanece abierto.
+D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). El cierre de PT0-TRANS-06 exige conservar entrega, reconciliar fichas y comprobar Excel; aplicar [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). Las capacidades automáticas no acreditadas se evalúan durante el piloto, sin reducir puertas de autorización; PT0 permanece abierto.

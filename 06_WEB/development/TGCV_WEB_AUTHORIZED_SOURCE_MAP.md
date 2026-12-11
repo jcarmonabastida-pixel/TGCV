@@ -37,6 +37,8 @@ TGCV es público, TGCV-Evidence sirve para custodias privadas autorizadas y TGCV
 
 La web distribuye versiones seleccionadas y verificadas de evidencias; los originales científicos y editoriales no cambian de autoridad. El [registro de evidencias](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md) documenta cada paso.
 
+La autoridad de planificación reside en Plan Maestro, Work Packages y decisiones aprobadas en GitHub. [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md) gobiernan el intercambio; Excel y CSV son previsiones versionadas, no fuentes de autorización.
+
 ## 5. Verificación y discrepancias
 
 Si dos fuentes discrepan, se identifica cuál gobierna el ámbito, se conserva el original, se registra el conflicto y se solicita decisión antes de alterar un contenido aprobado. La información científica, editorial, de diseño y de implementación tiene autoridades distintas.

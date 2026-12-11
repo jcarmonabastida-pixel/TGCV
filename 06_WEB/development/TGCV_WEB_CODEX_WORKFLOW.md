@@ -9,13 +9,13 @@ Este procedimiento convierte los paquetes aprobados en cambios verificables de l
 | Participante | Responsabilidad |
 |---|---|
 | Dirección | Alcance, decisiones, autorizaciones y aceptación |
-| ChatGPT Work (sujeto a evaluación) | WBS, dependencias, cronograma, coordinación, encargos y seguimiento; relevo humano cuando no exista integración acreditada |
+| ChatGPT Work (adoptado con relevo humano) | WBS, dependencias, cronograma, coordinación, encargos y seguimiento; relevo humano cuando no exista integración acreditada |
 | Codex Cloud | Análisis, implementación, pruebas técnicas, diagnóstico y corrección |
 | GitHub | Referencias, código, documentación y trazabilidad |
 | GitHub Actions | E2E, responsive y accesibilidad del candidato autorizado |
 | Revisor humano | Comprobación de informes, comunicación de fallos y conformidad |
 
-El modelo de gestión y LB0 se definen en §§7.1 y 8.1 del Plan Maestro. PT0-TRANS-06 acredita la viabilidad de Work y PT0-TRANS-07 establece la línea base recuperable antes de aceptar PT0. No se presupone una integración automática ni una referencia LB0 aún inexistente.
+El modelo de gestión y LB0 se definen en §§7.1 y 8.1 del Plan Maestro. PT0-TRANS-06 acredita parcialmente Work y Dirección adopta el relevo humano y PT0-TRANS-07 establece la línea base recuperable antes de aceptar PT0. No se presupone una integración automática ni una referencia LB0 aún inexistente.
 
 El proceso no activa el corrector autónomo. Tampoco presupone navegación Playwright dentro del ejecutor de Codex Cloud.
 
@@ -76,6 +76,6 @@ La evidencia de pruebas conserva referencia del candidato, run, intento, cobertu
 
 Un paquete queda preparado para aceptación cuando tiene entregables verificables, pruebas aplicables ejecutadas, limitaciones explícitas y documentación coherente. La decisión corresponde a Dirección. La aceptación de un paquete no certifica el producto completo, ni equivale a F5 ni a publicación.
 
-El retorno a la planificación incluye ID, SHA, entregables, evidencias, estado de aceptación, incidencias, dependencias desbloqueadas, esfuerzo real conocido, tiempo de agente, duración de calendario, costes disponibles y estimación restante. Registrar desconocidos como tales; actualizar previsiones sin alterar autorizaciones. El protocolo definitivo de transferencia se fijará tras PT0-TRANS-06.
+El retorno a la planificación incluye ID, SHA, entregables, evidencias, estado de aceptación, incidencias, dependencias desbloqueadas, esfuerzo real conocido, tiempo de agente, duración de calendario, costes disponibles y estimación restante. Registrar desconocidos como tales; actualizar previsiones sin alterar autorizaciones. Aplicar el [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md) para admisión y retorno; [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) gobierna la coordinación. El acuse no es aceptación. Registrar versión, huella, sesión e intento; no admitir divergencias de SHA ni alcance. Los cambios de interfaz bloquean consumidores afectados, no otras líneas.
 
 El [seguimiento](TGCV_WEB_DEVELOPMENT_PROGRESS.md) muestra qué está abierto. El [registro de decisiones](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) contiene el estado normativo. Los episodios anteriores a la arquitectura vigente se consultan en el [Expediente histórico fijado](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development).

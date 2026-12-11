@@ -161,6 +161,8 @@ Los diagramas expresan orden relativo y dependencias, no fechas ni duraciones co
 
 ## 9. Contrato de cada paquete
 
+Aplicar el [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md) y el [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md). La ficha de planificación no sustituye la autorización. Registrar versión, huella, sesión, intento, custodio, interfaces y aceptación de predecesores.
+
 La ficha operativa incluirá objetivo, alcance y exclusiones; fuentes y revisión Git; dependencias; entregables; validación; aceptación; consolidación y autorizaciones. No se ejecutan pruebas, escrituras o despliegues que no estén comprendidos en el permiso aplicable.
 
 Al cerrar, se comparan resultados con la ficha, se documentan carencias, se conserva la evidencia necesaria y se verifican los cambios remotos. El [procedimiento](TGCV_WEB_CODEX_WORKFLOW.md), la [línea base](TGCV_WEB_TECHNICAL_BASELINE.md) y los [criterios de aceptación](TGCV_WEB_ACCEPTANCE_CRITERIA.md) desarrollan estas reglas.
