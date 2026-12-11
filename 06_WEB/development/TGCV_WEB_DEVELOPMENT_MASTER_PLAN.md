@@ -220,7 +220,7 @@ Las instrucciones ejecutables se distribuyen entre [AGENTS.md raíz](../../AGENT
 
 ### 8.1. Backup completo y línea base LB0
 
-Antes de iniciar la implementación concurrente se conservará una línea base recuperable del repositorio TGCV. PT0-TRANS-07 se realizará después de consolidar la planificación de PT0-TRANS-06, para incluir sus documentos canónicos.
+Antes de iniciar la implementación concurrente se conservará una línea base recuperable del repositorio TGCV. PT0-TRANS-07 está cerrado por Dirección tras consolidar PT0-TRANS-06. [Acta de cierre PT0-TRANS-07](work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md).
 
 ![Backup y restauración de LB0](figures/backup-linea-base.svg)
 
@@ -253,7 +253,7 @@ La preparación técnica ha superado su validación integrada. El [run 488335315
 
 La revisión detectó una advertencia axe `incomplete / serious` relativa a la semántica del selector de idioma. Es una evaluación pendiente, no una infracción confirmada, y requiere tratamiento explícito. Dirección ha aprobado incluir su corrección como requisito obligatorio de PT1.1, sin reabrir el runner ni el circuito autónomo. El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) documenta el estado de cada condición de PT0.
 
-**PT0 permanece abierto hasta completar PT0-TRANS-06 (planificación y evaluación de Work), PT0-TRANS-07 (backup y LB0) y la aceptación formal de Dirección.** Su aceptación no inicia automáticamente las implementaciones ni concede permisos para nuevos despliegues o pruebas. Conforme a la planificación aprobada, F1, F3 y F4 etapa 1 pueden prepararse en paralelo después de F0, sujetos a sus permisos específicos. F2 arranca al disponer de la infraestructura Starlight y F4 etapa 2 exige la integración aceptada de la Parte I. El [seguimiento operativo](TGCV_WEB_DEVELOPMENT_PROGRESS.md) y el [registro de decisiones](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) conservan los estados y las autorizaciones.
+**PT0-TRANS-06 y PT0-TRANS-07 están cerrados; PT0 permanece abierto hasta la aceptación formal de Dirección.** Su aceptación no inicia automáticamente las implementaciones ni concede permisos para nuevos despliegues o pruebas. Conforme a la planificación aprobada, F1, F3 y F4 etapa 1 pueden prepararse en paralelo después de F0, sujetos a sus permisos específicos. F2 arranca al disponer de la infraestructura Starlight y F4 etapa 2 exige la integración aceptada de la Parte I. El [seguimiento operativo](TGCV_WEB_DEVELOPMENT_PROGRESS.md) y el [registro de decisiones](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) conservan los estados y las autorizaciones.
 
 ## Anexo · Diagramas de arquitectura
 
@@ -272,3 +272,8 @@ Estos esquemas permiten consultar la estructura sin repetir los procedimientos y
 ![Ciclo de evidencias](figures/ciclo-evidencias.svg)
 
 La finalidad de los anexos es explicar relaciones. La ficha aprobada, los criterios de aceptación y los contratos técnicos gobiernan cada ejecución.
+
+
+### Cierre PT0-TRANS-07 · 2026-12-11
+
+Dirección acepta y cierra PT0-TRANS-07. LB0 queda custodiada en TGCV-Evidence (commit `3a3286281a489acf4e7f3371562bc1b353ae3cf3`) y descargada localmente por Dirección. Restauración desde custodia PASS reportado por Codex; recepción independiente confirma cuatro archivos y tamaños. [Acta de cierre PT0-TRANS-07](work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md). PT0-TRANS-06 está cerrado; PT0 sigue abierto, pendiente de aceptación global expresa.
