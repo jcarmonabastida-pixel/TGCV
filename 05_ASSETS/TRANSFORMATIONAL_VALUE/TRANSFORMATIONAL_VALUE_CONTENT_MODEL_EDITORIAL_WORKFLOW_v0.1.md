@@ -970,3 +970,8 @@ The chapter 6 reusable validator consolidation has a verified [independent accep
 Owner approved enriched self-contained depth for Part II: concepts, principles, procedures, worked examples and exercises in the book; specialised advanced formalism in linked supplements; manipulable scenarios in Learning; complete operational templates in VALUE resource library. Supplements must not replace explanations needed to understand and apply the method. Preserve bilingual parity, source provenance and distinction between canonical functions and complementary techniques. Track all 17 transfers through drafting, review and verification.
 
 Decision source: [approved transfer register](metadata/reviews/TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), commit `b8db09c7afa54ae06e357323c2a970fdc5e093f9`. No VALUE methodology change, scientific claim upgrade or publication authorised.
+
+
+## Part II conceptual programme — owner approval 2026-12-11
+
+Approved five didactic blocks (7–8, 9–11, 12–14, 15–16, 17), thirteen global learning objectives OA-II-01–13, seven transversal axes and integrated application outcome. See [complete approved programme, matrices and diagrams](metadata/reviews/TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md). Chapter design and review must trace objectives and axes, preserve all 17 transfer obligations, bilingual parity and canonical VALUE boundaries. Blocks are didactic, not new formal divisions or mandatory lifecycle sequence. Step 3 approved; next step: narrative continuity. No publication or methodology change.
