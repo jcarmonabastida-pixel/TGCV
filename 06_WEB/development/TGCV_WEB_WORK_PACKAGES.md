@@ -31,7 +31,7 @@ PT0-TRANS-05 ya acredita la validación de navegadores y la [custodia íntegra d
 | Actuación | Entregable y condición de cierre |
 |---|---|
 | PT0-TRANS-06 | Paquete integral Work, WBS, dependencias, Excel/CSV, cronograma, concurrencia y evaluación de viabilidad; modelo consolidado y decisión de adopción |
-| PT0-TRANS-07 | Mirror, bundle, inventario, manifiesto, custodia y restauración verificada de LB0; después de consolidar PT0-TRANS-06 |
+| PT0-TRANS-07 | Mirror, bundle, inventario, manifiesto, custodia y restauración verificada de LB0; CERRADO por Dirección (2026-12-11) |
 
 Ambas actuaciones están aprobadas por Dirección y preceden a la aceptación formal de PT0. No alteran los 46 paquetes canónicos. Véanse §§7.1 y 8.1 del [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md).
 
@@ -168,3 +168,8 @@ La ficha operativa incluirá objetivo, alcance y exclusiones; fuentes y revisió
 Al cerrar, se comparan resultados con la ficha, se documentan carencias, se conserva la evidencia necesaria y se verifican los cambios remotos. El [procedimiento](TGCV_WEB_CODEX_WORKFLOW.md), la [línea base](TGCV_WEB_TECHNICAL_BASELINE.md) y los [criterios de aceptación](TGCV_WEB_ACCEPTANCE_CRITERIA.md) desarrollan estas reglas.
 
 El seguimiento del estado actual reside en [Development Progress](TGCV_WEB_DEVELOPMENT_PROGRESS.md). Las actuaciones preparatorias y autorizaciones anteriores se conservan en el [Expediente histórico fijado](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development).
+
+
+### Cierre PT0-TRANS-07 · 2026-12-11
+
+Dirección acepta y cierra PT0-TRANS-07. LB0 queda custodiada en TGCV-Evidence (commit `3a3286281a489acf4e7f3371562bc1b353ae3cf3`) y descargada localmente por Dirección. Restauración desde custodia PASS reportado por Codex; recepción independiente confirma cuatro archivos y tamaños. [Acta de cierre PT0-TRANS-07](work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md). PT0-TRANS-06 está cerrado; PT0 sigue abierto, pendiente de aceptación global expresa.
