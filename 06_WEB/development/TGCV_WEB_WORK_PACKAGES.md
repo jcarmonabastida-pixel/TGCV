@@ -137,7 +137,7 @@ Entregable F1: web principal completa en estructura y contenidos estáticos, pre
 | PT2.1 | Arquitectura, identidad y navegación Starlight |
 | PT2.2 | Fundamentos: pensamiento sistémico, ingeniería de sistemas, inteligencia transformacional y construcción de valor; referencia principal por concepto, sin duplicar definiciones. |
 | PT2.3 | Investigación: visión y posicionamiento, concepto y Core, evidencias y preguntas abiertas, impacto y transferencia, mapa de oportunidades, guía de investigación y evidencias. |
-| PT2.4 | Libro Transformational Value: partes I Comprendiendo las transformaciones, II Diseñando el valor, III Evolucionando el valor, anexos, glosario y referencias; preservar capítulos revisados, adaptar navegación, referencias cruzadas, diagramas y legibilidad; aplicar SP2-IE. |
+| PT2.4 | Libro Transformational Value: partes I Comprendiendo las transformaciones, II Diseñando el valor, III Evolucionando el valor, anexos, glosario y referencias; base inicial: Parte I completa aprobada (capítulos 1–6 ES/EN, síntesis, glosario e ilustraciones); preservar contenido aprobado, adaptar navegación, referencias cruzadas, diagramas y legibilidad; aplicar SP2-IE. |
 | PT2.5 | Guía de contribución |
 | PT2.6 | Información legal, privacidad, licencias de investigación abierta y software; enlazar desde footer y obtener aprobación de condiciones antes de publicación. |
 | PT2.7 | Guía del demostrador: estructura anticipable; cierre dependiente de implementación y aceptación SP4 |
@@ -153,7 +153,7 @@ Entregable F1: web principal completa en estructura y contenidos estáticos, pre
 
 SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la primera versión de la web.
 
-Condiciones comunes de integración editorial F2/SP2: fuentes canónicas de strategy/transformational-value-learning, capítulos y recursos aprobados, PoC de los cuatro capítulos, maestros web y reglas completas de web/AGENTS.md §8, incorporadas en CD1.4 y conservadas como referencia en Codex Workflow. Excluir escritura editorial desde web, borradores no aprobados, segunda web de producción, fusión completa de rama editorial y publicación no autorizada. Consolidar en rama de trabajo derivada de la integración web, con referencias Git, informe de cambios, pruebas y aprobación; correcciones editoriales en rama del libro. La plataforma es Astro + Starlight; el mecanismo técnico de sincronización editorial se decide tras auditar la PoC, no se presupone.
+Condiciones comunes de integración editorial F2/SP2: fuentes canónicas de strategy/transformational-value-learning, capítulos y recursos aprobados, PoC histórica de los cuatro capítulos (referencia técnica, no límite de la base editorial), maestros web y reglas completas de web/AGENTS.md §8, incorporadas en CD1.4 y conservadas como referencia en Codex Workflow. Excluir escritura editorial desde web, borradores no aprobados, segunda web de producción, fusión completa de rama editorial y publicación no autorizada. Consolidar en rama de trabajo derivada de la integración web, con referencias Git, informe de cambios, pruebas y aprobación; correcciones editoriales en rama del libro. La plataforma es Astro + Starlight; el mecanismo técnico de sincronización editorial se decide tras auditar la PoC, no se presupone.
 
 1. Identificar capítulos nuevos o actualizados en la rama editorial.
 2. Comprobar su estado de aprobación.
@@ -316,3 +316,8 @@ RA04–RA06 sustituyen macOS y Landlock. Aplicar J01–J04, C01–C08, V01–V08
 | Consolidación | Source Inventory y Development Progress; cierre histórico 10/10 |
 
  Procedimiento y validación mediante diez controles: (1) árboles de las cuatro ramas sin truncamiento, (2) maestros e históricos web, (3) componentes Astro, (4) libro y PoC, (5) matriz vigente mediante puntero canónico de main, (6) familias experimentales, (7) código Playground, (8) Full Chain Python/web, contratos y pruebas, (9) estado de Value Explorer sin código implementado, (10) gobernanza y carencias legales. Registrar ramas, commits, rutas y limitaciones en Source Inventory; aceptar cierre estructural cuando los diez controles estén resueltos, incluso si se identifican carencias que se trasladan a paquetes posteriores. Resultado histórico 10/10; cerrado. Licencias y contribución pendientes de definición y aprobación antes de publicación, no bloquean desarrollo. No exigir localizar el caso clínico, excluido posteriormente.
+
+
+## Actualización de la base editorial de Learning — 2026-12-11
+
+Base editorial vigente (2026-12-11): Parte I completa de TRANSFORMATIONAL VALUE, capítulos 1–6 ES/EN, síntesis y reflexión (12 preguntas), 89 parejas de ilustraciones y 43 conceptos bilingües del glosario, con cierre editorial interno aprobado. Fuente canónica: strategy/transformational-value-learning, commit b3ee04d82a155049cd319d3228cb78df942509c7, 05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/TV_PART_I_INTEGRATED_EDITORIAL_REVIEW_v0.1.md. PT2.4 y SP2-IE.1–IE.5 deben contemplar esta base completa, con verificación individual de fuentes y fidelidad; no implica integración web realizada, aprobación de exploradores, publicación ni ampliación de paquetes. Las 17 obligaciones de transferencia a Parte II permanecen abiertas. La PoC histórica de cuatro capítulos sigue siendo referencia técnica, no límite editorial.
