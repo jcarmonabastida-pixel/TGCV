@@ -35,3 +35,8 @@ Los quince informes de axe registran cero violaciones confirmadas, pero un resul
 La aceptación final de PT0 y la autorización del diagnóstico inicial de F1 son decisiones separadas. Tampoco se autoriza de forma tácita implementación, escritura en `main`, nuevos despachos, API de pago ni publicación. Después de la aceptación podrán prepararse los paquetes de F1, F3 y F4 etapa 1 conforme a la planificación concurrente y a sus autorizaciones.
 
 El [informe independiente](PT0-TRANS-05-INDEPENDENT-REVIEW.md) conserva el estado anterior al depósito y el [acta de custodia](PT0-TRANS-05-CUSTODY-RECEIPT.md) acredita su resolución posterior. La petición de decisión pendiente a Dirección comprende aceptar PT0 y resolver explícitamente el tratamiento de la advertencia ARIA.
+
+
+### Reconciliación posterior · 2026-12-11
+
+PT0-TRANS-06 cerrado con reservas operativas conforme al [acta de Dirección](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/decisions/PT0-TRANS-06_ACTA_DE_CIERRE.md); PT0-TRANS-07 cerrado conforme a su acta en `06_WEB/development/work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md`. Las condiciones históricas de cierre de ambos paquetes han sido satisfechas a efectos de recepción. Reservas de planificación: actualizar D01–D06 en versión operativa derivada, descontar esfuerzo completado y calibrar capacidades, festivos y esperas antes de fijar fechas. La observación ARIA se traslada obligatoriamente a PT1.1 por decisión ya aprobada. PT0 sigue abierto hasta aceptación global expresa; no se autoriza implementación ni nuevos despachos.
