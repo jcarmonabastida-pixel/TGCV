@@ -15,7 +15,11 @@ La arquitectura elegida es **Cloud-first con realimentación humana**: Codex Clo
 | Suite E2E/a11y de la web | Cobertura y archivos actuales por contrastar |
 | Modelo de realimentación humana | Aprobado; verificar el procedimiento práctico de informes |
 | Circuito de corrección automática | Congelado; R03 abierta y C01–C04 en STOP |
-| F1 | No autorizada ni iniciada |
+| F1 · Web principal | No autorizada ni iniciada |
+| F3 · Evidencias | Línea concurrente prevista; no iniciada por esta decisión |
+| F4 · Etapa 1 | Playground y demostrador: prioridad concurrente prevista |
+| F2 · Contenidos | Inicio sujeto a infraestructura Starlight disponible |
+| F4 · Etapa 2 | Exploradores: espera integración aceptada de Parte I |
 
 Las evidencias históricas del runner contabilizaron 330 pruebas funcionales y 51 de accesibilidad aprobadas, cero fallos y 42 exclusiones justificadas. Ese resultado no permite declarar aceptadas las páginas que todavía no se han desarrollado.
 

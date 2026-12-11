@@ -4,6 +4,10 @@ El libro TRANSFORMATIONAL VALUE define el contenido y los objetivos didácticos.
 
 La base editorial del libro comprende la Parte I completa, capítulos 1–6, en español e inglés. El código de los exploradores no está implementado ni acreditado. Identificar un recurso o disponer de un prototipo descrito no significa que esté aprobado, ejecutado o publicado.
 
+## Condición de inicio
+
+Los exploradores constituyen la segunda etapa de F4. Su implementación requiere la integración aceptada de la Parte I completa ES/EN en Starlight (F2), además de las especificaciones y autorizaciones propias. No depende del cierre del Playground ni del demostrador.
+
 ## Arquitectura conceptual y catálogo
 
 Learning (Aprende) integra el libro autónomo TRANSFORMATIONAL VALUE y materiales complementarios. Los exploradores permiten experimentar con escenarios hipotéticos controlados, respuesta inmediata, interpretación y límites explícitos; no repiten figuras ni sustituyen el libro o el demostrador científico. Otros materiales (ejercicios, guías, talleres, cursos) son posibilidades futuras, no compromisos de desarrollo ni cambios de navegación.

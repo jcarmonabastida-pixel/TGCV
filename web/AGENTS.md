@@ -2,6 +2,10 @@
 
 These instructions extend the repository-level `AGENTS.md`. The current authorized work package and the canonical web documentation determine each task's scope; this file does not grant permission to execute a package or publish a change.
 
+## Concurrent planning
+
+Follow the Master Plan's dependency-driven schedule: after F0 acceptance and package-specific authorization, F1, F3 and F4 stage 1 (Playground and Integrated Demonstrator) may proceed concurrently. F4 stage 2 (Learning explorers) requires accepted Part I integration in Starlight. Coordinate shared interfaces and branch changes; verify integrated regressions before F5. Planning does not grant execution or publication permission.
+
 ## Platform and operating model
 
 Build **one Astro application** in `web/`, with Starlight for detailed content. Reuse shared components, styles, identity, routes, and language handling across SP1–SP4. Do not introduce a second production website or install a full replacement template over the existing Home.

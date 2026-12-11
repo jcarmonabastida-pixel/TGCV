@@ -115,10 +115,19 @@ El circuito de corrección autónoma es un activo experimental **congelado**. No
 | F1 · SP1 | Home bilingüe y páginas principales | F0 y autorización del paquete |
 | F2 · SP2 | Starlight, libro, guías y sincronización editorial | Infraestructura y contenidos aprobados |
 | F3 · SP3 | Evidencias y expedientes públicos seleccionables | Matriz vigente y permisos |
-| F4 · SP4 | Playground, demostrador y exploradores | Fuentes, diseños y contratos funcionales aceptados |
+| F4 · SP4, etapa 1 | Playground y Demostrador Integrado | F0 aceptada; fuentes y paquetes autorizados |
+| F4 · SP4, etapa 2 | Exploradores conceptuales | Parte I integrada y aceptada en Starlight; paquete autorizado |
 | F5 · Integración | Candidata verificada para eventual publicación | Subproyectos aceptados |
 
-La secuencia no es necesariamente estrictamente lineal: las auditorías de activos de SP3 y SP4 pueden realizarse cuando estén autorizadas, aunque la integración funcional dependa de la infraestructura común. La guía del demostrador depende del demostrador aceptado; los exploradores didácticos no exigen terminar antes ese demostrador si tienen resueltas sus propias dependencias.
+La planificación es concurrente: las fases identifican ámbitos de trabajo y aceptación, no intervalos consecutivos. Tras aceptar F0 y autorizar cada paquete, F1, F3 y la primera etapa de F4 pueden avanzar en paralelo. F2 comienza cuando dispone de la infraestructura Starlight necesaria, sin esperar al cierre de F1.
+
+F4 se organiza en dos etapas. La primera prioriza Playground TGCV y Demostrador Integrado TGCV desde el comienzo, con auditoría, diseño, lógica y pruebas independientes de la interfaz. Su integración utiliza los componentes comunes conforme estén disponibles. La segunda incorpora los exploradores conceptuales después de aceptar la integración de la Parte I (capítulos 1–6 ES/EN) en Starlight, sin esperar al cierre de la primera etapa.
+
+La estructura de Home puede aceptarse por su alcance sin presentar el Playground pendiente como funcional; su integración y aceptación funcional se completan después. PT2.7 puede preparar la guía del demostrador, pero su cierre depende del demostrador aceptado. F5 converge cuando todos los entregables exigidos están integrados y aceptados.
+
+![Dependencias de desarrollo](figures/dependencias-desarrollo.svg)
+
+Los diagramas expresan orden relativo y dependencias, no fechas ni duraciones comprometidas.
 
 La planificación mantiene **41 paquetes originales y cinco paquetes de integración editorial**, un total de 46 identificadores de primer nivel. El [catálogo de paquetes](TGCV_WEB_WORK_PACKAGES.md) desarrolla alcance y puertas de aceptación; los subdesgloses internos no modifican por sí mismos ese total.
 

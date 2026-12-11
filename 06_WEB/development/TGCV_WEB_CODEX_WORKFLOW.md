@@ -43,6 +43,8 @@ Las correcciones dentro del alcance autorizado pueden realizarse en Codex. Cambi
 
 ## 4. Desarrollo y pruebas
 
+Los paquetes autorizados pueden avanzar concurrentemente conforme al Plan Maestro. Cada línea fija rama, base, responsables de archivos y contratos compartidos; las modificaciones transversales se coordinan antes de integrar. Se revisan conflictos, compatibilidad y pruebas de regresión sobre el candidato integrado. F1, F3 y F4 etapa 1 no requieren esperar sus cierres mutuos; F4 etapa 2 espera la integración aceptada de la Parte I en Starlight. Cada autorización y aceptación conserva su alcance.
+
 Codex utiliza el proyecto `web/`, el lockfile existente y las versiones de referencia. Para paquetes de implementación, `npm run validate` comprueba tipos, lint, formato, unitarias y compilación. No incluye E2E ni accesibilidad.
 
 Cuando el paquete requiere pruebas de navegador, se prepara un candidato identificado por SHA y se comprueba el workflow y la suite disponibles. Solo después de la autorización aplicable se ejecutan las pruebas en Actions. El [contrato de navegadores](technical/TGCV_WEB_BROWSER_VALIDATION_CONTRACT.md) define motores, dimensiones, aislamiento y custodia.

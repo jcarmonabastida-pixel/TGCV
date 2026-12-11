@@ -29,6 +29,10 @@ Leer y aplicar `AGENTS.md` del repositorio y `web/AGENTS.md`, así como [Master 
 
 En cada punto indicar qué se ha comprobado directamente, qué procede de documentación y qué está pendiente.
 
+## Planificación concurrente
+
+Identificar dependencias y oportunidades de trabajo independiente para F1, F3 y F4 etapa 1 (Playground y demostrador), así como la infraestructura necesaria para F2. F4 etapa 2 (exploradores) espera la integración aceptada de Parte I en Starlight. Proponer paquetes delimitados sin iniciarlos.
+
 ## Entregable
 
 Redactar un informe breve y estructurado con: estado del repositorio, arquitectura y componentes reutilizables, fuentes y versiones, estado de los cuatro subproyectos, riesgos y carencias, pruebas disponibles y propuesta de primer paquete ejecutable. Incluir rutas, SHA y referencias contrastables, junto con un diagrama de dependencias si aclara la continuidad.

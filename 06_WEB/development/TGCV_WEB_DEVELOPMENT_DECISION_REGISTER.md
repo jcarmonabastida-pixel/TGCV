@@ -6,6 +6,7 @@ Este registro resume las decisiones que gobiernan actualmente la web. No sustitu
 
 | Ámbito | Decisión aplicada | Consecuencia |
 |---|---|---|
+| Planificación | DEC-WEB-PARALLEL-001 · Dirección, 2026-12-11 | F1, F3 y F4 etapa 1 concurrentes tras F0; exploradores tras integración de Parte I en Starlight; F5 converge |
 | Modelo de ingeniería | DEC-PT0-CLOUD-004 | Codex Cloud + GitHub Actions + revisión humana |
 | Corrección automática | DEC-PT0-CLOUD-004 | Circuito congelado y no bloqueante para F1; R03 abierta |
 | Git y continuidad | DEC-DEV-ADMIN-CONTINUITY-001 | Comprobaciones compensatorias ante visibilidad administrativa limitada |

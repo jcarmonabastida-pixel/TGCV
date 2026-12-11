@@ -35,6 +35,8 @@ Ninguna prueba no ejecutada cuenta como PASS. La automatización de accesibilida
 
 ## 3. Aceptación por subproyecto
 
+La aceptación de paquetes concurrentes es independiente y se limita a su alcance. Las interfaces compartidas se verifican al integrar; la aceptación de la estructura de Home no acredita el Playground. Los exploradores requieren la integración aceptada de Parte I en Starlight. La guía del demostrador se cierra tras su aceptación funcional. F5 exige convergencia de todos los entregables requeridos y regresión integrada.
+
 **SP1.** La navegación, Home y páginas principales conservan la identidad y el comportamiento aprobados. Las parejas ES/EN funcionan con componentes compartidos, cambio de idioma, rutas equivalentes, diseño responsive y accesibilidad. La Home ES no se modifica sin decisión de diseño. PT1.1 se acepta antes de comenzar la siguiente página.
 
 **SP2.** Starlight presenta el libro, fundamentos y guías con navegación, búsqueda, glosario, fórmulas y referencias utilizables. Los capítulos y figuras se integran desde una revisión editorial aprobada; se valida la equivalencia ES/EN y que ninguna transformación técnica modifica el contenido. La integración editorial es reproducible y mantiene una sola fuente canónica.

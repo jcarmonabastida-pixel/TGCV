@@ -1,5 +1,9 @@
 # TGCV — Repository agent instructions
 
+## Concurrent planning
+
+Follow the Master Plan's dependency-driven schedule: after F0 acceptance and package-specific authorization, F1, F3 and F4 stage 1 (Playground and Integrated Demonstrator) may proceed concurrently. F4 stage 2 (Learning explorers) requires accepted Part I integration in Starlight. Coordinate shared interfaces and branch changes; verify integrated regressions before F5. Planning does not grant execution or publication permission.
+
 ## Authority and scope
 
 GitHub is the authoritative versioned source for TGCV decisions, scientific governance, code, and approved documentation. Read the current work package, relevant canonical sources, and the instructions applicable to the target directory before editing anything.

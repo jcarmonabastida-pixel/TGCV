@@ -93,6 +93,10 @@ SP2 y SP3 comparten identificadores estables y fichas ES/EN. La distribución or
 
 ## 6. F4 · Experiencias interactivas (SP4)
 
+### Etapa 1 · Playground y Demostrador Integrado
+
+Los paquetes existentes de estas dos experiencias pueden comenzar en paralelo con F1 y F3 tras F0 y su autorización. No se renumeran paquetes.
+
 | Paquete | Alcance |
 |---|---|
 | PT4.1 | Auditoría del experimento de referencia |
@@ -118,7 +122,9 @@ SP2 y SP3 comparten identificadores estables y fichas ES/EN. La distribución or
 
 El Playground ofrece una introducción al cambio de posibilidades accesibles; el Demostrador Integrado reúne el motor Full Chain y el recorrido VALUE en una interfaz única. El Value Explorer no tiene implementación anterior, por lo que su funcionalidad deberá diseñarse dentro de ese demostrador.
 
-Los exploradores didácticos se vinculan al libro. El siguiente desglose es una propuesta de planificación y requiere aprobar las especificaciones y el diseño de cada experiencia.
+### Etapa 2 · Exploradores conceptuales
+
+La implementación comienza tras aceptar la integración de la Parte I completa en Starlight (F2), con diseño y paquete autorizados. Los exploradores didácticos se vinculan al libro. El siguiente desglose es una propuesta de planificación y requiere aprobar las especificaciones y el diseño de cada experiencia.
 
 | Desglose provisional | Resultado |
 |---|---|
@@ -137,21 +143,17 @@ Las pruebas, dependencias y reglas de sincronización están descritas en el [co
 
 F5 verifica el conjunto de la candidata: recorridos, correspondencia ES/EN, rendimiento, SEO, accesibilidad, coherencia científica y editorial, seguridad, enlaces y manifiesto de distribución. Su aceptación no autoriza publicar.
 
-## 8. Dependencias que gobiernan la secuencia
+## 8. Planificación concurrente y dependencias
 
-```mermaid
-flowchart TD
- F0[F0 Preparación aceptada] --> F1[F1 Web principal]
- F1 --> F2[F2 Starlight y libro]
- F1 --> F3[F3 Evidencias]
- F2 --> F4[F4 Experiencias interactivas]
- F3 --> F5[F5 Validación integrada]
- F4 --> F5
- F2 --> F5
- F1 --> F5
-```
+La planificación es concurrente: las fases identifican ámbitos de trabajo y aceptación, no intervalos consecutivos. Tras aceptar F0 y autorizar cada paquete, F1, F3 y la primera etapa de F4 pueden avanzar en paralelo. F2 comienza cuando dispone de la infraestructura Starlight necesaria, sin esperar al cierre de F1.
 
-Las auditorías y diseños pueden adelantarse cuando el paquete lo autorice. La integración depende de contar con componentes, fuentes y contratos adecuados. PT2.7 se cierra después del demostrador, y la publicación espera también los destinos y permisos institucionales.
+F4 se organiza en dos etapas. La primera prioriza Playground TGCV y Demostrador Integrado TGCV desde el comienzo, con auditoría, diseño, lógica y pruebas independientes de la interfaz. Su integración utiliza los componentes comunes conforme estén disponibles. La segunda incorpora los exploradores conceptuales después de aceptar la integración de la Parte I (capítulos 1–6 ES/EN) en Starlight, sin esperar al cierre de la primera etapa.
+
+La estructura de Home puede aceptarse por su alcance sin presentar el Playground pendiente como funcional; su integración y aceptación funcional se completan después. PT2.7 puede preparar la guía del demostrador, pero su cierre depende del demostrador aceptado. F5 converge cuando todos los entregables exigidos están integrados y aceptados.
+
+![Dependencias de desarrollo](figures/dependencias-desarrollo.svg)
+
+Los diagramas expresan orden relativo y dependencias, no fechas ni duraciones comprometidas.
 
 ## 9. Contrato de cada paquete
 
