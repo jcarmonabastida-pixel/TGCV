@@ -1,5 +1,10 @@
 # TGCV — Seguimiento de desarrollo
 
+## 2026-12-11 · Recepción PT0-CLOUD-NATIVE-POC-001 (no equivale a aprobación de Dirección)
+
+**Evidencia comunicada y recepción documental:** [informe P01–P07](work-packages/PT0/PT0-CLOUD-NATIVE-POC-001-RESULT.md), recuperado como declaración del ejecutor; logs temporales no depositados ni revisados independientemente. Codex Cloud: validaciones técnicas PASS, 8/8 unitarias; 0/3 motores Playwright con navegación efectiva y sandbox exigido. Chrome gestionado: fixture funcional/responsive/axe 6/6 PASS, sin integración CDP/Playwright acreditada y sin suite TGCV E2E ejecutada. Arquitectura A **no acreditada**; arquitectura B (Codex Cloud + GitHub Actions navegador + realimentación humana) **recomendada, pendiente de decisión expresa de Dirección**. La automatización avanzada PT0-C/R03 queda no bloqueante si se acepta B, pero R03 abierta y C01–C04 operativos en STOP. 7/11 despachos consumidos, cuatro reservados, ninguno nuevo; API 0 USD. Antes de F1 comprobar workflow navegador, disparadores, suite/a11y, procedimiento de informes y aprobación de puerta. No alterar main ni ejecutar Actions por recepción documental.
+
+
 
 **Actualización administrativa vigente (2026-12-11).** [Recepción y dictamen](work-packages/PT0/PT0-C-ADMINISTRATIVE-EVIDENCE-001.md): ruleset activo con cuatro reglas y excepción administrador, rama todavía inexistente; entorno y cuenta de servicio acreditados visualmente; gpt-5.5 permitido; proyecto 0/10 USD con límite estricto. Permisos visibles de clave coherentes, inventario completo pendiente. C01–C04 STOP hasta protección efectiva, permisos efectivos, transporte productivo y conexión terminal J03/J04. 6/10 despachos consumidos, cuatro productores C reservados; W-001/002/003 ejecutados, J04 pendiente y ningún W adicional autorizado; Plus-first. Sin autorización de API real ni publicación operativa. PT0 abierto, F1 no iniciada.
 
