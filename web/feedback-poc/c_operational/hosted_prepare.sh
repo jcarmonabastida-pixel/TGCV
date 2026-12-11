@@ -31,9 +31,13 @@ test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = 1
 mkdir -m 700 "$stage" "$stage/cache" "$stage/home"
 toolchain=$(dirname "$(dirname "$(command -v node)")")
 lock=$(sha256sum package-lock.json | cut -d' ' -f1)
-# A fresh cache and HOME, explicit empty npm config paths, no registry credentials.
+# A fresh cache and HOME, with distinct private npm configs for each layer.
+: > "$stage/home/npm-user.npmrc"
+: > "$stage/home/npm-global.npmrc"
+chmod 600 "$stage/home/npm-user.npmrc" "$stage/home/npm-global.npmrc"
 env -i "PATH=$PATH" "HOME=$stage/home" CI=1 npm ci --ignore-scripts --no-audit --no-fund \
-  --userconfig /dev/null --globalconfig /dev/null --engine-strict --strict-peer-deps \
+  --userconfig "$stage/home/npm-user.npmrc" --globalconfig "$stage/home/npm-global.npmrc" \
+  --engine-strict --strict-peer-deps \
   --include=optional --cache "$stage/cache"
 test "$lock" = "$(sha256sum package-lock.json | cut -d' ' -f1)"
 tar -C "$stage/cache" -cf "$stage/npm-cache.tar" _cacache
