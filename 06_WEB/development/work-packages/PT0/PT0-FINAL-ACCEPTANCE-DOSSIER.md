@@ -1,6 +1,6 @@
 # PT0 — Expediente integrado de aceptación global
 
-**2026-12-11 · Dictamen: APTO con reservas controladas. Estado: pendiente de decisión expresa de Dirección.**
+**2026-12-11 · Dictamen: APTO con reservas controladas. Estado: CERRADO por decisión expresa de Dirección.**
 
 ## Evidencias y condiciones
 
@@ -22,5 +22,10 @@ Run 48833531571, intento 1, candidato 8f7ced8950c7d56b567f3ddc253e2acece273ddc: 
 
 ## Puerta de Dirección
 
-Se propone aceptar y cerrar PT0 con las reservas anteriores. No se autoriza por ello implementación, main, nuevos workflows, API de pago ni publicación. Tras aceptación, preparar y autorizar separadamente F1, F3 y F4 etapa 1, con dependencias F2 y F4 etapa 2 según Plan Maestro. Mantener GitHub como fuente de verdad. No repetir pruebas ni backup para esta puerta sin nueva incidencia.
+Dirección acepta y cierra PT0 y F0 con las reservas anteriores. No se autoriza por ello implementación, main, nuevos workflows, API de pago ni publicación. Tras aceptación, preparar y autorizar separadamente F1, F3 y F4 etapa 1, con dependencias F2 y F4 etapa 2 según Plan Maestro. Mantener GitHub como fuente de verdad. No repetir pruebas ni backup para esta puerta sin nueva incidencia.
 
+
+
+### Aceptación global · 2026-12-11
+
+PT0 y F0: CERRADOS por Dirección con reservas controladas. [Acta de cierre global](PT0-FINAL-CLOSURE.md). No se autoriza todavía la implementación ni nuevos despachos.
