@@ -34,7 +34,7 @@ La continuidad debe seguir el [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md
 
 ## 4. Control de seguridad y consumo
 
-La última situación comunicada registraba 7 de 11 despachos previstos consumidos y cuatro reservados al circuito congelado, sin consumo de API real. Las cifras son un antecedente de control, no una reserva que habilite nuevos lanzamientos. Cualquier ejecución requiere nuevo contraste de permisos, alcance y coste.
+El control anterior registraba siete de once despachos consumidos. La ejecución manual y autorizada 48833531571 añadió uno, de modo que el cómputo reconciliado de los hitos conocidos es **ocho de once**. Este recuento no acredita ni autoriza nuevos lanzamientos; no se ha comunicado consumo de API de pago asociado a la validación. Cada ejecución adicional requerirá comprobaciones y autorización propias.
 
 No se ejecutan C01–C04, no se altera `main` y no se autoriza publicación por la consolidación documental.
 
