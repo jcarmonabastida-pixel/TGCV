@@ -13,11 +13,17 @@ La línea base define las herramientas, configuración reproducible y capacidade
 | Desarrollo Astro y Starlight | Codex Cloud | Proyecto existente; instalación y validate parcialmente aceptados |
 | Pruebas unitarias y compilación | Codex Cloud | Ejecuciones previas satisfactorias |
 | Pruebas funcionales y accesibilidad | GitHub Actions | Tres motores acreditados |
-| Corrección auxiliar automática | GitHub Actions / Codex CLI | Aislamiento sintético acreditado; H.4 cerrado APTO; B y C pendientes |
+| Corrección auxiliar automática | GitHub Actions / Codex CLI | Aislamiento y recorridos sintéticos hospedados acreditados; B.3 abierto; C condicionada, no ejecutada |
 | Preview privada | Cloud | Pendiente de acreditar |
 | Custodia e intercambio | TGCV / TGCV-Evidence / TGCV-Exchange | Autoridad canónica / custodia permanente / intercambio temporal privado |
 
 El entorno local es respaldo excepcional autorizado, no requisito de desarrollo. PT0 permanece abierto; F1 y publicación requieren autorización expresa. La acreditación del entorno no equivale a aceptación de producto ni certificación WCAG.
+
+Plus es la modalidad preferente de realimentación; Codex CLI en Actions con API de pago es auxiliar selectiva, acreditada y expresamente autorizada por paquete/caso. Páginas estáticas y detalle Starlight sin dependencia de API de pago; demás activos Plus por defecto. Playground y demostrador integrado son prioridades de eventual inversión, no autorización de gasto. No escalado automático a pago por fallo o cuota agotada. Retorno automático a Cloud no acreditado; distinguir intervención humana. No credenciales personales Plus en CI.
+
+B: recorridos hospedados 48603795806 y 48607741068 acreditados; B.3 abierto, B12 y CF03/B10 pendientes de aceptación. C: preparación autorizada, ejecución STOP hasta aceptación B12, evidencia hospedada CF03/B10, resolución expresa de cancelación externa y preflight de seguridad. Integración local/artefacto; escritura remota automática no autorizada. Mandato PT0-CLOSURE-INTEGRATED-01: cinco despachos máximos, 30 min, un intento y una invocación correctora por caso, cero reintentos del circuito, presupuesto objetivo 10 USD; no gasto posterior ni F1.
+
+Configuración API reportada, no verificada independientemente: proyecto TGCV-Web, cuenta tgcv-web-codex, entorno tgcv-codex-feedback limitado a web/pt0-codex-real, secreto OPENAI_API_KEY. Solo J02; preflight acredita protección de rama, credencial y red, compatibilidad CLI/modelo y permisos mínimos. No registrar valor secreto; límite económico no garantiza techo instantáneo.
 
 ## 2. Herramientas y versiones
 
