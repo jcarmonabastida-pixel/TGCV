@@ -1,14 +1,31 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.60  
-**Date:** 2026-12-06  
+**Version:** 3.61<br>
+**Date:** 2026-12-12<br>
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v8.6); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.5)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
 ---
+
+## Identidad vigente · DEC-WEB-ID-002 · v3.61 · 2026-12-12
+
+Dirección aprueba el [monograma generativo L1 refinado](identity/TGCV-ID-002/v0.1/assets/monograma-color.svg) de TGCV-ID-002 v0.1. Sustituye al wordmark tipográfico continuo en la cabecera compartida de Astro y Starlight. Las menciones anteriores al wordmark y al bloque de marca en el Hero quedan como antecedentes. No repetir las siglas junto al símbolo.
+
+Las cuatro letras abiertas forman dos filas, TG en azul petróleo `#176B78` y CV en terracota `#9C542F`. Se congelan los cinco trazados del SVG maestro. Las versiones monocroma y negativa conservan la geometría. Usar negativo sobre fondo oscuro si falta contraste. No deformar, girar, añadir sombras ni cerrar discontinuidades.
+
+En escritorio y móvil, alinear el monograma, un separador vertical fino y el descriptor en IBM Plex Sans regular o media, centrado verticalmente en dos líneas.
+
+| Idioma | Primera línea | Segunda línea |
+|---|---|---|
+| ES | Transformaciones Generativas | y Construcción de Valor |
+| EN | Generative Transformations | and Value Construction |
+
+La [maqueta bilingüe](identity/TGCV-ID-002/v0.1/web/composicion.html) propone 64 px en escritorio y 48 px en móvil. El margen mínimo del 10 % del ancho, los tamaños y la composición inglesa requieren validación en contexto. La aprobación gráfica no acredita implementación ni conformidad WCAG.
+
+El enlace a Inicio debe tener un nombre accesible localizado que identifique TGCV sin duplicar la lectura del descriptor. En móvil, redistribuir los controles de idioma y menú antes de comprometer la legibilidad. El Hero empieza por la pregunta y conserva titular bicolor, texto y CTA. Verificar foco, teclado y ausencia de desbordamiento en ES y EN.
 
 ## 1. Purpose and authority
 
@@ -107,9 +124,9 @@ The question, headline and supporting copy have distinct roles. Preserve the cur
 
 **Do not display the working tagline as a fourth, independent message in the Hero.** It may remain available as a wider identity line for other appropriate site elements, but it is not part of the Hero composition. This decision does not approve or require a new tagline placement elsewhere.
 
-Visual direction: use the approved TGCV identity lockup as the brand identifier in the Hero. It consists of the continuous **TGCV** wordmark, with **TG** in the TG petroleum blue and **CV** in the CV terracotta, followed by a fine vertical separator and the full programme name to its right, set on **two lines**: **«Transformaciones Generativas»** / **«y Construcción de Valor»**. Use **IBM Plex Sans**, matching the website's typographic family, with no gap between TG and CV; the two colour segments must read as one wordmark, not as separate labels. The descriptor uses a regular or medium weight, a smaller scale than the wordmark and a restrained graphite colour; align its two-line block vertically with the centre of the wordmark. The expanded programme name is part of this lockup and is not a fourth Hero message or a tagline. On mobile, centre the complete lockup and adapt its scale and spacing without making the descriptor excessively small; preserve the two-line descriptor and the overall side-by-side relationship where legibility permits, and only reflow the lockup as a whole if the available width requires it. Give the headline the strongest typographic emphasis; keep the question clearly legible but subordinate; constrain the supporting copy to a short readable measure; make the primary action immediately visible. Avoid adding another slogan, explanatory paragraph, decorative label or competing CTA to the first screen. Apply the equivalent two-line identity lockup on English pages, using **“Generative Transformations”** / **“and Value Construction”**.
+Visual direction (DEC-WEB-ID-002). Keep the L1 monogram and localized descriptor in the global header only. Start the Hero with the approved question. Give the headline the strongest typographic emphasis; keep the question clearly legible but subordinate; constrain the supporting copy to a short readable measure; make the primary action immediately visible. Avoid adding another slogan, explanatory paragraph, decorative label or competing CTA to the first screen. Apply the equivalent two-line identity lockup on English pages, using **“Generative Transformations”** / **“and Value Construction”**.
 
-**Two-colour brand relationship — desktop and mobile:** the TGCV wordmark is intended to use two distinct brand colours: one for **TG** and one for **CV**. The Hero headline carries that same two-part colour relationship by sentence: **“Abre nuevas posibilidades.”** uses the colour assigned to **TG**, and **“Construye valor.”** uses the colour assigned to **CV**. Apply the equivalent mapping in English: **“Unlock new possibilities.”** uses the **TG** colour and **“Build value.”** uses the **CV** colour. Keep both headline lines at the same typographic scale and weight; the colour distinction supplies the semantic pairing, not a hierarchy between the two statements. The exact hues, contrast values and broader colour applications remain OPEN for the later visual-identity/look-and-feel definition. This is a design direction only; it does not select a final palette, alter Home Copy v2.15 or imply implementation.
+**Two-colour brand relationship — desktop and mobile:** the L1 monogram uses two distinct brand colours: one for **TG** and one for **CV**. The Hero headline carries that same two-part colour relationship by sentence: **“Abre nuevas posibilidades.”** uses the colour assigned to **TG**, and **“Construye valor.”** uses the colour assigned to **CV**. Apply the equivalent mapping in English: **“Unlock new possibilities.”** uses the **TG** colour and **“Build value.”** uses the **CV** colour. Keep both headline lines at the same typographic scale and weight; the colour distinction supplies the semantic pairing, not a hierarchy between the two statements. Use #176B78 for TG and #9C542F for CV. Verify contrast in both themes.
 
 ### 5.2 Why TGCV?
 
@@ -703,7 +720,7 @@ Sincronización: Web Master Brief v5.5, Information Architecture v8.2 y Home Exp
 
 ## 27.24 Identidad única en cabecera y corrección responsive (2026-12-03)
 
-Decisión aprobada tras revisar la implementación inicial en escritorio y móvil. Sustituye las instrucciones anteriores de mantener la identidad completa en el Hero y priorizar únicamente el wordmark visible en la cabecera móvil. La cabecera global presenta en ambos formatos el wordmark continuo TGCV bicolor, separador vertical fino y nombre completo en dos líneas (ES/EN según idioma). En móvil se adapta la composición y, si el ancho lo requiere, se redistribuyen los controles de idioma y menú sin sacrificar la legibilidad del nombre. El Hero elimina íntegramente su bloque de identidad en ambos formatos y comienza directamente con la pregunta aprobada; conserva titular, descripción, CTA y alineaciones. El footer mantiene su composición. En móvil, el desplegable de Aprende muestra sus tres opciones debajo de la entrada principal, con sangría discreta, no lateralmente; se mantiene el comportamiento de escritorio y la accesibilidad. Los ajustes generales de espaciado se revisarán después de estas correcciones. No modifica rutas, copy ni requisitos de publicación.
+Decisión aprobada tras revisar la implementación inicial en escritorio y móvil. Sustituye las instrucciones anteriores de mantener la identidad completa en el Hero y priorizar únicamente el wordmark visible en la cabecera móvil. La cabecera global presenta en ambos formatos el monograma L1 refinado (DEC-WEB-ID-002), separador vertical fino y nombre completo en dos líneas (ES/EN según idioma). En móvil se adapta la composición y, si el ancho lo requiere, se redistribuyen los controles de idioma y menú sin sacrificar la legibilidad del nombre. El Hero elimina íntegramente su bloque de identidad en ambos formatos y comienza directamente con la pregunta aprobada; conserva titular, descripción, CTA y alineaciones. El footer mantiene su composición. En móvil, el desplegable de Aprende muestra sus tres opciones debajo de la entrada principal, con sangría discreta, no lateralmente; se mantiene el comportamiento de escritorio y la accesibilidad. Los ajustes generales de espaciado se revisarán después de estas correcciones. No modifica rutas, copy ni requisitos de publicación.
 
 Sincronización: Web Master Brief v5.6, Information Architecture v8.3 y Home Experience v3.40.
 

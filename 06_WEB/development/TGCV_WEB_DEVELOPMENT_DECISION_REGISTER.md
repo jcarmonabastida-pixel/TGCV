@@ -57,6 +57,20 @@ La investigación científica, los manuscritos aprobados y los experimentos cerr
 
 Dirección aprueba el 11 de diciembre de 2026 incorporar PT0-TRANS-06 y PT0-TRANS-07: evaluar Work como coordinación integrada con Codex, preparar WBS y cronograma exportable, y conservar una línea base Git completa con restauración verificada. El alcance se establece en §§7.1 y 8.1 del Plan Maestro. La adopción con relevo humano se aprobó posteriormente mediante D01–D06; la custodia del backup requiere destino autorizado. No se autoriza todavía F1 ni se declara cerrado PT0.
 
+
+## 3.2. DEC-WEB-ID-002 · Identidad corporativa · 2026-12-12
+
+Dirección aprueba [L1 refinado](../identity/TGCV-ID-002/v0.1/assets/monograma-color.svg) y sustituye el wordmark continuo por el monograma TG/CV con descriptor ES/EN según el [Master Brief v5.26](../TGCV_WEB_MASTER_BRIEF_v0.1.md). El [ZIP original](../identity/TGCV-ID-002/v0.1/TGCV-identidad-corporativa-v0.1.zip) conserva el estado de candidato de origen. Esta decisión establece la aprobación gráfica y documental. No amplía DEC-WEB-ACC-001.
+
+El [informe WIPO de 180 resultados](../identity/TGCV-ID-002/v0.1/evidencias/export_2026-12-12.pdf) identifica dos marcas denominativas registradas con posible solapamiento en investigación, software, formación y consultoría.
+
+| Marca | Registro | Clases comunes a ambas fichas |
+|---|---|---|
+| [IGCV](../identity/TGCV-ID-002/v0.1/evidencias/GBD-DE500002016104393_20261212.pdf) | Alemania 302016104393 | 35, 40, 41, 42 |
+| [TGGV](../identity/TGCV-ID-002/v0.1/evidencias/GBD-FR502014004131611_20261212.pdf) | Francia 4131611 | 35, 40, 41, 42 |
+
+Revisión jurídica prioritaria antes de registrar o explotar comercialmente la marca. Contrastar productos, servicios y territorios en OEPM, EUIPO y registros nacionales. La ausencia comunicada de coincidencia exacta TGCV no acredita disponibilidad ni permite estimar el riesgo de conflicto.
+
 ## 4. Estado de aplicación
 
 La validación técnica de PT0 es PASS en el candidato `8f7ced8950c7d56b567f3ddc253e2acece273ddc` y la custodia permanente de los dos originales de Actions también es PASS, con commit remoto exacto en TGCV-Evidence. El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) consolida los resultados. **La aceptación formal de PT0 y F0 ha sido aprobada por Dirección**; PT0-TRANS-06 y PT0-TRANS-07 están cerrados. Dirección aprobó el tratamiento de la observación axe `incomplete / serious` como corrección obligatoria de PT1.1.

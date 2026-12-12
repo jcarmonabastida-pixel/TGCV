@@ -282,6 +282,11 @@ El cierre de un paquete, la aceptación de un subproyecto, la aceptación de la 
 
 ## 10. Situación actual y próximos pasos
 
+### DEC-WEB-ID-002 · Identidad corporativa · 2026-12-12
+
+SP1 adopta [L1 refinado](../identity/TGCV-ID-002/v0.1/assets/monograma-color.svg) en sustitución del wordmark como referencia para la cabecera común y los iconos. Mantener la identidad única y los descriptores de [Home ES/EN](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md). Planificar PT1.1-COR-001 como corrección sujeta a autorización separada, sin alterar los 46 paquetes ni la aceptación del candidato PT1.1. Revalidar la compatibilidad antes del cierre de F1. Mantener abierta la revisión jurídica de IGCV y TGGV antes de registro o explotación comercial.
+
+
 La preparación técnica ha superado su validación integrada. El [run 48833531571](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48833531571/attempts/1) confirmó la identidad del candidato y concluyó con 330 E2E y 51 pruebas de accesibilidad aprobadas, cero fallos y 42 exclusiones previstas en tres motores y tres tamaños de pantalla. Los informes originales y las nueve capturas fueron examinados. La [custodia privada de los originales](work-packages/PT0/PT0-TRANS-05-CUSTODY-RECEIPT.md) está acreditada mediante hashes y referencias Git verificadas.
 
 La revisión detectó una advertencia axe `incomplete / serious` relativa a la semántica del selector de idioma. Es una evaluación pendiente, no una infracción confirmada, y requiere tratamiento explícito. Dirección ha aprobado incluir su corrección como requisito obligatorio de PT1.1, sin reabrir el runner ni el circuito autónomo. El [expediente de aceptación](work-packages/PT0/PT0-TRANS-05-ACCEPTANCE-DOSSIER.md) documenta el estado de cada condición de PT0.

@@ -1,7 +1,7 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.25  
-**Fecha:** 2026-12-06  
+**Versión:** 5.26<br>
+**Fecha:** 2026-12-12<br>
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
 **Base de referencia:** GitHub `main`, estado consultado el 23-11-2026  
@@ -12,6 +12,24 @@
 ---
 
 > **Current editorial authority (2026-11-24):** the approved decision-lock section at the end of this document is authoritative for the first public web release. It supersedes any earlier working text that conflicts with the approved audience, identity architecture, Home narrative, software-migration illustration, first-release navigation, Spanish/English requirement or non-blocking Efecto Ajá status. Earlier material is retained as design history until the next full editorial rewrite; it must not be treated as current instruction where it conflicts with the decision lock.
+> DEC-WEB-ID-002 supersedes earlier visual identity rules for the mark and header. The remaining editorial decisions stand.
+
+## Identidad vigente · DEC-WEB-ID-002 · v5.26 · 2026-12-12
+
+Dirección aprueba el [monograma generativo L1 refinado](identity/TGCV-ID-002/v0.1/assets/monograma-color.svg) de TGCV-ID-002 v0.1. Sustituye al wordmark tipográfico continuo en la cabecera compartida de Astro y Starlight. Las menciones anteriores al wordmark y al bloque de marca en el Hero quedan como antecedentes. No repetir las siglas junto al símbolo.
+
+Las cuatro letras abiertas forman dos filas, TG en azul petróleo `#176B78` y CV en terracota `#9C542F`. Se congelan los cinco trazados del SVG maestro. Las versiones monocroma y negativa conservan la geometría. Usar negativo sobre fondo oscuro si falta contraste. No deformar, girar, añadir sombras ni cerrar discontinuidades.
+
+En escritorio y móvil, alinear el monograma, un separador vertical fino y el descriptor en IBM Plex Sans regular o media, centrado verticalmente en dos líneas.
+
+| Idioma | Primera línea | Segunda línea |
+|---|---|---|
+| ES | Transformaciones Generativas | y Construcción de Valor |
+| EN | Generative Transformations | and Value Construction |
+
+La [maqueta bilingüe](identity/TGCV-ID-002/v0.1/web/composicion.html) propone 64 px en escritorio y 48 px en móvil. El margen mínimo del 10 % del ancho, los tamaños y la composición inglesa requieren validación en contexto. La aprobación gráfica no acredita implementación ni conformidad WCAG.
+
+El concepto es ampliar las posibilidades de construir valor. Q6.2 queda en reserva. Se descartan S2.2 por semejanza visual y L1.2 y L1.3. La aplicación en Home se rige por [Home Experience v3.61](TGCV_WEB_HOME_EXPERIENCE_v0.1.md). La revisión jurídica de IGCV y TGGV sigue abierta según el [registro de decisiones](development/TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md).
 
 ## 0. Síntesis ejecutiva
 
@@ -1765,7 +1783,7 @@ Sincronización: Web Master Brief v5.5, Information Architecture v8.2 y Home Exp
 
 ## 27.30 Identidad única en cabecera y corrección responsive (2026-12-03)
 
-Decisión aprobada tras revisar la implementación inicial en escritorio y móvil. Sustituye las instrucciones anteriores de mantener la identidad completa en el Hero y priorizar únicamente el wordmark visible en la cabecera móvil. La cabecera global presenta en ambos formatos el wordmark continuo TGCV bicolor, separador vertical fino y nombre completo en dos líneas (ES/EN según idioma). En móvil se adapta la composición y, si el ancho lo requiere, se redistribuyen los controles de idioma y menú sin sacrificar la legibilidad del nombre. El Hero elimina íntegramente su bloque de identidad en ambos formatos y comienza directamente con la pregunta aprobada; conserva titular, descripción, CTA y alineaciones. El footer mantiene su composición. En móvil, el desplegable de Aprende muestra sus tres opciones debajo de la entrada principal, con sangría discreta, no lateralmente; se mantiene el comportamiento de escritorio y la accesibilidad. Los ajustes generales de espaciado se revisarán después de estas correcciones. No modifica rutas, copy ni requisitos de publicación.
+Decisión aprobada tras revisar la implementación inicial en escritorio y móvil. Sustituye las instrucciones anteriores de mantener la identidad completa en el Hero y priorizar únicamente el wordmark visible en la cabecera móvil. La cabecera global presenta en ambos formatos el monograma L1 refinado (DEC-WEB-ID-002), separador vertical fino y nombre completo en dos líneas (ES/EN según idioma). En móvil se adapta la composición y, si el ancho lo requiere, se redistribuyen los controles de idioma y menú sin sacrificar la legibilidad del nombre. El Hero elimina íntegramente su bloque de identidad en ambos formatos y comienza directamente con la pregunta aprobada; conserva titular, descripción, CTA y alineaciones. El footer mantiene su composición. En móvil, el desplegable de Aprende muestra sus tres opciones debajo de la entrada principal, con sangría discreta, no lateralmente; se mantiene el comportamiento de escritorio y la accesibilidad. Los ajustes generales de espaciado se revisarán después de estas correcciones. No modifica rutas, copy ni requisitos de publicación.
 
 Sincronización: Web Master Brief v5.6, Information Architecture v8.3 y Home Experience v3.40.
 
