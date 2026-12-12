@@ -109,3 +109,7 @@ Dirección aprueba DEC-WEB-ACC-001: aceptación definitiva del candidato PT1.1, 
 ### DEC-WEB-PT3.1-001 · 2026-12-12
 
 PT3.1 integrado y cerrado con reservas por [DEC-WEB-PT3.1-001](work-packages/EXEC-002/DEC-WEB-PT3.1-001.md). EV-01 v0.1 queda consolidado como inventario documental inicial. PT3.2 pendiente de autorización. Dirección acepta RS04 y RS05 con reservas. No se acredita revisión científica exhaustiva.
+
+### DEC-WEB-EXEC-PT3.2-001 · 2026-12-12
+
+Dirección autoriza únicamente el intento 1 de [PT3.2 v0.1](work-packages/EXEC-002/PT3.2.md), SHA-256 `a5fd9f67a0872d80fe1c57dcf8b0c3ba367c75b14a7d2b1dd4c0376a5a58e588`, en Codex Cloud sobre `5710f6577f8979a5c7c600268dc10e1ea7db6b6c`, rama local web/pt3-2-auditoria-expedientes. EV-01 v0.1 permanece intacto. Solo lectura documental, pruebas locales y los tres derivados indicados hasta retorno o bloqueo. Única escritura remota permitida, registro administrativo previo. Sin verificación material, cambios en main, Core, matriz o web, Actions, TinyFish, gasto API, corrector, transferencia del candidato, integración, publicación ni sucesores.
