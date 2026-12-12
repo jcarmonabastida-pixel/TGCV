@@ -234,6 +234,44 @@ Codex realizará una clonación mirror sin modificar el origen, contrastará las
 
 El destino permanente, acceso, retención y transferencia del backup se fijarán antes del depósito; no se publicará el archivo ni se asumirá permiso para copiar repositorios privados. LB0 se identificará mediante manifiesto, fecha, referencias exactas y resultado de restauración. El cierre exige custodia verificable y recuperabilidad, no solo creación de un ZIP. No se modificarán ramas de origen, main ni configuraciones administrativas, ni se despacharán workflows para esta actuación.
 
+### 8.2. Cuadro de mando de Dirección
+
+El cuadro permite consultar qué se ha decidido para cada paquete, qué queda pendiente y qué revisión respalda los indicadores. GitHub conserva las decisiones. Dirección autoriza y acepta, Codex prepara los cambios autorizados y Work apoya el seguimiento. El visor es de solo lectura.
+
+**Estado del diseño.** El [registro TRACK-001](tracking/README.md) está depositado y pendiente de aceptación integrada. [DEC-WEB-TRACK-002](work-packages/TRACK-002/DEC-WEB-TRACK-002.md) autoriza implementar y validar el visor en local. Las flechas continuas describen el registro existente y las discontinuas, el circuito previsto para TRACK-002.
+
+```mermaid
+flowchart TD
+    A["Actas y decisiones de Dirección en GitHub"] -->|Lote por paquete y SHA de respaldo| B["track.py · validar y aplicar"]
+    B --> H["WP-HISTORY.csv · historial acumulativo"]
+    H -->|Reconstruir el estado por paquete| C["WP-STATUS.csv · 46 paquetes"]
+    H --> X["Excel TRACK-001 · indicadores e histórico"]
+    H -.-> J["TRACK-VIEW.json · datos filtrados y huellas"]
+    C -.-> J
+    X -.-> J
+    G["API de GitHub · revisión de la ruta en la rama del plan"] -.->|SHA exacto| V["Visor TRACK-002 · solo lectura"]
+    J -.->|Validar antes de mostrar| V
+    X -.->|Descarga del mismo SHA con huella verificada| V
+    V -.-> D["Dirección · consulta y revisión"]
+    D -.->|Nueva decisión documentada| A
+```
+
+#### Cómo se actualiza el registro
+
+1. **Acreditar el cambio.** Contrastar cada transición con el acta y el commit citado. Preparar un lote ordenado por paquete con el estado anterior, la situación resultante, las reservas y la siguiente actuación. Corregir mediante entradas nuevas y conservar el histórico anterior.
+2. **Comprobar el corte.** Ejecutar `track.py check`, aplicar el lote con `track.py apply` y repetir la comprobación. Revisar las diferencias del [histórico](tracking/WP-HISTORY.csv) y del [estado vigente](tracking/WP-STATUS.csv). TRACK-002 añade al diseño la comprobación de cambios sin transición de estado, como una integración, y la validación del JSON frente a los CSV y el libro.
+3. **Consolidar con autorización.** Guardar juntos el histórico y sus derivados en una misma revisión de `strategy/tgcv-web-master`. Si se interrumpe la escritura local, recuperar la última revisión coherente y repetir el lote sin truncar el histórico. Si la rama avanza, volver a validar el lote sobre el nuevo corte. Verificar el SHA remoto y las huellas tras la escritura. El primer cambio remoto real de TRACK-001 sigue pendiente de autorización.
+
+#### Cómo se consulta el visor previsto
+
+El [diseño de TRACK-002](work-packages/TRACK-002/Encargo-Codex.md) separa el visor estático de los datos. Así se podrá actualizar el seguimiento sin volver a desplegar la aplicación. Las vistas **Dashboard**, **Seguimiento WP** e **Histórico** permitirán pasar de nueve indicadores y dos gráficos (aceptación por fase y distribución por estado) al detalle de cada decisión. El porcentaje de aceptación cuenta paquetes sobre los 46 canónicos y excluye cinco subtareas. El avance ponderado requeriría pesos. La aceptación de un candidato, el alcance del cierre y su integración se consultan por separado. Los datos desconocidos quedan vacíos.
+
+Con la pestaña visible, el visor consultará cada 180 segundos la última revisión de la ruta de datos en GitHub. En segundo plano podrá suspender la consulta o espaciarla a diez minutos. Al volver o recuperar conexión comprobará la revisión respetando la cuota. El objetivo habitual es reflejar cambios en menos de cuatro minutos, sin garantía de tiempo real.
+
+Ante un cambio, el visor recuperará el JSON por SHA exacto y lo validará antes de sustituir la vista. Mantendrá filtros, búsqueda, orden, pestaña, fichas abiertas, desplazamiento y foco. Si falla la red o la validación, conservará el último corte válido, indicará el estado de sincronización y espaciará los reintentos. Mostrará el SHA, la fecha de los datos y la última comprobación. La descarga del Excel deberá coincidir con ese SHA y superar la verificación SHA-256.
+
+**Límite de publicación.** El visor consultará la API pública sin credenciales ni permisos de escritura y mostrará los campos como texto seguro. El JSON y el visor solo podrán exponer campos aprobados, sin referencias privadas incluso en texto libre. El Excel existente contiene referencias privadas cuya exposición requiere decisión expresa. Quedan pendientes la aprobación de campos, la creación de TGCV-Tracking, la habilitación de GitHub Pages, la prueba remota, la integración y la publicación. El visor se alojaría por separado en TGCV-Tracking mediante GitHub Pages.
+
 ## 9. Calidad, aceptación y publicación
 
 La compilación correcta es necesaria, pero insuficiente. La aceptación exige pruebas unitarias e integración, comportamiento funcional, E2E en los navegadores aplicables, revisión responsive, accesibilidad, equivalencia ES/EN, coherencia editorial y científica, seguridad y trazabilidad. En F5 se comprueban además SEO, rendimiento, enlaces, contenidos legales y el conjunto de recorridos.
