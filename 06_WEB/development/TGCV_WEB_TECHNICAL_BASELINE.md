@@ -86,6 +86,10 @@ Los contenidos editoriales y sus recursos mantienen una sola fuente canónica. L
 
 ## 7. Referencias y límites
 
+La adopción permanente de Work queda condicionada a acreditar comunicación automática bidireccional con Codex Cloud y beneficio operativo neto. El relevo humano es contingencia inicial; si es exclusivamente manual, Dirección coordina Codex directamente y utiliza Work puntualmente. Si es parcial, Dirección decide según beneficio neto. El piloto no bloquea el desarrollo autorizado.
+
+La comunicación automática, concurrencia, seguimiento y realimentación Work–Codex no están acreditados. El reconocimiento inicial es la primera comprobación real; no confundirla con el corrector autónomo congelado.
+
 Las ejecuciones de navegador, los resultados de la PoC y las carencias pendientes figuran en el [registro de evidencias](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md). Las autorizaciones técnicas, versiones antiguas de scripts y configuraciones de corrección automática se conservan en el [Expediente histórico fijado](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development); no se consideran una segunda línea base vigente.
 
-PT0 sigue abierto. La preparación de F1 requiere verificar la cobertura E2E/axe actual, el workflow y el procedimiento de relevo humano. El cierre y la publicación necesitan autorización expresa.
+PT0 y F0 están cerrados; F1 requiere autorización específica y aplicar la validación vigente. El cierre y la publicación necesitan autorización expresa.
