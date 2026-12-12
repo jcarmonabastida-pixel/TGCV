@@ -224,7 +224,7 @@ def products(rows, template=None):
                  bloqueo=bool(r[11]),pendiente=bool(r[12]),accion=bool(r[10]))
         events.append(e)
     files[view]=dump(dict(version=1,generado=max(r[0] for r in rows),
-                          sha256={p.name:sha(b) for p,b in files.items()},
+                          sha256=dict(sorted((p.name,sha(b)) for p,b in files.items())),
                           catalogo=catalog,estados=states,eventos=events))
     return files
 
