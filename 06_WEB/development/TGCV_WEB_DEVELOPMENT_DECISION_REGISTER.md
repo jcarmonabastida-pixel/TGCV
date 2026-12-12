@@ -43,6 +43,8 @@ La PoC mostró que Playwright no pudo navegar en el ejecutor Cloud con los contr
 
 **DEC-WEB-EXEC-002 · 2026-12-12 · aprobada por Dirección.** Se acepta TGCV-WEB-INIT-001 con H01–H06, se adopta EXEC-001 v0.2 como planificación provisional vigente y se autoriza persistencia del diagnóstico y actualización de registros. [Acta de aceptación INIT-001](work-packages/TGCV-WEB-INIT-001-ACTA-DE-ACEPTACION.md). No se autorizan todavía los tres paquetes, Actions, publicación ni cambios en main.
 
+**DEC-WEB-EXEC-003 · 2026-12-12 · aprobada por Dirección.** EXEC-002 autoriza PT1.1 y PT3.1 v0.3 completos dentro de sus fichas y PT4.1 v0.3 exclusivamente para localización documental. Base 4f897140a159d470b68b2ae61a1aae659bf56f1b. Sin push remoto de candidatos, integración, Actions, publicación ni gastos de API. [Acta y fichas](work-packages/EXEC-002/ACTA-DE-AUTORIZACION.md). Sesiones pendientes de lanzamiento y acuse.
+
 ## 3. Autorizaciones y límites
 
 El trabajo de un paquete se desarrolla dentro del alcance aprobado. Las autorizaciones de implementación, escritura en GitHub, dispatch de Actions, gastos y publicación son distintas y no se sustituyen entre sí.
