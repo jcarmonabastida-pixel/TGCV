@@ -66,3 +66,7 @@ Dirección autoriza custodia, recepción independiente, push exclusivo condicion
 ### PT3.1-REV-001 · 2026-12-12
 
 L2 completó la [transferencia PT3.1-REV-001](work-packages/EXEC-002/PT3.1-REV-001.md) y verificó por commit remoto los cuatro derivados originales, el diff, las evidencias y los manifiestos. Pendientes recepción independiente de Dirección, RS01–RS05 y decisión de aceptación.
+
+### PT1.1-QA-001 · Continuidad tras QA · 2026-12-12
+
+El [primer intento](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48913202906/attempts/1) superó 408 E2E y falló en accesibilidad con 33 fallos. Dirección [autoriza el acceso puntual al almacenamiento](work-packages/EXEC-002/PT1.1-QA-001.md) para completar la custodia del original de accesibilidad y permite un ajuste local del selector. La aplicación de red y la recepción del original requieren evidencia. PT1.1 sigue abierto y WEB-01 pendiente de aceptación.

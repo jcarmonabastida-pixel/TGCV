@@ -89,3 +89,7 @@ Dirección autoriza custodia, recepción independiente, push exclusivo condicion
 ### PT3.1-REV-001 · 2026-12-12
 
 Dirección autoriza la transferencia temporal de PT3.1 para revisión científica y el registro de la decisión según el [acta PT3.1-REV-001](work-packages/EXEC-002/PT3.1-REV-001.md). Sin integración, modificación de main ni inicio de sucesores.
+
+### PT1.1-QA-001 · Acceso puntual al almacenamiento · 2026-12-12
+
+Dirección autoriza únicamente el dominio adicional `productionresultssa1.blob.core.windows.net` para que GitHub CLI recupere el ZIP 16589462240. El [acta de continuidad](work-packages/EXEC-002/PT1.1-QA-001.md) delimita identidad, custodia, comprobación y corrección local. Se mantienen credenciales y controles. No se autoriza un segundo despacho.

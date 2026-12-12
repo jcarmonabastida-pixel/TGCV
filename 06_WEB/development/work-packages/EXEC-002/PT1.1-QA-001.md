@@ -17,3 +17,11 @@ Dirección autoriza PT1.1-QA-001 conforme a la propuesta integrada y condicionad
 - STOP ante incumplimiento de condiciones. No repetir despacho ni sustituir candidato sin autorización.
 - Retorno local reportado: 19 archivos, 8/8 unitarias, 531 casos descubiertos (no ejecutados), build y controles estáticos PASS, navegadores NOT RUN, 6 min 17 s transcurridos; esfuerzo activo no medido.
 - Estado: autorizado, pendiente de custodia y recepción independiente. PT1.1 abierto. L2 y L3 continúan.
+
+## Continuidad y autorización específica de almacenamiento · 2026-12-12
+
+Dirección confirma el FAIL de accesibilidad del [run 48913202906, intento 1](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48913202906/attempts/1). Autoriza añadir temporalmente a la lista de destinos permitidos de Codex Cloud **exclusivamente** `productionresultssa1.blob.core.windows.net` para descargar mediante GitHub CLI autenticada el [artefacto 16589462240](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48913202906/artifacts/16589462240) de jcarmonabastida-pixel/TGCV. Se mantienen los permisos de credenciales, los controles de seguridad y las restricciones de red existentes. No se autoriza ningún otro dominio ni acceso general a Internet. La aplicación efectiva debe verificarse por separado.
+
+Conservar el ZIP original sin recomprimir (94121886 bytes, SHA-256 `1d6ec5ab506ff0341cd62ab8c0a103bf7777ffe994e3e2b2f606cb93893837f2`). Comprobar integridad interna, depositar con manifiesto en TGCV-Evidence privado bajo `custody/pt1-1-qa-001`, directorio `06_WEB/F1/PT1.1/PT1.1-QA-001/`, y recuperar por commit exacto para comparación binaria. Documentar todo bloqueo efectivo y alternativa de transferencia íntegra.
+
+Analizar informes, trazas y registros, agrupar fallos y contrastar la observación ARIA anterior. Dirección permite preparar el ajuste mínimo ES/EN y verificarlo localmente. La autorización del primer despacho se ha consumido. Quedan excluidos publicación del correctivo, integración, cambios en main, nuevas Actions, corrector autónomo, TinyFish y gasto API. PT1.1 y WEB-01 quedan pendientes de decisión expresa.
