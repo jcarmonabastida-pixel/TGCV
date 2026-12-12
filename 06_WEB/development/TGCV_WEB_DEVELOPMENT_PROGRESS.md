@@ -74,3 +74,7 @@ El [primer intento](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/4
 ### PT1.1-QA-002 · 2026-12-12
 
 Tras la custodia de QA-001 y la validación local del selector, Dirección [autoriza la segunda QA](work-packages/EXEC-002/PT1.1-QA-002.md) del correctivo `f8373034baff83ec0c7c5e08d9e7a20a36ab940b`. Pendientes el contraste de la matriz, la recepción de evidencias y la decisión sobre PT1.1 y WEB-01.
+
+### PT1.1-REV-001 · 2026-12-12
+
+[QA-002](work-packages/EXEC-002/PT1.1-QA-002.md) favorable sobre f8373034. Se superaron los 477 casos ejecutables, con 54 exclusiones previstas y 51 informes axe sin infracciones ni resultados incompletos. Custodia permanente verificada. La siguiente decisión corresponde a Dirección tras la revisión visual, editorial y manual del expediente. PT1.1 y WEB-01 siguen pendientes.

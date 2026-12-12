@@ -97,3 +97,7 @@ Dirección autoriza únicamente el dominio adicional `productionresultssa1.blob.
 ### PT1.1-QA-002 · 2026-12-12
 
 Dirección [autoriza el avance directo y un único despacho full](work-packages/EXEC-002/PT1.1-QA-002.md) sobre `f8373034baff83ec0c7c5e08d9e7a20a36ab940b`. La decisión se limita a la rama técnica, la validación y la custodia. La aceptación queda reservada a Dirección.
+
+### PT1.1-REV-001 · 2026-12-12
+
+Dirección considera [satisfactoria la QA técnica PT1.1-QA-002](work-packages/EXEC-002/PT1.1-QA-002.md) y autoriza la transferencia temporal del expediente de revisión y su manifiesto a TGCV-Exchange para la valoración final. PT1.1 continúa abierto y WEB-01 pendiente de aceptación. Sin autorización de integración, publicación ni sucesores.
