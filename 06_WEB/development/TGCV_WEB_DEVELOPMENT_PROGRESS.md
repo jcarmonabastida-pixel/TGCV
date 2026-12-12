@@ -102,3 +102,7 @@ Dirección creó TGCV-Tracking público. Se verificaron los tres archivos de vie
 [Visor operativo](https://jcarmonabastida-pixel.github.io/TGCV-Tracking/) tras [despliegue 49002146963](https://github.com/jcarmonabastida-pixel/TGCV-Tracking/actions/runs/49002146963) satisfactorio. Observados 46 WP, 9 aceptados por recuento (19,6 %), 15 eventos y 7 resultados F1. El [cambio controlado](https://github.com/jcarmonabastida-pixel/TGCV/commit/a01581611e448b280fed26af4663e03de2fb3e08) ordenó las claves de las huellas sin modificar valores, estados ni eventos. De 18:12:03 a 18:15:04 (Madrid), el visor pasó de 0519d563 a a0158161 sin recarga manual ni redespliegue. Conservó filtro, ficha PT1.1 abierta mediante Intro y foco. Excel verificado por el visor en ambas revisiones. El último mensaje de descarga conserva el SHA anterior hasta otra descarga. Limpiar restableció 46 resultados. Actualizar ahora respetó la espera mínima.
 
 Verificación parcial de teclado y presentación de escritorio. Pendientes revisión completa multidispositivo, tecnologías de asistencia y aceptación expresa de TRACK-001 y TRACK-002. La prueba no registró una transición operativa real.
+
+### DEC-WEB-TRACK-005 · 2026-12-12 · Validación adicional
+
+[TRACK-005-QA-001](work-packages/TRACK-002/TRACK-005-QA-001.md) favorable. 90 combinaciones sin desbordamiento horizontal, 18 análisis axe sin infracciones detectadas, filtro y apertura por teclado correctos en tres motores. Evaluación humana con lector de pantalla pendiente. Sin cierre de TRACK-001 ni TRACK-002.
