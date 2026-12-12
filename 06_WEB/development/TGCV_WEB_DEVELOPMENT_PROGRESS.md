@@ -127,3 +127,7 @@ Entra en vigor el [mantenimiento permanente](work-packages/TRACK-002/DEC-WEB-TRA
 ### PT1.1-COR-QA-001 · 2026-12-12 · DEC-WEB-COR-QA-001
 
 Dirección confirma recepción y revisión favorable de la identidad L1. De candidato local a QA autorizada condicionada al preflight. Pendientes validación, revisión jurídica, aceptación de la corrección e integración separada. No se cierra PT1.1 ni PT1.1-COR-001. Sin cambio de previsión formal.
+
+### PT1.1-COR-QA-001 · 2026-12-12 · STOP de preflight
+
+Registro previo verificado en b4dedff8367d12ffb118504a28a821056203cb86 y seguimiento en 33fc29af3047a6b18afb1f8a1441e13876ee0480. El workflow 445678261 en d717c36831c7a203ec7cdc15c79bc23351f36e63 comprueba el SHA pero full solo invoca las suites del candidato. Faltan temas cruzados, Starlight, iconos, límites y zoom completos. No existe ruta Starlight ES. QA.md exige acordar el complemento antes del despacho. Dirección debe resolver la cobertura y la ruta pendiente. Sin push técnico, despacho ni resultados hospedados. La revisión previa se conserva. Bloqueo limitado a la QA de la corrección. Sin cierre ni integración.
