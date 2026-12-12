@@ -118,3 +118,8 @@ Dirección autoriza únicamente el intento 1 de [PT3.2 v0.1](work-packages/EXEC-
 ### DEC-WEB-TRACK-002 · 2026-12-12
 
 Dirección autoriza implementación y validación local del cuadro de mando vivo conforme al [acta](work-packages/TRACK-002/DEC-WEB-TRACK-002.md) y [encargo Codex](work-packages/TRACK-002/Encargo-Codex.md). TRACK-001 pendiente de aceptación integrada. Creación remota, Pages, ejecución hospedada y publicación reservadas. Sin cambios en main, EXEC-001 ni código web principal.
+
+
+### DEC-WEB-TRACK-003 · 2026-12-12
+
+Dirección autoriza la [transferencia delimitada y revisión independiente](work-packages/TRACK-002/DEC-WEB-TRACK-003.md) del candidato `a22e34f3012df09d11cc8948e057bd2472093c34` a TGCV-Exchange. Sin integración, publicación, Pages, creación de TGCV-Tracking, Actions ni cambios en main, EXEC-001 o web principal. TRACK-001 y TRACK-002 abiertos.
