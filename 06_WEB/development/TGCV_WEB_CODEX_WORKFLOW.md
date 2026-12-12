@@ -2,10 +2,6 @@
 
 ## 1. Función y responsabilidades
 
-La adopción permanente de Work como oficina técnica queda condicionada a acreditar comunicación automática bidireccional con Codex Cloud y beneficio operativo neto. El relevo humano de D01–D06 es una contingencia inicial, no el modelo objetivo. Si la comunicación es exclusivamente manual, Dirección coordinará Codex directamente y utilizará Work puntualmente para planificación y análisis; si es parcial, decidirá según beneficio neto. El desarrollo autorizado no queda subordinado al piloto.
-
-Codex resuelve implementación, pruebas y correcciones ordinarias dentro del alcance autorizado; Work (cuando opere como coordinador) resuelve secuenciación, dependencias y revisión ordinaria. Dirección conserva alcance, arquitectura relevante, riesgos significativos, autorizaciones y aceptación. No fragmentar encargos ni duplicar controles; consolidar retornos y documentación por hitos, replanificar ante desviaciones relevantes y detener solo líneas afectadas. No ampliar permisos de Git, Actions, gasto, publicación ni acceso a datos.
-
 Este procedimiento convierte los paquetes aprobados en cambios verificables de la web. Codex Cloud es el entorno principal de ingeniería. GitHub conserva la fuente versionada y GitHub Actions permite ejecutar las pruebas de navegador. La revisión humana interpreta los informes, determina las correcciones necesarias y confirma la aceptación.
 
 ![Arquitectura de instrucciones](figures/arquitectura-instrucciones-codex.svg)
@@ -13,29 +9,27 @@ Este procedimiento convierte los paquetes aprobados en cambios verificables de l
 | Participante | Responsabilidad |
 |---|---|
 | Dirección | Alcance, decisiones, autorizaciones y aceptación |
-| ChatGPT Work (adoptado con relevo humano) | WBS, dependencias, cronograma, coordinación, encargos y seguimiento; relevo humano cuando no exista integración acreditada |
+| ChatGPT Work | Apoyo auxiliar a Dirección en planificación, análisis y seguimiento |
 | Codex Cloud | Análisis, implementación, pruebas técnicas, diagnóstico y corrección |
 | GitHub | Referencias, código, documentación y trazabilidad |
 | GitHub Actions | E2E, responsive y accesibilidad del candidato autorizado |
 | Revisor humano | Comprobación de informes, comunicación de fallos y conformidad |
 
-El modelo de gestión y LB0 se definen en §§7.1 y 8.1 del Plan Maestro. PT0-TRANS-06 acredita parcialmente Work y Dirección adopta el relevo humano y PT0-TRANS-07 establece la línea base recuperable antes de aceptar PT0. No se presupone una integración automática ni una referencia LB0 aún inexistente.
+Dirección coordina directamente a Codex. El modelo de gestión y LB0 se definen en §§7.1 y 8.1 del Plan Maestro; LB0 está establecido y PT0 cerrado.
 
 El proceso no activa el corrector autónomo. Tampoco presupone navegación Playwright dentro del ejecutor de Codex Cloud.
-
-Dirección ha aprobado el relevo humano como protocolo operativo inicial. La concurrencia real entre sesiones Codex, la persistencia y el despacho automático no están acreditados; se medirán durante el piloto autorizado. Véase [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md).
 
 ## 2. Inicio de un paquete
 
 Antes de trabajar se recuperan desde GitHub la ficha autorizada, el Plan Maestro, los AGENTS pertinentes, las fuentes y los criterios de aceptación. Se verifica el repositorio, la referencia de integración y el estado del checkout. Se contrasta la referencia con el manifiesto LB0 y la planificación vigente, sin restaurar ni alterar la línea base. La ficha identifica ID, predecesores, rama, SHA, archivos exclusivos, interfaces, entregables, pruebas, límites y condiciones de integración. Una divergencia o modificación ajena se conserva y se comunica, no se elimina automáticamente.
 
-El [Initial Prompt](TGCV_WEB_CODEX_INITIAL_PROMPT.md) es distinto de un paquete de implementación: sirve para realizar el diagnóstico inicial de solo lectura, después de aceptar PT0 y autorizar F1. No instala dependencias, no modifica archivos ni ejecuta workflows.
+El [Initial Prompt](TGCV_WEB_CODEX_INITIAL_PROMPT.md) es distinto de un paquete de implementación: sirve para realizar el diagnóstico inicial de solo lectura, después de aceptar PT0 y autorizar expresamente el diagnóstico, antes de PT1.1, PT3.1 y PT4.1. No instala dependencias, no modifica archivos ni ejecuta workflows.
 
 ## 3. Ciclo de ingeniería
 
 ```mermaid
 flowchart TD
- A[Work o coordinación humana: WBS y ficha] --> B[Dirección: autorización y fuentes]
+ A[Dirección: planificación y ficha] --> B[Dirección: autorización y fuentes]
  B --> C[Codex: rama, SHA, alcance y diseño]
  C --> D[Implementación concurrente delimitada]
  D --> E[Validación técnica y unitarias]
@@ -44,7 +38,7 @@ flowchart TD
  G --> H[Revisión humana]
  H -->|fallos| D
  H -->|aceptado| I[Consolidación y aceptación]
- I --> J[Work: seguimiento y replanificación]
+ I --> J[Dirección: seguimiento y replanificación]
  J --> A
 ```
 
@@ -80,6 +74,6 @@ La evidencia de pruebas conserva referencia del candidato, run, intento, cobertu
 
 Un paquete queda preparado para aceptación cuando tiene entregables verificables, pruebas aplicables ejecutadas, limitaciones explícitas y documentación coherente. La decisión corresponde a Dirección. La aceptación de un paquete no certifica el producto completo, ni equivale a F5 ni a publicación.
 
-El retorno a la planificación incluye ID, SHA, entregables, evidencias, estado de aceptación, incidencias, dependencias desbloqueadas, esfuerzo real conocido, tiempo de agente, duración de calendario, costes disponibles y estimación restante. Registrar desconocidos como tales; actualizar previsiones sin alterar autorizaciones. Aplicar el [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md) para admisión y retorno; [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) gobierna la coordinación. El acuse no es aceptación. Registrar versión, huella, sesión e intento; no admitir divergencias de SHA ni alcance. Los cambios de interfaz bloquean consumidores afectados, no otras líneas.
+El retorno a la planificación incluye ID, SHA, entregables, evidencias, estado de aceptación, incidencias, dependencias desbloqueadas, esfuerzo real conocido, tiempo de agente, duración de calendario, costes disponibles y estimación restante. Registrar desconocidos como tales; actualizar previsiones sin alterar autorizaciones. Aplicar el [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md) para admisión y retorno; [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) describe el apoyo auxiliar a Dirección. El acuse no es aceptación. Registrar versión, huella, sesión e intento; no admitir divergencias de SHA ni alcance. Los cambios de interfaz bloquean consumidores afectados, no otras líneas.
 
 El [seguimiento](TGCV_WEB_DEVELOPMENT_PROGRESS.md) muestra qué está abierto. El [registro de decisiones](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) contiene el estado normativo. Los episodios anteriores a la arquitectura vigente se consultan en el [Expediente histórico fijado](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development).
