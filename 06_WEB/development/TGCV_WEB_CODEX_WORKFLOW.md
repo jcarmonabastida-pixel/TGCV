@@ -2,6 +2,10 @@
 
 ## 1. Función y responsabilidades
 
+La adopción permanente de Work como oficina técnica queda condicionada a acreditar comunicación automática bidireccional con Codex Cloud y beneficio operativo neto. El relevo humano de D01–D06 es una contingencia inicial, no el modelo objetivo. Si la comunicación es exclusivamente manual, Dirección coordinará Codex directamente y utilizará Work puntualmente para planificación y análisis; si es parcial, decidirá según beneficio neto. El desarrollo autorizado no queda subordinado al piloto.
+
+Codex resuelve implementación, pruebas y correcciones ordinarias dentro del alcance autorizado; Work (cuando opere como coordinador) resuelve secuenciación, dependencias y revisión ordinaria. Dirección conserva alcance, arquitectura relevante, riesgos significativos, autorizaciones y aceptación. No fragmentar encargos ni duplicar controles; consolidar retornos y documentación por hitos, replanificar ante desviaciones relevantes y detener solo líneas afectadas. No ampliar permisos de Git, Actions, gasto, publicación ni acceso a datos.
+
 Este procedimiento convierte los paquetes aprobados en cambios verificables de la web. Codex Cloud es el entorno principal de ingeniería. GitHub conserva la fuente versionada y GitHub Actions permite ejecutar las pruebas de navegador. La revisión humana interpreta los informes, determina las correcciones necesarias y confirma la aceptación.
 
 ![Arquitectura de instrucciones](figures/arquitectura-instrucciones-codex.svg)
