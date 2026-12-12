@@ -23,7 +23,7 @@ Los archivos históricos de `06_WEB/archive/2026-12-02_pre-five-menu-architectur
 
 ## 3. Aprendizaje y libro
 
-La fuente editorial canónica pertenece a la rama `strategy/transformational-value-learning`. La base de partida para la web comprende capítulos 1–6 ES/EN, síntesis, reflexión, ilustraciones y glosario. La PoC Starlight con cuatro capítulos es un activo técnico para evaluar representación y sincronización.
+La fuente editorial canónica pertenece a la rama `strategy/transformational-value-learning`. La base de partida para la web comprende capítulos 1–6 ES/EN, síntesis, reflexión, ilustraciones y glosario. La PoC Starlight es un activo técnico para evaluar representación y sincronización. INIT-001 comprobó que el preparador canónico cubre capítulos 1–3 ES/EN; la referencia histórica a cuatro capítulos queda pendiente de contraste.
 
 Learning dispone de especificaciones de tres exploradores del capítulo 6, pero no se ha acreditado código ejecutable integrado ni aprobación editorial integral. El [contrato de exploradores](technical/TGCV_WEB_LEARNING_EXPLORERS_CONTRACT.md) distingue objetivos, funciones, pruebas y carencias.
 
@@ -45,7 +45,7 @@ El proyecto declara Vitest, Playwright y axe-core. Codex Cloud superó pruebas u
 
 TGCV conserva código y documentos; TGCV-Evidence custodia material privado autorizado; TGCV-Exchange permite intercambios temporales. Los artefactos de Actions están sujetos a caducidad. La [línea base técnica](TGCV_WEB_TECHNICAL_BASELINE.md) y el [registro de evidencias](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md) explican qué se ha verificado.
 
-El modelo de planificación Work–Codex comprende Excel, CSV, informe y evidencia de ensayo PT0-TRANS-06, pendientes de custodia definitiva. Procedimientos: [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md).
+La planificación histórica PT0-TRANS-06 se conserva; EXEC-001 v0.1 y v0.2 están custodiados en TGCV-Evidence. La v0.2 es la planificación provisional vigente conforme a DEC-WEB-EXEC-002. Work presta apoyo auxiliar a Dirección. Procedimientos: [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md).
 
 ## 7. Cómo mantener este inventario
 
