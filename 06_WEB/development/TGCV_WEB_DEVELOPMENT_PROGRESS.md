@@ -86,3 +86,9 @@ PT1.1: aceptación formal completada; WEB-01 superada; revisión cerrada. Integr
 ### DEC-WEB-TRACK-004 · 2026-12-12
 
 Recepción independiente completada e integración técnica de [TRACK-001 y TRACK-002](tracking/README.md) en la rama documental. Ambos siguen abiertos. [Acta, comprobaciones y reservas](work-packages/TRACK-002/DEC-WEB-TRACK-004.md). TGCV-Tracking, Pages y publicación pendientes de autorización diferenciada.
+
+### DEC-WEB-TRACK-005 · 2026-12-12 · Derivado público
+
+[Autorización](work-packages/TRACK-002/DEC-WEB-TRACK-005.md) registrada. Custodia privada del corte 7f469aa8 y manifiesto recuperados y verificados. El derivado sustituye 43 hipervínculos del libro y tres referencias CSV por el acta pública. Se mantienen valores, 408 fórmulas, dos gráficos, 46 WP y 15 eventos. Solo cambian las huellas en el JSON. Las versiones antiguas siguen en Git.
+
+Comprobaciones locales favorables de generación, mantenimiento, recuperación y simulación en Node. Playwright pendiente por ausencia del binario Chromium. Despliegue, validación en línea, accesibilidad y aceptación definitiva pendientes en este corte.

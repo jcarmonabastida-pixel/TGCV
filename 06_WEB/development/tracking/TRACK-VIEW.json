@@ -2,9 +2,9 @@
   "version": 1,
   "generado": "2026-12-12",
   "sha256": {
-    "WP-HISTORY.csv": "3d58822806e0c375c8352e99998f8260baacb23391013cf6e2a6e02581b7ba24",
-    "WP-STATUS.csv": "7aadd9024a843ce354c79c23bc8e53590f75f7bc79bc0e84ade56bd6a3f347d3",
-    "TGCV-WEB-TRACK-001.xlsx": "ec8f15bcf30a78dc5ac57c6ec766db90bda7210c56bca6aae9a5db873030535e"
+    "WP-HISTORY.csv": "02b39b566479a2bd2813be0aff565d1711c5751b3622a7be42011bb1cab7c3a6",
+    "WP-STATUS.csv": "62e7aba79ff76f0d6b3872ad0908d623f17d15fb138a3b214a21fa4c0e709cd4",
+    "TGCV-WEB-TRACK-001.xlsx": "05630db74bd20426e9afa8436f47d3eeb90ef72aa26445fcab41ed896b591d34"
   },
   "catalogo": [
     {

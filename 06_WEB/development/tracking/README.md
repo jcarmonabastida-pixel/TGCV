@@ -14,15 +14,15 @@ El indicador de aceptación conserva la categoría original «Aceptado y cerrado
 
 ## TRACK-002 · Manual de Dirección
 
-Visor de solo lectura integrado en la rama documental. Enlace permanente propuesto e **inactivo** `https://jcarmonabastida-pixel.github.io/TGCV-Tracking/`. Tras la autorización y publicación, abrirlo en HTTPS y mantener la pestaña visible. Dashboard cuenta WP, no horas. Cada barra tiene su cifra. Seguimiento permite buscar por texto, combinar fase, responsable y estado, ordenar y abrir fichas con Intro. Histórico conserva el orden del CSV por defecto y muestra también hitos sin WP. Limpiar restablece los filtros. Los campos vacíos carecen de dato o asunto vigente. Contrastar el cierre y la integración por separado.
+Visor de solo lectura integrado en la rama documental. Dirección prevista `https://jcarmonabastida-pixel.github.io/TGCV-Tracking/`. Tras la autorización y publicación, abrirlo en HTTPS y mantener la pestaña visible. Dashboard cuenta WP, no horas. Cada barra tiene su cifra. Seguimiento permite buscar por texto, combinar fase, responsable y estado, ordenar y abrir fichas con Intro. Histórico conserva el orden del CSV por defecto y muestra también hitos sin WP. Limpiar restablece los filtros. Los campos vacíos carecen de dato o asunto vigente. Contrastar el cierre y la integración por separado.
 
 Comprobar el SHA, la fecha de datos y la hora local de consulta. Cada 180 s visibles se pregunta por el último commit de la ruta JSON en strategy/tgcv-web-master. Las pestañas ocultas suspenden la consulta. Al volver o recuperar conexión se respeta un mínimo de 60 s entre intentos y la espera por errores o cuota. Una revisión nueva carga el JSON por SHA y conserva el contexto compatible. Si hay error, consultar la última válida guardada en el navegador y esperar el reintento. Sin copia inicial no se presentan cifras. Web Locks y almacenamiento local coordinan pestañas del mismo origen y perfil. Su bloqueo puede multiplicar consultas. La cuota pública se comparte por IP. Objetivo inferior a cuatro minutos en condiciones normales, sujeto a cachés, red y cuota.
 
-La descarga solicita el libro del SHA visible y solo lo entrega si coincide el SHA-256 y sigue vigente la revisión. El Excel existente **conserva referencias privadas**. No redistribuir sin decisión expresa. Los hashes permiten detectar incoherencias, no autentican al autor.
+La descarga solicita el libro del SHA visible y solo lo entrega si coincide el SHA-256 y sigue vigente la revisión. El libro público sustituye los enlaces privados por el acta de saneamiento. Los hashes permiten detectar incoherencias, no autentican al autor.
 
 ## Contrato público propuesto · TRACK-VIEW v1
 
-Pendiente de aprobación. UTF-8. Lista exhaustiva de propiedades de salida.
+Aprobado en DEC-WEB-TRACK-005. UTF-8. Lista exhaustiva de propiedades de salida.
 
 - version (1), generado (día lógico de generación ISO, máxima fecha acreditada para reproducibilidad, sin reloj de ejecución), sha256 (hexadecimal por nombre de ambos CSV y XLSX), estados (siete categorías ordenadas), catalogo y eventos. El SHA del commit procede de la API.
 - catalogo contiene 46 objetos de cadenas con wp, fase, nombre, linea, responsable, dependencias, inicioPrevisto, finPrevisto, inicioReal, finReal, humanoBase, humanoReal, agenteBase y agenteReal. Horas decimales como texto. Vacío y cero son diferentes. El catálogo está fijado por huella.
@@ -72,7 +72,7 @@ CSV UTF-8, coma, cabecera, comillas dobles para campos con comas. Vacío signifi
 |---|---|
 | fecha, wp | Día documentado AAAA-MM-DD e identificador exacto. No retroceder en fecha por WP. |
 | anterior, estado | Pendiente, Autorizado, En ejecución, En QA, Pendiente de aceptación, Aceptado y cerrado o Bloqueado. |
-| decision, nota, referencia | Identificador único de la decisión para la transición, alcance y URL GitHub con SHA completo de TGCV, TGCV-Evidence o TGCV-Exchange. |
+| decision, nota, referencia | Identificador único de la decisión para la transición, alcance y URL GitHub con SHA completo de TGCV público. |
 | aceptacion, cierre, integracion | Aceptación acreditada, alcance preciso del cierre e integración acreditada o pendiente. No dar por cerrado el WP por el cierre de una revisión. |
 | siguiente, bloqueo, pendiente | Siguiente actuación, desviación y decisión pendiente de Dirección. |
 
@@ -102,12 +102,16 @@ python3 -B tests/browser.py /tmp/track-capturas
 
 Chromium local. Capturas por vista en 1920×1080, 1440×900, 1366×768, 1024×768, 820×1180, 768×1024, 430×932, 390×844, 360×800, 320×400 y zoom nativo 200 %. Sin desbordamiento horizontal de página. Teclado, foco visible, etiquetas nativas, texto de gráficos y regiones status. Ocho contrastes de texto y foco de 5,11 a 14,12. Lectores de pantalla y otros motores NOT RUN. Sin certificación WCAG.
 
-## Publicación posterior propuesta
+## Publicación autorizada por DEC-WEB-TRACK-005
 
-Dirección debe aprobar los campos, resolver la exposición del libro y revisar el primer cambio real. Reconciliar la rama documental con el candidato y repetir las pruebas tras cualquier cambio concurrente. Separar permisos de integración, creación de TGCV-Tracking, copia exclusiva de viewer/ a su raíz, Pages y ejecución hospedada. Revisar disparadores, permisos y coste antes de cualquier escritura. Probar enlace, CORS, ETag, cuota, persistencia, descarga y latencia con una transición auténtica autorizada. Ante fallo, suspender la exposición bajo autorización, conservar las revisiones y diagnosticar sin reescribir historial. TRACK-001 y TRACK-002 siguen abiertos.
+Trasladar solo los archivos de viewer/ a la raíz del repositorio de publicación. Probar enlace, CORS, ETag, cuota, persistencia, descarga y latencia con una transición auténtica autorizada. Ante fallo, suspender la exposición bajo autorización, conservar las revisiones y diagnosticar sin reescribir historial. TRACK-001 y TRACK-002 siguen abiertos.
 
 ## Uso tras DEC-WEB-TRACK-004
 
 «Actualizar ahora» consulta la revisión sin esperar al próximo ciclo automático. Respeta el mínimo de 60 segundos, las pausas por error y la cuota compartida. El enlace de revisión abre el commit que contiene los datos mostrados. Puede ser anterior al último cambio del visor.
 
 Seguimiento e Histórico permiten combinar línea, aceptación, cierre registrado, bloqueo, decisión pendiente e integración con los filtros originales. En Histórico se evalúan los atributos del evento y se toma la línea del catálogo del WP. «Sin registro» indica ausencia de marca afirmativa en los datos disponibles. No acredita una decisión negativa. Limpiar restablece los filtros de la vista.
+
+## Derivado público y trazabilidad
+
+El maestro del corte inicial permanece en custodia privada. En un directorio vacío con solo track.py y sanitize.py, ejecutar `python3 -B sanitize.py /ruta/al/corte` y luego `python3 -B track.py check`. El exportador verifica los cuatro originales y reconstruye el corte inicial. Para actualizaciones posteriores usar apply sobre la base pública, con notas revisadas para difusión y referencias a actas públicas. Conservar en privado la correspondencia por WP y decisión antes de incorporar nuevos eventos. Revisar manualmente el texto libre. No incluir confidencias ni credenciales. El saneamiento no elimina las versiones anteriores de Git.

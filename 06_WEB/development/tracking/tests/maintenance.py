@@ -8,7 +8,7 @@ rows=t.read(t.history)
 event=rows[5].copy()
 event[2]=event[3]
 event[4]='TEST'
-event[5]='https://private.invalid/secret'
+event[5]='Nota de prueba omitida'
 event[9]='Integrada'
 
 def run(*args,ok=True):
@@ -44,7 +44,7 @@ track.main()
         run('check')
         assert all(Path(p.name).read_bytes()==p.read_bytes() for p in files)
     print('Recuperación 5/5')
-    for col,val in [(9,rows[5][9]),(2,'Pendiente'),(4,rows[5][4]),(0,'2026-02-31')]:
+    for col,val in [(5,'https://private.invalid/secret'),(6,'https://github.com/jcarmonabastida-pixel/TGCV-Exchange/commit/'+'a'*40),(9,rows[5][9]),(2,'Pendiente'),(4,rows[5][4]),(0,'2026-02-31')]:
         bad=event.copy()
         bad[col]=val
         run(*batch([bad]),ok=False)
@@ -55,7 +55,7 @@ track.main()
     run('check')
     initial=Path(t.history.name).read_bytes()
     assert initial.startswith(t.history.read_bytes())
-    assert 'private.invalid' not in Path(t.view.name).read_text()
+    assert 'Nota de prueba omitida' not in Path(t.view.name).read_text()
     extra=[]
     for i in range(185):
         r=event.copy()

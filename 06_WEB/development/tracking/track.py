@@ -36,10 +36,10 @@ def read(path):
 def serial(day):
     return (date.fromisoformat(day)-date(1899,12,30)).days if day else ''
 
-def generate(rows):
+def generate(rows, template=None):
     require(hashlib.sha256(encode([fields]+rows[:15])).hexdigest() ==
-            '3d58822806e0c375c8352e99998f8260baacb23391013cf6e2a6e02581b7ba24','Base histórica alterada')
-    with ZipFile(book) as z:
+            '02b39b566479a2bd2813be0aff565d1711c5751b3622a7be42011bb1cab7c3a6','Base histórica alterada')
+    with ZipFile(io.BytesIO(template) if template else book) as z:
         data = {n:z.read(n) for n in z.namelist()}
     sheets = [ET.fromstring(data[n]) for n in names]
     strings = [''.join(t.itertext()) for t in ET.fromstring(data['xl/sharedStrings.xml'])]
@@ -89,9 +89,10 @@ def generate(rows):
     require(len(rows)<=200,'Ampliar plantilla antes de continuar. No borrar eventos.')
     for j,row in enumerate(rows):
         day,wp,old,new,decision,note,url,acc,close,integration,*tasks=row
+        require(not any(re.search(r"TGCV-(?:Evidence|Exchange)|https?://",v,re.I) for i,v in enumerate(row) if i!=6),"Referencia no pública o URL fuera de referencia")
         key=(wp,decision.strip().casefold())
         require(key not in seen and decision and re.fullmatch(
-            r'https://github\.com/jcarmonabastida-pixel/TGCV(?:-Exchange|-Evidence)?/(?:commit|blob|tree)/[a-f0-9]{40}(?:/\S+)?',url),f'Duplicado o referencia inválida {wp}')
+            r'https://github\.com/jcarmonabastida-pixel/TGCV/(?:commit|blob|tree)/[a-f0-9]{40}(?:/\S+)?',url),f'Duplicado o referencia inválida {wp}')
         seen.add(key)
         if j>=15:
             require(wp in ids and date.fromisoformat(day).isoformat()==day and decision.strip() and note.strip() and all(len(v)<=32767 and not re.search(r'[\x00-\x08\x0b-\x1f]',v) and not v.lstrip().startswith(('=','+','-','@')) for v in row),'Evento incompleto o inseguro')
@@ -207,11 +208,11 @@ summaries=[
     'Corte documental inicial.'
 ]
 
-def products(rows):
-    baseline=generate(rows[:15])[1]
-    require(sha(b''.join(baseline.values()))=='7bcf618c84632e9b50055bc2d6dac053cda24e2ba6701bc86799738df874004c',
+def products(rows, template=None):
+    baseline=generate(rows[:15],template)[1]
+    require(sha(b''.join(baseline.values()))=='62eeeb50fe599eedfca70c8b73a867c8c5a97eb89a7bc025ba8fc48cd43d03a3',
             'La plantilla no reproduce la base')
-    csvdata,parts,catalog,states=generate(rows)
+    csvdata,parts,catalog,states=generate(rows,template)
     require(sha(dump([catalog,states]))=='ef037c78d9390f5aa18e4ae00bdf999022baaff2146f8c4f8ca732a07f6da825','Catálogo sin revisar')
     files={history:encode([fields]+rows),status:csvdata,book:workbook(parts)}
     events=[]
