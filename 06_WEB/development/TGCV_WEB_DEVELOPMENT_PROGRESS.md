@@ -70,3 +70,7 @@ L2 completó la [transferencia PT3.1-REV-001](work-packages/EXEC-002/PT3.1-REV-0
 ### PT1.1-QA-001 · Continuidad tras QA · 2026-12-12
 
 El [primer intento](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48913202906/attempts/1) superó 408 E2E y falló en accesibilidad con 33 fallos. Dirección [autoriza el acceso puntual al almacenamiento](work-packages/EXEC-002/PT1.1-QA-001.md) para completar la custodia del original de accesibilidad y permite un ajuste local del selector. La aplicación de red y la recepción del original requieren evidencia. PT1.1 sigue abierto y WEB-01 pendiente de aceptación.
+
+### PT1.1-QA-002 · 2026-12-12
+
+Tras la custodia de QA-001 y la validación local del selector, Dirección [autoriza la segunda QA](work-packages/EXEC-002/PT1.1-QA-002.md) del correctivo `f8373034baff83ec0c7c5e08d9e7a20a36ab940b`. Pendientes el contraste de la matriz, la recepción de evidencias y la decisión sobre PT1.1 y WEB-01.

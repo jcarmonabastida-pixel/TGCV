@@ -1,0 +1,9 @@
+# PT1.1-QA-002 · Autorización de Dirección · 2026-12-12
+
+Dirección autoriza la segunda QA de PT1.1, condicionada a la persistencia y verificación remota previa de esta decisión. El [primer run](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48913202906/attempts/1) registró 33 fallos de label-content-name-mismatch y superó aria-prohibited-attr en 33 análisis. Los originales están en TGCV-Evidence, commits 4b962b36aa99996959ced4ac3732053cc38e2c89 y 2349dc1e412b5734cc1854e103d3561c134233be.
+
+Se permite únicamente el avance directo sin force de web/pt1-1-infra-home-bilingue desde 6556eb3c840c59171fafc543197b7c7084fce871 hasta f8373034baff83ec0c7c5e08d9e7a20a36ab940b en jcarmonabastida-pixel/TGCV. Antes de escribir, comprobar origen, ascendencia, integridad, diff limitado al selector y sus dos expectativas, controles y disparadores. Verificar SHA remoto y ausencia de actividad inesperada.
+
+Dirección autoriza un único despacho nuevo de tgcv-web-browser-validation.yml (445678261) desde main en modo full con esa rama y SHA correctivo exacto. Verificar el checkout efectivo y comunicar el enlace del run. Matriz ES/EN en Chromium, Firefox y WebKit a 1440×900, 768×1024 y 390×844. Contrastar 531 casos, 54 exclusiones, 477 ejecutables y 51 informes axe. Revisar ambas reglas, Aprende abierto, teclado, foco, navegación, responsive y capturas comparables. Documentar desviaciones sin alterar pruebas.
+
+Custodiar los ZIP originales y manifiestos en TGCV-Evidence conforme a su política y verificar su recuperación por commit. Si fuera necesario, aplicar el procedimiento de fragmentos binarios con Dirección. Devolver comparación con QA-001, dictamen y pendientes. Detener ante desviaciones de alcance. Sin cambios en main, integración, publicación web, despachos adicionales, TinyFish, corrector ni gastos de API. PT1.1 y WEB-01 quedan pendientes de aceptación expresa.

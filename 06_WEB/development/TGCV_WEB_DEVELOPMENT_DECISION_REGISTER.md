@@ -93,3 +93,7 @@ Dirección autoriza la transferencia temporal de PT3.1 para revisión científic
 ### PT1.1-QA-001 · Acceso puntual al almacenamiento · 2026-12-12
 
 Dirección autoriza únicamente el dominio adicional `productionresultssa1.blob.core.windows.net` para que GitHub CLI recupere el ZIP 16589462240. El [acta de continuidad](work-packages/EXEC-002/PT1.1-QA-001.md) delimita identidad, custodia, comprobación y corrección local. Se mantienen credenciales y controles. No se autoriza un segundo despacho.
+
+### PT1.1-QA-002 · 2026-12-12
+
+Dirección [autoriza el avance directo y un único despacho full](work-packages/EXEC-002/PT1.1-QA-002.md) sobre `f8373034baff83ec0c7c5e08d9e7a20a36ab940b`. La decisión se limita a la rama técnica, la validación y la custodia. La aceptación queda reservada a Dirección.
