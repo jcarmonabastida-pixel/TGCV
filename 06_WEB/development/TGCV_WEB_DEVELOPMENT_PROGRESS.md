@@ -57,3 +57,8 @@ Dirección acepta y cierra PT0-TRANS-07. LB0 queda custodiada en TGCV-Evidence (
 ### Aceptación global · 2026-12-11
 
 PT0 y F0: CERRADOS por Dirección con reservas controladas. [Acta de cierre global](work-packages/PT0/PT0-FINAL-CLOSURE.md). No se autoriza todavía la implementación ni nuevos despachos.
+
+
+### PT1.1-QA-001 · 2026-12-12
+
+Dirección autoriza custodia, recepción independiente, push exclusivo condicionado del candidato `6556eb3c840c59171fafc543197b7c7084fce871` y una ejecución hospedada full, conforme al [acta PT1.1-QA-001](work-packages/EXEC-002/PT1.1-QA-001.md). Las tres líneas han sido lanzadas según Dirección. L1 retorna ejecución local completada; QA y aceptación pendientes. L2 y L3 continúan. Sin integración, modificación de main, publicación, corrector autónomo ni gastos de API.
