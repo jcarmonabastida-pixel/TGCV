@@ -5,11 +5,18 @@ import track as t
 
 files=[t.history,t.status,t.book,t.view]
 rows=t.read(t.history)
-event=rows[5].copy()
+last=next(r for r in reversed(rows) if r[1]=='PT1.1')
+with t.status.open(encoding='utf-8-sig') as source:
+    status=list(t.csv.DictReader(source))
+states=t.json.loads(t.view.read_bytes())['estados']
+counts=[sum(w['estado']==state for w in status) for state in states]
+groups=[[w for w in status if w['fase']=='F'+str(i)] for i in range(6)]
+accepted=[sum(w['estado']==states[5] for w in group) for group in groups]
+event=last.copy()
 event[2]=event[3]
 event[4]='TEST'
 event[5]='Nota de prueba omitida'
-event[9]='Integrada'
+event[9]='Integrada' if last[9]!='Integrada' else 'Documental integrada'
 
 def run(*args,ok=True):
     p=subprocess.run([sys.executable,'-B','track.py',*args],capture_output=True)
@@ -44,7 +51,7 @@ track.main()
         run('check')
         assert all(Path(p.name).read_bytes()==p.read_bytes() for p in files)
     print('Recuperación 5/5')
-    for col,val in [(5,'https://private.invalid/secret'),(6,'https://github.com/jcarmonabastida-pixel/TGCV-Exchange/commit/'+'a'*40),(9,rows[5][9]),(2,'Pendiente'),(4,rows[5][4]),(0,'2026-02-31')]:
+    for col,val in [(5,'https://private.invalid/secret'),(6,'https://github.com/jcarmonabastida-pixel/TGCV-Exchange/commit/'+'a'*40),(9,last[9]),(2,'Pendiente'),(4,rows[5][4]),(0,'2026-02-31')]:
         bad=event.copy()
         bad[col]=val
         run(*batch([bad]),ok=False)
@@ -57,7 +64,7 @@ track.main()
     assert initial.startswith(t.history.read_bytes())
     assert 'Nota de prueba omitida' not in Path(t.view.name).read_text()
     extra=[]
-    for i in range(185):
+    for i in range(200-len(rows)):
         r=event.copy()
         r[4]+=str(i)
         r[10]='Cambio '+str(i)
@@ -85,7 +92,7 @@ with t.ZipFile(t.book) as z:
     assert sum(s.find(t.ns+'autoFilter') is not None for s in sheets)==2
     assert len([n for n in z.namelist() if n.startswith('xl/charts/chart')])==2
     d={c.get('r'):c.findtext(t.ns+'v') for c in sheets[0].iter(t.ns+'c')}
-    assert [float(d[c+'4']) for c in 'ABCDEFGHI']==[46,9,9/46,1,0,0,35,1,0]
-    assert [float(d['D'+str(i)]) for i in range(6,12)]==[1,1/7,0,1/7,0,0]
-    assert [int(d['I'+str(i)]) for i in range(6,13)]==[35,1,1,0,0,9,0]
-    print('PASS estructura, indicadores y series del corte inicial')
+    assert [float(d[c+'4']) for c in 'ABCDEFGHI']==[46,counts[5],counts[5]/46,*counts[2:5],*counts[:2],counts[6]]
+    assert [float(d['D'+str(i)]) for i in range(6,12)]==[n/len(g) for n,g in zip(accepted,groups)]
+    assert [int(d['I'+str(i)]) for i in range(6,13)]==counts
+    print('PASS estructura, indicadores y series del corte actual')

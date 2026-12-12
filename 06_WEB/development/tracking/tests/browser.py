@@ -9,10 +9,17 @@ out=Path(sys.argv[1])
 out.mkdir(exist_ok=True,parents=True)
 base=json.loads(t.view.read_bytes())
 rows=t.read(t.history)
-e=rows[5].copy()
+last=next(r for r in reversed(rows) if r[1]=='PT1.1')
+with t.status.open(encoding='utf-8-sig') as source:
+    status=list(t.csv.DictReader(source))
+states=t.json.loads(t.view.read_bytes())['estados']
+counts=[sum(w['estado']==state for w in status) for state in states]
+groups=[[w for w in status if w['fase']=='F'+str(i)] for i in range(6)]
+accepted=[sum(w['estado']==states[5] for w in group) for group in groups]
+e=last.copy()
 e[2]=e[3]
 e[4]='TEST'
-e[9]='Integrada'
+e[9]='Integrada' if last[9]!='Integrada' else 'Documental integrada'
 products=t.products(rows+[e])
 new=json.loads(products[t.view])
 rev='a'
@@ -46,9 +53,9 @@ with sync_playwright() as pw:
     p.clock.install()
     p.goto('https://localhost/index.html')
     p.wait_for_selector('.grid')
-    assert [v.replace('\xa0',' ') for v in p.locator('.grid b').all_text_contents()]==['46','9','19,6 %','1','0','0','35','1','0']
+    assert [v.replace('\xa0',' ') for v in p.locator('.grid b').all_text_contents()]==['46',str(counts[5]),format(100*counts[5]/46,'.1f').removesuffix('.0').replace('.',',')+' %',*map(str,counts[2:5]+counts[:2]+counts[6:])]
     series=p.locator('.row span:last-child').all_text_contents()
-    assert [v.split(' · ')[0] for v in series]==['7/7','1/7','0/13','1/7','0/11','0/1','35','1','1','0','0','9','0']
+    assert [v.split(' · ')[0] for v in series]==[f'{n}/{len(g)}' for n,g in zip(accepted,groups)]+list(map(str,counts))
     for size in ['1920x1080','1440x900','1366x768','1024x768','820x1180','768x1024','430x932','390x844','360x800','320x400']:
         w,h=map(int,size.split('x'))
         p.set_viewport_size(dict(width=w,height=h))
@@ -74,14 +81,14 @@ with sync_playwright() as pw:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             page.screenshot(path=out/f'zoom-{i}.png')
         zoom.close()
-    assert p.locator('details').count()==15
+    assert p.locator('details').count()==len(rows)
     p.locator('nav button').nth(1).click()
     assert p.locator('details').count()==46
     assert p.get_attribute('#meta a','href')=='https://github.com/jcarmonabastida-pixel/TGCV/commit/'+'a'*40
     p.select_option('#aceptacion','yes')
-    assert p.locator('details').count()==9
+    assert p.locator('details').count()==counts[5]
     p.select_option('#line','PT0')
-    assert p.locator('details').count()==7
+    assert p.locator('details').count()==accepted[0]
     p.click('button[type=reset]')
     p.wait_for_function("document.querySelectorAll('details').length===46")
     p.clock.fast_forward(61000)
@@ -105,7 +112,7 @@ with sync_playwright() as pw:
     p.get_by_text('b'*40,exact=False).wait_for(timeout=4000)
     assert p.locator('details[open] summary:focus').count()==1 and abs(p.evaluate('scrollY')-y)<2
     assert p.input_value('#phase')=='F1' and p.input_value('input')=='PT1.' and p.input_value('#sort')=='Nombre'
-    assert 'Integrada' in p.locator('details[open]').inner_text()
+    assert e[9] in p.locator('details[open]').inner_text()
     p.screenshot(path=out/'cambio.png')
     with p.expect_download(timeout=4000) as d:p.click('#excel')
     assert d.value.path().read_bytes()==products[t.book]
