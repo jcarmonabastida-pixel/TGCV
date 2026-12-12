@@ -10,7 +10,7 @@ El desarrollo se realiza en Codex Cloud; la validación de navegadores se obtien
 
 Los 41 paquetes originales se complementan con cinco paquetes permanentes de integración editorial. Los desgloses de PT1.1 y los exploradores Learning no deben interpretarse como nuevos paquetes aprobados.
 
-El diagnóstico inicial de solo lectura, autorizado y aceptado por Dirección, precede a PT1.1, PT3.1 y PT4.1. Cada sesión verifica su admisión. PT4.1 comienza por localización documental; la auditoría exige confirmar expediente, revisión y acceso. EXEC-001 y sus fichas están pendientes de aceptación y autorización. No se añade ningún paquete experimental.
+El diagnóstico inicial de solo lectura, autorizado y aceptado por Dirección, precede a PT1.1, PT3.1 y PT4.1. Cada sesión verifica su admisión. PT4.1 comienza por localización documental; la auditoría exige confirmar expediente, revisión y acceso. INIT-001 está aceptado y EXEC-001 v0.2 es la planificación provisional vigente. Las fichas requieren contraste con H01–H06 y autorización específica. PT3.1 abarca C01–C16 de la matriz v1.51. [Acta de aceptación INIT-001](work-packages/TGCV-WEB-INIT-001-ACTA-DE-ACEPTACION.md). No se añade ningún paquete experimental.
 
 ## 2. F0 · Preparación de la plataforma
 
@@ -84,7 +84,7 @@ PT1.1 se acepta antes de iniciar PT1.2. Después se desarrollan y revisan las pa
 
 SP2-IE.5 establece una capacidad permanente, no una tarea que termine con la primera versión de la web.
 
-La fuente del libro es la rama editorial. **La base de partida es la Parte I completa, capítulos 1–6 ES/EN**, con síntesis, ilustraciones y glosario. La PoC Starlight de cuatro capítulos solo sirve para estudiar mecanismos técnicos.
+La fuente del libro es la rama editorial. **La base de partida es la Parte I completa, capítulos 1–6 ES/EN**, con síntesis, ilustraciones y glosario. La PoC Starlight solo sirve para estudiar mecanismos técnicos; INIT-001 acredita por inspección del preparador capítulos 1–3 ES/EN, pendiente de contraste de la referencia histórica al cuarto capítulo.
 
 La sincronización será unidireccional: se selecciona una revisión editorial aprobada, se recuperan los recursos, se integra su presentación y se valida que el significado no cambió. Las correcciones del manuscrito se realizan en el proyecto editorial, no en la web. SP2-IE.5 mantiene esta capacidad después del primer despliegue.
 
