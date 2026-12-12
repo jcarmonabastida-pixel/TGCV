@@ -2,9 +2,9 @@
   "version": 1,
   "generado": "2026-12-12",
   "sha256": {
-    "TGCV-WEB-TRACK-001.xlsx": "bbe5335278d6aa90cba2192be35b319330622e9e8e3636426e5bb49e1e1ba210",
-    "WP-HISTORY.csv": "f16e00640182d825b5a36e04698e92ac90f63fd5053c0ea1131743889bd1275c",
-    "WP-STATUS.csv": "85b769dfcd454a5bb1a729404243878732d85d96b0120d0ebce1189e2599601d"
+    "TGCV-WEB-TRACK-001.xlsx": "283640f8701c743dac23ecc75dff564f8fd21a8fa6f79896f706605f89195dea",
+    "WP-HISTORY.csv": "9d5fdeba1e9bf4a679c6eeb59ff28147eb3f16cd2cb17b3ed5fe272c2a367d51",
+    "WP-STATUS.csv": "006d3b4912ea3ecf16df4a07b1706e8737b58d82aee516167d819102b0ef0f7a"
   },
   "catalogo": [
     {
@@ -1024,6 +1024,19 @@
       "integracion": "Pendiente de autorización",
       "resumen": "",
       "bloqueo": true,
+      "pendiente": true,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-12",
+      "wp": "PT3.2",
+      "anterior": "En ejecución",
+      "estado": "En ejecución",
+      "aceptacion": "",
+      "cierre": "",
+      "integracion": "",
+      "resumen": "",
+      "bloqueo": false,
       "pendiente": true,
       "accion": true
     }
