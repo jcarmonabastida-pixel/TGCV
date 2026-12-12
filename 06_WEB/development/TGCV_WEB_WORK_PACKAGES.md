@@ -10,7 +10,7 @@ El desarrollo se realiza en Codex Cloud; la validación de navegadores se obtien
 
 Los 41 paquetes originales se complementan con cinco paquetes permanentes de integración editorial. Los desgloses de PT1.1 y los exploradores Learning no deben interpretarse como nuevos paquetes aprobados.
 
-El diagnóstico inicial de solo lectura, autorizado y aceptado por Dirección, precede a PT1.1, PT3.1 y PT4.1. Cada sesión verifica su admisión. PT4.1 comienza por localización documental; la auditoría exige confirmar expediente, revisión y acceso. INIT-001 está aceptado y EXEC-001 v0.2 es la planificación provisional vigente. Las fichas requieren contraste con H01–H06 y autorización específica. PT3.1 abarca C01–C16 de la matriz v1.51. [Acta de aceptación INIT-001](work-packages/TGCV-WEB-INIT-001-ACTA-DE-ACEPTACION.md). No se añade ningún paquete experimental.
+El diagnóstico inicial de solo lectura, autorizado y aceptado por Dirección, precede a PT1.1, PT3.1 y PT4.1. Cada sesión verifica su admisión. PT4.1 comienza por localización documental; la auditoría exige confirmar expediente, revisión y acceso. INIT-001 está aceptado y EXEC-001 v0.2 es la planificación provisional vigente. Las fichas v0.3 están contrastadas y autorizadas mediante DEC-WEB-EXEC-003: PT1.1 y PT3.1 completos dentro de permisos, PT4.1 solo localización. [Acta](work-packages/EXEC-002/ACTA-DE-AUTORIZACION.md). PT3.1 abarca C01–C16 de la matriz v1.51. [Acta de aceptación INIT-001](work-packages/TGCV-WEB-INIT-001-ACTA-DE-ACEPTACION.md). No se añade ningún paquete experimental.
 
 ## 2. F0 · Preparación de la plataforma
 
