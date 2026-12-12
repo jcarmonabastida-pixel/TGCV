@@ -78,3 +78,7 @@ Tras la custodia de QA-001 y la validación local del selector, Dirección [auto
 ### PT1.1-REV-001 · 2026-12-12
 
 [QA-002](work-packages/EXEC-002/PT1.1-QA-002.md) favorable sobre f8373034. Se superaron los 477 casos ejecutables, con 54 exclusiones previstas y 51 informes axe sin infracciones ni resultados incompletos. Custodia permanente verificada. La siguiente decisión corresponde a Dirección tras la revisión visual, editorial y manual del expediente. PT1.1 y WEB-01 siguen pendientes.
+
+### DEC-WEB-ACC-001 · 2026-12-12
+
+PT1.1: aceptación formal completada; WEB-01 superada; revisión cerrada. Integración técnica pendiente de autorización diferenciada. No iniciar PT1.2 ni otros sucesores por esta decisión. No se han medido nuevos esfuerzos ni recalibrado EXEC-001. Candidato `f8373034baff83ec0c7c5e08d9e7a20a36ab940b`. [Acta de aceptación](work-packages/EXEC-002/DEC-WEB-ACC-001.md). Sin modificación de main, publicación ni nuevos despachos de Actions.

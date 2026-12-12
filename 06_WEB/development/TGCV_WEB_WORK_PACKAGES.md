@@ -178,3 +178,7 @@ Dirección acepta y cierra PT0-TRANS-07. LB0 queda custodiada en TGCV-Evidence (
 ### Aceptación global · 2026-12-11
 
 PT0 y F0: CERRADOS por Dirección con reservas controladas. [Acta de cierre global](work-packages/PT0/PT0-FINAL-CLOSURE.md). No se autoriza todavía la implementación ni nuevos despachos.
+
+### DEC-WEB-ACC-001 · 2026-12-12
+
+PT1.1 aceptado; WEB-01 superada dentro del alcance evaluado. La ficha v0.3 y su huella se preservan. Integración técnica y comprobaciones del candidato integrado pendientes de autorización; no se inicia PT1.2 ni se habilita automáticamente ningún consumidor de WEB-01. Candidato `f8373034baff83ec0c7c5e08d9e7a20a36ab940b`. [Acta de aceptación](work-packages/EXEC-002/DEC-WEB-ACC-001.md). Sin modificación de main, publicación ni nuevos despachos de Actions.

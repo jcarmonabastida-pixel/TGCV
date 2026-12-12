@@ -46,3 +46,7 @@ Los originales no se modifican; las copias autorizadas se verifican antes y desp
 ## 6. Antecedentes
 
 Los manifiestos, huellas, runs, informes de etapa B/C y procedimientos anteriores permanecen en los expedientes individuales y en el [Expediente histórico fijado](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development). El registro actual muestra la evidencia necesaria para decidir el desarrollo web, no una reproducción cronológica de cada intento.
+
+### DEC-WEB-ACC-001 · 2026-12-12
+
+PT1.1-QA-002: run 48918074368, intento 1, job 150450012473; artefactos originales 16592382784 y 16592286509; custodia reportada en TGCV-Evidence b954e230cabb4b525b27ad1546b1ec62efc8e1ee; transferencia de revisión TGCV-Exchange 06ed38a9a145688aafd26207365f40b448918b74. La confirmación humana es declaración expresa de Dirección, no ejecución independiente del asistente. Candidato `f8373034baff83ec0c7c5e08d9e7a20a36ab940b`. [Acta de aceptación](work-packages/EXEC-002/DEC-WEB-ACC-001.md). Sin modificación de main, publicación ni nuevos despachos de Actions.
