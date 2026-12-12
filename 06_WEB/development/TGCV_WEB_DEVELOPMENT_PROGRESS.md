@@ -92,3 +92,7 @@ Recepción independiente completada e integración técnica de [TRACK-001 y TRAC
 [Autorización](work-packages/TRACK-002/DEC-WEB-TRACK-005.md) registrada. Custodia privada del corte 7f469aa8 y manifiesto recuperados y verificados. El derivado sustituye 43 hipervínculos del libro y tres referencias CSV por el acta pública. Se mantienen valores, 408 fórmulas, dos gráficos, 46 WP y 15 eventos. Solo cambian las huellas en el JSON. Las versiones antiguas siguen en Git.
 
 Comprobaciones locales favorables de generación, mantenimiento, recuperación y simulación en Node. Playwright pendiente por ausencia del binario Chromium. Despliegue, validación en línea, accesibilidad y aceptación definitiva pendientes en este corte.
+
+### DEC-WEB-TRACK-005 · 2026-12-12 · Visor depositado
+
+Dirección creó TGCV-Tracking público. Se verificaron los tres archivos de viewer/ del corte 0519d563 en la raíz de [TGCV-Tracking](https://github.com/jcarmonabastida-pixel/TGCV-Tracking/commit/232492c019014e240c0b8a31a32d07d031917bc6). El README inicial se conserva. La URL prevista devolvió 404 al comprobarla. Pendientes activación de Pages desde main y / (root) del repositorio independiente, validación en línea, accesibilidad y actualización controlada. TRACK-001 y TRACK-002 siguen abiertos.
