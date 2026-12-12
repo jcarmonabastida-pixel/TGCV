@@ -2,18 +2,6 @@
 
 ## 1. Cómo leer el plan
 
-La adopción permanente de Work queda condicionada a acreditar comunicación automática bidireccional con Codex Cloud y beneficio operativo neto. El relevo humano es contingencia inicial; si es exclusivamente manual, Dirección coordina Codex directamente y utiliza Work puntualmente. Si es parcial, Dirección decide según beneficio neto. El piloto no bloquea el desarrollo autorizado.
-
-El Initial Prompt autorizado, de solo lectura, precede a PT1.1, PT3.1 y PT4.1. Work intenta despacho, seguimiento y recepción automática del diagnóstico; registra sesión, canal, acuse, tiempos y evidencia, sin simular capacidades ni usar TinyFish o API de pago. Si falla, completar por dirección directa. Dirección acepta el diagnóstico y autoriza persistencia; cada sesión sucesora verifica su preflight. Durante ejecución autorizada acreditar concurrencia efectiva y realimentación automática. Medir carga humana, esperas, duplicación y retrabajo evitado. No añadir fases preparatorias.
-
-PT4.1 comienza por localización documental; la auditoría exige confirmar expediente, revisión y acceso. EXEC-001 y las tres fichas están pendientes de aceptación/autorización.
-
-La adopción permanente de Work como oficina técnica queda condicionada a acreditar comunicación automática bidireccional con Codex Cloud y beneficio operativo neto. El relevo humano de D01–D06 es una contingencia inicial, no el modelo objetivo. Si la comunicación es exclusivamente manual, Dirección coordinará Codex directamente y utilizará Work puntualmente para planificación y análisis; si es parcial, decidirá según beneficio neto. El desarrollo autorizado no queda subordinado al piloto.
-
-El Initial Prompt será el primer encargo real, de solo lectura y con autorización expresa, antes de PT1.1, PT3.1 y PT4.1. Intentar desde Work despacho, seguimiento y recepción automática del diagnóstico, con identidad de sesión y evidencia verificable; no simular capacidades ni usar TinyFish o API de pago. Si falla, comunicar el límite y completar el reconocimiento por dirección directa. Dirección acepta el diagnóstico y autoriza su persistencia; cada sesión sucesora verifica su propio preflight. Durante ejecución autorizada acreditar concurrencia efectiva, retorno y correcciones bidireccionales sin relevo manual. Medir horas humanas de coordinación, intervenciones, transferencias, esperas, duplicación, esfuerzo activo y retrabajo evitado; distinguir QA útil de administración. El 10–15 % de sobrecarga administrativa sobre esfuerzo activo total es referencia propuesta, no umbral validado ni aprobado. Dirección decide continuidad según evidencia.
-
-PT4.1 comienza por localización documental; la auditoría exige confirmar expediente, revisión y acceso. Las tres fichas EXEC-001 son propuestas pendientes de autorización; no añadir paquetes preparatorios.
-
 El proyecto se organiza en seis fases y cuatro subproyectos. Cada paquete produce un resultado verificable, pero su numeración no equivale a una autorización de ejecución. La ficha aprobada fija objetivos, fuentes, límites y criterios de cierre.
 
 El desarrollo se realiza en Codex Cloud; la validación de navegadores se obtiene mediante GitHub Actions sobre candidatos autorizados. Los resultados se revisan de forma humana y, cuando hay fallos, se trasladan a Codex para corregir y volver a validar.
@@ -21,6 +9,8 @@ El desarrollo se realiza en Codex Cloud; la validación de navegadores se obtien
 ![Planificación general](figures/planificacion-general.svg)
 
 Los 41 paquetes originales se complementan con cinco paquetes permanentes de integración editorial. Los desgloses de PT1.1 y los exploradores Learning no deben interpretarse como nuevos paquetes aprobados.
+
+El diagnóstico inicial de solo lectura, autorizado y aceptado por Dirección, precede a PT1.1, PT3.1 y PT4.1. Cada sesión verifica su admisión. PT4.1 comienza por localización documental; la auditoría exige confirmar expediente, revisión y acceso. EXEC-001 y sus fichas están pendientes de aceptación y autorización. No se añade ningún paquete experimental.
 
 ## 2. F0 · Preparación de la plataforma
 
@@ -181,11 +171,9 @@ Al cerrar, se comparan resultados con la ficha, se documentan carencias, se cons
 
 El seguimiento del estado actual reside en [Development Progress](TGCV_WEB_DEVELOPMENT_PROGRESS.md). Las actuaciones preparatorias y autorizaciones anteriores se conservan en el [Expediente histórico fijado](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development).
 
-
 ### Cierre PT0-TRANS-07 · 2026-12-11
 
 Dirección acepta y cierra PT0-TRANS-07. LB0 queda custodiada en TGCV-Evidence (commit `3a3286281a489acf4e7f3371562bc1b353ae3cf3`) y descargada localmente por Dirección. Restauración desde custodia PASS reportado por Codex; recepción independiente confirma cuatro archivos y tamaños. [Acta de cierre PT0-TRANS-07](work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md). PT0-TRANS-06 está cerrado; PT0 y F0 están cerrados por aceptación global expresa.
-
 
 ### Aceptación global · 2026-12-11
 
