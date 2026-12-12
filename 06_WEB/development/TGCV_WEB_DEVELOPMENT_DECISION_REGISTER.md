@@ -127,3 +127,7 @@ Dirección autoriza la [transferencia delimitada y revisión independiente](work
 ### DEC-WEB-TRACK-004 · 2026-12-12
 
 Recepción independiente completada e integración técnica de [TRACK-001 y TRACK-002](tracking/README.md) en la rama documental. Ambos siguen abiertos. [Acta, comprobaciones y reservas](work-packages/TRACK-002/DEC-WEB-TRACK-004.md). TGCV-Tracking, Pages y publicación pendientes de autorización diferenciada.
+
+### DEC-WEB-TRACK-005 · 2026-12-12
+
+Dirección autoriza [alternativa B, saneamiento, publicación y pruebas](work-packages/TRACK-002/DEC-WEB-TRACK-005.md). Aceptación final pendiente.
