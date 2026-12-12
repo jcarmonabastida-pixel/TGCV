@@ -1,0 +1,42 @@
+# PT3.1 · Inventario para revisión científica
+
+L2 · F3 · EV-01 v0.1 propuesta · 12 de diciembre de 2026
+
+**Resultado técnico apto para revisión.** Se conservan las 16 afirmaciones y sus seis campos originales. C09 recibe apoyo causal empírico acotado por KGFS D5-A. C10 recibe apoyo causal sintético acotado por C10-S Direct Z_T solo para la generación de V_CONT bajo el contrato congelado. Siguen abiertas la validación predictiva y la extensión empírica de C10. La consolidación no implica causalidad general ni transversalidad. C16 permanece H. El Core mantiene S como mínimo ontológico y Value como capa evaluativa posterior.
+
+## Admisión y procedencia
+
+Acuse de PT3.1 v0.3, sesión local L2-20261212-011520, intento 1 en Codex Cloud. DEC-WEB-EXEC-003 autoriza ejecución local completa sin caducidad expresa hasta retorno o bloqueo. En jcarmonabastida-pixel/TGCV, rama strategy/tgcv-web-master, revisión documental ba894ee80bad476add6d63ee4afa845c51903d9a, se contrastaron PT3.1.md, Control-fichas.csv y ACTA-DE-AUTORIZACION.md en 06_WEB/development/work-packages/EXEC-002. El acta posterior resuelve el estado histórico Pendiente. Huella SHA-256 de la ficha en esa revisión y en 597bc210ae2ff0c339ef80dc1c4e6bdc555cb414, e4e8b2765fe5510fdd62440f2d84d9310cfcce83f2da48d0799dd3017c41831d.
+
+PASS de ascendencia y checkout por git merge-base --is-ancestor, git diff --name-status, git worktree add, git rev-parse HEAD y git status -sb. LB0 e403490d6ae92d7bbca31ba69c287a0bd33a15d1 antecede a la base 4f897140a159d470b68b2ae61a1aae659bf56f1b, que antecede al registro. Diferencia neta LB0 a base de 26 archivos, +1063/−88, documentación, figuras, cuatro traslados y AGENTS. La copia inicial work estaba en main científico d717c368. Se conservó intacta y se abrió web/pt3-1-inventario-evidencias desde la base exacta limpia. La referencia remota de estrategia se verificó con git ls-remote al no existir su alias local.
+
+H-F0 aceptado según PT0-FINAL-CLOSURE y expediente integrado del 11 de diciembre. INIT-001 aceptado mediante DEC-WEB-EXEC-002. H01–H03 aplicados al checkout, revisión y universo de 16. H04–H06 quedan fuera de L2. Rigen ambos AGENTS, Work Packages, criterios de aceptación, contrato Dirección–Codex, mapa, inventario y registro de evidencias de la base. Se mantiene la congelación del corrector.
+
+## Fuente y lectura
+
+Git show sobre main d717c36831c7a203ec7cdc15c79bc23351f36e63. En 00_GOVERNANCE, EVIDENCE_TO_CLAIM_MATRIX_CURRENT_POINTER.md (SHA-256 002d4a4512f42fa891dc51d93f189f6414e3d817bf0ccfd922aa4da4203cee3f) remite a EVIDENCE_TO_CLAIM_MATRIX_CURRENT.md y EVIDENCE_TO_CLAIM_MATRIX_v1.51.md. PASS de identidad binaria, 178923 bytes cada una, SHA-256 d847918c40d104f52e7a460a8b010b995c224a8c92a89c0513781e12919d24ae. Contexto conceptual en 01_CORE/architecture/TGCV_CORE_v_current.md. Se descartó la copia histórica web como fuente científica.
+
+Las posiciones son líneas físicas de v1.51 desde 1, con extremos incluidos. Véanse L41–53 para límites y puertas G1–G7 y L55–82 para cierres y prohibiciones. Siguen abiertas la réplica general y la suficiencia de trayectorias. La generalización y originalidad son parciales. Se preservan resultados negativos y controles sin reabrir experimentos.
+
+## Contrato de datos EV-01
+
+CSV UTF-8, coma, comillas dobles y LF. Productor L2. PT3.2 recibe expedientes y excepciones, PT3.3 estructura y límites. PT3.4 comprobará originales según permisos. Las rutas públicas y Starlight corresponden a PT3.6.
+
+1. pt3.1-matriz-evidencias.csv tiene clave id. Se recorta solo el espacio exterior de celda. estado_md conserva el énfasis Markdown. L24–39 incluyen 2 E0, 5 E1, 4 H, 1 O, 2 F y los dos PASS distintos.
+2. pt3.1-vinculos-evidencias.csv tiene clave (id, expediente, revision). Unir id con matriz y brecha con brechas, comprobando expediente, revisión y categoría. La revisión identifica el corte declarado o la fase del caso. Los commits, runs y auditorías se conservan en el índice cuando constan. No usar la fase como SHA. Una fila reúne las menciones de la pareja en ese corte. linea_tabla apunta al claim y linea_relacion a una posición representativa. Prevalece la ruta material explícita. Las exclusiones enumeradas se incluyen, las fórmulas generales sin destinatario individual se conservan como límites de sección.
+3. pt3.1-brechas.csv es también el índice de secciones. Clave brecha. B más línea inicial identifica una sección de esta versión. BT identifica una mención o ausencia sin expediente inequívoco. Los campos con varias referencias usan el separador « | ». Revalidar anclajes y claves al cambiar de versión. B551 y BT12 carecen de claim asignado y deben conservarse al hacer la unión desde brechas.
+
+La categoría resume la naturaleza predominante. Los demostradores TSTC y EV–Grid son sintéticos. Bundle 003, VSL y NEXT4 tienen función metodológica aunque sus datos o simulaciones sean sintéticos. Los títulos originales y límites prevalecen sobre la clasificación auxiliar. No sumar vínculos como estudios independientes.
+
+## Comprobaciones y excepciones
+
+- PASS en Python 3.12.14 con csv.reader, re y comparación de bytes. Segunda lectura del alias entre Current claim matrix y Claim boundary mediante expresión regular de ID al inicio de fila. Coinciden orden, 16/16 ID y 96/96 celdas frente al artefacto versionado. Los 31/31 encabezados materiales desde L88 están indexados hasta L1750. Se excluye la regla de propagación L13. Hay 18 secciones metodológicas, 6 empíricas, 5 sintéticas y 2 demostraciones.
+- PASS de 226/226 claves, uniones y posiciones, sin duplicados. Hay 206 relaciones con sección y 20 registros de tabla sin sección inequívoca. Por función hay 105 límites, 61 calificaciones, 31 menciones, 19 referencias sin resolver, 5 apoyos estructurales, 2 causales y 2 atribuciones ambiguas, más una ausencia explícita. Son 225 citas y una ausencia. Ningún original verificado en PT3.1. Las 44 filas de seguimiento agrupan 31 secciones y 13 entradas adicionales, con 42 claves usadas en vínculos y 2 excepciones justificadas.
+- PASS de cotejo documental de muestra C01/MT4 L924, C03–C07/Rust L884–888, C09/KGFS L704 y 719, C10/C10-S L1683 y 1730–1740, C12/IUT L528, C15/Rust L892 y C16/MT5 L1627. Rust solo cubre Reach potencial H=1. La auditoría de 74 archivos de KGFS y los 1800 pares de replay de C10-S son resultados declarados. La huella del ZIP de L1730 coincide con el registro web §3. La remisión de ese registro a §12.1 del inventario no se resuelve en esta base.
+- FAIL parcial de localización literal por git ls-tree -r --name-only en main. De 71 rutas completas distintas de archivos citados en secciones, 65 presentes y 6 ausentes. B787 L792–793 presenta dos candidatos sin prefijo TGCV_ en SIP. B1253 L1262–1265 tiene cuatro rutas ausentes. De seis nombres sueltos de documentos o resultados, cuatro coinciden por nombre en SIP y los dos E2 de V007 no aparecen. Los dos objetos de release se contabilizan aparte. No se sustituyeron rutas ni se infirió pérdida. PT3.2 debe confirmar revisiones y equivalencias.
+- Revisión de excepciones. BT01–BT09 conservan referencias formales, agregadas y de gobernanza. BT10 y BT11 evitan elegir una variante de TR-131 o SWIM. BT13 documenta ausencia comparativa. B551 es un fixture con permiso efectivo de B0 sin resolver y BT12 un cierre inconcluso. B939 L988–990 mezcla atribuciones de TSTC y VSL. Contrastar con L996, L1166–1168 y las filas C10/C16 antes de reutilizar. B1007 separa el nombre C05 del claim. B196 L225 conserva MI secundaria como NOT_EXECUTED. B727 exige respetar adquisición controlada. B1554 mantiene originales fuera de Git. Las demás restricciones y revisiones se detallan por clave en brechas. El acceso público declarado no confiere derechos de copia.
+- NOT RUN para verificación de originales, build, navegadores, tamaños, Actions y pruebas hospedadas. Sin run propio. Sin bloqueo de matriz. No hubo trabajo en L1/L3, cambios científicos, publicación, transferencia externa, API de pago ni integración.
+
+## Retorno
+
+Cuatro derivados documentales de metadatos de fuentes públicas para revisión local por Dirección. Sin originales ni referencias privadas añadidas. No se autoriza difusión. El retorno adjunto identifica commit, tamaños y huellas finales para evitar autorreferencia. La estimación heredada es 3 días, 4 h humanas y 9 h de agente. La revisión científica de cobertura e interpretación sigue pendiente. Dirección decide aceptación o corrección y el traslado de las brechas a PT3.2.
