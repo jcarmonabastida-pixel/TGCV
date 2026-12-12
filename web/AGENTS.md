@@ -2,14 +2,6 @@
 
 These instructions extend the repository-level `AGENTS.md`. The current authorized work package and the canonical web documentation determine each task's scope; this file does not grant permission to execute a package or publish a change.
 
-## Concurrent planning
-
-For TGCV Web only, permanent Work coordination requires demonstrated bidirectional automatic Codex Cloud communication and net operational benefit. Human handoff is a contingency; if manual-only, use direct Direction–Codex coordination and Work for occasional planning. Do not block authorized development on the pilot. Execute complete authorized packages autonomously, consolidate returns, avoid duplicate reviews and escalate only material scope, architecture, risk, permission or acceptance decisions. The authorized read-only Initial Prompt precedes the three initial packages; its accepted result is shared via GitHub, with per-session preflight. Never infer Git, Actions, spending or publication permissions. Record actual coordination time, handoffs, waits and limitations; do not fabricate automation or concurrency.
-
-For TGCV Web only, follow the Master Plan's dependency-driven schedule: after F0 acceptance and package-specific authorization, F1, F3 and F4 stage 1 may proceed concurrently. F2 starts when the required Starlight infrastructure is available, without waiting for F1 closure. F4 stage 2 requires accepted Part I integration in Starlight. Coordinate shared interfaces and branch changes; verify integrated regressions before F5. Planning does not grant execution or publication permission.
-
-For TGCV Web, D01–D06 established human handoff as an initial contingency. Follow [Work Workflow](../06_WEB/development/TGCV_WEB_WORK_WORKFLOW.md) and the [shared Work–Codex contract](../06_WEB/development/technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). Automated dispatch, persistent scheduling and independent Codex session concurrency are not accredited. Verify ficha revision/hash, session receipt, authorization, exact base, accepted predecessors and exclusive ownership. A receipt is not acceptance; return the structured result with attempt, evidence and remaining effort. Stop affected consumers on interface or base divergence; preserve independent authorized work. GitHub remains authoritative. Respect package ownership and do not write concurrently to another package's assigned files or deliverables. Protect LB0 once established by PT0-TRANS-07: do not overwrite backup artifacts or restore/change repository references without explicit authorization.
-
 ## Platform and operating model
 
 Build **one Astro application** in `web/`, with Starlight for detailed content. Reuse shared components, styles, identity, routes, and language handling across SP1–SP4. Do not introduce a second production website or install a full replacement template over the existing Home.
@@ -37,6 +29,12 @@ Scientific pages and evidence dossiers follow the current matrix and original so
 The Home Playground should explain an intervention and changes in accessible transformations without invented model output. The Integrated TGCV Demonstrator combines TGCV Full Chain with the VALUE methodological journey in one interface with coherent state and traceability. **Value Explorer has no pre-existing implementation** to audit; design that capability within the integrated demonstrator.
 
 Learning explorers are tied to the book's canonical specifications and objectives. SP2 owns editorial meaning; SP4 owns implementation. Keep editorial, logic, presentation, and integration layers separate; use one calculation model for both languages. The [technical contract](../06_WEB/development/technical/TGCV_WEB_LEARNING_EXPLORERS_CONTRACT.md) contains the functional cases, dependencies, and gaps. Do not implement unapproved interactive resources.
+
+## Package admission and concurrent execution
+
+Before the initial three packages (PT1.1, PT3.1 and PT4.1), verify the accepted read-only [Initial Prompt diagnosis](../06_WEB/development/TGCV_WEB_CODEX_INITIAL_PROMPT.md) and its authorized persisted reference. Each session performs its own admission checks. Follow the Master Plan's dependency-driven schedule: F1, F3 and F4 stage 1 may proceed concurrently after package-specific authorization; F2 starts when the required Starlight infrastructure is available; F4 stage 2 requires accepted Part I integration. Verify integrated regressions before F5.
+
+Apply the [shared Work–Codex contract](../06_WEB/development/technical/TGCV_WEB_WORK_CODEX_CONTRACT.md) and [Work Workflow](../06_WEB/development/TGCV_WEB_WORK_WORKFLOW.md) for the authorized coordination channel. Do not assume automated dispatch, persistent scheduling or concurrent sessions are accredited. Record observable session identity, ficha revision/hash, receipt, actual channel, attempts, handoffs, waits and limitations. A receipt is not acceptance. Return one structured result with evidence and remaining effort; ordinary technical corrections remain within the authorized package. Do not block independent authorized development on the coordination pilot. PT4.1 localization does not authorize auditing results until Direction confirms the reference experiment, revision and access.
 
 ## Engineering, dependencies and validation
 
