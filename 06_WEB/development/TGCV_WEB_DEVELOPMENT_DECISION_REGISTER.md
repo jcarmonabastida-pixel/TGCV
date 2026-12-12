@@ -113,3 +113,8 @@ PT3.1 integrado y cerrado con reservas por [DEC-WEB-PT3.1-001](work-packages/EXE
 ### DEC-WEB-EXEC-PT3.2-001 · 2026-12-12
 
 Dirección autoriza únicamente el intento 1 de [PT3.2 v0.1](work-packages/EXEC-002/PT3.2.md), SHA-256 `a5fd9f67a0872d80fe1c57dcf8b0c3ba367c75b14a7d2b1dd4c0376a5a58e588`, en Codex Cloud sobre `5710f6577f8979a5c7c600268dc10e1ea7db6b6c`, rama local web/pt3-2-auditoria-expedientes. EV-01 v0.1 permanece intacto. Solo lectura documental, pruebas locales y los tres derivados indicados hasta retorno o bloqueo. Única escritura remota permitida, registro administrativo previo. Sin verificación material, cambios en main, Core, matriz o web, Actions, TinyFish, gasto API, corrector, transferencia del candidato, integración, publicación ni sucesores.
+
+
+### DEC-WEB-TRACK-002 · 2026-12-12
+
+Dirección autoriza implementación y validación local del cuadro de mando vivo conforme al [acta](work-packages/TRACK-002/DEC-WEB-TRACK-002.md) y [encargo Codex](work-packages/TRACK-002/Encargo-Codex.md). TRACK-001 pendiente de aceptación integrada. Creación remota, Pages, ejecución hospedada y publicación reservadas. Sin cambios en main, EXEC-001 ni código web principal.
