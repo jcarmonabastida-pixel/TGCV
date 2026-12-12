@@ -2,15 +2,9 @@
 
 ## Finalidad
 
-La adopción permanente de Work queda condicionada a acreditar comunicación automática bidireccional con Codex Cloud y beneficio operativo neto. El relevo humano es contingencia inicial; si es exclusivamente manual, Dirección coordina Codex directamente y utiliza Work puntualmente. Si es parcial, Dirección decide según beneficio neto. El piloto no bloquea el desarrollo autorizado.
+Este encargo permite a Codex Cloud comprender el estado real de TGCV Web antes de iniciar su desarrollo concurrente. Su objetivo es establecer una visión contrastada de la arquitectura, los componentes reutilizables, las fuentes editoriales y científicas, las experiencias interactivas, la infraestructura de validación y las dependencias entre paquetes.
 
-El Initial Prompt autorizado, de solo lectura, precede a PT1.1, PT3.1 y PT4.1. Work intenta despacho, seguimiento y recepción automática del diagnóstico; registra sesión, canal, acuse, tiempos y evidencia, sin simular capacidades ni usar TinyFish o API de pago. Si falla, completar por dirección directa. Dirección acepta el diagnóstico y autoriza persistencia; cada sesión sucesora verifica su preflight. Durante ejecución autorizada acreditar concurrencia efectiva y realimentación automática. Medir carga humana, esperas, duplicación y retrabajo evitado. No añadir fases preparatorias.
-
-Contrastar EXEC-001 v0.1 y las tres fichas con la revisión autorizada, si disponibles; informar discrepancias sin modificar planificación ni iniciar sucesores. Registrar canal real de recepción y retorno, sesión, revisión, SHA, tiempos y limitaciones; no declarar automatización por mera disponibilidad de GitHub.
-
-Este encargo permite a Codex Cloud comprender el estado real de TGCV Web antes de desarrollar el primer paquete de F1. **Es un diagnóstico de solo lectura.** Se ejecuta únicamente cuando PT0 haya sido aceptado y Dirección haya autorizado expresamente el inicio correspondiente.
-
-El resultado debe permitir a otra sesión continuar a partir de GitHub sin depender de conversaciones anteriores.
+**Es un diagnóstico de solo lectura**, previo a PT1.1, PT3.1 y PT4.1. Se ejecuta únicamente tras la aceptación formal de PT0 y la autorización expresa de Dirección. El resultado debe permitir a las sesiones sucesoras continuar desde GitHub, sin depender de conversaciones anteriores.
 
 ## Contexto del proyecto
 
@@ -18,7 +12,7 @@ TGCV Web es una aplicación Astro con Starlight para descubrimiento, investigaci
 
 La ingeniería se realiza en Codex Cloud. GitHub es fuente de verdad y las pruebas E2E/accesibilidad se ejecutan en GitHub Actions mediante autorización específica. Los informes vuelven a Codex por revisión humana. El circuito de corrección autónoma está congelado y no condiciona F1.
 
-D01–D06 establecieron el relevo humano inicial; la adopción permanente está condicionada. Antes del diagnóstico, comprobar la aceptación formal de PT0, el resultado de esa evaluación, la planificación vigente y el manifiesto de LB0 de PT0-TRANS-07. Contrastar la referencia autorizada del checkout con LB0 y explicar divergencias; no restaurar ni modificar referencias. Si falta una condición de inicio, detenerse y comunicarla.
+Antes del diagnóstico, comprobar la aceptación formal de PT0, la autorización del encargo, la planificación vigente y el manifiesto de LB0 de PT0-TRANS-07. Contrastar la referencia autorizada del checkout con LB0 y explicar divergencias; no restaurar ni modificar referencias. Si falta una condición de inicio, detenerse y comunicarla.
 
 Consultar [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). El diagnóstico devuelve datos de planificación, no un candidato de implementación; registrar la revisión de ficha y el SHA admitido, y declarar sin candidato. No iniciar encargos sucesores.
 
@@ -41,14 +35,16 @@ En cada punto indicar qué se ha comprobado directamente, qué procede de docume
 
 ## Planificación concurrente
 
-Identificar dependencias y oportunidades de trabajo independiente para F1, F3 y F4 etapa 1 (Playground y demostrador), así como la infraestructura necesaria para F2. F4 etapa 2 (exploradores) espera la integración aceptada de Parte I en Starlight. Proponer paquetes delimitados sin iniciarlos.
+Contrastar EXEC-001 v0.1 y las tres fichas iniciales, si están disponibles y autorizadas, con el estado real del repositorio. Informar discrepancias sin modificar la planificación. Identificar dependencias y oportunidades de trabajo independiente para F1, F3 y F4 etapa 1 (Playground y demostrador), así como la infraestructura necesaria para F2. F4 etapa 2 (exploradores) espera la integración aceptada de Parte I en Starlight. Proponer paquetes delimitados sin iniciarlos.
 
 Consultar la WBS, dependencias, cronograma y asignaciones vigentes identificados en GitHub. F2 comienza cuando dispone de infraestructura Starlight, sin esperar al cierre de F1. Identificar archivos compartidos, interfaces, posibles conflictos y entregables que habilitan otros paquetes. Reconocer la corrección obligatoria de `aria-prohibited-attr` del selector de idioma en PT1.1, sin implementarla en este diagnóstico.
 
 ## Entregable
 
-Redactar un informe breve y estructurado con: estado del repositorio, arquitectura y componentes reutilizables, fuentes y versiones, estado de los cuatro subproyectos, riesgos y carencias, pruebas disponibles y propuesta de primer paquete ejecutable. Incluir rutas, SHA y referencias contrastables, junto con un diagrama de dependencias si aclara la continuidad.
+Redactar un informe breve y estructurado con: estado del repositorio, arquitectura y componentes reutilizables, fuentes y versiones, estado de los cuatro subproyectos, riesgos y carencias, pruebas disponibles y valoración de la preparación de los tres primeros paquetes ejecutables. Incluir rutas, SHA y referencias contrastables, junto con un diagrama de dependencias si aclara la continuidad.
 
 Incluir una tabla reutilizable por Work con ID de paquete, predecesores, entregables, archivos/componentes, riesgos, estimación preliminar (o desconocida), referencias y condiciones de aceptación. Distinguir planificación de autorización y hechos de propuestas.
 
-No cerrar PT0, no iniciar PT1.1, no modificar los maestros y no publicar el diagnóstico sin autorización. Presentar resultados para revisión de Dirección y detener la tarea.
+Registrar, cuando sean observables, el canal real de recepción y retorno, identificador de sesión, revisión del encargo, SHA, tiempos y limitaciones. Estos datos permiten al coordinador evaluar la comunicación Work–Codex conforme al Work Workflow; no corresponde a Codex decidir la adopción de Work ni inferir automatización por la mera disponibilidad de GitHub.
+
+No reabrir PT0, no iniciar PT1.1, PT3.1 ni PT4.1, no modificar los maestros y no publicar el diagnóstico sin autorización. Presentar resultados para revisión de Dirección y detener la tarea.
