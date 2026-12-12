@@ -110,3 +110,7 @@ Verificación parcial de teclado y presentación de escritorio. Pendientes revis
 ### DEC-WEB-TRACK-006 · 2026-12-12 · Aceptación definitiva
 
 Dirección [aprueba y cierra TRACK-001 y TRACK-002](work-packages/TRACK-002/DEC-WEB-TRACK-006.md). El [cuadro de mando](https://jcarmonabastida-pixel.github.io/TGCV-Tracking/) y su [procedimiento](tracking/README.md) quedan en operación como instrumento oficial de seguimiento. Se conserva la reserva de evaluación humana con lector de pantalla, sin declarar conformidad WCAG completa. Sin cambios en los 46 paquetes.
+
+### TRACK-RECON-001 · 2026-12-12
+
+[Conciliación de los retornos de PT1.1, PT3.2 y PT4.1](work-packages/TRACK-002/TRACK-RECON-001.md). PT3.2 completó el intento documental local. Siguen pendientes la decisión de transferencia y la revisión independiente. El registro no habilita ejecución adicional ni sucesores.
