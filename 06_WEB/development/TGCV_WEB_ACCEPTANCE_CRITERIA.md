@@ -2,10 +2,6 @@
 
 ## 1. Principio de aceptación
 
-La adopción permanente de Work como oficina técnica queda condicionada a acreditar comunicación automática bidireccional con Codex Cloud y beneficio operativo neto. El relevo humano de D01–D06 es una contingencia inicial, no el modelo objetivo. Si la comunicación es exclusivamente manual, Dirección coordinará Codex directamente y utilizará Work puntualmente para planificación y análisis; si es parcial, decidirá según beneficio neto. El desarrollo autorizado no queda subordinado al piloto.
-
-El Initial Prompt será el primer encargo real, de solo lectura y con autorización expresa, antes de PT1.1, PT3.1 y PT4.1. Intentar desde Work despacho, seguimiento y recepción automática del diagnóstico, con identidad de sesión y evidencia verificable; no simular capacidades ni usar TinyFish o API de pago. Si falla, comunicar el límite y completar el reconocimiento por dirección directa. Dirección acepta el diagnóstico y autoriza su persistencia; cada sesión sucesora verifica su propio preflight. Durante ejecución autorizada acreditar concurrencia efectiva, retorno y correcciones bidireccionales sin relevo manual. Medir horas humanas de coordinación, intervenciones, transferencias, esperas, duplicación, esfuerzo activo y retrabajo evitado; distinguir QA útil de administración. El 10–15 % de sobrecarga administrativa sobre esfuerzo activo total es referencia propuesta, no umbral validado ni aprobado. Dirección decide continuidad según evidencia.
-
 La aceptación comprueba que un resultado satisface su función, conserva la fidelidad científica y editorial y puede mantenerse. **Compilar no basta**: cada paquete necesita las pruebas y revisiones adecuadas a su alcance.
 
 La validación técnica se realiza en Codex Cloud. Las pruebas de navegador se ejecutan en GitHub Actions cuando corresponda y estén autorizadas. Un revisor humano examina evidencias y exclusiones y devuelve los fallos a Codex para su corrección.
@@ -18,6 +14,8 @@ La validación técnica se realiza en Codex Cloud. Las pruebas de navegador se e
 | Subproyecto | Integración y cumplimiento del propósito global del área |
 | Candidata F5 | Recorridos completos y coherencia de la plataforma |
 | Publicación | Disponibilidad pública, permisos, destinos y condiciones legales, por decisión separada |
+
+El reconocimiento inicial se acepta por su diagnóstico contrastable, cobertura de fuentes, riesgos y preparación de los tres paquetes, no por capacidades de comunicación entre herramientas. La aceptación de planificación no sustituye la de entregables ni los permisos específicos.
 
 ## 2. Calidad transversal
 
@@ -69,16 +67,13 @@ Cada informe debe especificar qué se ejecutó y con qué referencia; distinguir
 
 Las protecciones del navegador y del ejecutor no se relajan para salvar una prueba. La revalidación se solicita según su autorización específica; el procedimiento técnico se desarrolla en el [contrato de navegadores](technical/TGCV_WEB_BROWSER_VALIDATION_CONTRACT.md).
 
-
 ### Decisión PT0-TRANS-06 · 2026-12-11
 
-D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). PT0-TRANS-06 está cerrado con reservas operativas conforme a su acta; aplicar [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). Las capacidades automáticas no acreditadas se evalúan durante el piloto, sin reducir puertas de autorización; PT0 y F0 están cerrados.
-
+D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). PT0-TRANS-06 está cerrado con reservas operativas conforme a su acta; aplicar [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). La decisión DEC-WEB-GOV-002 elimina la evaluación experimental adicional; PT0 y F0 están cerrados.
 
 ### Reconciliación posterior · 2026-12-11
 
 PT0-TRANS-06 cerrado con reservas operativas conforme al [acta de Dirección](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/decisions/PT0-TRANS-06_ACTA_DE_CIERRE.md); PT0-TRANS-07 cerrado conforme a su acta en `06_WEB/development/work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md`. Las condiciones históricas de cierre de ambos paquetes han sido satisfechas a efectos de recepción. Reservas de planificación: actualizar D01–D06 en versión operativa derivada, descontar esfuerzo completado y calibrar capacidades, festivos y esperas antes de fijar fechas. La observación ARIA se traslada obligatoriamente a PT1.1 por decisión ya aprobada. PT0 y F0 están cerrados por aceptación global expresa; no se autoriza implementación ni nuevos despachos.
-
 
 ### Aceptación global · 2026-12-11
 
