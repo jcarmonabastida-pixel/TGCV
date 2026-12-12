@@ -106,3 +106,7 @@ Verificación parcial de teclado y presentación de escritorio. Pendientes revis
 ### DEC-WEB-TRACK-005 · 2026-12-12 · Validación adicional
 
 [TRACK-005-QA-001](work-packages/TRACK-002/TRACK-005-QA-001.md) favorable. 90 combinaciones sin desbordamiento horizontal, 18 análisis axe sin infracciones detectadas, filtro y apertura por teclado correctos en tres motores. Evaluación humana con lector de pantalla pendiente. Sin cierre de TRACK-001 ni TRACK-002.
+
+### DEC-WEB-TRACK-006 · 2026-12-12 · Aceptación definitiva
+
+Dirección [aprueba y cierra TRACK-001 y TRACK-002](work-packages/TRACK-002/DEC-WEB-TRACK-006.md). El [cuadro de mando](https://jcarmonabastida-pixel.github.io/TGCV-Tracking/) y su [procedimiento](tracking/README.md) quedan en operación como instrumento oficial de seguimiento. Se conserva la reserva de evaluación humana con lector de pantalla, sin declarar conformidad WCAG completa. Sin cambios en los 46 paquetes.

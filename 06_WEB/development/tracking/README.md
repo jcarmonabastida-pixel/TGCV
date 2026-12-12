@@ -1,6 +1,6 @@
-# TGCV Web · TRACK-001
+# TGCV Web · TRACK-001 y TRACK-002
 
-**Procedimiento candidato para Dirección.** [Consultar los 46 WP](WP-STATUS.csv) · [Histórico](WP-HISTORY.csv) · [Libro](TGCV-WEB-TRACK-001.xlsx)
+**Procedimiento oficial de Dirección. [Aceptación definitiva](../work-packages/TRACK-002/DEC-WEB-TRACK-006.md).** [Consultar los 46 WP](WP-STATUS.csv) · [Histórico](WP-HISTORY.csv) · [Libro](TGCV-WEB-TRACK-001.xlsx)
 
 GitHub muestra los CSV como tablas. Buscar por WP y recargar tras cada commit. Cada revisión contiene una instantánea completa. El Excel ofrece filtros, agrupaciones, fórmulas y gráficos al abrirlo en un lector compatible. No se requiere ningún servicio de sincronización.
 
@@ -14,7 +14,7 @@ El indicador de aceptación conserva la categoría original «Aceptado y cerrado
 
 ## TRACK-002 · Manual de Dirección
 
-Visor de solo lectura integrado en la rama documental. Dirección prevista `https://jcarmonabastida-pixel.github.io/TGCV-Tracking/`. Tras la autorización y publicación, abrirlo en HTTPS y mantener la pestaña visible. Dashboard cuenta WP, no horas. Cada barra tiene su cifra. Seguimiento permite buscar por texto, combinar fase, responsable y estado, ordenar y abrir fichas con Intro. Histórico conserva el orden del CSV por defecto y muestra también hitos sin WP. Limpiar restablece los filtros. Los campos vacíos carecen de dato o asunto vigente. Contrastar el cierre y la integración por separado.
+[Abrir el cuadro de mando](https://jcarmonabastida-pixel.github.io/TGCV-Tracking/). Mantener la pestaña visible para la consulta automática. Dashboard cuenta WP, no horas. Cada barra tiene su cifra. Seguimiento permite buscar por texto, combinar fase, responsable y estado, ordenar y abrir fichas con Intro. Histórico conserva el orden del CSV por defecto y muestra también hitos sin WP. Limpiar restablece los filtros. Los campos vacíos carecen de dato o asunto vigente. Contrastar el cierre y la integración por separado.
 
 Comprobar el SHA, la fecha de datos y la hora local de consulta. Cada 180 s visibles se pregunta por el último commit de la ruta JSON en strategy/tgcv-web-master. Las pestañas ocultas suspenden la consulta. Al volver o recuperar conexión se respeta un mínimo de 60 s entre intentos y la espera por errores o cuota. Una revisión nueva carga el JSON por SHA y conserva el contexto compatible. Si hay error, consultar la última válida guardada en el navegador y esperar el reintento. Sin copia inicial no se presentan cifras. Web Locks y almacenamiento local coordinan pestañas del mismo origen y perfil. Su bloqueo puede multiplicar consultas. La cuota pública se comparte por IP. Objetivo inferior a cuatro minutos en condiciones normales, sujeto a cachés, red y cuota.
 
@@ -104,7 +104,7 @@ Chromium local. Capturas por vista en 1920×1080, 1440×900, 1366×768, 1024×76
 
 ## Publicación autorizada por DEC-WEB-TRACK-005
 
-Trasladar solo los archivos de viewer/ a la raíz del repositorio de publicación. Probar enlace, CORS, ETag, cuota, persistencia, descarga y latencia con una transición auténtica autorizada. Ante fallo, suspender la exposición bajo autorización, conservar las revisiones y diagnosticar sin reescribir historial. TRACK-001 y TRACK-002 siguen abiertos.
+Trasladar solo los archivos de viewer/ a la raíz del repositorio de publicación. Probar enlace, CORS, ETag, cuota, persistencia, descarga y latencia con una transición auténtica autorizada. Ante fallo, suspender la exposición bajo autorización, conservar las revisiones y diagnosticar sin reescribir historial.
 
 ## Uso tras DEC-WEB-TRACK-004
 
