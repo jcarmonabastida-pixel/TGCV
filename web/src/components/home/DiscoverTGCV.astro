@@ -1,60 +1,26 @@
 ---
+import { destination, type Locale } from '../../lib/site-navigation';
+import { homeContent } from '../../lib/home-content';
 interface Props {
-  exploreHref: string;
-  investigateHref: string;
-  learnHref: string;
-  experimentHref: string;
-  connectHref: string;
+  lang: Locale;
 }
+const { lang } = Astro.props;
 
-const { exploreHref, investigateHref, learnHref, experimentHref, connectHref } = Astro.props;
-
-const destinations = [
-  {
-    title: 'Explora',
-    description: 'Comprende la propuesta de TGCV y las ideas que la sustentan.',
-    label: 'Descubrir la propuesta',
-    href: exploreHref,
-  },
-  {
-    title: 'Investiga',
-    description: 'Consulta las preguntas abiertas, los métodos y la evidencia disponible.',
-    label: 'Conocer la investigación',
-    href: investigateHref,
-  },
-  {
-    title: 'Aprende',
-    description: 'Profundiza en los fundamentos y accede a cursos, guías y lecturas.',
-    label: 'Explorar los contenidos',
-    href: learnHref,
-  },
-  {
-    title: 'Experimenta',
-    description: 'Explora demostradores, laboratorios y posibles aplicaciones.',
-    label: 'Ver experiencias',
-    href: experimentHref,
-  },
-  {
-    title: 'Conecta',
-    description: 'Descubre cómo participar y contribuir al programa.',
-    label: 'Conocer cómo participar',
-    href: connectHref,
-  },
-];
+const t = homeContent[lang].discover;
 ---
 
 <div class="discover">
-  <h2 class="discover__heading">Descubre TGCV</h2>
+  <h2 class="discover__heading">{t.heading}</h2>
 
   <div class="discover__grid">
-    {destinations.map((destination) => (
+    {t.items.map((item) => (
       <div class="discover__item">
-        <h3 class="discover__title">{destination.title}</h3>
+        <h3 class="discover__title">{item.title}</h3>
 
-        <p class="discover__description">{destination.description}</p>
+        <p class="discover__description">{item.description}</p>
 
-        <a class="discover__link" href={destination.href}>
-          {destination.label}
+        <a class="discover__link" {...destination(item.id, lang, homeContent[lang].pending)}>
+          {item.label}
         </a>
       </div>
     ))}

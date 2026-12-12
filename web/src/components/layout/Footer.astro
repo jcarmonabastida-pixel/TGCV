@@ -2,52 +2,17 @@
 import Container from './Container.astro';
 import SocialLinks from './SocialLinks.astro';
 
-interface FooterLink {
-  label: string;
-  href?: string;
-}
-
+import { site, sections, type Locale } from '../../lib/site-navigation';
 interface Props {
-  navigation?: FooterLink[];
-  legal?: FooterLink[];
-  licenses?: FooterLink[];
+  lang: Locale;
 }
-
-const {
-  navigation = [
-    { label: 'Explora' },
-    { label: 'Investiga' },
-    { label: 'Aprende' },
-    { label: 'Experimenta' },
-    { label: 'Conecta' },
-  ],
-  legal = [
-    { label: 'Términos de uso' },
-    { label: 'Política de privacidad' },
-    { label: 'Política de cookies' },
-  ],
-  licenses = [
-    { label: 'Licencia de contenidos de investigación' },
-    { label: 'Licencias de software' },
-    { label: 'Licencias y atribuciones de terceros' },
-  ],
-} = Astro.props;
-
+const { lang } = Astro.props;
+const t = site[lang];
 const groups = [
-  {
-    title: 'Descubre TGCV',
-    links: navigation,
-  },
-  {
-    title: 'Legal',
-    links: legal,
-  },
-  {
-    title: 'Investigación abierta y software',
-    links: licenses,
-  },
+  { title: t.discover, links: sections.map((id) => t.navigation[id]) },
+  { title: 'Legal', links: t.legal },
+  { title: t.research, links: t.licenses },
 ];
-
 const year = new Date().getFullYear();
 ---
 
@@ -61,15 +26,9 @@ const year = new Date().getFullYear();
             <span class="footer__tg">TG</span><span class="footer__cv">CV</span>
           </div>
 
-          <p class="footer__name">Transformaciones Generativas y Construcción de Valor</p>
-
-          <p class="footer__description">
-            Un programa de investigación aplicada e innovación que explora cómo ampliar las
-            posibilidades de transformación de los sistemas puede contribuir a la construcción de
-            valor.
-          </p>
-
-          <SocialLinks />
+          <p class="footer__name">{t.identity.join(' ')}</p>
+          <p class="footer__description">{t.description}</p>
+          <SocialLinks lang={lang} />
         </div>
 
         {groups.map((group) => (
@@ -79,7 +38,7 @@ const year = new Date().getFullYear();
             <ul class="footer__links">
               {group.links.map((link) => (
                 <li>
-                  {link.href ? <a href={link.href}>{link.label}</a> : <span>{link.label}</span>}
+                  <span>{link}</span>
                 </li>
               ))}
             </ul>

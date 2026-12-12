@@ -1,26 +1,29 @@
+---
+import type { Locale } from '../../lib/site-navigation';
+import { homeContent } from '../../lib/home-content';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+
+const t = homeContent[lang].why;
+---
+
 <section class="why-tgcv">
   <div class="why-tgcv__content">
-    <h2>¿Por qué TGCV?</h2>
+    <h2>{t.heading}</h2>
 
-    <p class="why-tgcv__lead">
-      Los sistemas pueden llegar a realizar transformaciones que hoy están fuera de su alcance.
-    </p>
+    <p class="why-tgcv__lead">{t.lead}</p>
 
-    <p class="why-tgcv__text">
-      TGCV estudia cómo se amplía el conjunto de transformaciones accesibles a un sistema y qué
-      nuevas oportunidades surgen de ello.
-    </p>
+    <p class="why-tgcv__text">{t.study}</p>
 
-    <p class="why-tgcv__text">
-      Su propósito es llevar esas nuevas opciones a la práctica y explorar cómo pueden contribuir a
-      construir valor.
-    </p>
+    <p class="why-tgcv__text">{t.purpose}</p>
   </div>
 
   <figure class="why-tgcv__illustration">
     <img
       src="/images/tgcv-why-illustration.webp"
-      alt="Ilustración conceptual de un sistema que amplía sus posibilidades de transformación."
+      alt={t.alt}
       width="705"
       height="425"
       loading="lazy"

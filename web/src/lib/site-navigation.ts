@@ -1,0 +1,67 @@
+export const sections = ['explore', 'investigate', 'learn', 'experiment', 'connect'] as const;
+export type SectionId = (typeof sections)[number];
+export const homeRoutes = { es: '/', en: '/en/' } as const;
+export type Locale = keyof typeof homeRoutes;
+export type RoutePair = Record<Locale, string>;
+export const languages = { es: 'Español', en: 'English' };
+export const site = {
+  es: {
+    identity: ['Transformaciones Generativas', 'y Construcción de Valor'],
+    navigation: {
+      explore: 'Explora',
+      investigate: 'Investiga',
+      learn: 'Aprende',
+      experiment: 'Experimenta',
+      connect: 'Conecta',
+    },
+    learning: ['Fundamentos', 'Cursos y guías', 'Lecturas'],
+    open: 'Abrir menú de navegación',
+    close: 'Cerrar menú de navegación',
+    primary: 'Navegación principal',
+    learn: 'Mostrar opciones de Aprende',
+    language: 'Idioma',
+    description:
+      'Un programa de investigación aplicada e innovación que explora cómo ampliar las posibilidades de transformación de los sistemas puede contribuir a la construcción de valor.',
+    discover: 'Descubre TGCV',
+    research: 'Investigación abierta y software',
+    legal: ['Términos de uso', 'Política de privacidad', 'Política de cookies'],
+    licenses: [
+      'Licencia de contenidos de investigación',
+      'Licencias de software',
+      'Licencias y atribuciones de terceros',
+    ],
+  },
+  en: {
+    identity: ['Generative Transformations', 'and Value Construction'],
+    navigation: {
+      explore: 'Explore',
+      investigate: 'Investigate',
+      learn: 'Learn',
+      experiment: 'Experiment',
+      connect: 'Connect',
+    },
+    learning: ['Foundations', 'Courses and guides', 'Readings'],
+    open: 'Open navigation menu',
+    close: 'Close navigation menu',
+    primary: 'Main navigation',
+    learn: 'Show Learn options',
+    language: 'Language',
+    description:
+      'A programme of applied research and innovation exploring how expanding the transformations available to systems may contribute to value construction.',
+    discover: 'Discover TGCV',
+    research: 'Open Research & Software',
+    legal: ['Terms of Use', 'Privacy Policy', 'Cookie Policy'],
+    licenses: [
+      'Research Content License',
+      'Software Licenses',
+      'Third-Party Licenses & Attributions',
+    ],
+  },
+};
+
+// Home remains the explicit fallback until each destination has a published pair.
+const destinations: Partial<Record<SectionId | 'demo', RoutePair>> = {};
+export function destination(id: SectionId | 'demo', lang: Locale, pending: string) {
+  const pair = destinations[id];
+  return { href: pair?.[lang] ?? homeRoutes[lang], 'aria-description': pair ? undefined : pending };
+}

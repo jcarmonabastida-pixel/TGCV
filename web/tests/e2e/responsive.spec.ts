@@ -114,121 +114,123 @@ async function expectLayouts(page: Page, width: number) {
   await expectRows(page.locator('.footer__grid > div'), expectedRows(width, 4));
 }
 
-test.describe('Home — composición responsive', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/');
-    await page.evaluate(() => document.fonts.ready);
+for (const route of ['/', '/en/']) {
+  test.describe(route + ' Home — composición responsive', () => {
+    test.beforeEach(async ({ page }) => {
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+    });
+
+    test('F27 — ausencia de desbordamiento horizontal', async ({ page }) => {
+      await expectNoOverflow(page);
+    });
+
+    test('F28 — adaptación de cabecera', async ({ page }) => {
+      await expectHeader(page, page.viewportSize()!.width);
+    });
+
+    test('F29 — distribución de Conceptos', async ({ page }) => {
+      await expectRows(
+        page.locator('.concepts__grid > .concepts__item'),
+        expectedRows(page.viewportSize()!.width, 4),
+      );
+    });
+
+    test('F30 — distribución de Ámbitos', async ({ page }) => {
+      await expectRows(
+        page.locator('.opportunities__grid > .opportunities__item'),
+        expectedRows(page.viewportSize()!.width, 5),
+      );
+    });
+
+    test('F31 — distribución de Descubre TGCV', async ({ page }) => {
+      await expectRows(
+        page.locator('.discover__grid > .discover__item'),
+        expectedRows(page.viewportSize()!.width, 5),
+      );
+    });
+
+    test('F32 — distribución del Footer', async ({ page }) => {
+      await expectRows(
+        page.locator('.footer__grid > div'),
+        expectedRows(page.viewportSize()!.width, 4),
+      );
+    });
   });
 
-  test('F27 — ausencia de desbordamiento horizontal', async ({ page }) => {
-    await expectNoOverflow(page);
-  });
+  test.describe(route + ' Home — transiciones responsive', () => {
+    test.beforeEach(async ({ page }, testInfo) => {
+      test.skip(
+        !testInfo.project.name.endsWith('-desktop'),
+        'Secuencia dinámica ejecutada una vez por motor',
+      );
 
-  test('F28 — adaptación de cabecera', async ({ page }) => {
-    await expectHeader(page, page.viewportSize()!.width);
-  });
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+    });
 
-  test('F29 — distribución de Conceptos', async ({ page }) => {
-    await expectRows(
-      page.locator('.concepts__grid > .concepts__item'),
-      expectedRows(page.viewportSize()!.width, 4),
-    );
-  });
+    test('F33 — restablecimiento del menú al cambiar de anchura', async ({ page }) => {
+      const toggle = page.locator('.header__toggle');
+      const navigation = page.locator('#primary-navigation');
+      const dropdown = navigation.locator('details');
+      const summary = dropdown.locator('summary');
 
-  test('F30 — distribución de Ámbitos', async ({ page }) => {
-    await expectRows(
-      page.locator('.opportunities__grid > .opportunities__item'),
-      expectedRows(page.viewportSize()!.width, 5),
-    );
-  });
+      await page.setViewportSize({ width: 1024, height: 900 });
 
-  test('F31 — distribución de Descubre TGCV', async ({ page }) => {
-    await expectRows(
-      page.locator('.discover__grid > .discover__item'),
-      expectedRows(page.viewportSize()!.width, 5),
-    );
-  });
+      await expectHeader(page, 1024);
+      await toggle.click();
+      await summary.click();
 
-  test('F32 — distribución del Footer', async ({ page }) => {
-    await expectRows(
-      page.locator('.footer__grid > div'),
-      expectedRows(page.viewportSize()!.width, 4),
-    );
-  });
-});
+      await expect(navigation).toBeVisible();
+      await expect(dropdown).toHaveJSProperty('open', true);
 
-test.describe('Home — transiciones responsive', () => {
-  test.beforeEach(async ({ page }, testInfo) => {
-    test.skip(
-      !testInfo.project.name.endsWith('-desktop'),
-      'Secuencia dinámica ejecutada una vez por motor',
-    );
+      await page.setViewportSize({ width: 1025, height: 900 });
 
-    await page.goto('/');
-    await page.evaluate(() => document.fonts.ready);
-  });
+      await expect(toggle).toBeHidden();
+      await expect(navigation).toBeVisible();
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      await expect(dropdown).toHaveJSProperty('open', false);
 
-  test('F33 — restablecimiento del menú al cambiar de anchura', async ({ page }) => {
-    const toggle = page.locator('.header__toggle');
-    const navigation = page.locator('#primary-navigation');
-    const dropdown = navigation.locator('details');
-    const summary = dropdown.locator('summary');
+      await page.setViewportSize({ width: 1024, height: 900 });
 
-    await page.setViewportSize({ width: 1024, height: 900 });
+      await expectHeader(page, 1024);
+      await expect(dropdown).toHaveJSProperty('open', false);
 
-    await expectHeader(page, 1024);
-    await toggle.click();
-    await summary.click();
+      await toggle.click();
+      await expect(navigation).toBeVisible();
+      await expect(dropdown).toHaveJSProperty('open', false);
+    });
 
-    await expect(navigation).toBeVisible();
-    await expect(dropdown).toHaveJSProperty('open', true);
+    test('F34 — límites responsive aprobados', async ({ page }) => {
+      test.setTimeout(90_000);
 
-    await page.setViewportSize({ width: 1025, height: 900 });
+      for (const width of [320, 640, 641, 768, 769, 1024, 1025]) {
+        await test.step(`Viewport de ${width} CSS px`, async () => {
+          await page.setViewportSize({ width, height: 900 });
 
-    await expect(toggle).toBeHidden();
-    await expect(navigation).toBeVisible();
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(dropdown).toHaveJSProperty('open', false);
-
-    await page.setViewportSize({ width: 1024, height: 900 });
-
-    await expectHeader(page, 1024);
-    await expect(dropdown).toHaveJSProperty('open', false);
-
-    await toggle.click();
-    await expect(navigation).toBeVisible();
-    await expect(dropdown).toHaveJSProperty('open', false);
-  });
-
-  test('F34 — límites responsive aprobados', async ({ page }) => {
-    test.setTimeout(90_000);
-
-    for (const width of [320, 640, 641, 768, 769, 1024, 1025]) {
-      await test.step(`Viewport de ${width} CSS px`, async () => {
-        await page.setViewportSize({ width, height: 900 });
-
-        await expectHeader(page, width);
-        await expectHero(page, width);
-        await expectLayouts(page, width);
-        await expectNoOverflow(page);
-
-        if (width <= 1024) {
-          const toggle = page.locator('.header__toggle');
-          const navigation = page.locator('#primary-navigation');
-          const summary = navigation.locator('summary');
-
-          await toggle.click();
-          await expect(navigation).toBeVisible();
+          await expectHeader(page, width);
+          await expectHero(page, width);
+          await expectLayouts(page, width);
           await expectNoOverflow(page);
 
-          await summary.click();
-          await expect(navigation.locator('.header__submenu')).toBeVisible();
-          await expectNoOverflow(page);
+          if (width <= 1024) {
+            const toggle = page.locator('.header__toggle');
+            const navigation = page.locator('#primary-navigation');
+            const summary = navigation.locator('summary');
 
-          await toggle.click();
-          await expect(navigation).toBeHidden();
-        }
-      });
-    }
+            await toggle.click();
+            await expect(navigation).toBeVisible();
+            await expectNoOverflow(page);
+
+            await summary.click();
+            await expect(navigation.locator('.header__submenu')).toBeVisible();
+            await expectNoOverflow(page);
+
+            await toggle.click();
+            await expect(navigation).toBeHidden();
+          }
+        });
+      }
+    });
   });
-});
+}

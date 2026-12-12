@@ -103,8 +103,8 @@ test.describe('Home — navegación y enlaces', () => {
 
     await expect(english).toBeVisible();
     await expect(english).toHaveText('EN');
-    await expect(english).toHaveAttribute('aria-label', 'English, no disponible todavía');
-    await expect(languages.getByRole('link')).toHaveCount(0);
+    await expect(english).toHaveAccessibleName('English');
+    await expect(languages.getByRole('link')).toHaveAttribute('href', '/en/');
   });
 });
 
@@ -143,7 +143,7 @@ test.describe('Home — desplegable Aprende', () => {
     await summary.click();
     await expect(submenu).toBeVisible();
 
-    await controls(page).header.locator('.header__languages').click();
+    await controls(page).header.locator('.header__current-language').click();
 
     await expect(dropdown).toHaveJSProperty('open', false);
     await expect(submenu).toBeHidden();

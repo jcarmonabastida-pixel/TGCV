@@ -1,46 +1,19 @@
 ---
+import { destination, type Locale } from '../../lib/site-navigation';
+import { homeContent } from '../../lib/home-content';
 interface Props {
-  learnHref: string;
+  lang: Locale;
 }
+const { lang } = Astro.props;
 
-const { learnHref } = Astro.props;
-
-const concepts = [
-  {
-    title: 'Pensamiento sistémico',
-    icon: '/icons/systems-thinking.svg',
-    category: 'Perspectiva',
-    description:
-      'Una perspectiva para comprender los sistemas, sus relaciones y el contexto en el que funcionan.',
-  },
-  {
-    title: 'Ingeniería de sistemas',
-    icon: '/icons/systems-engineering.svg',
-    category: 'Disciplina',
-    description: 'La disciplina que permite diseñar, desarrollar, integrar y transformar sistemas.',
-  },
-  {
-    title: 'Inteligencia transformacional',
-    icon: '/icons/transformational-intelligence.svg',
-    category: 'Capacidad integradora',
-    description:
-      'Una capacidad integradora en desarrollo para comprender e identificar cómo cambian las posibilidades de transformación de un sistema y evaluar qué nuevas opciones pueden abrirse.',
-  },
-  {
-    title: 'Construcción de valor',
-    icon: '/icons/value-construction.svg',
-    category: 'Marco aplicado',
-    description:
-      'Un marco práctico para explorar oportunidades, comparar alternativas y orientar decisiones y acciones hacia la construcción de valor.',
-  },
-];
+const t = homeContent[lang].concepts;
 ---
 
 <div class="concepts">
-  <h2 class="concepts__heading">Cuatro conceptos que se complementan</h2>
+  <h2 class="concepts__heading">{t.heading}</h2>
 
   <div class="concepts__grid">
-    {concepts.map((concept) => (
+    {t.items.map((concept) => (
       <div class="concepts__item">
         <img
           class="concepts__icon"
@@ -59,7 +32,7 @@ const concepts = [
   </div>
 
   <p class="concepts__action">
-    <a href={learnHref}>Conoce los fundamentos en Aprende.</a>
+    <a {...destination('learn', lang, homeContent[lang].pending)}>{t.action}</a>
   </p>
 </div>
 

@@ -1,43 +1,38 @@
 ---
+import { destination, type Locale } from '../../lib/site-navigation';
+import { homeContent } from '../../lib/home-content';
 interface Props {
-  description: string;
-  exploreHref: string;
-  demoHref: string;
-  exploreLabel?: string;
-  demoLabel?: string;
-  class?: string;
+  lang: Locale;
 }
+const { lang } = Astro.props;
 
-const {
-  description,
-  exploreHref,
-  demoHref,
-  exploreLabel = 'Explorar el programa',
-  demoLabel = 'Ver el demostrador',
-  class: className,
-} = Astro.props;
+const t = homeContent[lang].hero;
 ---
 
-<header class:list={['hero', className]}>
+<header class="hero">
   <div class="hero__content">
-    <p class="hero__question">
-      ¿Qué tendría que cambiar para que un sistema pudiera hacer algo que hoy no puede hacer?
-    </p>
+    <p class="hero__question">{t.question}</p>
 
     <h1 class="hero__title">
-      <span class="hero__title-tg">Abre nuevas posibilidades.</span>
-      <span class="hero__title-cv">Construye valor.</span>
+      <span class="hero__title-tg">{t.first}</span>
+      <span class="hero__title-cv">{t.second}</span>
     </h1>
 
-    <p class="hero__description">{description}</p>
+    <p class="hero__description">{homeContent[lang].description}</p>
 
-    <nav class="hero__actions" aria-label="Acciones principales">
-      <a class="hero__button hero__button--primary" href={exploreHref}>
-        {exploreLabel}
+    <nav class="hero__actions" aria-label={t.actions}>
+      <a
+        class="hero__button hero__button--primary"
+        {...destination('explore', lang, homeContent[lang].pending)}
+      >
+        {t.explore}
       </a>
 
-      <a class="hero__button hero__button--secondary" href={demoHref}>
-        {demoLabel}
+      <a
+        class="hero__button hero__button--secondary"
+        {...destination('demo', lang, homeContent[lang].pending)}
+      >
+        {t.demo}
       </a>
     </nav>
   </div>

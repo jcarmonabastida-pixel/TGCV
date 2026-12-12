@@ -1,34 +1,21 @@
 ---
 import Container from './Container.astro';
 
-interface NavLink {
-  label: string;
-  href?: string;
-}
-
+import { site, sections, type Locale } from '../../lib/site-navigation';
+import { homeRoutes, languages, type RoutePair } from '../../lib/site-navigation';
 interface Props {
-  navigation?: NavLink[];
-  learning?: NavLink[];
-  englishHref?: string;
+  lang: Locale;
+  routes: RoutePair;
 }
-
-const {
-  navigation = [
-    { label: 'Explora' },
-    { label: 'Investiga' },
-    { label: 'Aprende' },
-    { label: 'Experimenta' },
-    { label: 'Conecta' },
-  ],
-  learning = [{ label: 'Fundamentos' }, { label: 'Cursos y guías' }, { label: 'Lecturas' }],
-  englishHref,
-} = Astro.props;
+const { lang, routes } = Astro.props;
+const locales: Locale[] = ['es', 'en'];
+const t = site[lang];
 ---
 
 <header class="site-header">
   <Container>
     <div class="header__inner">
-      <a class="header__identity" href="/">
+      <a class="header__identity" href={homeRoutes[lang]}>
         <!-- prettier-ignore -->
         <span class="header__wordmark">
           <span class="header__tg">TG</span><span class="header__cv">CV</span>
@@ -37,15 +24,17 @@ const {
         <span class="header__separator" aria-hidden="true"></span>
 
         <span class="header__descriptor">
-          <span>Transformaciones Generativas</span>
-          <span>y Construcción de Valor</span>
+          <span>{t.identity[0]}</span>
+          <span>{t.identity[1]}</span>
         </span>
       </a>
 
       <button
         class="header__toggle"
         type="button"
-        aria-label="Abrir menú de navegación"
+        aria-label={t.open}
+        data-open={t.open}
+        data-close={t.close}
         aria-expanded="false"
         aria-controls="primary-navigation"
       >
@@ -62,15 +51,15 @@ const {
         </svg>
       </button>
 
-      <nav id="primary-navigation" class="header__navigation" aria-label="Navegación principal">
+      <nav id="primary-navigation" class="header__navigation" aria-label={t.primary}>
         <ul class="header__links">
-          {navigation.map((item) => (
+          {sections.map((item) => (
             <li class="header__item">
-              {item.href ? <a href={item.href}>{item.label}</a> : <span>{item.label}</span>}
+              <span>{t.navigation[item]}</span>
 
-              {item.label === 'Aprende' && (
+              {item === 'learn' && (
                 <details class="header__dropdown">
-                  <summary aria-label="Mostrar opciones de Aprende">
+                  <summary aria-label={t.learn}>
                     <svg
                       width="16"
                       height="16"
@@ -85,13 +74,9 @@ const {
                   </summary>
 
                   <ul class="header__submenu">
-                    {learning.map((link) => (
+                    {t.learning.map((link) => (
                       <li>
-                        {link.href ? (
-                          <a href={link.href}>{link.label}</a>
-                        ) : (
-                          <span>{link.label}</span>
-                        )}
+                        <span>{link}</span>
                       </li>
                     ))}
                   </ul>
@@ -102,21 +87,27 @@ const {
         </ul>
       </nav>
 
-      <div class="header__languages" aria-label="Idioma">
-        <span class="header__current-language" aria-current="true">
-          ES
-        </span>
-        <span aria-hidden="true">/</span>
-        {englishHref ? (
-          <a href={englishHref} lang="en" hreflang="en">
-            EN
-          </a>
-        ) : (
-          <span lang="en" aria-label="English, no disponible todavía">
-            EN
-          </span>
-        )}
-      </div>
+      <nav class="header__languages" aria-label={t.language}>
+        {locales.map((locale, i) => (
+          <>
+            {i === 1 && <span aria-hidden="true">/</span>}
+            {lang === locale ? (
+              <span class="header__current-language" aria-current="true" lang={locale}>
+                {locale.toUpperCase()}
+              </span>
+            ) : (
+              <a
+                href={routes[locale]}
+                lang={locale}
+                hreflang={locale}
+                aria-label={languages[locale]}
+              >
+                {locale.toUpperCase()}
+              </a>
+            )}
+          </>
+        ))}
+      </nav>
     </div>
   </Container>
 </header>
@@ -130,10 +121,7 @@ const {
 
   function setMenu(open: boolean) {
     toggle?.setAttribute('aria-expanded', String(open));
-    toggle?.setAttribute(
-      'aria-label',
-      open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación',
-    );
+    toggle?.setAttribute('aria-label', open ? toggle.dataset.close! : toggle.dataset.open!);
 
     navigation?.classList.toggle('is-open', open);
 

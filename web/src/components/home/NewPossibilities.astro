@@ -1,56 +1,50 @@
 ---
+import type { Locale } from '../../lib/site-navigation';
+import { homeContent } from '../../lib/home-content';
 interface Props {
-  designPreview?: boolean;
+  lang: Locale;
 }
-
-const { designPreview = false } = Astro.props;
+const { lang } = Astro.props;
+const designPreview = import.meta.env.DEV;
+const t = homeContent[lang].possibilities;
 ---
 
 <div class="possibilities">
   <div class="possibilities__intro">
-    <h2 class="possibilities__heading">¿Qué nuevas posibilidades pueden abrirse?</h2>
+    <h2 class="possibilities__heading">{t.heading}</h2>
 
-    <p class="possibilities__description">
-      Una experiencia guiada basada en un experimento sintético para observar cómo cambia el
-      conjunto de transformaciones accesibles cuando se modifica una condición del sistema.
-    </p>
+    <p class="possibilities__description">{t.description}</p>
   </div>
 
   {designPreview && (
     <div class="possibilities__preview">
-      <p class="possibilities__notice">Maqueta de diseño · Pendiente de integración experimental</p>
+      <p class="possibilities__notice">{t.notice}</p>
 
       <div class="possibilities__comparison">
         <div class="possibilities__state">
-          <h3>Estado inicial</h3>
+          <h3>{t.before}</h3>
 
-          <div class="possibilities__placeholder">Representación del sistema inicial</div>
+          <div class="possibilities__placeholder">{t.initial}</div>
         </div>
 
         <div class="possibilities__intervention">
-          <span>Intervención</span>
+          <span>{t.intervention}</span>
           <span class="possibilities__arrow" aria-hidden="true"></span>
         </div>
 
         <div class="possibilities__state">
-          <h3>Nueva condición</h3>
+          <h3>{t.after}</h3>
 
-          <div class="possibilities__placeholder">Representación del sistema modificado</div>
+          <div class="possibilities__placeholder">{t.modified}</div>
         </div>
       </div>
 
       <div class="possibilities__reflection">
-        <h3>
-          ¿Qué nuevas opciones aparecen cuando un sistema puede hacer algo que antes no estaba a su
-          alcance?
-        </h3>
+        <h3>{t.question}</h3>
 
         <span class="possibilities__rule" aria-hidden="true"></span>
 
-        <p>
-          Ampliar las posibilidades de transformación de un sistema no implica necesariamente que
-          estas se ejecuten ni que generen valor.
-        </p>
+        <p>{t.reflection}</p>
       </div>
     </div>
   )}

@@ -1,85 +1,63 @@
 ---
-import '../styles/global.css';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { homeRoutes, type Locale } from '../lib/site-navigation';
+import { homeContent } from '../lib/home-content';
 import Container from '../components/layout/Container.astro';
 import Section from '../components/layout/Section.astro';
-import Header from '../components/layout/Header.astro';
-import Footer from '../components/layout/Footer.astro';
 import Hero from '../components/home/Hero.astro';
 import WhyTGCV from '../components/home/WhyTGCV.astro';
 import Concepts from '../components/home/Concepts.astro';
 import NewPossibilities from '../components/home/NewPossibilities.astro';
 import OpportunityAreas from '../components/home/OpportunityAreas.astro';
 import DiscoverTGCV from '../components/home/DiscoverTGCV.astro';
+interface Props {
+  lang?: Locale;
+}
+const { lang = 'es' } = Astro.props;
 ---
 
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <meta
-      name="description"
-      content="Un programa de investigación aplicada e innovación sobre cómo la ampliación de las posibilidades de transformación de los sistemas puede contribuir a la construcción de valor."
-    />
-    <title>TGCV</title>
-  </head>
-  <body>
-    <Header />
+<SiteLayout
+  lang={lang}
+  title="TGCV"
+  routes={homeRoutes}
+  description={homeContent[lang].description}
+>
+  <Section background="default" class="home-hero-section">
+    <Container>
+      <Hero lang={lang} />
+    </Container>
+  </Section>
 
-    <main>
-      <Section background="default" class="home-hero-section">
-        <Container>
-          <Hero
-            description="Un programa de investigación aplicada e innovación sobre cómo la ampliación de las posibilidades de transformación de los sistemas puede contribuir a la construcción de valor."
-            exploreHref="/"
-            demoHref="/"
-          />
-        </Container>
-      </Section>
+  <Section background="default" class="home-why-section">
+    <Container>
+      <WhyTGCV lang={lang} />
+    </Container>
+  </Section>
 
-      <Section background="default" class="home-why-section">
-        <Container>
-          <WhyTGCV />
-        </Container>
-      </Section>
+  <Section background="surface">
+    <Container>
+      <Concepts lang={lang} />
+    </Container>
+  </Section>
 
-      <Section background="surface">
-        <Container>
-          <Concepts learnHref="/" />
-        </Container>
-      </Section>
+  <Section background="default">
+    <Container>
+      <NewPossibilities lang={lang} />
+    </Container>
+  </Section>
 
-      <Section background="default">
-        <Container>
-          <NewPossibilities designPreview={import.meta.env.DEV} />
-        </Container>
-      </Section>
+  <Section background="default" class="home-opportunities-section">
+    <Container>
+      <OpportunityAreas lang={lang} />
+    </Container>
+  </Section>
 
-      <Section background="default" class="home-opportunities-section">
-        <Container>
-          <OpportunityAreas />
-        </Container>
-      </Section>
-
-      <Section background="default" class="home-discover-section">
-        <Container>
-          <DiscoverTGCV
-            exploreHref="/"
-            investigateHref="/"
-            learnHref="/"
-            experimentHref="/"
-            connectHref="/"
-          />
-        </Container>
-      </Section>
-    </main>
-
-    <Footer />
-  </body>
-</html>
-
+  <Section background="default" class="home-discover-section">
+    <Container>
+      <DiscoverTGCV lang={lang} />
+    </Container>
+  </Section>
+</SiteLayout>
 <style>
   :global(.home-hero-section) {
     padding-block: var(--space-4) var(--space-4);

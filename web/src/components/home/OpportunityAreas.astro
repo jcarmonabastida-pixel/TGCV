@@ -1,42 +1,23 @@
 ---
-const areas = [
-  {
-    title: 'Transformación organizativa',
-    description: 'Nuevas formas de organizar capacidades, estructuras, relaciones y recursos.',
-  },
-  {
-    title: 'Innovación de productos y servicios',
-    description: 'Nuevas funcionalidades, prestaciones y formas de ofrecer soluciones.',
-  },
-  {
-    title: 'Operaciones y procesos',
-    description: 'Nuevas formas de ejecutar, coordinar y mejorar actividades.',
-  },
-  {
-    title: 'IA y sistemas tecnológicos',
-    description:
-      'Nuevas capacidades mediante la evolución, integración y conexión de tecnologías y sistemas.',
-  },
-  {
-    title: 'Alternativas de transformación e inversión',
-    description:
-      'Nuevas opciones estratégicas al evaluar qué cambios pueden hacerse posibles y qué recursos requieren.',
-  },
-];
+import type { Locale } from '../../lib/site-navigation';
+import { homeContent } from '../../lib/home-content';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+
+const t = homeContent[lang].areas;
 ---
 
 <div class="opportunities">
   <div class="opportunities__intro">
-    <h2 class="opportunities__heading">Ámbitos para descubrir oportunidades</h2>
+    <h2 class="opportunities__heading">{t.heading}</h2>
 
-    <p class="opportunities__lead">
-      TGCV abre preguntas sobre cómo ampliar las posibilidades de transformación de los sistemas en
-      distintos ámbitos:
-    </p>
+    <p class="opportunities__lead">{t.lead}</p>
   </div>
 
   <div class="opportunities__grid">
-    {areas.map((area) => (
+    {t.items.map((area) => (
       <div class="opportunities__item">
         <h3 class="opportunities__title">{area.title}</h3>
 
@@ -45,10 +26,7 @@ const areas = [
     ))}
   </div>
 
-  <p class="opportunities__note">
-    Estos ámbitos son orientativos y no excluyentes. Las oportunidades de transformación pueden
-    conectar varios de ellos.
-  </p>
+  <p class="opportunities__note">{t.note}</p>
 </div>
 
 <style>

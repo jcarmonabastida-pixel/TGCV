@@ -37,6 +37,7 @@ async function expectedTabOrder(page: Page): Promise<Locator[]> {
   }
 
   order.push(
+    page.locator('.header__languages a'),
     controls.heroExplore,
     controls.heroDemo,
     controls.concepts,
@@ -69,7 +70,7 @@ test.describe('Home — interacción mediante teclado', () => {
 
     await expect(keyboardControls(page).discover).toHaveCount(5);
 
-    expect(order).toHaveLength(10);
+    expect(order).toHaveLength(11);
 
     for (const target of order) {
       await page.keyboard.press('Tab');
@@ -156,6 +157,8 @@ test.describe('Home — interacción mediante teclado', () => {
       await expect(controls.submenu).toBeHidden();
 
       await page.keyboard.press('Tab');
+      await expect(page.locator('.header__languages a')).toBeFocused();
+      await page.keyboard.press('Tab');
       await expect(controls.heroExplore).toBeFocused();
     }
   });
@@ -180,13 +183,14 @@ test.describe('Home — interacción mediante teclado', () => {
       }
 
       await expect(target).toBeFocused();
-      await expect(target).toHaveAttribute('href', '/');
+      const path = index === 2 ? '/en/' : '/';
+      await expect(target).toHaveAttribute('href', path);
 
       const responsePromise = page.waitForResponse(
         (response) =>
           response.request().isNavigationRequest() &&
           response.request().frame() === page.mainFrame() &&
-          new URL(response.url()).pathname === '/',
+          new URL(response.url()).pathname === path,
       );
 
       const navigationPromise = page.waitForEvent(
@@ -201,7 +205,7 @@ test.describe('Home — interacción mediante teclado', () => {
       expect([200, 304]).toContain(response.status());
 
       await page.waitForLoadState('load');
-      await expect(page).toHaveURL('/');
+      await expect(page).toHaveURL(path);
       await expect(page.getByRole('main')).toBeVisible();
     }
   });

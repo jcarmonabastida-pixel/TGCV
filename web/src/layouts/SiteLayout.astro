@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import type { Locale, RoutePair } from '../lib/site-navigation';
+interface Props {
+  lang: Locale;
+  routes: RoutePair;
+  description: string;
+  title: string;
+}
+const { lang, routes, description, title } = Astro.props;
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <link rel="alternate" hreflang="es" href={routes.es} />
+    <link rel="alternate" hreflang="en" href={routes.en} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <Header lang={lang} routes={routes} />
+
+    <main>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

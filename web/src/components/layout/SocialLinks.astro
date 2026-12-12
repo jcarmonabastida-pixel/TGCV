@@ -1,11 +1,13 @@
 ---
 import { selectSocialChannels, type SocialChannel } from '../../lib/social-links';
 
+import type { Locale } from '../../lib/site-navigation';
 interface Props {
+  lang: Locale;
   channels?: SocialChannel[];
 }
 
-const { channels = [] } = Astro.props;
+const { lang, channels = [] } = Astro.props;
 
 const icons = {
   linkedin: {
@@ -28,7 +30,7 @@ const { preview, items } = selectSocialChannels(channels, import.meta.env.DEV);
 {items.length > 0 && (
   <ul
     class="social-links"
-    aria-label="Canales sociales de TGCV"
+    aria-label={lang === 'es' ? 'Canales sociales de TGCV' : 'TGCV social channels'}
     aria-hidden={preview ? 'true' : undefined}
   >
     {items.map(({ platform, href }) => (
