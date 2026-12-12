@@ -2,6 +2,12 @@
 
 ## Finalidad
 
+La adopción permanente de Work queda condicionada a acreditar comunicación automática bidireccional con Codex Cloud y beneficio operativo neto. El relevo humano es contingencia inicial; si es exclusivamente manual, Dirección coordina Codex directamente y utiliza Work puntualmente. Si es parcial, Dirección decide según beneficio neto. El piloto no bloquea el desarrollo autorizado.
+
+El Initial Prompt autorizado, de solo lectura, precede a PT1.1, PT3.1 y PT4.1. Work intenta despacho, seguimiento y recepción automática del diagnóstico; registra sesión, canal, acuse, tiempos y evidencia, sin simular capacidades ni usar TinyFish o API de pago. Si falla, completar por dirección directa. Dirección acepta el diagnóstico y autoriza persistencia; cada sesión sucesora verifica su preflight. Durante ejecución autorizada acreditar concurrencia efectiva y realimentación automática. Medir carga humana, esperas, duplicación y retrabajo evitado. No añadir fases preparatorias.
+
+Contrastar EXEC-001 v0.1 y las tres fichas con la revisión autorizada, si disponibles; informar discrepancias sin modificar planificación ni iniciar sucesores. Registrar canal real de recepción y retorno, sesión, revisión, SHA, tiempos y limitaciones; no declarar automatización por mera disponibilidad de GitHub.
+
 Este encargo permite a Codex Cloud comprender el estado real de TGCV Web antes de desarrollar el primer paquete de F1. **Es un diagnóstico de solo lectura.** Se ejecuta únicamente cuando PT0 haya sido aceptado y Dirección haya autorizado expresamente el inicio correspondiente.
 
 El resultado debe permitir a otra sesión continuar a partir de GitHub sin depender de conversaciones anteriores.
@@ -12,7 +18,7 @@ TGCV Web es una aplicación Astro con Starlight para descubrimiento, investigaci
 
 La ingeniería se realiza en Codex Cloud. GitHub es fuente de verdad y las pruebas E2E/accesibilidad se ejecutan en GitHub Actions mediante autorización específica. Los informes vuelven a Codex por revisión humana. El circuito de corrección autónoma está congelado y no condiciona F1.
 
-La coordinación mediante Work está adoptada con relevo humano (D01–D06), no como automatización acreditada. Antes del diagnóstico, comprobar la aceptación formal de PT0, el resultado de esa evaluación, la planificación vigente y el manifiesto de LB0 de PT0-TRANS-07. Contrastar la referencia autorizada del checkout con LB0 y explicar divergencias; no restaurar ni modificar referencias. Si falta una condición de inicio, detenerse y comunicarla.
+D01–D06 establecieron el relevo humano inicial; la adopción permanente está condicionada. Antes del diagnóstico, comprobar la aceptación formal de PT0, el resultado de esa evaluación, la planificación vigente y el manifiesto de LB0 de PT0-TRANS-07. Contrastar la referencia autorizada del checkout con LB0 y explicar divergencias; no restaurar ni modificar referencias. Si falta una condición de inicio, detenerse y comunicarla.
 
 Consultar [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). El diagnóstico devuelve datos de planificación, no un candidato de implementación; registrar la revisión de ficha y el SHA admitido, y declarar sin candidato. No iniciar encargos sucesores.
 
