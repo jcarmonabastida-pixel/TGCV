@@ -1,13 +1,5 @@
 # TGCV — Repository agent instructions
 
-## Concurrent planning
-
-For TGCV Web only, permanent Work coordination requires demonstrated bidirectional automatic Codex Cloud communication and net operational benefit. Human handoff is a contingency; if manual-only, use direct Direction–Codex coordination and Work for occasional planning. Do not block authorized development on the pilot. Execute complete authorized packages autonomously, consolidate returns, avoid duplicate reviews and escalate only material scope, architecture, risk, permission or acceptance decisions. The authorized read-only Initial Prompt precedes the three initial packages; its accepted result is shared via GitHub, with per-session preflight. Never infer Git, Actions, spending or publication permissions.
-
-For TGCV Web only, follow the Master Plan's dependency-driven schedule: after F0 acceptance and package-specific authorization, F1, F3 and F4 stage 1 may proceed concurrently. F2 starts when the required Starlight infrastructure is available, without waiting for F1 closure. F4 stage 2 requires accepted Part I integration in Starlight. Coordinate shared interfaces and branch changes; verify integrated regressions before F5. Planning does not grant execution or publication permission.
-
-For TGCV Web, D01–D06 established human handoff as an initial contingency. Follow [Work Workflow](06_WEB/development/TGCV_WEB_WORK_WORKFLOW.md) and the [shared Work–Codex contract](06_WEB/development/technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). Automated dispatch, persistent scheduling and independent Codex session concurrency are not accredited. Verify ficha revision/hash, session receipt, authorization, exact base, accepted predecessors and exclusive ownership. A receipt is not acceptance; return the structured result with attempt, evidence and remaining effort. Stop affected consumers on interface or base divergence; preserve independent authorized work. GitHub remains authoritative. Respect package ownership and do not write concurrently to another package's assigned files or deliverables. Protect LB0 once established by PT0-TRANS-07: do not overwrite backup artifacts or restore/change repository references without explicit authorization.
-
 ## Authority and scope
 
 GitHub is the authoritative versioned source for TGCV decisions, scientific governance, code, and approved documentation. Read the current work package, relevant canonical sources, and the instructions applicable to the target directory before editing anything.
@@ -25,6 +17,12 @@ TGCV Web follows **DEC-PT0-CLOUD-004**: Codex Cloud performs analysis, implement
 The autonomous correction circuit is **frozen and non-blocking for F1**. R03 remains open; operational C01–C04 are stopped. Do not run Codex CLI with paid API in Actions, reactivate J02–J04, or use personal Plus credentials in CI.
 
 For the operational contract, read `06_WEB/development/TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md`, `TGCV_WEB_CODEX_WORKFLOW.md`, `TGCV_WEB_WORK_PACKAGES.md`, `TGCV_WEB_TECHNICAL_BASELINE.md`, and `TGCV_WEB_ACCEPTANCE_CRITERIA.md`.
+
+## Execution and coordination
+
+Execute the complete authorized scope autonomously, including ordinary technical corrections and applicable checks. Consolidate results and avoid unnecessary intermediate approvals or duplicate reviews. Escalate material changes of scope, architecture, risk, permissions or acceptance; do not infer authorization. Respect exclusive ownership and versioned interfaces. Stop affected work on conflicts or missing prerequisites while preserving independent authorized work.
+
+For TGCV Web, follow the directory-specific instructions in [web/AGENTS.md](web/AGENTS.md) and the [shared Work–Codex contract](06_WEB/development/technical/TGCV_WEB_WORK_CODEX_CONTRACT.md), regardless of whether the authorized coordinator is Work or Direction. Protect LB0: do not overwrite backup artifacts or restore/change repository references without explicit authorization.
 
 ## Authorization and Git operations
 
