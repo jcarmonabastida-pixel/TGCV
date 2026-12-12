@@ -157,3 +157,7 @@ Dirección aprueba el [protocolo permanente](work-packages/TRACK-002/DEC-WEB-TRA
 ### DEC-WEB-COR-QA-001 · 2026-12-12 · Aprobada
 
 Dirección acredita recepción independiente íntegra y revisión visual y técnica favorable de PT1.1-COR-001. Autoriza, tras registro remoto y preflight satisfactorio, publicar exclusivamente 522d3af1e8c9125b08ddc3c313da104468210265 en web/pt1-1-cor-001 y un solo despacho hospedado full conforme a QA.md. Exige comprobar ascendencia, alcance, disparadores, SHA efectivo, cobertura bilingüe y por tema, accesibilidad, regresión y recuperación de evidencias privadas. Acordar cualquier complemento necesario antes del despacho. STOP ante bloqueo, sin ajustes ni reintentos. Sin corrector, integración, cambios en main, despliegue ni aceptación definitiva. PT1.1 y su corrección siguen abiertos en el alcance pendiente. Se conserva la aceptación histórica de la revisión anterior.
+
+### PT3.2-REV-001 · 2026-12-12
+
+Dirección autoriza una única transferencia temporal privada a TGCV-Exchange del candidato original 7b3819d638878ba622da28f5341b8c21e14a088b sobre 5710f6577f8979a5c7c600268dc10e1ea7db6b6c, PT3.2 v0.1, sesión L2-20261212-151631, intento 1 de web/pt3-2-auditoria-expedientes. Destino exclusivo review/web-pt3-2-scientific-001 en PT3/PT3.2-REV-001/. Incluye tres derivados, diff, comprobaciones y manifiestos. Verificar por commit. Sin originales restringidos, cambios científicos, integración, Actions, publicación, TinyFish, gasto API ni sucesores. Dirección conserva RS01–RS05 y la aceptación.
