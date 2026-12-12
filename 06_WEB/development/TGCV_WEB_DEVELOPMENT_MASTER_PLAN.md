@@ -33,7 +33,7 @@ La secuencia de SP1 comienza por la infraestructura compartida y Home ES/EN (PT1
 
 SP2 integra los fundamentos TGCV, la investigación en profundidad, las guías y el libro TRANSFORMATIONAL VALUE. La fuente editorial del libro conserva autonomía: la web presenta una **representación derivada de versiones aprobadas**, no un texto paralelo editable.
 
-La base editorial disponible para integrar comprende la **Parte I completa (capítulos 1–6 ES/EN)**, su síntesis y reflexión, el glosario bilingüe y las ilustraciones correspondientes. Las Partes II y III tienen desarrollo editorial propio y se incorporarán conforme a su aprobación. La antigua prueba de concepto de Starlight con cuatro capítulos es una referencia técnica de reutilización, no un límite del contenido disponible.
+La base editorial disponible para integrar comprende la **Parte I completa (capítulos 1–6 ES/EN)**, su síntesis y reflexión, el glosario bilingüe y las ilustraciones correspondientes. Las Partes II y III tienen desarrollo editorial propio y se incorporarán conforme a su aprobación. La antigua prueba de concepto de Starlight es una referencia técnica de reutilización, no un límite del contenido disponible. INIT-001 localizó un preparador para capítulos 1–3 ES/EN; el cuarto capítulo de la referencia histórica queda pendiente de contraste.
 
 ![Integración editorial del libro](figures/integracion-editorial.svg)
 
@@ -201,7 +201,7 @@ El [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) desarrolla planificación y seguim
 
 El escenario de tres líneas supone 6 h humanas y 12 h activas de agente al día; dos líneas, 4 y 8. Son hipótesis, no disponibilidad acreditada. CPM 41 días; nivelación 151/80/57 días con Learning provisional y 135/72/52 sin él. La nivelación es heurística, sin festivos ni esperas de aprobación calibradas. Tarifas desconocidas no son cero.
 
-La planificación de referencia adopta tres líneas concurrentes, dos como alternativa. La estimación histórica PT0 incluye Learning provisional (57 días nivelados, CPM 41). EXEC-001 v0.1 propone 51 días nivelados y CPM 35, pendientes de aceptación y calibración. Véase [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md).
+La planificación de referencia adopta tres líneas concurrentes, dos como alternativa. La estimación histórica PT0 incluye Learning provisional (57 días nivelados, CPM 41). EXEC-001 v0.2, adoptado provisionalmente por DEC-WEB-EXEC-002, conserva 51 días nivelados y CPM 35, pendientes de calibración. [Acta de aceptación INIT-001](work-packages/TGCV-WEB-INIT-001-ACTA-DE-ACEPTACION.md). Véase [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md).
 
 ## 8. Gobernanza, seguridad y continuidad
 
