@@ -39,6 +39,8 @@ La PoC mostró que Playwright no pudo navegar en el ejecutor Cloud con los contr
 
 **DEC-WEB-EXEC-001 · 2026-12-12 · aprobada por Dirección.** Se acepta EXEC-001 v0.1 como planificación provisional, sujeta a calibración y actualización con datos reales. Se autoriza el Initial Prompt de solo lectura en Codex Cloud mediante coordinación directa, y la custodia del paquete original y adecuación derivada al modelo DEC-WEB-GOV-002. No se autorizan todavía PT1.1, PT3.1 ni PT4.1, ni dispatch de Actions, publicación o cambios en main. La adecuación no bloquea el diagnóstico inicial.
 
+**Recepción EXEC-001 / INIT-001 · 2026-12-12 · informativa, sin decisión de aceptación.** Work comunica custodia íntegra de EXEC-001 v0.1 en TGCV-Evidence commit `bc4ee0adcd14892918ca4f428134835a9dcafa54` y derivada v0.2 en commit `50aef54506aa7b308d32f17ff82f343ae3f8fc78`, con recalibración pendiente. Codex presenta diagnóstico TGCV-WEB-INIT-001 de solo lectura sobre `2351bc8ce427b4de3b2c31fc46aed1037e5e0533`, sin cambios ni tests, y hallazgos H01–H06. Dirección no ha aceptado aún el diagnóstico, la v0.2 ni las fichas PT1.1/PT3.1/PT4.1. La matriz vigente contiene 16 afirmaciones. No se autoriza implementación o nuevas escrituras por esta recepción.
+
 ## 3. Autorizaciones y límites
 
 El trabajo de un paquete se desarrolla dentro del alcance aprobado. Las autorizaciones de implementación, escritura en GitHub, dispatch de Actions, gastos y publicación son distintas y no se sustituyen entre sí.
