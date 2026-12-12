@@ -133,13 +133,7 @@ La planificación mantiene **41 paquetes originales y cinco paquetes de integrac
 
 ### 7.1. Gestión integrada del proyecto con Work y Codex
 
-La adopción permanente de Work como oficina técnica queda condicionada a acreditar comunicación automática bidireccional con Codex Cloud y beneficio operativo neto. El relevo humano de D01–D06 es una contingencia inicial, no el modelo objetivo. Si la comunicación es exclusivamente manual, Dirección coordinará Codex directamente y utilizará Work puntualmente para planificación y análisis; si es parcial, decidirá según beneficio neto. El desarrollo autorizado no queda subordinado al piloto.
-
-Codex resuelve implementación, pruebas y correcciones ordinarias dentro del alcance autorizado; Work (cuando opere como coordinador) resuelve secuenciación, dependencias y revisión ordinaria. Dirección conserva alcance, arquitectura relevante, riesgos significativos, autorizaciones y aceptación. No fragmentar encargos ni duplicar controles; consolidar retornos y documentación por hitos, replanificar ante desviaciones relevantes y detener solo líneas afectadas. No ampliar permisos de Git, Actions, gasto, publicación ni acceso a datos.
-
-El Initial Prompt será el primer encargo real, de solo lectura y con autorización expresa, antes de PT1.1, PT3.1 y PT4.1. Intentar desde Work despacho, seguimiento y recepción automática del diagnóstico, con identidad de sesión y evidencia verificable; no simular capacidades ni usar TinyFish o API de pago. Si falla, comunicar el límite y completar el reconocimiento por dirección directa. Dirección acepta el diagnóstico y autoriza su persistencia; cada sesión sucesora verifica su propio preflight. Durante ejecución autorizada acreditar concurrencia efectiva, retorno y correcciones bidireccionales sin relevo manual. Medir horas humanas de coordinación, intervenciones, transferencias, esperas, duplicación, esfuerzo activo y retrabajo evitado; distinguir QA útil de administración. El 10–15 % de sobrecarga administrativa sobre esfuerzo activo total es referencia propuesta, no umbral validado ni aprobado. Dirección decide continuidad según evidencia.
-
-El modelo de gestión separa la coordinación del proyecto de la ejecución técnica. ChatGPT Work se adopta con relevo humano como espacio de planificación, documentación, seguimiento y preparación de encargos; Codex ejecutará los paquetes autorizados que requieran trabajar sobre repositorios, arquitectura o implementación. GitHub seguirá siendo la fuente de verdad. Dirección conserva prioridades, autorizaciones y aceptación; Actions valida los candidatos y la revisión humana realimenta el plan. La transferencia automática entre Work y Codex no se presupone disponible.
+Dirección coordina directamente a Codex Cloud y utiliza ChatGPT Work como instrumento auxiliar de organización, planificación, seguimiento y control. GitHub es la fuente de verdad. No se realizará una PoC, piloto ni integración programática Work–Codex; una futura capacidad nativa documentada podrá reconsiderarse mediante decisión expresa. Codex ejecuta paquetes completos con autonomía técnica dentro de su autorización; Dirección decide alcance, arquitectura relevante, riesgos, permisos y aceptación. Evitar microgestión, controles duplicados y esperas innecesarias; consolidar retornos por hitos y detener solo líneas afectadas.
 
 ![Modelo integrado Work y Codex](figures/gestion-work-codex.svg)
 
@@ -155,7 +149,7 @@ El alcance incluye F1 (web principal), F2 (contenidos y aprendizaje en Starlight
 | Cronograma | Gantt, fechas tempranas/tardías, holguras y ruta crítica |
 | Seguimiento | Avance real, riesgos, bloqueos, desviaciones, cambios y replanificación |
 | Protocolo Work–Codex | Encargo, autorización, ejecución, recepción, validación y aceptación |
-| Evaluación de viabilidad | Capacidades comprobadas, limitaciones y alternativa humana |
+| Control de gestión | Avance, desviaciones, capacidad y carga administrativa proporcional |
 
 ![Cronograma conceptual concurrente](figures/cronograma-work.svg)
 
@@ -181,28 +175,23 @@ El libro será exportable a XLSX y las matrices a CSV. Las fórmulas agregarán 
 
 Cada encargo de Codex delimitará SHA base, rama, archivos y entregables exclusivos, interfaces compartidas, pruebas, condiciones de integración, autorización y coste. Se evitarán escrituras simultáneas sobre el mismo activo; los cambios comunes se asignarán a un responsable y se integrarán antes de consumirlos. Las tareas independientes podrán ejecutarse concurrentemente; las automatizaciones se usarán solo cuando estén acreditadas y autorizadas. Dirección supervisará dependencias críticas y cuellos de botella.
 
-La evaluación PT0-TRANS-06 acreditó planificación y simulación de procesos locales concurrentes, bloqueo por dependencias y replanificación. Dirección aprobó D01–D06. La transferencia, persistencia y concurrencia entre sesiones Codex se medirán en el piloto real; no son requisitos de automatización para iniciar el desarrollo.
+PT0-TRANS-06 acreditó instrumentos de planificación y simulación local. Sus resultados se conservan como antecedentes; la integración automática no forma parte del modelo vigente.
 
-#### Distribución de responsabilidades entre Work y Codex
+#### Distribución de responsabilidades
 
-| Responsabilidad | Work | Codex |
-|---|:---:|:---:|
-| Planificación y WBS | ✓ | |
-| Cronograma y camino crítico | ✓ | |
-| Asignación y concurrencia | ✓ | |
-| Seguimiento y replanificación | ✓ | |
-| Diagnóstico técnico | | ✓ |
-| Diseño e implementación | | ✓ |
-| Pruebas técnicas | | ✓ |
-| Preparación de candidatos | | ✓ |
-| Contrato de intercambio | ✓ | ✓ |
-| Trazabilidad y evidencias | ✓ | ✓ |
+| Función | Dirección | Work | Codex |
+|---|---|---|---|
+| Estrategia, alcance y aceptación | Decide | Apoya | Asesora |
+| Organización, WBS y cronograma | Dirige y aprueba | Elabora y actualiza | Estima |
+| Dependencias y encargos | Coordina y autoriza | Analiza y prepara | Ejecuta |
+| Ingeniería y correcciones | Supervisa | — | Responsable |
+| Seguimiento y control | Dirige | Facilita | Reporta |
 
-Dirección conserva las autorizaciones y la aceptación. Work prepara las asignaciones, sin conceder permisos de ejecución. GitHub continúa siendo la fuente de verdad; GitHub Actions realiza la validación hospedada autorizada y la revisión humana interpreta sus resultados. Las responsabilidades compartidas se ejercen conforme al contrato operativo, sin duplicar la autoridad documental.
+GitHub Actions realiza la validación hospedada autorizada; la revisión humana interpreta sus resultados.
 
 #### Ciclo operativo y control de concurrencia
 
-Work mantiene la WBS, previsión y estados por ID. Dirección autoriza cada alcance y permiso por separado. El coordinador humano entrega la ficha versionada y su huella a Codex, registra sesión y acuse; Codex comprueba admisión, ejecuta y devuelve candidato y evidencias. QA valida cuando está autorizado; el revisor interpreta resultados y Dirección acepta. Work actualiza restante, carga, holguras y dependencias; el responsable autorizado consolida y verifica el commit remoto.
+Dirección prepara y autoriza el encargo, con apoyo de Work cuando resulte útil, y lo entrega directamente a Codex. Codex comprueba admisión, ejecuta y devuelve candidato y evidencias. QA valida cuando está autorizado; Dirección acepta y actualiza la planificación, con apoyo auxiliar de Work. El responsable autorizado consolida y verifica el commit remoto.
 
 ![Ciclo operativo Work–Codex](figures/ciclo-operativo-work-codex.svg)
 
@@ -212,7 +201,7 @@ El [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) desarrolla planificación y seguim
 
 El escenario de tres líneas supone 6 h humanas y 12 h activas de agente al día; dos líneas, 4 y 8. Son hipótesis, no disponibilidad acreditada. CPM 41 días; nivelación 151/80/57 días con Learning provisional y 135/72/52 sin él. La nivelación es heurística, sin festivos ni esperas de aprobación calibradas. Tarifas desconocidas no son cero.
 
-La planificación de referencia adopta tres líneas concurrentes con relevo humano, dos como alternativa. El escenario integral incluye Learning provisional y estima 57 días hábiles nivelados (CPM 41), sujeto a capacidad real y replanificación. Véase [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md).
+La planificación de referencia adopta tres líneas concurrentes, dos como alternativa. La estimación histórica PT0 incluye Learning provisional (57 días nivelados, CPM 41). EXEC-001 v0.1 propone 51 días nivelados y CPM 35, pendientes de aceptación y calibración. Véase [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md).
 
 ## 8. Gobernanza, seguridad y continuidad
 
@@ -222,7 +211,7 @@ El repositorio TGCV es público. Por ello, se comprueba la clasificación del ma
 
 Las consultas administrativas de webhooks y Apps pueden estar limitadas por permisos de lectura. En ese caso se aplica el [protocolo específico de continuidad](technical/TGCV_WEB_GIT_CONTINUITY_PROTOCOL.md), que distingue falta de visibilidad de fallos sustantivos y exige comprobaciones antes y después de cada escritura autorizada. Esa excepción no reduce el aislamiento ni concede permisos nuevos.
 
-Las instrucciones ejecutables se distribuyen entre [AGENTS.md raíz](../../AGENTS.md), [web/AGENTS.md](../../web/AGENTS.md), [Codex Workflow](TGCV_WEB_CODEX_WORKFLOW.md) y el paquete autorizado. El [Initial Prompt](TGCV_WEB_CODEX_INITIAL_PROMPT.md) se limita al diagnóstico inicial de solo lectura y solo se utiliza después de aceptar PT0 y autorizar F1.
+Las instrucciones ejecutables se distribuyen entre [AGENTS.md raíz](../../AGENTS.md), [web/AGENTS.md](../../web/AGENTS.md), [Codex Workflow](TGCV_WEB_CODEX_WORKFLOW.md) y el paquete autorizado. El [Initial Prompt](TGCV_WEB_CODEX_INITIAL_PROMPT.md) se limita al diagnóstico inicial de solo lectura y solo se utiliza después de aceptar PT0 y autorizar expresamente el diagnóstico, antes de PT1.1, PT3.1 y PT4.1.
 
 ### 8.1. Backup completo y línea base LB0
 
@@ -279,11 +268,9 @@ Estos esquemas permiten consultar la estructura sin repetir los procedimientos y
 
 La finalidad de los anexos es explicar relaciones. La ficha aprobada, los criterios de aceptación y los contratos técnicos gobiernan cada ejecución.
 
-
 ### Cierre PT0-TRANS-07 · 2026-12-11
 
 Dirección acepta y cierra PT0-TRANS-07. LB0 queda custodiada en TGCV-Evidence (commit `3a3286281a489acf4e7f3371562bc1b353ae3cf3`) y descargada localmente por Dirección. Restauración desde custodia PASS reportado por Codex; recepción independiente confirma cuatro archivos y tamaños. [Acta de cierre PT0-TRANS-07](work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md). PT0-TRANS-06 está cerrado; PT0 y F0 están cerrados por aceptación global expresa.
-
 
 ### Aceptación global · 2026-12-11
 
