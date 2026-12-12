@@ -4,6 +4,12 @@ Adaptación normativa del Protocolo-Work-Codex.md recibido en PT0-TRANS-06, apro
 
 ## Encargo
 
+La adopción permanente de Work queda condicionada a acreditar comunicación automática bidireccional con Codex Cloud y beneficio operativo neto. El relevo humano es contingencia inicial; si es exclusivamente manual, Dirección coordina Codex directamente y utiliza Work puntualmente. Si es parcial, Dirección decide según beneficio neto. El piloto no bloquea el desarrollo autorizado.
+
+El Initial Prompt autorizado, de solo lectura, precede a PT1.1, PT3.1 y PT4.1. Work intenta despacho, seguimiento y recepción automática del diagnóstico; registra sesión, canal, acuse, tiempos y evidencia, sin simular capacidades ni usar TinyFish o API de pago. Si falla, completar por dirección directa. Dirección acepta el diagnóstico y autoriza persistencia; cada sesión sucesora verifica su preflight. Durante ejecución autorizada acreditar concurrencia efectiva y realimentación automática. Medir carga humana, esperas, duplicación y retrabajo evitado. No añadir fases preparatorias.
+
+Codex resuelve correcciones técnicas ordinarias y el coordinador las de coordinación; Dirección decide alcance, arquitectura relevante, riesgo, permisos y aceptación. Consolidar retornos, evitar fragmentación y controles duplicados. Registrar canal automático/manual de despacho y retorno, sesión, intento, acuse, tiempos y evidencias. No equiparar intercambio de archivos a control de sesiones. Mantener permisos separados.
+
 ```yaml
 id: ID estable de WBS
 revision_ficha: versión y huella del contenido
