@@ -2,9 +2,7 @@
 
 ## 1. Situación actual
 
-F0/PT0 cerrados. EXEC-001 v0.1 entregado para aceptación, no aprobado todavía; 161 h humanas y 415 h agente estimadas restantes, CPM 35 y nivelación 145/74/51 días (Learning provisional), según entrega pendiente de aceptación. La adopción permanente de Work como oficina técnica queda condicionada a acreditar comunicación automática bidireccional con Codex Cloud y beneficio operativo neto. El relevo humano de D01–D06 es una contingencia inicial, no el modelo objetivo. Si la comunicación es exclusivamente manual, Dirección coordinará Codex directamente y utilizará Work puntualmente para planificación y análisis; si es parcial, decidirá según beneficio neto. El desarrollo autorizado no queda subordinado al piloto.
-
-El Initial Prompt será el primer encargo real, de solo lectura y con autorización expresa, antes de PT1.1, PT3.1 y PT4.1. Intentar desde Work despacho, seguimiento y recepción automática del diagnóstico, con identidad de sesión y evidencia verificable; no simular capacidades ni usar TinyFish o API de pago. Si falla, comunicar el límite y completar el reconocimiento por dirección directa. Dirección acepta el diagnóstico y autoriza su persistencia; cada sesión sucesora verifica su propio preflight. Durante ejecución autorizada acreditar concurrencia efectiva, retorno y correcciones bidireccionales sin relevo manual. Medir horas humanas de coordinación, intervenciones, transferencias, esperas, duplicación, esfuerzo activo y retrabajo evitado; distinguir QA útil de administración. El 10–15 % de sobrecarga administrativa sobre esfuerzo activo total es referencia propuesta, no umbral validado ni aprobado. Dirección decide continuidad según evidencia.
+F0/PT0 cerrados. EXEC-001 v0.1 entregado para aceptación, no aprobado todavía; 161 h humanas y 415 h agente estimadas restantes, CPM 35 y nivelación 145/74/51 días (Learning provisional), según entrega pendiente de aceptación. Dirección coordina directamente a Codex Cloud y utiliza ChatGPT Work como instrumento auxiliar de organización, planificación, seguimiento y control. GitHub es la fuente de verdad. No se realizará una PoC, piloto ni integración programática Work–Codex; una futura capacidad nativa documentada podrá reconsiderarse mediante decisión expresa. Pendiente: reconocimiento inicial autorizado, aceptación del diagnóstico y autorización de los tres primeros paquetes.
 
 El modelo aprobado es **Cloud-first con realimentación humana**. Codex Cloud realiza el desarrollo; GitHub conserva los candidatos; GitHub Actions ejecuta las pruebas de navegador y el revisor humano examina sus resultados. El circuito autónomo permanece congelado y no es una dependencia del desarrollo.
 
@@ -48,16 +46,13 @@ Los informes de la PoC, el ensayo hospedado, la validación de navegadores y la 
 
 La cronología completa anterior a esta consolidación permanece fijada en el [Expediente histórico fijado](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development). Ese expediente permite reproducir las transiciones sin convertir el seguimiento diario en un diario de cientos de autorizaciones.
 
-
 ### Decisión PT0-TRANS-06 · 2026-12-11
 
 D01–D06 aprobadas por Dirección. [Decisión de Dirección PT0-TRANS-06](work-packages/PT0/PT0-TRANS-06-DIRECTION-DECISION.md). Modelo operativo documentado en [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). PT0-TRANS-06 cerrado por Dirección; PT0 y F0 están cerrados.
 
-
 ### Cierre PT0-TRANS-07 · 2026-12-11
 
 Dirección acepta y cierra PT0-TRANS-07. LB0 queda custodiada en TGCV-Evidence (commit `3a3286281a489acf4e7f3371562bc1b353ae3cf3`) y descargada localmente por Dirección. Restauración desde custodia PASS reportado por Codex; recepción independiente confirma cuatro archivos y tamaños. [Acta de cierre PT0-TRANS-07](work-packages/PT0/PT0-TRANS-07-ACTA-DE-CIERRE.md). PT0-TRANS-06 está cerrado; PT0 y F0 están cerrados por aceptación global expresa.
-
 
 ### Aceptación global · 2026-12-11
 
