@@ -37,6 +37,8 @@ flowchart TD
 
 La PoC mostró que Playwright no pudo navegar en el ejecutor Cloud con los controles requeridos, aunque el fixture de Chrome gestionado sí funcionó. Por tanto, la arquitectura totalmente integrada en Cloud no quedó acreditada para las pruebas de navegador.
 
+**DEC-WEB-EXEC-001 · 2026-12-12 · aprobada por Dirección.** Se acepta EXEC-001 v0.1 como planificación provisional, sujeta a calibración y actualización con datos reales. Se autoriza el Initial Prompt de solo lectura en Codex Cloud mediante coordinación directa, y la custodia del paquete original y adecuación derivada al modelo DEC-WEB-GOV-002. No se autorizan todavía PT1.1, PT3.1 ni PT4.1, ni dispatch de Actions, publicación o cambios en main. La adecuación no bloquea el diagnóstico inicial.
+
 ## 3. Autorizaciones y límites
 
 El trabajo de un paquete se desarrolla dentro del alcance aprobado. Las autorizaciones de implementación, escritura en GitHub, dispatch de Actions, gastos y publicación son distintas y no se sustituyen entre sí.
