@@ -43,3 +43,7 @@ decision_requerida: aceptar, corregir, desbloquear o resolver alcance
 ```
 
 Cotejar ID, revisión, base, candidato, archivos y huellas. Registrar faltantes; conservar retorno anterior y asignar intento nuevo. Difusión restringida o SHA divergente: detener afectado y escalar. QA verifica evidencias, exclusiones y custodia; Dirección acepta. Acuse no equivale a aceptación. Dirección registra restante, desfases, holguras, colisiones y revisión anterior. Consolidar únicamente con autorización y verificar contenido remoto exacto.
+
+## Efecto en el seguimiento
+
+Aplicar [DEC-WEB-TRACK-007](../work-packages/TRACK-002/DEC-WEB-TRACK-007.md) dentro del mismo retorno. Indicar ID, fecha, fuente y SHA, estado anterior y resultante, aceptación, cierre, integración, próxima actuación, bloqueo y decisión pendiente. Si hay variación de previsión, identificar su revisión y motivo. Quien consolida añade SHA del corte y resultado de la comprobación remota y del visor, o motivo de ausencia de cambio e incidencias. Reutilizar los datos del retorno sin exigir un expediente paralelo.

@@ -45,7 +45,7 @@ La guía del demostrador puede prepararse en estructura, pero no cerrarse antes 
 
 ## 4. Evidencias científicas y publicación selectiva
 
-SP3 organiza las evidencias a partir de la matriz científica vigente. PT3.1 integrado y cerrado con reservas por [DEC-WEB-PT3.1-001](work-packages/EXEC-002/DEC-WEB-PT3.1-001.md). EV-01 v0.1 queda consolidado como inventario documental inicial. PT3.2 pendiente de autorización. PT3.3 conserva los límites de interpretación y PT3.4 verifica los originales. Cada ficha explicará qué cuestión se investiga, qué método se ha utilizado, qué resultados se sostienen, cuáles son sus límites y dónde pueden verificarse los originales.
+SP3 organiza las evidencias a partir de la matriz científica vigente. PT3.1 integrado y cerrado con reservas por [DEC-WEB-PT3.1-001](work-packages/EXEC-002/DEC-WEB-PT3.1-001.md). EV-01 v0.1 queda consolidado como inventario documental inicial. PT3.2 completó el primer intento documental autorizado y sigue abierto, pendiente de decidir la transferencia para revisión independiente según [TRACK-RECON-001](work-packages/TRACK-002/TRACK-RECON-001.md). PT3.3 conserva los límites de interpretación y PT3.4 verifica los originales. Cada ficha explicará qué cuestión se investiga, qué método se ha utilizado, qué resultados se sostienen, cuáles son sus límites y dónde pueden verificarse los originales.
 
 La evidencia científica, la demostración funcional de software y el ejemplo didáctico tienen alcances diferentes. Las fichas públicas distinguirán esas categorías sin presentar una simulación como validación empírica.
 
@@ -238,7 +238,7 @@ El destino permanente, acceso, retención y transferencia del backup se fijarán
 
 El cuadro permite consultar qué se ha decidido para cada paquete, qué queda pendiente y qué revisión respalda los indicadores. GitHub conserva las decisiones. Dirección autoriza y acepta, Codex prepara los cambios autorizados y Work apoya el seguimiento. El visor es de solo lectura.
 
-**Estado del diseño.** El [registro TRACK-001](tracking/README.md) está depositado y pendiente de aceptación integrada. [DEC-WEB-TRACK-002](work-packages/TRACK-002/DEC-WEB-TRACK-002.md) autoriza implementar y validar el visor en local. Las flechas continuas describen el registro existente y las discontinuas, el circuito previsto para TRACK-002.
+[TRACK-001 y TRACK-002](work-packages/TRACK-002/DEC-WEB-TRACK-006.md) están aceptados y operativos. El [protocolo permanente](work-packages/TRACK-002/DEC-WEB-TRACK-007.md) integra el seguimiento en cada actuación administrativa que afecte a un paquete.
 
 ```mermaid
 flowchart TD
@@ -246,31 +246,27 @@ flowchart TD
     B --> H["WP-HISTORY.csv · historial acumulativo"]
     H -->|Reconstruir el estado por paquete| C["WP-STATUS.csv · 46 paquetes"]
     H --> X["Excel TRACK-001 · indicadores e histórico"]
-    H -.-> J["TRACK-VIEW.json · datos filtrados y huellas"]
-    C -.-> J
-    X -.-> J
-    G["API de GitHub · revisión de la ruta en la rama del plan"] -.->|SHA exacto| V["Visor TRACK-002 · solo lectura"]
-    J -.->|Validar antes de mostrar| V
-    X -.->|Descarga del mismo SHA con huella verificada| V
-    V -.-> D["Dirección · consulta y revisión"]
-    D -.->|Nueva decisión documentada| A
+    H --> J["TRACK-VIEW.json · datos filtrados y huellas"]
+    C --> J
+    X --> J
+    G["API de GitHub · revisión de la ruta en la rama del plan"] -->|SHA exacto| V["Visor TRACK-002 · solo lectura"]
+    J -->|Validar antes de mostrar| V
+    X -->|Descarga del mismo SHA con huella verificada| V
+    V --> D["Dirección · consulta y revisión"]
+    D -->|Nueva decisión documentada| A
 ```
 
-#### Cómo se actualiza el registro
+#### Registro y comprobación
 
-1. **Acreditar el cambio.** Contrastar cada transición con el acta y el commit citado. Preparar un lote ordenado por paquete con el estado anterior, la situación resultante, las reservas y la siguiente actuación. Corregir mediante entradas nuevas y conservar el histórico anterior.
-2. **Comprobar el corte.** Ejecutar `track.py check`, aplicar el lote con `track.py apply` y repetir la comprobación. Revisar las diferencias del [histórico](tracking/WP-HISTORY.csv) y del [estado vigente](tracking/WP-STATUS.csv). TRACK-002 añade al diseño la comprobación de cambios sin transición de estado, como una integración, y la validación del JSON frente a los CSV y el libro.
-3. **Consolidar con autorización.** Guardar juntos el histórico y sus derivados en una misma revisión de `strategy/tgcv-web-master`. Si se interrumpe la escritura local, recuperar la última revisión coherente y repetir el lote sin truncar el histórico. Si la rama avanza, volver a validar el lote sobre el nuevo corte. Verificar el SHA remoto y las huellas tras la escritura. El primer cambio remoto real de TRACK-001 sigue pendiente de autorización.
+Quien tramita la actuación contrasta el hecho y su SHA, aplica el lote y verifica juntos los cuatro productos según el [manual de seguimiento](tracking/README.md). La comprobación remota y la del visor forman parte del retorno. Si falla la conciliación, se comunica la incidencia y se conserva la decisión. La actualización automática comienza cuando el cambio queda registrado en el JSON. El visor no interpreta por sí mismo las actas.
 
-#### Cómo se consulta el visor previsto
+#### Consulta y difusión
 
-El [diseño de TRACK-002](work-packages/TRACK-002/Encargo-Codex.md) separa el visor estático de los datos. Así se podrá actualizar el seguimiento sin volver a desplegar la aplicación. Las vistas **Dashboard**, **Seguimiento WP** e **Histórico** permitirán pasar de nueve indicadores y dos gráficos (aceptación por fase y distribución por estado) al detalle de cada decisión. El porcentaje de aceptación cuenta paquetes sobre los 46 canónicos y excluye cinco subtareas. El avance ponderado requeriría pesos. La aceptación de un candidato, el alcance del cierre y su integración se consultan por separado. Los datos desconocidos quedan vacíos.
+El [visor público](https://jcarmonabastida-pixel.github.io/TGCV-Tracking/) ofrece Dashboard, Seguimiento WP e Histórico. Sus nueve indicadores y dos gráficos resumen 46 paquetes, excluidas cinco subtareas. La aceptación se calcula por recuento. El cierre, la integración y las reservas se consultan por separado.
 
-Con la pestaña visible, el visor consultará cada 180 segundos la última revisión de la ruta de datos en GitHub. En segundo plano podrá suspender la consulta o espaciarla a diez minutos. Al volver o recuperar conexión comprobará la revisión respetando la cuota. El objetivo habitual es reflejar cambios en menos de cuatro minutos, sin garantía de tiempo real.
+Con la pestaña visible se consulta GitHub cada 180 segundos. La consulta se suspende en segundo plano y respeta las pausas de cuota y error. El objetivo habitual es inferior a cuatro minutos. Ante fallos se conserva la última revisión válida disponible. Al cambiar la revisión, el visor valida el JSON y mantiene el contexto compatible. La descarga verifica la huella SHA-256 del Excel del mismo corte.
 
-Ante un cambio, el visor recuperará el JSON por SHA exacto y lo validará antes de sustituir la vista. Mantendrá filtros, búsqueda, orden, pestaña, fichas abiertas, desplazamiento y foco. Si falla la red o la validación, conservará el último corte válido, indicará el estado de sincronización y espaciará los reintentos. Mostrará el SHA, la fecha de los datos y la última comprobación. La descarga del Excel deberá coincidir con ese SHA y superar la verificación SHA-256.
-
-**Límite de publicación.** El visor consultará la API pública sin credenciales ni permisos de escritura y mostrará los campos como texto seguro. El JSON y el visor solo podrán exponer campos aprobados, sin referencias privadas incluso en texto libre. El Excel existente contiene referencias privadas cuya exposición requiere decisión expresa. Quedan pendientes la aprobación de campos, la creación de TGCV-Tracking, la habilitación de GitHub Pages, la prueba remota, la integración y la publicación. El visor se alojaría por separado en TGCV-Tracking mediante GitHub Pages.
+El visor está alojado por separado en TGCV-Tracking mediante GitHub Pages. Los datos se actualizan sin redesplegar. Según [DEC-WEB-TRACK-005](work-packages/TRACK-002/DEC-WEB-TRACK-005.md), el maestro original queda en custodia privada. El derivado público y los CSV usan referencias públicas y el visor consume los campos aprobados. Se revisa el texto libre antes de cada publicación.
 
 ## 9. Calidad, aceptación y publicación
 

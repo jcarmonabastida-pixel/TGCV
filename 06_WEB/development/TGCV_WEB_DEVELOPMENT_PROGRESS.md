@@ -119,3 +119,7 @@ Dirección [aprueba y cierra TRACK-001 y TRACK-002](work-packages/TRACK-002/DEC-
 ### TRACK-RECON-001 · 2026-12-12
 
 [Conciliación de los retornos de PT1.1, PT3.2 y PT4.1](work-packages/TRACK-002/TRACK-RECON-001.md). PT3.2 completó el intento documental local. Siguen pendientes la decisión de transferencia y la revisión independiente. El registro no habilita ejecución adicional ni sucesores.
+
+### DEC-WEB-TRACK-007 · 2026-12-12
+
+Entra en vigor el [mantenimiento permanente](work-packages/TRACK-002/DEC-WEB-TRACK-007.md). PT1.1 incorpora la aprobación gráfica de L1 refinado por DEC-WEB-ID-002. Quedan pendientes validación visual ES/EN, revisión jurídica, autorización de PT1.1-COR-001 e integración diferenciada. Se mantiene la aceptación de la revisión. El protocolo es transversal y no añade un paquete.

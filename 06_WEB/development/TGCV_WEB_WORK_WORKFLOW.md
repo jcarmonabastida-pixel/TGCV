@@ -21,3 +21,7 @@ Propuesto → autorizado → listo → en ejecución → recibido → en revisi�
 ## 5. Mantenimiento y control
 
 Actualizar previsiones por hitos o desviaciones relevantes; conservar revisión anterior, motivo y decisión. Regenerar red y nivelación ante cambios de dependencias y verificar aciclicidad. CSV son instantáneas; Excel no concede permisos. Registrar esfuerzo real conocido, esperas, restante y costes sin inventar datos. La carga administrativa debe ser proporcional al valor de gestión. PT0 y F0 están cerrados.
+
+### Conciliación con Dirección
+
+Según [DEC-WEB-TRACK-007](work-packages/TRACK-002/DEC-WEB-TRACK-007.md), Work puede actualizar y verificar el seguimiento dentro del mandato permanente. Distinguir las etapas internas de coordinación de los siete estados del registro. Contrastar el alcance de cada retorno antes de clasificarlo. El histórico CSV es acumulativo y el CSV de estado representa el último corte. Comunicar el SHA y las excepciones a Dirección.

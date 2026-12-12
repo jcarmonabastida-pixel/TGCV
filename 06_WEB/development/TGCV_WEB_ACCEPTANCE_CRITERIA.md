@@ -82,3 +82,7 @@ PT0 y F0: CERRADOS por Dirección con reservas controladas. [Acta de cierre glob
 ### DEC-WEB-ACC-001 · 2026-12-12
 
 QA-002: 477 casos ejecutados PASS, 54 exclusiones previstas, 51 auditorías axe sin infracciones ni incomplete; observación ARIA heredada de PT0 resuelta en el alcance probado. Revisión editorial y visual favorable (nueve configuraciones ES/EN); Dirección confirma ocho controles humanos PASS. No acredita conformidad integral WCAG 2.2 AA ni evaluación con lectores de pantalla. Candidato `f8373034baff83ec0c7c5e08d9e7a20a36ab940b`. [Acta de aceptación](work-packages/EXEC-002/DEC-WEB-ACC-001.md). Sin modificación de main, publicación ni nuevos despachos de Actions.
+
+### Verificación del registro administrativo
+
+Para completar el registro conforme a [DEC-WEB-TRACK-007](work-packages/TRACK-002/DEC-WEB-TRACK-007.md) deben coincidir la decisión, el progreso, el corte remoto y el visor en los campos publicados. Si no procede un cambio de datos, documentar el motivo. Si la verificación falla, registrar la incidencia y la recuperación pendiente. La decisión formal de Dirección mantiene su validez.

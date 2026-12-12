@@ -32,6 +32,8 @@ Aprobado en DEC-WEB-TRACK-005. UTF-8. Lista exhaustiva de propiedades de salida.
 
 ## Cada cambio de estado o decisión
 
+[DEC-WEB-TRACK-007](../work-packages/TRACK-002/DEC-WEB-TRACK-007.md) autoriza de forma permanente esta operación ante hechos acreditados. Consultar allí la correspondencia de estados y los límites. Cada evento repite la situación completa vigente. El SHA de respaldo debe existir antes del lote. Revisar el texto para difusión pública.
+
 1. Trabajar en una copia limpia de strategy/tgcv-web-master actualizada con git pull --ff-only. Contrastar el cambio con el acta o registro de GitHub y comprobar que el commit citado existe y respalda el alcance. El script valida la forma del enlace sin consultar la red.
 2. Desde este directorio copiar la cabecera de WP-HISTORY.csv a un lote externo y añadir una fila por transición, en orden. Una sola fila sirve para un WP. Completar la situación resultante, repitiendo los campos que sigan vigentes. No editar las salidas a mano.
 3. Ejecutar con Linux, Python 3.10 o superior y biblioteca estándar.
@@ -45,10 +47,10 @@ python3 track.py check
 git diff -- WP-HISTORY.csv WP-STATUS.csv
 ```
 
-4. Verificar que el histórico anterior permanece íntegro y que los cambios coinciden con la decisión. Revisar los disparadores de Actions antes de publicar. Si pueden activarse, detener la publicación. Con autorización, guardar juntos los cuatro archivos en un único commit. Sin forzar ni sobrescribir cambios concurrentes.
+4. Verificar que el histórico anterior permanece íntegro y que los cambios coinciden con la decisión. Revisar los disparadores de Actions antes de publicar. Si pueden activarse, detener la publicación. Dentro del mandato permanente, guardar juntos los cuatro archivos en un único commit. Sin forzar ni sobrescribir cambios concurrentes.
 
 ```sh
-# Solo en una ventana autorizada, sobre un HEAD actualizado y limpio antes del lote.
+# Partir de un HEAD actualizado y limpio antes del lote.
 git fetch origin strategy/tgcv-web-master
 test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" || exit 1
 git add -- WP-HISTORY.csv WP-STATUS.csv TGCV-WEB-TRACK-001.xlsx TRACK-VIEW.json
@@ -80,7 +82,11 @@ WP-STATUS.csv añade fase y nombre del catálogo del libro, toma fecha_registro 
 
 Se comprueban los 46 identificadores, las 408 fórmulas, el prefijo inicial, la clave (wp, decision sin espacios extremos ni distinción de mayúsculas), la continuidad y las salidas generadas. El script recalcula los valores guardados del Dashboard y las series de ambos gráficos. El libro conserva sus fórmulas. No volver a guardarlo con un editor que reescriba su estructura antes de ejecutar el script. Se admiten 200 registros en la plantilla. Ampliarla antes de superar ese límite, sin truncar el CSV. La actualización requiere ejecutar el comando en cada cambio. No hay vigilancia automática ni ejecución de Actions.
 
-## Validación reproducible del corte inicial
+## Verificación en línea
+
+Abrir el [visor](https://jcarmonabastida-pixel.github.io/TGCV-Tracking/) y comprobar sincronización, SHA del JSON, indicadores, ficha, histórico y huella de descarga. Devolver la referencia al corte. Si persiste una divergencia, registrar la incidencia y comprobar primero si el evento ya existe antes de reintentar.
+
+## Validación reproducible y resultados del corte inicial
 
 Desde tracking, con Chromium y Playwright Python locales para la segunda suite. Las pruebas usan copias temporales y respuestas interceptadas. El segundo SHA simulado solo acredita el comportamiento del cliente.
 

@@ -189,3 +189,7 @@ PT0 y F0: CERRADOS por Dirección con reservas controladas. [Acta de cierre glob
 ### DEC-WEB-ACC-001 · 2026-12-12
 
 PT1.1 aceptado; WEB-01 superada dentro del alcance evaluado. La ficha v0.3 y su huella se preservan. Integración técnica y comprobaciones del candidato integrado pendientes de autorización; no se inicia PT1.2 ni se habilita automáticamente ningún consumidor de WEB-01. Candidato `f8373034baff83ec0c7c5e08d9e7a20a36ab940b`. [Acta de aceptación](work-packages/EXEC-002/DEC-WEB-ACC-001.md). Sin modificación de main, publicación ni nuevos despachos de Actions.
+
+### Seguimiento de cada paquete
+
+Aplicar [DEC-WEB-TRACK-007](work-packages/TRACK-002/DEC-WEB-TRACK-007.md) con el ID canónico y el alcance exacto de cada actuación. Vincular intentos, correcciones y revisiones al paquete de origen. Actualizar por separado aceptación, cierre, integración, bloqueo y siguiente actuación sin ampliar la WBS ni habilitar sucesores.

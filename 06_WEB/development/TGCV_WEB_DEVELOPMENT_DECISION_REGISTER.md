@@ -149,3 +149,7 @@ Dirección autoriza [alternativa B, saneamiento, publicación y pruebas](work-pa
 ### DEC-WEB-TRACK-006 · 2026-12-12 · Aceptación definitiva
 
 Dirección [aprueba y cierra TRACK-001 y TRACK-002](work-packages/TRACK-002/DEC-WEB-TRACK-006.md). El [cuadro de mando](https://jcarmonabastida-pixel.github.io/TGCV-Tracking/) y su [procedimiento](tracking/README.md) quedan en operación como instrumento oficial de seguimiento. Se conserva la reserva de evaluación humana con lector de pantalla, sin declarar conformidad WCAG completa. Sin cambios en los 46 paquetes.
+
+### DEC-WEB-TRACK-007 · 2026-12-12 · Aprobada
+
+Dirección aprueba el [protocolo permanente](work-packages/TRACK-002/DEC-WEB-TRACK-007.md) y autoriza el mantenimiento y la verificación del seguimiento y sus registros administrativos para hechos acreditados. No confiere nuevas autorizaciones de ejecución, aceptación o integración ni permite modificar main, arquitectura o planificación base.
