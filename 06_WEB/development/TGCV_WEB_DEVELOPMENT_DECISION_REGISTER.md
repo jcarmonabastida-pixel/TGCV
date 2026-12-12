@@ -105,3 +105,7 @@ Dirección considera [satisfactoria la QA técnica PT1.1-QA-002](work-packages/E
 ### DEC-WEB-ACC-001 · 2026-12-12
 
 Dirección aprueba DEC-WEB-ACC-001: aceptación definitiva del candidato PT1.1, WEB-01 superada en alcance evaluado y PT1.1-REV-001 cerrado. Se autoriza persistencia y verificación documental exclusivamente. Candidato `f8373034baff83ec0c7c5e08d9e7a20a36ab940b`. [Acta de aceptación](work-packages/EXEC-002/DEC-WEB-ACC-001.md). Sin modificación de main, publicación ni nuevos despachos de Actions.
+
+### DEC-WEB-PT3.1-001 · 2026-12-12
+
+PT3.1 integrado y cerrado con reservas por [DEC-WEB-PT3.1-001](work-packages/EXEC-002/DEC-WEB-PT3.1-001.md). EV-01 v0.1 queda consolidado como inventario documental inicial. PT3.2 pendiente de autorización. Dirección acepta RS04 y RS05 con reservas. No se acredita revisión científica exhaustiva.

@@ -45,7 +45,7 @@ La guía del demostrador puede prepararse en estructura, pero no cerrarse antes 
 
 ## 4. Evidencias científicas y publicación selectiva
 
-SP3 organiza las evidencias a partir de la matriz científica vigente. Cada ficha explicará qué cuestión se investiga, qué método se ha utilizado, qué resultados se sostienen, cuáles son sus límites y dónde pueden verificarse los originales.
+SP3 organiza las evidencias a partir de la matriz científica vigente. PT3.1 integrado y cerrado con reservas por [DEC-WEB-PT3.1-001](work-packages/EXEC-002/DEC-WEB-PT3.1-001.md). EV-01 v0.1 queda consolidado como inventario documental inicial. PT3.2 pendiente de autorización. PT3.3 conserva los límites de interpretación y PT3.4 verifica los originales. Cada ficha explicará qué cuestión se investiga, qué método se ha utilizado, qué resultados se sostienen, cuáles son sus límites y dónde pueden verificarse los originales.
 
 La evidencia científica, la demostración funcional de software y el ejemplo didáctico tienen alcances diferentes. Las fichas públicas distinguirán esas categorías sin presentar una simulación como validación empírica.
 

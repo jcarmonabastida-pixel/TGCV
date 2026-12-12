@@ -92,8 +92,8 @@ La sincronización será unidireccional: se selecciona una revisión editorial a
 
 | Paquete | Alcance |
 |---|---|
-| PT3.1 | Inventario completo de la matriz de evidencias |
-| PT3.2 | Localización y auditoría de expedientes |
+| PT3.1 | Inventario documental EV-01 v0.1 · cerrado con reservas según [DEC-WEB-PT3.1-001](work-packages/EXEC-002/DEC-WEB-PT3.1-001.md) |
+| PT3.2 | [Localización y auditoría de expedientes](work-packages/EXEC-002/PT3.2.md) · propuesta sin autorizar, consume EV-01 |
 | PT3.3 | Diseño de plantilla pública de evidencia por ID estable e idioma, compartida entre Aprende, Investiga y Experimenta |
 | PT3.4 | Recopilación y verificación de artefactos |
 | PT3.5 | Elaboración de fichas ES/EN, síntesis editorial diferenciada del original y manifiesto de publicación |

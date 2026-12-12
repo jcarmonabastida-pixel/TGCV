@@ -14,6 +14,8 @@ Los expedientes científicos aprobados conservan su fuente original. TGCV-Eviden
 
 ## 3. Evidencia científica preservada
 
+PT3.1 integrado y cerrado con reservas por [DEC-WEB-PT3.1-001](work-packages/EXEC-002/DEC-WEB-PT3.1-001.md). EV-01 v0.1 queda consolidado como inventario documental inicial. PT3.2 pendiente de autorización. Las huellas de los derivados constan en el acta de cierre. La comprobación de originales corresponde a PT3.4.
+
 **C10-S Direct Z_T.** Se conserva como evidencia causal sintética acotada para V_CONT; no demuestra validez empírica ni capacidad predictiva.
 
 El [release confirmatorio](https://github.com/jcarmonabastida-pixel/TGCV/releases/tag/c10s-direct-zt-confirmatory-evidence) contiene `confirmatory.zip` y `preservation-audit.json`. La revisión canónica corresponde al candidato `9c17fcf6b45102764e83d64aa357b1bb43c9c947`. La auditoría de preservación reporta 3606 archivos y 1800 identidades primarias únicas; [run de ciencia 47239499158](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/47239499158). El SHA-256 del ZIP es `d5b22c626663190a58c46376cb5d1a699c6908ec203424870c1a0c2f4ca56e2f`.
