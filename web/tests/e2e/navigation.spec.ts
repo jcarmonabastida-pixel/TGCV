@@ -103,7 +103,7 @@ test.describe('Home — navegación y enlaces', () => {
 
     await expect(english).toBeVisible();
     await expect(english).toHaveText('EN');
-    await expect(english).toHaveAccessibleName('English');
+    await expect(english).toHaveAccessibleName('EN — English');
     await expect(languages.getByRole('link')).toHaveAttribute('href', '/en/');
   });
 });

@@ -81,7 +81,7 @@ for (const lang of ['es', 'en']) {
     const pair = page.locator('.header__languages a');
     await expect(pair).toBeFocused();
     await expect(pair).toHaveCSS('outline-style', 'solid');
-    await expect(pair).toHaveAccessibleName(en ? 'Español' : 'English');
+    await expect(pair).toHaveAccessibleName(en ? 'ES — Español' : 'EN — English');
     await expect(pair).toHaveAttribute('hreflang', en ? 'es' : 'en');
     await pair.press('Enter');
     await expect(page).toHaveURL(other);
