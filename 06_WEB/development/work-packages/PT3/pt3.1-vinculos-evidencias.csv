@@ -1,0 +1,227 @@
+id,expediente,revision,categoria,linea_tabla,linea_relacion,funcion,brecha,cita_matriz,localizacion_matriz,verificacion_original
+C01,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,24,1092,límite o sin propagación positiva,B1007,sí,sección,pendiente PT3.4
+C01,C10C-001 Structural Reconstruction,001,empírica,24,484,límite o sin propagación positiva,B461,sí,sección,pendiente PT3.4
+C01,C10C-003 India Static Inspection,freeze003,empírica,24,517,límite o sin propagación positiva,B486,sí,sección,pendiente PT3.4
+C01,C10C-004 Morocco Gate G4,G4,metodológica,24,801,calificación acotada,B787,sí,sección,pendiente PT3.4
+C01,Formal architecture,sin precisar,sin clasificar,24,24,referencia sin resolver,BT01,sí,solo mención,pendiente PT3.4
+C01,IT-G1 AWSSupport-ExecuteEC2Rescue,IT-G1,empírica,24,24,mención en tabla,B614,sí,sección,pendiente PT3.4
+C01,MT4 Domain Transfer,MT4,metodológica,24,924,calificación acotada,B896,sí,sección,pendiente PT3.4
+C01,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,24,894,límite o sin propagación positiva,B812,sí,sección,pendiente PT3.4
+C01,bounded cross-domain traces,sin precisar,sin clasificar,24,24,referencia sin resolver,BT02,sí,solo mención,pendiente PT3.4
+C02,C-01 A-C,sin precisar,sin clasificar,25,25,referencia sin resolver,BT04,sí,solo mención,pendiente PT3.4
+C02,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,25,1084,calificación acotada,B1007,sí,sección,pendiente PT3.4
+C02,C10C-001 Structural Reconstruction,001,empírica,25,478,calificación acotada,B461,sí,sección,pendiente PT3.4
+C02,C10C-002 Urban Mexico infrastructure,V1,empírica,25,735,calificación acotada,B727,sí,sección,pendiente PT3.4
+C02,C10C-003 India Static Inspection,freeze003,empírica,25,511,calificación acotada,B486,sí,sección,pendiente PT3.4
+C02,C10C-004 Morocco Gate G4,G4,metodológica,25,802,calificación acotada,B787,sí,sección,pendiente PT3.4
+C02,EXT-UPD-4.8 O3 accessibility closure reassessment,O3,metodológica,25,25,mención en tabla,B539,sí,sección,pendiente PT3.4
+C02,Formalization,sin precisar,sin clasificar,25,25,referencia sin resolver,BT03,sí,solo mención,pendiente PT3.4
+C02,I-01 Gate C,sin precisar,sin clasificar,25,25,referencia sin resolver,BT05,sí,solo mención,pendiente PT3.4
+C02,IT-G1 AWSSupport-ExecuteEC2Rescue,IT-G1,empírica,25,25,mención en tabla,B614,sí,sección,pendiente PT3.4
+C02,IT-NOSD-010,G0-G2,metodológica,25,25,mención en tabla,B530,sí,sección,pendiente PT3.4
+C02,MT4 Domain Transfer,MT4,metodológica,25,925,calificación acotada,B896,sí,sección,pendiente PT3.4
+C02,MT5 Dynamic Transformation Space reconstruction,MT5,metodológica,25,1621,calificación acotada,B1554,sí,sección,pendiente PT3.4
+C02,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,25,894,límite o sin propagación positiva,B812,sí,sección,pendiente PT3.4
+C02,SWIM Reactive-0,Reactive-0,metodológica,25,25,mención en tabla,B562,sí,sección,pendiente PT3.4
+C02,SWIM Reactive2,Reactive2-0,metodológica,25,25,mención en tabla,B594,sí,sección,pendiente PT3.4
+C02,TI-001 V012 NEXT2,V012_NEXT2,metodológica,25,235,límite o sin propagación positiva,B196,sí,sección,pendiente PT3.4
+C02,TI-001 V012 NEXT3 Q1–Q5,V012_NEXT3,metodológica,25,1454,límite o sin propagación positiva,B1352,sí,sección,pendiente PT3.4
+C02,TI-001 V012 NEXT4 Monte Carlo power simulation,V012_NEXT4,sintética,25,1545,límite o sin propagación positiva,B1467,sí,sección,pendiente PT3.4
+C02,TI-001 V012_NEXT,V012_NEXT,metodológica,25,184,límite o sin propagación positiva,B151,sí,sección,pendiente PT3.4
+C02,TR-131 Cross-Domain Operationalisation V007,V007,metodológica,25,1332,calificación acotada,B1253,sí,sección,pendiente PT3.4
+C02,TR-131 VisitAll Transformation-Space Instrumentation,VisitAll,metodológica,25,419,calificación acotada,B287,sí,sección,pendiente PT3.4
+C02,TSTC v004 Application-Fit Demonstrator,v004,demostración,25,992,calificación acotada,B939,sí,sección,pendiente PT3.4
+C02,VIATRA V002 canonical scientific execution and replay,V002,metodológica,25,143,límite o sin propagación positiva,B88,sí,sección,pendiente PT3.4
+C02,VSL Paired E1/E2 v001,v001,sintética,25,1228,calificación acotada,B1182,sí,sección,pendiente PT3.4
+C02,VSL Synthetic Minimum v0.1,v0.1,sintética,25,1170,límite o sin propagación positiva,B1111,sí,sección,pendiente PT3.4
+C03,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,26,1092,límite o sin propagación positiva,B1007,sí,sección,pendiente PT3.4
+C03,C10C-001 Structural Reconstruction,001,empírica,26,484,límite o sin propagación positiva,B461,sí,sección,pendiente PT3.4
+C03,C10C-003 India Static Inspection,freeze003,empírica,26,517,límite o sin propagación positiva,B486,sí,sección,pendiente PT3.4
+C03,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,26,884,soporte estructural acotado,B812,sí,sección,pendiente PT3.4
+C04,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,27,1092,límite o sin propagación positiva,B1007,sí,sección,pendiente PT3.4
+C04,C10C-001 Structural Reconstruction,001,empírica,27,484,límite o sin propagación positiva,B461,sí,sección,pendiente PT3.4
+C04,C10C-003 India Static Inspection,freeze003,empírica,27,517,límite o sin propagación positiva,B486,sí,sección,pendiente PT3.4
+C04,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,27,885,soporte estructural acotado,B812,sí,sección,pendiente PT3.4
+C05,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,28,1092,límite o sin propagación positiva,B1007,sí,sección,pendiente PT3.4
+C05,C10C-001 Structural Reconstruction,001,empírica,28,484,límite o sin propagación positiva,B461,sí,sección,pendiente PT3.4
+C05,C10C-003 India Static Inspection,freeze003,empírica,28,517,límite o sin propagación positiva,B486,sí,sección,pendiente PT3.4
+C05,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,28,886,soporte estructural acotado,B812,sí,sección,pendiente PT3.4
+C06,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,29,1092,límite o sin propagación positiva,B1007,sí,sección,pendiente PT3.4
+C06,C10C-001 Structural Reconstruction,001,empírica,29,484,límite o sin propagación positiva,B461,sí,sección,pendiente PT3.4
+C06,C10C-003 India Static Inspection,freeze003,empírica,29,517,límite o sin propagación positiva,B486,sí,sección,pendiente PT3.4
+C06,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,29,887,soporte estructural acotado,B812,sí,sección,pendiente PT3.4
+C07,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,30,1086,calificación acotada,B1007,sí,sección,pendiente PT3.4
+C07,C10C-001 Structural Reconstruction,001,empírica,30,479,calificación acotada,B461,sí,sección,pendiente PT3.4
+C07,C10C-002 Urban Mexico infrastructure,V1,empírica,30,735,calificación acotada,B727,sí,sección,pendiente PT3.4
+C07,C10C-003 India Static Inspection,freeze003,empírica,30,512,calificación acotada,B486,sí,sección,pendiente PT3.4
+C07,C10C-004 Morocco Gate G4,G4,metodológica,30,803,límite o sin propagación positiva,B787,sí,sección,pendiente PT3.4
+C07,MT4 Domain Transfer,MT4,metodológica,30,926,calificación acotada,B896,sí,sección,pendiente PT3.4
+C07,MT5 Dynamic Transformation Space reconstruction,MT5,metodológica,30,1623,calificación acotada,B1554,sí,sección,pendiente PT3.4
+C07,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,30,888,soporte estructural acotado,B812,sí,sección,pendiente PT3.4
+C07,SWIM,sin precisar,sin clasificar,30,30,referencia sin resolver,BT11,sí,solo mención,pendiente PT3.4
+C07,TI-001 V012 NEXT2,V012_NEXT2,metodológica,30,235,límite o sin propagación positiva,B196,sí,sección,pendiente PT3.4
+C07,TI-001 V012 NEXT3 Q1–Q5,V012_NEXT3,metodológica,30,1454,límite o sin propagación positiva,B1352,sí,sección,pendiente PT3.4
+C07,TI-001 V012 NEXT4 Monte Carlo power simulation,V012_NEXT4,sintética,30,1545,límite o sin propagación positiva,B1467,sí,sección,pendiente PT3.4
+C07,TI-001 V012_NEXT,V012_NEXT,metodológica,30,184,límite o sin propagación positiva,B151,sí,sección,pendiente PT3.4
+C07,TR-131 Cross-Domain Operationalisation V007,V007,metodológica,30,1334,calificación acotada,B1253,sí,sección,pendiente PT3.4
+C07,TR-131 VisitAll Transformation-Space Instrumentation,VisitAll,metodológica,30,419,calificación acotada,B287,sí,sección,pendiente PT3.4
+C07,VIATRA V002 canonical scientific execution and replay,V002,metodológica,30,143,límite o sin propagación positiva,B88,sí,sección,pendiente PT3.4
+C07,VSL Paired E1/E2 v001,v001,sintética,30,1230,calificación acotada,B1182,sí,sección,pendiente PT3.4
+C07,VSL Synthetic Minimum v0.1,v0.1,sintética,30,1170,límite o sin propagación positiva,B1111,sí,sección,pendiente PT3.4
+C08,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,31,1088,calificación acotada,B1007,sí,sección,pendiente PT3.4
+C08,C10C-001 Structural Reconstruction,001,empírica,31,480,calificación acotada,B461,sí,sección,pendiente PT3.4
+C08,C10C-002 Urban Mexico infrastructure,V1,empírica,31,31,mención en tabla,B727,sí,sección,pendiente PT3.4
+C08,C10C-003 India Static Inspection,freeze003,empírica,31,513,calificación acotada,B486,sí,sección,pendiente PT3.4
+C08,C10C-004 Morocco Gate G4,G4,metodológica,31,804,límite o sin propagación positiva,B787,sí,sección,pendiente PT3.4
+C08,Formal chain,sin precisar,sin clasificar,31,31,referencia sin resolver,BT06,sí,solo mención,pendiente PT3.4
+C08,IT-G1 AWSSupport-ExecuteEC2Rescue,IT-G1,empírica,31,31,mención en tabla,B614,sí,sección,pendiente PT3.4
+C08,KGFS Rural Banking,D5-A,empírica,31,31,mención en tabla,B693,sí,sección,pendiente PT3.4
+C08,MT4 Domain Transfer,MT4,metodológica,31,927,calificación acotada,B896,sí,sección,pendiente PT3.4
+C08,MT5 Dynamic Transformation Space reconstruction,MT5,metodológica,31,1625,calificación acotada,B1554,sí,sección,pendiente PT3.4
+C08,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,31,889,calificación acotada,B812,sí,sección,pendiente PT3.4
+C08,SWIM trajectory linkage,disposición001,metodológica,31,31,mención en tabla,B581,sí,sección,pendiente PT3.4
+C08,TI-001 V012 NEXT2,V012_NEXT2,metodológica,31,235,límite o sin propagación positiva,B196,sí,sección,pendiente PT3.4
+C08,TI-001 V012 NEXT3 Q1–Q5,V012_NEXT3,metodológica,31,1454,límite o sin propagación positiva,B1352,sí,sección,pendiente PT3.4
+C08,TI-001 V012 NEXT4 Monte Carlo power simulation,V012_NEXT4,sintética,31,1545,límite o sin propagación positiva,B1467,sí,sección,pendiente PT3.4
+C08,TI-001 V012_NEXT,V012_NEXT,metodológica,31,184,límite o sin propagación positiva,B151,sí,sección,pendiente PT3.4
+C08,TR-131 Cross-Domain Operationalisation V007,V007,metodológica,31,1336,calificación acotada,B1253,sí,sección,pendiente PT3.4
+C08,TR-131 VisitAll Transformation-Space Instrumentation,VisitAll,metodológica,31,421,calificación acotada,B287,sí,sección,pendiente PT3.4
+C08,TSTC v004 Application-Fit Demonstrator,v004,demostración,31,993,calificación acotada,B939,sí,sección,pendiente PT3.4
+C08,VIATRA V002 canonical scientific execution and replay,V002,metodológica,31,143,límite o sin propagación positiva,B88,sí,sección,pendiente PT3.4
+C08,VSL Paired E1/E2 v001,v001,sintética,31,1232,calificación acotada,B1182,sí,sección,pendiente PT3.4
+C08,VSL Synthetic Minimum v0.1,v0.1,sintética,31,1170,límite o sin propagación positiva,B1111,sí,sección,pendiente PT3.4
+C09,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,32,1092,límite o sin propagación positiva,B1007,sí,sección,pendiente PT3.4
+C09,C09 Bundle 003 + independent Executor-2 reconstruction,003/Executor-2,sintética,32,691,límite o sin propagación positiva,B668,sí,sección,pendiente PT3.4
+C09,C10-S Direct Z_T,9c17fcf6b45102764e83d64aa357b1bb43c9c947,sintética,32,1740,límite o sin propagación positiva,B1635,sí,sección,pendiente PT3.4
+C09,C10C-001 Structural Reconstruction,001,empírica,32,484,límite o sin propagación positiva,B461,sí,sección,pendiente PT3.4
+C09,C10C-002 Urban Mexico infrastructure,V1,empírica,32,32,mención en tabla,B727,sí,sección,pendiente PT3.4
+C09,C10C-003 India Static Inspection,freeze003,empírica,32,517,límite o sin propagación positiva,B486,sí,sección,pendiente PT3.4
+C09,C10C-004 Morocco Gate G4,G4,metodológica,32,805,límite o sin propagación positiva,B787,sí,sección,pendiente PT3.4
+C09,FOS C09,disposición001,metodológica,32,666,límite o sin propagación positiva,B647,sí,sección,pendiente PT3.4
+C09,KGFS Rural Banking,D5-A,empírica,32,704,soporte causal acotado,B693,sí,sección,pendiente PT3.4
+C09,MT4 Domain Transfer,MT4,metodológica,32,928,límite o sin propagación positiva,B896,sí,sección,pendiente PT3.4
+C09,MT5 Dynamic Transformation Space reconstruction,MT5,metodológica,32,1629,límite o sin propagación positiva,B1554,sí,sección,pendiente PT3.4
+C09,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,32,890,calificación acotada,B812,sí,sección,pendiente PT3.4
+C09,SWIM trajectory linkage,disposición001,metodológica,32,32,mención en tabla,B581,sí,sección,pendiente PT3.4
+C09,TI-001 V012 NEXT3 Q1–Q5,V012_NEXT3,metodológica,32,1454,límite o sin propagación positiva,B1352,sí,sección,pendiente PT3.4
+C09,TI-001 V012 NEXT4 Monte Carlo power simulation,V012_NEXT4,sintética,32,1545,límite o sin propagación positiva,B1467,sí,sección,pendiente PT3.4
+C09,TR-131 Cross-Domain Operationalisation V007,V007,metodológica,32,1342,límite o sin propagación positiva,B1253,sí,sección,pendiente PT3.4
+C09,VIATRA V002 canonical scientific execution and replay,V002,metodológica,32,143,límite o sin propagación positiva,B88,sí,sección,pendiente PT3.4
+C09,VSL Paired E1/E2 v001,v001,sintética,32,1238,límite o sin propagación positiva,B1182,sí,sección,pendiente PT3.4
+C09,VSL Synthetic Minimum v0.1,v0.1,sintética,32,1170,límite o sin propagación positiva,B1111,sí,sección,pendiente PT3.4
+C10,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,33,1092,límite o sin propagación positiva,B1007,sí,sección,pendiente PT3.4
+C10,C10-S Direct Z_T,9c17fcf6b45102764e83d64aa357b1bb43c9c947,sintética,33,1740,soporte causal acotado,B1635,sí,sección,pendiente PT3.4
+C10,C10C-001 Structural Reconstruction,001,empírica,33,484,límite o sin propagación positiva,B461,sí,sección,pendiente PT3.4
+C10,C10C-002 Urban Mexico infrastructure,V1,empírica,33,33,mención en tabla,B727,sí,sección,pendiente PT3.4
+C10,C10C-003 India Static Inspection,freeze003,empírica,33,517,límite o sin propagación positiva,B486,sí,sección,pendiente PT3.4
+C10,C10C-004 Morocco Gate G4,G4,metodológica,33,806,límite o sin propagación positiva,B787,sí,sección,pendiente PT3.4
+C10,IT-G1 AWSSupport-ExecuteEC2Rescue,IT-G1,empírica,33,33,mención en tabla,B614,sí,sección,pendiente PT3.4
+C10,KGFS Rural Banking,D5-A,empírica,33,33,mención en tabla,B693,sí,sección,pendiente PT3.4
+C10,MT4 Domain Transfer,MT4,metodológica,33,929,calificación acotada,B896,sí,sección,pendiente PT3.4
+C10,MT5 Dynamic Transformation Space reconstruction,MT5,metodológica,33,1629,límite o sin propagación positiva,B1554,sí,sección,pendiente PT3.4
+C10,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,33,891,límite o sin propagación positiva,B812,sí,sección,pendiente PT3.4
+C10,SWIM,sin precisar,sin clasificar,33,33,referencia sin resolver,BT11,sí,solo mención,pendiente PT3.4
+C10,TI-001 V011 Transformational Intelligence,V011,metodológica,33,274,límite o sin propagación positiva,B241,sí,sección,pendiente PT3.4
+C10,TI-001 V012 NEXT2,V012_NEXT2,metodológica,33,235,límite o sin propagación positiva,B196,sí,sección,pendiente PT3.4
+C10,TI-001 V012 NEXT3 Q1–Q5,V012_NEXT3,metodológica,33,1454,límite o sin propagación positiva,B1352,sí,sección,pendiente PT3.4
+C10,TI-001 V012 NEXT4 Monte Carlo power simulation,V012_NEXT4,sintética,33,1545,límite o sin propagación positiva,B1467,sí,sección,pendiente PT3.4
+C10,TI-001 V012_NEXT,V012_NEXT,metodológica,33,184,límite o sin propagación positiva,B151,sí,sección,pendiente PT3.4
+C10,TR-131 Cross-Domain Operationalisation V007,V007,metodológica,33,1342,límite o sin propagación positiva,B1253,sí,sección,pendiente PT3.4
+C10,TSTC v004 Application-Fit Demonstrator,v004,demostración,33,988,atribución ambigua,B939,sí,sección,pendiente PT3.4
+C10,VIATRA V002 canonical scientific execution and replay,V002,metodológica,33,143,límite o sin propagación positiva,B88,sí,sección,pendiente PT3.4
+C10,VSL Paired E1/E2 v001,v001,sintética,33,1234,calificación acotada,B1182,sí,sección,pendiente PT3.4
+C10,VSL Synthetic Minimum v0.1,v0.1,sintética,33,1166,calificación acotada,B1111,sí,sección,pendiente PT3.4
+C11,C-01 A-C,sin precisar,sin clasificar,34,34,referencia sin resolver,BT04,sí,solo mención,pendiente PT3.4
+C11,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,34,1092,límite o sin propagación positiva,B1007,sí,sección,pendiente PT3.4
+C11,C10C-001 Structural Reconstruction,001,empírica,34,481,calificación acotada,B461,sí,sección,pendiente PT3.4
+C11,C10C-002 Urban Mexico infrastructure,V1,empírica,34,735,calificación acotada,B727,sí,sección,pendiente PT3.4
+C11,C10C-003 India Static Inspection,freeze003,empírica,34,514,calificación acotada,B486,sí,sección,pendiente PT3.4
+C11,C10C-004 Morocco Gate G4,G4,metodológica,34,807,calificación acotada,B787,sí,sección,pendiente PT3.4
+C11,I-01 Gate C,sin precisar,sin clasificar,34,34,referencia sin resolver,BT05,sí,solo mención,pendiente PT3.4
+C11,IT-G1 AWSSupport-ExecuteEC2Rescue,IT-G1,empírica,34,34,mención en tabla,B614,sí,sección,pendiente PT3.4
+C11,KGFS Rural Banking,D5-A,empírica,34,34,mención en tabla,B693,sí,sección,pendiente PT3.4
+C11,MT4 Domain Transfer,MT4,metodológica,34,930,calificación acotada,B896,sí,sección,pendiente PT3.4
+C11,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,34,894,límite o sin propagación positiva,B812,sí,sección,pendiente PT3.4
+C11,SWIM,sin precisar,sin clasificar,34,34,referencia sin resolver,BT11,sí,solo mención,pendiente PT3.4
+C11,TI-001 V012 NEXT2,V012_NEXT2,metodológica,34,235,límite o sin propagación positiva,B196,sí,sección,pendiente PT3.4
+C11,TI-001 V012 NEXT3 Q1–Q5,V012_NEXT3,metodológica,34,1454,límite o sin propagación positiva,B1352,sí,sección,pendiente PT3.4
+C11,TI-001 V012 NEXT4 Monte Carlo power simulation,V012_NEXT4,sintética,34,1545,límite o sin propagación positiva,B1467,sí,sección,pendiente PT3.4
+C11,TI-001 V012_NEXT,V012_NEXT,metodológica,34,184,límite o sin propagación positiva,B151,sí,sección,pendiente PT3.4
+C11,TR-131 Cross-Domain Operationalisation V007,V007,metodológica,34,1338,calificación acotada,B1253,sí,sección,pendiente PT3.4
+C11,TR-131 VisitAll Transformation-Space Instrumentation,VisitAll,metodológica,34,423,calificación acotada,B287,sí,sección,pendiente PT3.4
+C11,TSTC v004 Application-Fit Demonstrator,v004,demostración,34,994,calificación acotada,B939,sí,sección,pendiente PT3.4
+C11,VIATRA V002 canonical scientific execution and replay,V002,metodológica,34,143,límite o sin propagación positiva,B88,sí,sección,pendiente PT3.4
+C11,VSL Paired E1/E2 v001,v001,sintética,34,1238,límite o sin propagación positiva,B1182,sí,sección,pendiente PT3.4
+C11,bounded cross-domain evidence,sin precisar,sin clasificar,34,34,referencia sin resolver,BT07,sí,solo mención,pendiente PT3.4
+C12,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,35,1092,límite o sin propagación positiva,B1007,sí,sección,pendiente PT3.4
+C12,C10C-001 Structural Reconstruction,001,empírica,35,484,límite o sin propagación positiva,B461,sí,sección,pendiente PT3.4
+C12,C10C-002 Urban Mexico infrastructure,V1,empírica,35,35,mención en tabla,B727,sí,sección,pendiente PT3.4
+C12,C10C-003 India Static Inspection,freeze003,empírica,35,517,límite o sin propagación positiva,B486,sí,sección,pendiente PT3.4
+C12,Comparative evidence absent,sin precisar,sin clasificar,35,35,ausencia,BT13,ausencia explícita,solo mención,pendiente PT3.4
+C12,IT-G1 AWSSupport-ExecuteEC2Rescue,IT-G1,empírica,35,35,mención en tabla,B614,sí,sección,pendiente PT3.4
+C12,IUT-A-01 U2 FULL_PILOT 001,FULL_PILOT001,metodológica,35,528,límite o sin propagación positiva,B519,sí,sección,pendiente PT3.4
+C12,KGFS Rural Banking,D5-A,empírica,35,35,mención en tabla,B693,sí,sección,pendiente PT3.4
+C12,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,35,894,límite o sin propagación positiva,B812,sí,sección,pendiente PT3.4
+C12,SWIM,sin precisar,sin clasificar,35,35,referencia sin resolver,BT11,sí,solo mención,pendiente PT3.4
+C12,TI-001 V012 NEXT3 Q1–Q5,V012_NEXT3,metodológica,35,1454,límite o sin propagación positiva,B1352,sí,sección,pendiente PT3.4
+C12,TI-001 V012 NEXT4 Monte Carlo power simulation,V012_NEXT4,sintética,35,1545,límite o sin propagación positiva,B1467,sí,sección,pendiente PT3.4
+C12,TR-131 Cross-Domain Operationalisation V007,V007,metodológica,35,1342,límite o sin propagación positiva,B1253,sí,sección,pendiente PT3.4
+C12,TR-131 VisitAll Transformation-Space Instrumentation,VisitAll,metodológica,35,427,límite o sin propagación positiva,B287,sí,sección,pendiente PT3.4
+C12,VSL Paired E1/E2 v001,v001,sintética,35,1238,límite o sin propagación positiva,B1182,sí,sección,pendiente PT3.4
+C13,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,36,1092,límite o sin propagación positiva,B1007,sí,sección,pendiente PT3.4
+C13,C10C-001 Structural Reconstruction,001,empírica,36,484,límite o sin propagación positiva,B461,sí,sección,pendiente PT3.4
+C13,C10C-003 India Static Inspection,freeze003,empírica,36,517,límite o sin propagación positiva,B486,sí,sección,pendiente PT3.4
+C13,D-OPS-21,sin precisar,sin clasificar,36,36,referencia sin resolver,BT08,sí,solo mención,pendiente PT3.4
+C13,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,36,894,límite o sin propagación positiva,B812,sí,sección,pendiente PT3.4
+C13,TI-001 V012 NEXT3 Q1–Q5,V012_NEXT3,metodológica,36,1454,límite o sin propagación positiva,B1352,sí,sección,pendiente PT3.4
+C13,TI-001 V012 NEXT4 Monte Carlo power simulation,V012_NEXT4,sintética,36,1545,límite o sin propagación positiva,B1467,sí,sección,pendiente PT3.4
+C13,TR-131 Cross-Domain Operationalisation V007,V007,metodológica,36,1342,límite o sin propagación positiva,B1253,sí,sección,pendiente PT3.4
+C14,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,37,1092,límite o sin propagación positiva,B1007,sí,sección,pendiente PT3.4
+C14,C09 Bundle 003 + independent Executor-2 reconstruction,003/Executor-2,sintética,37,37,mención en tabla,B668,sí,sección,pendiente PT3.4
+C14,C10C-001 Structural Reconstruction,001,empírica,37,484,límite o sin propagación positiva,B461,sí,sección,pendiente PT3.4
+C14,C10C-002 Urban Mexico infrastructure,V1,empírica,37,37,mención en tabla,B727,sí,sección,pendiente PT3.4
+C14,C10C-003 India Static Inspection,freeze003,empírica,37,517,límite o sin propagación positiva,B486,sí,sección,pendiente PT3.4
+C14,IT-G1 AWSSupport-ExecuteEC2Rescue,IT-G1,empírica,37,37,mención en tabla,B614,sí,sección,pendiente PT3.4
+C14,KGFS Rural Banking,D5-A,empírica,37,37,mención en tabla,B693,sí,sección,pendiente PT3.4
+C14,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,37,894,límite o sin propagación positiva,B812,sí,sección,pendiente PT3.4
+C14,SWIM,sin precisar,sin clasificar,37,37,referencia sin resolver,BT11,sí,solo mención,pendiente PT3.4
+C14,TI-001 V012 NEXT3 Q1–Q5,V012_NEXT3,metodológica,37,1454,límite o sin propagación positiva,B1352,sí,sección,pendiente PT3.4
+C14,TI-001 V012 NEXT4 Monte Carlo power simulation,V012_NEXT4,sintética,37,1545,límite o sin propagación positiva,B1467,sí,sección,pendiente PT3.4
+C14,TR-131,sin precisar,sin clasificar,37,37,referencia sin resolver,BT10,sí,solo mención,pendiente PT3.4
+C14,TR-131 Cross-Domain Operationalisation V007,V007,metodológica,37,1342,límite o sin propagación positiva,B1253,sí,sección,pendiente PT3.4
+C15,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,38,1092,límite o sin propagación positiva,B1007,sí,sección,pendiente PT3.4
+C15,C10C-001 Structural Reconstruction,001,empírica,38,484,límite o sin propagación positiva,B461,sí,sección,pendiente PT3.4
+C15,C10C-003 India Static Inspection,freeze003,empírica,38,517,límite o sin propagación positiva,B486,sí,sección,pendiente PT3.4
+C15,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,38,892,límite o sin propagación positiva,B812,sí,sección,pendiente PT3.4
+C15,TI-001 V012 NEXT3 Q1–Q5,V012_NEXT3,metodológica,38,1454,límite o sin propagación positiva,B1352,sí,sección,pendiente PT3.4
+C15,TI-001 V012 NEXT4 Monte Carlo power simulation,V012_NEXT4,sintética,38,1545,límite o sin propagación positiva,B1467,sí,sección,pendiente PT3.4
+C15,TR-131 Cross-Domain Operationalisation V007,V007,metodológica,38,1342,límite o sin propagación positiva,B1253,sí,sección,pendiente PT3.4
+C16,C-01 A-C,sin precisar,sin clasificar,39,39,referencia sin resolver,BT04,sí,solo mención,pendiente PT3.4
+C16,C05 EV–Grid Minimum Demonstrator v001,v001,demostración,39,1090,calificación acotada,B1007,sí,sección,pendiente PT3.4
+C16,C09 Bundle 003 + independent Executor-2 reconstruction,003/Executor-2,sintética,39,39,mención en tabla,B668,sí,sección,pendiente PT3.4
+C16,C10C-001 Structural Reconstruction,001,empírica,39,482,calificación acotada,B461,sí,sección,pendiente PT3.4
+C16,C10C-002 Urban Mexico infrastructure,V1,empírica,39,735,calificación acotada,B727,sí,sección,pendiente PT3.4
+C16,C10C-003 India Static Inspection,freeze003,empírica,39,515,calificación acotada,B486,sí,sección,pendiente PT3.4
+C16,C10C-004 Morocco Gate G4,G4,metodológica,39,808,calificación acotada,B787,sí,sección,pendiente PT3.4
+C16,D-OPS-22/23,sin precisar,sin clasificar,39,39,referencia sin resolver,BT09,sí,solo mención,pendiente PT3.4
+C16,EXT-UPD-4.8 O3 accessibility closure reassessment,O3,metodológica,39,39,mención en tabla,B539,sí,sección,pendiente PT3.4
+C16,I-01 Gate C,sin precisar,sin clasificar,39,39,referencia sin resolver,BT05,sí,solo mención,pendiente PT3.4
+C16,IT-G1 AWSSupport-ExecuteEC2Rescue,IT-G1,empírica,39,39,mención en tabla,B614,sí,sección,pendiente PT3.4
+C16,IT-NOSD-010,G0-G2,metodológica,39,39,mención en tabla,B530,sí,sección,pendiente PT3.4
+C16,MT4 Domain Transfer,MT4,metodológica,39,931,calificación acotada,B896,sí,sección,pendiente PT3.4
+C16,MT5 Dynamic Transformation Space reconstruction,MT5,metodológica,39,1627,calificación acotada,B1554,sí,sección,pendiente PT3.4
+C16,Rust Omega / RUST-DYN-2 / EXEC-1A foundational Rust structural experiment,EXEC-1A,empírica,39,894,límite o sin propagación positiva,B812,sí,sección,pendiente PT3.4
+C16,SWIM Reactive-0,Reactive-0,metodológica,39,39,mención en tabla,B562,sí,sección,pendiente PT3.4
+C16,SWIM Reactive2,Reactive2-0,metodológica,39,39,mención en tabla,B594,sí,sección,pendiente PT3.4
+C16,SWIM trajectory linkage,disposición001,metodológica,39,39,mención en tabla,B581,sí,sección,pendiente PT3.4
+C16,TI-001 V011 Transformational Intelligence,V011,metodológica,39,272,calificación acotada,B241,sí,sección,pendiente PT3.4
+C16,TI-001 V012 NEXT2,V012_NEXT2,metodológica,39,233,calificación acotada,B196,sí,sección,pendiente PT3.4
+C16,TI-001 V012 NEXT3 Q1–Q5,V012_NEXT3,metodológica,39,1452,calificación acotada,B1352,sí,sección,pendiente PT3.4
+C16,TI-001 V012 NEXT4 Monte Carlo power simulation,V012_NEXT4,sintética,39,1543,calificación acotada,B1467,sí,sección,pendiente PT3.4
+C16,TI-001 V012_NEXT,V012_NEXT,metodológica,39,182,calificación acotada,B151,sí,sección,pendiente PT3.4
+C16,TR-131 Cross-Domain Operationalisation V007,V007,metodológica,39,1340,calificación acotada,B1253,sí,sección,pendiente PT3.4
+C16,TR-131 VisitAll Transformation-Space Instrumentation,VisitAll,metodológica,39,425,calificación acotada,B287,sí,sección,pendiente PT3.4
+C16,TSTC v004 Application-Fit Demonstrator,v004,demostración,39,990,atribución ambigua,B939,sí,sección,pendiente PT3.4
+C16,VIATRA V002 canonical scientific execution and replay,V002,metodológica,39,141,calificación acotada,B88,sí,sección,pendiente PT3.4
+C16,VSL Paired E1/E2 v001,v001,sintética,39,1236,calificación acotada,B1182,sí,sección,pendiente PT3.4
+C16,VSL Synthetic Minimum v0.1,v0.1,sintética,39,1168,calificación acotada,B1111,sí,sección,pendiente PT3.4
