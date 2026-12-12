@@ -153,3 +153,7 @@ Dirección [aprueba y cierra TRACK-001 y TRACK-002](work-packages/TRACK-002/DEC-
 ### DEC-WEB-TRACK-007 · 2026-12-12 · Aprobada
 
 Dirección aprueba el [protocolo permanente](work-packages/TRACK-002/DEC-WEB-TRACK-007.md) y autoriza el mantenimiento y la verificación del seguimiento y sus registros administrativos para hechos acreditados. No confiere nuevas autorizaciones de ejecución, aceptación o integración ni permite modificar main, arquitectura o planificación base.
+
+### DEC-WEB-COR-QA-001 · 2026-12-12 · Aprobada
+
+Dirección acredita recepción independiente íntegra y revisión visual y técnica favorable de PT1.1-COR-001. Autoriza, tras registro remoto y preflight satisfactorio, publicar exclusivamente 522d3af1e8c9125b08ddc3c313da104468210265 en web/pt1-1-cor-001 y un solo despacho hospedado full conforme a QA.md. Exige comprobar ascendencia, alcance, disparadores, SHA efectivo, cobertura bilingüe y por tema, accesibilidad, regresión y recuperación de evidencias privadas. Acordar cualquier complemento necesario antes del despacho. STOP ante bloqueo, sin ajustes ni reintentos. Sin corrector, integración, cambios en main, despliegue ni aceptación definitiva. PT1.1 y su corrección siguen abiertos en el alcance pendiente. Se conserva la aceptación histórica de la revisión anterior.
