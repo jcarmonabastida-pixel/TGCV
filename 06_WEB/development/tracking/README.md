@@ -12,34 +12,57 @@ El histórico conserva las 15 entradas del libro recibido (SHA-256 9de2c921343e3
 
 El indicador de aceptación conserva la categoría original «Aceptado y cerrado». Para conocer qué se cerró consultar las columnas independientes. En PT1.1 se cerró la revisión, la integración sigue pendiente de autorización. PT3.1 se cerró con reservas y se integraron derivados documentales. PT4.1 solo cubre localización, sin fecha acreditada en la fila original. PT3.2 conserva la autorización del intento 1 hasta que una fuente canónica documente otro estado.
 
+## TRACK-002 · Manual de Dirección
+
+Visor de solo lectura integrado en la rama documental. Enlace permanente propuesto e **inactivo** `https://jcarmonabastida-pixel.github.io/TGCV-Tracking/`. Tras la autorización y publicación, abrirlo en HTTPS y mantener la pestaña visible. Dashboard cuenta WP, no horas. Cada barra tiene su cifra. Seguimiento permite buscar por texto, combinar fase, responsable y estado, ordenar y abrir fichas con Intro. Histórico conserva el orden del CSV por defecto y muestra también hitos sin WP. Limpiar restablece los filtros. Los campos vacíos carecen de dato o asunto vigente. Contrastar el cierre y la integración por separado.
+
+Comprobar el SHA, la fecha de datos y la hora local de consulta. Cada 180 s visibles se pregunta por el último commit de la ruta JSON en strategy/tgcv-web-master. Las pestañas ocultas suspenden la consulta. Al volver o recuperar conexión se respeta un mínimo de 60 s entre intentos y la espera por errores o cuota. Una revisión nueva carga el JSON por SHA y conserva el contexto compatible. Si hay error, consultar la última válida guardada en el navegador y esperar el reintento. Sin copia inicial no se presentan cifras. Web Locks y almacenamiento local coordinan pestañas del mismo origen y perfil. Su bloqueo puede multiplicar consultas. La cuota pública se comparte por IP. Objetivo inferior a cuatro minutos en condiciones normales, sujeto a cachés, red y cuota.
+
+La descarga solicita el libro del SHA visible y solo lo entrega si coincide el SHA-256 y sigue vigente la revisión. El Excel existente **conserva referencias privadas**. No redistribuir sin decisión expresa. Los hashes permiten detectar incoherencias, no autentican al autor.
+
+## Contrato público propuesto · TRACK-VIEW v1
+
+Pendiente de aprobación. UTF-8. Lista exhaustiva de propiedades de salida.
+
+- version (1), generado (día lógico de generación ISO, máxima fecha acreditada para reproducibilidad, sin reloj de ejecución), sha256 (hexadecimal por nombre de ambos CSV y XLSX), estados (siete categorías ordenadas), catalogo y eventos. El SHA del commit procede de la API.
+- catalogo contiene 46 objetos de cadenas con wp, fase, nombre, linea, responsable, dependencias, inicioPrevisto, finPrevisto, inicioReal, finReal, humanoBase, humanoReal, agenteBase y agenteReal. Horas decimales como texto. Vacío y cero son diferentes. El catálogo está fijado por huella.
+- eventos contiene de 15 a 200 objetos ordenados con fecha, wp, anterior, estado, aceptacion, cierre, integracion y resumen como cadenas, más bloqueo, pendiente y accion como booleanos de presencia. Los primeros 15 llevan resúmenes revisados. Las nuevas notas, decisiones, referencias y textos de tareas se omiten. Las categorías no reconocidas se reducen a presencia sin detalle. El primer evento aplica a PT0.1–7. Cada transición posterior sustituye la situación del WP y conserva la fecha de entrada mientras mantenga la aceptación.
+- El consumidor valida la serialización compacta en orden de emisión del catálogo y prefijo por SHA-256, esquema, vocabulario y continuidad. El productor compara también la plantilla reconstruida, las fórmulas, los productos completos y el prefijo de HEAD. Una nueva plantilla o vocabulario requiere revisión coordinada. Añadir eventos compatibles no requiere redesplegar.
+- Sin credenciales, escrituras remotas, fuentes externas ni HTML interpolado. CSP limita las conexiones a GitHub. noindex es auxiliar y no restringe el acceso. No se consultan evidencias privadas.
+
 ## Cada cambio de estado o decisión
 
 1. Trabajar en una copia limpia de strategy/tgcv-web-master actualizada con git pull --ff-only. Contrastar el cambio con el acta o registro de GitHub y comprobar que el commit citado existe y respalda el alcance. El script valida la forma del enlace sin consultar la red.
 2. Desde este directorio copiar la cabecera de WP-HISTORY.csv a un lote externo y añadir una fila por transición, en orden. Una sola fila sirve para un WP. Completar la situación resultante, repitiendo los campos que sigan vigentes. No editar las salidas a mano.
-3. Ejecutar con Python 3.10 o superior y biblioteca estándar.
+3. Ejecutar con Linux, Python 3.10 o superior y biblioteca estándar.
 
 ```sh
 python3 track.py check
-python3 track.py apply /tmp/lote.csv
+# Fijar esta huella al preparar el lote, antes de editarlo. Conservarla con él.
+base=$(sha256sum WP-HISTORY.csv | cut -d" " -f1)
+python3 track.py apply /tmp/lote.csv "$base"
 python3 track.py check
 git diff -- WP-HISTORY.csv WP-STATUS.csv
 ```
 
-4. Verificar que el histórico anterior permanece íntegro y que los cambios coinciden con la decisión. Revisar los disparadores de Actions antes de publicar. Si pueden activarse, detener la publicación. Con autorización, guardar juntos los tres archivos en un único commit. Sin forzar ni sobrescribir cambios concurrentes.
+4. Verificar que el histórico anterior permanece íntegro y que los cambios coinciden con la decisión. Revisar los disparadores de Actions antes de publicar. Si pueden activarse, detener la publicación. Con autorización, guardar juntos los cuatro archivos en un único commit. Sin forzar ni sobrescribir cambios concurrentes.
 
 ```sh
-git add -- WP-HISTORY.csv WP-STATUS.csv TGCV-WEB-TRACK-001.xlsx
-git commit -m "docs(web): actualizar TRACK-001 [skip ci]" -- WP-HISTORY.csv WP-STATUS.csv TGCV-WEB-TRACK-001.xlsx
+# Solo en una ventana autorizada, sobre un HEAD actualizado y limpio antes del lote.
+git fetch origin strategy/tgcv-web-master
+test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" || exit 1
+git add -- WP-HISTORY.csv WP-STATUS.csv TGCV-WEB-TRACK-001.xlsx TRACK-VIEW.json
+git commit -m "docs(web): actualizar TRACK-001 [skip ci]" -- WP-HISTORY.csv WP-STATUS.csv TGCV-WEB-TRACK-001.xlsx TRACK-VIEW.json
 git push origin HEAD:refs/heads/strategy/tgcv-web-master
 git fetch origin strategy/tgcv-web-master
 test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" || exit 1
 dest=$(mktemp -d)
 git archive FETCH_HEAD . | tar -xf - -C "$dest"
-(cd "$dest" && python3 track.py check && sha256sum *.csv *.xlsx)
-sha256sum *.csv *.xlsx
+(cd "$dest" && python3 track.py check && sha256sum *.csv *.xlsx TRACK-VIEW.json)
+sha256sum *.csv *.xlsx TRACK-VIEW.json
 ```
 
-Confirmar las mismas huellas y registrar el enlace al commit en el retorno. Si la rama avanza, recuperar el corte nuevo y volver a validar el lote. Para una recuperación independiente usar un clon nuevo o descargar los cinco archivos del mismo SHA. Si se interrumpe la escritura local, recuperar la última revisión coherente y repetir el lote. El comando build reconstruye salidas a partir del histórico completo y un libro TRACK-001 compatible, solo para recuperación en copia separada. No sustituye a check.
+Confirmar las mismas huellas y registrar el enlace al commit en el retorno. Si la rama avanza, recuperar el corte nuevo y volver a validar el lote. Para una recuperación independiente usar un clon nuevo o descargar los cuatro productos y track.py del mismo SHA. El bloqueo exclusivo del directorio serializa escritores cooperantes. Si se interrumpe una escritura, ejecutar check antes de leer o preparar un commit. El diario .track.pending restaura los cuatro originales incluso si se interrumpió la recuperación. Si ya terminó el commit local de archivos, comprobar primero si el evento existe. Nunca versionar diarios ni temporales. Si falla la restauración, conservar la copia y el lote para diagnóstico. El comando build reconstruye salidas a partir del histórico completo y un libro TRACK-001 compatible, solo para recuperación en copia separada. No sustituye a check.
 
 ## Esquema y controles
 
@@ -55,4 +78,36 @@ CSV UTF-8, coma, cabecera, comillas dobles para campos con comas. Vacío signifi
 
 WP-STATUS.csv añade fase y nombre del catálogo del libro, toma fecha_registro del último evento y conserva la referencia aplicable. La fecha de aceptación se fija al entrar en la categoría de aceptados. Para una integración posterior mantener el estado y modificar el campo correspondiente con su decisión. No se modifica EXEC-001.
 
-Se comprueban los 46 identificadores, las 408 fórmulas, el prefijo inicial, la clave (wp, decision, anterior, estado), la continuidad y las salidas generadas. El script recalcula los valores guardados del Dashboard y las series de ambos gráficos. El libro conserva sus fórmulas. No volver a guardarlo con un editor que reescriba su estructura antes de ejecutar el script. Se admiten 200 registros en la plantilla. Ampliarla antes de superar ese límite, sin truncar el CSV. La actualización requiere ejecutar el comando en cada cambio. No hay vigilancia automática ni ejecución de Actions.
+Se comprueban los 46 identificadores, las 408 fórmulas, el prefijo inicial, la clave (wp, decision sin espacios extremos ni distinción de mayúsculas), la continuidad y las salidas generadas. El script recalcula los valores guardados del Dashboard y las series de ambos gráficos. El libro conserva sus fórmulas. No volver a guardarlo con un editor que reescriba su estructura antes de ejecutar el script. Se admiten 200 registros en la plantilla. Ampliarla antes de superar ese límite, sin truncar el CSV. La actualización requiere ejecutar el comando en cada cambio. No hay vigilancia automática ni ejecución de Actions.
+
+## Validación reproducible del corte inicial
+
+Desde tracking, con Chromium y Playwright Python locales para la segunda suite. Las pruebas usan copias temporales y respuestas interceptadas. El segundo SHA simulado solo acredita el comportamiento del cliente.
+
+```sh
+python3 -B track.py check
+python3 -B tests/maintenance.py
+python3 -B tests/browser.py /tmp/track-capturas
+```
+
+| AC | Prueba y resultado local |
+|---|---|
+| 01–04 | PASS. Huella de 46 IDs, cinco agrupaciones excluidas, 46/9/19,6 %/1/0/0/35/1/0. F0–F5 con 7/7, 1/7, 0/13, 1/7, 0/11, 0/1. Estados con 35/1/1/0/0/9/0. |
+| 05–09 | PASS. Prefijo 15, tres dimensiones separadas, vacíos, tres hojas, 408 fórmulas, dos filtros y dos gráficos. Rechazo de cuatro productos alterados. |
+| 10 | NOT RUN. Enlace reservado a decisión posterior. |
+| 11–13 | PASS local. Tres vistas, búsqueda, filtros, orden, expansión y cambio simulado. |
+| 14–18 | PASS simulado. Primer sondeo a 180 s, contexto, SHA, fecha y XLSX verificado sin redespliegue. Prueba real remota NOT RUN. |
+| 19–21 | PASS local. Desconexión, reconexión, JSON inválido, caché entre pestañas, 304 y 429 con espera. |
+| 22–25 | PASS local. GET sin credenciales, proyección restringida, sustitución por revisión y rechazo del XLSX corrupto. |
+
+Chromium local. Capturas por vista en 1920×1080, 1440×900, 1366×768, 1024×768, 820×1180, 768×1024, 430×932, 390×844, 360×800, 320×400 y zoom nativo 200 %. Sin desbordamiento horizontal de página. Teclado, foco visible, etiquetas nativas, texto de gráficos y regiones status. Ocho contrastes de texto y foco de 5,11 a 14,12. Lectores de pantalla y otros motores NOT RUN. Sin certificación WCAG.
+
+## Publicación posterior propuesta
+
+Dirección debe aprobar los campos, resolver la exposición del libro y revisar el primer cambio real. Reconciliar la rama documental con el candidato y repetir las pruebas tras cualquier cambio concurrente. Separar permisos de integración, creación de TGCV-Tracking, copia exclusiva de viewer/ a su raíz, Pages y ejecución hospedada. Revisar disparadores, permisos y coste antes de cualquier escritura. Probar enlace, CORS, ETag, cuota, persistencia, descarga y latencia con una transición auténtica autorizada. Ante fallo, suspender la exposición bajo autorización, conservar las revisiones y diagnosticar sin reescribir historial. TRACK-001 y TRACK-002 siguen abiertos.
+
+## Uso tras DEC-WEB-TRACK-004
+
+«Actualizar ahora» consulta la revisión sin esperar al próximo ciclo automático. Respeta el mínimo de 60 segundos, las pausas por error y la cuota compartida. El enlace de revisión abre el commit que contiene los datos mostrados. Puede ser anterior al último cambio del visor.
+
+Seguimiento e Histórico permiten combinar línea, aceptación, cierre registrado, bloqueo, decisión pendiente e integración con los filtros originales. En Histórico se evalúan los atributos del evento y se toma la línea del catálogo del WP. «Sin registro» indica ausencia de marca afirmativa en los datos disponibles. No acredita una decisión negativa. Limpiar restablece los filtros de la vista.

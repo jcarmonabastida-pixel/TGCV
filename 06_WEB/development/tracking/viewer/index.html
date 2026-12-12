@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>TGCV · Dirección web</title><link rel="stylesheet" href="screen.css">
+<header><div><strong>TGCV</strong>　/　DIRECCIÓN WEB</div><span id="sync" role="status">Comprobando…</span></header>
+<main>
+<h1>Cuadro de mando</h1>
+<div id="meta"></div>
+<button id="refresh">Actualizar ahora</button>
+<nav aria-label="Vistas"><button>Dashboard</button><button>Seguimiento WP</button><button>Histórico</button></nav>
+<form hidden>
+<label>Buscar<input type="search" placeholder="ID o texto"></label>
+<label>Fase<select id="phase"></select></label>
+<label>Estado<select id="state"></select></label>
+<label>Responsable<select id="owner"></select></label>
+<label>Orden<select id="sort"><option>Original</option><option>WP</option><option>Estado</option><option>Fecha descendente</option><option>Nombre</option></select></label>
+<label>Línea<select id="line"></select></label>
+<label>Con aceptación<select id="aceptacion"><option value="">Todos</option><option value="yes">Sí</option><option value="no">Sin registro</option></select></label>
+<label>Con cierre registrado<select id="cierre"><option value="">Todos</option><option value="yes">Sí</option><option value="no">Sin registro</option></select></label>
+<label>Con bloqueo<select id="bloqueo"><option value="">Todos</option><option value="yes">Sí</option><option value="no">Sin registro</option></select></label>
+<label>Con decisión pendiente<select id="pendiente"><option value="">Todos</option><option value="yes">Sí</option><option value="no">Sin registro</option></select></label>
+<label>Integración<select id="integracion"><option value="">Todas</option><option>Pendiente de autorización</option><option>Documental integrada</option><option>Integrada</option><option>No integrada</option><option>Sin detalle público</option><option value="empty">Sin dato</option></select></label>
+<button type="reset">Limpiar</button>
+</form>
+<div id="count" role="status"></div>
+<section id="content" aria-label="Resultados"></section>
+<footer><button id="excel" disabled>Descargar Excel verificado ↓</button> El libro conserva referencias privadas. <span id="message" role="status"></span></footer>
+</main><script src="app.js"></script></html>

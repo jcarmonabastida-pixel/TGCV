@@ -1,4 +1,6 @@
-"""TRACK-001. Python 3.10+, sin paquetes externos."""
+"""TRACK-001 y TRACK-002. Linux, Python 3.10+, sin paquetes externos."""
+import json, os, fcntl, subprocess
+from zipfile import ZipInfo
 import csv, io, re, sys, hashlib
 from pathlib import Path
 from datetime import date
@@ -69,6 +71,14 @@ def generate(rows):
             '5a342b0b0f7bf03c51e77958f9fb0f0d6dfb8e649b994d110ce0d7ba0a07dcc3','Fórmulas alteradas')
     require(hashlib.sha256(repr(list(ids)).encode()).hexdigest() ==
             '31776dc2c52521f9ad4f3f2515dcd29c0f808113107e102b8221b38c38358b83','IDs alterados')
+    # Restablecer las filas variables antes de reproducir el histórico completo.
+    for line in list(sheets[2].iter(ns+'row'))[18:]:
+        line.set('ht','28')
+        for c in list(line):
+            del h[c.get('r')]
+            line.remove(c)
+        key='A'+line.get('r')
+        h[key]=ET.SubElement(line,ns+'c',r=key,s='16')
     initial=rows[12][6]
     current={wp:[states[0],'','','','Revisar dependencias y solicitar autorización.','','','','Catálogo',initial] for wp in ids}
     seen=set()
@@ -79,12 +89,12 @@ def generate(rows):
     require(len(rows)<=200,'Ampliar plantilla antes de continuar. No borrar eventos.')
     for j,row in enumerate(rows):
         day,wp,old,new,decision,note,url,acc,close,integration,*tasks=row
-        key=(wp,decision,old,new)
+        key=(wp,decision.strip().casefold())
         require(key not in seen and decision and re.fullmatch(
             r'https://github\.com/jcarmonabastida-pixel/TGCV(?:-Exchange|-Evidence)?/(?:commit|blob|tree)/[a-f0-9]{40}(?:/\S+)?',url),f'Duplicado o referencia inválida {wp}')
         seen.add(key)
         if j>=15:
-            require(wp in ids and day and note and all(not v.lstrip().startswith(('=','+','-','@')) for v in row),'Evento incompleto o inseguro')
+            require(wp in ids and date.fromisoformat(day).isoformat()==day and decision.strip() and note.strip() and all(len(v)<=32767 and not re.search(r'[\x00-\x08\x0b-\x1f]',v) and not v.lstrip().startswith(('=','+','-','@')) for v in row),'Evento incompleto o inseguro')
         for k in ([p for p in ids if p.startswith('PT0.')] if j==0 else [wp] if wp in ids else []):
             prior=current[k]
             if j>=15:
@@ -147,32 +157,132 @@ def generate(rows):
         require(qty==len(vals),'Gráfico incompatible')
     for path,sheet in zip(names,sheets):
         data[path]=ET.tostring(sheet,encoding='utf-8')
-    return encode(output),data
+
+
+    catalog=[]
+    for wp,i in ids.items():
+        item=dict(zip('wp fase nombre linea responsable dependencias inicioPrevisto finPrevisto inicioReal finReal humanoBase humanoReal agenteBase agenteReal'.split(),
+                      [get(s,c+i) for c in 'ABCDEJKLMNPQRS']))
+        catalog.append(item)
+    return encode(output),data,catalog,states
+
+
+view=root/'TRACK-VIEW.json'
+journal=root/'.track.pending'
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+def dump(obj):
+    return (json.dumps(obj,ensure_ascii=False,indent=2)+'\n').encode()
+
+def workbook(parts):
+    buf=io.BytesIO()
+    with ZipFile(buf,'w') as z:
+        for name,value in parts.items():
+            z.writestr(ZipInfo(name,(2026,12,12,16,45,26)),value,compress_type=8)
+    return buf.getvalue()
+
+# Solo vocabulario revisado. Los textos nuevos quedan fuera por defecto.
+vocab=[
+    ('','Global','Sí','Con reservas'),
+    ('','F0','Revisión','WP'),
+    ('','Pendiente de autorización','Documental integrada','Integrada','No integrada')
+]
+summaries=[
+    'Aceptación conjunta de los siete WP de F0. Fin individual desconocido.',
+    'Diagnóstico aceptado y adopción del plan.',
+    'Lanzamiento de tres líneas. Autorización parcial para L3.',
+    'Desarrollo local completado. Primera QA autorizada.',
+    'QA satisfactoria. Revisión final autorizada.',
+    'Revisión superada. Integración y sucesores sin autorizar.',
+    'Transferencia para revisión independiente.',
+    'Integración documental con reservas. Sin revisión científica exhaustiva.',
+    'Solo primer intento local. Se conserva la estimación base.',
+    'Solo localización documental. Auditoría y cierre excluidos.',
+    'Expediente en revisión. Ejecución parcial.',
+    'Estimaciones restantes del plan. F0 a cero por cierre.',
+    '46 WP. Cinco subtareas fuera del recuento.',
+    'Líneas propuestas y tres frentes iniciales.',
+    'Corte documental inicial.'
+]
+
+def products(rows):
+    baseline=generate(rows[:15])[1]
+    require(sha(b''.join(baseline.values()))=='7bcf618c84632e9b50055bc2d6dac053cda24e2ba6701bc86799738df874004c',
+            'La plantilla no reproduce la base')
+    csvdata,parts,catalog,states=generate(rows)
+    require(sha(dump([catalog,states]))=='ef037c78d9390f5aa18e4ae00bdf999022baaff2146f8c4f8ca732a07f6da825','Catálogo sin revisar')
+    files={history:encode([fields]+rows),status:csvdata,book:workbook(parts)}
+    events=[]
+    for i,r in enumerate(rows):
+        e=dict(zip(fields[:4],r))
+        for key,value,allowed in zip(fields[7:10],r[7:10],vocab):
+            e[key]=value if value in allowed else ('Registrada' if key=='aceptacion' else 'Sin detalle público')
+        e.update(resumen=summaries[i] if i<15 else '',
+                 bloqueo=bool(r[11]),pendiente=bool(r[12]),accion=bool(r[10]))
+        events.append(e)
+    files[view]=dump(dict(version=1,generado=max(r[0] for r in rows),
+                          sha256={p.name:sha(b) for p,b in files.items()},
+                          catalogo=catalog,estados=states,eventos=events))
+    return files
+
+def write(path,data):
+    temp=path.with_name('.'+path.name+'.tmp')
+    with temp.open('wb') as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    temp.replace(path)
+    os.fsync(lock)
+
+def recover():
+    if journal.exists():
+        with ZipFile(journal) as z:
+            require(z.testzip() is None,'Diario dañado')
+            for p in (history,status,book,view):
+                if p.name in z.namelist():
+                    write(p,z.read(p.name))
+                else:
+                    p.unlink(missing_ok=True)
+        journal.unlink()
+        os.fsync(lock)
+
+def commit(files):
+    backup=io.BytesIO()
+    with ZipFile(backup,'w') as z:
+        for p in files:
+            if p.exists():
+                z.writestr(p.name,p.read_bytes())
+    write(journal,backup.getvalue())
+    for p,b in files.items():
+        write(p,b)
+    require(all(p.read_bytes()==b for p,b in files.items()),'Verificación fallida')
+    journal.unlink()
+    os.fsync(lock)
 
 def main():
+    global lock
     args=sys.argv[1:]
-    require(args in (['check'],['build']) or len(args)==2 and args[0]=='apply','check | build | apply lote.csv')
+    require(args in (['check'],['build']) or len(args)==3 and args[0]=='apply','check | build | apply lote.csv SHA256_HISTORICO')
+    lock=os.open(root,os.O_RDONLY)
+    fcntl.flock(lock,fcntl.LOCK_EX)
+    recover()
+    if subprocess.run(['git','rev-parse','--git-dir'],cwd=root,capture_output=True).returncode==0:
+        prefix=subprocess.check_output(['git','show','HEAD:./WP-HISTORY.csv'],cwd=root)
+        require(history.read_bytes().startswith(prefix),'Prefijo de HEAD alterado')
     rows=read(history)
-    csvdata,parts=generate(rows)
-    if args[0]!='build':
-        with ZipFile(book) as z:
-            require(status.read_bytes()==csvdata and all(z.read(k)==v for k,v in parts.items()),'CSV y libro incoherentes')
-        if args[0]=='check':
-            print('OK · 46 WP ·',len(rows),'registros')
-            return
-        rows+=read(Path(args[1]))
-        csvdata,parts=generate(rows)
-    temp=book.with_suffix('.tmp')
-    with ZipFile(temp,'w',compression=8) as z:
-        for name,value in parts.items():
-            z.writestr(name,value)
-    with ZipFile(temp) as z:
-        require(z.testzip() is None,'ZIP incorrecto')
-    for path,value in [(history,encode([fields]+rows)),(status,csvdata)]:
-        tmp=path.with_suffix('.tmp')
-        tmp.write_bytes(value)
-        tmp.replace(path)
-    temp.replace(book)
+    files=products(rows)
+    require(files[history]==history.read_bytes(),'Histórico no canónico')
+    if args[0]=='build':
+        commit(files)
+    else:
+        require(all(p.read_bytes()==v for p,v in files.items()),'Productos incoherentes')
+        if args[0]=='apply':
+            require(sha(files[history])==args[2],'Lote obsoleto')
+            rows+=read(Path(args[1]))
+            commit(products(rows))
+    print('OK · 46 WP ·',len(rows),'registros')
 
 if __name__=='__main__':
     main()

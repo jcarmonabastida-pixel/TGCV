@@ -123,3 +123,7 @@ Dirección autoriza implementación y validación local del cuadro de mando vivo
 ### DEC-WEB-TRACK-003 · 2026-12-12
 
 Dirección autoriza la [transferencia delimitada y revisión independiente](work-packages/TRACK-002/DEC-WEB-TRACK-003.md) del candidato `a22e34f3012df09d11cc8948e057bd2472093c34` a TGCV-Exchange. Sin integración, publicación, Pages, creación de TGCV-Tracking, Actions ni cambios en main, EXEC-001 o web principal. TRACK-001 y TRACK-002 abiertos.
+
+### DEC-WEB-TRACK-004 · 2026-12-12
+
+Recepción independiente completada e integración técnica de [TRACK-001 y TRACK-002](tracking/README.md) en la rama documental. Ambos siguen abiertos. [Acta, comprobaciones y reservas](work-packages/TRACK-002/DEC-WEB-TRACK-004.md). TGCV-Tracking, Pages y publicación pendientes de autorización diferenciada.

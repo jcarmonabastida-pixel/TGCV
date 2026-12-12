@@ -82,3 +82,7 @@ Tras la custodia de QA-001 y la validación local del selector, Dirección [auto
 ### DEC-WEB-ACC-001 · 2026-12-12
 
 PT1.1: aceptación formal completada; WEB-01 superada; revisión cerrada. Integración técnica pendiente de autorización diferenciada. No iniciar PT1.2 ni otros sucesores por esta decisión. No se han medido nuevos esfuerzos ni recalibrado EXEC-001. Candidato `f8373034baff83ec0c7c5e08d9e7a20a36ab940b`. [Acta de aceptación](work-packages/EXEC-002/DEC-WEB-ACC-001.md). Sin modificación de main, publicación ni nuevos despachos de Actions.
+
+### DEC-WEB-TRACK-004 · 2026-12-12
+
+Recepción independiente completada e integración técnica de [TRACK-001 y TRACK-002](tracking/README.md) en la rama documental. Ambos siguen abiertos. [Acta, comprobaciones y reservas](work-packages/TRACK-002/DEC-WEB-TRACK-004.md). TGCV-Tracking, Pages y publicación pendientes de autorización diferenciada.
