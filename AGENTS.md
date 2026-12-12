@@ -22,7 +22,7 @@ For the operational contract, read `06_WEB/development/TGCV_WEB_DEVELOPMENT_MAST
 
 Execute the complete authorized scope autonomously, including ordinary technical corrections and applicable checks. Consolidate results and avoid unnecessary intermediate approvals or duplicate reviews. Escalate material changes of scope, architecture, risk, permissions or acceptance; do not infer authorization. Respect exclusive ownership and versioned interfaces. Stop affected work on conflicts or missing prerequisites while preserving independent authorized work.
 
-For TGCV Web, follow the directory-specific instructions in [web/AGENTS.md](web/AGENTS.md) and the [shared Work–Codex contract](06_WEB/development/technical/TGCV_WEB_WORK_CODEX_CONTRACT.md), regardless of whether the authorized coordinator is Work or Direction. Protect LB0: do not overwrite backup artifacts or restore/change repository references without explicit authorization.
+For TGCV Web, follow the directory-specific instructions in [web/AGENTS.md](web/AGENTS.md) and the [package and return contract](06_WEB/development/technical/TGCV_WEB_WORK_CODEX_CONTRACT.md), under direct Direction–Codex coordination. Protect LB0: do not overwrite backup artifacts or restore/change repository references without explicit authorization.
 
 ## Authorization and Git operations
 
