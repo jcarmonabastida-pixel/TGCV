@@ -14,7 +14,7 @@ La ingeniería se realiza en Codex Cloud. GitHub es fuente de verdad y las prueb
 
 Antes del diagnóstico, comprobar la aceptación formal de PT0, la autorización del encargo, la planificación vigente y el manifiesto de LB0 de PT0-TRANS-07. Contrastar la referencia autorizada del checkout con LB0 y explicar divergencias; no restaurar ni modificar referencias. Si falta una condición de inicio, detenerse y comunicarla.
 
-Consultar [Work Workflow](TGCV_WEB_WORK_WORKFLOW.md) y [contrato operativo Work–Codex](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). El diagnóstico devuelve datos de planificación, no un candidato de implementación; registrar la revisión de ficha y el SHA admitido, y declarar sin candidato. No iniciar encargos sucesores.
+Consultar el [contrato de encargo y retorno](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md). El diagnóstico devuelve datos de planificación, no un candidato de implementación; registrar la revisión de ficha y el SHA admitido, y declarar sin candidato. No iniciar encargos sucesores.
 
 ## Reglas de la tarea
 
@@ -43,8 +43,8 @@ Consultar la WBS, dependencias, cronograma y asignaciones vigentes identificados
 
 Redactar un informe breve y estructurado con: estado del repositorio, arquitectura y componentes reutilizables, fuentes y versiones, estado de los cuatro subproyectos, riesgos y carencias, pruebas disponibles y valoración de la preparación de los tres primeros paquetes ejecutables. Incluir rutas, SHA y referencias contrastables, junto con un diagrama de dependencias si aclara la continuidad.
 
-Incluir una tabla reutilizable por Work con ID de paquete, predecesores, entregables, archivos/componentes, riesgos, estimación preliminar (o desconocida), referencias y condiciones de aceptación. Distinguir planificación de autorización y hechos de propuestas.
+Incluir una tabla reutilizable por Dirección con ID de paquete, predecesores, entregables, archivos/componentes, riesgos, estimación preliminar (o desconocida), referencias y condiciones de aceptación. Distinguir planificación de autorización y hechos de propuestas.
 
-Registrar, cuando sean observables, el canal real de recepción y retorno, identificador de sesión, revisión del encargo, SHA, tiempos y limitaciones. Estos datos permiten al coordinador evaluar la comunicación Work–Codex conforme al Work Workflow; no corresponde a Codex decidir la adopción de Work ni inferir automatización por la mera disponibilidad de GitHub.
+Registrar revisión del encargo, SHA admitido, identificador de sesión si está disponible y limitaciones del diagnóstico.
 
 No reabrir PT0, no iniciar PT1.1, PT3.1 ni PT4.1, no modificar los maestros y no publicar el diagnóstico sin autorización. Presentar resultados para revisión de Dirección y detener la tarea.
