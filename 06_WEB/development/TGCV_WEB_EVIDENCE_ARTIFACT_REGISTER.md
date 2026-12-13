@@ -57,3 +57,7 @@ PT1.1-QA-002: run 48918074368, intento 1, job 150450012473; artefactos originale
 ### PT4.1-REV-001
 
 Recepción del expediente privado con SHA-256 exterior y ocho huellas internas recalculadas y coincidentes. Contraste estructural, aritmético y contractual H3 favorable con límites. [Dictamen y trazabilidad](work-packages/EXEC-002/DEC-WEB-PT4.1-001.md).
+
+### PT1.1-COR-QA-INFRA-001 · 2026-12-13
+
+Preflight con STOP de publicación. Expediente privado recuperado por commit en repositorio aislado. Igualdad binaria de 22 archivos y verificación de 21 huellas. Bundle incremental y diff reconstruyen el mismo árbol local. Sin run hospedado nuevo. SHA-256 del fichero de sumas f8f1821a42f24a6933a5eaa31a8b761bc40632f1c98f2d13cbaeed25edaaddb3.
