@@ -1,0 +1,35 @@
+# PT3.2 · Auditoría documental para Dirección
+
+**Candidato local pendiente de revisión independiente.** El cotejo textual es completo. De 226 relaciones, 204 son coherentes en su función documental, 19 remiten a menciones sin expediente inequívoco, dos tienen atribución ambigua y una registra ausencia de evidencia comparativa. Una exclusión fiel a la fuente cuenta como coherente. Ninguna de estas categorías acredita integridad material.
+
+## Admisión y alcance
+
+Codex Cloud L2, sesión local L2-20261212-151631, intento 1. Acuse de DEC-WEB-EXEC-PT3.2-001 para [PT3.2 v0.1](../EXEC-002/PT3.2.md), SHA-256 a5fd9f67a0872d80fe1c57dcf8b0c3ba367c75b14a7d2b1dd4c0376a5a58e588. En jcarmonabastida-pixel/TGCV la persistencia previa fbba9b259607e64ec0d5d86eae1ac301ab30e68f en strategy/tgcv-web-master afecta solo a decisiones y seguimiento. Git fetch, comparación de HEAD con FETCH_HEAD y git ls-remote confirmaron el registro. Cero runs observados.
+
+Base 5710f6577f8979a5c7c600268dc10e1ea7db6b6c en web/pt3-2-auditoria-expedientes. PASS de git status -sb inicial limpio, git merge-base --is-ancestor para LB0 e403490d e integración a7b508c4, git diff --shortstat desde LB0 (44 archivos, +1802/−91). Sin colisión con los tres derivados. sha256sum -c frente a [DEC-WEB-PT3.1-001](../EXEC-002/DEC-WEB-PT3.1-001.md) confirma ficha y cuatro derivados EV-01 v0.1.
+
+Main d717c36831c7a203ec7cdc15c79bc23351f36e63. En 00_GOVERNANCE el puntero EVIDENCE_TO_CLAIM_MATRIX_CURRENT_POINTER.md identifica v1.51. Git show y cmp de ambas copias contra las entradas previamente cotejadas, alias CURRENT y artefacto v1.51 idénticos, SHA-256 d847918c40d104f52e7a460a8b010b995c224a8c92a89c0513781e12919d24ae. Líneas físicas desde uno. No se usó la copia histórica web como matriz.
+
+## Cómo auditar los resultados
+
+- [Reconciliación](pt3.2-reconciliacion.csv), 322 filas. Para cada ID y campo, comparar la celda Markdown de L24–39 con el CSV leído por csv.reader. Se retiran solo espacios de delimitación, sin normalización de signos, formato, mayúsculas ni traducción. PASS de 96/96 igualdades directas. El texto común queda en texto_fuente. Para cada anclaje unir ID, expediente y revisión con EV-01, y brecha con el índice. La línea de tabla se recupera mediante ID. Cada fila conserva el texto de relación o las celdas que contienen la mención.
+- El contraste semántico asistido por reglas específicas de línea y afirmación distingue respaldo, calificación, ausencia y exclusión. Las enumeraciones comparten razonamiento de alcance. L419 contiene C02 y C07 en una misma línea. L1092 excluye el claim C05 pese al nombre del demostrador. L894 limita nueva propagación sin borrar la base Rust. L1740 consolida C10 y mantiene C09. Las 226 decisiones son propuestas documentales del productor. No equivalen a 226 validaciones científicas independientes.
+- [Expedientes](pt3.2-expedientes.csv), 115 filas. Filtrar sección o mención para obtener 31 bloques y 13 entradas adicionales, únicos por brecha. Filtrar ruta para las 71 referencias completas distintas, con primera línea, estado literal y posible alternativa. Git ls-tree -r --name-only y comparación sensible a mayúsculas. Se distinguen acceso al árbol, acceso documental y permisos sobre originales. Las ubicaciones por tema o nombre son pistas. Se conservan las notas históricas de EV-01 tras la valoración actual. Los nombres sin directorio y los adjuntos de release quedan fuera del denominador de rutas.
+- PASS de cobertura y relectura CSV con Python. 16 IDs, 226 claves compuestas únicas, 44 claves de seguimiento, 42 con vínculos. B551 conserva la restricción del fixture AWS sin convertirla en restricción de lectura. BT12 conserva FAA AMOC inconcluso. Ambos sin asignación. Las 31 secciones se cotejaron por título e intervalo hasta L1750. La localización completa sigue parcial, 65 presentes y 6 ausentes. No se ejecutó código científico.
+
+## Excepciones y decisiones pendientes
+
+1. **B787, Marruecos.** L792–793 incluyen TGCV_ en dos nombres ausentes. En SIP coinciden caso, puerta, objeto y cierre en los encabezados sin prefijo. El documento de propagación remite al resultado sin prefijo. Proponer equivalencia documental al revisor. Mantener citas originales y no inferir causalidad.
+2. **B1253, TR-131.** L1262–1265 dejan sin localizar VisitAll E1, PRISM E1 y entrada y análisis V007. Tampoco coinciden los nombres sueltos E2 de VisitAll y PRISM. Los archivos V006 presentes no sustituyen V007. Solicitar revisión o depósito de procedencia antes del cotejo material. No afirmar pérdida.
+3. **B196, NEXT2.** El registro de trazabilidad de L205 declara NOT_EXECUTED para MI secundaria. L225 documenta 0.002143 bits sin artefacto de cálculo. Separar del contraste primario sin reejecución.
+4. **B939 y B1111.** La propagación TSTC v004 en SIP identifica C16 como primaria. L988 describe Outcome/Value y L990 mezcla VSL con conectores. L996 y L1166–1168 no justifican asignar C10 a TSTC ni contar dos veces VSL. Reservar atribución al revisor.
+5. **B1635, C10-S.** La remisión del registro web §3 a §12.1 se recupera en [Source Inventory histórico](https://github.com/jcarmonabastida-pixel/TGCV/blob/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development/TGCV_WEB_SOURCE_INVENTORY.md#L431). L448 acredita localización declarada y excluye recálculo. L253 contiene candidato, release y huella declarada coincidente con L1730. El apartado ya no existe en la base. No se descargó el ZIP.
+6. **BT01–BT11 y BT13.** Referencias formales y trazas agregadas sin mapeo único. Los cierres EXT-UPD-4.5 L32 y 4.6 L14 delimitan C-01 e I-01. Gate C de I-01 queda indeterminado. D-OPS reutiliza numeración. No elegir versiones de SWIM ni TR-131 por analogía. BT13 documenta ausencia comparativa, no evidencia positiva.
+
+## Entrega a fases posteriores
+
+PT3.3 debe mostrar las reservas junto al resultado, separar hipótesis, demostración, cita, localización, verificación y permiso. Mantener C09 empírica solo para KGFS D5-A, C10 sintética solo para generación de V_CONT, C16 H y Rust H=1 potencial. Evitar inferencia predictiva, universalidad o superioridad. Dar prioridad a estas restricciones incluso donde la fila remita a revisión.
+
+PT3.4 deberá confirmar revisiones, procedencia, licencias, integridad y permisos, también para los 65 nombres presentes. B1554 requiere acceso autorizado al paquete Dataverse y congelación externa L1560 y L1617. El registro Git de MT5 no aporta los datos brutos. Respetar adquisición controlada de B727 y comprobar por separado los activos C10-S. Sin permiso, mantener pendiente. No cerrar las brechas de trazabilidad mediante sustituciones.
+
+Estimación inicial de planificación de 1–2 h de agente y 2–4 h humanas por volumen, sin precedente cronometrado comparable. Tiempo efectivo y huellas finales en el retorno. Sin transferencia, integración, publicación, cambios de fuentes, infraestructura, Actions, TinyFish, corrector ni API de pago. Material documental para revisión local. Dirección decide revisión, corrección o posterior transferencia. PT3.2 permanece abierto.
