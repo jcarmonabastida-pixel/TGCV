@@ -6,6 +6,8 @@
 
 Autorizada la entrega temporal única de PT3.3 v0.1, sesión L2-20261213-004719, intento 1. Padre y cuatro huellas cotejados con el original. Mantener el estado pendiente de aceptación y separar la comprobación de transporte del juicio independiente RS01–RS05.
 
+**PT3.3-REV-001 · recuperación del productor.** Entrega única verificada por commit exacto desde un repositorio vacío tras un error de transporte de la API. ZIP de 24 545 bytes, SHA-256 61c04b9b76f49feccb8a9610b403db5a49196f7f7a0d064c939504c96edd5af0. Manifiesto de 84 bytes, SHA-256 6765ce5b70b841b9bc67d4cae908a5a9dca72e158cde35214594d9eec65c7fdb. Identidad binaria, ocho entradas seguras, siete sumas internas, tres blobs y diff conformes. Referencia privada en el retorno a Dirección. Para reproducir las rutas, listar el árbol completo desde raíz o con --full-tree. Pendientes recepción independiente, RS01–RS05 y decisión. Sin integración. Persiste la incidencia de acceso al visor público desde Cloud (403). Último corte comprobado antes de este retorno 6d88295b. Contrastar el visor desplegado desde una red con acceso a Pages.
+
 ### DEC-WEB-EXEC-PT3.3-001 · L2 · F3 · intento 1 · 2026-12-13
 
 Acuse L2-20261213-004719 · Codex Cloud. Recibida PT3.3 v0.1 para este intento según el registro de decisiones. Estimación inicial del agente 10–20 min y revisión humana estimada 30–60 min, sin gasto previsto. Base fija 463bb9ee, ascendencia LB0 e integraciones comprobadas, checkout limpio, siete huellas y alias v1.51 conformes. Concurrencia PT1.1 y PT4.2 sin solapamiento técnico. Autorizado y en ejecución documental. Pendientes revisión científica, conformidad de interfaz y decisión.
