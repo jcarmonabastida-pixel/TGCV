@@ -11,7 +11,7 @@ for (const lang of ['es', 'en']) {
       if (state === 'learn') {
         const toggle = page.locator('.header__toggle');
         if (await toggle.isVisible()) await toggle.click();
-        await page.locator('summary').click();
+        await page.locator('.header__dropdown summary').click();
         await expect(page.locator('.header__submenu')).toBeVisible();
       }
       const result = await new AxeBuilder({ page })

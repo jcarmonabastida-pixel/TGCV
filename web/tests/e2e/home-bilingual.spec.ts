@@ -65,7 +65,7 @@ for (const lang of ['es', 'en']) {
         en ? 'Close navigation menu' : 'Cerrar menú de navegación',
       );
     }
-    const summary = page.locator('summary');
+    const summary = page.locator('.header__dropdown summary');
     await expect(summary).toHaveAccessibleName(
       en ? 'Show Learn options' : 'Mostrar opciones de Aprende',
     );

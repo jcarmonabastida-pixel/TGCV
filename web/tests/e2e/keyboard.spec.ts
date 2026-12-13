@@ -41,6 +41,23 @@ async function expectedTabOrder(page: Page): Promise<Locator[]> {
     controls.heroExplore,
     controls.heroDemo,
     controls.concepts,
+    ...[
+      'm0',
+      'm1',
+      'm2',
+      'reset',
+      'apply',
+      'p0',
+      'p1',
+      'p2',
+      's0',
+      's1',
+      's2',
+      's3',
+      's4',
+      's5',
+    ].map((id) => page.locator('#pg-' + id)),
+    page.locator('.pg summary'),
     ...(await controls.discover.all()),
   );
 
@@ -70,7 +87,7 @@ test.describe('Home — interacción mediante teclado', () => {
 
     await expect(keyboardControls(page).discover).toHaveCount(5);
 
-    expect(order).toHaveLength(11);
+    expect(order).toHaveLength(26);
 
     for (const target of order) {
       await page.keyboard.press('Tab');
@@ -169,7 +186,8 @@ test.describe('Home — interacción mediante teclado', () => {
     const initialOrder = await expectedTabOrder(page);
 
     for (let index = 0; index < initialOrder.length; index += 1) {
-      if (index === 1) {
+      // F38 exercises the original ten links. F35–37 include all Playground controls.
+      if (index === 1 || (index >= 6 && index < 21)) {
         continue;
       }
 
