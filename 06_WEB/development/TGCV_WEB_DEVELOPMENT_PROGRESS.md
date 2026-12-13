@@ -296,3 +296,9 @@ Dirección autoriza la entrega temporal privada única PT3.4-CORR-REV-001 de la 
 ### PT4.3 · 2026-12-13 UTC · STOP antes de publicación técnica
 
 Tras DEC-WEB-EXEC-PT4.3-001 se implementó el candidato local, se verificó en Cloud y se entregó para revisión por DEC-WEB-PT4.3-CAND-001. El [correctivo autorizado](work-packages/EXEC-002/DEC-WEB-PT4.3-COR-001.md) produjo 412b1810be43c91d1d34dab1d7b900c5414b9862. Dirección [aceptó las dos correcciones](work-packages/EXEC-002/DEC-WEB-PT4.3-REV-001.md). La [QA condicionada y su matriz](work-packages/EXEC-002/PT4.3-QA-001.md) quedan bloqueadas por cobertura y acreditación administrativa. Sin rama técnica publicada ni ejecución consumida. Dirección debe resolver las puertas antes de continuar. Sin cierre ni integración.
+
+### PT4.3-QA-001 · Verificación de seguimiento · 2026-12-13 UTC
+
+Respaldo [74c59178](https://github.com/jcarmonabastida-pixel/TGCV/commit/74c591783073e70128da9396815ca35039008891) y [corte TRACK-007 f4abf319](https://github.com/jcarmonabastida-pixel/TGCV/commit/f4abf3194afa19cd71b15deea4b8c82210cce29c) recuperados y verificados. El histórico conserva el prefijo y pasa de 56 a 67 registros para 46 WP. Solo cambia el estado de PT4.3. La consulta de actividad no detectó ejecuciones asociadas a esos commits.
+
+Incidencia del visor. El proxy de Cloud devuelve 403 al consultar Pages. GitHub informa de compilación publicada 232492c019014e240c0b8a31a32d07d031917bc6. Una copia local de ese visor con el JSON y el libro recuperados por API mostró la revisión f4abf319, once eventos de PT4.3 y el estado Bloqueado. El libro descargado coincidió byte a byte, SHA-256 f64460f98f94d41eaf4d532d1f7ed38a8bbce126cb3a138bcbcc6d98921413e3. Falta conciliar esos controles en Pages desde una conexión permitida. La incidencia no modifica la decisión ni el estado de otro WP.
