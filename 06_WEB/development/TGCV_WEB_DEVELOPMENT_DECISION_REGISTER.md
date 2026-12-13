@@ -47,6 +47,10 @@ La PoC mostró que Playwright no pudo navegar en el ejecutor Cloud con los contr
 
 ## 3. Autorizaciones y límites
 
+### DEC-WEB-EXEC-PT3.3-001 · L2 · F3 · intento 1 · 2026-12-13
+
+Dirección autoriza la [ficha PT3.3 v0.1](work-packages/EXEC-002/PT3.3.md) SHA-256 6c1bb493921a869c6cdd0b4d27adfb122b3a4b716dafe7a6d983f78a2e22db71 sobre 463bb9ee6f16a0b8013bc621f216e0d40e9652d5. Solo plantilla, contrato ST/EV e informe locales en web/pt3-3-plantilla-evidencia. Reservas intactas. Solo persistencia administrativa y TRACK-007 en remoto. Sin transferencia, integración, publicación, originales, código, Actions, TinyFish, corrector, gasto ni sucesores.
+
 El trabajo de un paquete se desarrolla dentro del alcance aprobado. Las autorizaciones de implementación, escritura en GitHub, dispatch de Actions, gastos y publicación son distintas y no se sustituyen entre sí.
 
 La rama de integración es `strategy/tgcv-web-master`. `main` no se modifica sin autorización expresa. Toda escritura en el repositorio público requiere verificar contenido, disparadores y seguridad. Cuando los controles administrativos no son visibles se aplica el [protocolo de continuidad](technical/TGCV_WEB_GIT_CONTINUITY_PROTOCOL.md), sin eludir reglas ni permisos sustantivos.

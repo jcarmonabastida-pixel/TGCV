@@ -2,6 +2,10 @@
 
 ## 1. Situación actual
 
+### DEC-WEB-EXEC-PT3.3-001 · L2 · F3 · intento 1 · 2026-12-13
+
+Acuse L2-20261213-004719 · Codex Cloud. Recibida PT3.3 v0.1 para este intento según el registro de decisiones. Estimación inicial del agente 10–20 min y revisión humana estimada 30–60 min, sin gasto previsto. Base fija 463bb9ee, ascendencia LB0 e integraciones comprobadas, checkout limpio, siete huellas y alias v1.51 conformes. Concurrencia PT1.1 y PT4.2 sin solapamiento técnico. Autorizado y en ejecución documental. Pendientes revisión científica, conformidad de interfaz y decisión.
+
 ### DEC-WEB-ID-002 · Identidad corporativa · 2026-12-12
 
 Dirección aprobó [L1 refinado](../identity/TGCV-ID-002/v0.1/assets/monograma-color.svg) en sustitución del wordmark. Se depositan el [original y sus derivados](../identity/TGCV-ID-002/v0.1/), con [30 sumas internas](../identity/TGCV-ID-002/v0.1/SHA256SUMS) verificadas y [huella del ZIP](../identity/TGCV-ID-002/v0.1/ZIP.SHA256). El README refleja el estado previo a la decisión. Quedan pendientes la validación visual ES/EN, la revisión jurídica de IGCV y TGGV y la autorización de PT1.1-COR-001. PT1.1 sigue aceptado sin integrar. Se mantienen los estados de TRACK-RECON-001.
