@@ -27,6 +27,8 @@ La misma transformación, bajo los mismos supuestos, puede estar o no al alcance
 
 *Ejemplo ilustrativo:* misma operación, límites y demás requisitos considerados. Si la dependencia pasa a estar disponible en B, la transformación puede hacerse accesible.
 
+**Experimenta cómo cambian las posibilidades de transformación →**
+
 ## Poder hacer algo no significa construir valor
 Cuatro niveles de análisis para comprender una transformación. No una cadena causal garantizada.
 
@@ -58,7 +60,6 @@ TGCV investiga estas posibilidades y contribuye a desarrollar la inteligencia tr
 ## Continúa explorando TGCV
 Investiga · Aprende · Experimenta
 
-Enlace opcional, solo si el recurso está disponible: Experimenta cómo cambian las posibilidades de transformación.
 
 ## EN
 
@@ -83,6 +84,8 @@ The same transformation, under the same assumptions, may or may not be within a 
 | Accessible | Inaccessible |
 
 *Illustrative example:* same operation, boundary and other specified prerequisites. If the dependency becomes available in B, the transformation may become accessible.
+
+**Experiment with how transformation possibilities change →**
 
 ## Being able to do something does not mean creating value
 Four levels of analysis for understanding a transformation. Not a guaranteed causal chain.
@@ -115,7 +118,8 @@ TGCV investigates these possibilities and contributes to developing Transformati
 ## Continue exploring TGCV
 Investigate · Learn · Experiment
 
-Optional link, only when available: Experiment with how transformation possibilities change.
 
 ## Editorial notes (not visitor-facing)
 Retain the Spanish wording approved in the mockup. Added concise captions/clarifications preserve P02 §13: candidate vs accessible, boundary, controlled dependency, separate trajectory, contextual value and maturity. English is an editorial adaptation, not separately visually accepted yet. Systems Thinking is a perspective; Systems Engineering an established discipline; TI is neither AI nor a validated discipline; VALUE is not derived causally from TGCV. Use approved navigation labels from PT1.1 if English labels differ. Do not claim experimental evidence, autonomous change or guaranteed benefit. No new simulator. Preserve historical manuscripts.
+
+The migration CTA belongs immediately below the A/B diagram in both languages; activate only when the corresponding demonstrator is available. No dead link.
