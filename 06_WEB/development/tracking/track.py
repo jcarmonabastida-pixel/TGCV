@@ -79,6 +79,10 @@ def generate(rows, template=None):
             line.remove(c)
         key='A'+line.get('r')
         h[key]=ET.SubElement(line,ns+'c',r=key,s='16')
+    # Las fechas de cierre se derivan de los eventos. No arrastrar al corte
+    # inicial fechas de paquetes que solo figuran en revisiones posteriores.
+    for i in ids.values():
+        put(s, 'O'+i, '')
     initial=rows[12][6]
     current={wp:[states[0],'','','','Revisar dependencias y solicitar autorización.','','','','Catálogo',initial] for wp in ids}
     seen=set()
