@@ -144,3 +144,7 @@ Dirección acepta PT4.1 y PG-01, cierre condicionado a persistencia verificada. 
 ### DEC-WEB-PT3.2-001 · 2026-12-13
 
 PT3.2 queda integrado y cerrado con reservas documentales según [DEC-WEB-PT3.2-001](work-packages/EXEC-002/DEC-WEB-PT3.2-001.md). Se preservan EV-01, las cinco composiciones B614/B668 y las reservas RS02 y RS04. [PT3.3](work-packages/EXEC-002/PT3.3.md) pendiente de revisión y autorización. PT3.4 conserva la verificación material. Sin cambio de previsión formal.
+
+### PT1.1-COR-QA-COMP-001 · 2026-12-13 · Preparación documentada
+
+[Informe y huellas](work-packages/EXEC-002/PT1.1-COR-QA-COMP-001/VALIDACION.md) y [matriz](work-packages/EXEC-002/PT1.1-COR-QA-COMP-001/matrix.csv). Se enumeraron 531 casos históricos y 234 complementarios sin ejecución de navegador. El paquete se carga sobre la exportación del candidato exacto. Pendientes decisión sobre el coordinador temporal, ruta Starlight ES y controles humanos. Se mantiene la revisión anterior y el bloqueo de la validación de la corrección. Sin cierre de PT1.1 ni PT1.1-COR-001, sin cambio formal de previsión.

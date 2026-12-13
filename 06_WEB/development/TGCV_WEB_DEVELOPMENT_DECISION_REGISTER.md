@@ -170,3 +170,7 @@ Dirección autoriza y acepta PT4.1-AUDIT-001 y PT4.1-REV-001, resuelve B1–B4, 
 ### DEC-WEB-PT3.2-001 · 2026-12-13
 
 PT3.2 queda integrado y cerrado con reservas documentales según [DEC-WEB-PT3.2-001](work-packages/EXEC-002/DEC-WEB-PT3.2-001.md). Se preservan EV-01, las cinco composiciones B614/B668 y las reservas RS02 y RS04. [PT3.3](work-packages/EXEC-002/PT3.3.md) pendiente de revisión y autorización. PT3.4 conserva la verificación material. Sin cambio de previsión formal.
+
+### DEC-WEB-COR-QA-COMP-001 · 2026-12-13 · Propuesta con preparación autorizada
+
+Dirección autoriza preparar, verificar sin navegador y documentar el [complemento externo de identidad L1](work-packages/EXEC-002/PT1.1-COR-QA-COMP-001/README.md). La propuesta de coordinación requiere resolución expresa. Se mantiene el STOP de PT1.1-COR-QA-001, con un despacho reservado sin consumir. Sin autorización de infraestructura, push técnico, ejecución, cambio del candidato o de expectativas, aceptación, integración, publicación ni cierre.

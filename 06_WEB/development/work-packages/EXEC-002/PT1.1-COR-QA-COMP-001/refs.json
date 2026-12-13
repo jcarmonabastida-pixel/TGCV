@@ -1,0 +1,20 @@
+{
+  "chromium-desktop-e2e-home-en.png": "7fd5232c9a935aa780861683b68f67ba28c0890e28245cb6e0d404fa7a2f2371",
+  "chromium-desktop-e2e-home-es.png": "f43002fef176a3d29250cb7a1edc477f3cc21250aecd9b8f64ec765179d8dc43",
+  "chromium-mobile-e2e-home-en.png": "2e6eff15713b0c6e9af9ae42ea4a1477e8feea60d3e7b9108b8eb18bb2aa3b88",
+  "chromium-mobile-e2e-home-es.png": "10423712d9cb16de63de2583bb5aeacecb57def50e02e231e0031e0dc450eeb8",
+  "chromium-tablet-e2e-home-en.png": "29ac4305247738826958c38ad55ac1a5eca210c0eb597ef9adf8cd6e77a3029a",
+  "chromium-tablet-e2e-home-es.png": "5481ed700e1d102b946838461b9226fe2dfa7babb850a75d718b7f352f739b7f",
+  "firefox-desktop-e2e-home-en.png": "1240670bbe6c09c2964beb2070ff5dd08b9250e9845da32e234c26a02c5600bd",
+  "firefox-desktop-e2e-home-es.png": "c404e754599c4fff6c563981ae4889342fc99829d751d1e35e6a2374f6e77ba0",
+  "firefox-mobile-e2e-home-en.png": "33b556f58fe5dd7e40a6caf7d633c7ea28b729acacfd2ed445017aba4cee9512",
+  "firefox-mobile-e2e-home-es.png": "493feab828dfa76375375381e6ab4cd2300e7514fc970c238dfb0fa63fd5317e",
+  "firefox-tablet-e2e-home-en.png": "5b37ff6ef2b32d1c66ac045b14349277708c8661937f66a0ef0457fccf719b6a",
+  "firefox-tablet-e2e-home-es.png": "556637b43b0a00b5fc0342f8e156f18b6282d29bcc457dc065cc8b38e5e58de2",
+  "webkit-desktop-e2e-home-en.png": "9effacebe4c3472d98f504625a6627d536f5075a6c5087111990654e5c983e88",
+  "webkit-desktop-e2e-home-es.png": "deb8f8467e906180a3ea34729e6b81ca405414ebe9ca838a294f3284a660abb7",
+  "webkit-mobile-e2e-home-en.png": "3a4deaae1c217873fff5b05c1cfbebb497f9bb89777be234e637d66eb06c2b0d",
+  "webkit-mobile-e2e-home-es.png": "7cc9236d3dd61f3a3c0d98952bee7593323d49870212685709ac27080ff9eab9",
+  "webkit-tablet-e2e-home-en.png": "cfaecdbb3bbb2a2314fc51b093639f5f6e85570e0b89a68e8f74608115196e5c",
+  "webkit-tablet-e2e-home-es.png": "ef22825a5fb06d506e6ed208410a396f25c645bbe67381e870592d76a449fadf"
+}
