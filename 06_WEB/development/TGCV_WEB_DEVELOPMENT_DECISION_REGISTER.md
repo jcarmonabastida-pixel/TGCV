@@ -161,3 +161,8 @@ Dirección acredita recepción independiente íntegra y revisión visual y técn
 ### PT3.2-REV-001 · 2026-12-12
 
 Dirección autoriza una única transferencia temporal privada a TGCV-Exchange del candidato original 7b3819d638878ba622da28f5341b8c21e14a088b sobre 5710f6577f8979a5c7c600268dc10e1ea7db6b6c, PT3.2 v0.1, sesión L2-20261212-151631, intento 1 de web/pt3-2-auditoria-expedientes. Destino exclusivo review/web-pt3-2-scientific-001 en PT3/PT3.2-REV-001/. Incluye tres derivados, diff, comprobaciones y manifiestos. Verificar por commit. Sin originales restringidos, cambios científicos, integración, Actions, publicación, TinyFish, gasto API ni sucesores. Dirección conserva RS01–RS05 y la aceptación.
+
+
+### DEC-WEB-PT4.1-001
+
+Dirección autoriza y acepta PT4.1-AUDIT-001 y PT4.1-REV-001, resuelve B1–B4, supera PG-01 y cierra PT4.1 tras persistencia verificada. [Acta](work-packages/EXEC-002/DEC-WEB-PT4.1-001.md). PT4.2 no autorizado.
