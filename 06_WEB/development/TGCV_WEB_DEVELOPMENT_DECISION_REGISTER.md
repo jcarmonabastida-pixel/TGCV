@@ -174,3 +174,8 @@ PT3.2 queda integrado y cerrado con reservas documentales según [DEC-WEB-PT3.2-
 ### DEC-WEB-COR-QA-COMP-001 · 2026-12-13 · Propuesta con preparación autorizada
 
 Dirección autoriza preparar, verificar sin navegador y documentar el [complemento externo de identidad L1](work-packages/EXEC-002/PT1.1-COR-QA-COMP-001/README.md). La propuesta de coordinación requiere resolución expresa. Se mantiene el STOP de PT1.1-COR-QA-001, con un despacho reservado sin consumir. Sin autorización de infraestructura, push técnico, ejecución, cambio del candidato o de expectativas, aceptación, integración, publicación ni cierre.
+
+
+### DEC-WEB-EXEC-PT4.2-001
+
+Dirección autoriza PT4.2: diseño funcional integral del Playground, exploración conjunta de accesibilidad y Valor, evaluación de alternativas con prioridad de estudio del híbrido. Sin implementación ni PT4.3. [Mandato](work-packages/EXEC-002/DEC-WEB-EXEC-PT4.2-001.md).

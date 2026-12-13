@@ -148,3 +148,8 @@ PT3.2 queda integrado y cerrado con reservas documentales según [DEC-WEB-PT3.2-
 ### PT1.1-COR-QA-COMP-001 · 2026-12-13 · Preparación documentada
 
 [Informe y huellas](work-packages/EXEC-002/PT1.1-COR-QA-COMP-001/VALIDACION.md) y [matriz](work-packages/EXEC-002/PT1.1-COR-QA-COMP-001/matrix.csv). Se enumeraron 531 casos históricos y 234 complementarios sin ejecución de navegador. El paquete se carga sobre la exportación del candidato exacto. Pendientes decisión sobre el coordinador temporal, ruta Starlight ES y controles humanos. Se mantiene la revisión anterior y el bloqueo de la validación de la corrección. Sin cierre de PT1.1 ni PT1.1-COR-001, sin cambio formal de previsión.
+
+
+### DEC-WEB-EXEC-PT4.2-001
+
+Dirección autoriza PT4.2: diseño funcional integral del Playground, exploración conjunta de accesibilidad y Valor, evaluación de alternativas con prioridad de estudio del híbrido. Sin implementación ni PT4.3. [Mandato](work-packages/EXEC-002/DEC-WEB-EXEC-PT4.2-001.md).
