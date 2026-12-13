@@ -245,3 +245,20 @@ Dirección aceptó y cerró L1 en 3d01e076. El [candidato de continuidad](https:
 **Preparación de integración.** Desde el ancestro 4f897140, los cinco commits técnicos modifican 27 archivos exclusivamente en web/. En strategy/tgcv-web-master hasta fb5c999f no cambió ningún archivo de ese directorio. No se detectó solapamiento de rutas ni cambios en package.json o package-lock.json. main d717c368 carece del árbol web/. Antes de integrar, volver a comparar las puntas y revisar astro.config.mjs, Starlight, rutas, selector, cabecera, recursos y pruebas comunes con los consumidores de WEB-01. Preservar el libro y las líneas científicas y documentales. No se ha integrado ni validado un árbol combinado.
 
 **Propuesta PT1.2.** Tras autorización específica, partir del SHA aceptado, aplicar [P02, sección 13](../TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md) y entregar Explora ES/EN con componentes compartidos, acceso desde Home, retorno y cambio de idioma equivalente. Comprobar enlaces, teclado, legibilidad, adaptación móvil y equivalencia editorial. Un único retorno para aceptación.
+
+## DEC-WEB-PT3.4-RS-001 · 2026-12-13
+
+Dirección aprueba el dictamen independiente de PT3.4-REV-001 y autoriza únicamente su persistencia, la preparación documental de PT3.4-CORR-001 v0.1 y la actualización de maestros y seguimiento. PT3.4 pendiente de aceptación y F3 abierta. Corrección pendiente de autorización expresa. Sin integración, nuevos accesos, cambios científicos, solicitudes externas ni inicio de PT3.5 o PT3.6. Se conserva la custodia.
+
+| Control | Dictamen de Dirección |
+|---|---|
+| RS01 | PASS estructural de trazabilidad. |
+| RS02 | Favorable con reservas de alcance y reproducibilidad independiente. |
+| RS03 | FAIL material en cuatro objetos y tres patrones inválidos. |
+| RS04 | PASS documental, sin ampliación de permisos. |
+| RS05 | Conformidad científica condicionada. |
+| RS06 | PASS de preparación, sin cursar solicitudes. |
+
+La recepción independiente confirmó las 11 sumas internas, las 703 referencias, los 150 objetos, la coherencia de los 110 registros de doble lectura y las 1.200 decisiones de permisos. Dirección recalculó independientemente los SHA-256 de los cuatro objetos discrepantes y reprodujo exactamente los valores observados por el productor. No se acredita repetición independiente de las 110 lecturas originales, segunda custodia ni auditoría científica exhaustiva.
+
+[DEC-WEB-PT3.4-RS-001](work-packages/EXEC-002/DEC-WEB-PT3.4-RS-001.md) · [PT3.4-CORR-001 v0.1](work-packages/EXEC-002/PT3.4-CORR-001.md). Ficha SHA-256 6a93a7e9a87c5d7929ec0efd8a82368558e2a11dea8f0b7fc08ca714dc1723bd. Estimación inicial de 2–4 h de agente y 2–4 h humanas sin modificar la línea base.

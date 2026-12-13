@@ -245,3 +245,20 @@ Dirección acepta y cierra el correctivo N1 de identidad PT1.1-COR-001. [3d01e07
 Dirección ratifica la aceptación previa de PT1.1 y el cierre de N1. Acepta N2 de gestión del foco bilingüe y la continuidad funcional de PT1.1 en [d82330cd8b396030c664c5fea8a5e271dba83463](https://github.com/jcarmonabastida-pixel/TGCV/commit/d82330cd8b396030c664c5fea8a5e271dba83463), rama web/pt1-1-continuidad, referencia técnica de F1.
 
 PT1.1 queda aceptado funcionalmente con reservas de QA. La regresión integral del candidato vigente, verificaciones multimotor, accesibilidad humana y dispositivos físicos pasan al siguiente hito ordinario sin bloquear páginas posteriores. QA-002 corresponde exclusivamente al candidato histórico. Se autoriza contrastar dependencias y concurrencia y proponer PT1.2 conforme a DEC-WEB-GOV-003. Quedan fuera la integración efectiva, cambios en main, despliegue e inicio de PT1.2 sin autorización específica.
+
+## DEC-WEB-PT3.4-RS-001 · 2026-12-13
+
+Dirección aprueba el dictamen independiente de PT3.4-REV-001 y autoriza únicamente su persistencia, la preparación documental de PT3.4-CORR-001 v0.1 y la actualización de maestros y seguimiento. PT3.4 pendiente de aceptación y F3 abierta. Corrección pendiente de autorización expresa. Sin integración, nuevos accesos, cambios científicos, solicitudes externas ni inicio de PT3.5 o PT3.6. Se conserva la custodia.
+
+| Control | Dictamen de Dirección |
+|---|---|
+| RS01 | PASS estructural de trazabilidad. |
+| RS02 | Favorable con reservas de alcance y reproducibilidad independiente. |
+| RS03 | FAIL material en cuatro objetos y tres patrones inválidos. |
+| RS04 | PASS documental, sin ampliación de permisos. |
+| RS05 | Conformidad científica condicionada. |
+| RS06 | PASS de preparación, sin cursar solicitudes. |
+
+La recepción independiente confirmó las 11 sumas internas, las 703 referencias, los 150 objetos, la coherencia de los 110 registros de doble lectura y las 1.200 decisiones de permisos. Dirección recalculó independientemente los SHA-256 de los cuatro objetos discrepantes y reprodujo exactamente los valores observados por el productor. No se acredita repetición independiente de las 110 lecturas originales, segunda custodia ni auditoría científica exhaustiva.
+
+[DEC-WEB-PT3.4-RS-001](work-packages/EXEC-002/DEC-WEB-PT3.4-RS-001.md) · [PT3.4-CORR-001 v0.1](work-packages/EXEC-002/PT3.4-CORR-001.md). Ficha SHA-256 6a93a7e9a87c5d7929ec0efd8a82368558e2a11dea8f0b7fc08ca714dc1723bd. Estimación inicial de 2–4 h de agente y 2–4 h humanas sin modificar la línea base.
