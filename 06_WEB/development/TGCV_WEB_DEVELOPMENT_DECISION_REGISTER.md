@@ -223,3 +223,7 @@ Dirección acredita por inspección directa que no identifica integraciones inco
 ### PT3.4-REV-001 · 2026-12-13 · L2
 
 Dirección autoriza una transferencia temporal privada y única de PT3.4 v0.1, intento 1 de DEC-WEB-EXEC-PT3.4-001, sesión L2-20261213-0144. Solo ZIP de revisión y manifiesto externo con recuperación por commit exacto. Se preservan originales, base, restricciones y custodia. F3 abierta y PT3.4 pendiente de aceptación. Recepción y dictamen RS01–RS06 reservados a Dirección. Sin integración ni publicación.
+
+### DEC-WEB-COR-QA-EXEC-001 · Aprobada por Dirección · 2026-12-13
+
+Dirección aprueba el preflight de PT1.1-COR-QA-ISO-001. Autoriza, solo tras GO completo en A, publicar el objeto original 522d3af1e8c9125b08ddc3c313da104468210265 en web/pt1-1-cor-001 y, tras GO en B, un despacho full de 445678261 sobre qa/pt1-1-cor-comp-001 en 7a611e9ec53687a945bd97a16696c28859fdaa08. Jobs browser e identity en ubuntu-24.04, máximos de 30 y 60 minutos. Retención de siete días, recuperación y custodia privada con verificación independiente, evaluación y seguimiento. Sin reconstrucción, reintentos, gasto adicional, cambios de infraestructura, correctores, integración, despliegue ni aceptación. STOP ante discrepancia material y retorno a Dirección. Véase [progreso](TGCV_WEB_DEVELOPMENT_PROGRESS.md).

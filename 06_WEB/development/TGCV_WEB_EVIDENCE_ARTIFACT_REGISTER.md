@@ -74,3 +74,9 @@ Expediente privado PT4.2-REV-001 v1.1: ocho huellas recalculadas coincidentes, r
 ### PT1.1-COR-QA-ISO-001 · Confirmación de capacidad · 2026-12-13
 
 Anexo administrativo privado verificado por recuperación independiente desde commit exacto. Nueve archivos coincidentes y ocho huellas verificadas. SHA-256 del fichero de sumas a336711af25305de1577b44e94ea6177772d8f685a887019a3ff7bcc06c1ec13. Inventario, estimación y concurrencia histórica. Sin artefactos nuevos de ejecución.
+
+### PT1.1-COR-QA-EXEC-001 · 2026-12-13 · BLOCKED
+
+Corte documental 6652cf219baa2b8c46cb27899900c9e0d0ab0a5f. git cat-file no encuentra 522d3af1e8c9125b08ddc3c313da104468210265 y upload-pack responde «not our ref». Rama técnica ausente. Padre disponible f8373034baff83ec0c7c5e08d9e7a20a36ab940b, árbol esperado 75e1191778dbb99468c06eae18aa4ee7ef29bbb9 sin verificar. main d717c36831c7a203ec7cdc15c79bc23351f36e63. Coordinador conforme a la decisión, workflow SHA-256 1ccb48bb59fd80d4c82b6c4cd9d58c949a058832b3703a39ae3fd230d90dbf3f y manifiesto de 818d340c SHA-256 509729119d1bbeacd4aa3cdd0063049140428427b6a536d5536e7168140e77ec.
+
+Sin run del coordinador, intento, tiempos, ZIP ni custodia de ejecución. browser e identity NOT RUN. De 531 históricos, 477 sin ejecutar y 54 exclusiones previstas. De 234 complementarios, ninguno ejecutado. Total 0/711 ejecutables de 765. Axe L1 0/108 y visuales 0/36. Sin PASS ni FAIL acreditados ni contraste con QA-002. Pendientes Starlight ES con ruta real, zoom nativo al 200 %, Apple Touch Icon físico, selección y fallback de favicons, lectores de pantalla y revisión humana WCAG 2.2 AA, editorial y visual.
