@@ -292,3 +292,7 @@ Dirección aprueba una imagen representativa de la idea central en cada Hero de 
 ## DEC-WEB-PT3.4-CORR-REV-001 · 2026-12-13
 
 Dirección autoriza la entrega temporal privada única PT3.4-CORR-REV-001 de la primera fase documental, sesión L2-20261213-150050, intento 1. Solo ZIP de revisión y manifiesto externo con recuperación por commit exacto. Dirección conserva la recepción y el dictamen independiente RC01–RC06. PT3.4 pendiente de aceptación, F3 abierta y segunda fase de contraste y QA sin autorización. Sin cambios científicos ni ampliación de permisos.
+
+### PT4.3 · Correctivo y QA condicionada · 2026-12-13 UTC
+
+Se regulariza la autorización previa [DEC-WEB-PT4.3-COR-001](work-packages/EXEC-002/DEC-WEB-PT4.3-COR-001.md). Dirección acepta exclusivamente OBS-01 y OBS-02 mediante [DEC-WEB-PT4.3-REV-001](work-packages/EXEC-002/DEC-WEB-PT4.3-REV-001.md). [PT4.3-QA-001](work-packages/EXEC-002/PT4.3-QA-001.md) condiciona la publicación técnica y una ejecución hospedada al cumplimiento íntegro de las puertas. PT4.3 sigue abierto.

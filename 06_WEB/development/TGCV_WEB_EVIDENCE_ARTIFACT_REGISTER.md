@@ -94,3 +94,7 @@ Próximo hito ordinario de QA sobre el SHA vigente: 549 casos enumerados en ocho
 ### DEC-WEB-PT1.1-002 · 2026-12-13
 
 Aceptación funcional de d82330cd con las reservas del registro de continuidad precedente. En el próximo hito ordinario identificar el SHA probado, ejecutar la regresión integral y multimotor, documentar accesibilidad humana y dispositivos físicos y separar exclusiones y pendientes. Conservar QA-002 sobre f8373034 como antecedente. Sin nuevo run ni atribución de resultados por la aceptación.
+
+### PT4.3-COR-001 y PT4.3-QA-001 · 2026-12-13 UTC
+
+Ensayos del productor sobre 412b1810be43c91d1d34dab1d7b900c5414b9862. 14 pruebas unitarias y de contrato, 162 regresiones focalizadas, 60 secuencias de fallo y recuperación, 108 capturas y cuatro series A11. ZIP temporal de 21 723 378 bytes, 190 entradas, SHA-256 e7c7d5e174aeb5728c55cccb583d25148aa90abcc6f7efe737a85ee3ef560e57. Manifiesto SHA-256 261575a6c02ecb8cdc9b14418062cda095b5ea1a84685f13d3e9064fb5e8ff22. Recuperación verificada. [Admisión hospedada](work-packages/EXEC-002/PT4.3-QA-001.md) detenida antes de publicación. No existen run ni artefactos hospedados de esta operación.
