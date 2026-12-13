@@ -239,3 +239,9 @@ Se sustituye el procedimiento de DEC-WEB-COR-QA-EXEC-001. Cancelados la recupera
 ### DEC-WEB-COR-SIMP-001 · Aceptación de Dirección · 2026-12-13
 
 Dirección acepta y cierra el correctivo N1 de identidad PT1.1-COR-001. [3d01e076c88f41bd04dba501c799f5c60f6f05ec](https://github.com/jcarmonabastida-pixel/TGCV/commit/3d01e076c88f41bd04dba501c799f5c60f6f05ec) sustituye a f8373034 como base de continuidad de PT1.1. Continúan los trabajos y correctivos N1/N2 del paquete según DEC-WEB-GOV-003. Regresión pendiente en el próximo hito ordinario. La aceptación global, integración, despliegue y sucesores quedan fuera de esta decisión.
+
+### DEC-WEB-PT1.1-002 · Aprobada por Dirección · 13 de diciembre de 2026
+
+Dirección ratifica la aceptación previa de PT1.1 y el cierre de N1. Acepta N2 de gestión del foco bilingüe y la continuidad funcional de PT1.1 en [d82330cd8b396030c664c5fea8a5e271dba83463](https://github.com/jcarmonabastida-pixel/TGCV/commit/d82330cd8b396030c664c5fea8a5e271dba83463), rama web/pt1-1-continuidad, referencia técnica de F1.
+
+PT1.1 queda aceptado funcionalmente con reservas de QA. La regresión integral del candidato vigente, verificaciones multimotor, accesibilidad humana y dispositivos físicos pasan al siguiente hito ordinario sin bloquear páginas posteriores. QA-002 corresponde exclusivamente al candidato histórico. Se autoriza contrastar dependencias y concurrencia y proponer PT1.2 conforme a DEC-WEB-GOV-003. Quedan fuera la integración efectiva, cambios en main, despliegue e inicio de PT1.2 sin autorización específica.

@@ -237,3 +237,11 @@ DEC-WEB-COR-SIMP-001 resuelve el bloqueo anterior por sustitución. Sobre f83730
 ### PT1.1 · Preparado para decisión global · 2026-12-13
 
 Dirección aceptó y cerró L1 en 3d01e076. El [candidato de continuidad](https://github.com/jcarmonabastida-pixel/TGCV/commit/d82330cd8b396030c664c5fea8a5e271dba83463) parte directamente de esa base. Al salir con Tab se cierra Aprende/Learn y al abandonar la cabecera se recoge el menú compacto. Escape deja el foco en el contenido. Siguen vigentes WEB-01 y la revisión previa. Ambas Home comparten estructura y rutas alternas recíprocas. Los únicos destinos reales son / y /en/. Las acciones provisionales vuelven a la Home correspondiente. Páginas de sección, destinos legales, libro y Playground siguen fuera de alcance. Sin integración ni inicio de sucesores.
+
+### PT1.1 · Aceptación funcional con reservas · 2026-12-13
+
+[DEC-WEB-PT1.1-002](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) ratifica N1, acepta N2 y fija d82330cd como base de F1. La condición funcional previa de PT1.2 se cumple. Su inicio sigue pendiente de autorización.
+
+**Preparación de integración.** Desde el ancestro 4f897140, los cinco commits técnicos modifican 27 archivos exclusivamente en web/. En strategy/tgcv-web-master hasta fb5c999f no cambió ningún archivo de ese directorio. No se detectó solapamiento de rutas ni cambios en package.json o package-lock.json. main d717c368 carece del árbol web/. Antes de integrar, volver a comparar las puntas y revisar astro.config.mjs, Starlight, rutas, selector, cabecera, recursos y pruebas comunes con los consumidores de WEB-01. Preservar el libro y las líneas científicas y documentales. No se ha integrado ni validado un árbol combinado.
+
+**Propuesta PT1.2.** Tras autorización específica, partir del SHA aceptado, aplicar [P02, sección 13](../TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md) y entregar Explora ES/EN con componentes compartidos, acceso desde Home, retorno y cambio de idioma equivalente. Comprobar enlaces, teclado, legibilidad, adaptación móvil y equivalencia editorial. Un único retorno para aceptación.

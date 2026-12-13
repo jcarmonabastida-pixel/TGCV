@@ -319,4 +319,4 @@ PT0 y F0: CERRADOS por Dirección con reservas controladas. [Acta de cierre glob
 
 ### DEC-WEB-ACC-001 · 2026-12-12
 
-Hito de aceptación PT1.1/WEB-01 alcanzado para el candidato exacto; integración y revalidación de compatibilidad del candidato integrado pendientes de autorización. F1 continúa abierto. Candidato `f8373034baff83ec0c7c5e08d9e7a20a36ab940b`. [Acta de aceptación](work-packages/EXEC-002/DEC-WEB-ACC-001.md). Sin modificación de main, publicación ni nuevos despachos de Actions.
+Hito de aceptación PT1.1/WEB-01 alcanzado para el candidato exacto; integración y revalidación de compatibilidad del candidato integrado pendientes de autorización. F1 continúa abierto. Referencia funcional de F1 [d82330cd](https://github.com/jcarmonabastida-pixel/TGCV/commit/d82330cd8b396030c664c5fea8a5e271dba83463) con reservas de QA ordinaria según [DEC-WEB-PT1.1-002](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md). PT1.2 requiere autorización específica. [Acta inicial](work-packages/EXEC-002/DEC-WEB-ACC-001.md). Sin modificación de main, publicación ni nuevos despachos de Actions.
