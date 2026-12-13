@@ -219,3 +219,7 @@ Incidencia TRACK-007. Último corte comprobado en GitHub cd4475f34ac787d603c0aa1
 GO técnico para decisión de Dirección. Se levanta el bloqueo de acreditación administrativa. Se mantienen los SHA de coordinación, complemento, candidato y base. El coordinador se recupera mediante el ID registrado. Jobs independientes de 30 y 60 min, simultáneos o en cola. Capacidad prevista suficiente para tres artefactos durante siete días según el modelo de tamaños y retención, con incertidumbre por trazas y consumo compartido. Volver a cotejar las referencias y la capacidad dinámica al liberar. No se reserva una plaza ni se garantiza tiempo de cola.
 
 Pendiente de decisión expresa para publicar el candidato exacto y realizar el único despacho. Contador 0 de 1. Se mantienen PT1.1 y su corrección abiertos en el alcance pendiente. Sin aceptación adicional, integración ni cambio de previsión formal.
+
+### PT3.4-REV-001 · 2026-12-13 · L2
+
+Dirección autoriza una transferencia temporal privada y única de PT3.4 v0.1, intento 1 de DEC-WEB-EXEC-PT3.4-001, sesión L2-20261213-0144. Solo ZIP de revisión y manifiesto externo con recuperación por commit exacto. Se preservan originales, base, restricciones y custodia. F3 abierta y PT3.4 pendiente de aceptación. Recepción y dictamen RS01–RS06 reservados a Dirección. Sin integración ni publicación.

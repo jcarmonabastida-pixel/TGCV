@@ -219,3 +219,7 @@ Dirección autoriza PT3.4 v0.1, F3 L2, intento 1 en Codex Cloud. Acuse e inicio 
 ### DEC-WEB-COR-QA-ISO-001 · Confirmación administrativa · 2026-12-13
 
 Dirección acredita por inspección directa que no identifica integraciones incompatibles, que las condiciones de Actions admiten el procedimiento y la retención de siete días, y que considera favorable la capacidad económica de los dos jobs estándar sin gasto adicional. La confirmación no sustituye el control de disparadores internos ni acredita la inexistencia absoluta de automatizaciones externas. Datos administrativos detallados en custodia privada. No se modifican permisos ni presupuestos. No autoriza publicar la rama candidata ni ejecutar Actions.
+
+### PT3.4-REV-001 · 2026-12-13 · L2
+
+Dirección autoriza una transferencia temporal privada y única de PT3.4 v0.1, intento 1 de DEC-WEB-EXEC-PT3.4-001, sesión L2-20261213-0144. Solo ZIP de revisión y manifiesto externo con recuperación por commit exacto. Se preservan originales, base, restricciones y custodia. F3 abierta y PT3.4 pendiente de aceptación. Recepción y dictamen RS01–RS06 reservados a Dirección. Sin integración ni publicación.
