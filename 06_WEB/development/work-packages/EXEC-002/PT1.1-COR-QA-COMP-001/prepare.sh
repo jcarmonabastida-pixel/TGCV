@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")"
 repo=$(realpath "$1")
+cd "$(dirname "$0")"
+sha256sum -c SHA256SUMS
 export ASTRO_TELEMETRY_DISABLED=1
 test ! -e ../web
 mkdir -p ../log
@@ -12,3 +13,4 @@ node matrix.cjs | cmp - matrix.csv
 ../web/node_modules/.bin/playwright test -c config.cjs --list --reporter=list >../log/list
 python3 inventory.py
 python3 guard.py "$repo"
+(cd ../web && node ../package/sandbox-input.cjs "$repo")

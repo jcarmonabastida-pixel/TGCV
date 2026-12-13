@@ -22,3 +22,7 @@
 ## Decisión pendiente
 
 Resolver el diferimiento de Starlight ES, el plan humano para zoom, lector de pantalla e iOS y la autorización específica de la variante manual aislada. Someter el diff de infraestructura a revisión y verificarlo antes de liberar el intento. El STOP sigue vigente. La referencia y la variante no se han creado. No se solicitan permisos permanentes. Sin API de pago. Tiempo activo y humano sin telemetría separada. Estimación restante de preparación de infraestructura y revisión de artefactos, 1–2 h de agente y 1–2 h humanas, más cola, ejecución, acceso a dispositivos y decisión de Dirección. No se revisa el plan base.
+
+## Revalidación de preparación · 13 de diciembre
+
+Se reprodujeron las huellas de los listados y del histórico desde el anexo bcd36cc238ffb51384f6aed02a5dfd7132b77e1d. La preparación del sandbox requiere leer el manifiesto Playwright desde la exportación web. Se precisó el procedimiento y se añadió una comprobación preventiva de directorio, script y versión. Otro montaje limpio con CI=true confirmó 55 blobs, 531 y 234 identificadores y la pareja 1255 / 159.0.8154.6. El control rechazó el directorio incorrecto. Sin instalación de motores ni activación del perfil. Sin cambios en escenarios, expectativas, referencias o alcance del STOP.

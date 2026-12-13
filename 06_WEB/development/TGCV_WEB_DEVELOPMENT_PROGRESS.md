@@ -153,3 +153,5 @@ PT3.2 queda integrado y cerrado con reservas documentales según [DEC-WEB-PT3.2-
 ### DEC-WEB-EXEC-PT4.2-001
 
 Dirección autoriza PT4.2: diseño funcional integral del Playground, exploración conjunta de accesibilidad y Valor, evaluación de alternativas con prioridad de estudio del híbrido. Sin implementación ni PT4.3. [Mandato](work-packages/EXEC-002/DEC-WEB-EXEC-PT4.2-001.md).
+
+**PT1.1-COR-QA-COMP-001 · Revalidación del 13 de diciembre.** Se ha precisado el directorio de trabajo de Chromium y verificado la [entrada del sandbox](work-packages/EXEC-002/PT1.1-COR-QA-COMP-001/VALIDACION.md) sobre una exportación limpia. La decisión propuesta, el bloqueo, la previsión y la acción pendiente permanecen iguales. No procede duplicar la transición de seguimiento. Sin despacho ni cambios de infraestructura.
