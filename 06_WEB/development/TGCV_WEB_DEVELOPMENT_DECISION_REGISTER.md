@@ -272,3 +272,7 @@ Dirección autoriza desarrollo autónomo, pruebas Cloud y montaje candidato cond
 ### DEC-WEB-PT4.3-CAND-001 · 2026-12-13
 
 Dirección autoriza commit local exacto, transferencia privada temporal y revisión independiente del candidato PT4.3. Sin push de implementación ni despacho QA; PT4.3 abierto. [Acta](work-packages/EXEC-002/DEC-WEB-PT4.3-CAND-001.md).
+
+## DEC-WEB-EXEC-PT3.4-CORR-001 · 2026-12-13
+
+Dirección autoriza exclusivamente la primera fase documental de [PT3.4-CORR-001 v0.1](work-packages/EXEC-002/PT3.4-CORR-001.md), revisión 6797f7f3548a0b8ac02a4b63c2481115d1569f43 y SHA-256 6a93a7e9a87c5d7929ec0efd8a82368558e2a11dea8f0b7fc08ca714dc1723bd. Acuse e inicio L2-20261213-150050, intento 1 en Codex Cloud sobre 33d9ea7ddd4375772b833cac8999c9722f324cfb en web/pt3-4-corr-001-documental. Vigencia hasta retorno o STOP general. Solo documentación ya custodiada, cinco derivados locales aislados y seguimiento administrativo. Sin renovación de permisos, consultas de originales, solicitudes, transferencia, cambios científicos ni segunda fase. Estimación inicial 2–4 h de agente y 2–4 h humanas. F3 abierta y PT3.4 pendiente de aceptación.
