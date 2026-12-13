@@ -183,3 +183,9 @@ Dirección autoriza preparar, verificar sin navegador y documentar el [complemen
 ### DEC-WEB-EXEC-PT4.2-001
 
 Dirección autoriza PT4.2: diseño funcional integral del Playground, exploración conjunta de accesibilidad y Valor, evaluación de alternativas con prioridad de estudio del híbrido. Sin implementación ni PT4.3. [Mandato](work-packages/EXEC-002/DEC-WEB-EXEC-PT4.2-001.md).
+
+### DEC-WEB-COR-QA-INFRA-001 · 2026-12-13 · Autorizada
+
+Dirección aprueba PT1.1-COR-QA-COMP-001 en 818d340cb02be8cf0c7e70a9131b0a72d3d2f1e3 (234 escenarios y 108 auditorías previstas). Autoriza preparar y validar la variante del workflow 445678261 desde d717c36831c7a203ec7cdc15c79bc23351f36e63. Solo podrá publicarse qa/pt1-1-cor-comp-001 tras acreditar seguridad y disparadores. Candidato inmutable 522d3af1e8c9125b08ddc3c313da104468210265 sin push. Mantener job histórico y complemento aislado, permisos mínimos, sandbox, custodia y revisión de costes. Ningún despacho, reintento, corrector, integración, cambio de main, publicación web ni cierre. La ejecución requiere nueva decisión.
+
+Diferir Starlight ES hasta ruta real. Starlight EN solo 404. Separar reflow de zoom nativo al 200 %, descargas de iconos de selección efectiva y axe de conformidad integral WCAG 2.2 AA. Pendientes las pruebas humanas, lector de pantalla y Apple físico. Mandato recibido con SHA-256 76787120aa7a0af024d4d9a9b6105902e3225d64dc1e77cc5c041be9c402c2cd.
