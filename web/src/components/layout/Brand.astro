@@ -1,0 +1,95 @@
+---
+import { homeRoutes, site, type Locale } from '../../lib/site-navigation';
+
+interface Props {
+  lang: Locale;
+  themed?: boolean;
+}
+
+const { lang, themed = false } = Astro.props;
+const { identity } = site[lang];
+---
+
+<a class="header__identity" href={homeRoutes[lang]} lang={lang} translate="no">
+  <img class="brand-color" src="/icons/monograma-color.svg" width="64" height="64" alt="TGCV" />
+  {themed && (
+    <img
+      class="brand-negative"
+      src="/icons/monograma-negativo.svg"
+      width="64"
+      height="64"
+      alt="TGCV"
+    />
+  )}
+  <span class="header__separator" aria-hidden="true"></span>
+  <span class="header__descriptor">
+    <span>{identity[0]}</span>
+    <span>{identity[1]}</span>
+  </span>
+</a>
+
+<style>
+  .header__identity {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--sl-color-white, var(--color-text));
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  img {
+    display: block;
+    width: 64px;
+    height: 64px;
+    flex: none;
+  }
+
+  .brand-negative,
+  :global([data-theme='dark']) .brand-color:has(+ .brand-negative) {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .brand-negative {
+    display: block;
+  }
+
+  .header__separator {
+    width: 1px;
+    height: 2.5rem;
+    background: currentColor;
+    opacity: 0.4;
+  }
+
+  .header__descriptor {
+    display: flex;
+    flex-direction: column;
+    font:
+      500 1rem/1.35 'IBM Plex Sans',
+      sans-serif;
+  }
+
+  @media (max-width: 64rem) {
+    .header__identity {
+      gap: 0.5rem;
+    }
+
+    img {
+      width: 48px;
+      height: 48px;
+    }
+
+    .header__separator {
+      height: 2rem;
+    }
+
+    .header__descriptor {
+      font-size: 0.8125rem;
+    }
+  }
+  @media (max-width: 30rem) {
+    .header__identity {
+      gap: 0.375rem;
+    }
+  }
+</style>
