@@ -1,5 +1,5 @@
 import catalog from './catalog.json';
-import { structure, verify, resolve, direction, type Assessment } from './model';
+import { comparison, structure, verify, resolve, direction, type Assessment } from './model';
 export async function mount(
   root: HTMLElement,
   calculate = structure,
@@ -9,24 +9,24 @@ export async function mount(
   const en = root.lang === 'en';
   const app = root.querySelector<HTMLElement>('[data-app]')!;
   const live = root.querySelector<HTMLElement>('.pg-live')!;
-  let fallback = false,
-    revision = 0;
-  function fail(reason: string) {
-    live.textContent = '';
-    app.textContent =
-      reason === 'measurement'
-        ? en
-          ? 'Insufficient measurement'
-          : 'Medición insuficiente'
-        : reason === 'attribution'
-          ? en
-            ? 'Attribution not identified'
-            : 'Atribución no identificada'
-          : en
-            ? 'The source could not be verified'
-            : 'No se pudo verificar la fuente';
+  let revision = 0;
+  // Pin the trusted local reference, then compare the current input on every update.
+  const baseline = JSON.stringify(catalog);
+  let trusted = await verify().catch(() => false);
+  function message(reason: string) {
+    switch (reason) {
+      case 'measurement':
+        return en ? 'Insufficient measurement' : 'Medición insuficiente';
+      case 'attribution':
+        return en ? 'Attribution not identified' : 'Atribución no identificada';
+      case 'coverage':
+        return en
+          ? 'No evidence for this configuration. This does not imply zero effect.'
+          : 'Sin evidencia para esta configuración. No implica efecto cero.';
+      default:
+        return en ? 'The source could not be verified' : 'No se pudo verificar la fuente';
+    }
   }
-  if (!(await verify(source).catch(() => false))) return fail('integrity');
   const ids = catalog.profiles.map((p) => p.id);
   const pairs = catalog.rows.slice(9).map((r) => [ids.indexOf(r.lhs!), ids.indexOf(r.rhs!)]);
   const data: Record<string, number[]> = Object.fromEntries(
@@ -152,27 +152,28 @@ export async function mount(
       '</svg>'
     );
   }
-  function draw(focus = '') {
+  function draw(focus = '', invalid = false) {
     const free = m === 2;
-    let a: number;
-    try {
-      const permission = free ? k : +on;
-      a = fallback ? +on : (calculate(permission).delta ?? 2);
-      if (a !== permission) throw Error('structure');
-    } catch {
-      fallback = true;
-      m = 1;
-      on = false;
-      compare = false;
-      s = 0;
-      a = 0;
-      if (free) return draw('apply');
-    }
-    const ready = !free && on && a === 1,
-      tip = t(
-        'La opción permite solicitar un despliegue. No aporta recursos ni asegura su ejecución.',
-        'The option lets the system request deployment. It provides no resources or guarantee of execution.',
-      );
+    const check = comparison(free ? k : +on, source, calculate);
+    const fallback = check?.precomputed && !free;
+    const structuralError = (invalid && focus === 'k') || !check || (free && check.precomputed);
+    const a = structuralError ? 2 : (check?.state ?? 2);
+    const selected = !free && on && a === 1;
+    const row = resolve(ids[i], free, revision, revision, assessment, source);
+    const issue =
+      structuralError || invalid || !trusted || JSON.stringify(source) !== baseline
+        ? 'integrity'
+        : free
+          ? 'coverage'
+          : selected && typeof row === 'string'
+            ? row
+            : null;
+    const ready = selected && !issue;
+    if (!ready) compare = false;
+    const tip = t(
+      'La opción permite solicitar un despliegue. No aporta recursos ni asegura su ejecución.',
+      'The option lets the system request deployment. It provides no resources or guarantee of execution.',
+    );
     const parameters = t(
       [
         'Éxito completo, error 0',
@@ -200,7 +201,7 @@ export async function mount(
     const names = t(
       [
         'Sin error',
-        'Sin intento',
+        'Sin intento de despliegue',
         'Controlador erróneo',
         'Ruta inviable',
         'Dos rutas · ejecución alta',
@@ -211,7 +212,7 @@ export async function mount(
       ],
       [
         'No error',
-        'No attempt',
+        'No deployment attempt',
         'Controller error',
         'Infeasible route',
         'Two routes · high execution',
@@ -283,12 +284,13 @@ export async function mount(
           ? t('Adverso', 'Adverse')
           : t('Indeterminado', 'Uncertain')
       : '';
-    const none = free
-      ? t(
-          'Sin evidencia para esta configuración. No implica efecto cero.',
-          'No evidence for this configuration. This does not imply zero effect.',
-        )
+    const none = issue
+      ? message(issue)
       : t('Habilita la solicitud para comparar', 'Enable the request to compare');
+    const unavailable = t(
+      'No se pudo verificar la comparación estructural.',
+      'The structural comparison could not be verified.',
+    );
     const active = free ? (bar === 5 ? 4 : bar) : stage;
     const title = t('¿Qué cambia al abrir una opción?', 'What changes when an option opens?');
     const detailsOpen = app.querySelector('details[open]');
@@ -301,7 +303,6 @@ ${fallback ? t('Fichas precalculadas', 'Precomputed cards') : ''}
       ['Guía', '9 casos', 'Exploración libre'],
       ['Guide', '9 cases', 'Explore freely'],
     )
-      .slice(0, fallback ? 2 : 3)
       .map((v, j) => btn('m' + j, v, m === j))
       .join('')}${btn('reset', t('Reiniciar', 'Reset'))}</div></fieldset>
 <section><div class="row">${
@@ -342,17 +343,23 @@ ${fallback ? t('Fichas precalculadas', 'Precomputed cards') : ''}
                 .map((v, j) => btn('p' + j, v, i === j))
                 .join(''))
     }</div>
-${free ? '<p>' + t('Seis requisitos fijos satisfechos. Solo el permiso cambia la accesibilidad. La barrera explica una dificultad posterior.', 'Six fixed requirements are met. Only permission changes accessibility. The barrier illustrates a later obstacle.') + '</p>' + btn('restore', t('Restaurar perfil documentado', 'Restore documented profile')) : ''}</section>
+${m === 1 && i !== 1 ? '<p class="pg-selected">' + ids[i] + ' · ' + names[i] + '</p>' : ''}
+${free ? (structuralError ? '' : '<p>' + t('Seis requisitos fijos satisfechos. Solo el permiso cambia la accesibilidad. La barrera explica una dificultad posterior.', 'Six fixed requirements are met. Only permission changes accessibility. The barrier illustrates a later obstacle.') + '</p>') + btn('restore', t('Restaurar perfil documentado', 'Restore documented profile') + ' · ' + names[i]) : ''}</section>
 <div class="grid"><article><small>01 / ${t('DEDUCCIÓN ESTRUCTURAL', 'STRUCTURAL DEDUCTION')}</small><h4>${t('Transformación disponible', 'Available transformation')}</h4>
-<div class="pair"><div>${t('Antes', 'Before')}${diagram(0)}<b>${t('0 accesibles', '0 accessible')}</b></div><div>${t('Después', 'After')}${diagram(a)}<b>${status}</b></div></div>
+${
+  structuralError
+    ? '<p role="alert">' + unavailable + '</p>'
+    : `<div class="pair"><div>${t('Antes', 'Before')}${diagram(0)}<b>${t('0 accesibles', '0 accessible')}</b></div><div>${t('Después', 'After')}${diagram(a)}<b>${status}</b></div></div>
 <p><b>${a === 2 ? t('Cambio desconocido', 'Unknown change') : a ? t('+1 opción abierta · 0 cerradas', '+1 option opened · 0 closed') : t('Sin cambio · 0 abiertas', 'No change · 0 opened')}</b></p>
-<div class="note">${t('Servicio (+) y solicitud (documento). La flecha indica una posibilidad. No registra una ejecución ni predice un resultado real.', 'Service (+) and request (document). The arrow shows a possibility. It records no execution and predicts no real outcome.')}</div></article>
+<div class="note">${t('Servicio (+) y solicitud (documento). La flecha indica una posibilidad. No registra una ejecución ni predice un resultado real.', 'Service (+) and request (document). The arrow shows a possibility. It records no execution and predicts no real outcome.')}</div>`
+}</article>
 <article><small class="cv">02 / ${t('EVIDENCIA EXPERIMENTAL', 'EXPERIMENTAL EVIDENCE')}</small><h4>${t('Valor · continuidad de admisión', 'Value · admission continuity')}</h4>
 <div class="cv result">${ready ? sign : none}</div>
-${ready ? plot(ids[i]) + '<p>' + ids[i] + ' · ' + reasons[i] + '</p>' + (sign === t('Indeterminado', 'Uncertain') ? t('El intervalo incluye cero. No prueba ausencia de efecto.', 'The interval includes zero. It does not prove there is no effect.') : '') : tip}
+${issue && (issue !== 'coverage' || structuralError) ? btn('retry', t('Volver a comprobar', 'Check again')) : ''}
+${ready ? plot(ids[i]) + '<p>' + ids[i] + ' · ' + reasons[i] + '</p>' + (sign === t('Indeterminado', 'Uncertain') ? t('El intervalo incluye cero. No prueba ausencia de efecto.', 'The interval includes zero. It does not prove there is no effect.') : '') : structuralError ? '' : tip}
 <p class="note">${t('La diferencia compara el permiso habilitado con su ausencia. No hay dos niveles individuales de Valor.', 'The estimate compares enabled permission against its absence. Individual before and after Value levels are unavailable.')}</p></article></div>
-<section><small>03 / ${t('ESQUEMA EXPLICATIVO', 'EXPLANATORY MODEL')}</small><h4>${t('Sigue el proceso', 'Follow the process')}</h4><div class="row">${stages.map((v, j) => btn('s' + j, j + 1 + ' · ' + v + '<span>' + (j === block ? (a === 2 ? t('Por verificar', 'Unverified') : t('Barrera', 'Barrier')) : j === active && a === 1 && (!free || bar) ? t('Mecanismo', 'Mechanism') : '') + '</span>', s === j, 'track')).join('')}</div>
-<p><b>${stages[s]}.</b> ${description[s]} ${block >= 0 && s > block && s < 5 ? t('Una condición previa impide confirmar este paso.', 'An earlier condition prevents confirming this step.') : ready && s === stage ? reasons[i] : free && bar === 5 && s === 4 ? t('El controlador puede actuar incorrectamente. Se desconoce el efecto.', 'The controller may act incorrectly. The effect is unknown.') : free && bar === s && s > 0 ? t('En este ejemplo el paso está bloqueado.', 'This step is blocked in this example.') : ''}</p></section>
+<section><small>03 / ${t('ESQUEMA EXPLICATIVO', 'EXPLANATORY MODEL')}</small><h4>${t('Sigue el proceso', 'Follow the process')}</h4><div class="row">${stages.map((v, j) => btn('s' + j, j + 1 + ' · ' + v + '<span>' + (structuralError ? '' : j === block ? (a === 2 ? t('Por verificar', 'Unverified') : t('Barrera', 'Barrier')) : j === active && a === 1 && (!free || bar) ? t('Mecanismo', 'Mechanism') : '') + '</span>', s === j, 'track')).join('')}</div>
+<p><b>${stages[s]}.</b> ${description[s]} ${structuralError ? '' : block >= 0 && s > block && s < 5 ? t('Una condición previa impide confirmar este paso.', 'An earlier condition prevents confirming this step.') : ready && s === stage ? reasons[i] : free && bar === 5 && s === 4 ? t('El controlador puede actuar incorrectamente. Se desconoce el efecto.', 'The controller may act incorrectly. The effect is unknown.') : free && bar === s && s > 0 ? t('En este ejemplo el paso está bloqueado.', 'This step is blocked in this example.') : ''}</p></section>
 ${
   ready
     ? btn(
@@ -366,15 +373,15 @@ ${
           '</h4>' +
           ids
             .slice(0, 3)
-            .map((x, j) => '<div class="mini">' + names[j] + ' · ' + plot(x) + '</div>')
+            .map((x, j) => '<div class="mini">' + x + ' · ' + names[j] + ' · ' + plot(x) + '</div>')
             .join('') +
           '</section>'
         : '')
     : ''
 }
 <details ${detailsOpen ? 'open' : ''}><summary>${t('Método, fuentes y límites', 'Method, sources and limits')}</summary>
-<p>${t('Accesibilidad significa que una transformación está disponible dentro del sistema, no la facilidad de uso de la interfaz. K1–K6 satisfechas. K7 acredita el permiso sobre una oportunidad existente. Los brazos Z_T=0 y 1 son condiciones alternativas. Una ruta viable no garantiza realización.', 'Accessibility here means a transformation is available within the system. Interface accessibility is a separate issue. K1–K6 are met. K7 establishes permission for an existing opportunity. Z_T=0 and 1 are alternative conditions. A feasible route does not guarantee realisation.')}</p>
-<p>${t('Efecto directo sobre V_CONT ponderado por q_X, en unidades de efecto. Intervalos simultáneos del 95 % condicionados a 20 mundos por caso, 10 asignaciones por mundo. La incertidumbre de asignación no cubre otros sistemas ni el Valor general.', 'Direct q_X-weighted effect on V_CONT in effect units. Simultaneous 95% intervals conditional on 20 worlds per case, 10 assignments per world. Assignment uncertainty does not cover other systems or general Value.')}</p>
+${structuralError ? '' : `<p>${t('Accesibilidad significa que una transformación está disponible dentro del sistema, no la facilidad de uso de la interfaz. K1–K6 satisfechas. K7 acredita el permiso sobre una oportunidad existente. Los brazos Z_T=0 y 1 son condiciones alternativas. Una ruta viable no garantiza realización.', 'Accessibility here means a transformation is available within the system. Interface accessibility is a separate issue. K1–K6 are met. K7 establishes permission for an existing opportunity. Z_T=0 and 1 are alternative conditions. A feasible route does not guarantee realisation.')}</p>`}
+${ready ? `<p>${t('Efecto directo sobre V_CONT ponderado por q_X, en unidades de efecto. Intervalos simultáneos del 95 % condicionados a 20 mundos por caso, 10 asignaciones por mundo. La incertidumbre de asignación no cubre otros sistemas ni el Valor general.', 'Direct q_X-weighted effect on V_CONT in effect units. Simultaneous 95% intervals conditional on 20 worlds per case, 10 assignments per world. Assignment uncertainty does not cover other systems or general Value.')}</p>` : ''}
 ${
   ready
     ? '<p>' +
@@ -414,9 +421,19 @@ ${
     : ''
 }
 <p class="note">C10-S Direct Z_T · ${catalog.source} · ${catalog.scienceSHA} · ${t('Sin predicción material', 'No real-world prediction')} · PT4.1 · C10 v1.51</p></details>`;
-    if (focus) app.querySelector<HTMLElement>('#pg-' + focus)?.focus();
+    if (focus)
+      (
+        app.querySelector<HTMLElement>('#pg-' + focus) ??
+        app.querySelector<HTMLElement>('#pg-retry') ??
+        app.querySelector<HTMLElement>('#pg-apply') ??
+        app.querySelector<HTMLElement>('#pg-m2')
+      )?.focus();
     live.textContent =
-      status + ' · ' + (ready ? sign + ' ' + n(data[ids[i]][0]) : none) + ' · ' + stages[s];
+      (structuralError ? unavailable : status) +
+      ' · ' +
+      (ready ? sign + ' ' + n(data[ids[i]][0]) : none) +
+      ' · ' +
+      stages[s];
   }
   function choose(j: number) {
     i = j;
@@ -429,6 +446,17 @@ ${
     if (!b) return;
     let id = b.id.slice(3);
 
+    if (id === 'retry') {
+      const ticket = ++revision;
+      void verify()
+        .catch(() => false)
+        .then((ok) => {
+          if (ticket !== revision) return;
+          trusted = ok;
+          render('retry');
+        });
+      return;
+    }
     if (id === 'reset') {
       m = i = bar = contrast = 0;
       k = 1;
@@ -448,7 +476,7 @@ ${
     }
     if (id === 'compare') compare = !compare;
     if (/^m\d/.test(id)) {
-      if (m === +id[1]) return;
+      if (m === +id[1]) return render(id);
       m = +id[1];
       compare = false;
       if (m === 2) {
@@ -466,8 +494,14 @@ ${
     if (!(e.target instanceof HTMLSelectElement)) return;
     const id = e.target.id.slice(3),
       j = +e.target.value;
-    if (!Number.isInteger(j) || j < 0 || j >= e.target.options.length) {
-      fail('integrity');
+    const limits: Record<string, number> = {
+      profile: ids.length,
+      k: 3,
+      bar: 6,
+      contrast: pairs.length,
+    };
+    if (!Number.isInteger(j) || j < 0 || j >= limits[id] || e.target.selectedIndex !== j) {
+      render(id, true);
       return;
     }
     if (id === 'profile') choose(j);
@@ -483,13 +517,9 @@ ${
     render(id);
   });
 
-  function render(id = '') {
+  function render(id = '', invalid = false) {
     revision++;
-    try {
-      draw(id);
-    } catch (error) {
-      fail(error instanceof Error ? error.message : 'integrity');
-    }
+    draw(id, invalid);
   }
   // Transfer bounded state only on the shared language switch.
   let resume = false;

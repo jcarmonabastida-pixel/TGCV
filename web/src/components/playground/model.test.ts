@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import catalog from './catalog.json';
-import { membership, structure, direction, resolve, verify } from './model';
+import { comparison, membership, structure, direction, resolve, verify } from './model';
 const valid = { alternative: false, interference: false, d2: false, s3: true };
 test('A1–2 structural veto, unknown and malformed input', () => {
   expect(structure(1)).toEqual({ before: [], after: ['TAU-FOCAL'], delta: 1 });
@@ -46,4 +46,23 @@ test('A7 H3', () => {
   for (const key of ['alternative', 'd2', 'interference'])
     expect(resolve('P1-F', false, 1, 1, { ...valid, [key]: true })).toBe('attribution');
   expect(resolve('P1-F', false, 1, 1, { ...valid, s3: false })).toBe('measurement');
+});
+test('OBS-01: independent structural admission and recovery', () => {
+  const source = structuredClone(catalog);
+  source.rows[0].upper = -1;
+  expect(comparison(1, source)?.state).toBe(1);
+  expect(resolve('P1-F', false, 2, 2, valid, source)).toBe('integrity');
+  source.structure.arms[1][6] = 0;
+  expect(comparison(1, source)).toBeNull();
+  source.structure.arms[1][6] = 1;
+  expect(comparison(1, source)?.state).toBe(1);
+});
+test('OBS-01: reject inconsistent calculations, distinguish unavailable calculator', () => {
+  expect(comparison(1, catalog, () => structure(0))).toBeNull();
+  expect(comparison(1, catalog, () => ({ ...structure(1), after: [] }))).toBeNull();
+  expect(
+    comparison(1, catalog, () => {
+      throw Error();
+    }),
+  ).toEqual({ state: 1, precomputed: true });
 });

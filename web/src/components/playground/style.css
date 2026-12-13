@@ -272,3 +272,24 @@
     font-weight: 600;
   }
 }
+.pg .pg-selected {
+  display: none;
+}
+@media (max-width: 480px) {
+  .pg .pg-selected {
+    display: block;
+    margin: 0.75rem 0 0;
+  }
+}
+@media (max-width: 640px) {
+  .pg label:has(#pg-profile) {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .pg #pg-profile {
+    padding-inline: 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}

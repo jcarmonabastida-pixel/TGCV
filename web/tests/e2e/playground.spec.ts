@@ -47,3 +47,50 @@ test('static fallback', async ({ browser, baseURL }) => {
   await expect(p.locator('.pg button')).toHaveCount(0);
   await p.close();
 });
+for (const [path, label] of [
+  ['/', 'Sin intento de despliegue'],
+  ['/en/', 'No deployment attempt'],
+])
+  test('OBS-01/02 · ' + path, async ({ page }) => {
+    await page.goto(path);
+    const pg = page.locator('.pg');
+    await expect(pg.locator('#pg-p1')).toHaveText(label);
+    await pg.locator('#pg-p1').click();
+    await pg.locator('#pg-compare').click();
+    await expect(pg.locator('.mini').nth(1)).toContainText(label);
+    await pg.locator('#pg-m1').click();
+    const profile = pg.locator('#pg-profile');
+    await expect(profile.locator('option:checked')).toHaveText('P1-L · ' + label);
+    await pg.locator('summary').click();
+    await expect(pg.locator('details')).toContainText(label);
+    await profile.evaluate((el) => {
+      const s = el as HTMLSelectElement;
+      s.selectedIndex = -1;
+      s.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await expect(pg.locator('.pair')).toBeVisible();
+    await expect(pg.locator('table,.axis,.mini')).toHaveCount(0);
+    expect(await pg.ariaSnapshot()).not.toMatch(/[.,]\d{6}/);
+    await pg.locator('#pg-retry').press('Enter');
+    await expect(pg.locator('table')).toBeVisible();
+    await pg.locator('#pg-m2').click();
+    await expect(pg.locator('#pg-restore')).toContainText(label);
+    await expect(pg.locator('.pair')).toBeVisible();
+    await expect(pg.locator('.result')).toContainText(/Sin evidencia|No evidence/);
+    await pg.locator('#pg-restore').click();
+    await expect(profile).toHaveValue('1');
+  });
+test('OBS-01 · corrupted draft permission suppresses structural claims', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#pg-m2').click();
+  const permission = page.locator('#pg-k');
+  await permission.evaluate((el) => {
+    (el as HTMLSelectElement).selectedIndex = -1;
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await expect(page.locator('.pg .pair')).toHaveCount(0);
+  await expect(page.locator('.pg [role=alert]')).toBeVisible();
+  await permission.selectOption('0');
+  await expect(page.locator('.pg .pair')).toBeVisible();
+  await expect(page.locator('.pg .axis')).toHaveCount(0);
+});
