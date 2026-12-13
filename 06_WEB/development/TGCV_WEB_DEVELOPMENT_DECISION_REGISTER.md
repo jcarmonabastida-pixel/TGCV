@@ -235,3 +235,7 @@ GitHub es la fuente de verdad. Dirección coordina directamente con Codex y Work
 ### DEC-WEB-COR-SIMP-001 · PT1.1 · 2026-12-13 · Aprobada por Dirección
 
 Se sustituye el procedimiento de DEC-WEB-COR-QA-EXEC-001. Cancelados la recuperación forense de 522d3af1 y el despacho extraordinario sin consumo. Conservar antecedentes, coordinador e infraestructura. Reaplicar L1 bilingüe como N1 desde la entrega autorizada sobre la base vigente de PT1.1, persistir y recuperar un candidato nuevo con capturas y validación focalizada. Regresión integral en el siguiente hito ordinario. Sin aceptación ni integración implícitas.
+
+### DEC-WEB-COR-SIMP-001 · Aceptación de Dirección · 2026-12-13
+
+Dirección acepta y cierra el correctivo N1 de identidad PT1.1-COR-001. [3d01e076c88f41bd04dba501c799f5c60f6f05ec](https://github.com/jcarmonabastida-pixel/TGCV/commit/3d01e076c88f41bd04dba501c799f5c60f6f05ec) sustituye a f8373034 como base de continuidad de PT1.1. Continúan los trabajos y correctivos N1/N2 del paquete según DEC-WEB-GOV-003. Regresión pendiente en el próximo hito ordinario. La aceptación global, integración, despliegue y sucesores quedan fuera de esta decisión.

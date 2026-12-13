@@ -1,6 +1,6 @@
 # TGCV — Criterios de aceptación de la web
 
-Ajustar las pruebas al riesgo y reutilizar evidencias equivalentes. En PT1.1, DEC-WEB-COR-SIMP-001 permite sustituir el SHA anterior. Revisar L1 en ambas Home, escritorio y móvil, Starlight EN claro y oscuro, geometría, descriptor, teclado, nombre accesible e iconos. Mantener como pendientes los controles omitidos e incluir la regresión integral en el próximo hito ordinario. La validación focalizada no concede aceptación.
+Ajustar las pruebas al riesgo y reutilizar evidencias equivalentes. En PT1.1, L1 quedó aceptado en 3d01e076. En el siguiente hito ordinario ejecutar la regresión histórica y complementaria sobre el candidato vigente, separar exclusiones y contrastar con QA-002. Revisar L1 en ambas Home, escritorio y móvil, Starlight EN claro y oscuro, geometría, descriptor, teclado, nombre accesible e iconos. Mantener como pendientes los controles omitidos e incluir la regresión integral en el próximo hito ordinario. La validación focalizada no concede aceptación.
 
 ## 1. Principio de aceptación
 
