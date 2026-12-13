@@ -213,3 +213,9 @@ Dirección autoriza PT3.4 v0.1, F3 L2, intento 1 en Codex Cloud. Acuse e inicio 
 L2 completó el inventario autorizado y la QA documental y material en aislamiento. Cuatro derivados locales bajo custodia, sin transferencia. Se mantienen reservas de integridad, atribución, disponibilidad y derechos. Se solicita a Dirección revisar el retorno y decidir los accesos por separado. Sin aceptación, cierre, integración ni inicio de sucesores. La lectura estructurada redujo la duración del primer cotejo a unos 11 minutos de agente. Estimación restante de 2–4 h de agente y 2–4 h humanas condicionada a recibir referencias verificables, sin incluir esperas ni revisión jurídica. Sin cambio de línea base.
 
 Incidencia TRACK-007. Último corte comprobado en GitHub cd4475f34ac787d603c0aa18dfb63b7ca6a4ab84. El proxy impide comprobar Pages en vivo (403). La reproducción aislada con los mismos archivos del visor confirmó estado, histórico y Excel de ese corte. Pendiente conciliar el visor publicado con el nuevo corte desde una conexión permitida. No modificar la decisión ni el historial.
+
+### PT1.1-COR-QA-ISO-001 · Preflight definitivo · 2026-12-13
+
+GO técnico para decisión de Dirección. Se levanta el bloqueo de acreditación administrativa. Se mantienen los SHA de coordinación, complemento, candidato y base. El coordinador se recupera mediante el ID registrado. Jobs independientes de 30 y 60 min, simultáneos o en cola. Capacidad prevista suficiente para tres artefactos durante siete días según el modelo de tamaños y retención, con incertidumbre por trazas y consumo compartido. Volver a cotejar las referencias y la capacidad dinámica al liberar. No se reserva una plaza ni se garantiza tiempo de cola.
+
+Pendiente de decisión expresa para publicar el candidato exacto y realizar el único despacho. Contador 0 de 1. Se mantienen PT1.1 y su corrección abiertos en el alcance pendiente. Sin aceptación adicional, integración ni cambio de previsión formal.

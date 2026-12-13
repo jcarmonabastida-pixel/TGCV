@@ -70,3 +70,7 @@ Aislamiento y lectura de la referencia auxiliar. Custodia privada recuperada por
 ### DEC-WEB-PT4.2-001 · 2026-12-13
 
 Expediente privado PT4.2-REV-001 v1.1: ocho huellas recalculadas coincidentes, revisión documental, estática y visual favorable. Pruebas de navegador reportadas, no reproducidas independientemente. [Acta](work-packages/EXEC-002/DEC-WEB-PT4.2-001.md).
+
+### PT1.1-COR-QA-ISO-001 · Confirmación de capacidad · 2026-12-13
+
+Anexo administrativo privado verificado por recuperación independiente desde commit exacto. Nueve archivos coincidentes y ocho huellas verificadas. SHA-256 del fichero de sumas a336711af25305de1577b44e94ea6177772d8f685a887019a3ff7bcc06c1ec13. Inventario, estimación y concurrencia histórica. Sin artefactos nuevos de ejecución.
