@@ -223,3 +223,5 @@ Pendiente de decisión expresa para publicar el candidato exacto y realizar el �
 ### PT3.4-REV-001 · 2026-12-13 · L2
 
 Dirección autoriza una transferencia temporal privada y única de PT3.4 v0.1, intento 1 de DEC-WEB-EXEC-PT3.4-001, sesión L2-20261213-0144. Solo ZIP de revisión y manifiesto externo con recuperación por commit exacto. Se preservan originales, base, restricciones y custodia. F3 abierta y PT3.4 pendiente de aceptación. Recepción y dictamen RS01–RS06 reservados a Dirección. Sin integración ni publicación.
+
+**PT3.4-REV-001 · recuperación del productor.** Transferencia única y recuperación en repositorio vacío por commit exacto verificadas. ZIP de 120491 bytes y manifiesto de 84 bytes idénticos al origen. Doce entradas seguras, once sumas internas, cuatro originales y diff conformes. Referencia privada y huellas en el retorno a Dirección. Pendientes recepción y dictamen independiente RS01–RS06. Sin integración. F3 abierta. Persiste la incidencia del visor público en Cloud (403), último corte previo 5fb8c921. Conciliar desde una conexión permitida.
