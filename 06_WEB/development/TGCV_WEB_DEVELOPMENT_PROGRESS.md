@@ -286,3 +286,7 @@ DEC-WEB-PT1.2-001 aprobada; Home visualmente conforme en localhost. Experience y
 L2 completó la primera fase del intento 1 y conservó cinco derivados locales aislados. El cotejo documental mantiene cuatro discrepancias materiales y tres patrones inválidos. Las causas siguen pendientes de prueba. Se prepararon diez grupos de solicitudes sin cursarlas ni renovar permisos. Dirección debe revisar el retorno y delimitar cualquier contraste posterior. PT3.4 pendiente de aceptación, F3 abierta y segunda fase sin iniciar. Con respuestas autorizadas se estiman 3–5 h de agente y 2–3 h humanas, sin esperas ni revisión jurídica. Sin gasto adicional.
 
 Persiste la incidencia TRACK-007 de acceso a Pages desde Cloud (403). Último corte de datos previo c4b6ff63. Pendiente conciliar el visor publicado desde una conexión permitida.
+
+## DEC-WEB-PT3.4-CORR-REV-001 · 2026-12-13
+
+Dirección autoriza la entrega temporal privada única PT3.4-CORR-REV-001 de la primera fase documental, sesión L2-20261213-150050, intento 1. Solo ZIP de revisión y manifiesto externo con recuperación por commit exacto. Dirección conserva la recepción y el dictamen independiente RC01–RC06. PT3.4 pendiente de aceptación, F3 abierta y segunda fase de contraste y QA sin autorización. Sin cambios científicos ni ampliación de permisos.
