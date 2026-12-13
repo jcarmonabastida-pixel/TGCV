@@ -262,3 +262,8 @@ Dirección aprueba el dictamen independiente de PT3.4-REV-001 y autoriza únicam
 La recepción independiente confirmó las 11 sumas internas, las 703 referencias, los 150 objetos, la coherencia de los 110 registros de doble lectura y las 1.200 decisiones de permisos. Dirección recalculó independientemente los SHA-256 de los cuatro objetos discrepantes y reprodujo exactamente los valores observados por el productor. No se acredita repetición independiente de las 110 lecturas originales, segunda custodia ni auditoría científica exhaustiva.
 
 [DEC-WEB-PT3.4-RS-001](work-packages/EXEC-002/DEC-WEB-PT3.4-RS-001.md) · [PT3.4-CORR-001 v0.1](work-packages/EXEC-002/PT3.4-CORR-001.md). Ficha SHA-256 6a93a7e9a87c5d7929ec0efd8a82368558e2a11dea8f0b7fc08ca714dc1723bd. Estimación inicial de 2–4 h de agente y 2–4 h humanas sin modificar la línea base.
+
+
+### DEC-WEB-EXEC-PT4.3-001
+
+Dirección autoriza desarrollo autónomo, pruebas Cloud y montaje candidato condicionado de PT4.3. A1–A13 obligatorios; QA hospedada efectiva, integración definitiva y publicación pendientes de decisión. [Acta](work-packages/EXEC-002/DEC-WEB-EXEC-PT4.3-001.md).
