@@ -211,3 +211,7 @@ Dirección acepta el STOP de INFRA-001 y autoriza seleccionar, preparar y verifi
 ### DEC-WEB-PT4.2-001 · 2026-12-13
 
 Dirección acepta PT4.2 v1.1 y su cierre tras persistencia verificada; arquitectura híbrida y contingencia precalculada, RF01–RF07, A1–A13 y dos ajustes de integración aprobados. PT4.3 no autorizado. [Acta](work-packages/EXEC-002/DEC-WEB-PT4.2-001.md).
+
+## DEC-WEB-EXEC-PT3.4-001 · 2026-12-13
+
+Dirección autoriza PT3.4 v0.1, F3 L2, intento 1 en Codex Cloud. Acuse e inicio de sesión L2-20261213-0144. Base fija bd183628fb9a9f9606d1ee89a00fd9c5e796cd51 en web/pt3-4-verificacion-originales, independiente del seguimiento. [Ficha](work-packages/EXEC-002/PT3.4.md) en ec81dd4d18369a634588f86be3b9dbf11faedd35, SHA-256 8d7c96966a2d83fcb98e62e16f879d62c5fbb6b5c87b8e4e6786f2536dfc4c45. Admisión documental conforme, diez huellas y matriz v1.51 comprobadas. Estimación inicial 4–8 h de agente y 2–4 h humanas. Solo lectura y cotejo no ejecutable de TGCV dentro del mapa autorizado. Cuatro derivados locales bajo custodia L2. Sin ampliación de permisos, adquisición externa, transferencia, integración, publicación, ejecución científica ni inicio de sucesores. Solo persistencia administrativa y TRACK-007 en remoto. Aceptación reservada a Dirección.
