@@ -280,3 +280,9 @@ Dirección autoriza exclusivamente la primera fase documental de [PT3.4-CORR-001
 
 ### PT1.2 · 2026-12-13
 DEC-WEB-PT1.2-001 aprobada; Home visualmente conforme en localhost. Experience y Copy v2.0 consolidados. Implementación pendiente por cuota temporal de Codex; no avance técnico ni cierre. Base d82330cd8b396030c664c5fea8a5e271dba83463. Siguiente: implementar ES/EN y retorno integrado N3.
+
+### DEC-WEB-EXEC-PT3.4-CORR-001 · Retorno documental · 2026-12-13
+
+L2 completó la primera fase del intento 1 y conservó cinco derivados locales aislados. El cotejo documental mantiene cuatro discrepancias materiales y tres patrones inválidos. Las causas siguen pendientes de prueba. Se prepararon diez grupos de solicitudes sin cursarlas ni renovar permisos. Dirección debe revisar el retorno y delimitar cualquier contraste posterior. PT3.4 pendiente de aceptación, F3 abierta y segunda fase sin iniciar. Con respuestas autorizadas se estiman 3–5 h de agente y 2–3 h humanas, sin esperas ni revisión jurídica. Sin gasto adicional.
+
+Persiste la incidencia TRACK-007 de acceso a Pages desde Cloud (403). Último corte de datos previo c4b6ff63. Pendiente conciliar el visor publicado desde una conexión permitida.
