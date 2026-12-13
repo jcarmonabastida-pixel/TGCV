@@ -290,3 +290,5 @@ Persiste la incidencia TRACK-007 de acceso a Pages desde Cloud (403). Último co
 ## DEC-WEB-PT3.4-CORR-REV-001 · 2026-12-13
 
 Dirección autoriza la entrega temporal privada única PT3.4-CORR-REV-001 de la primera fase documental, sesión L2-20261213-150050, intento 1. Solo ZIP de revisión y manifiesto externo con recuperación por commit exacto. Dirección conserva la recepción y el dictamen independiente RC01–RC06. PT3.4 pendiente de aceptación, F3 abierta y segunda fase de contraste y QA sin autorización. Sin cambios científicos ni ampliación de permisos.
+
+**DEC-WEB-PT3.4-CORR-REV-001 · recuperación del productor.** L2 verificó la transferencia temporal única desde un repositorio vacío por commit exacto. ZIP de 56 367 bytes y manifiesto de 89 bytes idénticos al origen. Nueve rutas seguras, ocho sumas internas y seis huellas autorizadas conformes. Referencia privada en el retorno a Dirección. Recepción y dictamen RC01–RC06 pendientes. F3 abierta y segunda fase sin autorización. Persiste el 403 del visor público en Cloud. Último corte de datos previo 563db679. Conciliar el nuevo corte desde una conexión permitida.
