@@ -100,8 +100,8 @@ La sincronización será unidireccional: se selecciona una revisión editorial a
 | Paquete | Alcance |
 |---|---|
 | PT3.1 | Inventario documental EV-01 v0.1 · cerrado con reservas según [DEC-WEB-PT3.1-001](work-packages/EXEC-002/DEC-WEB-PT3.1-001.md) |
-| PT3.2 | [Localización y auditoría de expedientes](work-packages/EXEC-002/PT3.2.md) · primer intento autorizado y realizado sobre EV-01, [transferencia pendiente de decisión](work-packages/TRACK-002/TRACK-RECON-001.md) |
-| PT3.3 | Diseño de plantilla pública de evidencia por ID estable e idioma, compartida entre Aprende, Investiga y Experimenta |
+| PT3.2 | PT3.2 queda integrado y cerrado con reservas documentales según [DEC-WEB-PT3.2-001](work-packages/EXEC-002/DEC-WEB-PT3.2-001.md). |
+| PT3.3 | [Plantilla pública ES/EN y contrato ST/EV](work-packages/EXEC-002/PT3.3.md) para Aprende, Investiga y Experimenta · propuesta sin autorizar |
 | PT3.4 | Recopilación y verificación de artefactos |
 | PT3.5 | Elaboración de fichas ES/EN, síntesis editorial diferenciada del original y manifiesto de publicación |
 | PT3.6 | Integración en Starlight, referencias del mismo idioma y rutas reutilizables |

@@ -14,7 +14,7 @@ Los expedientes científicos aprobados conservan su fuente original. TGCV-Eviden
 
 ## 3. Evidencia científica preservada
 
-PT3.1 integrado y cerrado con reservas por [DEC-WEB-PT3.1-001](work-packages/EXEC-002/DEC-WEB-PT3.1-001.md). EV-01 v0.1 queda consolidado como inventario documental inicial. PT3.2 pendiente de autorización. Las huellas de los derivados constan en el acta de cierre. La comprobación de originales corresponde a PT3.4.
+PT3.1 integrado y cerrado con reservas por [DEC-WEB-PT3.1-001](work-packages/EXEC-002/DEC-WEB-PT3.1-001.md). EV-01 v0.1 queda consolidado como inventario documental inicial. PT3.2 queda integrado y cerrado con reservas documentales según [DEC-WEB-PT3.2-001](work-packages/EXEC-002/DEC-WEB-PT3.2-001.md). Las huellas de los derivados constan en el acta de cierre. La comprobación de originales corresponde a PT3.4.
 
 **C10-S Direct Z_T.** Se conserva como evidencia causal sintética acotada para V_CONT; no demuestra validez empírica ni capacidad predictiva.
 

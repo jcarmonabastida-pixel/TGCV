@@ -166,3 +166,7 @@ Dirección autoriza una única transferencia temporal privada a TGCV-Exchange de
 ### DEC-WEB-PT4.1-001
 
 Dirección autoriza y acepta PT4.1-AUDIT-001 y PT4.1-REV-001, resuelve B1–B4, supera PG-01 y cierra PT4.1 tras persistencia verificada. [Acta](work-packages/EXEC-002/DEC-WEB-PT4.1-001.md). PT4.2 no autorizado.
+
+### DEC-WEB-PT3.2-001 · 2026-12-13
+
+PT3.2 queda integrado y cerrado con reservas documentales según [DEC-WEB-PT3.2-001](work-packages/EXEC-002/DEC-WEB-PT3.2-001.md). Se preservan EV-01, las cinco composiciones B614/B668 y las reservas RS02 y RS04. [PT3.3](work-packages/EXEC-002/PT3.3.md) pendiente de revisión y autorización. PT3.4 conserva la verificación material. Sin cambio de previsión formal.
