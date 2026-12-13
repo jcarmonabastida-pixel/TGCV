@@ -167,3 +167,8 @@ Dirección autoriza PT4.2: diseño funcional integral del Playground, exploraci�
 ### PT1.1-COR-QA-INFRA-001 · 2026-12-13 · Preparación autorizada
 
 DEC-WEB-COR-QA-INFRA-001 aprueba el complemento y la preparación de infraestructura con publicación auxiliar condicionada. Quedan abiertos PT1.1 y su corrección en el alcance pendiente. Se preserva la revisión anterior. Despachos 0 de 1. Pendiente el preflight y la decisión separada de ejecución. Sin cambio formal de previsión.
+
+
+### PT4.2-REV-001 — Decisión de Dirección
+
+Arquitectura híbrida acotada seleccionada; precalculada como contingencia. Candidato v1.0 aceptado como base de refinamiento. RF01–RF07, prototipo ES/EN, custodia, transferencia privada y revisión independiente autorizados. PT4.2 abierto; PT4.3 no autorizado. [Mandato](work-packages/EXEC-002/PT4.2-REV-001.md).

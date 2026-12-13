@@ -189,3 +189,8 @@ Dirección autoriza PT4.2: diseño funcional integral del Playground, exploraci�
 Dirección aprueba PT1.1-COR-QA-COMP-001 en 818d340cb02be8cf0c7e70a9131b0a72d3d2f1e3 (234 escenarios y 108 auditorías previstas). Autoriza preparar y validar la variante del workflow 445678261 desde d717c36831c7a203ec7cdc15c79bc23351f36e63. Solo podrá publicarse qa/pt1-1-cor-comp-001 tras acreditar seguridad y disparadores. Candidato inmutable 522d3af1e8c9125b08ddc3c313da104468210265 sin push. Mantener job histórico y complemento aislado, permisos mínimos, sandbox, custodia y revisión de costes. Ningún despacho, reintento, corrector, integración, cambio de main, publicación web ni cierre. La ejecución requiere nueva decisión.
 
 Diferir Starlight ES hasta ruta real. Starlight EN solo 404. Separar reflow de zoom nativo al 200 %, descargas de iconos de selección efectiva y axe de conformidad integral WCAG 2.2 AA. Pendientes las pruebas humanas, lector de pantalla y Apple físico. Mandato recibido con SHA-256 76787120aa7a0af024d4d9a9b6105902e3225d64dc1e77cc5c041be9c402c2cd.
+
+
+### PT4.2-REV-001 — Decisión de Dirección
+
+Arquitectura híbrida acotada seleccionada; precalculada como contingencia. Candidato v1.0 aceptado como base de refinamiento. RF01–RF07, prototipo ES/EN, custodia, transferencia privada y revisión independiente autorizados. PT4.2 abierto; PT4.3 no autorizado. [Mandato](work-packages/EXEC-002/PT4.2-REV-001.md).
