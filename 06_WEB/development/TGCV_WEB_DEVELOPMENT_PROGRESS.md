@@ -6,6 +6,10 @@
 
 Acuse L2-20261213-004719 · Codex Cloud. Recibida PT3.3 v0.1 para este intento según el registro de decisiones. Estimación inicial del agente 10–20 min y revisión humana estimada 30–60 min, sin gasto previsto. Base fija 463bb9ee, ascendencia LB0 e integraciones comprobadas, checkout limpio, siete huellas y alias v1.51 conformes. Concurrencia PT1.1 y PT4.2 sin solapamiento técnico. Autorizado y en ejecución documental. Pendientes revisión científica, conformidad de interfaz y decisión.
 
+**Validación y retorno del intento 1.** Tras entrar en QA documental, L2 completa los controles locales de plantilla y contrato y deja tres documentos en custodia local. Pendiente de aceptación, revisión científica y conformidad de interfaz. No se ha transferido ni integrado el candidato.
+
+**Incidencia TRACK-007.** Último corte de GitHub verificado ec5d1f47. El túnel de Cloud devuelve 403 al consultar Pages. Visor reproducido localmente con revisión, histórico y descarga verificados sobre ese corte. La conciliación del visor desplegado queda pendiente para Dirección desde una red con acceso a Pages. Comprobar el último SHA de TRACK-VIEW, las transiciones de PT3.3 y el Excel. No afecta al cotejo documental.
+
 ### DEC-WEB-ID-002 · Identidad corporativa · 2026-12-12
 
 Dirección aprobó [L1 refinado](../identity/TGCV-ID-002/v0.1/assets/monograma-color.svg) en sustitución del wordmark. Se depositan el [original y sus derivados](../identity/TGCV-ID-002/v0.1/), con [30 sumas internas](../identity/TGCV-ID-002/v0.1/SHA256SUMS) verificadas y [huella del ZIP](../identity/TGCV-ID-002/v0.1/ZIP.SHA256). El README refleja el estado previo a la decisión. Quedan pendientes la validación visual ES/EN, la revisión jurídica de IGCV y TGGV y la autorización de PT1.1-COR-001. PT1.1 sigue aceptado sin integrar. Se mantienen los estados de TRACK-RECON-001.
