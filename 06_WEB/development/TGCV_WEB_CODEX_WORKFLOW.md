@@ -1,5 +1,7 @@
 # TGCV — Procedimiento de desarrollo con Codex
 
+Aplicar [DEC-WEB-GOV-003](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) sobre las instrucciones anteriores. N1 requiere comprobación focalizada y N2 añade regresión del componente. En N3 implementar, probar, corregir, documentar y actualizar el seguimiento sin permisos intermedios dentro del alcance. Persistir candidatos en ramas autorizadas y verificar su recuperación antes de entregar. Usar solo QA aprobada. Resolver obstáculos ordinarios y escalar riesgos materiales, permisos, gasto o bloqueos irresolubles. N4 (cambios relevantes) y N5 (integración definitiva, publicación y despliegue) requieren autorización expresa.
+
 ## 1. Función y responsabilidades
 
 Este procedimiento convierte los paquetes aprobados en cambios verificables de la web. Codex Cloud es el entorno principal de ingeniería. GitHub conserva la fuente versionada y GitHub Actions permite ejecutar las pruebas de navegador. La revisión humana interpreta los informes, determina las correcciones necesarias y confirma la aceptación.

@@ -229,3 +229,7 @@ Dirección autoriza una transferencia temporal privada y única de PT3.4 v0.1, i
 ### PT1.1-COR-QA-EXEC-001 · 2026-12-13 · STOP en A
 
 DEC-WEB-COR-QA-EXEC-001 aprobada. El entorno de ejecución carece del commit original. El padre esperado está disponible, pero no permite certificar la ascendencia ni el árbol del candidato. Se detiene el preflight antes de completar controles dinámicos, reglas, permisos e integraciones. B, C y D no iniciadas. Sin publicación técnica ni despacho (0/1). PT1.1 y PT1.1-COR-001 abiertos, con la aceptación anterior limitada a la revisión. Dirección debe localizar el checkout original o facilitar un bundle Git íntegro por un canal autorizado y resolver la reanudación desde A. Sin cambio de referencias visuales. [Evidencias](TGCV_WEB_EVIDENCE_ARTIFACT_REGISTER.md).
+
+### PT1.1 · Identidad L1 · 2026-12-13
+
+DEC-WEB-COR-SIMP-001 resuelve el bloqueo anterior por sustitución. Sobre f8373034 se reaplicó la entrega original en 9ef2a28c y se ajustó el salto de fila al ancho útil para mantener juntos idioma y menú. [Candidato recuperado](https://github.com/jcarmonabastida-pixel/TGCV/commit/3d01e076c88f41bd04dba501c799f5c60f6f05ec) en web/pt1-1-cor-simp-001. Identidad, descriptores e iconos implementados. Pendiente revisión de Dirección. Continúan los trabajos independientes autorizados. La adopción administrativa de DEC-WEB-GOV-003 no suma avance funcional. Sin integración ni cierre.

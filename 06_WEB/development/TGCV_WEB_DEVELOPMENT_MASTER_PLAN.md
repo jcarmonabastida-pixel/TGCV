@@ -1,5 +1,7 @@
 # TGCV — Plan maestro de desarrollo e integración web
 
+Dirección y Codex coordinan el desarrollo en GitHub. Work apoya la planificación. Según [DEC-WEB-GOV-003](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md), cada WP ordinario reúne mandato, ejecución autónoma y retorno para aceptación. El seguimiento distingue entregas funcionales, incidencias y gestión.
+
 ## 1. Propósito y visión de conjunto
 
 La web TGCV conecta la comunicación pública del programa con sus fundamentos, los resultados de investigación, el libro TRANSFORMATIONAL VALUE y las experiencias interactivas. Debe permitir descubrir las ideas, estudiarlas con profundidad, examinar sus evidencias y experimentar con escenarios sin confundir una ilustración didáctica con un resultado científico.
@@ -25,7 +27,7 @@ SP1 construye la estructura compartida y las páginas principales. La Home ES es
 
 Las páginas Astro abren cada área y enlazan con contenidos detallados o experiencias funcionales. Starlight resuelve la lectura y consulta en profundidad; no es una segunda web ni una segunda fuente editorial.
 
-El diseño debe conservar el wordmark TGCV, IBM Plex Sans, la paleta aprobada, las convenciones de navegación y el orden de la Home. Los recorridos y controles deben funcionar mediante teclado y en pantallas de escritorio, tableta y móvil. No se mostrarán enlaces, formularios o demostraciones como funcionales cuando estén pendientes de implementación.
+El diseño debe conservar la identidad L1 de TGCV, IBM Plex Sans, la paleta aprobada, las convenciones de navegación y el orden de la Home. Los recorridos y controles deben funcionar mediante teclado y en pantallas de escritorio, tableta y móvil. No se mostrarán enlaces, formularios o demostraciones como funcionales cuando estén pendientes de implementación.
 
 La secuencia de SP1 comienza por la infraestructura compartida y Home ES/EN (PT1.1); después incorpora, página a página, Explora, Investiga, Aprende, Experimenta y Conecta. La aceptación de cada pareja lingüística precede a la siguiente. La revisión global del subproyecto corresponde a PT1.7.
 
@@ -280,7 +282,7 @@ El cierre de un paquete, la aceptación de un subproyecto, la aceptación de la 
 
 ### DEC-WEB-ID-002 · Identidad corporativa · 2026-12-12
 
-SP1 adopta [L1 refinado](../identity/TGCV-ID-002/v0.1/assets/monograma-color.svg) en sustitución del wordmark como referencia para la cabecera común y los iconos. Mantener la identidad única y los descriptores de [Home ES/EN](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md). Planificar PT1.1-COR-001 como corrección sujeta a autorización separada, sin alterar los 46 paquetes ni la aceptación del candidato PT1.1. Revalidar la compatibilidad antes del cierre de F1. Mantener abierta la revisión jurídica de IGCV y TGGV antes de registro o explotación comercial.
+SP1 adopta [L1 refinado](../identity/TGCV-ID-002/v0.1/assets/monograma-color.svg) en sustitución del wordmark como referencia para la cabecera común y los iconos. Mantener la identidad única y los descriptores de [Home ES/EN](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md). Gestionar PT1.1-COR-001 como N1 dentro de PT1.1, sin alterar los 46 paquetes ni la aceptación del candidato PT1.1. Revalidar la compatibilidad antes del cierre de F1. Mantener abierta la revisión jurídica de IGCV y TGGV antes de registro o explotación comercial.
 
 
 La preparación técnica ha superado su validación integrada. El [run 48833531571](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48833531571/attempts/1) confirmó la identidad del candidato y concluyó con 330 E2E y 51 pruebas de accesibilidad aprobadas, cero fallos y 42 exclusiones previstas en tres motores y tres tamaños de pantalla. Los informes originales y las nueve capturas fueron examinados. La [custodia privada de los originales](work-packages/PT0/PT0-TRANS-05-CUSTODY-RECEIPT.md) está acreditada mediante hashes y referencias Git verificadas.

@@ -1,5 +1,7 @@
 # TGCV — Plan de trabajo y paquetes
 
+Los ajustes N1 y las correcciones funcionales N2 pertenecen al WP autorizado. Se conserva la WBS de 46 paquetes. Las tareas independientes continúan ante un bloqueo parcial.
+
 ## 1. Cómo leer el plan
 
 El proyecto se organiza en seis fases y cuatro subproyectos. Cada paquete produce un resultado verificable, pero su numeración no equivale a una autorización de ejecución. La ficha aprobada fija objetivos, fuentes, límites y criterios de cierre.
@@ -41,7 +43,7 @@ Ambas actuaciones están aprobadas por Dirección y preceden a la aceptación fo
 
 ### DEC-WEB-ID-002 · Identidad corporativa · 2026-12-12
 
-**PT1.1-COR-001 · pendiente de autorización.** Partir del candidato aceptado en DEC-WEB-ACC-001 y sustituir el wordmark por [L1 refinado](../identity/TGCV-ID-002/v0.1/assets/monograma-color.svg) en la cabecera compartida, con el descriptor de [Home](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md). Limitar el alcance a identidad, cabecera, iconos y configuración Starlight pertinente. Retirar referencias al favicon de Astro y comprobar SVG preferente, ICO alternativo y Apple Touch PNG opaco de 180 px.
+**PT1.1-COR-001 · N1 autorizado por DEC-WEB-COR-SIMP-001.** Partir del candidato aceptado en DEC-WEB-ACC-001 y sustituir el wordmark por [L1 refinado](../identity/TGCV-ID-002/v0.1/assets/monograma-color.svg) en la cabecera compartida, con el descriptor de [Home](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md). Limitar el alcance a identidad, cabecera, iconos y configuración Starlight pertinente. Retirar referencias al favicon de Astro y comprobar SVG preferente, ICO alternativo y Apple Touch PNG opaco de 180 px.
 
 Para la futura recepción, aportar evidencia de rutas ES/EN, pestañas, escritorio y móvil, dispositivo Apple, ambos temas, contraste, teclado, foco, nombre accesible, ausencia de desbordamientos y regresiones. Revisar la pérdida de detalle a 16 px. La maqueta es solo referencia. Se conservan la ficha v0.3 y su huella. No se autoriza integración, publicación ni ejecución de Actions.
 

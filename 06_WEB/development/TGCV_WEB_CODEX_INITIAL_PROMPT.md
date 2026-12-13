@@ -1,5 +1,7 @@
 # TGCV — Prompt inicial de reconocimiento de la web
 
+Este diagnóstico histórico no se repite al retomar un WP autorizado. Consultar el estado remoto y aplicar [DEC-WEB-GOV-003](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md) para ejecutar las tareas pendientes según nivel y alcance.
+
 ## Finalidad
 
 Este encargo permite a Codex Cloud comprender el estado real de TGCV Web antes de iniciar su desarrollo concurrente. Su objetivo es establecer una visión contrastada de la arquitectura, los componentes reutilizables, las fuentes editoriales y científicas, las experiencias interactivas, la infraestructura de validación y las dependencias entre paquetes.
