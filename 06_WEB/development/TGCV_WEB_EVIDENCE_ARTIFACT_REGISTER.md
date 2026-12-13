@@ -61,3 +61,7 @@ Recepción del expediente privado con SHA-256 exterior y ocho huellas internas r
 ### PT1.1-COR-QA-INFRA-001 · 2026-12-13
 
 Preflight con STOP de publicación. Expediente privado recuperado por commit en repositorio aislado. Igualdad binaria de 22 archivos y verificación de 21 huellas. Bundle incremental y diff reconstruyen el mismo árbol local. Sin run hospedado nuevo. SHA-256 del fichero de sumas f8f1821a42f24a6933a5eaa31a8b761bc40632f1c98f2d13cbaeed25edaaddb3.
+
+### PT1.1-COR-QA-ISO-001 · 2026-12-13
+
+Aislamiento y lectura de la referencia auxiliar. Custodia privada recuperada por commit en repositorio independiente con 26 archivos idénticos y 25 huellas verificadas. SHA-256 del fichero de sumas afd4c06c0c8adc0a1f420d8fa51292e9e684a9e31a24844f214d8795eee8dc33. Sin artefactos de ejecución nuevos.
