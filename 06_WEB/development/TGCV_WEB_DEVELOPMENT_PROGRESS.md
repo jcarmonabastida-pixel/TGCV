@@ -233,3 +233,7 @@ DEC-WEB-COR-QA-EXEC-001 aprobada. El entorno de ejecución carece del commit ori
 ### PT1.1 · Identidad L1 · 2026-12-13
 
 DEC-WEB-COR-SIMP-001 resuelve el bloqueo anterior por sustitución. Sobre f8373034 se reaplicó la entrega original en 9ef2a28c y se ajustó el salto de fila al ancho útil para mantener juntos idioma y menú. [Candidato recuperado](https://github.com/jcarmonabastida-pixel/TGCV/commit/3d01e076c88f41bd04dba501c799f5c60f6f05ec) en web/pt1-1-cor-simp-001. Identidad, descriptores e iconos implementados. Pendiente revisión de Dirección. Continúan los trabajos independientes autorizados. La adopción administrativa de DEC-WEB-GOV-003 no suma avance funcional. Sin integración ni cierre.
+
+### PT1.1 · Preparado para decisión global · 2026-12-13
+
+Dirección aceptó y cerró L1 en 3d01e076. El [candidato de continuidad](https://github.com/jcarmonabastida-pixel/TGCV/commit/d82330cd8b396030c664c5fea8a5e271dba83463) parte directamente de esa base. Al salir con Tab se cierra Aprende/Learn y al abandonar la cabecera se recoge el menú compacto. Escape deja el foco en el contenido. Siguen vigentes WEB-01 y la revisión previa. Ambas Home comparten estructura y rutas alternas recíprocas. Los únicos destinos reales son / y /en/. Las acciones provisionales vuelven a la Home correspondiente. Páginas de sección, destinos legales, libro y Playground siguen fuera de alcance. Sin integración ni inicio de sucesores.
