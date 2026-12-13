@@ -195,3 +195,7 @@ PT1.1 aceptado; WEB-01 superada dentro del alcance evaluado. La ficha v0.3 y su 
 ### Seguimiento de cada paquete
 
 Aplicar [DEC-WEB-TRACK-007](work-packages/TRACK-002/DEC-WEB-TRACK-007.md) con el ID canónico y el alcance exacto de cada actuación. Vincular intentos, correcciones y revisiones al paquete de origen. Actualizar por separado aceptación, cierre, integración, bloqueo y siguiente actuación sin ampliar la WBS ni habilitar sucesores.
+
+
+### PT1.2 · DEC-WEB-PT1.2-001
+Autorizado N3; aplicar [Experience v2.0](../TGCV_WEB_EXPLORE_EXPERIENCE_v2.0.md) y [Copy v2.0](../TGCV_WEB_EXPLORE_COPY_v2.0.md). Sin nuevo Playground; implementación pendiente. WBS y criterios de aceptación sin cambios.

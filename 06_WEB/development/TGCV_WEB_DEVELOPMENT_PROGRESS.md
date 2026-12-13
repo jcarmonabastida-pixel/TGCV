@@ -276,3 +276,7 @@ Dirección autoriza commit local exacto, transferencia privada temporal y revisi
 ## DEC-WEB-EXEC-PT3.4-CORR-001 · 2026-12-13
 
 Dirección autoriza exclusivamente la primera fase documental de [PT3.4-CORR-001 v0.1](work-packages/EXEC-002/PT3.4-CORR-001.md), revisión 6797f7f3548a0b8ac02a4b63c2481115d1569f43 y SHA-256 6a93a7e9a87c5d7929ec0efd8a82368558e2a11dea8f0b7fc08ca714dc1723bd. Acuse e inicio L2-20261213-150050, intento 1 en Codex Cloud sobre 33d9ea7ddd4375772b833cac8999c9722f324cfb en web/pt3-4-corr-001-documental. Vigencia hasta retorno o STOP general. Solo documentación ya custodiada, cinco derivados locales aislados y seguimiento administrativo. Sin renovación de permisos, consultas de originales, solicitudes, transferencia, cambios científicos ni segunda fase. Estimación inicial 2–4 h de agente y 2–4 h humanas. F3 abierta y PT3.4 pendiente de aceptación.
+
+
+### PT1.2 · 2026-12-13
+DEC-WEB-PT1.2-001 aprobada; Home visualmente conforme en localhost. Experience y Copy v2.0 consolidados. Implementación pendiente por cuota temporal de Codex; no avance técnico ni cierre. Base d82330cd8b396030c664c5fea8a5e271dba83463. Siguiente: implementar ES/EN y retorno integrado N3.

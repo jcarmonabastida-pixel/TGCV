@@ -44,3 +44,7 @@ La autoridad de planificación reside en Plan Maestro, Work Packages y decisione
 Si dos fuentes discrepan, se identifica cuál gobierna el ámbito, se conserva el original, se registra el conflicto y se solicita decisión antes de alterar un contenido aprobado. La información científica, editorial, de diseño y de implementación tiene autoridades distintas.
 
 El [Source Inventory](TGCV_WEB_SOURCE_INVENTORY.md) recoge los activos localizados y la profundidad de su comprobación. Las referencias Git históricas de auditoría se conservan en el [Expediente histórico fijado](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development); no deben confundirse con un SHA vigente sin relectura.
+
+
+### Explora · 2026-12-13
+Para PT1.2, [Experience v2.0](../TGCV_WEB_EXPLORE_EXPERIENCE_v2.0.md) y [Copy v2.0](../TGCV_WEB_EXPLORE_COPY_v2.0.md) son las referencias de implementación editorial/visual bajo P02 §13 y DEC-WEB-PT1.2-001. Los manuscritos archivados conservan su valor histórico; no se altera autoridad científica.
