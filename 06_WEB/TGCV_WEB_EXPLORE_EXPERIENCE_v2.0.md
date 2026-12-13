@@ -24,3 +24,7 @@ Native SVG diagrams, localized labels, accessible names/descriptions, redundant 
 
 ## 4. Acceptance
 ES/EN conceptual and visual equivalence; Home links, return, language switch; keyboard/focus, contrast, readable diagrams, responsive desktop/mobile; build and proportionate tests under GOV-003 N3. Retain PT1.1 ordinary QA reservations. One recoverable candidate and integrated return, with localhost instructions. No integration, deployment or PT1.3 authorization. Final visual acceptance follows implementation.
+
+
+## DEC-WEB-HERO-001 · 2026-12-13
+The mountain landscape with existing road and graphic extension of its trajectory is the approved Hero motif, not a generic substitute. Produce a standalone asset faithful to the approved mockup; asset and final visual acceptance pending. Apply the shared Hero family criterion in Master Brief v5.27.

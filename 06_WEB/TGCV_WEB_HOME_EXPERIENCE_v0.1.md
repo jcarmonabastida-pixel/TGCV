@@ -1,8 +1,8 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.61<br>
-**Date:** 2026-12-12<br>
+**Version:** 3.62<br>
+**Date:** 2026-12-13<br>
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v8.6); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.5)  
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
@@ -869,3 +869,9 @@ DEC-SP1-BILINGUAL-001: preserve the consolidated Spanish Home and its approved d
 ### CD1.5 — Current reference reconciliation (2026-12-06)
 
 Current authority references: Master Brief v5.25, Information Architecture v8.6, Content Blueprint v9.5, Home Experience v3.60 and Home Copy v2.17. Earlier version references in historical decisions retain their original meaning; this metadata reconciliation changes no visitor-facing copy, design decision or implementation. The branch in the header identifies the intended integration branch; this revision is prepared in `web/f0-documentation-consolidation` pending authorized CD1.6 integration.
+
+
+## DEC-WEB-HERO-001 · 2026-12-13 — Imágenes representativas de Hero
+Dirección aprueba una imagen representativa de la idea central en cada Hero de las seis páginas principales (Home, Explora, Investiga, Aprende, Experimenta, Conecta), como familia visual coherente, evocadora y sobria. Una imagen principal por Hero; diagramas interiores solo cuando aporten comprensión, iconografía limitada y funcional, espacio en blanco y jerarquía tipográfica. No usar decoración redundante ni imágenes como evidencia científica. Composición responsive, recursos optimizados, procedencia/licencia verificadas, texto alternativo según función, contraste y legibilidad; no incrustar copy en la imagen. Las metáforas de las restantes páginas son orientativas, no activos aprobados. Explora conserva paisaje montañoso con camino y prolongación gráfica de la trayectoria; Home incorpora imagen sin alterar copy, CTA, identidad ni secuencia editorial. Selección y producción de activos pendientes; no implica integración, despliegue, reapertura de PT1.1 ni nuevo WP.
+
+Referencias vigentes para esta decisión: Master Brief v5.27, IA v8.7, Content Blueprint v9.6, Home Experience v3.62, Home Copy sin cambios y Explore Experience/Copy v2.0. Las referencias históricas conservan su sentido.

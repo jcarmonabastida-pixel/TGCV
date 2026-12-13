@@ -284,3 +284,7 @@ Dirección confirma la conformidad visual de Home ES/EN en localhost, incluida i
 
 
 **DEC-WEB-PT1.2-001 · Precisión editorial · 2026-12-13.** El enlace de texto «Experimenta cómo cambian las posibilidades de transformación →» se sitúa inmediatamente debajo del diagrama comparativo A/B, con equivalente EN y tratamiento Home. Su ubicación es parte del diseño aprobado; activar únicamente cuando el demostrador correspondiente esté disponible. No se añade Playground ni se amplía PT1.2.
+
+
+## DEC-WEB-HERO-001 · 2026-12-13 — Imágenes representativas de Hero
+Dirección aprueba una imagen representativa de la idea central en cada Hero de las seis páginas principales (Home, Explora, Investiga, Aprende, Experimenta, Conecta), como familia visual coherente, evocadora y sobria. Una imagen principal por Hero; diagramas interiores solo cuando aporten comprensión, iconografía limitada y funcional, espacio en blanco y jerarquía tipográfica. No usar decoración redundante ni imágenes como evidencia científica. Composición responsive, recursos optimizados, procedencia/licencia verificadas, texto alternativo según función, contraste y legibilidad; no incrustar copy en la imagen. Las metáforas de las restantes páginas son orientativas, no activos aprobados. Explora conserva paisaje montañoso con camino y prolongación gráfica de la trayectoria; Home incorpora imagen sin alterar copy, CTA, identidad ni secuencia editorial. Selección y producción de activos pendientes; no implica integración, despliegue, reapertura de PT1.1 ni nuevo WP.

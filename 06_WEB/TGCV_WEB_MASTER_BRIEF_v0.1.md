@@ -1,7 +1,7 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.26<br>
-**Fecha:** 2026-12-12<br>
+**Versión:** 5.27<br>
+**Fecha:** 2026-12-13<br>
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
 **Base de referencia:** GitHub `main`, estado consultado el 23-11-2026  
@@ -1928,3 +1928,9 @@ The approved development plan governs implementation sequencing: one Astro proje
 
 ### v5.25 — 2026-12-06
 - Records approved development decisions without rewriting historical sections or authorizing implementation.
+
+
+## DEC-WEB-HERO-001 · 2026-12-13 — Imágenes representativas de Hero
+Dirección aprueba una imagen representativa de la idea central en cada Hero de las seis páginas principales (Home, Explora, Investiga, Aprende, Experimenta, Conecta), como familia visual coherente, evocadora y sobria. Una imagen principal por Hero; diagramas interiores solo cuando aporten comprensión, iconografía limitada y funcional, espacio en blanco y jerarquía tipográfica. No usar decoración redundante ni imágenes como evidencia científica. Composición responsive, recursos optimizados, procedencia/licencia verificadas, texto alternativo según función, contraste y legibilidad; no incrustar copy en la imagen. Las metáforas de las restantes páginas son orientativas, no activos aprobados. Explora conserva paisaje montañoso con camino y prolongación gráfica de la trayectoria; Home incorpora imagen sin alterar copy, CTA, identidad ni secuencia editorial. Selección y producción de activos pendientes; no implica integración, despliegue, reapertura de PT1.1 ni nuevo WP.
+
+Referencias vigentes para esta decisión: Master Brief v5.27, IA v8.7, Content Blueprint v9.6, Home Experience v3.62, Home Copy sin cambios y Explore Experience/Copy v2.0. Las referencias históricas conservan su sentido.
