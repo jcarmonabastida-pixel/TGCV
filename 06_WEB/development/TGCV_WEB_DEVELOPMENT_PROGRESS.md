@@ -188,3 +188,7 @@ Arquitectura híbrida acotada seleccionada; precalculada como contingencia. Cand
 DEC-WEB-COR-QA-INFRA-001 registrada en 145b1abb6890fdecfab10e0dd01d276407c47b38 y seguimiento previo 3733732e35de8c3da0e7728a05fd50582a5923a6. Variante local dd0bc97d7f7d4e6764e68ca4aaf4c7ea63b7eca9 sobre d717c36831c7a203ec7cdc15c79bc23351f36e63. Validación estática favorable. En la base hay tres workflows C10-S activos con push sin filtro. Se acreditan ejecuciones [48855864450](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48855864450), [48855864418](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48855864418) y [48855864261](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/48855864261). El marcador de omisión sería la única barrera de push. No se publica la rama temporal. No se acredita capacidad remota de despacho ni saldo efectivo.
 
 Dirección debe resolver el aislamiento de los disparadores o autorizar una base alternativa revisada. Sin cambios científicos ni técnicos remotos, sin cierre ni integración. Ningún despacho. El complemento y sus límites aprobados se mantienen. Sin cambio formal de previsión.
+
+### PT1.1-COR-QA-ISO-001 · 2026-12-13 · Autorización de aislamiento
+
+DEC-WEB-COR-QA-ISO-001 autoriza preparar la coordinación aislada y su publicación condicionada a controles suficientes. La ejecución permanece bloqueada. Pendientes evaluación de ambas referencias, capacidad y decisión de Dirección. Despachos 0 de 1. PT1.1 y su corrección siguen abiertos en el alcance pendiente. Sin cambio formal de previsión.

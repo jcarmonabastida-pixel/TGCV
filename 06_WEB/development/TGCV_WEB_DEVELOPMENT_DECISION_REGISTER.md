@@ -202,3 +202,7 @@ Diferir Starlight ES hasta ruta real. Starlight EN solo 404. Separar reflow de z
 ### PT4.2-REV-001 — Decisión de Dirección
 
 Arquitectura híbrida acotada seleccionada; precalculada como contingencia. Candidato v1.0 aceptado como base de refinamiento. RF01–RF07, prototipo ES/EN, custodia, transferencia privada y revisión independiente autorizados. PT4.2 abierto; PT4.3 no autorizado. [Mandato](work-packages/EXEC-002/PT4.2-REV-001.md).
+
+### DEC-WEB-COR-QA-ISO-001 · 2026-12-13 · Autorizada
+
+Dirección acepta el STOP de INFRA-001 y autoriza seleccionar, preparar y verificar una base de coordinación aislada y reutilizable. Solo podrá publicarse la infraestructura auxiliar tras comprobar eventos, reglas, permisos y seguridad para ambas referencias. Preservar el workflow 445678261, la variante funcional dd0bc97d7f7d4e6764e68ca4aaf4c7ea63b7eca9, el candidato inmutable 522d3af1e8c9125b08ddc3c313da104468210265, el complemento 818d340cb02be8cf0c7e70a9131b0a72d3d2f1e3 y las limitaciones de cobertura de INFRA-001. Sin publicación del candidato, despacho, reintento, cambios en main o workflows científicos, ampliaciones administrativas, pagos, corrector, integración, despliegue ni cierre. Una ejecución requiere decisión posterior. SHA-256 del mandato 9a1b48f7a2d9a5c1280953b3f84191a063272b83f64535faad09d787c7d8c533.
