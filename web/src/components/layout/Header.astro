@@ -146,6 +146,7 @@ const t = site[lang];
 
 <style>
   .site-header {
+    container-type: inline-size;
     background: var(--color-background);
     padding-block: var(--space-2);
   }
@@ -349,7 +350,7 @@ const t = site[lang];
     }
   }
 
-  @media (max-width: 24rem) {
+  @container (max-width: 24rem) {
     .header__inner > :global(.header__identity) {
       flex-basis: 100%;
     }
