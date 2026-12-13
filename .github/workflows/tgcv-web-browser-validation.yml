@@ -1,0 +1,287 @@
+name: TGCV Web Browser Validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_branch:
+        description: Rama candidata autorizada
+        required: true
+        type: string
+      candidate_sha:
+        description: SHA completo autorizado
+        required: true
+        type: string
+      mode:
+        description: Modalidad autorizada
+        required: true
+        type: choice
+        options:
+          - full
+      coordinator_sha:
+        description: SHA completo de la variante aprobado por Dirección
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'jcarmonabastida-pixel/TGCV' &&
+      github.ref == 'refs/heads/qa/pt1-1-cor-comp-001' &&
+      github.run_attempt == '1' &&
+      github.sha == inputs.coordinator_sha &&
+      github.workflow_sha == github.sha &&
+      inputs.mode == 'full' &&
+      inputs.candidate_branch == 'web/pt1-1-cor-001' &&
+      inputs.candidate_sha == '522d3af1e8c9125b08ddc3c313da104468210265'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Validar entradas
+        env:
+          CANDIDATE_BRANCH: ${{ inputs.candidate_branch }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          git check-ref-format "refs/heads/$CANDIDATE_BRANCH"
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          case "$MODE" in
+            e2e|a11y|full) ;;
+            *) exit 1 ;;
+          esac
+
+      - name: Obtener rama candidata
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: refs/heads/${{ inputs.candidate_branch }}
+          persist-credentials: false
+
+      - name: Verificar SHA antes de ejecutar código del candidato
+        env:
+          CANDIDATE_BRANCH: ${{ inputs.candidate_branch }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          {
+            printf 'Rama candidata: `%s`\n\n' "$CANDIDATE_BRANCH"
+            printf 'SHA candidato: `%s`\n\n' "$CANDIDATE_SHA"
+            printf 'Modalidad: %s\n\n' "$MODE"
+            printf 'Referencia del workflow: `%s`\n\n' "$GITHUB_WORKFLOW_REF"
+            printf 'SHA del workflow: `%s`\n\n' "$GITHUB_WORKFLOW_SHA"
+            printf 'Ejecución: %s (intento %s)\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+
+      - name: Instalar dependencias del lockfile
+        working-directory: web
+        run: |
+          node --version
+          test "$(npm --version)" = 10.9.9
+          npm ci --engine-strict --strict-peer-deps --include=optional
+
+      - name: Instalar navegadores y dependencias oficiales de Playwright
+        working-directory: web
+        run: npm exec -- playwright install --with-deps --no-shell chromium firefox webkit
+
+      - name: Preparar sandbox de Chromium
+        id: sandbox
+        working-directory: web
+        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
+
+      - name: Ejecutar E2E
+        id: e2e
+        if: inputs.mode == 'e2e' || inputs.mode == 'full'
+        working-directory: web
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/e2e
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+        run: |
+          test -x "$TGCV_CHROMIUM_EXECUTABLE"
+          setpriv --no-new-privs npm run test:e2e -- --output=test-results/e2e
+
+      - name: Conservar informes E2E
+        if: ${{ !cancelled() && (steps.e2e.outcome == 'success' || steps.e2e.outcome == 'failure') }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: playwright-e2e-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            web/playwright-report/e2e/
+            web/test-results/e2e/
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Ejecutar accesibilidad
+        id: a11y
+        if: ${{ !cancelled() && steps.sandbox.outcome == 'success' && (inputs.mode == 'a11y' || inputs.mode == 'full') }}
+        working-directory: web
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/a11y
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+        run: |
+          test -x "$TGCV_CHROMIUM_EXECUTABLE"
+          setpriv --no-new-privs npm run test:a11y -- --output=test-results/a11y
+
+      - name: Retirar perfil y ejecutable temporales
+        if: ${{ always() && steps.sandbox.outputs.directory != '' }}
+        timeout-minutes: 2
+        env:
+          TGCV_CHROMIUM_DIRECTORY: ${{ steps.sandbox.outputs.directory }}
+        run: bash .github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
+
+      - name: Conservar informes de accesibilidad
+        if: ${{ !cancelled() && (steps.a11y.outcome == 'success' || steps.a11y.outcome == 'failure') }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: playwright-a11y-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            web/playwright-report/a11y/
+            web/test-results/a11y/
+          retention-days: 7
+          if-no-files-found: error
+
+  identity:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'jcarmonabastida-pixel/TGCV' &&
+      github.ref == 'refs/heads/qa/pt1-1-cor-comp-001' &&
+      github.run_attempt == '1' &&
+      github.sha == inputs.coordinator_sha &&
+      github.workflow_sha == github.sha &&
+      inputs.mode == 'full' &&
+      inputs.candidate_branch == 'web/pt1-1-cor-001' &&
+      inputs.candidate_sha == '522d3af1e8c9125b08ddc3c313da104468210265'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      L1_SHA: 522d3af1e8c9125b08ddc3c313da104468210265
+      L1_RUN_ID: ${{ github.run_id }}
+      PACKAGE_SHA: 818d340cb02be8cf0c7e70a9131b0a72d3d2f1e3
+      PACKAGE_DIR: 06_WEB/development/work-packages/EXEC-002/PT1.1-COR-QA-COMP-001
+      MANIFEST_SHA: 509729119d1bbeacd4aa3cdd0063049140428427b6a536d5536e7168140e77ec
+    steps:
+      - name: Validar referencia y registrar procedencia
+        env:
+          EXPECTED: ${{ inputs.coordinator_sha }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          set -eu
+          test "$GITHUB_SHA" = "$EXPECTED"
+          test "$WORKFLOW_SHA" = "$EXPECTED"
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          mkdir log
+          printf '%s\n' "$GITHUB_REPOSITORY" "$GITHUB_REF" "$GITHUB_SHA" "$L1_SHA" "$PACKAGE_SHA" "$MANIFEST_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_JOB" > log/source.txt
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          path: candidate
+          ref: refs/heads/web/pt1-1-cor-001
+          fetch-depth: 2
+          persist-credentials: false
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          path: documents
+          ref: ${{ env.PACKAGE_SHA }}
+          persist-credentials: false
+          sparse-checkout: ${{ env.PACKAGE_DIR }}
+
+      - name: Verificar entradas antes de usar código
+        run: |
+          set -eu
+          test "$(git -C candidate rev-parse HEAD)" = "$L1_SHA"
+          test "$(git -C candidate rev-parse HEAD^)" = f8373034baff83ec0c7c5e08d9e7a20a36ab940b
+          test "$(git -C candidate rev-parse 'HEAD^{tree}')" = 75e1191778dbb99468c06eae18aa4ee7ef29bbb9
+          test -z "$(git -C candidate status --porcelain)"
+          test "$(git -C documents rev-parse HEAD)" = "$PACKAGE_SHA"
+          mkdir package
+          git -C documents archive "$PACKAGE_SHA:$PACKAGE_DIR" | tar -x -C package
+          cd package
+          echo "$MANIFEST_SHA  SHA256SUMS" | sha256sum -c -
+          sha256sum --strict -c SHA256SUMS
+          cp SHA256SUMS ../log/package.sha256
+
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+
+      - name: Verificar herramientas y preparar la exportación
+        timeout-minutes: 6
+        run: |
+          test "$(node --version)" = v22.23.5
+          test "$(npm --version)" = 10.9.9
+          { node --version; npm --version; python3 --version; } > log/runtime.txt
+          bash package/prepare.sh "$GITHUB_WORKSPACE/candidate" | tee log/prepare.txt
+
+      - name: Instalar los tres motores
+        timeout-minutes: 8
+        working-directory: web
+        run: npm exec -- playwright install --with-deps --no-shell chromium firefox webkit
+
+      - name: Preparar sandbox original desde la exportación
+        id: sandbox
+        timeout-minutes: 4
+        working-directory: web
+        run: |
+          node ../package/sandbox-input.cjs "$GITHUB_WORKSPACE/candidate"
+          bash ../candidate/.github/scripts/tgcv-chromium-sandbox.sh prepare
+
+      - name: Ejecutar los escenarios de identidad una sola vez
+        timeout-minutes: 30
+        env:
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+        run: bash package/hosted.sh "$GITHUB_WORKSPACE/candidate" | tee log/identity.txt
+
+      - name: Retirar perfil y ejecutable temporales
+        if: ${{ always() && steps.sandbox.outputs.directory != '' }}
+        timeout-minutes: 2
+        env:
+          TGCV_CHROMIUM_DIRECTORY: ${{ steps.sandbox.outputs.directory }}
+        run: bash candidate/.github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
+
+      - name: Cotejar fuentes finales
+        if: always()
+        run: |
+          cd package
+          echo "$MANIFEST_SHA  SHA256SUMS" | sha256sum -c -
+          sha256sum --strict -c SHA256SUMS
+          python3 guard.py "$GITHUB_WORKSPACE/candidate" | tee ../log/final.txt
+
+      - name: Inventariar evidencias incluso ante fallo
+        if: always()
+        run: |
+          mkdir -p result log
+          test -z "$(find result log -type l -print -quit)"
+          find result log -type f ! -path '*/.*' -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum --strict -c SHA256SUMS --quiet
+
+      - name: Conservar evidencias L1 separadas
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: playwright-l1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            log/
+            result/
+            SHA256SUMS
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: false
