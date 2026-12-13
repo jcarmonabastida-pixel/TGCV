@@ -65,3 +65,8 @@ Preflight con STOP de publicación. Expediente privado recuperado por commit en 
 ### PT1.1-COR-QA-ISO-001 · 2026-12-13
 
 Aislamiento y lectura de la referencia auxiliar. Custodia privada recuperada por commit en repositorio independiente con 26 archivos idénticos y 25 huellas verificadas. SHA-256 del fichero de sumas afd4c06c0c8adc0a1f420d8fa51292e9e684a9e31a24844f214d8795eee8dc33. Sin artefactos de ejecución nuevos.
+
+
+### DEC-WEB-PT4.2-001 · 2026-12-13
+
+Expediente privado PT4.2-REV-001 v1.1: ocho huellas recalculadas coincidentes, revisión documental, estática y visual favorable. Pruebas de navegador reportadas, no reproducidas independientemente. [Acta](work-packages/EXEC-002/DEC-WEB-PT4.2-001.md).

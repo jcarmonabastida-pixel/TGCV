@@ -86,3 +86,8 @@ QA-002: 477 casos ejecutados PASS, 54 exclusiones previstas, 51 auditorías axe 
 ### Verificación del registro administrativo
 
 Para completar el registro conforme a [DEC-WEB-TRACK-007](work-packages/TRACK-002/DEC-WEB-TRACK-007.md) deben coincidir la decisión, el progreso, el corte remoto y el visor en los campos publicados. Si no procede un cambio de datos, documentar el motivo. Si la verificación falla, registrar la incidencia y la recuperación pendiente. La decisión formal de Dirección mantiene su validez.
+
+
+### DEC-WEB-PT4.2-001 · 2026-12-13
+
+PT4.3 deberá satisfacer A1–A13 del expediente aceptado, usar IBM Plex Sans y conservar claridad pedagógica; no se acredita cumplimiento de producción por aceptación de diseño. [Acta](work-packages/EXEC-002/DEC-WEB-PT4.2-001.md).

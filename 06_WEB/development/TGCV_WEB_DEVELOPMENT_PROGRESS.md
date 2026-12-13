@@ -198,3 +198,8 @@ DEC-WEB-COR-QA-ISO-001 autoriza preparar la coordinación aislada y su publicaci
 [Raíz auxiliar publicada](https://github.com/jcarmonabastida-pixel/TGCV/commit/7a611e9ec53687a945bd97a16696c28859fdaa08) en qa/pt1-1-cor-comp-001. Solo contiene el blob 667347c22c1cc225ca34311d601bd18e2c35039d, idéntico al de la variante custodiada. Lectura por SHA, rama e ID 445678261 coincidente. Sin disparadores automáticos en la raíz y sin runs observados. Publicación exclusiva de la auxiliar bajo el protocolo de continuidad antes de recibir respuesta administrativa pendiente. La rama candidata sigue sin publicarse. El modelo local verifica el acceso por SHA y el aislamiento de eventos para los diez cambios actuales. Revalidar antes de una eventual publicación.
 
 STOP para publicar el candidato y ejecutar. Dirección deja pendientes integración externa, cuotas, almacenamiento y concurrencia. Exigir confirmación y decisión posterior. Se conserva la revisión histórica. PT1.1 y PT1.1-COR-001 abiertos en el alcance pendiente. Despachos 0 de 1. Sin cambios en main o previsión formal.
+
+
+### DEC-WEB-PT4.2-001 · 2026-12-13
+
+PT4.2 aceptado y cerrado documentalmente por Dirección. PT4.3 pendiente de autorización; pruebas de producción pendientes. Seguimiento TRACK-007 separado. [Acta](work-packages/EXEC-002/DEC-WEB-PT4.2-001.md).
