@@ -47,6 +47,10 @@ La PoC mostró que Playwright no pudo navegar en el ejecutor Cloud con los contr
 
 ## 3. Autorizaciones y límites
 
+### DEC-WEB-PT3.3-001 · 2026-12-13
+
+PT3.3 v0.1 integrado y cerrado con reservas por [DEC-WEB-PT3.3-001](work-packages/EXEC-002/DEC-WEB-PT3.3-001.md). La aceptación cubre la plantilla y ejemplos ES/EN y el contrato conceptual [ST/EV v0.1](work-packages/PT3/pt3.3-contrato-st-ev.md). F3 sigue abierta. [PT3.4 v0.1](work-packages/EXEC-002/PT3.4.md) pendiente de autorización. No se autorizan sucesores ni publicación.
+
 ### PT3.3-REV-001 · 2026-12-13 · L2
 
 Dirección autoriza una única entrega temporal privada del candidato original ab199c7a35e37319d5619b14138e02212fdc0cea sobre 463bb9ee6f16a0b8013bc621f216e0d40e9652d5 para revisión independiente. El ZIP reúne los tres derivados, diff, admisión, pruebas y manifiesto interno. Se autoriza el manifiesto externo y la recuperación por commit. Sin reconstrucción, originales restringidos, integración, publicación, Actions, TinyFish, corrector, gasto ni sucesores. Dirección conserva la revisión y aceptación.
@@ -177,7 +181,7 @@ Dirección autoriza y acepta PT4.1-AUDIT-001 y PT4.1-REV-001, resuelve B1–B4, 
 
 ### DEC-WEB-PT3.2-001 · 2026-12-13
 
-PT3.2 queda integrado y cerrado con reservas documentales según [DEC-WEB-PT3.2-001](work-packages/EXEC-002/DEC-WEB-PT3.2-001.md). Se preservan EV-01, las cinco composiciones B614/B668 y las reservas RS02 y RS04. [PT3.3](work-packages/EXEC-002/PT3.3.md) pendiente de revisión y autorización. PT3.4 conserva la verificación material. Sin cambio de previsión formal.
+PT3.2 queda integrado y cerrado con reservas documentales según [DEC-WEB-PT3.2-001](work-packages/EXEC-002/DEC-WEB-PT3.2-001.md). Se preservan EV-01, las cinco composiciones B614/B668 y las reservas RS02 y RS04. La [ficha de PT3.3](work-packages/EXEC-002/PT3.3.md) era propuesta al cierre de PT3.2. PT3.4 conserva la verificación material. Sin cambio de previsión formal.
 
 ### DEC-WEB-COR-QA-COMP-001 · 2026-12-13 · Propuesta con preparación autorizada
 

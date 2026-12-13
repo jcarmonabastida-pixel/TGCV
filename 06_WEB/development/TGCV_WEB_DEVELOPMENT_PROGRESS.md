@@ -2,6 +2,10 @@
 
 ## 1. Situación actual
 
+### DEC-WEB-PT3.3-001 · 2026-12-13
+
+PT3.3 v0.1 integrado y cerrado con reservas por [DEC-WEB-PT3.3-001](work-packages/EXEC-002/DEC-WEB-PT3.3-001.md). La aceptación cubre la plantilla y ejemplos ES/EN y el contrato conceptual [ST/EV v0.1](work-packages/PT3/pt3.3-contrato-st-ev.md). F3 sigue abierta. [PT3.4 v0.1](work-packages/EXEC-002/PT3.4.md) pendiente de autorización. Persiste el HTTP 403 del visor público. La reproducción local no valida el despliegue. Mantener pendiente el contraste de la revisión publicada, histórico y descarga desde una red con acceso a Pages.
+
 ### PT3.3-REV-001 · 2026-12-13 · L2
 
 Autorizada la entrega temporal única de PT3.3 v0.1, sesión L2-20261213-004719, intento 1. Padre y cuatro huellas cotejados con el original. Mantener el estado pendiente de aceptación y separar la comprobación de transporte del juicio independiente RS01–RS05.
@@ -157,7 +161,7 @@ Dirección acepta PT4.1 y PG-01, cierre condicionado a persistencia verificada. 
 
 ### DEC-WEB-PT3.2-001 · 2026-12-13
 
-PT3.2 queda integrado y cerrado con reservas documentales según [DEC-WEB-PT3.2-001](work-packages/EXEC-002/DEC-WEB-PT3.2-001.md). Se preservan EV-01, las cinco composiciones B614/B668 y las reservas RS02 y RS04. [PT3.3](work-packages/EXEC-002/PT3.3.md) pendiente de revisión y autorización. PT3.4 conserva la verificación material. Sin cambio de previsión formal.
+PT3.2 queda integrado y cerrado con reservas documentales según [DEC-WEB-PT3.2-001](work-packages/EXEC-002/DEC-WEB-PT3.2-001.md). Se preservan EV-01, las cinco composiciones B614/B668 y las reservas RS02 y RS04. La [ficha de PT3.3](work-packages/EXEC-002/PT3.3.md) era propuesta al cierre de PT3.2. PT3.4 conserva la verificación material. Sin cambio de previsión formal.
 
 ### PT1.1-COR-QA-COMP-001 · 2026-12-13 · Preparación documentada
 

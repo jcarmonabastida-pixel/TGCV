@@ -10,7 +10,7 @@ El inventario distingue activos existentes, especificaciones y capacidades por d
 |---|---|---|
 | SP1 | Home Astro, componentes, tokens y cinco maestros web | Home EN y páginas restantes |
 | SP2 | Parte I del libro ES/EN, glosario, figuras, PoC Starlight | Sincronización editorial reproducible |
-| SP3 | Matriz vigente, expedientes científicos y resultados | Integridad, disponibilidad y permisos de cada artefacto |
+| SP3 | Matriz vigente, expedientes científicos y resultados | Aplicar [ST/EV v0.1](work-packages/PT3/pt3.3-contrato-st-ev.md) para distinguir referencia y original, comprobar integridad, disponibilidad y permisos por operación. Reservas en [DEC-WEB-PT3.3-001](work-packages/EXEC-002/DEC-WEB-PT3.3-001.md). |
 | SP4 | Experimento de referencia, TGCV Full Chain, fuentes VALUE y tres especificaciones Learning | Diseño y código de experiencias, pruebas de equivalencia |
 
 ## 2. Plataforma web

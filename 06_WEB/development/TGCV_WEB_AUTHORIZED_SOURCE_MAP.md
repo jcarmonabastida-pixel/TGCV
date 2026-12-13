@@ -25,7 +25,7 @@ Para la matriz científica se sigue en `main` el puntero `00_GOVERNANCE/EVIDENCE
 
 **SP2.** El libro conserva su propia autoridad editorial. Su base de integración inicial es la Parte I completa, capítulos 1–6 ES/EN, acompañada por el glosario y los recursos aprobados. La PoC Starlight sirve para auditar herramientas, no para delimitar el libro. La sincronización no escribe en la rama editorial.
 
-**SP3.** La matriz vigente identifica afirmaciones; expedientes, resultados y artefactos permiten comprobarlas. La localización de un archivo no acredita su integridad, permiso de publicación ni interpretación científica.
+**SP3.** La matriz vigente identifica afirmaciones; expedientes, resultados y artefactos permiten comprobarlas. La localización de un archivo no acredita su integridad, permiso de publicación ni interpretación científica. [ST/EV v0.1](work-packages/PT3/pt3.3-contrato-st-ev.md) separa cita, localización, verificación y permiso por operación. La matriz conserva la autoridad científica y las reservas de [DEC-WEB-PT3.3-001](work-packages/EXEC-002/DEC-WEB-PT3.3-001.md) siguen vigentes.
 
 **SP4.** El Playground se apoya en el experimento sintético de referencia; el demostrador requiere auditar Full Chain y las fuentes metodológicas VALUE. Value Explorer no tiene código ya implementado. Los exploradores del libro se basan en la [especificación editorial](https://github.com/jcarmonabastida-pixel/TGCV/blob/f6d7638d675eed11900fb6b4a56f28d9c254bcda/05_ASSETS/TRANSFORMATIONAL_VALUE/learning-resources/interactive/TV_INTERACTIVE_RESOURCES_SPECIFICATION.md), cuya revisión autorizada se fija por paquete.
 
