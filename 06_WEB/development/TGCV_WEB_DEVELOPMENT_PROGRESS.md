@@ -2,6 +2,10 @@
 
 ## 1. Situación actual
 
+### PT3.3-REV-001 · 2026-12-13 · L2
+
+Autorizada la entrega temporal única de PT3.3 v0.1, sesión L2-20261213-004719, intento 1. Padre y cuatro huellas cotejados con el original. Mantener el estado pendiente de aceptación y separar la comprobación de transporte del juicio independiente RS01–RS05.
+
 ### DEC-WEB-EXEC-PT3.3-001 · L2 · F3 · intento 1 · 2026-12-13
 
 Acuse L2-20261213-004719 · Codex Cloud. Recibida PT3.3 v0.1 para este intento según el registro de decisiones. Estimación inicial del agente 10–20 min y revisión humana estimada 30–60 min, sin gasto previsto. Base fija 463bb9ee, ascendencia LB0 e integraciones comprobadas, checkout limpio, siete huellas y alias v1.51 conformes. Concurrencia PT1.1 y PT4.2 sin solapamiento técnico. Autorizado y en ejecución documental. Pendientes revisión científica, conformidad de interfaz y decisión.

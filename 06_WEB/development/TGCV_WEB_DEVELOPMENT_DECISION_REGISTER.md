@@ -47,6 +47,10 @@ La PoC mostró que Playwright no pudo navegar en el ejecutor Cloud con los contr
 
 ## 3. Autorizaciones y límites
 
+### PT3.3-REV-001 · 2026-12-13 · L2
+
+Dirección autoriza una única entrega temporal privada del candidato original ab199c7a35e37319d5619b14138e02212fdc0cea sobre 463bb9ee6f16a0b8013bc621f216e0d40e9652d5 para revisión independiente. El ZIP reúne los tres derivados, diff, admisión, pruebas y manifiesto interno. Se autoriza el manifiesto externo y la recuperación por commit. Sin reconstrucción, originales restringidos, integración, publicación, Actions, TinyFish, corrector, gasto ni sucesores. Dirección conserva la revisión y aceptación.
+
 ### DEC-WEB-EXEC-PT3.3-001 · L2 · F3 · intento 1 · 2026-12-13
 
 Dirección autoriza la [ficha PT3.3 v0.1](work-packages/EXEC-002/PT3.3.md) SHA-256 6c1bb493921a869c6cdd0b4d27adfb122b3a4b716dafe7a6d983f78a2e22db71 sobre 463bb9ee6f16a0b8013bc621f216e0d40e9652d5. Solo plantilla, contrato ST/EV e informe locales en web/pt3-3-plantilla-evidencia. Reservas intactas. Solo persistencia administrativa y TRACK-007 en remoto. Sin transferencia, integración, publicación, originales, código, Actions, TinyFish, corrector, gasto ni sucesores.
