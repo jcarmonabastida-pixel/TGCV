@@ -267,3 +267,8 @@ La recepción independiente confirmó las 11 sumas internas, las 703 referencias
 ### DEC-WEB-EXEC-PT4.3-001
 
 Dirección autoriza desarrollo autónomo, pruebas Cloud y montaje candidato condicionado de PT4.3. A1–A13 obligatorios; QA hospedada efectiva, integración definitiva y publicación pendientes de decisión. [Acta](work-packages/EXEC-002/DEC-WEB-EXEC-PT4.3-001.md).
+
+
+### DEC-WEB-PT4.3-CAND-001 · 2026-12-13
+
+Dirección autoriza commit local exacto, transferencia privada temporal y revisión independiente del candidato PT4.3. Sin push de implementación ni despacho QA; PT4.3 abierto. [Acta](work-packages/EXEC-002/DEC-WEB-PT4.3-CAND-001.md).
