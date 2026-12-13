@@ -90,3 +90,23 @@ for (const lang of ['es', 'en']) {
     await expect(page).toHaveURL(path);
   });
 }
+
+for (const path of ['/', '/en/']) {
+  test(`Home ${path} — salir del menú con Tab conserva el foco`, async ({ page }) => {
+    await page.goto(path);
+    const toggle = page.locator('.header__toggle');
+    if (await toggle.isVisible()) await toggle.press('Enter');
+    const summary = page.locator('.header__dropdown summary');
+    await summary.press('Enter');
+    await expect(page.locator('.header__submenu')).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.header__languages a')).toBeFocused();
+    await expect(page.locator('.header__submenu')).toBeHidden();
+    await page.keyboard.press('Tab');
+    const action = page.locator('.hero__actions a').first();
+    await expect(action).toBeFocused();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await page.keyboard.press('Escape');
+    await expect(action).toBeFocused();
+  });
+}

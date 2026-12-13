@@ -123,6 +123,17 @@ const t = site[lang];
     setMenu(toggle.getAttribute('aria-expanded') !== 'true');
   });
 
+  document.addEventListener('focusin', ({ target }) => {
+    if (!(target instanceof Node)) return;
+    if (dropdown?.open && !dropdown.contains(target)) dropdown.open = false;
+    if (
+      toggle?.getAttribute('aria-expanded') === 'true' &&
+      !toggle.closest('header')?.contains(target)
+    ) {
+      setMenu(false);
+    }
+  });
+
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
 
