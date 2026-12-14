@@ -1,12 +1,22 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 8.8  
+**Version:** 8.9<br>
 **Date:** 2026-12-14  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v5.25  
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v5.29<br>
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
+
+## Home vigente · v8.9 · DEC-WEB-HOME-REF-001 · 2026-12-14
+
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
+
+El titular abre directamente la propuesta, con río y dos CTA. La ilustración acompaña tres párrafos sobre el potencial. Las introducciones de conceptos y de participación enlazan las cuatro perspectivas y las cinco invitaciones equivalentes. El Playground distingue acceso, realización y valor antes de presentar los cinco ámbitos exploratorios. Introducción y cierre de ámbitos aprovechan el ancho de la cuadrícula. Se conservan identidad, rutas, navegación y pie.
+
+Para Home prevalecen [Home Copy 2.18](TGCV_WEB_HOME_COPY_v0.1.md) y Home Experience 3.64. Son históricas todas las menciones anteriores a la pregunta inicial, rótulos y textos sustituidos, omisión de introducciones, maqueta, códigos visibles, estados y anchos incompatibles. Las demás decisiones siguen vigentes.
+
+Los nuevos rótulos son secciones internas en / y /en/. Se mantiene #playground y el destino de cada invitación.
 
 ---
 

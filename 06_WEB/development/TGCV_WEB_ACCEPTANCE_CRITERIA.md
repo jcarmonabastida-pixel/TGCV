@@ -1,5 +1,9 @@
 # TGCV — Criterios de aceptación de la web
 
+## DEC-WEB-HOME-REF-001 · 2026-12-14
+
+Contrastar los siete bloques con Home Copy 2.18 y Experience 3.64 en ambos idiomas y anchos. Verificar neutralidad, cero y desconocido, reversión, teclado, foco, tres modalidades, interpretación libre, esquema informativo y ausencia de códigos. Exigir nueve perfiles, seis contrastes y 45 magnitudes con intervalos, controles de integridad, abstención y recuperación. Conservar A8, A9, A10 y A13 y aceptación humana de PT4.3 abiertos.
+
 Ajustar las pruebas al riesgo y reutilizar evidencias equivalentes. En PT1.1, L1 quedó aceptado en 3d01e076. En el siguiente hito ordinario ejecutar la regresión histórica y complementaria sobre el candidato vigente, separar exclusiones y contrastar con QA-002. Revisar L1 en ambas Home, escritorio y móvil, Starlight EN claro y oscuro, geometría, descriptor, teclado, nombre accesible e iconos. Mantener como pendientes los controles omitidos e incluir la regresión integral en el próximo hito ordinario. La validación focalizada no concede aceptación.
 
 ## 1. Principio de aceptación

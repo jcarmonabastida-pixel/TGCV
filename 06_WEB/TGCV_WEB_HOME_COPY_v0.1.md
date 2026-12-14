@@ -1,10 +1,10 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.17  
-**Date:** 2026-12-06  
+**Version:** 2.18<br>
+**Date:** 2026-12-14<br>
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
-**Historical predecessor:** Home Copy v2.14 (Git history); current editorial authority: Home Experience v3.60 and its latest approved decisions.  
+**Historical predecessor:** Home Copy v2.14 (Git history); current editorial authority: Home Experience v3.64 and its latest approved decisions.<br>
 **Supersedes:** v2.4 as the active Home copy. Earlier versions remain in Git history.  
 **Branch:** strategy/tgcv-web-master
 
@@ -20,37 +20,23 @@ The Home page should be clear, engaging and easy to scan. Detailed explanations,
 
 ## 2.1 Hero
 
-**Identidad**
-
-TGCV — Transformaciones Generativas y Construcción de Valor
-
-**Pregunta**
-
-¿Qué tendría que cambiar para que un sistema pudiera hacer algo que hoy no puede hacer?
-
-**Titular**
-
 # Abre nuevas posibilidades. Construye valor.
 
-**Texto de apoyo**
+TGCV es un programa de investigación aplicada e innovación que explora cómo ampliar las posibilidades de transformación de los sistemas y cómo estas pueden contribuir a construir valor.
 
-TGCV es un programa de investigación aplicada e innovación que explora cómo ampliar lo que un sistema puede hacer y cómo esas nuevas posibilidades pueden contribuir a construir valor.
+**CTA** Explorar el programa · Ver el demostrador
 
-**Tagline**
+## 2.2 El potencial de los sistemas
 
-*Comprender cómo cambian las posibilidades de los sistemas y qué valor pueden abrir.*
+Lo que un sistema puede hacer hoy no determina todo lo que podría llegar a hacer.
 
-**Acción principal:** Explora.
+Al transformar sus condiciones, capacidades y relaciones, pueden abrirse posibilidades que antes estaban fuera de su alcance.
 
-## 2.2 ¿Por qué TGCV?
-
-Los sistemas pueden llegar a realizar transformaciones que hoy están fuera de su alcance.
-
-TGCV estudia cómo se amplía el conjunto de transformaciones accesibles a un sistema y qué nuevas oportunidades surgen de ello.
-
-Su propósito es llevar esas nuevas opciones a la práctica y explorar cómo pueden contribuir a construir valor.
+TGCV explora cómo identificar esas posibilidades, hacerlas realizables y aprovecharlas para construir valor.
 
 ## 2.3 Cuatro conceptos que se complementan
+
+Comprender el potencial de los sistemas, ampliar sus posibilidades de transformación y orientarlas hacia la construcción de valor requiere integrar diferentes perspectivas y capacidades.
 
 **Pensamiento sistémico**
 
@@ -70,13 +56,13 @@ Un marco práctico para explorar oportunidades, comparar alternativas y orientar
 
 **Conoce los fundamentos en Aprende.**
 
-## 2.4 ¿Qué nuevas posibilidades pueden abrirse?
+## 2.4 De las posibilidades al valor.
 
-Una experiencia guiada basada en un experimento sintético para observar cómo cambia el conjunto de transformaciones accesibles cuando se modifica una condición del sistema.
+Experimenta cómo un cambio en las condiciones de un sistema puede abrir nuevas posibilidades de transformación y descubre por qué no todas conducen necesariamente a construir valor.
 
-## 2.5 Ámbitos para descubrir oportunidades
+## 2.5 De la exploración a la práctica
 
-TGCV abre preguntas sobre cómo ampliar las posibilidades de transformación de los sistemas en distintos ámbitos:
+Las nuevas posibilidades de transformación pueden abrir oportunidades para construir valor en diferentes ámbitos de actividad.
 
 **Transformación organizativa**
 
@@ -99,6 +85,8 @@ Nuevas capacidades mediante la evolución, integración y conexión de tecnolog�
 Nuevas opciones estratégicas al evaluar qué cambios pueden hacerse posibles y qué recursos requieren.
 
 ## 2.6 Descubre TGCV
+
+Hay diferentes maneras de acercarte a TGCV, profundizar en sus ideas, experimentar con sus propuestas y contribuir a su desarrollo.
 
 **Explora**
 
@@ -138,37 +126,23 @@ Un programa de investigación aplicada e innovación que explora cómo ampliar l
 
 ## 3.1 Hero
 
-**Identity**
-
-TGCV — Generative Transformations and Value Construction
-
-**Opening question**
-
-What would need to change for a system to do something it cannot do today?
-
-**Headline**
-
 # Unlock new possibilities. Build value.
 
-**Supporting copy**
+TGCV is a programme of applied research and innovation exploring how to expand the transformation possibilities of systems and how these can contribute to building value.
 
-TGCV is a programme of applied research and innovation exploring how to expand what a system can do, and how those new possibilities may contribute to value construction.
+**CTA** Explore the programme · View the demo
 
-**Tagline**
+## 3.2 The potential of systems
 
-*Understanding how systems' possibilities change—and what value they may open.*
+What a system can do today does not determine everything it could eventually do.
 
-**Primary action:** Explore.
+Transforming its conditions, capabilities and relationships can open up possibilities that were previously beyond its reach.
 
-## 3.2 Why TGCV?
-
-Systems can come to carry out transformations that were previously beyond their reach.
-
-TGCV studies how the set of transformations accessible to a system can be expanded, and what new opportunities this creates.
-
-Its purpose is to put these new options into practice and explore how they can contribute to value construction.
+TGCV explores how to identify these possibilities, make them achievable and harness them to build value.
 
 ## 3.3 Four complementary concepts
+
+Understanding the potential of systems, expanding their transformation possibilities and directing them towards value construction requires integrating different perspectives and capabilities.
 
 **Systems Thinking**
 
@@ -188,13 +162,13 @@ A practical framework for exploring opportunities, comparing alternatives and gu
 
 **Explore the foundations in Learn.**
 
-## 3.4 What new possibilities can emerge?
+## 3.4 From possibilities to value.
 
-A guided experience based on a synthetic experiment, showing how the set of accessible transformations changes when a system condition is modified.
+Experience how a change in a system's conditions can open up new transformation possibilities and discover why not all of them necessarily contribute to building value.
 
-## 3.5 Areas for discovering opportunities
+## 3.5 From exploration to practice
 
-TGCV opens up questions about how to expand the transformation possibilities of systems across different fields:
+New transformation possibilities can open up opportunities to build value across different fields of activity.
 
 **Organisational transformation**
 
@@ -217,6 +191,8 @@ New capabilities through the evolution, integration and connection of technologi
 New strategic options that emerge when assessing which changes could be made possible and what resources they would require.
 
 ## 3.6 Discover TGCV
+
+There are different ways to engage with TGCV, explore its ideas in greater depth, experiment with its proposals and contribute to its development.
 
 **Explore**
 
@@ -252,6 +228,12 @@ A programme of applied research and innovation exploring how expanding the trans
 
 ---
 
+## 2.18 · DEC-WEB-HOME-REF-001 · 2026-12-14
+
+El [anexo bilingüe](content/Home-Playground-2.18.json) es parte de Home Copy. Cada clave se usa en el mismo contexto ES/EN. En la guía, pulsar una situación aplica el permiso y repetirla recupera pending y choose. En casos, profile precede a la primera selección. En libre, combinar prompt, absent, valid o unknown con none, reach, selection, execution, deployment o error, más limit y la abstención de cobertura. El esquema usa acceso, condición o barrera, pasos sin confirmar y signo solo con evidencia.
+
+Para los literales conservados rige la [base fija](https://github.com/jcarmonabastida-pixel/TGCV/tree/6f214b56bc3c4f9b5a8c2be81d53a0082d1269a0/web/src). En components/playground, Playground.astro aporta la explicación estática y view.ts las modalidades, controles, estados de verificación, message, names, parameters, stages, reasons, description, plot, table y límites. Sustituir los códigos por names, contrastes por nombre menos nombre, la notación del permiso por method, el nombre de la medida por effect y la referencia técnica por source. Retirar el titular interrogativo, aplicar/deshacer separado y las instrucciones de etapas pulsables. Conservar los intervalos y su alcance. Para identidad, alternativas, metadatos, navegación, enlaces y pie se mantienen lib/home-content.ts, lib/site-navigation.ts y components/layout de esa base donde no haya sustitución expresa.
+
 ## 4. Editorial and publication notes — not visitor-facing copy
 
 1. The Spanish Home uses Spanish concept labels only. The English Home uses the corresponding English labels.
@@ -264,6 +246,8 @@ A programme of applied research and innovation exploring how expanding the trans
 8. Keep approved proper names unchanged, including TGCV Full Chain Demo, TGCV Cross Domain Demo, TGCV Playground, Value Explorer, ValueLabsOS Preview, ValueLabOS and EV–Grid.
 9. Preserve the approved five navigation labels in each language.
 10. Legal and licensing destinations appear in the footer as planned site destinations. Activate them only when their content and legal basis are ready.
+
+## Historial editorial · decisiones anteriores sustituidas por 2.18
 
 **Review status:** v2.15 removes the introductory sentence from the four-concept section in both languages, so the section moves directly from its heading to the four concept groupings. All four descriptions, labels and CTA remain unchanged. It also retains the v2.14 reconciliation of the bilingual Home copy with the approved Home Experience: both invitation sections are headed **Descubre TGCV / Discover TGCV**, and the footer contains only the four approved areas, with no separate Contacto / Contact item. Contact remains an action within Conecta / Connect. The Spanish and English Home remain working copy and are not approved for publication.
 

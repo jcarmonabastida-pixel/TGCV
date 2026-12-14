@@ -1,5 +1,9 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## DEC-WEB-HOME-REF-001 · 2026-12-14
+
+Dirección aprueba el refinamiento integral de Home ES/EN y su ejecución sobre 6f214b56 en web/home-visual-001. Home Copy 2.18 y anexo, Home Experience 3.64, Blueprint 9.8, Brief 5.29 e IA 8.9 gobiernan la intervención. El titular abre directamente la propuesta, con río y dos CTA. La ilustración acompaña tres párrafos sobre el potencial. Las introducciones de conceptos y de participación enlazan las cuatro perspectivas y las cinco invitaciones equivalentes. El Playground distingue acceso, realización y valor antes de presentar los cinco ámbitos exploratorios. Introducción y cierre de ámbitos aprovechan el ancho de la cuadrícula. Se conservan identidad, rutas, navegación y pie.
+
 ## 1. Cómo se utiliza
 
 Este registro resume las decisiones que gobiernan actualmente la web. No sustituye sus fuentes originales ni reproduce todas las deliberaciones. El detalle de las autorizaciones técnicas y su evolución permanece en el [expediente histórico](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development). Una aprobación anterior no autoriza repetir hoy una ejecución o ampliar su alcance.

@@ -1,11 +1,21 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.28<br>
+**Versión:** 5.29<br>
 **Fecha:** 2026-12-14<br>
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
 **Base de referencia:** GitHub `main`, estado consultado el 23-11-2026  
 **Propósito:** documento maestro de orientación conceptual, científica, tecnológica y de ecosistema para diseñar la futura web de TGCV y su entorno de investigación y aplicación.
+
+## Home vigente · v5.29 · DEC-WEB-HOME-REF-001 · 2026-12-14
+
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
+
+El titular abre directamente la propuesta, con río y dos CTA. La ilustración acompaña tres párrafos sobre el potencial. Las introducciones de conceptos y de participación enlazan las cuatro perspectivas y las cinco invitaciones equivalentes. El Playground distingue acceso, realización y valor antes de presentar los cinco ámbitos exploratorios. Introducción y cierre de ámbitos aprovechan el ancho de la cuadrícula. Se conservan identidad, rutas, navegación y pie.
+
+Para Home prevalecen [Home Copy 2.18](TGCV_WEB_HOME_COPY_v0.1.md) y Home Experience 3.64. Son históricas todas las menciones anteriores a la pregunta inicial, rótulos y textos sustituidos, omisión de introducciones, maqueta, códigos visibles, estados y anchos incompatibles. Las demás decisiones siguen vigentes.
+
+La Home presenta la investigación aplicada y conduce desde la transformación posible a la valoración de sus consecuencias. La exploración libre es divulgativa y no amplía la evidencia.
 
 > Este documento consolida hallazgos y orientaciones estratégicas. No sustituye la gobernanza científica, no modifica TGCV Core, RMA, Evidence→Claim Matrix ni los estados de evidencia, y no convierte hipótesis de aplicación en resultados demostrados.
 

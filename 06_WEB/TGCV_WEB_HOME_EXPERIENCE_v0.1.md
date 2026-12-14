@@ -1,12 +1,28 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.63<br>
+**Version:** 3.64<br>
 **Date:** 2026-12-14<br>
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v8.6); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.5)  
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v8.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.8)<br>
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
+
+## Home vigente · v3.64 · DEC-WEB-HOME-REF-001 · 2026-12-14
+
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
+
+El titular abre directamente la propuesta, con río y dos CTA. La ilustración acompaña tres párrafos sobre el potencial. Las introducciones de conceptos y de participación enlazan las cuatro perspectivas y las cinco invitaciones equivalentes. El Playground distingue acceso, realización y valor antes de presentar los cinco ámbitos exploratorios. Introducción y cierre de ámbitos aprovechan el ancho de la cuadrícula. Se conservan identidad, rutas, navegación y pie.
+
+Para Home prevalecen [Home Copy 2.18](TGCV_WEB_HOME_COPY_v0.1.md) y Home Experience 3.64. Son históricas todas las menciones anteriores a la pregunta inicial, rótulos y textos sustituidos, omisión de introducciones, maqueta, códigos visibles, estados y anchos incompatibles. Las demás decisiones siguen vigentes.
+
+Cada acción debe tener una consecuencia visible, cada mensaje una función narrativa y cada elemento interactivo un propósito inequívoco. Centrar verticalmente la composición del Hero con aire proporcional. Mantener el orden de lectura al apilar bloques en móvil, sin recortes ni desplazamiento lateral.
+
+01. Antes permanece en cero. Después espera la intervención, sin selección implícita al cambiar de modalidad. Guía con tres situaciones desmarcadas, pulsar de nuevo deshace. Casos conserva una selección explícita compatible. Libre inicia sin permiso elegido. Reiniciar borra borrador, comparación y detalles, devuelve el foco a la primera situación. Mantener foco y anunciar cambios al operar por teclado.
+
+02. Solo un perfil verificado permite estimación, intervalo y comparación. En libre explicar permiso y barrera de forma conjunta incluso sin acceso determinado. Nunca extrapolar. Conservar recuperación y abstención por integridad, atribución, cobertura o medición.
+
+03. Lista de seis etapas con explicación visible, sin botones. Distinguir acceso, barrera hipotética, condición del perfil y medición. No inferir ejecuciones a partir del efecto. Datos internos y modelo permanecen trazables en el catálogo.
 
 ---
 
@@ -94,6 +110,8 @@ Explain the distinction between their natures and roles. Do not frame Transforma
 TGCV is the research programme. Research communicates its questions, models, methods, experiments, evidence and limitations. Experiment presents bounded demonstrators, synthetic work and exploratory application contexts. These are related activity areas, not separate institutional departments or promises of staffed laboratories.
 
 Do not imply a formal institute, company, research centre, consortium, external board, team, partners or affiliations unless independently established and authorised for publication.
+
+## Antecedentes de diseño · aplicar solo en lo compatible con 3.64
 
 ## 4. Narrative architecture and page sequence
 
