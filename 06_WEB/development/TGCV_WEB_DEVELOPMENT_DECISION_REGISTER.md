@@ -329,3 +329,7 @@ Dirección acepta el preflight y [autoriza resolver bloqueos y preparar la integ
 ### DEC-WEB-PT4.3-INTEG-001 · Protección acreditada · 2026-12-14 UTC
 
 Dirección acredita el ruleset 29440002. [Comprobación efectiva en los dos nombres antes de publicar](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md#protección-efectiva-acreditada--14-de-diciembre-de-2026-utc). Protección resuelta. Siguen pendientes los controles administrativos residuales. Sin reserva ni ejecución. Se mantiene la autorización agrupada.
+
+## DEC-WEB-PT3.4-Q1Q2-001 · 2026-12-14
+
+Dirección [autoriza siete consultas de procedencia](work-packages/EXEC-002/DEC-WEB-PT3.4-Q1Q2-001.md) de alcance exclusivamente documental interno. S063–S065 y S040–S043 requieren admisión individual previa. Sin verificación material, Q3, C4 ni segunda fase. PT3.4 pendiente de aceptación y F3 abierta.
