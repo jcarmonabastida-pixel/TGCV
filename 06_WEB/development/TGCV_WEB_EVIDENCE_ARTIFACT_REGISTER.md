@@ -1,5 +1,9 @@
 # TGCV — Registro de evidencias y artefactos
 
+## PT1.3 · Investiga y Footer transversal
+
+El candidato incluye capturas completas ES/EN, huellas, inventario, controles de navegación, comparación con Home 159b177f y comprobaciones del contenido exterior al Footer. [Expediente del candidato](work-packages/PT1.3/README.md#footer-transversal).
+
 ## 1. Función
 
 Este registro permite localizar y contrastar las evidencias que respaldan afirmaciones científicas, aceptación de software o capacidades de infraestructura. Ninguna de esas categorías sustituye a otra. Un PASS de un fixture no valida el producto ni una conclusión científica.

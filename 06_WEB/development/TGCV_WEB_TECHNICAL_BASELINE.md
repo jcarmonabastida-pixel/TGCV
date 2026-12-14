@@ -1,5 +1,19 @@
 # TGCV — Línea base técnica y visual
 
+## Footer transversal
+
+Por mandato complementario de PT1.3, el pie de Home en 159b177f es la referencia común de todas las páginas ES/EN. Como el Header, se mantiene en un solo componente. Footer.astro delimita las variables de Container dentro del propio pie. Ninguna página redefine sus medidas. Se preservan L1, descriptor, contenido, orden y destinos de la referencia.
+
+| Propiedad | Estándar común |
+|---|---|
+| Contenedor | Máximo 77.5rem, márgenes laterales de 2.5rem y de 22px hasta 850px inclusive. Sin segundo límite de 64rem |
+| Ritmo y texto | Relleno superior de 48px e inferior de 24px, IBM Plex Sans, base de 15px e interlineado 1.6. Títulos de 1rem a 500, descripción de 0.875rem hasta 43ch, listas y línea legal de 0.875rem |
+| Más de 64rem | Cuatro columnas de 2.1fr 1fr 1fr 1.35fr, separación de 36px |
+| Más de 40rem y hasta 64rem | Dos columnas iguales, separación de 3rem |
+| Hasta 40rem | Una columna, separación de 1.5rem. Margen sobre la línea legal de 2rem frente a 3rem en tamaños mayores |
+
+Comparar geometría relativa, contenido y capturas con fuentes cargadas para el mismo idioma y ventana. El [expediente de PT1.3](work-packages/PT1.3/README.md#footer-transversal) registra la verificación. Este estándar sustituye medidas anteriores incompatibles y no modifica AJ-01 a AJ-05.
+
 ## 1. Plataforma
 
 La web es un proyecto Astro con Starlight integrado. Los componentes, los estilos y las rutas ES/EN pertenecen a la misma aplicación. El diseño parte de la Home implementada y de los maestros aprobados; no se incorpora una segunda plantilla completa.

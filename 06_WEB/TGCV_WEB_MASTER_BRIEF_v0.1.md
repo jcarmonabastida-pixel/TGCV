@@ -1319,6 +1319,8 @@ Learning is not a course platform, academy, community portal or ValueLabOS featu
 
 ## 27. Website implementation architecture — one Astro project, shared design system (2026-12-03)
 
+**Estándar transversal vigente · complemento PT1.3.** El Footer tiene la misma autoridad transversal que el Header. La referencia de todas las páginas es el pie de Home ES/EN en 159b177f. Anchura, proporciones, tipografía y ritmo pertenecen al componente común. Prevalece sobre las medidas históricas de este apartado. Véase la [línea base del Footer](development/TGCV_WEB_TECHNICAL_BASELINE.md#footer-transversal).
+
 ### 27.1 Architectural decision
 
 The intended TGCV website is **one Astro project**, not two separate websites, repositories or independently maintained front ends. Within this single project, the site uses one shared TGCV design system and two integrated presentation families:

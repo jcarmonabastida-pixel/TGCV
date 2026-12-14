@@ -903,6 +903,8 @@ Recheck current versions, exact filenames, internal consistency, terminology and
 
 ## 19. Global footer — Legal & Licensing content specification (2026-11-26)
 
+**Estándar transversal vigente · complemento PT1.3.** El pie conserva los textos ES/EN de Home en 159b177f. La fuente de contenido es compartida y la composición se resuelve en Footer.astro, sin variantes por página. Prevalece sobre las medidas históricas de este apartado. Véase la [línea base del Footer](development/TGCV_WEB_TECHNICAL_BASELINE.md#footer-transversal).
+
 **Purpose:** provide persistent access to site-use policies, research-content licensing and software/third-party notices without implying that one licence covers the whole TGCV ecosystem.
 
 ### 19.1 Footer groups and destinations

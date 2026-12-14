@@ -1,5 +1,9 @@
 # TGCV — Estado y continuidad del desarrollo
 
+## PT1.3 · Investiga y Footer transversal
+
+Investiga ES/EN y el Footer común están en revisión independiente. Quedan pendientes los destinos Starlight, revisión humana y cobertura de Chromium y Firefox. Se mantienen A8, A9, A10 y A13. [Expediente del candidato](work-packages/PT1.3/README.md#footer-transversal).
+
 ## 1. Situación actual
 
 **F1 · DEC-WEB-DESIGN-002 · candidato para revisión.** Rama `web/design-002` sobre PT1.2 `deacad3f44da93c361fee6663e0d7db1f929940e`. El [estándar transversal](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md) enlaza el original recuperado y verificado. Home ES/EN incorpora la presentación v3 sin cambiar Explora ni la condición de desarrollo de la maqueta del Playground. PT1.1 permanece cerrado y PT1.3 no se ha iniciado.

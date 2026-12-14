@@ -1,5 +1,9 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## PT1.3 · Investiga y Footer transversal
+
+Dirección amplía DEC-WEB-EXEC-PT1.3-001 v0.2 para consolidar el Footer de Home 159b177f como estándar único de todas las páginas, sin reabrir AJ-01 a AJ-05. [Expediente del candidato](work-packages/PT1.3/README.md#footer-transversal).
+
 ## 1. Cómo se utiliza
 
 Este registro resume las decisiones que gobiernan actualmente la web. No sustituye sus fuentes originales ni reproduce todas las deliberaciones. El detalle de las autorizaciones técnicas y su evolución permanece en el [expediente histórico](https://github.com/jcarmonabastida-pixel/TGCV/tree/7f95a7258652a67a48e35283284f59938e04cdfd/06_WEB/development). Una aprobación anterior no autoriza repetir hoy una ejecución o ampliar su alcance.

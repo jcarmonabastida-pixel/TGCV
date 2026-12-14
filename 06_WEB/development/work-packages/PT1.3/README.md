@@ -1,16 +1,17 @@
 # PT1.3 · Investiga / Investigate
 
-Candidato local N3 para revisión independiente. DEC-WEB-EXEC-PT1.3-001 v0.2. PT1.3 continúa abierto. Sin integración, push, Actions, publicación ni cambio de main. A8, A9, A10 y A13 siguen abiertas. AJ-01 a AJ-05 conservan su aceptación en la referencia protegida.
+Candidato N3 para revisión independiente. DEC-WEB-EXEC-PT1.3-001 v0.2. PT1.3 continúa abierto. Sin integración, Actions, despliegue ni cambio de main. A8, A9, A10 y A13 siguen abiertas. AJ-01 a AJ-05 conservan su aceptación en la referencia protegida.
 
 ## Identidad y fuentes
 
 | Referencia | Commit | Árbol |
 |---|---|---|
 | web/design-ref-001 | 159b177f9438c742e297cf45b60be25d7cc4191a | 2e55c26bb8cfd3ea685823aa401b0edf76a25138 |
-| web/pt1-3-investiga · código y pruebas | 56541e1febe90e69b81c8db949a4464ab82ca24c | 3d032e659a4c1bd9c1cc0ddab3aca1b913af5518 |
+| web/pt1-3-investiga · Investiga antes del complemento | 56541e1febe90e69b81c8db949a4464ab82ca24c | 3d032e659a4c1bd9c1cc0ddab3aca1b913af5518 |
+| Código y pruebas con Footer transversal | d404545c1e438dfd4f200132e614c7171b31b68a | ad62a69f479f3d16407de22f1bf44438a904564c |
 | Documentación de consulta | bc965d2d462ad026c670209ee95b032746bf9675 | 3556af0f9c4941b6b2af8aa43018601f929429e9 |
 
-El commit siguiente añade solo el expediente. [Inventario técnico](inventario.tsv). Para el inventario total y la identidad de entrega ejecutar desde la raíz de la rama:
+El commit posterior a d404545c consolida los documentos y el expediente. [Inventario técnico](inventario.tsv). Para el inventario total y la identidad de entrega ejecutar desde la raíz de la rama:
 
 ```sh
 git show -s --format='%H %T %P'
@@ -52,7 +53,7 @@ SiteLayout conserva L1, IBM Plex Sans, tokens, cabecera, selector y pie. Icon.as
 | P2 · Composición | Idioma documentado, títulos balanceados, prosa natural sin cortes manuales ni guionado automático |
 | P3 · Ancho útil | Contenedor común y reserva lateral. Última fila centrada, proporción 2 a 1 y ancho del documento comprobados en [medidas](medidas.txt) |
 | P4 · Lectura | Prosa de desarrollo izquierda, contraste con axe, foco de ancla y ampliación de raíz al 200 %. Pendientes zoom nativo, lector de pantalla y comprensión humana |
-| P5 · Preservación | [Comparación de píxeles](regresion.txt) en 12 pares. Home idéntica. Explora cambia el subrayado de Investiga, 78 píxeles ES y 94 EN. Alturas conservadas |
+| P5 · Preservación | [Comparación de píxeles previa al complemento](regresion.txt) en 12 pares. Home idéntica. Explora cambia el subrayado de Investiga, 78 píxeles ES y 94 EN. Alturas conservadas |
 
 Las medidas indican ruta, ancho CSS, porcentaje de fuente raíz, exceso horizontal, doble desviación del centro de la última fila en píxeles redondeados, ancho de imagen menos dos alturas y disposición. Cada idioma incluye 17 anchos de 320 a 1440 y dos tamaños de texto. En la comparación se usó ImageMagick compare -metric AE sobre capturas completas con movimiento reducido, base 4334 y candidato 4333. La única habilitación en Home es el destino de la invitación existente más el enlace compartido de cabecera. Explora activa también la invitación del cierre.
 
@@ -69,15 +70,33 @@ Con Node 24.22.3 y npm 11.19.1, desde web, ejecutar en orden. Para navegador se 
 npm ci --no-audit --no-fund
 npm run validate
 npx playwright install chromium firefox webkit
-npx playwright test 'investigate|explore|home-bilingual|keyboard|navigation'
+npx playwright test 'investigate|explore|home-bilingual|keyboard|navigation|footer'
 npm run preview -- --port 4321
 ```
 
 Comprobar /investiga/ y /en/investigate/ desde /, /en/, /explora/ y /en/explore/. Recorrer con Tab, activar con Enter, cambiar de idioma y volver mediante L1. En revisión independiente, pedir al lector que identifique qué transformación se pierde, cuáles se ganan y qué paso se revisa tras evaluar una hipótesis.
 
-## Resultado local y límites
+## Resultado local previo al complemento y límites
 
 - PASS · npm ci con caché escribible tras fallar la caché predeterminada. Validación final con 0 errores, avisos o indicaciones de tipado, ESLint y formato conformes, 20 pruebas unitarias superadas y siete páginas generadas. Persisten los avisos de directorio Starlight ausente y sitemap sin site.
 - WebKit 27.2 · Ejecución auxiliar local de Playwright sobre dist estático, con bibliotecas Debian locales y tres trabajadores. [Registro por caso](webkit.txt). 109 superadas inicialmente, nueve exclusiones previstas del menú compacto en escritorio y dos fallos. F35 conservaba el recuento anterior de escritorio. Se actualizó de 20 a 21 por Investiga y pasó al repetir. F09 en tableta recibió un listado de directorio mientras se regeneraba dist y pasó con la compilación estable. Los 111 casos aplicables tienen un resultado favorable contando las repeticiones. No se repitió la suite completa en una única ejecución posterior.
 - Las seis comprobaciones axe de Investiga no detectaron infracciones en las reglas WCAG seleccionadas. La lectura de los diagramas se verificó contra sus leyendas, la secuencia y el boceto. Pendientes revisión editorial bilingüe y contraste con lectores. No equivale a certificación de accesibilidad.
 - BLOCKED · Chromium 159 no encontró sandbox utilizable. Firefox 159 falló al crear páginas con errores EROFS de uid_map y cierre del proceso. Se detuvo el intento tras 20 fallos de infraestructura, un caso interrumpido y 99 sin ejecutar. No se desactivaron protecciones. Falta la validación en estos dos motores en un host compatible. Sin ejecución de GitHub Actions.
+
+## Footer transversal
+
+El complemento de Dirección adopta el pie de Home de 159b177f como estándar del sitio. [Línea base](../../TGCV_WEB_TECHNICAL_BASELINE.md#footer-transversal). Se trasladan a Footer.astro los estilos de home.css y las medidas que el pie heredaba del contenedor de Home. Los tokens del pie son locales. No se toca el Header, el cuerpo de las páginas, L1 ni los textos en esta corrección. No se reabren AJ-01 a AJ-05. Las adiciones a los maestros se limitan al estándar y a la trazabilidad del paquete sobre la base fijada, sin importar la rama documental.
+
+[Comparación de 14 anchos](footer/anchos.txt) desde 320 hasta 1440 px, incluidos 639–641, 849–851 y 1023–1025. Las tres columnas son Home, Explora e Investiga frente a la Home original en cada idioma. Los 84 contrastes de texto, coordenadas relativas, tamaños, tipografía, colores, rellenos, separaciones y márgenes coinciden.
+
+[Geometría en página](footer/geometria.txt) y [capturas](footer/). El sufijo 0 identifica Home de referencia, 1 Home actual, 2 Explora y 3 Investiga. Las seis pruebas de recorte directo iniciales fallaron por el distinto origen vertical fraccionario del pie. Se comprobó primero la geometría dentro de cada página intacta y después se aisló el pie en la prueba ocultando cabecera y cuerpo para situarlo en y=0. Los cuatro PNG de cada combinación de idioma y tamaño tienen SHA-256 idéntico. Las seis capturas completas de Investiga en este expediente corresponden a d404545c.
+
+[Control exterior](footer/exterior.txt) compara el RGB desde el origen de la página hasta la última fila completa anterior al pie, entre 990c3b9b y d404545c. La segunda columna indica la altura comparada. Las 18 comparaciones son idénticas.
+
+Validación final con npm run validate favorable, 20 pruebas unitarias y siete páginas generadas. [WebKit final](footer/webkit.txt) cubre el pie, las rutas y el responsive de Investiga y las verificaciones axe ES/EN de las tres páginas. Se mantiene la limitación de Chromium y Firefox. Para reproducir esta selección tras compilar, ejecutar desde web:
+
+```sh
+npx playwright test 'footer|a11y/(investigate|explore|home-bilingual)|e2e/investigate' --project='webkit-*'
+```
+
+La entrega se limita a web/pt1-3-investiga. Los cambios contienen código, textos, activos aprobados y evidencias visuales de las páginas, sin datos de usuarios, secretos ni expedientes científicos privados. Las consultas de webhooks devolvieron 403. Se aplicó la revisión de disparadores y permisos del protocolo de continuidad. La aceptación independiente sigue pendiente.

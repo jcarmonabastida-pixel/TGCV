@@ -899,6 +899,8 @@ The page is an orientation layer, not a substitute for Research's scientific acc
 
 ## 26. Global footer — Legal & Licensing (2026-11-26)
 
+**Estándar transversal vigente · complemento PT1.3.** Cada página utiliza el mismo Footer que Home en 159b177f. A igualdad de idioma y ventana deben coincidir L1, descriptor, contenidos, orden de lectura, columnas y espaciado. Prevalece sobre las medidas históricas de este apartado. Véase la [línea base del Footer](development/TGCV_WEB_TECHNICAL_BASELINE.md#footer-transversal).
+
 **Decision:** use a site-wide footer with four distinct areas: TGCV identity; **Descubre TGCV / Discover TGCV**; **Legal**; and **Investigación abierta y software / Open Research & Software**. The footer complements, but does not replace, the primary navigation. It must distinguish programme identity and navigation links from site-use policies and licences governing individual research and software materials.
 
 ### 26.1 Footer information groups

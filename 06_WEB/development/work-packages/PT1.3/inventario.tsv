@@ -1,12 +1,15 @@
 A	web/public/images/hero-investiga.webp
 A	web/src/components/ResearchDiagram.astro
+M	web/src/components/layout/Footer.astro
 M	web/src/components/layout/Header.astro
 A	web/src/lib/investigate-content.ts
 M	web/src/lib/site-navigation.ts
 A	web/src/pages/en/investigate/index.astro
 M	web/src/pages/explora/index.astro
 A	web/src/pages/investiga/index.astro
+M	web/src/styles/home.css
 A	web/tests/a11y/investigate.spec.ts
+A	web/tests/e2e/footer.spec.ts
 M	web/tests/e2e/home-bilingual.spec.ts
 A	web/tests/e2e/investigate.spec.ts
 M	web/tests/e2e/keyboard.spec.ts
