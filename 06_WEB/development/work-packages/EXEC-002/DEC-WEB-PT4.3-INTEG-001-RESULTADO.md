@@ -106,3 +106,16 @@ Para revisar, obtener esa rama en un directorio de trabajo nuevo, cotejar el SHA
 ## Primer acuse de custodia · 14 de diciembre de 2026 UTC
 
 Custodia parcial verificada en destino privado por clonación independiente de la revisión 30f86217d83976ab81337107761264e8b4478110. Cuatro JSON de GitHub Actions y log textual del conector de 340 219 bytes, SHA-256 a8fc01d77e039e95d21e1cd30361972598f6c240f8bb11be2d1e4b7bc58116f8. Cotejo binario y manifiesto conformes. Las redirecciones de descarga del ZIP de artefacto y los logs originales se denegaron desde Cloud. Pendiente completar originales y recuperarlos por commit exacto. No relanzar Actions.
+
+## Cierre de la incidencia de custodia · 14 de diciembre de 2026 UTC
+
+Custodia permanente completada. Complemento e23b1ac686fc25cb53d0ab9b45d03966f1844ed9 en TGCV-Evidence, rama custody/pt4-3-qa-001, sin sobrescribir el primer depósito. Run 49250268445, intento 1, job 151518289905, artefacto 16733752089. Descarga del conector de GitHub con comprobación previa del host autorizado. Recuperación por clon independiente y verificación del commit remoto exacto.
+
+| Original | Bytes | SHA-256 |
+|---|---:|---|
+| ZIP externo | 73100956 | 9bd1bde582820c2ea4399b8e9e31eece4a4e90807f0c49cb2f82b9cca000aadb |
+| payload.zip | 73100820 | 5c26962f978322714c22871f569fa1fe5e6a54df1107054308b5890ee0316b31 |
+| logs.zip | 56528 | 2d05c7bc0b0f47697c63f619ed7db4a6e69dfac4ce2710aeeb0d4dc9e39e50d1 |
+| Registro del job | 340219 | a8fc01d77e039e95d21e1cd30361972598f6c240f8bb11be2d1e4b7bc58116f8 |
+
+Recomposición binaria ordenada de 50331648 y 22769308 bytes. Huellas parciales, tamaños, comparación byte a byte, CRC, rutas seguras y 208/208 archivos internos conformes. El log de job extraído del ZIP oficial coincide con el primer depósito. Sin nueva QA ni cambios en la integración. Solo se cierra la incidencia de custodia. PT4.3 sigue pendiente de aceptación, con A8, A9, A10 y A13 abiertas.

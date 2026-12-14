@@ -379,3 +379,7 @@ La admisión documental del 14 de diciembre de 2026 concluye con siete STOP indi
 ### PT4.3 · Custodia parcial · 2026-12-14 UTC
 
 [Primer acuse privado verificado](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md). Cuatro JSON y registro textual del job. Pendientes originales ZIP. Home permanece integrada en rama aislada.
+
+### PT4.3-QA-001 · Custodia permanente · 2026-12-14 UTC
+
+Dirección autorizó acceso temporal limitado para recuperar los originales. [Cierre de incidencia de custodia](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md) tras recuperación remota, recomposición exacta y verificación de 208 archivos. PT4.3 sigue abierto con reservas A8, A9, A10 y A13.

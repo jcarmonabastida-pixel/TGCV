@@ -355,3 +355,7 @@ Home: Hero #F7F7F4; ¿Por qué TGCV? #EEF4F3; Cuatro conceptos #FFFFFF; ¿Qué n
 **Invariancia editorial y funcional:** conservar literalmente textos, títulos, traducciones, imágenes aprobadas, orden de secciones, CTA y destinos, funcionalidades y arquitectura. Mantener texto y espacio previsto para Playground, sin anticipar integración experimental. El HTML es referencia visual, no sustituto de Astro ni de los recursos corporativos originales.
 
 **Estado:** decisión estratégica aprobada y vigente desde 2026-12-14. Referencia de Explora: candidato `deacad3f44da93c361fee6663e0d7db1f929940e`. Custodia íntegra del HTML en TGCV-Evidence, manifiesto SHA-256, recuperación remota, implementación integrada Home ES/EN, capturas, pruebas proporcionadas e invariancia y seguimiento corresponden al mandato Codex ya autorizado. No se declaran realizados por este registro. Sin nuevo WP, reapertura PT1.1, integración protegida, publicación, despliegue ni inicio PT1.3. Aplicar GOV-003 y preservar reservas QA vigentes.
+
+### PT4.3-QA-001 · Custodia permanente · 2026-12-14 UTC
+
+Dirección autorizó acceso temporal limitado para recuperar los originales. [Cierre de incidencia de custodia](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md) tras recuperación remota, recomposición exacta y verificación de 208 archivos. PT4.3 sigue abierto con reservas A8, A9, A10 y A13.
