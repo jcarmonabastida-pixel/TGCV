@@ -1,11 +1,15 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.32<br>
+**Versión:** 5.33<br>
 **Fecha:** 2026-12-14<br>
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
 **Base de referencia:** GitHub `main`, estado consultado el 23-11-2026  
 **Propósito:** documento maestro de orientación conceptual, científica, tecnológica y de ecosistema para diseñar la futura web de TGCV y su entorno de investigación y aplicación.
+
+## DEC-WEB-DESIGN-REF-001 · 2026-12-14
+
+Los títulos de sección, leídos consecutivamente, deben construir un hilo narrativo coherente con el propósito de cada página. No se exige uniformidad gramatical. Este criterio rige también las páginas futuras. Dirección confirma los títulos de Home. Las variantes de [Home](TGCV_WEB_HOME_EXPERIENCE_v0.1.md) y [Explora](TGCV_WEB_EXPLORE_EXPERIENCE_v2.0.md) complementan P1–P5.
 
 ## DEC-WEB-TYPOGRAPHY-001
 

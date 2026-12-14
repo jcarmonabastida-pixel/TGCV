@@ -1,5 +1,9 @@
 # TGCV — Mapa de fuentes autorizadas
 
+## DEC-WEB-DESIGN-REF-001 · 2026-12-14
+
+Base visual accae751. Para AJ-01 a AJ-04 prevalecen las experiencias [Home 3.69](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md) y [Explora 2.4](../TGCV_WEB_EXPLORE_EXPERIENCE_v2.0.md). Para AJ-05 rige exclusivamente el encabezado de integración de [Explora Copy 2.1](../TGCV_WEB_EXPLORE_COPY_v2.0.md). Los originales de diseño v2.9 conservan su valor histórico.
+
 ## DEC-WEB-TYPOGRAPHY-001
 
 Para composición gobierna la línea base técnica. Las especificaciones de experiencia concretan las variantes. Copy conserva autoridad sobre los textos y 64f932df fija la referencia visual previa. [P1–P5](TGCV_WEB_TECHNICAL_BASELINE.md#dec-web-typography-001).

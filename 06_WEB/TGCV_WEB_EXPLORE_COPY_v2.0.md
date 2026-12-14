@@ -1,6 +1,6 @@
 # TGCV — Explore Copy
 **Identifier:** TGCV-WEB-EXPLORE-COPY-001  
-**Version:** 2.0 · 2026-12-13  
+**Version:** 2.1 · 2026-12-14<br>
 **Status:** Approved Spanish mockup wording; English adaptation and minimal scientific clarifications consolidated for implementation. Publication pending.
 
 ## ES
@@ -49,7 +49,7 @@ Las posibilidades no dependen únicamente de las capacidades individuales, sino 
 
 *Diagrama:* Elementos y capacidades · Relaciones y dependencias · Condiciones y restricciones · Posibilidades de transformación. Las posibilidades pueden abrirse, cerrarse o reorganizarse.
 
-## Comprender, transformar y orientar el cambio
+## Una perspectiva integrada permite orientar la transformación
 **Pensamiento sistémico** — Comprender el sistema.  
 **Ingeniería de sistemas** — Diseñar e intervenir.  
 **Inteligencia transformacional** — Razonar sobre cómo cambian sus posibilidades.  
@@ -107,7 +107,7 @@ Possibilities depend not only on individual capabilities, but also on how elemen
 
 *Diagram:* Elements and capabilities · Relationships and dependencies · Conditions and constraints · Transformation possibilities. Possibilities may open, close or be reorganised.
 
-## Understanding, transforming and guiding change
+## An integrated perspective enables us to guide transformation
 **Systems Thinking** — Understand the system.  
 **Systems Engineering** — Design and intervene.  
 **Transformational Intelligence** — Reason about how its possibilities change.  

@@ -1,7 +1,11 @@
 # TGCV — Explore Experience
 **Identifier:** TGCV-WEB-EXPLORE-001  
-**Version:** 2.3 · 2026-12-14  
+**Version:** 2.4 · 2026-12-14<br>
 **Status:** Dirección-approved editorial and visual direction for PT1.2; implementation and publication not accepted.
+
+## DEC-WEB-DESIGN-REF-001 · 2026-12-14
+
+AJ-04. Through 40rem, inset the rounded closing panel by the same 22px as the mobile page gutter. Keep centred content and three destinations. AJ-05. The integration heading follows [ES](TGCV_WEB_EXPLORE_COPY_v2.0.md#una-perspectiva-integrada-permite-orientar-la-transformación) and [EN](TGCV_WEB_EXPLORE_COPY_v2.0.md#an-integrated-perspective-enables-us-to-guide-transformation) in Copy 2.1. This heading supersedes the original v2.9 artwork. The remaining bilingual page follows accae751.
 
 ## DEC-WEB-TYPOGRAPHY-001
 
@@ -12,7 +16,7 @@ The accepted v2.9 design takes precedence over the historical mockup. Reserve th
 The [approved v2.9 composition](design/explora-v2.9/TGCV-Explora-Experience-v2.9.md) and bilingual implementation at 4e69ed5e supersede the earlier mockup below. Keep the stacked, centred hero at 768px and below. Apply the [shared grid](development/TGCV_WEB_TECHNICAL_BASELINE.md) to the concept group and footer. Preserve diagram-specific reflow and reading order.
 
 ## 1. Purpose and authority
-Explora extends Home through discovery of a new perspective: not only transforming systems, but changing the transformations within their reach. Audience: interested visitors and systems practitioners. Keep Home-like length, density, typography and shared layout. This specification and [Copy v2.0](TGCV_WEB_EXPLORE_COPY_v2.0.md) govern the page under Content Blueprint P02 §13 and DEC-WEB-PT1.2-001. Preserve the [2 December manuscripts](archive/2026-12-02_pre-five-menu-architecture/) and [4 December snapshots](archive/2026-12-04/) unchanged. Scientific meaning and evidence constraints remain authoritative.
+Explora extends Home through discovery of a new perspective: not only transforming systems, but changing the transformations within their reach. Audience: interested visitors and systems practitioners. Keep Home-like length, density, typography and shared layout. This specification and [Copy v2.1](TGCV_WEB_EXPLORE_COPY_v2.0.md) govern the page under Content Blueprint P02 §13 and DEC-WEB-PT1.2-001. Preserve the [2 December manuscripts](archive/2026-12-02_pre-five-menu-architecture/) and [4 December snapshots](archive/2026-12-04/) unchanged. Scientific meaning and evidence constraints remain authoritative.
 
 ## 2. Composition
 Reference: full-page Spanish mockup approved by Dirección in the conversation of 13 December 2026 (image generation ID 5f32ba06-4e7a-4e65-a491-97433e18eb81). The image itself is not deposited by this commit; the following is its implementation contract. Reuse actual PT1.1 header/footer and identity from d82330cd8b396030c664c5fea8a5e271dba83463, not the mockup's inaccurate wordmark/descriptor. IBM Plex Sans, shared tokens TG #176B78, CV #9C542F, neutral surfaces, dark text. Desktop: generous horizontal margins, compact editorial rows with text left and diagrams right; restrained separators, no dense card grid. Hero split with a quiet landscape/path metaphor on the right, no implication of experimental evidence; asset provenance/licensing must be verified, or use an original equivalent illustration. Mobile: stack text before visual, retain comparison simultaneously where legible, otherwise stack without losing labels; no horizontal overflow. Keep navigation, language switching and focus behavior shared.

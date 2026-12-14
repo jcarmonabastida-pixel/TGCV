@@ -1,5 +1,9 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## DEC-WEB-DESIGN-REF-001 · 2026-12-14
+
+Dirección revisa favorablemente RESPONSIVE-001 y TYPOGRAPHY-001 en accae751. Autoriza AJ-01 a AJ-05 según las experiencias de Home y Explora y adopta la continuidad narrativa del [Master Brief](../TGCV_WEB_MASTER_BRIEF_v0.1.md). Sin inicio de Investiga, publicación, cambios de modelo ni cierre administrativo.
+
 ## DEC-WEB-TYPOGRAPHY-001
 
 2026-12-14 · Dirección establece cinco principios permanentes para la web a partir de web/responsive-001 en 64f932df. Se conserva RESPONSIVE-001 y la identidad L1. Se limita la implementación a Home y Explora ES/EN. Sin publicación, cambios científicos ni cierre humano. [P1–P5](TGCV_WEB_TECHNICAL_BASELINE.md#dec-web-typography-001).

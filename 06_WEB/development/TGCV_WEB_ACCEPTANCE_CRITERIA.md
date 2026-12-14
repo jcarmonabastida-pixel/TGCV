@@ -1,5 +1,9 @@
 # TGCV — Criterios de aceptación de la web
 
+## DEC-WEB-DESIGN-REF-001 · 2026-12-14
+
+Verificar AJ-01 a AJ-05 en las 36 vistas bilingües frente a accae751. Contrastar 1279/1280 px y 640/641 px, igualdad de fichas, alineación selectiva, margen y enlaces del cierre, literal ES/EN, integridad de recursos, reflujo al 200 %, teclado, axe y Playground en el SHA final. A8, A9, A10 y A13 permanecen abiertos.
+
 ## DEC-WEB-TYPOGRAPHY-001
 
 Comparar las 36 vistas de RESPONSIVE-001 antes y después. Registrar ancho efectivo de introducciones, grupos y Playground, cortes 641/640, alineación, fuentes, estilos de ruptura, texto, recursos, enlaces y desbordamiento de página y componentes. Revisar ampliación al 200 %, reflujo, teclado y Playground. A8, A9, A10 y A13 siguen abiertos. [P1–P5](TGCV_WEB_TECHNICAL_BASELINE.md#dec-web-typography-001).

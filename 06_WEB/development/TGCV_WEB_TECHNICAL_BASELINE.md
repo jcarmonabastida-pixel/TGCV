@@ -1,5 +1,9 @@
 # TGCV — Línea base técnica y visual
 
+## DEC-WEB-DESIGN-REF-001 · 2026-12-14
+
+P1–P5 siguen vigentes. La regla general de cinco elementos conserva 3+2 en escritorio. La excepción de ancho útil se limita a las dos agrupaciones de [Home Experience 3.69](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md#dec-web-design-ref-001--2026-12-14). El cierre de Explora y la alineación móvil de Práctica son decisiones locales.
+
 ## DEC-WEB-TYPOGRAPHY-001
 
 Fuente canónica de composición · revisión 1 · 2026-12-14. Rige Home, Explora, Investiga, Aprende, Experimenta, Conecta, futuras experiencias y Starlight.
