@@ -1,5 +1,9 @@
 # TGCV — Mapa de fuentes autorizadas
 
+## DEC-WEB-PT1.3-DESIGN-001 · Investiga
+
+[Investigate Copy v1.0](../TGCV_WEB_INVESTIGATE_COPY_v1.0.md) y [Investigate Experience v1.0](../TGCV_WEB_INVESTIGATE_EXPERIENCE_v1.0.md) son las fuentes específicas de texto y experiencia. El [boceto v2](../design/investiga-v2/TGCV-Investiga-boceto-v2.html) fija la composición, subordinada a las reglas transversales. El [candidato](https://github.com/jcarmonabastida-pixel/TGCV/commit/8d5bacc713b8fa7097f48da3e82d1a112663291a) acredita implementación y Footer, sin autoridad editorial. Consultar [huellas de originales](../design/investiga-v2/SHA256SUMS). F3 controla el alcance científico. Elevar discrepancias a Dirección.
+
 ## Referencia vigente · 2026-12-14
 
 Home y Explora ES/EN se consultan en [159b177f9438c742e297cf45b60be25d7cc4191a](https://github.com/jcarmonabastida-pixel/TGCV/commit/159b177f9438c742e297cf45b60be25d7cc4191a), rama `web/design-ref-001`. El [acta](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05) sustituye las bases visuales previas. La autoridad científica permanece intacta.

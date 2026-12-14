@@ -1,17 +1,17 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 9.11
+**Version:** 9.12
 **Date:** 2026-12-14  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v5.34; Information Architecture v8.12. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v5.35; Information Architecture v8.13. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
 
 ## Referencia vigente · 2026-12-14
 
 ### Punto de partida de Investiga
 
-PT1.3 permanece pendiente de autorización. Al preparar su encargo, usar [Home y Explora en 159b177f](development/TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05), la [línea base](development/TGCV_WEB_TECHNICAL_BASELINE.md) y el [mapa de fuentes](development/TGCV_WEB_AUTHORIZED_SOURCE_MAP.md). Conservar el propósito definido en el [catálogo de paquetes](development/TGCV_WEB_WORK_PACKAGES.md) para Investiga ES/EN. La entrada Astro orienta hacia formulación, preguntas científicas, métodos, evidencia y expedientes documentales. Verificar las afirmaciones contra las fuentes científicas autorizadas. La retícula de cinco de Home es local. No se inicia diseño ni implementación.
+[Investigate Copy v1.0](TGCV_WEB_INVESTIGATE_COPY_v1.0.md) y [Investigate Experience v1.0](TGCV_WEB_INVESTIGATE_EXPERIENCE_v1.0.md) rigen la síntesis Astro ES/EN junto al [boceto v2](design/investiga-v2/TGCV-Investiga-boceto-v2.html). La secuencia comprende Hero, objeto, mecanismos, métodos, evidencia, programa y continuidad. Se preservan las invitaciones interiores y el cierre Aprende, Experimenta y Conecta. El catálogo y los casos experimentales corresponden al desarrollo científico detallado. Aplicar [IA §29.5](TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md#295-investiga--investigate), P1–P5 y el [procedimiento común](TGCV_WEB_MASTER_BRIEF_v0.1.md#procedimiento-para-las-páginas-restantes). La excepción de cinco elementos de Home sigue siendo local.
 
 ## DEC-WEB-DESIGN-REF-001 · 2026-12-14
 
@@ -647,8 +647,7 @@ The Home remains a working draft, not publication approval. Complete the visual 
 
 ## 16. P03 — Research: experience and content authority
 
-**Authoritative working reference:**
-- `06_WEB/archive/2026-12-04/TGCV_WEB_RESEARCH_EXPERIENCE_v0.1.md` — current content version 0.2.
+Para la landing prevalecen las [referencias específicas aprobadas](#punto-de-partida-de-investiga). Research Experience v0.2 queda como antecedente. Los requisitos de detalle siguientes orientan Starlight y el control científico, sin añadir texto a la landing.
 
 **Purpose:** present TGCV as an integrative, falsifiable applied-research programme and explain its scientific object, current conceptual architecture, research questions, methodological logic, bounded evidence, open questions and traceable materials.
 

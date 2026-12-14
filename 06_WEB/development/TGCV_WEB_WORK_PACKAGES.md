@@ -1,5 +1,9 @@
 # TGCV — Plan de trabajo y paquetes
 
+## DEC-WEB-PT1.3-DESIGN-001 · Investiga
+
+PT1.3 conserva su alcance y número en la WBS. Antes de corregir Investiga, Dirección revisará la correspondencia ES/EN y resolverá el cierre y sus destinos. [Matriz de reconciliación](../design/investiga-v2/README.md). En las páginas restantes, aplicar el [procedimiento transversal](../TGCV_WEB_MASTER_BRIEF_v0.1.md#procedimiento-para-las-páginas-restantes) con elaboración concurrente de Copy, Experience y boceto, reconciliación y persistencia previa al mandato de implementación.
+
 Los ajustes N1 y las correcciones funcionales N2 pertenecen al WP autorizado. Se conserva la WBS de 46 paquetes. Las tareas independientes continúan ante un bloqueo parcial.
 
 ## 1. Cómo leer el plan

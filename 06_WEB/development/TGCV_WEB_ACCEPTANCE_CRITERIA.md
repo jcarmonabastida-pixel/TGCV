@@ -1,5 +1,9 @@
 # TGCV — Criterios de aceptación de la web
 
+## DEC-WEB-PT1.3-DESIGN-001 · Investiga
+
+Exigir originales recuperables con huellas verificadas, cotejo ES/EN con Copy y Experience v1.0, dictamen de Dirección sobre destinos y contraste F3 sin edición sustantiva. Comparar contra 8d5bacc7 a 1440, 768 y 390 px y a ambos lados de los cortes efectivos. Preservar Home, Explora, Header, Footer, activos y diagramas. Comprobar foco, teclado, salto, reflujo, contraste y comprensión humana. La aceptación independiente sigue al mandato de implementación según el [procedimiento transversal](../TGCV_WEB_MASTER_BRIEF_v0.1.md#procedimiento-para-las-páginas-restantes). [Matriz de reconciliación](../design/investiga-v2/README.md).
+
 ## Referencia vigente · 2026-12-14
 
 La [aceptación definitiva de los cinco ajustes](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05) se limita a su alcance visual y técnico en 159b177f. Las comprobaciones que siguen quedan como criterios de regresión. A8, A9, A10 y A13 siguen abiertas. Se mantienen los estados integrales de los WP.

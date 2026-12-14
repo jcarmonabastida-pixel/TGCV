@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.34<br>
+**Versión:** 5.35<br>
 **Fecha:** 2026-12-14<br>
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -9,7 +9,18 @@
 
 ## Referencia vigente · 2026-12-14
 
-Dirección [aprueba AJ-01 a AJ-05](development/TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05). Home y Explora ES/EN en [159b177f9438c742e297cf45b60be25d7cc4191a](https://github.com/jcarmonabastida-pixel/TGCV/commit/159b177f9438c742e297cf45b60be25d7cc4191a) constituyen la referencia visual y técnica para las siguientes páginas. Investiga partirá de la identidad L1, P1–P5 y la continuidad narrativa, respetando su propósito propio. Véase el [punto de partida de PT1.3](TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md#punto-de-partida-de-investiga).
+Dirección [aprueba AJ-01 a AJ-05](development/TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05). Home y Explora ES/EN en [159b177f9438c742e297cf45b60be25d7cc4191a](https://github.com/jcarmonabastida-pixel/TGCV/commit/159b177f9438c742e297cf45b60be25d7cc4191a) constituyen la referencia visual y técnica para las siguientes páginas. Investiga aplica L1, P1–P5 y continuidad narrativa conforme a [Investigate Copy v1.0](TGCV_WEB_INVESTIGATE_COPY_v1.0.md) y [Investigate Experience v1.0](TGCV_WEB_INVESTIGATE_EXPERIENCE_v1.0.md). Dirección aprueba estas referencias mediante DEC-WEB-PT1.3-DESIGN-001. La aceptación del candidato sigue pendiente. Véase el [punto de partida de PT1.3](TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md#punto-de-partida-de-investiga).
+
+## Procedimiento para las páginas restantes
+
+1. Definir el propósito, el público y la secuencia de la página conforme al Content Blueprint.
+2. Elaborar Page Copy y Page Experience en los idiomas previstos.
+3. Preparar el boceto HTML integrado.
+4. Reconciliar textos, diseño, navegación y evidencia. Obtener aprobación de Dirección, persistir las referencias en GitHub y verificar su recuperación.
+5. Emitir el mandato de implementación con las revisiones fijadas.
+6. Someter el candidato a revisión independiente y a la decisión de aceptación de Dirección.
+
+Copy, Experience y boceto pueden desarrollarse concurrentemente. El contraste científico identifica discrepancias para Dirección. No habilita cambios editoriales sustantivos.
 
 ## DEC-WEB-DESIGN-REF-001 · 2026-12-14
 

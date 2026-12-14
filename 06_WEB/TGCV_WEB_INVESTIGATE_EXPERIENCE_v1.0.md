@@ -1,0 +1,86 @@
+# TGCV Web Investigate Experience v1.0
+
+**Estado:** aprobado por Dirección (DEC-WEB-PT1.3-DESIGN-001). Pendiente de persistencia en GitHub. No autoriza cambios de código.
+
+## 1. Autoridad y referencias protegidas
+
+- Base técnica Home y Explora: `159b177f9438c742e297cf45b60be25d7cc4191a`, rama `web/design-ref-001`.
+- Consolidación documental: `bc965d2d462ad026c670209ee95b032746bf9675`.
+- Master Brief 5.34; Home Experience 3.71; Explore Experience 2.5; Content Blueprint 9.11; IA 8.12. Aplicar Technical Baseline, Acceptance Criteria, P1–P5, DEC-WEB-DESIGN-REF-001 y COR-001, DEC-WEB-TYPOGRAPHY-001, DEC-WEB-RESPONSIVE-001 y sus correcciones vigentes.
+- Referencia editorial y compositiva: `TGCV-Investiga-boceto-v2.html` y `TGCV_WEB_INVESTIGATE_COPY_v1.0.md`.
+- Candidato visual y técnico a preservar: `8d5bacc713b8fa7097f48da3e82d1a112663291a`, árbol `7febc52586f588406274ee68e0566f848ff61c8c`.
+- El Footer transversal del candidato, derivado del Footer de Home, se conserva íntegro; su aceptación integral no se presume.
+
+La documentación transversal prevalece sobre el CSS del boceto. El candidato conserva las soluciones técnicas y visuales válidas; no es autoridad para cambiar el manuscrito. Ante conflicto entre documentos o decisiones, detener únicamente el cambio afectado y elevarlo a Dirección.
+
+## 2. Propósito y experiencia
+
+Home abre posibilidades; Explora desarrolla la perspectiva; Investiga profundiza en sus fundamentos, mecanismos, métodos y evidencias. La profundidad intelectual y visual no implica más densidad, tarjetas ni decoración. Los títulos enunciativos forman una secuencia narrativa. La landing Astro ofrece síntesis; Starlight alberga el desarrollo científico detallado.
+
+## 3. Composición de referencia
+
+| Bloque | Composición | Superficie de referencia | Elementos preservados |
+|---|---|---|---|
+| Hero | Texto e imagen lateral; apilado centrado | #F7F7F4 | Etiqueta, H1, párrafo, CTA principal, imagen de hoja del candidato |
+| Objeto | Texto y diagrama lateral | #EEF4F3 | Tres párrafos; configuraciones A/B |
+| Mecanismos | Introducción de ancho útil y cinco elementos equivalentes | Blanco | 3 + 2 centrados, iconos, separadores finos |
+| Métodos | Texto y diagrama lateral | #F7F7F4 | Ciclo de cuatro etapas y realimentación; invitación editorial |
+| Evidencia | Introducción y cuatro elementos | #FBF5EE | Dos párrafos originales; iconos; invitación editorial |
+| Programa | Introducción y tres elementos | Blanco | Dos párrafos; iconos |
+| Continuidad | Cierre editorial en superficie suave | #EEF4F3 | Tres invitaciones aprobadas del boceto; verificar destinos IA |
+| Footer | Componente común | Token de superficie del Footer | L1, descriptor, columnas, textos, destinos y medidas del candidato |
+
+No introducir fondos individuales, tarjetas adicionales ni ornamentos. Conservar ritmo vertical, anchuras útiles, jerarquía, alineación y proporciones del candidato, salvo el reflujo natural por restauración del manuscrito. Los colores de la tabla son referencias del boceto; utilizar tokens efectivos compartidos, no duplicarlos ni redefinirlos localmente.
+
+## 4. Identidad, tipografía y activos
+
+Reutilizar Header, Footer, SiteLayout, Container, navegación e internacionalización existentes. IBM Plex Sans y escalas vigentes; TG #176B78, CV #9C542F, monograma L1 y descriptor compartidos. No copiar dimensiones aproximadas del HTML ni alterar componentes comunes para resolver necesidades locales. Mantener el estado activo de Investiga, el selector ES/EN y el menú accesible.
+
+Hero: conservar `web/public/images/hero-investiga.webp` del candidato, hoja reconocible con intervención gráfica conceptual. No regenerar, recortar arbitrariamente ni sustituir. La identidad binaria con el pack original y su procedencia deberán acreditarse antes de aceptación definitiva. Imagen íntegra al apilar; texto alternativo según función y criterio accesible compartido.
+
+Iconos: conservar los SVG efectivos del candidato y su escala, trazo, alineación y color. Mecanismos: búsqueda, red, bifurcación, capas, objetivo. Evidencia: libro, matraz, gráfico, búsqueda de límites. Programa: ciclo, inteligencia, objetivo. El significado no depende exclusivamente del color. Los iconos redundantes con texto son decorativos para tecnología asistiva. No sustituir por emojis o bibliotecas nuevas.
+
+## 5. Diagramas
+
+Configuraciones A/B: mismo sistema S, cuatro transformaciones T1–T4. A: T1/T2 accesibles; B: T1/T3/T4 accesibles. T2 deja de ser accesible; T3/T4 pasan a serlo. Líneas y nodos continuos/discontinuos distinguen accesibilidad; no representar expansión necesariamente monótona. Ejemplo conceptual, no resultado experimental. Preservar el SVG del candidato y equivalencia ES/EN.
+
+Método: conceptos y fundamentos → formalización y modelos → hipótesis contrastables → experimentos y evaluación; realimentación hacia fundamentos. Preservar legibilidad, flechas, orden, descripción textual y localización. No convertirlo en una secuencia científica rígida ni en una afirmación de validación empírica.
+
+## 6. Responsive y accesibilidad
+
+Aplicar cortes generales 640/1024 px conforme a los operadores exactos de la implementación canónica; no inferirlos del boceto. Conservar el corte de Hero del candidato (verificar valor efectivo, referencia de diseño 768 px). Hero lateral con ancho suficiente, apilado centrado e imagen íntegra cuando corresponda. Secciones de desarrollo alineadas a la izquierda; diagramas adaptativos sin pérdida de contenido.
+
+| Grupo | Escritorio | Tableta | Móvil |
+|---|---|---|---|
+| Cinco mecanismos | 3 + 2 centrados | 2 + 2 + 1 centrado | 1 columna |
+| Cuatro ámbitos | 4 | 2 + 2 | 1 columna |
+| Tres líneas / invitaciones | 3 | Conservar patrón compartido y centrado de elementos equivalentes; referencia boceto 2 + 1 | 1 columna |
+| Footer | 4 proporcionadas | 2 | 1 |
+
+No crear jerarquía implícita entre elementos equivalentes. Conservar ancho útil y márgenes móviles; no reducir artificialmente fuente. Aplicar criterios de foco visible, teclado, contraste, orden semántico, enlace de salto, zoom/reflujo, nombres accesibles, idioma y textos alternativos. No declarar conformidad WCAG completa por pruebas automatizadas.
+
+## 7. Navegación y cierre
+
+CTA Hero hacia objeto de investigación. Mantener intención de profundización científica en secciones 4 y 5 y participación en el cierre. Los tres bloques Aprende, Experimenta y Conecta del boceto constituyen la referencia compositiva. Resolver con Dirección la correspondencia exacta con las dos acciones de IA 8.12 antes de cambiar el cierre del candidato. No crear destinos ficticios, enlaces rotos ni avisos temporales como contenido definitivo. Mantener rutas ES/EN existentes y Footer intacto.
+
+## 8. Reconciliación delimitada
+
+| Elemento | Decisión aprobada |
+|---|---|
+| Siete titulares y composición general | Preservar |
+| Imagen de hoja, SVG e iconos | Preservar candidato |
+| Párrafo experimental añadido | Eliminar conforme a Copy |
+| Invitaciones interiores omitidas | Recuperar intención editorial; activar solo destinos válidos |
+| Cierre de dos bloques del candidato | Restituir tres bloques aprobados del boceto; verificar destinos IA |
+| Footer transversal | Preservar sin cambios |
+| Home y Explora | Proteger contra regresiones |
+
+## 9. Puerta de aceptación y no regresión
+
+Antes de corregir: fijar SHA, árbol, inventario, capturas y resultados del candidato. Comparar después el diff y capturas ES/EN de 1440, 768 y 390 px, además de ambos lados de los cortes efectivos. Verificar que las únicas diferencias visuales de Investiga sean las derivadas del contenido reconciliado y el cierre expresamente autorizado. Comparar Home y Explora completas con el candidato, incluido Footer, y exigir identidad fuera de cambios autorizados. No modificar CSS compartido, identidad ni activos para ajustes editoriales.
+
+Ejecutar pruebas proporcionadas, registrar resultados y limitaciones. Evidencia previa declarada: 20 unitarias, 36 WebKit, 84 comparaciones Footer, 18 regresiones exteriores al Footer. Chromium y Firefox pendientes; accesibilidad humana pendiente. No ejecutar Actions sin autorización. Mantener AJ-01–AJ-05 aprobados y A8/A9/A10/A13 abiertos. No cerrar PT1.3, integrar ni publicar por este documento.
+
+## 10. Control documental
+
+Tras aprobación de Dirección, persistir Copy y Experience reconciliados en rama documental, actualizar referencias cruzadas y registro de decisiones, verificar recuperación remota y fijar revisión exacta para Codex. Registrar toda desviación de contenido o diseño antes de implementarla. No confundir propuesta documental con aprobación o persistencia efectiva.

@@ -1,16 +1,16 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 8.12<br>
+**Version:** 8.13<br>
 **Date:** 2026-12-14  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v5.34<br>
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v5.35<br>
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
 
 ## Referencia vigente · 2026-12-14
 
-[Referencia visual y técnica 159b177f](development/TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05). Home Experience 3.71 y Explore Experience 2.5 mantienen rutas, orden y navegación. Investiga conserva su lugar en la arquitectura y su estado pendiente.
+[Referencia visual y técnica 159b177f](development/TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05). Home Experience 3.71 y Explore Experience 2.5 mantienen rutas, orden y navegación. Investiga conserva su lugar. Dirección aprueba sus referencias específicas, con la aceptación del candidato pendiente.
 
 ## DEC-WEB-DESIGN-REF-001 · 2026-12-14
 
@@ -1040,9 +1040,11 @@ Imagen del río y texto en una columna, con las dos acciones accesibles. Se pres
 
 ### 29.5 Investiga / Investigate
 
+DEC-WEB-PT1.3-DESIGN-001 conserva tres bloques de cierre, Aprende, Experimenta y Conecta. Las dos funciones de navegación de IA 8.12 permanecen diferenciadas. Las invitaciones de métodos y evidencia expresan la profundización científica. Conecta puede conducir a la guía de contribución si existe un destino autorizado. Dirección debe confirmar la correspondencia exacta, rótulos y ubicación antes de modificar el cierre. Verificar los destinos ES/EN antes de activar enlaces. Los avisos temporales no forman parte del manuscrito.
+
 **Role:** make the research programme, evidence discipline and open questions visible, then invite meaningful participation.
 
-- Use a concise TGCV discovery page on the minimal Astro foundation, derived from the former Research Experience and Copy.
+- Use a concise TGCV discovery page on the minimal Astro foundation, governed by the approved [Copy](TGCV_WEB_INVESTIGATE_COPY_v1.0.md) and [Experience](TGCV_WEB_INVESTIGATE_EXPERIENCE_v1.0.md).
 - Surface the research question, method, selected evidence, limitations and most important open questions. Do not reproduce the full evidence catalogue on the landing page.
 - A primary “Investiga más” / “Explore the research” action opens detailed Starlight research pages for longer Markdown content, evidence summaries, methods and publications.
 - A distinct second action, “Participa en la investigación” / “Contribute to the research”, opens an Starlight contribution-guide page explaining genuinely open research areas, questions and evidence gaps, useful contribution types, expected standards and how to propose or submit work.

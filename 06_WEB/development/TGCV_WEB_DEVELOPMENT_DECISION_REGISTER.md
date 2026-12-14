@@ -1,5 +1,9 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## DEC-WEB-PT1.3-DESIGN-001 · Investiga
+
+Dirección aprueba Investigate Copy v1.0 e Investigate Experience v1.0 y conserva el boceto v2. Se adopta el [procedimiento transversal](../TGCV_WEB_MASTER_BRIEF_v0.1.md#procedimiento-para-las-páginas-restantes) para las páginas restantes. PT1.3-DOC-001 comprende persistencia y contraste documental. El correctivo anterior no se ejecuta. El nuevo requiere decisión de Dirección sobre destinos y mandato específico. [Matriz de reconciliación](../design/investiga-v2/README.md).
+
 ## AJ-01 a AJ-05
 
 **2026-12-14 · DEC-WEB-DESIGN-REF-001 y DEC-WEB-DESIGN-REF-001-COR-001.** Dirección aprueba definitivamente los cinco ajustes en ES y EN. La referencia visual y técnica vigente de Home y Explora es [159b177f9438c742e297cf45b60be25d7cc4191a](https://github.com/jcarmonabastida-pixel/TGCV/commit/159b177f9438c742e297cf45b60be25d7cc4191a) en `web/design-ref-001`. El SHA fija la referencia aunque la rama avance.
