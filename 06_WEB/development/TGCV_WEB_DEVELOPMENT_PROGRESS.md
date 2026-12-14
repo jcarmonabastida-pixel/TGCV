@@ -1,5 +1,13 @@
 # TGCV — Estado y continuidad del desarrollo
 
+## TRACK-RECON-002 · 14 de diciembre de 2026
+
+El visor público mostró la revisión [972a4f24](https://github.com/jcarmonabastida-pixel/TGCV/commit/972a4f24a0aeac8b43cab38ea133c17df67d0526) con 114 registros, 46 paquetes y huella del Excel verificada. Se completa la comprobación pendiente de ese corte desde un navegador con acceso. Las incidencias 403 anteriores se conservan como antecedentes.
+
+El [primer expediente de Investiga](https://github.com/jcarmonabastida-pixel/TGCV/blob/8d5bacc713b8fa7097f48da3e82d1a112663291a/06_WEB/development/work-packages/PT1.3/README.md), el [diseño aprobado](https://github.com/jcarmonabastida-pixel/TGCV/commit/d122286f0bbda34a65517da5a5ad3d7c6f05ab84) y el [retorno del correctivo](https://github.com/jcarmonabastida-pixel/TGCV/blob/9a19809774dcf6d35ccd01e0b5216b15d0dfcaeb/06_WEB/development/work-packages/PT1.3-COR-001/README.md) acreditan la secuencia omitida en TRACK. PT1.3 queda pendiente de aceptación, con revisión humana, cobertura de motores y destinos por verificar. La rama técnica aporta evidencias sin quedar integrada. Se conservan AJ-01 a AJ-05 y las reservas de PT4.3.
+
+En PT3.2 y PT3.3 se retira la espera de actuaciones ya iniciadas. PT3.4 conserva los siete STOP y la decisión pendiente de Dirección. PT4.1 y PT4.2 conservan sus cierres y dejan de pedir autorizaciones de sucesores ya concedidas. Ante cada transición se deben contrastar también las acciones pendientes de los predecesores afectados. El visor lee el JSON del repositorio TGCV, sin replicar los commits en TGCV-Tracking. Los detalles de decisión y próximas acciones se consultan en [WP-STATUS.csv](tracking/WP-STATUS.csv) y [WP-HISTORY.csv](tracking/WP-HISTORY.csv).
+
 ## DEC-WEB-PT1.3-DESIGN-001 · Investiga
 
 El candidato 8d5bacc7, incluido su Footer transversal, queda como referencia de comparación. Copy y Experience v1.0 aprobados. [Matriz de reconciliación](../design/investiga-v2/README.md) para Dirección antes de corregir. Se conservan TRACK-007, la reserva del visor, AJ-01 a AJ-05 y las reservas abiertas A8, A9, A10 y A13. Sin aceptación integral ni cierre.
