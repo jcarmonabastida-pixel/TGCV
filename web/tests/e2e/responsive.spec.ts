@@ -11,6 +11,7 @@ function expectedRows(width: number, items: number): number[] {
     return items === 4 ? [2, 2] : [2, 2, 1];
   }
 
+  if (width >= 1280) return [items];
   return items === 5 ? [3, 2] : [items];
 }
 
@@ -210,7 +211,7 @@ for (const route of ['/', '/en/']) {
     test('F34 — límites responsive aprobados', async ({ page }) => {
       test.setTimeout(90_000);
 
-      for (const width of [320, 640, 641, 768, 769, 1024, 1025]) {
+      for (const width of [320, 640, 641, 768, 769, 1024, 1025, 1279, 1280, 1440]) {
         await test.step(`Viewport de ${width} CSS px`, async () => {
           await page.setViewportSize({ width, height: 900 });
 

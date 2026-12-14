@@ -287,8 +287,29 @@ body:has(.home-hero-section) .footer__description {
   }
 }
 @media (width <= 40rem) {
+  .opportunities__intro {
+    text-align: center;
+  }
   .discover__item + .discover__item {
     border-left: 0;
     border-top: 1px solid #bdceca;
+  }
+}
+
+/* Only these two Home groups can use a single row of five. */
+.opportunities,
+.discover {
+  container: home-group / inline-size;
+}
+@container home-group (min-width: 75rem) {
+  .opportunities__grid,
+  .discover__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  :is(.opportunities__grid, .discover__grid) > :nth-child(n) {
+    grid-column: auto;
+  }
+  .discover__item:nth-child(4) {
+    border-left: 1px solid #bdceca;
   }
 }

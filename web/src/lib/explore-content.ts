@@ -51,7 +51,7 @@ export const exploreContent = {
       'Las nuevas posibilidades permiten considerar alternativas que antes no estaban disponibles. Su contribución al valor dependerá del contexto, de las decisiones adoptadas y de los criterios de evaluación.',
     candidate: 'Transformación candidata — evaluar su accesibilidad.',
     trajectory: 'Trayectoria: evolución del sistema a través de estados y transformaciones.',
-    integration: 'Una perspectiva integrada para orientar la transformación',
+    integration: 'Una perspectiva integrada permite orientar la transformación',
     perspectives:
       'Abordar la transformación de los sistemas y sus posibilidades desde una visión más amplia requiere integrar cuatro perspectivas complementarias.',
     insight:
@@ -136,7 +136,7 @@ export const exploreContent = {
       'New possibilities let us consider alternatives that were previously unavailable. Their contribution to value will depend on the context, the decisions made and the evaluation criteria.',
     candidate: 'Candidate transformation — assess its accessibility.',
     trajectory: 'Trajectory: how a system evolves through states and transformations.',
-    integration: 'An integrated perspective to guide transformation',
+    integration: 'An integrated perspective enables us to guide transformation',
     perspectives:
       'Taking a broader view of how systems and their possibilities can be transformed requires bringing together four complementary perspectives.',
     insight:

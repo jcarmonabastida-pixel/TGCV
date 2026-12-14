@@ -5,6 +5,11 @@ for (const lang of ['es', 'en'] as const) {
   test('PT1.2 ' + lang, async ({ page }) => {
     const other = lang === 'es' ? 'en' : 'es';
     const t = exploreContent[lang];
+    expect(t.integration).toBe(
+      lang === 'es'
+        ? 'Una perspectiva integrada permite orientar la transformación'
+        : 'An integrated perspective enables us to guide transformation',
+    );
     await page.goto(homeRoutes[lang]);
     await page.locator('.hero__button--primary').press('Enter');
     await expect(page).toHaveURL(exploreRoutes[lang]);
