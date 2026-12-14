@@ -7,6 +7,9 @@ const { lang } = Astro.props;
 ---
 
 <div class="pg" lang={lang}>
+  <small class="cv">
+    PLAYGROUND · {lang === 'es' ? 'EXPERIMENTO SINTÉTICO' : 'SYNTHETIC EXPERIMENT'}
+  </small>
   <p>
     {lang === 'es'
       ? 'Un servicio sin permiso no puede solicitar el despliegue. Con permiso puede solicitarlo. Que se ejecute y mejore la continuidad depende de lo que ocurra después. Más opciones no garantizan mayor Valor.'

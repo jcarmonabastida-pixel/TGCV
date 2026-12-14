@@ -318,15 +318,15 @@ export async function mount(
     const detailsOpen = app.querySelector('details[open]');
 
     app.innerHTML = `
-<small class="cv">PLAYGROUND · ${t('EXPERIMENTO SINTÉTICO', 'SYNTHETIC EXPERIMENT')}</small>
 ${fallback ? t('Fichas precalculadas', 'Precomputed cards') : ''}
 <h3>${c.explore}</h3><p>${c.exploreHint}</p>
-<fieldset><legend>${t('Explorar', 'Explore')}</legend><div class="modes">${t(
+<div class="pg-toolbar"><fieldset><legend>${t('Explorar', 'Explore')}</legend><div class="modes">${t(
       ['Guía', '9 casos', 'Exploración libre'],
       ['Guide', '9 cases', 'Explore freely'],
     )
       .map((v, j) => btn('m' + j, v, m === j))
-      .join('')}${btn('reset', t('Reiniciar', 'Reset'))}</div></fieldset>
+      .join('')}</div></fieldset>
+<button id="pg-reset"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 2.2 8"/></svg>${t('Reiniciar', 'Reset')}</button></div>
 <section><div class="row">${
       free
         ? sel(
