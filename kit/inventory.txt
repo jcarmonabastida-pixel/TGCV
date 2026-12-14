@@ -1,0 +1,623 @@
+Listing tests:
+  [chromium-desktop] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú
+  [chromium-desktop] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú
+  [chromium-desktop] › a11y/home.accessibility.spec.ts:26:3 › Home — accesibilidad básica › A01 — carga efectiva y estructura semántica
+  [chromium-desktop] › a11y/home.accessibility.spec.ts:34:3 › Home — accesibilidad básica › A02–A03 — auditoría WCAG y reglas seleccionadas
+  [chromium-desktop] › a11y/home.accessibility.spec.ts:54:3 › Home — accesibilidad básica › A04 — auditar el menú compacto abierto
+  [chromium-desktop] › a11y/home.accessibility.spec.ts:71:3 › Home — accesibilidad básica › A05 — navegar con Tab y comprobar el indicador de foco
+  [chromium-desktop] › a11y/home.accessibility.spec.ts:83:3 › Home — accesibilidad básica › A06–A07 — detectar el defecto inyectado y comprobar la restauración
+  [chromium-desktop] › a11y/home.accessibility.spec.ts:115:3 › Home — accesibilidad básica › A08 — adjuntar captura de Home al informe Playwright
+  [chromium-desktop] › a11y/playground.spec.ts:4:3 › Playground axe /
+  [chromium-desktop] › a11y/playground.spec.ts:4:3 › Playground axe /en/
+  [chromium-desktop] › e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado
+  [chromium-desktop] › e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado
+  [chromium-desktop] › e2e/home-bilingual.spec.ts:95:3 › Home / — salir del menú con Tab conserva el foco
+  [chromium-desktop] › e2e/home-bilingual.spec.ts:95:3 › Home /en/ — salir del menú con Tab conserva el foco
+  [chromium-desktop] › e2e/home.spec.ts:4:3 › Home — carga e integridad › F01 — respuesta HTTP satisfactoria
+  [chromium-desktop] › e2e/home.spec.ts:12:3 › Home — carga e integridad › F02 — estructura semántica
+  [chromium-desktop] › e2e/home.spec.ts:22:3 › Home — carga e integridad › F03 — secuencia de secciones
+  [chromium-desktop] › e2e/home.spec.ts:37:3 › Home — carga e integridad › F04 — identidad completa sin duplicación en Hero
+  [chromium-desktop] › e2e/home.spec.ts:54:3 › Home — carga e integridad › F05 — integridad de recursos gráficos
+  [chromium-desktop] › e2e/home.spec.ts:73:3 › Home — carga e integridad › F06 — ausencia de excepciones JavaScript no controladas
+  [chromium-desktop] › e2e/keyboard.spec.ts:85:3 › Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab
+  [chromium-desktop] › e2e/keyboard.spec.ts:104:3 › Home — interacción mediante teclado › F36 — indicador de foco visible
+  [chromium-desktop] › e2e/keyboard.spec.ts:128:3 › Home — interacción mediante teclado › F37 — elementos ocultos fuera del recorrido de foco
+  [chromium-desktop] › e2e/keyboard.spec.ts:183:3 › Home — interacción mediante teclado › F38 — activación de enlaces mediante teclado
+  [chromium-desktop] › e2e/navigation.spec.ts:42:3 › Home — navegación y enlaces › F07 — identidad enlazada a Home
+  [chromium-desktop] › e2e/navigation.spec.ts:48:3 › Home — navegación y enlaces › F08 — cinco opciones principales ordenadas
+  [chromium-desktop] › e2e/navigation.spec.ts:56:3 › Home — navegación y enlaces › F09 — dos CTA del Hero
+  [chromium-desktop] › e2e/navigation.spec.ts:68:3 › Home — navegación y enlaces › F10 — enlace de Conceptos
+  [chromium-desktop] › e2e/navigation.spec.ts:78:3 › Home — navegación y enlaces › F11 — cinco invitaciones de Descubre TGCV
+  [chromium-desktop] › e2e/navigation.spec.ts:97:3 › Home — navegación y enlaces › F12 — estado actual del selector de idioma
+  [chromium-desktop] › e2e/navigation.spec.ts:117:3 › Home — desplegable Aprende › F13 — apertura mediante clic
+  [chromium-desktop] › e2e/navigation.spec.ts:128:3 › Home — desplegable Aprende › F14 — cierre mediante clic
+  [chromium-desktop] › e2e/navigation.spec.ts:140:3 › Home — desplegable Aprende › F15 — cierre mediante clic exterior
+  [chromium-desktop] › e2e/navigation.spec.ts:152:3 › Home — desplegable Aprende › F16 — apertura mediante Enter
+  [chromium-desktop] › e2e/navigation.spec.ts:163:3 › Home — desplegable Aprende › F17 — Escape y recuperación del foco
+  [chromium-desktop] › e2e/navigation.spec.ts:184:3 › Home — menú compacto › F18 — estado inicial cerrado
+  [chromium-desktop] › e2e/navigation.spec.ts:192:3 › Home — menú compacto › F19 — apertura del menú
+  [chromium-desktop] › e2e/navigation.spec.ts:199:3 › Home — menú compacto › F20 — cierre del menú
+  [chromium-desktop] › e2e/navigation.spec.ts:209:3 › Home — menú compacto › F21 — estado accesible coherente
+  [chromium-desktop] › e2e/navigation.spec.ts:226:3 › Home — menú compacto › F22 — Aprende operativo dentro del menú
+  [chromium-desktop] › e2e/navigation.spec.ts:236:3 › Home — menú compacto › F23 — cierre conjunto de menú y Aprende
+  [chromium-desktop] › e2e/navigation.spec.ts:254:3 › Home — menú compacto › F24 — apertura y cierre mediante teclado
+  [chromium-desktop] › e2e/navigation.spec.ts:267:3 › Home — menú compacto › F25 — Escape y recuperación del foco
+  [chromium-desktop] › e2e/navigation.spec.ts:280:3 › Home — menú compacto › F26 — Escape consecutivo en Aprende y menú
+  [chromium-desktop] › e2e/playground.spec.ts:4:3 › Playground /
+  [chromium-desktop] › e2e/playground.spec.ts:4:3 › Playground /en/
+  [chromium-desktop] › e2e/playground.spec.ts:43:1 › static fallback
+  [chromium-desktop] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /
+  [chromium-desktop] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /en/
+  [chromium-desktop] › e2e/playground.spec.ts:83:1 › OBS-01 · corrupted draft permission suppresses structural claims
+  [chromium-desktop] › e2e/production.spec.ts:10:3 › Home — comportamiento en producción › F39 — maqueta del demostrador no renderizada
+  [chromium-desktop] › e2e/production.spec.ts:32:3 › Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible
+  [chromium-desktop] › e2e/production.spec.ts:54:3 › Home — comportamiento en producción › F41 — iconos sociales provisionales no renderizados
+  [chromium-desktop] › e2e/responsive.spec.ts:124:5 › / Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [chromium-desktop] › e2e/responsive.spec.ts:128:5 › / Home — composición responsive › F28 — adaptación de cabecera
+  [chromium-desktop] › e2e/responsive.spec.ts:132:5 › / Home — composición responsive › F29 — distribución de Conceptos
+  [chromium-desktop] › e2e/responsive.spec.ts:139:5 › / Home — composición responsive › F30 — distribución de Ámbitos
+  [chromium-desktop] › e2e/responsive.spec.ts:146:5 › / Home — composición responsive › F31 — distribución de Descubre TGCV
+  [chromium-desktop] › e2e/responsive.spec.ts:153:5 › / Home — composición responsive › F32 — distribución del Footer
+  [chromium-desktop] › e2e/responsive.spec.ts:172:5 › / Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [chromium-desktop] › e2e/responsive.spec.ts:204:5 › / Home — transiciones responsive › F34 — límites responsive aprobados
+  [chromium-desktop] › e2e/responsive.spec.ts:124:5 › /en/ Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [chromium-desktop] › e2e/responsive.spec.ts:128:5 › /en/ Home — composición responsive › F28 — adaptación de cabecera
+  [chromium-desktop] › e2e/responsive.spec.ts:132:5 › /en/ Home — composición responsive › F29 — distribución de Conceptos
+  [chromium-desktop] › e2e/responsive.spec.ts:139:5 › /en/ Home — composición responsive › F30 — distribución de Ámbitos
+  [chromium-desktop] › e2e/responsive.spec.ts:146:5 › /en/ Home — composición responsive › F31 — distribución de Descubre TGCV
+  [chromium-desktop] › e2e/responsive.spec.ts:153:5 › /en/ Home — composición responsive › F32 — distribución del Footer
+  [chromium-desktop] › e2e/responsive.spec.ts:172:5 › /en/ Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [chromium-desktop] › e2e/responsive.spec.ts:204:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados
+  [chromium-tablet] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú
+  [chromium-tablet] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú
+  [chromium-tablet] › a11y/home.accessibility.spec.ts:26:3 › Home — accesibilidad básica › A01 — carga efectiva y estructura semántica
+  [chromium-tablet] › a11y/home.accessibility.spec.ts:34:3 › Home — accesibilidad básica › A02–A03 — auditoría WCAG y reglas seleccionadas
+  [chromium-tablet] › a11y/home.accessibility.spec.ts:54:3 › Home — accesibilidad básica › A04 — auditar el menú compacto abierto
+  [chromium-tablet] › a11y/home.accessibility.spec.ts:71:3 › Home — accesibilidad básica › A05 — navegar con Tab y comprobar el indicador de foco
+  [chromium-tablet] › a11y/home.accessibility.spec.ts:83:3 › Home — accesibilidad básica › A06–A07 — detectar el defecto inyectado y comprobar la restauración
+  [chromium-tablet] › a11y/home.accessibility.spec.ts:115:3 › Home — accesibilidad básica › A08 — adjuntar captura de Home al informe Playwright
+  [chromium-tablet] › a11y/playground.spec.ts:4:3 › Playground axe /
+  [chromium-tablet] › a11y/playground.spec.ts:4:3 › Playground axe /en/
+  [chromium-tablet] › e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado
+  [chromium-tablet] › e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado
+  [chromium-tablet] › e2e/home-bilingual.spec.ts:95:3 › Home / — salir del menú con Tab conserva el foco
+  [chromium-tablet] › e2e/home-bilingual.spec.ts:95:3 › Home /en/ — salir del menú con Tab conserva el foco
+  [chromium-tablet] › e2e/home.spec.ts:4:3 › Home — carga e integridad › F01 — respuesta HTTP satisfactoria
+  [chromium-tablet] › e2e/home.spec.ts:12:3 › Home — carga e integridad › F02 — estructura semántica
+  [chromium-tablet] › e2e/home.spec.ts:22:3 › Home — carga e integridad › F03 — secuencia de secciones
+  [chromium-tablet] › e2e/home.spec.ts:37:3 › Home — carga e integridad › F04 — identidad completa sin duplicación en Hero
+  [chromium-tablet] › e2e/home.spec.ts:54:3 › Home — carga e integridad › F05 — integridad de recursos gráficos
+  [chromium-tablet] › e2e/home.spec.ts:73:3 › Home — carga e integridad › F06 — ausencia de excepciones JavaScript no controladas
+  [chromium-tablet] › e2e/keyboard.spec.ts:85:3 › Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab
+  [chromium-tablet] › e2e/keyboard.spec.ts:104:3 › Home — interacción mediante teclado › F36 — indicador de foco visible
+  [chromium-tablet] › e2e/keyboard.spec.ts:128:3 › Home — interacción mediante teclado › F37 — elementos ocultos fuera del recorrido de foco
+  [chromium-tablet] › e2e/keyboard.spec.ts:183:3 › Home — interacción mediante teclado › F38 — activación de enlaces mediante teclado
+  [chromium-tablet] › e2e/navigation.spec.ts:42:3 › Home — navegación y enlaces › F07 — identidad enlazada a Home
+  [chromium-tablet] › e2e/navigation.spec.ts:48:3 › Home — navegación y enlaces › F08 — cinco opciones principales ordenadas
+  [chromium-tablet] › e2e/navigation.spec.ts:56:3 › Home — navegación y enlaces › F09 — dos CTA del Hero
+  [chromium-tablet] › e2e/navigation.spec.ts:68:3 › Home — navegación y enlaces › F10 — enlace de Conceptos
+  [chromium-tablet] › e2e/navigation.spec.ts:78:3 › Home — navegación y enlaces › F11 — cinco invitaciones de Descubre TGCV
+  [chromium-tablet] › e2e/navigation.spec.ts:97:3 › Home — navegación y enlaces › F12 — estado actual del selector de idioma
+  [chromium-tablet] › e2e/navigation.spec.ts:117:3 › Home — desplegable Aprende › F13 — apertura mediante clic
+  [chromium-tablet] › e2e/navigation.spec.ts:128:3 › Home — desplegable Aprende › F14 — cierre mediante clic
+  [chromium-tablet] › e2e/navigation.spec.ts:140:3 › Home — desplegable Aprende › F15 — cierre mediante clic exterior
+  [chromium-tablet] › e2e/navigation.spec.ts:152:3 › Home — desplegable Aprende › F16 — apertura mediante Enter
+  [chromium-tablet] › e2e/navigation.spec.ts:163:3 › Home — desplegable Aprende › F17 — Escape y recuperación del foco
+  [chromium-tablet] › e2e/navigation.spec.ts:184:3 › Home — menú compacto › F18 — estado inicial cerrado
+  [chromium-tablet] › e2e/navigation.spec.ts:192:3 › Home — menú compacto › F19 — apertura del menú
+  [chromium-tablet] › e2e/navigation.spec.ts:199:3 › Home — menú compacto › F20 — cierre del menú
+  [chromium-tablet] › e2e/navigation.spec.ts:209:3 › Home — menú compacto › F21 — estado accesible coherente
+  [chromium-tablet] › e2e/navigation.spec.ts:226:3 › Home — menú compacto › F22 — Aprende operativo dentro del menú
+  [chromium-tablet] › e2e/navigation.spec.ts:236:3 › Home — menú compacto › F23 — cierre conjunto de menú y Aprende
+  [chromium-tablet] › e2e/navigation.spec.ts:254:3 › Home — menú compacto › F24 — apertura y cierre mediante teclado
+  [chromium-tablet] › e2e/navigation.spec.ts:267:3 › Home — menú compacto › F25 — Escape y recuperación del foco
+  [chromium-tablet] › e2e/navigation.spec.ts:280:3 › Home — menú compacto › F26 — Escape consecutivo en Aprende y menú
+  [chromium-tablet] › e2e/playground.spec.ts:4:3 › Playground /
+  [chromium-tablet] › e2e/playground.spec.ts:4:3 › Playground /en/
+  [chromium-tablet] › e2e/playground.spec.ts:43:1 › static fallback
+  [chromium-tablet] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /
+  [chromium-tablet] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /en/
+  [chromium-tablet] › e2e/playground.spec.ts:83:1 › OBS-01 · corrupted draft permission suppresses structural claims
+  [chromium-tablet] › e2e/production.spec.ts:10:3 › Home — comportamiento en producción › F39 — maqueta del demostrador no renderizada
+  [chromium-tablet] › e2e/production.spec.ts:32:3 › Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible
+  [chromium-tablet] › e2e/production.spec.ts:54:3 › Home — comportamiento en producción › F41 — iconos sociales provisionales no renderizados
+  [chromium-tablet] › e2e/responsive.spec.ts:124:5 › / Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [chromium-tablet] › e2e/responsive.spec.ts:128:5 › / Home — composición responsive › F28 — adaptación de cabecera
+  [chromium-tablet] › e2e/responsive.spec.ts:132:5 › / Home — composición responsive › F29 — distribución de Conceptos
+  [chromium-tablet] › e2e/responsive.spec.ts:139:5 › / Home — composición responsive › F30 — distribución de Ámbitos
+  [chromium-tablet] › e2e/responsive.spec.ts:146:5 › / Home — composición responsive › F31 — distribución de Descubre TGCV
+  [chromium-tablet] › e2e/responsive.spec.ts:153:5 › / Home — composición responsive › F32 — distribución del Footer
+  [chromium-tablet] › e2e/responsive.spec.ts:172:5 › / Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [chromium-tablet] › e2e/responsive.spec.ts:204:5 › / Home — transiciones responsive › F34 — límites responsive aprobados
+  [chromium-tablet] › e2e/responsive.spec.ts:124:5 › /en/ Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [chromium-tablet] › e2e/responsive.spec.ts:128:5 › /en/ Home — composición responsive › F28 — adaptación de cabecera
+  [chromium-tablet] › e2e/responsive.spec.ts:132:5 › /en/ Home — composición responsive › F29 — distribución de Conceptos
+  [chromium-tablet] › e2e/responsive.spec.ts:139:5 › /en/ Home — composición responsive › F30 — distribución de Ámbitos
+  [chromium-tablet] › e2e/responsive.spec.ts:146:5 › /en/ Home — composición responsive › F31 — distribución de Descubre TGCV
+  [chromium-tablet] › e2e/responsive.spec.ts:153:5 › /en/ Home — composición responsive › F32 — distribución del Footer
+  [chromium-tablet] › e2e/responsive.spec.ts:172:5 › /en/ Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [chromium-tablet] › e2e/responsive.spec.ts:204:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados
+  [chromium-mobile] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú
+  [chromium-mobile] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú
+  [chromium-mobile] › a11y/home.accessibility.spec.ts:26:3 › Home — accesibilidad básica › A01 — carga efectiva y estructura semántica
+  [chromium-mobile] › a11y/home.accessibility.spec.ts:34:3 › Home — accesibilidad básica › A02–A03 — auditoría WCAG y reglas seleccionadas
+  [chromium-mobile] › a11y/home.accessibility.spec.ts:54:3 › Home — accesibilidad básica › A04 — auditar el menú compacto abierto
+  [chromium-mobile] › a11y/home.accessibility.spec.ts:71:3 › Home — accesibilidad básica › A05 — navegar con Tab y comprobar el indicador de foco
+  [chromium-mobile] › a11y/home.accessibility.spec.ts:83:3 › Home — accesibilidad básica › A06–A07 — detectar el defecto inyectado y comprobar la restauración
+  [chromium-mobile] › a11y/home.accessibility.spec.ts:115:3 › Home — accesibilidad básica › A08 — adjuntar captura de Home al informe Playwright
+  [chromium-mobile] › a11y/playground.spec.ts:4:3 › Playground axe /
+  [chromium-mobile] › a11y/playground.spec.ts:4:3 › Playground axe /en/
+  [chromium-mobile] › e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado
+  [chromium-mobile] › e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado
+  [chromium-mobile] › e2e/home-bilingual.spec.ts:95:3 › Home / — salir del menú con Tab conserva el foco
+  [chromium-mobile] › e2e/home-bilingual.spec.ts:95:3 › Home /en/ — salir del menú con Tab conserva el foco
+  [chromium-mobile] › e2e/home.spec.ts:4:3 › Home — carga e integridad › F01 — respuesta HTTP satisfactoria
+  [chromium-mobile] › e2e/home.spec.ts:12:3 › Home — carga e integridad › F02 — estructura semántica
+  [chromium-mobile] › e2e/home.spec.ts:22:3 › Home — carga e integridad › F03 — secuencia de secciones
+  [chromium-mobile] › e2e/home.spec.ts:37:3 › Home — carga e integridad › F04 — identidad completa sin duplicación en Hero
+  [chromium-mobile] › e2e/home.spec.ts:54:3 › Home — carga e integridad › F05 — integridad de recursos gráficos
+  [chromium-mobile] › e2e/home.spec.ts:73:3 › Home — carga e integridad › F06 — ausencia de excepciones JavaScript no controladas
+  [chromium-mobile] › e2e/keyboard.spec.ts:85:3 › Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab
+  [chromium-mobile] › e2e/keyboard.spec.ts:104:3 › Home — interacción mediante teclado › F36 — indicador de foco visible
+  [chromium-mobile] › e2e/keyboard.spec.ts:128:3 › Home — interacción mediante teclado › F37 — elementos ocultos fuera del recorrido de foco
+  [chromium-mobile] › e2e/keyboard.spec.ts:183:3 › Home — interacción mediante teclado › F38 — activación de enlaces mediante teclado
+  [chromium-mobile] › e2e/navigation.spec.ts:42:3 › Home — navegación y enlaces › F07 — identidad enlazada a Home
+  [chromium-mobile] › e2e/navigation.spec.ts:48:3 › Home — navegación y enlaces › F08 — cinco opciones principales ordenadas
+  [chromium-mobile] › e2e/navigation.spec.ts:56:3 › Home — navegación y enlaces › F09 — dos CTA del Hero
+  [chromium-mobile] › e2e/navigation.spec.ts:68:3 › Home — navegación y enlaces › F10 — enlace de Conceptos
+  [chromium-mobile] › e2e/navigation.spec.ts:78:3 › Home — navegación y enlaces › F11 — cinco invitaciones de Descubre TGCV
+  [chromium-mobile] › e2e/navigation.spec.ts:97:3 › Home — navegación y enlaces › F12 — estado actual del selector de idioma
+  [chromium-mobile] › e2e/navigation.spec.ts:117:3 › Home — desplegable Aprende › F13 — apertura mediante clic
+  [chromium-mobile] › e2e/navigation.spec.ts:128:3 › Home — desplegable Aprende › F14 — cierre mediante clic
+  [chromium-mobile] › e2e/navigation.spec.ts:140:3 › Home — desplegable Aprende › F15 — cierre mediante clic exterior
+  [chromium-mobile] › e2e/navigation.spec.ts:152:3 › Home — desplegable Aprende › F16 — apertura mediante Enter
+  [chromium-mobile] › e2e/navigation.spec.ts:163:3 › Home — desplegable Aprende › F17 — Escape y recuperación del foco
+  [chromium-mobile] › e2e/navigation.spec.ts:184:3 › Home — menú compacto › F18 — estado inicial cerrado
+  [chromium-mobile] › e2e/navigation.spec.ts:192:3 › Home — menú compacto › F19 — apertura del menú
+  [chromium-mobile] › e2e/navigation.spec.ts:199:3 › Home — menú compacto › F20 — cierre del menú
+  [chromium-mobile] › e2e/navigation.spec.ts:209:3 › Home — menú compacto › F21 — estado accesible coherente
+  [chromium-mobile] › e2e/navigation.spec.ts:226:3 › Home — menú compacto › F22 — Aprende operativo dentro del menú
+  [chromium-mobile] › e2e/navigation.spec.ts:236:3 › Home — menú compacto › F23 — cierre conjunto de menú y Aprende
+  [chromium-mobile] › e2e/navigation.spec.ts:254:3 › Home — menú compacto › F24 — apertura y cierre mediante teclado
+  [chromium-mobile] › e2e/navigation.spec.ts:267:3 › Home — menú compacto › F25 — Escape y recuperación del foco
+  [chromium-mobile] › e2e/navigation.spec.ts:280:3 › Home — menú compacto › F26 — Escape consecutivo en Aprende y menú
+  [chromium-mobile] › e2e/playground.spec.ts:4:3 › Playground /
+  [chromium-mobile] › e2e/playground.spec.ts:4:3 › Playground /en/
+  [chromium-mobile] › e2e/playground.spec.ts:43:1 › static fallback
+  [chromium-mobile] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /
+  [chromium-mobile] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /en/
+  [chromium-mobile] › e2e/playground.spec.ts:83:1 › OBS-01 · corrupted draft permission suppresses structural claims
+  [chromium-mobile] › e2e/production.spec.ts:10:3 › Home — comportamiento en producción › F39 — maqueta del demostrador no renderizada
+  [chromium-mobile] › e2e/production.spec.ts:32:3 › Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible
+  [chromium-mobile] › e2e/production.spec.ts:54:3 › Home — comportamiento en producción › F41 — iconos sociales provisionales no renderizados
+  [chromium-mobile] › e2e/responsive.spec.ts:124:5 › / Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [chromium-mobile] › e2e/responsive.spec.ts:128:5 › / Home — composición responsive › F28 — adaptación de cabecera
+  [chromium-mobile] › e2e/responsive.spec.ts:132:5 › / Home — composición responsive › F29 — distribución de Conceptos
+  [chromium-mobile] › e2e/responsive.spec.ts:139:5 › / Home — composición responsive › F30 — distribución de Ámbitos
+  [chromium-mobile] › e2e/responsive.spec.ts:146:5 › / Home — composición responsive › F31 — distribución de Descubre TGCV
+  [chromium-mobile] › e2e/responsive.spec.ts:153:5 › / Home — composición responsive › F32 — distribución del Footer
+  [chromium-mobile] › e2e/responsive.spec.ts:172:5 › / Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [chromium-mobile] › e2e/responsive.spec.ts:204:5 › / Home — transiciones responsive › F34 — límites responsive aprobados
+  [chromium-mobile] › e2e/responsive.spec.ts:124:5 › /en/ Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [chromium-mobile] › e2e/responsive.spec.ts:128:5 › /en/ Home — composición responsive › F28 — adaptación de cabecera
+  [chromium-mobile] › e2e/responsive.spec.ts:132:5 › /en/ Home — composición responsive › F29 — distribución de Conceptos
+  [chromium-mobile] › e2e/responsive.spec.ts:139:5 › /en/ Home — composición responsive › F30 — distribución de Ámbitos
+  [chromium-mobile] › e2e/responsive.spec.ts:146:5 › /en/ Home — composición responsive › F31 — distribución de Descubre TGCV
+  [chromium-mobile] › e2e/responsive.spec.ts:153:5 › /en/ Home — composición responsive › F32 — distribución del Footer
+  [chromium-mobile] › e2e/responsive.spec.ts:172:5 › /en/ Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [chromium-mobile] › e2e/responsive.spec.ts:204:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados
+  [firefox-desktop] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú
+  [firefox-desktop] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú
+  [firefox-desktop] › a11y/home.accessibility.spec.ts:26:3 › Home — accesibilidad básica › A01 — carga efectiva y estructura semántica
+  [firefox-desktop] › a11y/home.accessibility.spec.ts:34:3 › Home — accesibilidad básica › A02–A03 — auditoría WCAG y reglas seleccionadas
+  [firefox-desktop] › a11y/home.accessibility.spec.ts:54:3 › Home — accesibilidad básica › A04 — auditar el menú compacto abierto
+  [firefox-desktop] › a11y/home.accessibility.spec.ts:71:3 › Home — accesibilidad básica › A05 — navegar con Tab y comprobar el indicador de foco
+  [firefox-desktop] › a11y/home.accessibility.spec.ts:83:3 › Home — accesibilidad básica › A06–A07 — detectar el defecto inyectado y comprobar la restauración
+  [firefox-desktop] › a11y/home.accessibility.spec.ts:115:3 › Home — accesibilidad básica › A08 — adjuntar captura de Home al informe Playwright
+  [firefox-desktop] › a11y/playground.spec.ts:4:3 › Playground axe /
+  [firefox-desktop] › a11y/playground.spec.ts:4:3 › Playground axe /en/
+  [firefox-desktop] › e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado
+  [firefox-desktop] › e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado
+  [firefox-desktop] › e2e/home-bilingual.spec.ts:95:3 › Home / — salir del menú con Tab conserva el foco
+  [firefox-desktop] › e2e/home-bilingual.spec.ts:95:3 › Home /en/ — salir del menú con Tab conserva el foco
+  [firefox-desktop] › e2e/home.spec.ts:4:3 › Home — carga e integridad › F01 — respuesta HTTP satisfactoria
+  [firefox-desktop] › e2e/home.spec.ts:12:3 › Home — carga e integridad › F02 — estructura semántica
+  [firefox-desktop] › e2e/home.spec.ts:22:3 › Home — carga e integridad › F03 — secuencia de secciones
+  [firefox-desktop] › e2e/home.spec.ts:37:3 › Home — carga e integridad › F04 — identidad completa sin duplicación en Hero
+  [firefox-desktop] › e2e/home.spec.ts:54:3 › Home — carga e integridad › F05 — integridad de recursos gráficos
+  [firefox-desktop] › e2e/home.spec.ts:73:3 › Home — carga e integridad › F06 — ausencia de excepciones JavaScript no controladas
+  [firefox-desktop] › e2e/keyboard.spec.ts:85:3 › Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab
+  [firefox-desktop] › e2e/keyboard.spec.ts:104:3 › Home — interacción mediante teclado › F36 — indicador de foco visible
+  [firefox-desktop] › e2e/keyboard.spec.ts:128:3 › Home — interacción mediante teclado › F37 — elementos ocultos fuera del recorrido de foco
+  [firefox-desktop] › e2e/keyboard.spec.ts:183:3 › Home — interacción mediante teclado › F38 — activación de enlaces mediante teclado
+  [firefox-desktop] › e2e/navigation.spec.ts:42:3 › Home — navegación y enlaces › F07 — identidad enlazada a Home
+  [firefox-desktop] › e2e/navigation.spec.ts:48:3 › Home — navegación y enlaces › F08 — cinco opciones principales ordenadas
+  [firefox-desktop] › e2e/navigation.spec.ts:56:3 › Home — navegación y enlaces › F09 — dos CTA del Hero
+  [firefox-desktop] › e2e/navigation.spec.ts:68:3 › Home — navegación y enlaces › F10 — enlace de Conceptos
+  [firefox-desktop] › e2e/navigation.spec.ts:78:3 › Home — navegación y enlaces › F11 — cinco invitaciones de Descubre TGCV
+  [firefox-desktop] › e2e/navigation.spec.ts:97:3 › Home — navegación y enlaces › F12 — estado actual del selector de idioma
+  [firefox-desktop] › e2e/navigation.spec.ts:117:3 › Home — desplegable Aprende › F13 — apertura mediante clic
+  [firefox-desktop] › e2e/navigation.spec.ts:128:3 › Home — desplegable Aprende › F14 — cierre mediante clic
+  [firefox-desktop] › e2e/navigation.spec.ts:140:3 › Home — desplegable Aprende › F15 — cierre mediante clic exterior
+  [firefox-desktop] › e2e/navigation.spec.ts:152:3 › Home — desplegable Aprende › F16 — apertura mediante Enter
+  [firefox-desktop] › e2e/navigation.spec.ts:163:3 › Home — desplegable Aprende › F17 — Escape y recuperación del foco
+  [firefox-desktop] › e2e/navigation.spec.ts:184:3 › Home — menú compacto › F18 — estado inicial cerrado
+  [firefox-desktop] › e2e/navigation.spec.ts:192:3 › Home — menú compacto › F19 — apertura del menú
+  [firefox-desktop] › e2e/navigation.spec.ts:199:3 › Home — menú compacto › F20 — cierre del menú
+  [firefox-desktop] › e2e/navigation.spec.ts:209:3 › Home — menú compacto › F21 — estado accesible coherente
+  [firefox-desktop] › e2e/navigation.spec.ts:226:3 › Home — menú compacto › F22 — Aprende operativo dentro del menú
+  [firefox-desktop] › e2e/navigation.spec.ts:236:3 › Home — menú compacto › F23 — cierre conjunto de menú y Aprende
+  [firefox-desktop] › e2e/navigation.spec.ts:254:3 › Home — menú compacto › F24 — apertura y cierre mediante teclado
+  [firefox-desktop] › e2e/navigation.spec.ts:267:3 › Home — menú compacto › F25 — Escape y recuperación del foco
+  [firefox-desktop] › e2e/navigation.spec.ts:280:3 › Home — menú compacto › F26 — Escape consecutivo en Aprende y menú
+  [firefox-desktop] › e2e/playground.spec.ts:4:3 › Playground /
+  [firefox-desktop] › e2e/playground.spec.ts:4:3 › Playground /en/
+  [firefox-desktop] › e2e/playground.spec.ts:43:1 › static fallback
+  [firefox-desktop] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /
+  [firefox-desktop] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /en/
+  [firefox-desktop] › e2e/playground.spec.ts:83:1 › OBS-01 · corrupted draft permission suppresses structural claims
+  [firefox-desktop] › e2e/production.spec.ts:10:3 › Home — comportamiento en producción › F39 — maqueta del demostrador no renderizada
+  [firefox-desktop] › e2e/production.spec.ts:32:3 › Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible
+  [firefox-desktop] › e2e/production.spec.ts:54:3 › Home — comportamiento en producción › F41 — iconos sociales provisionales no renderizados
+  [firefox-desktop] › e2e/responsive.spec.ts:124:5 › / Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [firefox-desktop] › e2e/responsive.spec.ts:128:5 › / Home — composición responsive › F28 — adaptación de cabecera
+  [firefox-desktop] › e2e/responsive.spec.ts:132:5 › / Home — composición responsive › F29 — distribución de Conceptos
+  [firefox-desktop] › e2e/responsive.spec.ts:139:5 › / Home — composición responsive › F30 — distribución de Ámbitos
+  [firefox-desktop] › e2e/responsive.spec.ts:146:5 › / Home — composición responsive › F31 — distribución de Descubre TGCV
+  [firefox-desktop] › e2e/responsive.spec.ts:153:5 › / Home — composición responsive › F32 — distribución del Footer
+  [firefox-desktop] › e2e/responsive.spec.ts:172:5 › / Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [firefox-desktop] › e2e/responsive.spec.ts:204:5 › / Home — transiciones responsive › F34 — límites responsive aprobados
+  [firefox-desktop] › e2e/responsive.spec.ts:124:5 › /en/ Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [firefox-desktop] › e2e/responsive.spec.ts:128:5 › /en/ Home — composición responsive › F28 — adaptación de cabecera
+  [firefox-desktop] › e2e/responsive.spec.ts:132:5 › /en/ Home — composición responsive › F29 — distribución de Conceptos
+  [firefox-desktop] › e2e/responsive.spec.ts:139:5 › /en/ Home — composición responsive › F30 — distribución de Ámbitos
+  [firefox-desktop] › e2e/responsive.spec.ts:146:5 › /en/ Home — composición responsive › F31 — distribución de Descubre TGCV
+  [firefox-desktop] › e2e/responsive.spec.ts:153:5 › /en/ Home — composición responsive › F32 — distribución del Footer
+  [firefox-desktop] › e2e/responsive.spec.ts:172:5 › /en/ Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [firefox-desktop] › e2e/responsive.spec.ts:204:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados
+  [firefox-tablet] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú
+  [firefox-tablet] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú
+  [firefox-tablet] › a11y/home.accessibility.spec.ts:26:3 › Home — accesibilidad básica › A01 — carga efectiva y estructura semántica
+  [firefox-tablet] › a11y/home.accessibility.spec.ts:34:3 › Home — accesibilidad básica › A02–A03 — auditoría WCAG y reglas seleccionadas
+  [firefox-tablet] › a11y/home.accessibility.spec.ts:54:3 › Home — accesibilidad básica › A04 — auditar el menú compacto abierto
+  [firefox-tablet] › a11y/home.accessibility.spec.ts:71:3 › Home — accesibilidad básica › A05 — navegar con Tab y comprobar el indicador de foco
+  [firefox-tablet] › a11y/home.accessibility.spec.ts:83:3 › Home — accesibilidad básica › A06–A07 — detectar el defecto inyectado y comprobar la restauración
+  [firefox-tablet] › a11y/home.accessibility.spec.ts:115:3 › Home — accesibilidad básica › A08 — adjuntar captura de Home al informe Playwright
+  [firefox-tablet] › a11y/playground.spec.ts:4:3 › Playground axe /
+  [firefox-tablet] › a11y/playground.spec.ts:4:3 › Playground axe /en/
+  [firefox-tablet] › e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado
+  [firefox-tablet] › e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado
+  [firefox-tablet] › e2e/home-bilingual.spec.ts:95:3 › Home / — salir del menú con Tab conserva el foco
+  [firefox-tablet] › e2e/home-bilingual.spec.ts:95:3 › Home /en/ — salir del menú con Tab conserva el foco
+  [firefox-tablet] › e2e/home.spec.ts:4:3 › Home — carga e integridad › F01 — respuesta HTTP satisfactoria
+  [firefox-tablet] › e2e/home.spec.ts:12:3 › Home — carga e integridad › F02 — estructura semántica
+  [firefox-tablet] › e2e/home.spec.ts:22:3 › Home — carga e integridad › F03 — secuencia de secciones
+  [firefox-tablet] › e2e/home.spec.ts:37:3 › Home — carga e integridad › F04 — identidad completa sin duplicación en Hero
+  [firefox-tablet] › e2e/home.spec.ts:54:3 › Home — carga e integridad › F05 — integridad de recursos gráficos
+  [firefox-tablet] › e2e/home.spec.ts:73:3 › Home — carga e integridad › F06 — ausencia de excepciones JavaScript no controladas
+  [firefox-tablet] › e2e/keyboard.spec.ts:85:3 › Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab
+  [firefox-tablet] › e2e/keyboard.spec.ts:104:3 › Home — interacción mediante teclado › F36 — indicador de foco visible
+  [firefox-tablet] › e2e/keyboard.spec.ts:128:3 › Home — interacción mediante teclado › F37 — elementos ocultos fuera del recorrido de foco
+  [firefox-tablet] › e2e/keyboard.spec.ts:183:3 › Home — interacción mediante teclado › F38 — activación de enlaces mediante teclado
+  [firefox-tablet] › e2e/navigation.spec.ts:42:3 › Home — navegación y enlaces › F07 — identidad enlazada a Home
+  [firefox-tablet] › e2e/navigation.spec.ts:48:3 › Home — navegación y enlaces › F08 — cinco opciones principales ordenadas
+  [firefox-tablet] › e2e/navigation.spec.ts:56:3 › Home — navegación y enlaces › F09 — dos CTA del Hero
+  [firefox-tablet] › e2e/navigation.spec.ts:68:3 › Home — navegación y enlaces › F10 — enlace de Conceptos
+  [firefox-tablet] › e2e/navigation.spec.ts:78:3 › Home — navegación y enlaces › F11 — cinco invitaciones de Descubre TGCV
+  [firefox-tablet] › e2e/navigation.spec.ts:97:3 › Home — navegación y enlaces › F12 — estado actual del selector de idioma
+  [firefox-tablet] › e2e/navigation.spec.ts:117:3 › Home — desplegable Aprende › F13 — apertura mediante clic
+  [firefox-tablet] › e2e/navigation.spec.ts:128:3 › Home — desplegable Aprende › F14 — cierre mediante clic
+  [firefox-tablet] › e2e/navigation.spec.ts:140:3 › Home — desplegable Aprende › F15 — cierre mediante clic exterior
+  [firefox-tablet] › e2e/navigation.spec.ts:152:3 › Home — desplegable Aprende › F16 — apertura mediante Enter
+  [firefox-tablet] › e2e/navigation.spec.ts:163:3 › Home — desplegable Aprende › F17 — Escape y recuperación del foco
+  [firefox-tablet] › e2e/navigation.spec.ts:184:3 › Home — menú compacto › F18 — estado inicial cerrado
+  [firefox-tablet] › e2e/navigation.spec.ts:192:3 › Home — menú compacto › F19 — apertura del menú
+  [firefox-tablet] › e2e/navigation.spec.ts:199:3 › Home — menú compacto › F20 — cierre del menú
+  [firefox-tablet] › e2e/navigation.spec.ts:209:3 › Home — menú compacto › F21 — estado accesible coherente
+  [firefox-tablet] › e2e/navigation.spec.ts:226:3 › Home — menú compacto › F22 — Aprende operativo dentro del menú
+  [firefox-tablet] › e2e/navigation.spec.ts:236:3 › Home — menú compacto › F23 — cierre conjunto de menú y Aprende
+  [firefox-tablet] › e2e/navigation.spec.ts:254:3 › Home — menú compacto › F24 — apertura y cierre mediante teclado
+  [firefox-tablet] › e2e/navigation.spec.ts:267:3 › Home — menú compacto › F25 — Escape y recuperación del foco
+  [firefox-tablet] › e2e/navigation.spec.ts:280:3 › Home — menú compacto › F26 — Escape consecutivo en Aprende y menú
+  [firefox-tablet] › e2e/playground.spec.ts:4:3 › Playground /
+  [firefox-tablet] › e2e/playground.spec.ts:4:3 › Playground /en/
+  [firefox-tablet] › e2e/playground.spec.ts:43:1 › static fallback
+  [firefox-tablet] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /
+  [firefox-tablet] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /en/
+  [firefox-tablet] › e2e/playground.spec.ts:83:1 › OBS-01 · corrupted draft permission suppresses structural claims
+  [firefox-tablet] › e2e/production.spec.ts:10:3 › Home — comportamiento en producción › F39 — maqueta del demostrador no renderizada
+  [firefox-tablet] › e2e/production.spec.ts:32:3 › Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible
+  [firefox-tablet] › e2e/production.spec.ts:54:3 › Home — comportamiento en producción › F41 — iconos sociales provisionales no renderizados
+  [firefox-tablet] › e2e/responsive.spec.ts:124:5 › / Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [firefox-tablet] › e2e/responsive.spec.ts:128:5 › / Home — composición responsive › F28 — adaptación de cabecera
+  [firefox-tablet] › e2e/responsive.spec.ts:132:5 › / Home — composición responsive › F29 — distribución de Conceptos
+  [firefox-tablet] › e2e/responsive.spec.ts:139:5 › / Home — composición responsive › F30 — distribución de Ámbitos
+  [firefox-tablet] › e2e/responsive.spec.ts:146:5 › / Home — composición responsive › F31 — distribución de Descubre TGCV
+  [firefox-tablet] › e2e/responsive.spec.ts:153:5 › / Home — composición responsive › F32 — distribución del Footer
+  [firefox-tablet] › e2e/responsive.spec.ts:172:5 › / Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [firefox-tablet] › e2e/responsive.spec.ts:204:5 › / Home — transiciones responsive › F34 — límites responsive aprobados
+  [firefox-tablet] › e2e/responsive.spec.ts:124:5 › /en/ Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [firefox-tablet] › e2e/responsive.spec.ts:128:5 › /en/ Home — composición responsive › F28 — adaptación de cabecera
+  [firefox-tablet] › e2e/responsive.spec.ts:132:5 › /en/ Home — composición responsive › F29 — distribución de Conceptos
+  [firefox-tablet] › e2e/responsive.spec.ts:139:5 › /en/ Home — composición responsive › F30 — distribución de Ámbitos
+  [firefox-tablet] › e2e/responsive.spec.ts:146:5 › /en/ Home — composición responsive › F31 — distribución de Descubre TGCV
+  [firefox-tablet] › e2e/responsive.spec.ts:153:5 › /en/ Home — composición responsive › F32 — distribución del Footer
+  [firefox-tablet] › e2e/responsive.spec.ts:172:5 › /en/ Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [firefox-tablet] › e2e/responsive.spec.ts:204:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados
+  [firefox-mobile] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú
+  [firefox-mobile] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú
+  [firefox-mobile] › a11y/home.accessibility.spec.ts:26:3 › Home — accesibilidad básica › A01 — carga efectiva y estructura semántica
+  [firefox-mobile] › a11y/home.accessibility.spec.ts:34:3 › Home — accesibilidad básica › A02–A03 — auditoría WCAG y reglas seleccionadas
+  [firefox-mobile] › a11y/home.accessibility.spec.ts:54:3 › Home — accesibilidad básica › A04 — auditar el menú compacto abierto
+  [firefox-mobile] › a11y/home.accessibility.spec.ts:71:3 › Home — accesibilidad básica › A05 — navegar con Tab y comprobar el indicador de foco
+  [firefox-mobile] › a11y/home.accessibility.spec.ts:83:3 › Home — accesibilidad básica › A06–A07 — detectar el defecto inyectado y comprobar la restauración
+  [firefox-mobile] › a11y/home.accessibility.spec.ts:115:3 › Home — accesibilidad básica › A08 — adjuntar captura de Home al informe Playwright
+  [firefox-mobile] › a11y/playground.spec.ts:4:3 › Playground axe /
+  [firefox-mobile] › a11y/playground.spec.ts:4:3 › Playground axe /en/
+  [firefox-mobile] › e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado
+  [firefox-mobile] › e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado
+  [firefox-mobile] › e2e/home-bilingual.spec.ts:95:3 › Home / — salir del menú con Tab conserva el foco
+  [firefox-mobile] › e2e/home-bilingual.spec.ts:95:3 › Home /en/ — salir del menú con Tab conserva el foco
+  [firefox-mobile] › e2e/home.spec.ts:4:3 › Home — carga e integridad › F01 — respuesta HTTP satisfactoria
+  [firefox-mobile] › e2e/home.spec.ts:12:3 › Home — carga e integridad › F02 — estructura semántica
+  [firefox-mobile] › e2e/home.spec.ts:22:3 › Home — carga e integridad › F03 — secuencia de secciones
+  [firefox-mobile] › e2e/home.spec.ts:37:3 › Home — carga e integridad › F04 — identidad completa sin duplicación en Hero
+  [firefox-mobile] › e2e/home.spec.ts:54:3 › Home — carga e integridad › F05 — integridad de recursos gráficos
+  [firefox-mobile] › e2e/home.spec.ts:73:3 › Home — carga e integridad › F06 — ausencia de excepciones JavaScript no controladas
+  [firefox-mobile] › e2e/keyboard.spec.ts:85:3 › Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab
+  [firefox-mobile] › e2e/keyboard.spec.ts:104:3 › Home — interacción mediante teclado › F36 — indicador de foco visible
+  [firefox-mobile] › e2e/keyboard.spec.ts:128:3 › Home — interacción mediante teclado › F37 — elementos ocultos fuera del recorrido de foco
+  [firefox-mobile] › e2e/keyboard.spec.ts:183:3 › Home — interacción mediante teclado › F38 — activación de enlaces mediante teclado
+  [firefox-mobile] › e2e/navigation.spec.ts:42:3 › Home — navegación y enlaces › F07 — identidad enlazada a Home
+  [firefox-mobile] › e2e/navigation.spec.ts:48:3 › Home — navegación y enlaces › F08 — cinco opciones principales ordenadas
+  [firefox-mobile] › e2e/navigation.spec.ts:56:3 › Home — navegación y enlaces › F09 — dos CTA del Hero
+  [firefox-mobile] › e2e/navigation.spec.ts:68:3 › Home — navegación y enlaces › F10 — enlace de Conceptos
+  [firefox-mobile] › e2e/navigation.spec.ts:78:3 › Home — navegación y enlaces › F11 — cinco invitaciones de Descubre TGCV
+  [firefox-mobile] › e2e/navigation.spec.ts:97:3 › Home — navegación y enlaces › F12 — estado actual del selector de idioma
+  [firefox-mobile] › e2e/navigation.spec.ts:117:3 › Home — desplegable Aprende › F13 — apertura mediante clic
+  [firefox-mobile] › e2e/navigation.spec.ts:128:3 › Home — desplegable Aprende › F14 — cierre mediante clic
+  [firefox-mobile] › e2e/navigation.spec.ts:140:3 › Home — desplegable Aprende › F15 — cierre mediante clic exterior
+  [firefox-mobile] › e2e/navigation.spec.ts:152:3 › Home — desplegable Aprende › F16 — apertura mediante Enter
+  [firefox-mobile] › e2e/navigation.spec.ts:163:3 › Home — desplegable Aprende › F17 — Escape y recuperación del foco
+  [firefox-mobile] › e2e/navigation.spec.ts:184:3 › Home — menú compacto › F18 — estado inicial cerrado
+  [firefox-mobile] › e2e/navigation.spec.ts:192:3 › Home — menú compacto › F19 — apertura del menú
+  [firefox-mobile] › e2e/navigation.spec.ts:199:3 › Home — menú compacto › F20 — cierre del menú
+  [firefox-mobile] › e2e/navigation.spec.ts:209:3 › Home — menú compacto › F21 — estado accesible coherente
+  [firefox-mobile] › e2e/navigation.spec.ts:226:3 › Home — menú compacto › F22 — Aprende operativo dentro del menú
+  [firefox-mobile] › e2e/navigation.spec.ts:236:3 › Home — menú compacto › F23 — cierre conjunto de menú y Aprende
+  [firefox-mobile] › e2e/navigation.spec.ts:254:3 › Home — menú compacto › F24 — apertura y cierre mediante teclado
+  [firefox-mobile] › e2e/navigation.spec.ts:267:3 › Home — menú compacto › F25 — Escape y recuperación del foco
+  [firefox-mobile] › e2e/navigation.spec.ts:280:3 › Home — menú compacto › F26 — Escape consecutivo en Aprende y menú
+  [firefox-mobile] › e2e/playground.spec.ts:4:3 › Playground /
+  [firefox-mobile] › e2e/playground.spec.ts:4:3 › Playground /en/
+  [firefox-mobile] › e2e/playground.spec.ts:43:1 › static fallback
+  [firefox-mobile] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /
+  [firefox-mobile] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /en/
+  [firefox-mobile] › e2e/playground.spec.ts:83:1 › OBS-01 · corrupted draft permission suppresses structural claims
+  [firefox-mobile] › e2e/production.spec.ts:10:3 › Home — comportamiento en producción › F39 — maqueta del demostrador no renderizada
+  [firefox-mobile] › e2e/production.spec.ts:32:3 › Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible
+  [firefox-mobile] › e2e/production.spec.ts:54:3 › Home — comportamiento en producción › F41 — iconos sociales provisionales no renderizados
+  [firefox-mobile] › e2e/responsive.spec.ts:124:5 › / Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [firefox-mobile] › e2e/responsive.spec.ts:128:5 › / Home — composición responsive › F28 — adaptación de cabecera
+  [firefox-mobile] › e2e/responsive.spec.ts:132:5 › / Home — composición responsive › F29 — distribución de Conceptos
+  [firefox-mobile] › e2e/responsive.spec.ts:139:5 › / Home — composición responsive › F30 — distribución de Ámbitos
+  [firefox-mobile] › e2e/responsive.spec.ts:146:5 › / Home — composición responsive › F31 — distribución de Descubre TGCV
+  [firefox-mobile] › e2e/responsive.spec.ts:153:5 › / Home — composición responsive › F32 — distribución del Footer
+  [firefox-mobile] › e2e/responsive.spec.ts:172:5 › / Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [firefox-mobile] › e2e/responsive.spec.ts:204:5 › / Home — transiciones responsive › F34 — límites responsive aprobados
+  [firefox-mobile] › e2e/responsive.spec.ts:124:5 › /en/ Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [firefox-mobile] › e2e/responsive.spec.ts:128:5 › /en/ Home — composición responsive › F28 — adaptación de cabecera
+  [firefox-mobile] › e2e/responsive.spec.ts:132:5 › /en/ Home — composición responsive › F29 — distribución de Conceptos
+  [firefox-mobile] › e2e/responsive.spec.ts:139:5 › /en/ Home — composición responsive › F30 — distribución de Ámbitos
+  [firefox-mobile] › e2e/responsive.spec.ts:146:5 › /en/ Home — composición responsive › F31 — distribución de Descubre TGCV
+  [firefox-mobile] › e2e/responsive.spec.ts:153:5 › /en/ Home — composición responsive › F32 — distribución del Footer
+  [firefox-mobile] › e2e/responsive.spec.ts:172:5 › /en/ Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [firefox-mobile] › e2e/responsive.spec.ts:204:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados
+  [webkit-desktop] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú
+  [webkit-desktop] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú
+  [webkit-desktop] › a11y/home.accessibility.spec.ts:26:3 › Home — accesibilidad básica › A01 — carga efectiva y estructura semántica
+  [webkit-desktop] › a11y/home.accessibility.spec.ts:34:3 › Home — accesibilidad básica › A02–A03 — auditoría WCAG y reglas seleccionadas
+  [webkit-desktop] › a11y/home.accessibility.spec.ts:54:3 › Home — accesibilidad básica › A04 — auditar el menú compacto abierto
+  [webkit-desktop] › a11y/home.accessibility.spec.ts:71:3 › Home — accesibilidad básica › A05 — navegar con Tab y comprobar el indicador de foco
+  [webkit-desktop] › a11y/home.accessibility.spec.ts:83:3 › Home — accesibilidad básica › A06–A07 — detectar el defecto inyectado y comprobar la restauración
+  [webkit-desktop] › a11y/home.accessibility.spec.ts:115:3 › Home — accesibilidad básica › A08 — adjuntar captura de Home al informe Playwright
+  [webkit-desktop] › a11y/playground.spec.ts:4:3 › Playground axe /
+  [webkit-desktop] › a11y/playground.spec.ts:4:3 › Playground axe /en/
+  [webkit-desktop] › e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado
+  [webkit-desktop] › e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado
+  [webkit-desktop] › e2e/home-bilingual.spec.ts:95:3 › Home / — salir del menú con Tab conserva el foco
+  [webkit-desktop] › e2e/home-bilingual.spec.ts:95:3 › Home /en/ — salir del menú con Tab conserva el foco
+  [webkit-desktop] › e2e/home.spec.ts:4:3 › Home — carga e integridad › F01 — respuesta HTTP satisfactoria
+  [webkit-desktop] › e2e/home.spec.ts:12:3 › Home — carga e integridad › F02 — estructura semántica
+  [webkit-desktop] › e2e/home.spec.ts:22:3 › Home — carga e integridad › F03 — secuencia de secciones
+  [webkit-desktop] › e2e/home.spec.ts:37:3 › Home — carga e integridad › F04 — identidad completa sin duplicación en Hero
+  [webkit-desktop] › e2e/home.spec.ts:54:3 › Home — carga e integridad › F05 — integridad de recursos gráficos
+  [webkit-desktop] › e2e/home.spec.ts:73:3 › Home — carga e integridad › F06 — ausencia de excepciones JavaScript no controladas
+  [webkit-desktop] › e2e/keyboard.spec.ts:85:3 › Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab
+  [webkit-desktop] › e2e/keyboard.spec.ts:104:3 › Home — interacción mediante teclado › F36 — indicador de foco visible
+  [webkit-desktop] › e2e/keyboard.spec.ts:128:3 › Home — interacción mediante teclado › F37 — elementos ocultos fuera del recorrido de foco
+  [webkit-desktop] › e2e/keyboard.spec.ts:183:3 › Home — interacción mediante teclado › F38 — activación de enlaces mediante teclado
+  [webkit-desktop] › e2e/navigation.spec.ts:42:3 › Home — navegación y enlaces › F07 — identidad enlazada a Home
+  [webkit-desktop] › e2e/navigation.spec.ts:48:3 › Home — navegación y enlaces › F08 — cinco opciones principales ordenadas
+  [webkit-desktop] › e2e/navigation.spec.ts:56:3 › Home — navegación y enlaces › F09 — dos CTA del Hero
+  [webkit-desktop] › e2e/navigation.spec.ts:68:3 › Home — navegación y enlaces › F10 — enlace de Conceptos
+  [webkit-desktop] › e2e/navigation.spec.ts:78:3 › Home — navegación y enlaces › F11 — cinco invitaciones de Descubre TGCV
+  [webkit-desktop] › e2e/navigation.spec.ts:97:3 › Home — navegación y enlaces › F12 — estado actual del selector de idioma
+  [webkit-desktop] › e2e/navigation.spec.ts:117:3 › Home — desplegable Aprende › F13 — apertura mediante clic
+  [webkit-desktop] › e2e/navigation.spec.ts:128:3 › Home — desplegable Aprende › F14 — cierre mediante clic
+  [webkit-desktop] › e2e/navigation.spec.ts:140:3 › Home — desplegable Aprende › F15 — cierre mediante clic exterior
+  [webkit-desktop] › e2e/navigation.spec.ts:152:3 › Home — desplegable Aprende › F16 — apertura mediante Enter
+  [webkit-desktop] › e2e/navigation.spec.ts:163:3 › Home — desplegable Aprende › F17 — Escape y recuperación del foco
+  [webkit-desktop] › e2e/navigation.spec.ts:184:3 › Home — menú compacto › F18 — estado inicial cerrado
+  [webkit-desktop] › e2e/navigation.spec.ts:192:3 › Home — menú compacto › F19 — apertura del menú
+  [webkit-desktop] › e2e/navigation.spec.ts:199:3 › Home — menú compacto › F20 — cierre del menú
+  [webkit-desktop] › e2e/navigation.spec.ts:209:3 › Home — menú compacto › F21 — estado accesible coherente
+  [webkit-desktop] › e2e/navigation.spec.ts:226:3 › Home — menú compacto › F22 — Aprende operativo dentro del menú
+  [webkit-desktop] › e2e/navigation.spec.ts:236:3 › Home — menú compacto › F23 — cierre conjunto de menú y Aprende
+  [webkit-desktop] › e2e/navigation.spec.ts:254:3 › Home — menú compacto › F24 — apertura y cierre mediante teclado
+  [webkit-desktop] › e2e/navigation.spec.ts:267:3 › Home — menú compacto › F25 — Escape y recuperación del foco
+  [webkit-desktop] › e2e/navigation.spec.ts:280:3 › Home — menú compacto › F26 — Escape consecutivo en Aprende y menú
+  [webkit-desktop] › e2e/playground.spec.ts:4:3 › Playground /
+  [webkit-desktop] › e2e/playground.spec.ts:4:3 › Playground /en/
+  [webkit-desktop] › e2e/playground.spec.ts:43:1 › static fallback
+  [webkit-desktop] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /
+  [webkit-desktop] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /en/
+  [webkit-desktop] › e2e/playground.spec.ts:83:1 › OBS-01 · corrupted draft permission suppresses structural claims
+  [webkit-desktop] › e2e/production.spec.ts:10:3 › Home — comportamiento en producción › F39 — maqueta del demostrador no renderizada
+  [webkit-desktop] › e2e/production.spec.ts:32:3 › Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible
+  [webkit-desktop] › e2e/production.spec.ts:54:3 › Home — comportamiento en producción › F41 — iconos sociales provisionales no renderizados
+  [webkit-desktop] › e2e/responsive.spec.ts:124:5 › / Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [webkit-desktop] › e2e/responsive.spec.ts:128:5 › / Home — composición responsive › F28 — adaptación de cabecera
+  [webkit-desktop] › e2e/responsive.spec.ts:132:5 › / Home — composición responsive › F29 — distribución de Conceptos
+  [webkit-desktop] › e2e/responsive.spec.ts:139:5 › / Home — composición responsive › F30 — distribución de Ámbitos
+  [webkit-desktop] › e2e/responsive.spec.ts:146:5 › / Home — composición responsive › F31 — distribución de Descubre TGCV
+  [webkit-desktop] › e2e/responsive.spec.ts:153:5 › / Home — composición responsive › F32 — distribución del Footer
+  [webkit-desktop] › e2e/responsive.spec.ts:172:5 › / Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [webkit-desktop] › e2e/responsive.spec.ts:204:5 › / Home — transiciones responsive › F34 — límites responsive aprobados
+  [webkit-desktop] › e2e/responsive.spec.ts:124:5 › /en/ Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [webkit-desktop] › e2e/responsive.spec.ts:128:5 › /en/ Home — composición responsive › F28 — adaptación de cabecera
+  [webkit-desktop] › e2e/responsive.spec.ts:132:5 › /en/ Home — composición responsive › F29 — distribución de Conceptos
+  [webkit-desktop] › e2e/responsive.spec.ts:139:5 › /en/ Home — composición responsive › F30 — distribución de Ámbitos
+  [webkit-desktop] › e2e/responsive.spec.ts:146:5 › /en/ Home — composición responsive › F31 — distribución de Descubre TGCV
+  [webkit-desktop] › e2e/responsive.spec.ts:153:5 › /en/ Home — composición responsive › F32 — distribución del Footer
+  [webkit-desktop] › e2e/responsive.spec.ts:172:5 › /en/ Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [webkit-desktop] › e2e/responsive.spec.ts:204:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados
+  [webkit-tablet] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú
+  [webkit-tablet] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú
+  [webkit-tablet] › a11y/home.accessibility.spec.ts:26:3 › Home — accesibilidad básica › A01 — carga efectiva y estructura semántica
+  [webkit-tablet] › a11y/home.accessibility.spec.ts:34:3 › Home — accesibilidad básica › A02–A03 — auditoría WCAG y reglas seleccionadas
+  [webkit-tablet] › a11y/home.accessibility.spec.ts:54:3 › Home — accesibilidad básica › A04 — auditar el menú compacto abierto
+  [webkit-tablet] › a11y/home.accessibility.spec.ts:71:3 › Home — accesibilidad básica › A05 — navegar con Tab y comprobar el indicador de foco
+  [webkit-tablet] › a11y/home.accessibility.spec.ts:83:3 › Home — accesibilidad básica › A06–A07 — detectar el defecto inyectado y comprobar la restauración
+  [webkit-tablet] › a11y/home.accessibility.spec.ts:115:3 › Home — accesibilidad básica › A08 — adjuntar captura de Home al informe Playwright
+  [webkit-tablet] › a11y/playground.spec.ts:4:3 › Playground axe /
+  [webkit-tablet] › a11y/playground.spec.ts:4:3 › Playground axe /en/
+  [webkit-tablet] › e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado
+  [webkit-tablet] › e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado
+  [webkit-tablet] › e2e/home-bilingual.spec.ts:95:3 › Home / — salir del menú con Tab conserva el foco
+  [webkit-tablet] › e2e/home-bilingual.spec.ts:95:3 › Home /en/ — salir del menú con Tab conserva el foco
+  [webkit-tablet] › e2e/home.spec.ts:4:3 › Home — carga e integridad › F01 — respuesta HTTP satisfactoria
+  [webkit-tablet] › e2e/home.spec.ts:12:3 › Home — carga e integridad › F02 — estructura semántica
+  [webkit-tablet] › e2e/home.spec.ts:22:3 › Home — carga e integridad › F03 — secuencia de secciones
+  [webkit-tablet] › e2e/home.spec.ts:37:3 › Home — carga e integridad › F04 — identidad completa sin duplicación en Hero
+  [webkit-tablet] › e2e/home.spec.ts:54:3 › Home — carga e integridad › F05 — integridad de recursos gráficos
+  [webkit-tablet] › e2e/home.spec.ts:73:3 › Home — carga e integridad › F06 — ausencia de excepciones JavaScript no controladas
+  [webkit-tablet] › e2e/keyboard.spec.ts:85:3 › Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab
+  [webkit-tablet] › e2e/keyboard.spec.ts:104:3 › Home — interacción mediante teclado › F36 — indicador de foco visible
+  [webkit-tablet] › e2e/keyboard.spec.ts:128:3 › Home — interacción mediante teclado › F37 — elementos ocultos fuera del recorrido de foco
+  [webkit-tablet] › e2e/keyboard.spec.ts:183:3 › Home — interacción mediante teclado › F38 — activación de enlaces mediante teclado
+  [webkit-tablet] › e2e/navigation.spec.ts:42:3 › Home — navegación y enlaces › F07 — identidad enlazada a Home
+  [webkit-tablet] › e2e/navigation.spec.ts:48:3 › Home — navegación y enlaces › F08 — cinco opciones principales ordenadas
+  [webkit-tablet] › e2e/navigation.spec.ts:56:3 › Home — navegación y enlaces › F09 — dos CTA del Hero
+  [webkit-tablet] › e2e/navigation.spec.ts:68:3 › Home — navegación y enlaces › F10 — enlace de Conceptos
+  [webkit-tablet] › e2e/navigation.spec.ts:78:3 › Home — navegación y enlaces › F11 — cinco invitaciones de Descubre TGCV
+  [webkit-tablet] › e2e/navigation.spec.ts:97:3 › Home — navegación y enlaces › F12 — estado actual del selector de idioma
+  [webkit-tablet] › e2e/navigation.spec.ts:117:3 › Home — desplegable Aprende › F13 — apertura mediante clic
+  [webkit-tablet] › e2e/navigation.spec.ts:128:3 › Home — desplegable Aprende › F14 — cierre mediante clic
+  [webkit-tablet] › e2e/navigation.spec.ts:140:3 › Home — desplegable Aprende › F15 — cierre mediante clic exterior
+  [webkit-tablet] › e2e/navigation.spec.ts:152:3 › Home — desplegable Aprende › F16 — apertura mediante Enter
+  [webkit-tablet] › e2e/navigation.spec.ts:163:3 › Home — desplegable Aprende › F17 — Escape y recuperación del foco
+  [webkit-tablet] › e2e/navigation.spec.ts:184:3 › Home — menú compacto › F18 — estado inicial cerrado
+  [webkit-tablet] › e2e/navigation.spec.ts:192:3 › Home — menú compacto › F19 — apertura del menú
+  [webkit-tablet] › e2e/navigation.spec.ts:199:3 › Home — menú compacto › F20 — cierre del menú
+  [webkit-tablet] › e2e/navigation.spec.ts:209:3 › Home — menú compacto › F21 — estado accesible coherente
+  [webkit-tablet] › e2e/navigation.spec.ts:226:3 › Home — menú compacto › F22 — Aprende operativo dentro del menú
+  [webkit-tablet] › e2e/navigation.spec.ts:236:3 › Home — menú compacto › F23 — cierre conjunto de menú y Aprende
+  [webkit-tablet] › e2e/navigation.spec.ts:254:3 › Home — menú compacto › F24 — apertura y cierre mediante teclado
+  [webkit-tablet] › e2e/navigation.spec.ts:267:3 › Home — menú compacto › F25 — Escape y recuperación del foco
+  [webkit-tablet] › e2e/navigation.spec.ts:280:3 › Home — menú compacto › F26 — Escape consecutivo en Aprende y menú
+  [webkit-tablet] › e2e/playground.spec.ts:4:3 › Playground /
+  [webkit-tablet] › e2e/playground.spec.ts:4:3 › Playground /en/
+  [webkit-tablet] › e2e/playground.spec.ts:43:1 › static fallback
+  [webkit-tablet] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /
+  [webkit-tablet] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /en/
+  [webkit-tablet] › e2e/playground.spec.ts:83:1 › OBS-01 · corrupted draft permission suppresses structural claims
+  [webkit-tablet] › e2e/production.spec.ts:10:3 › Home — comportamiento en producción › F39 — maqueta del demostrador no renderizada
+  [webkit-tablet] › e2e/production.spec.ts:32:3 › Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible
+  [webkit-tablet] › e2e/production.spec.ts:54:3 › Home — comportamiento en producción › F41 — iconos sociales provisionales no renderizados
+  [webkit-tablet] › e2e/responsive.spec.ts:124:5 › / Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [webkit-tablet] › e2e/responsive.spec.ts:128:5 › / Home — composición responsive › F28 — adaptación de cabecera
+  [webkit-tablet] › e2e/responsive.spec.ts:132:5 › / Home — composición responsive › F29 — distribución de Conceptos
+  [webkit-tablet] › e2e/responsive.spec.ts:139:5 › / Home — composición responsive › F30 — distribución de Ámbitos
+  [webkit-tablet] › e2e/responsive.spec.ts:146:5 › / Home — composición responsive › F31 — distribución de Descubre TGCV
+  [webkit-tablet] › e2e/responsive.spec.ts:153:5 › / Home — composición responsive › F32 — distribución del Footer
+  [webkit-tablet] › e2e/responsive.spec.ts:172:5 › / Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [webkit-tablet] › e2e/responsive.spec.ts:204:5 › / Home — transiciones responsive › F34 — límites responsive aprobados
+  [webkit-tablet] › e2e/responsive.spec.ts:124:5 › /en/ Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [webkit-tablet] › e2e/responsive.spec.ts:128:5 › /en/ Home — composición responsive › F28 — adaptación de cabecera
+  [webkit-tablet] › e2e/responsive.spec.ts:132:5 › /en/ Home — composición responsive › F29 — distribución de Conceptos
+  [webkit-tablet] › e2e/responsive.spec.ts:139:5 › /en/ Home — composición responsive › F30 — distribución de Ámbitos
+  [webkit-tablet] › e2e/responsive.spec.ts:146:5 › /en/ Home — composición responsive › F31 — distribución de Descubre TGCV
+  [webkit-tablet] › e2e/responsive.spec.ts:153:5 › /en/ Home — composición responsive › F32 — distribución del Footer
+  [webkit-tablet] › e2e/responsive.spec.ts:172:5 › /en/ Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [webkit-tablet] › e2e/responsive.spec.ts:204:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados
+  [webkit-mobile] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú
+  [webkit-mobile] › a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú
+  [webkit-mobile] › a11y/home.accessibility.spec.ts:26:3 › Home — accesibilidad básica › A01 — carga efectiva y estructura semántica
+  [webkit-mobile] › a11y/home.accessibility.spec.ts:34:3 › Home — accesibilidad básica › A02–A03 — auditoría WCAG y reglas seleccionadas
+  [webkit-mobile] › a11y/home.accessibility.spec.ts:54:3 › Home — accesibilidad básica › A04 — auditar el menú compacto abierto
+  [webkit-mobile] › a11y/home.accessibility.spec.ts:71:3 › Home — accesibilidad básica › A05 — navegar con Tab y comprobar el indicador de foco
+  [webkit-mobile] › a11y/home.accessibility.spec.ts:83:3 › Home — accesibilidad básica › A06–A07 — detectar el defecto inyectado y comprobar la restauración
+  [webkit-mobile] › a11y/home.accessibility.spec.ts:115:3 › Home — accesibilidad básica › A08 — adjuntar captura de Home al informe Playwright
+  [webkit-mobile] › a11y/playground.spec.ts:4:3 › Playground axe /
+  [webkit-mobile] › a11y/playground.spec.ts:4:3 › Playground axe /en/
+  [webkit-mobile] › e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado
+  [webkit-mobile] › e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado
+  [webkit-mobile] › e2e/home-bilingual.spec.ts:95:3 › Home / — salir del menú con Tab conserva el foco
+  [webkit-mobile] › e2e/home-bilingual.spec.ts:95:3 › Home /en/ — salir del menú con Tab conserva el foco
+  [webkit-mobile] › e2e/home.spec.ts:4:3 › Home — carga e integridad › F01 — respuesta HTTP satisfactoria
+  [webkit-mobile] › e2e/home.spec.ts:12:3 › Home — carga e integridad › F02 — estructura semántica
+  [webkit-mobile] › e2e/home.spec.ts:22:3 › Home — carga e integridad › F03 — secuencia de secciones
+  [webkit-mobile] › e2e/home.spec.ts:37:3 › Home — carga e integridad › F04 — identidad completa sin duplicación en Hero
+  [webkit-mobile] › e2e/home.spec.ts:54:3 › Home — carga e integridad › F05 — integridad de recursos gráficos
+  [webkit-mobile] › e2e/home.spec.ts:73:3 › Home — carga e integridad › F06 — ausencia de excepciones JavaScript no controladas
+  [webkit-mobile] › e2e/keyboard.spec.ts:85:3 › Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab
+  [webkit-mobile] › e2e/keyboard.spec.ts:104:3 › Home — interacción mediante teclado › F36 — indicador de foco visible
+  [webkit-mobile] › e2e/keyboard.spec.ts:128:3 › Home — interacción mediante teclado › F37 — elementos ocultos fuera del recorrido de foco
+  [webkit-mobile] › e2e/keyboard.spec.ts:183:3 › Home — interacción mediante teclado › F38 — activación de enlaces mediante teclado
+  [webkit-mobile] › e2e/navigation.spec.ts:42:3 › Home — navegación y enlaces › F07 — identidad enlazada a Home
+  [webkit-mobile] › e2e/navigation.spec.ts:48:3 › Home — navegación y enlaces › F08 — cinco opciones principales ordenadas
+  [webkit-mobile] › e2e/navigation.spec.ts:56:3 › Home — navegación y enlaces › F09 — dos CTA del Hero
+  [webkit-mobile] › e2e/navigation.spec.ts:68:3 › Home — navegación y enlaces › F10 — enlace de Conceptos
+  [webkit-mobile] › e2e/navigation.spec.ts:78:3 › Home — navegación y enlaces › F11 — cinco invitaciones de Descubre TGCV
+  [webkit-mobile] › e2e/navigation.spec.ts:97:3 › Home — navegación y enlaces › F12 — estado actual del selector de idioma
+  [webkit-mobile] › e2e/navigation.spec.ts:117:3 › Home — desplegable Aprende › F13 — apertura mediante clic
+  [webkit-mobile] › e2e/navigation.spec.ts:128:3 › Home — desplegable Aprende › F14 — cierre mediante clic
+  [webkit-mobile] › e2e/navigation.spec.ts:140:3 › Home — desplegable Aprende › F15 — cierre mediante clic exterior
+  [webkit-mobile] › e2e/navigation.spec.ts:152:3 › Home — desplegable Aprende › F16 — apertura mediante Enter
+  [webkit-mobile] › e2e/navigation.spec.ts:163:3 › Home — desplegable Aprende › F17 — Escape y recuperación del foco
+  [webkit-mobile] › e2e/navigation.spec.ts:184:3 › Home — menú compacto › F18 — estado inicial cerrado
+  [webkit-mobile] › e2e/navigation.spec.ts:192:3 › Home — menú compacto › F19 — apertura del menú
+  [webkit-mobile] › e2e/navigation.spec.ts:199:3 › Home — menú compacto › F20 — cierre del menú
+  [webkit-mobile] › e2e/navigation.spec.ts:209:3 › Home — menú compacto › F21 — estado accesible coherente
+  [webkit-mobile] › e2e/navigation.spec.ts:226:3 › Home — menú compacto › F22 — Aprende operativo dentro del menú
+  [webkit-mobile] › e2e/navigation.spec.ts:236:3 › Home — menú compacto › F23 — cierre conjunto de menú y Aprende
+  [webkit-mobile] › e2e/navigation.spec.ts:254:3 › Home — menú compacto › F24 — apertura y cierre mediante teclado
+  [webkit-mobile] › e2e/navigation.spec.ts:267:3 › Home — menú compacto › F25 — Escape y recuperación del foco
+  [webkit-mobile] › e2e/navigation.spec.ts:280:3 › Home — menú compacto › F26 — Escape consecutivo en Aprende y menú
+  [webkit-mobile] › e2e/playground.spec.ts:4:3 › Playground /
+  [webkit-mobile] › e2e/playground.spec.ts:4:3 › Playground /en/
+  [webkit-mobile] › e2e/playground.spec.ts:43:1 › static fallback
+  [webkit-mobile] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /
+  [webkit-mobile] › e2e/playground.spec.ts:54:3 › OBS-01/02 · /en/
+  [webkit-mobile] › e2e/playground.spec.ts:83:1 › OBS-01 · corrupted draft permission suppresses structural claims
+  [webkit-mobile] › e2e/production.spec.ts:10:3 › Home — comportamiento en producción › F39 — maqueta del demostrador no renderizada
+  [webkit-mobile] › e2e/production.spec.ts:32:3 › Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible
+  [webkit-mobile] › e2e/production.spec.ts:54:3 › Home — comportamiento en producción › F41 — iconos sociales provisionales no renderizados
+  [webkit-mobile] › e2e/responsive.spec.ts:124:5 › / Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [webkit-mobile] › e2e/responsive.spec.ts:128:5 › / Home — composición responsive › F28 — adaptación de cabecera
+  [webkit-mobile] › e2e/responsive.spec.ts:132:5 › / Home — composición responsive › F29 — distribución de Conceptos
+  [webkit-mobile] › e2e/responsive.spec.ts:139:5 › / Home — composición responsive › F30 — distribución de Ámbitos
+  [webkit-mobile] › e2e/responsive.spec.ts:146:5 › / Home — composición responsive › F31 — distribución de Descubre TGCV
+  [webkit-mobile] › e2e/responsive.spec.ts:153:5 › / Home — composición responsive › F32 — distribución del Footer
+  [webkit-mobile] › e2e/responsive.spec.ts:172:5 › / Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [webkit-mobile] › e2e/responsive.spec.ts:204:5 › / Home — transiciones responsive › F34 — límites responsive aprobados
+  [webkit-mobile] › e2e/responsive.spec.ts:124:5 › /en/ Home — composición responsive › F27 — ausencia de desbordamiento horizontal
+  [webkit-mobile] › e2e/responsive.spec.ts:128:5 › /en/ Home — composición responsive › F28 — adaptación de cabecera
+  [webkit-mobile] › e2e/responsive.spec.ts:132:5 › /en/ Home — composición responsive › F29 — distribución de Conceptos
+  [webkit-mobile] › e2e/responsive.spec.ts:139:5 › /en/ Home — composición responsive › F30 — distribución de Ámbitos
+  [webkit-mobile] › e2e/responsive.spec.ts:146:5 › /en/ Home — composición responsive › F31 — distribución de Descubre TGCV
+  [webkit-mobile] › e2e/responsive.spec.ts:153:5 › /en/ Home — composición responsive › F32 — distribución del Footer
+  [webkit-mobile] › e2e/responsive.spec.ts:172:5 › /en/ Home — transiciones responsive › F33 — restablecimiento del menú al cambiar de anchura
+  [webkit-mobile] › e2e/responsive.spec.ts:204:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados
+Total: 621 tests in 10 files

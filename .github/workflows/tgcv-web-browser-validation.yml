@@ -1,0 +1,175 @@
+name: TGCV Web Browser Validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_branch:
+        description: Rama candidata autorizada
+        required: true
+        type: string
+      candidate_sha:
+        description: SHA completo autorizado
+        required: true
+        type: string
+      mode:
+        description: Modalidad autorizada
+        required: true
+        type: choice
+        options:
+          - e2e
+          - a11y
+          - full
+
+permissions:
+  contents: read
+concurrency:
+  group: tgcv-web-pt43-single
+  cancel-in-progress: false
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      KIT: ${{ github.workspace }}/qa/kit
+      QA_OUT: ${{ github.workspace }}/evidence
+      QA_CONTROL: ${{ github.workspace }}/control/web/dist
+      ASTRO_TELEMETRY_DISABLED: '1'
+      EXPECTED: 412b1810be43c91d1d34dab1d7b900c5414b9862
+    steps:
+      - id: gate
+        timeout-minutes: 1
+        env:
+          OK: ${{ github.repository == 'jcarmonabastida-pixel/TGCV' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/qa/pt4-3-preflight-001' && github.workflow_sha == github.sha && github.ref_protected && github.run_attempt == 1 && inputs.mode == 'full' && inputs.candidate_branch == 'web/pt4-3-cor-001' && inputs.candidate_sha == env.EXPECTED }}
+          BRANCH: ${{ inputs.candidate_branch }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          test "$OK" = true
+          test "$GITHUB_REF" = refs/heads/qa/pt4-3-preflight-001
+          test "$GITHUB_REPOSITORY" = jcarmonabastida-pixel/TGCV
+          test "$BRANCH" = web/pt4-3-cor-001
+          test "$MODE" = full
+          test "$(df --output=avail -B1 . | tail -1)" -ge 10737418240
+          mkdir "$QA_OUT" control
+      - id: coordinator
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        timeout-minutes: 3
+        with:
+          path: qa
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: kit
+      - id: candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        timeout-minutes: 4
+        with:
+          path: subject
+          ref: refs/heads/web/pt4-3-cor-001
+          fetch-depth: 3
+          persist-credentials: false
+      - id: identity
+        timeout-minutes: 2
+        run: |
+          test "$(git -C qa rev-parse HEAD)" = "$GITHUB_SHA"
+          (cd "$KIT" && sha256sum -c SHA256SUMS)
+          bash "$KIT/identity.sh" subject | tee "$QA_OUT/identity.log"
+          git -C subject archive HEAD^^ web | tar -xf - -C control
+          cmp subject/web/package-lock.json control/web/package-lock.json
+      - id: node
+        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        timeout-minutes: 2
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - id: build
+        timeout-minutes: 10
+        run: |
+          test "$(node -v)" = v22.23.5
+          test "$(npm -v)" = 10.9.9
+          for root in control subject; do
+            (cd "$root/web"; setpriv --no-new-privs npm ci --engine-strict --strict-peer-deps --include=optional
+             setpriv --no-new-privs npm run build) | tee "$QA_OUT/$root.log"
+          done
+      - id: browsers
+        timeout-minutes: 8
+        working-directory: subject/web
+        run: ./node_modules/.bin/playwright install --with-deps --no-shell chromium firefox webkit
+      - id: sandbox
+        timeout-minutes: 3
+        working-directory: subject/web
+        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
+      - id: probe
+        timeout-minutes: 2
+        working-directory: subject/web
+        env:
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+        run: |
+          test -x "$TGCV_CHROMIUM_EXECUTABLE"
+          setpriv --no-new-privs node ../.github/scripts/tgcv-chromium-probe.mjs | tee "$QA_OUT/probe.log"
+          echo "TGCV_CHROMIUM_EXECUTABLE=$TGCV_CHROMIUM_EXECUTABLE" >> "$GITHUB_ENV"
+      - id: contracts
+        timeout-minutes: 4
+        working-directory: subject/web
+        run: |
+          python3 "$KIT/admit.py" source src/components/playground/catalog.json
+          setpriv --no-new-privs ./node_modules/.bin/vitest run --reporter=json --outputFile="$QA_OUT/unit.json"
+          python3 "$KIT/admit.py" unit "$QA_OUT/unit.json"
+          setpriv --no-new-privs ./node_modules/.bin/playwright test --list --reporter=json > "$QA_OUT/list.json"
+          python3 "$KIT/admit.py" list "$QA_OUT/list.json"
+      - id: suite
+        timeout-minutes: 48
+        working-directory: subject/web
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ env.QA_OUT }}/suite.json
+          PLAYWRIGHT_HTML_OUTPUT_DIR: ${{ env.QA_OUT }}/html
+          PLAYWRIGHT_HTML_OPEN: never
+        run: |
+          setpriv --no-new-privs ./node_modules/.bin/playwright test --workers=1 --retries=0 --reporter=json,html,list --output="$QA_OUT/results" | tee "$QA_OUT/suite.log"
+          python3 "$KIT/admit.py" suite "$QA_OUT/suite.json"
+      - id: lab
+        timeout-minutes: 9
+        working-directory: subject/web
+        run: |
+          setpriv --no-new-privs node "$KIT/review.mjs" | tee "$QA_OUT/review.log"
+          python3 "$KIT/admit.py" lab "$QA_OUT"
+      - id: perf
+        timeout-minutes: 9
+        working-directory: subject/web
+        run: |
+          setpriv --no-new-privs node "$KIT/perf.mjs" | tee "$QA_OUT/perf.log"
+          python3 "$KIT/admit.py" perf "$QA_OUT/timings.jsonl" | tee "$QA_OUT/A11.txt"
+          bash "$KIT/identity.sh" ..
+          (cd "$KIT" && sha256sum -c SHA256SUMS)
+      - id: cleanup
+        if: always() && steps.sandbox.outputs.directory != ''
+        timeout-minutes: 2
+        env:
+          STAGE: ${{ steps.sandbox.outputs.directory }}
+        run: bash subject/.github/scripts/tgcv-chromium-sandbox.sh cleanup "$STAGE"
+      - id: seal
+        if: always() && steps.identity.outcome == 'success'
+        timeout-minutes: 3
+        env:
+          PHASES: ${{ toJSON(steps) }}
+        run: python3 "$KIT/seal.py"
+      - id: archive
+        if: always() && steps.identity.outcome == 'success' && steps.seal.outputs.ready == 'yes'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        timeout-minutes: 6
+        with:
+          name: pt43-${{ github.run_id }}-${{ github.run_attempt }}
+          path: payload.zip
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - if: always() && steps.archive.outcome == 'success'
+        timeout-minutes: 1
+        env:
+          ID: ${{ steps.archive.outputs.artifact-id }}
+          DIGEST: ${{ steps.archive.outputs.artifact-digest }}
+        run: |
+          test -n "$ID" && test -n "$DIGEST" || exit 1
+          echo "$ID $DIGEST"
+          sha256sum payload.zip

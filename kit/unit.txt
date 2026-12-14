@@ -1,0 +1,14 @@
+A1–2 structural veto, unknown and malformed input
+A3–5 locked reference and ordered contrasts
+A6 integrity and stale selection
+A7 H3
+OBS-01: independent structural admission and recovery
+OBS-01: reject inconsistent calculations, distinguish unavailable calculator
+does not expose placeholders in production
+does not provide placeholders when development has active channels
+excludes HTTP links
+excludes empty links
+excludes links containing whitespace
+preserves active HTTPS channels
+provides placeholders in development without active channels
+retains only accepted channels in a mixed configuration
