@@ -1,0 +1,119 @@
+web/design-ref-001 · ff73b0b120c86f88f8871cf22ca1b75bffbdcda5
+
+> web@0.0.1 validate
+> npm run check && npm run lint && npm run format:check && npm run test && npm run build
+
+
+> web@0.0.1 check
+> astro check
+
+19:43:32 [content] Syncing content
+19:43:32 [content] Synced content
+19:43:32 [types] Generated 965ms
+Result (49 files):
+- 0 errors
+- 0 warnings
+- 0 hints
+
+
+> web@0.0.1 lint
+> eslint .
+
+
+> web@0.0.1 format:check
+> prettier --check "**/*.{astro,js,mjs,cjs,ts,tsx,jsx,css,scss,json}"
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> web@0.0.1 test
+> vitest run
+
+
+
+
+ Test Files  3 passed (3)
+      Tests  20 passed (20)
+   Start at  19:43:41
+   Duration  617ms (transform 33%, import 32%, tests 22%, worker 11%)
+
+    Isolate  3 workers spawned · ~133ms startup each (spawn + environment, per file)
+             at least ~266ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+> web@0.0.1 build
+> astro build
+
+19:43:44 [content] Syncing content
+19:43:44 [content] Synced content
+19:43:44 [types] Generated 533ms
+19:43:44 [build] output: "static"
+19:43:44 [build] mode: "static"
+19:43:44 [build] Collecting build info...
+19:43:44 [build] ✓ Completed in 711ms.
+19:43:44 [build] Building static entrypoints...
+19:43:45 [vite] ✓ built in 358ms
+19:43:45 [vite] ✓ built in 55ms
+19:43:45 [build] Rearranging server assets...
+
+ generating static routes
+19:43:45 [WARN] [content] The collection "i18n" does not exist or is empty. Please check your content config file for errors.
+19:43:45 [WARN] [content] The collection "docs" does not exist or is empty. Please check your content config file for errors.
+19:43:45   ├─ /404.html (+23ms)
+19:43:45   ├─ /en/explore/index.html (+6ms)
+19:43:45   ├─ /en/index.html (+4ms)
+19:43:45   ├─ /explora/index.html (+2ms)
+19:43:45   ├─ /index.html (+3ms)
+19:43:45 ✓ Completed in 68ms.
+
+19:43:45 [build] ✓ Completed in 535ms.
+19:43:45 [starlight:pagefind] Building search index with Pagefind...
+19:43:45 [starlight:pagefind] Found 5 HTML files.
+19:43:45 [starlight:pagefind] Finished building search index in 22ms.
+19:43:45 [WARN] [@astrojs/sitemap] The Sitemap integration requires the `site` astro.config option. Skipping.
+19:43:45 [build] 5 page(s) built in 1.27s
+19:43:45 [build] Complete!
+  ✓   1 [chromium-desktop] › tests/a11y/explore.spec.ts:5:3 › Explora /explora/ (4.5s)
+  ✓   3 [chromium-desktop] › tests/a11y/explore.spec.ts:5:3 › Explora /en/explore/ (2.5s)
+  ✓   2 [chromium-desktop] › tests/a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú (6.1s)
+  ✓   4 [chromium-desktop] › tests/a11y/playground.spec.ts:4:3 › Playground axe / (4.3s)
+  ✓   5 [chromium-desktop] › tests/a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú (4.8s)
+  ✓   7 [chromium-desktop] › tests/e2e/explore.spec.ts:5:3 › PT1.2 es (2.7s)
+  ✓   6 [chromium-desktop] › tests/a11y/playground.spec.ts:4:3 › Playground axe /en/ (4.7s)
+  ✓   8 [chromium-desktop] › tests/e2e/explore.spec.ts:5:3 › PT1.2 en (2.7s)
+  ✓   9 [chromium-desktop] › tests/e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado (3.1s)
+  ✓  11 [chromium-desktop] › tests/e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado (2.7s)
+  ✓  10 [chromium-desktop] › tests/e2e/playground.spec.ts:4:3 › Playground / (6.1s)
+  ✓  12 [chromium-desktop] › tests/e2e/responsive.spec.ts:211:5 › / Home — transiciones responsive › F34 — límites responsive aprobados (4.0s)
+  ✓  13 [chromium-desktop] › tests/e2e/playground.spec.ts:4:3 › Playground /en/ (6.2s)
+  ✓  14 [chromium-desktop] › tests/e2e/responsive.spec.ts:211:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados (4.6s)
+  ✓  15 [chromium-tablet] › tests/a11y/explore.spec.ts:5:3 › Explora /explora/ (3.2s)
+  ✓  17 [chromium-tablet] › tests/a11y/explore.spec.ts:5:3 › Explora /en/explore/ (2.3s)
+  ✓  16 [chromium-tablet] › tests/a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú (5.7s)
+  ✓  18 [chromium-tablet] › tests/a11y/playground.spec.ts:4:3 › Playground axe / (4.4s)
+  ✓  19 [chromium-tablet] › tests/a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú (4.4s)
+  ✓  20 [chromium-tablet] › tests/a11y/playground.spec.ts:4:3 › Playground axe /en/ (3.8s)
+  ✓  21 [chromium-tablet] › tests/e2e/explore.spec.ts:5:3 › PT1.2 es (3.1s)
+  ✓  22 [chromium-tablet] › tests/e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado (2.6s)
+  ✓  23 [chromium-tablet] › tests/e2e/explore.spec.ts:5:3 › PT1.2 en (2.4s)
+  ✓  24 [chromium-tablet] › tests/e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado (2.1s)
+  -  26 [chromium-tablet] › tests/e2e/responsive.spec.ts:211:5 › / Home — transiciones responsive › F34 — límites responsive aprobados
+  -  27 [chromium-tablet] › tests/e2e/responsive.spec.ts:211:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados
+  ✓  28 [chromium-mobile] › tests/a11y/explore.spec.ts:5:3 › Explora /explora/ (2.1s)
+  ✓  25 [chromium-tablet] › tests/e2e/playground.spec.ts:4:3 › Playground / (6.3s)
+  ✓  29 [chromium-mobile] › tests/a11y/explore.spec.ts:5:3 › Explora /en/explore/ (2.7s)
+  ✓  31 [chromium-mobile] › tests/a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú (3.1s)
+  ✓  30 [chromium-tablet] › tests/e2e/playground.spec.ts:4:3 › Playground /en/ (6.3s)
+  ✓  32 [chromium-mobile] › tests/a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú (2.8s)
+  ✓  34 [chromium-mobile] › tests/e2e/explore.spec.ts:5:3 › PT1.2 es (2.8s)
+  ✓  33 [chromium-mobile] › tests/a11y/playground.spec.ts:4:3 › Playground axe / (2.9s)
+  ✓  35 [chromium-mobile] › tests/e2e/explore.spec.ts:5:3 › PT1.2 en (2.0s)
+  ✓  36 [chromium-mobile] › tests/a11y/playground.spec.ts:4:3 › Playground axe /en/ (2.9s)
+  ✓  37 [chromium-mobile] › tests/e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado (1.9s)
+  ✓  39 [chromium-mobile] › tests/e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado (1.4s)
+  -  40 [chromium-mobile] › tests/e2e/responsive.spec.ts:211:5 › / Home — transiciones responsive › F34 — límites responsive aprobados
+  -  41 [chromium-mobile] › tests/e2e/responsive.spec.ts:211:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados
+  ✓  38 [chromium-mobile] › tests/e2e/playground.spec.ts:4:3 › Playground / (6.1s)
+  ✓  42 [chromium-mobile] › tests/e2e/playground.spec.ts:4:3 › Playground /en/ (5.5s)
+  4 skipped
+  38 passed (1.4m)

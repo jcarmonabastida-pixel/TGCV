@@ -1,5 +1,9 @@
 # TGCV — Registro de evidencias y artefactos
 
+## [DEC-WEB-DESIGN-REF-001](work-packages/EXEC-002/DEC-WEB-DESIGN-REF-001/README.md) · 2026-12-14
+
+REF-001 · Galería de 36 pares, 80 filas de medición incluyendo el punto adicional a 1279px, registros de QA sobre ff73b0b1 y SHA-256. Base de comparación accae751.
+
 ## [DEC-WEB-TYPOGRAPHY-001](work-packages/EXEC-002/DEC-WEB-TYPOGRAPHY-001/README.md) · 2026-12-14
 
 TYPE-001 · 36 referencias de RESPONSIVE-001 reutilizadas, 36 PNG nuevos, mediciones de 72 vistas, reflujo, QA y huellas SHA-256. El alcance se limita a Home y Explora.

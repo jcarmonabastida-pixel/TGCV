@@ -1,0 +1,5 @@
+5cdffded2fc5c9fef50abb2ad2ab021aabb98092810eb6805aac5dac76eb060c  web/src/lib/explore-content.ts
+46fb54dfc0675812bd95fa7ba8fb5fda36bf1e2ccde14b7cecca7d161ebc7f32  web/src/pages/explora/index.astro
+57f656eb5e8806051c2dedc0daec0fe6c0478ba01ffbea72e5dedfa9b0afb2ad  web/src/styles/home.css
+b667ff062e78ae44afa45b3db2f848ee5a65b66738bc96944c143be606736123  web/tests/e2e/explore.spec.ts
+9655616cd097370c04d1dcb9889b550513a5cf0a63764a880ed05bc43ce277cb  web/tests/e2e/responsive.spec.ts
