@@ -1,0 +1,27 @@
+# Acta de revisión humana · PT1.3-QA-FINAL-001
+
+**Pendiente de revisión.** Usar una copia de [la ficha de 18 vistas](revision.csv) por entorno. Asociar a 9a19809774dcf6d35ccd01e0b5216b15d0dfcaeb y a su árbol 5603f705bf9e8623a47ce271bc39adf367a7e27c. Registrar revisor, fecha UTC, navegador y versión, SO, tecnología asistiva y ampliación. Cada criterio recibirá PASS, FAIL, BLOCKED o NOT RUN con motivo y evidencia. Conservar el formulario original.
+
+| Página | Ruta | 1440 × 900 | 768 × 1024 | 390 × 844 |
+|---|---|---|---|---|
+| Home ES | / | [1440](capturas/homeES1440.png) | [768](capturas/homeES768.png) | [390](capturas/homeES390.png) |
+| Home EN | /en/ | [1440](capturas/homeEN1440.png) | [768](capturas/homeEN768.png) | [390](capturas/homeEN390.png) |
+| Explora ES | /explora/ | [1440](capturas/exploraES1440.png) | [768](capturas/exploraES768.png) | [390](capturas/exploraES390.png) |
+| Explora EN | /en/explore/ | [1440](capturas/exploraEN1440.png) | [768](capturas/exploraEN768.png) | [390](capturas/exploraEN390.png) |
+| Investiga ES | /investiga/ | [1440](https://github.com/jcarmonabastida-pixel/TGCV/blob/9a19809774dcf6d35ccd01e0b5216b15d0dfcaeb/06_WEB/development/work-packages/PT1.3-COR-001/despues/es1440.png) | [768](https://github.com/jcarmonabastida-pixel/TGCV/blob/9a19809774dcf6d35ccd01e0b5216b15d0dfcaeb/06_WEB/development/work-packages/PT1.3-COR-001/despues/es768.png) | [390](https://github.com/jcarmonabastida-pixel/TGCV/blob/9a19809774dcf6d35ccd01e0b5216b15d0dfcaeb/06_WEB/development/work-packages/PT1.3-COR-001/despues/es390.png) |
+| Investiga EN | /en/investigate/ | [1440](https://github.com/jcarmonabastida-pixel/TGCV/blob/9a19809774dcf6d35ccd01e0b5216b15d0dfcaeb/06_WEB/development/work-packages/PT1.3-COR-001/despues/en1440.png) | [768](https://github.com/jcarmonabastida-pixel/TGCV/blob/9a19809774dcf6d35ccd01e0b5216b15d0dfcaeb/06_WEB/development/work-packages/PT1.3-COR-001/despues/en768.png) | [390](https://github.com/jcarmonabastida-pixel/TGCV/blob/9a19809774dcf6d35ccd01e0b5216b15d0dfcaeb/06_WEB/development/work-packages/PT1.3-COR-001/despues/en390.png) |
+
+Las 18 imágenes proceden de la captura local WebKit de COR-001. Su SHA-256 coincide con la columna posterior del [registro de comparación](https://github.com/jcarmonabastida-pixel/TGCV/blob/9a19809774dcf6d35ccd01e0b5216b15d0dfcaeb/06_WEB/development/work-packages/PT1.3-COR-001/visual.txt). Las seis de Investiga se consultan en el commit aceptado. Las doce restantes se recuperaron de la misma sesión por identidad binaria. No son resultados de los tres motores hospedados.
+
+## Secuencia de revisión
+
+1. **Lectura y composición.** Alternar idiomas sobre la misma ruta. Verificar jerarquía, orden, legibilidad, cortes, imágenes íntegras y ausencia de solapamiento. Home conserva su excepción de cinco elementos, Playground y AJ-01 a AJ-03. Explora conserva paisaje, diagramas y AJ-04 y AJ-05. En Investiga contrastar los siete bloques con el [cotejo aprobado](https://github.com/jcarmonabastida-pixel/TGCV/blob/9a19809774dcf6d35ccd01e0b5216b15d0dfcaeb/06_WEB/development/work-packages/PT1.3-COR-001/COTEJO.md), incluidos signos, invitaciones y textos gráficos. Confirmar los dos tríos 3 / 2 + 1 centrado / 1.
+2. **Comprensión.** Pedir que se identifiquen la pérdida de T2, la permanencia de T1 y la aparición de T3 y T4, y que se explique el retorno de la evaluación a los fundamentos. Comprobar que la distinción de accesibilidad se percibe sin color. Diferenciar ejemplo, hipótesis y resultado. Registrar respuestas y dudas.
+3. **Teclado.** En carga limpia, primer Tab al salto visible en el idioma correcto, Enter al contenido y Tab al primer enlace. Repetir sin activar el salto para llegar a L1. Probar retroceso con Mayús+Tab, menú compacto, Escape, selector, CTA, anclas, retorno y foco sin trampas ni ocultación. Probar teclado en Playground y comprobar que el foco no se pierde al actualizar.
+4. **Lector de pantalla.** Con NVDA y Firefox o Chromium y con VoiceOver y Safari cuando estén disponibles, comprobar idioma, regiones, encabezados, enlaces y estados, nombres de controles, avisos del Playground y orden de lectura de leyendas. Verificar que iconos decorativos no dupliquen contenido. Registrar entornos no disponibles. WebKit automatizado no equivale a Safari con VoiceOver.
+5. **Zoom, contraste y movimiento.** Probar zoom nativo al 200 % y 400 % desde 1280 px, texto ampliado y espaciado personalizado. Comprobar reflujo a 320 px y alrededor de 640, 768 y 1024 px. Revisar foco, controles táctiles, movimiento reducido, contraste de texto normal 4,5 a 1, texto grande 3 a 1 y componentes gráficos relevantes 3 a 1. Medir combinaciones dudosas y revisar resultados incompletos de axe.
+6. **Pie y continuidad.** Comparar las tres páginas por tamaño e idioma. Revisar L1, descriptor, proporciones, contenido, orden y enlaces. El antecedente ES 1440 de 8d5bacc7 tenía una línea menos en la descripción que su recompilación. Usar 9a198097 para esta revisión y anotar cualquier variación. Distinguir invitaciones futuras sin acción de enlaces reales. No promover destinos no acreditados.
+
+## Dictamen pendiente
+
+Por hallazgo anotar identificador, página, idioma, tamaño, pasos reproducibles, esperado, observado, impacto, criterio WCAG aplicable, captura o traza y responsable. Vincular el informe al run e intento o indicar revisión local previa. Clasificar las vistas pendientes sin convertirlas en conformes. Elevar el conjunto a Dirección con relación explícita de reservas. La firma de revisión no cierra PT1.3.

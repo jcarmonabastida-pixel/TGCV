@@ -1,5 +1,9 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## DEC-WEB-PT1.3-COR-002 · Aceptación del correctivo y preparación de QA
+
+Dirección acepta PT1.3-DOC-001 y el correctivo PT1.3-COR-001, incluido el retorno de 9a198097. Autoriza exclusivamente preparar PT1.3-QA-FINAL-001 reutilizando PT0, sin modificar el candidato ni ejecutar Actions. Quedan sujetos a autorización posterior el despacho y cualquier reintento. PT1.3 continúa pendiente de aceptación integral, sin integración, despliegue ni cierre. Permanecen aprobados AJ-01 a AJ-05 y abiertas A8, A9, A10 y A13. [Expediente único](work-packages/PT1.3-QA-FINAL-001/README.md).
+
 ## DEC-WEB-PT1.3-DESIGN-001 · Investiga
 
 Dirección aprueba Investigate Copy v1.0 e Investigate Experience v1.0 y conserva el boceto v2. Se adopta el [procedimiento transversal](../TGCV_WEB_MASTER_BRIEF_v0.1.md#procedimiento-para-las-páginas-restantes) para las páginas restantes. PT1.3-DOC-001 comprende persistencia y contraste documental. El correctivo anterior no se ejecuta. El nuevo requiere decisión de Dirección sobre destinos y mandato específico. [Matriz de reconciliación](../design/investiga-v2/README.md).

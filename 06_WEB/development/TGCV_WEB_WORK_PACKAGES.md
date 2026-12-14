@@ -1,5 +1,9 @@
 # TGCV — Plan de trabajo y paquetes
 
+## DEC-WEB-PT1.3-COR-002 · Aceptación del correctivo y preparación de QA
+
+PT1.3-QA-FINAL-001 es una actuación de PT1.3, sin ampliar la WBS. El correctivo está aceptado. La preparación habilita la solicitud de un despacho completo, sin autorizarlo. No se reabren otros paquetes por verificar sus regresiones. [Expediente único](work-packages/PT1.3-QA-FINAL-001/README.md).
+
 ## DEC-WEB-PT1.3-DESIGN-001 · Investiga
 
 PT1.3 conserva su alcance y número en la WBS. Antes de corregir Investiga, Dirección revisará la correspondencia ES/EN y resolverá el cierre y sus destinos. [Matriz de reconciliación](../design/investiga-v2/README.md). En las páginas restantes, aplicar el [procedimiento transversal](../TGCV_WEB_MASTER_BRIEF_v0.1.md#procedimiento-para-las-páginas-restantes) con elaboración concurrente de Copy, Experience y boceto, reconciliación y persistencia previa al mandato de implementación.

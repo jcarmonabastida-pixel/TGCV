@@ -1,5 +1,9 @@
 # TGCV — Criterios de aceptación de la web
 
+## DEC-WEB-PT1.3-COR-002 · Aceptación del correctivo y preparación de QA
+
+La aceptación de PT1.3-COR-001 no implica aceptación integral de Investiga. Exigir resultados separados por motor y tamaño, literalidad bilingüe, salto y foco, navegación, reflujo, diagramas, Footer y regresión de las seis rutas. Requiere revisión humana documentada y decisión expresa de Dirección. No resolver automáticamente A8, A9, A10 o A13. [Expediente único](work-packages/PT1.3-QA-FINAL-001/README.md).
+
 ## DEC-WEB-PT1.3-DESIGN-001 · Investiga
 
 Exigir originales recuperables con huellas verificadas, cotejo ES/EN con Copy y Experience v1.0, dictamen de Dirección sobre destinos y contraste F3 sin edición sustantiva. Comparar contra 8d5bacc7 a 1440, 768 y 390 px y a ambos lados de los cortes efectivos. Preservar Home, Explora, Header, Footer, activos y diagramas. Comprobar foco, teclado, salto, reflujo, contraste y comprensión humana. La aceptación independiente sigue al mandato de implementación según el [procedimiento transversal](../TGCV_WEB_MASTER_BRIEF_v0.1.md#procedimiento-para-las-páginas-restantes). [Matriz de reconciliación](../design/investiga-v2/README.md).

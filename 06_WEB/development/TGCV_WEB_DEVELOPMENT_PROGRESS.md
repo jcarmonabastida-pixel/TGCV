@@ -1,5 +1,9 @@
 # TGCV — Estado y continuidad del desarrollo
 
+## DEC-WEB-PT1.3-COR-002 · Aceptación del correctivo y preparación de QA
+
+PT1.3-COR-001 aceptado por Dirección. Se ha preparado QA consolidada para Home, Explora e Investiga ES/EN sobre 9a198097. La validación hospedada y el dictamen humano permanecen pendientes. TRACK mantiene PT1.3 pendiente de aceptación, sin cierre ni integración. Los estados de los demás paquetes no cambian. [Expediente único](work-packages/PT1.3-QA-FINAL-001/README.md).
+
 ## TRACK-RECON-002 · 14 de diciembre de 2026
 
 **Comprobación remota completada.** [Corte 958411c5](https://github.com/jcarmonabastida-pixel/TGCV/commit/958411c597d720166592a8f0bac032da80dd5417). Se recuperaron los cuatro productos idénticos. En la misma pestaña, Actualizar ahora cambió 972a4f24 por 958411c5 a las 21:30:46 de Madrid. Histórico pasó de 114 a 126 eventos. El visor mostró 13 aceptados, 4 pendientes de aceptación y 29 pendientes. PT1.3 aparece en revisión y PT4.1 y PT4.2 salen de asuntos pendientes. Nueva descarga verificada con la huella de 958411c5. El mensaje de descarga anterior sigue visible hasta descargar de nuevo. Esta comprobación manual no mide el sondeo automático. El detalle de las actuaciones posteriores al evento 15 se conserva en CSV y Excel. Este asiento de comprobación no cambia ningún paquete.
