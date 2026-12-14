@@ -1,8 +1,8 @@
 .pg {
   margin-top: 2rem;
+  container-type: inline-size;
   color: #16363a;
   line-height: 1.5;
-  overflow-wrap: anywhere;
   .row,
   .modes {
     display: flex;
@@ -347,4 +347,14 @@
 }
 .pg .result {
   font-size: 1.08rem;
+}
+
+@container (width < 16rem) {
+  .pg .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg .process li,
+  .pg .result {
+    overflow-wrap: break-word;
+  }
 }

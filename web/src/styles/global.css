@@ -12,6 +12,7 @@
 
 html {
   scroll-behavior: smooth;
+  hyphens: none;
 }
 
 body {
@@ -23,6 +24,21 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+main :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+main p {
+  text-wrap: pretty;
+}
+
+/* Emergency fallback for a single term wider than its column at high zoom. */
+main :is(h1, h2, h3),
+footer a,
+footer p {
+  overflow-wrap: break-word;
 }
 
 img,

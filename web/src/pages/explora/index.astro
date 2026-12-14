@@ -518,6 +518,7 @@ const anchor = es ? 'perspectiva' : 'perspective';
     box-sizing: border-box;
   }
   .explore {
+    container-type: inline-size;
     margin: 0;
     color: #242b31;
     background: white;
@@ -542,7 +543,6 @@ const anchor = es ? 'perspectiva' : 'perspective';
   h3 {
     line-height: 1.13;
     letter-spacing: -0.025em;
-    text-wrap: balance;
   }
   h1 {
     font-size: clamp(2rem, 3.35vw, 2.77rem);
@@ -675,7 +675,7 @@ const anchor = es ? 'perspectiva' : 'perspective';
   .concepts,
   .next {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
   }
   .panel {
@@ -736,7 +736,6 @@ const anchor = es ? 'perspectiva' : 'perspective';
   .concepts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
-    overflow-wrap: anywhere;
   }
   .levels > div {
     background: #e6f2f2;
@@ -838,9 +837,10 @@ const anchor = es ? 'perspectiva' : 'perspective';
     font-weight: 600;
   }
   .next span {
+    min-width: 0;
     padding: 0.55rem;
   }
-  @media (max-width: 992px) {
+  @container (max-width: 62rem) {
     .row {
       display: block;
     }
@@ -856,7 +856,7 @@ const anchor = es ? 'perspectiva' : 'perspective';
       row-gap: 1rem;
     }
   }
-  @media (max-width: 768px) {
+  @container (max-width: 48rem) {
     .wrap {
       padding: 0 22px;
     }
@@ -877,6 +877,8 @@ const anchor = es ? 'perspectiva' : 'perspective';
       text-align: center;
     }
     .copy p {
+      text-wrap: balance;
+      max-width: none;
       margin-inline: auto;
     }
     .row {
@@ -914,7 +916,7 @@ const anchor = es ? 'perspectiva' : 'perspective';
       grid-template-columns: 1fr;
     }
   }
-  @media (max-width: 512px) {
+  @container (max-width: 32rem) {
     .pair {
       grid-template-columns: 1fr;
     }
@@ -968,9 +970,6 @@ const anchor = es ? 'perspectiva' : 'perspective';
       margin: auto;
       display: block;
     }
-    .network > div {
-      overflow-wrap: anywhere;
-    }
   }
   @media (max-width: 360px) {
     .levels,
@@ -980,6 +979,29 @@ const anchor = es ? 'perspectiva' : 'perspective';
     .levels > div,
     .concepts > div {
       padding: 0.65rem 0.25rem;
+    }
+  }
+  /* Only below the equivalent of 320px, e.g. enlarged text on a phone. */
+  @container (width < 20rem) {
+    .levels {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .network {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      gap: 1rem;
+    }
+    .network > div,
+    .network > div:last-of-type {
+      align-self: center;
+      flex-direction: column;
+    }
+    .network strong {
+      position: relative;
+      inset: auto;
+      transform: none;
+      max-width: 100%;
     }
   }
 </style>

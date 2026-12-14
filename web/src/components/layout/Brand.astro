@@ -32,6 +32,7 @@ const { identity } = site[lang];
   .header__identity {
     display: flex;
     width: fit-content;
+    max-width: 100%;
     align-items: center;
     gap: 0.75rem;
     color: var(--sl-color-white, var(--color-text));
@@ -63,6 +64,8 @@ const { identity } = site[lang];
   }
 
   .header__descriptor {
+    min-width: 0;
+    overflow-wrap: break-word;
     display: flex;
     flex-direction: column;
     font:

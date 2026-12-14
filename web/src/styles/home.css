@@ -174,8 +174,6 @@ body:has(.home-hero-section) main h2 {
 .discover__item {
   font-size: 16px;
   line-height: 1.5;
-  overflow-wrap: anywhere;
-  hyphens: auto;
 }
 .discover__link,
 .concepts__action a {
@@ -188,12 +186,6 @@ body:has(.home-hero-section) main h2 {
 .opportunities__note {
   font-size: 15px;
   color: var(--color-text-secondary);
-}
-.home-hero-section ~ .section .possibilities,
-.home-hero-section ~ .section .possibilities__intro {
-  max-width: none;
-  text-align: left;
-  margin: 0;
 }
 .home-hero-section ~ .section .possibilities__description {
   font-size: 19px;
@@ -260,6 +252,8 @@ body:has(.home-hero-section) .footer__description {
   }
   .hero__description,
   .why-tgcv__lead {
+    text-wrap: balance;
+    max-width: none;
     margin-inline: auto;
   }
   .hero__actions {
