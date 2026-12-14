@@ -71,6 +71,8 @@ test.describe('Home — accesibilidad básica', () => {
   test('A05 — navegar con Tab y comprobar el indicador de foco', async ({ page }) => {
     const identity = page.getByRole('banner').locator('.header__identity');
     await page.keyboard.press('Tab');
+    await expect(page.getByRole('link', { name: 'Saltar al contenido' })).toBeFocused();
+    await page.keyboard.press('Tab');
     await expect(identity).toBeFocused();
     await expect(identity).toBeVisible();
     await expect

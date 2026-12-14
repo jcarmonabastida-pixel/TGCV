@@ -28,7 +28,7 @@ function keyboardControls(page: Page) {
 async function expectedTabOrder(page: Page): Promise<Locator[]> {
   const controls = keyboardControls(page);
 
-  const order = [controls.identity];
+  const order = [page.locator('.skip'), controls.identity];
 
   if (await controls.toggle.isVisible()) {
     order.push(controls.toggle);
@@ -72,7 +72,7 @@ test.describe('Home — interacción mediante teclado', () => {
 
     await expect(keyboardControls(page).discover).toHaveCount(5);
 
-    expect(order).toHaveLength((await keyboardControls(page).toggle.isVisible()) ? 19 : 21);
+    expect(order).toHaveLength((await keyboardControls(page).toggle.isVisible()) ? 20 : 22);
 
     for (const target of order) {
       await page.keyboard.press('Tab');
@@ -99,6 +99,7 @@ test.describe('Home — interacción mediante teclado', () => {
     if (await toggle.isVisible()) {
       await page.goto('/');
 
+      await page.keyboard.press('Tab');
       await page.keyboard.press('Tab');
       await page.keyboard.press('Tab');
 
@@ -154,6 +155,7 @@ test.describe('Home — interacción mediante teclado', () => {
 
       await page.keyboard.press('Tab');
       await page.keyboard.press('Tab');
+      await page.keyboard.press('Tab');
       await expect(controls.toggle).toBeFocused();
 
       await page.keyboard.press('Enter');
@@ -196,6 +198,12 @@ test.describe('Home — interacción mediante teclado', () => {
       }
 
       await expect(target).toBeFocused();
+      if (index === 0) {
+        await expect(target).toHaveAttribute('href', '#main');
+        await page.keyboard.press('Enter');
+        await expect(page.getByRole('main')).toBeFocused();
+        continue;
+      }
       const name = (await target.innerText()).trim();
       const path =
         name === 'EN'
@@ -231,3 +239,20 @@ test.describe('Home — interacción mediante teclado', () => {
     }
   });
 });
+
+for (const route of ['/', '/en/', '/explora/', '/en/explore/', '/investiga/', '/en/investigate/']) {
+  test('Salto al contenido ' + route, async ({ page }) => {
+    await page.goto(route);
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', {
+      name: route.startsWith('/en/') ? 'Skip to content' : 'Saltar al contenido',
+      exact: true,
+    });
+    await expectVisibleFocus(skip);
+    await expect(skip).toBeInViewport();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('main')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('main a').first()).toBeFocused();
+  });
+}

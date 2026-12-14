@@ -13,7 +13,7 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('header a[aria-current=page]')).toHaveAttribute('href', route);
     await expect(page.locator('main h1,main h2')).toHaveText(research[lang].map((x) => x.title));
     await expect(page.locator('main img')).toHaveJSProperty('naturalWidth', 1774);
-    await expect(page.locator('figure figcaption').first()).toContainText('T4');
+    await expect(page.locator('figure').first()).toContainText('T4');
     await expect(page.locator('figure li')).toHaveCount(4);
     await expect(page.locator('main a')).toHaveCount(1);
     await page.locator('main a').press('Enter');
@@ -27,6 +27,20 @@ for (const lang of ['es', 'en'] as const) {
     for (const width of [320, 390, 639, 640, 641, 767, 768, 769, 1023, 1024, 1025, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      const trios = page.locator('.count3');
+      await expect(trios).toHaveCount(2);
+      for (const trio of await trios.all()) {
+        const boxes = await trio
+          .locator('article')
+          .evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().toJSON()));
+        expect(boxes).toHaveLength(3);
+        const columns = width <= 640 ? 1 : width <= 1024 ? 2 : 3;
+        expect(boxes.filter((r) => r.top === boxes[0].top)).toHaveLength(columns);
+        if (columns === 2) {
+          expect(boxes[2].top).toBeGreaterThan(boxes[0].top);
+          expect(Math.abs(boxes[2].left + boxes[2].right - width)).toBeLessThan(1);
+        }
+      }
       for (const size of [5, 4]) {
         const rows = await page
           .locator('.count' + size + ' article')

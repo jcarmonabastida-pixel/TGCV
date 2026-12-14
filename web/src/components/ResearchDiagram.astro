@@ -29,19 +29,19 @@ const steps = es
       </ol>
       <figcaption>
         {es
-          ? 'La evaluación permite revisar los fundamentos y repetir el ciclo.'
-          : 'Evaluation can lead us to revisit the foundations and repeat the cycle.'}
+          ? 'Proceso de investigación y revisión iterativa.'
+          : 'Iterative research and review process.'}
       </figcaption>
     </>
   ) : (
     <>
-      <div class="states" aria-hidden="true">
+      <div class="states">
         {['A', 'B'].map((state, i) => (
           <div>
             <strong>
               {es ? 'Configuración' : 'Configuration'} {state}
             </strong>
-            <svg viewBox="0 0 160 148">
+            <svg aria-hidden="true" viewBox="0 0 160 148">
               {[
                 [35, 38],
                 [125, 38],
@@ -73,13 +73,16 @@ const steps = es
                 S
               </text>
             </svg>
+            <span>
+              {i === 0 ? 'T1, T2' : 'T1, T3, T4'} {es ? 'accesibles' : 'accessible'}
+            </span>
           </div>
         ))}
       </div>
       <figcaption>
         {es
-          ? 'Ejemplo conceptual. El sistema S pasa de tener acceso a T1 y T2 en A a tener acceso a T1, T3 y T4 en B. Las líneas continuas indican transformaciones accesibles y las discontinuas, inaccesibles.'
-          : 'Conceptual example. System S has access to T1 and T2 in A, then to T1, T3 and T4 in B. Solid lines show accessible transformations and dashed lines show inaccessible ones.'}
+          ? 'Línea continua: accesible. Discontinua: no accesible. Esquema conceptual, no resultado experimental.'
+          : 'Solid line: accessible. Dashed line: inaccessible. Conceptual diagram, not an experimental result.'}
       </figcaption>
     </>
   )}

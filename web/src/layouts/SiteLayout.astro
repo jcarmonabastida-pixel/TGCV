@@ -26,11 +26,34 @@ const { lang, routes, description, title } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
+    <a class="skip" href="#main">
+      {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
+    </a>
     <Header lang={lang} routes={routes} />
 
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer lang={lang} />
   </body>
 </html>
+
+<style>
+  .skip {
+    position: fixed;
+    inset: 1rem auto auto 1rem;
+    z-index: 1000;
+    max-width: calc(100% - 2rem);
+    padding: 0.5rem 1rem;
+    background: var(--color-paper);
+    color: var(--color-tg);
+    overflow-wrap: anywhere;
+  }
+  .skip:not(:focus) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+  main:focus-visible {
+    outline-offset: -3px;
+  }
+</style>

@@ -39,7 +39,7 @@ const paths = {
         <strong>{label}</strong>
         <h1>{hero.title}</h1>
         <p>{hero.intro[0]}</p>
-        <a href={'#' + anchor}>{es ? 'Descubrir la investigación' : 'Discover our research'}</a>
+        <a href={'#' + anchor}>{hero.invitation}</a>
       </div>
       <img
         src="/images/hero-investiga.webp"
@@ -69,6 +69,7 @@ const paths = {
             {section.intro.map((text) => (
               <p>{text}</p>
             ))}
+            {section === methods && <p>{methods.invitation}</p>}
           </div>
           {group ? (
             <div class={'items count' + group.icons.length}>
@@ -106,6 +107,7 @@ const paths = {
           ) : (
             <ResearchDiagram es={es} method={section === methods} />
           )}
+          {section === evidence && <p>{evidence.invitation}</p>}
         </div>
       </section>
     );
@@ -114,23 +116,14 @@ const paths = {
     <div class="wrap">
       <div class="mist">
         <h2>{closing.title}</h2>
-        <div class="items">
-          <article>
-            <h3>{es ? 'Investiga más' : 'Explore the research'}</h3>
-            <p>
-              {es
-                ? 'Los métodos, protocolos y expedientes de evidencia aún no están disponibles en esta web.'
-                : 'Detailed methods, protocols and evidence records are not yet available on this site.'}
-            </p>
-          </article>
-          <article>
-            <h3>{es ? 'Participa en la investigación' : 'Contribute to the research'}</h3>
-            <p>
-              {es
-                ? '¿Se reproduce el resultado de Rust en otros sistemas? Una réplica independiente debería especificar los datos, los criterios de accesibilidad y cómo se mide el alcance. La guía y el canal de propuestas aún no están disponibles.'
-                : 'Does the Rust finding hold in other systems? An independent replication should specify the data, accessibility criteria and how reach is measured. The guide and submission channel are not yet available.'}
-            </p>
-          </article>
+        <div class="items count3">
+          {closing.items.map(([title, body, invitation]) => (
+            <article>
+              <h3>{title}</h3>
+              <p>{body}</p>
+              <p>{invitation}</p>
+            </article>
+          ))}
         </div>
       </div>
     </div>
@@ -251,13 +244,15 @@ const paths = {
   .end h2 {
     text-align: center;
   }
-  .end .items {
-    --columns: 2;
+  .end article {
+    padding-top: 0;
+    border: 0;
   }
   .end h3 {
     margin: 0;
   }
   @media (max-width: 64rem) {
+    .count3,
     .count5,
     .count4 {
       --columns: 2;
@@ -269,10 +264,6 @@ const paths = {
     }
     .hero {
       text-align: center;
-    }
-    .count3,
-    .end .items {
-      --columns: 1;
     }
   }
   @media (max-width: 40rem) {
