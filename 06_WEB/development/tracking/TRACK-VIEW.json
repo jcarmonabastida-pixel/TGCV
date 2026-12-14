@@ -2,9 +2,9 @@
   "version": 1,
   "generado": "2026-12-14",
   "sha256": {
-    "TGCV-WEB-TRACK-001.xlsx": "921abde53a3be1bff5c454f75e53f296e2f7b1fb56aefcfcc01abbe31ca63f81",
-    "WP-HISTORY.csv": "ecf2a789326951e1b4be23f5f88d3e7f33f86f85f7685b218226a5a18855ef00",
-    "WP-STATUS.csv": "8cdbfb263e179bd13e4dd0a20c870f1e226e3c9c8634ef6e1efcdb98f8b15176"
+    "TGCV-WEB-TRACK-001.xlsx": "4577f418006267a56d7d0af97cf8a95dd121971cd750dbc28bad0b53d495d2cc",
+    "WP-HISTORY.csv": "ef83af51d3f252a61fa2bfc52be17da11774f0d217777a99d9b4272416c62428",
+    "WP-STATUS.csv": "198bf49cabe4b695baf6e753ef2e6d34039d47705eadb8186e033e0543f31c37"
   },
   "catalogo": [
     {
@@ -2179,6 +2179,58 @@
       "aceptacion": "Con reservas",
       "cierre": "Sin detalle público",
       "integracion": "Pendiente de autorización",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": true,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "wp": "PT1.1",
+      "anterior": "Aceptado y cerrado",
+      "estado": "Aceptado y cerrado",
+      "aceptacion": "Con reservas",
+      "cierre": "Sin detalle público",
+      "integracion": "Pendiente de autorización",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": true,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "wp": "PT1.2",
+      "anterior": "Pendiente de aceptación",
+      "estado": "Pendiente de aceptación",
+      "aceptacion": "",
+      "cierre": "",
+      "integracion": "No integrada",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": true,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "wp": "PT1.3",
+      "anterior": "Pendiente",
+      "estado": "Pendiente",
+      "aceptacion": "",
+      "cierre": "",
+      "integracion": "",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": false,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "wp": "PT4.3",
+      "anterior": "Pendiente de aceptación",
+      "estado": "Pendiente de aceptación",
+      "aceptacion": "",
+      "cierre": "",
+      "integracion": "Sin detalle público",
       "resumen": "",
       "bloqueo": false,
       "pendiente": true,
