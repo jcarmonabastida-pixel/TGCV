@@ -333,3 +333,7 @@ Dirección acredita el ruleset 29440002. [Comprobación efectiva en los dos nomb
 ## DEC-WEB-PT3.4-Q1Q2-001 · 2026-12-14
 
 Dirección [autoriza siete consultas de procedencia](work-packages/EXEC-002/DEC-WEB-PT3.4-Q1Q2-001.md) de alcance exclusivamente documental interno. S063–S065 y S040–S043 requieren admisión individual previa. Sin verificación material, Q3, C4 ni segunda fase. PT3.4 pendiente de aceptación y F3 abierta.
+
+### DEC-WEB-PT4.3-INTEG-001 · Publicación y reserva · 2026-12-14 UTC
+
+[Acreditaciones del propietario y comprobaciones operativas](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md). Ambas ramas técnicas protegidas, publicadas y verificadas. Reservado en exclusiva el intento único de QA. Prohibido duplicar o relanzar.

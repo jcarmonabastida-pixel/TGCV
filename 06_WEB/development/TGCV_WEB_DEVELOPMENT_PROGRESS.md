@@ -359,3 +359,7 @@ Dirección [autoriza siete consultas de procedencia](work-packages/EXEC-002/DEC-
 ### [PT3.4-Q1Q2-001 · admisión](work-packages/EXEC-002/DEC-WEB-PT3.4-Q1Q2-001.md)
 
 La admisión documental del 14 de diciembre de 2026 concluye con siete STOP individuales. Cero envíos, justificantes, respuestas recibidas o respuestas en espera. La autorización identifica alcance e ID, pero los custodios propuestos carecen de destinatario competente y canal acreditados para estas consultas. Dirección debe concretar la designación y el circuito de custodia antes de reexaminar cada envío. PT3.4 sigue pendiente de aceptación, F3 abierta y segunda fase sin autorización.
+
+### DEC-WEB-PT4.3-INTEG-001 · Publicación y reserva · 2026-12-14 UTC
+
+[Acreditaciones del propietario y comprobaciones operativas](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md). Ambas ramas técnicas protegidas, publicadas y verificadas. Reservado en exclusiva el intento único de QA. Prohibido duplicar o relanzar.
