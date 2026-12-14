@@ -359,3 +359,7 @@ Home: Hero #F7F7F4; ¿Por qué TGCV? #EEF4F3; Cuatro conceptos #FFFFFF; ¿Qué n
 ### PT4.3-QA-001 · Custodia permanente · 2026-12-14 UTC
 
 Dirección autorizó acceso temporal limitado para recuperar los originales. [Cierre de incidencia de custodia](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md) tras recuperación remota, recomposición exacta y verificación de 208 archivos. PT4.3 sigue abierto con reservas A8, A9, A10 y A13.
+
+### PT4.3-INTEG-001 · Cierre administrativo de red · 2026-12-14 UTC
+
+[Confirmación definitiva y cotejo de política efectiva](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md). Restauradas las 150 entradas y retiradas las tres excepciones. Incidencia administrativa cerrada. Se distingue la verificación en la instancia reanudada del arranque independiente aún no observado. PT4.3 continúa pendiente de aceptación.

@@ -387,3 +387,7 @@ Dirección autorizó acceso temporal limitado para recuperar los originales. [Ci
 ### PT4.3-INTEG-001 · Restablecimiento de red · 2026-12-14 UTC
 
 [Dirección confirma restauración de 150 entradas](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md). La instancia activa conserva un corte distinto al publicado. Uso temporal finalizado.
+
+### PT4.3-INTEG-001 · Cierre administrativo de red · 2026-12-14 UTC
+
+[Confirmación definitiva y cotejo de política efectiva](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md). Restauradas las 150 entradas y retiradas las tres excepciones. Incidencia administrativa cerrada. Se distingue la verificación en la instancia reanudada del arranque independiente aún no observado. PT4.3 continúa pendiente de aceptación.

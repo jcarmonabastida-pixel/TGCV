@@ -123,3 +123,9 @@ Recomposición binaria ordenada de 50331648 y 22769308 bytes. Huellas parciales,
 ## Restablecimiento de red · 14 de diciembre de 2026 UTC
 
 Dirección confirma el restablecimiento de la política restringida original de 150 entradas y la retirada de los tres destinos temporales. Finalizado el uso excepcional. La consulta de la instancia ya iniciada aún muestra 153 entradas y una versión de origen distinta de la última publicada. Se registra por separado la confirmación del propietario y la falta de convergencia observada en esa instancia. No volver a utilizar las excepciones. Esta observación operativa no altera la integridad de la custodia.
+
+## Cierre administrativo de restauración de red · 14 de diciembre de 2026 UTC
+
+Dirección confirma el guardado definitivo de la configuración restringida original de 150 entradas y la retirada de los tres dominios temporales. La observación de Cloud de las 10:52 UTC sustituye la discrepancia anterior de 153 entradas. Modo restricted, estado enforced, observación vigente y revisión aplicada 4 de 4. Las 150 entradas configuradas, los grupos predefinidos y los 151 nombres efectivos coinciden exactamente, comparados como listas ordenadas, con la captura previa a la ampliación. El nombre adicional de la lista efectiva ya existía en el corte original. Ninguno de los tres destinos temporales figura en la política efectiva.
+
+Se cierra la incidencia administrativa por confirmación del propietario y comprobación de la restauración efectiva. Alcance de la comprobación: Cloud reanudó la misma instancia, cuya versión de origen difiere de la última publicada. No se pudo comprobar el arranque de una segunda instancia desde esta sesión. Queda esa comprobación independiente para el próximo arranque nuevo. Sin pruebas de conectividad, descargas de originales, cambios de permisos, nuevas ejecuciones ni modificación de Home. PT4.3 permanece pendiente de aceptación con A8, A9, A10 y A13 abiertas.
