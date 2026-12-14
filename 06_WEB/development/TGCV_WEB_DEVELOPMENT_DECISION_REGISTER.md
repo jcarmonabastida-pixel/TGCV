@@ -363,3 +363,7 @@ Dirección autorizó acceso temporal limitado para recuperar los originales. [Ci
 ### PT4.3-INTEG-001 · Cierre administrativo de red · 2026-12-14 UTC
 
 [Confirmación definitiva y cotejo de política efectiva](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md). Restauradas las 150 entradas y retiradas las tres excepciones. Incidencia administrativa cerrada. Se distingue la verificación en la instancia reanudada del arranque independiente aún no observado. PT4.3 continúa pendiente de aceptación.
+
+### DEC-WEB-PT4.3-HOME-001 · 2026-12-14 UTC
+
+Dirección autoriza la incorporación a la Home visual vigente. [Revisión funcional 55466d3](https://github.com/jcarmonabastida-pixel/TGCV/commit/55466d3eea2fd36002a71815b8863285cd0c6185) verificada en web/home-visual-001. Combina abf63a4d (Hero del río y Why v4) y 412b1810 (Playground). Subárbol del componente idéntico. Ancla #playground en Nuevas posibilidades. Desde web con Node 22.23.5, ejecutar npm ci, npm run build y npm run preview -- --host 127.0.0.1 --port 4321. Abrir /#playground o /en/#playground. Build local y comprobación Chromium ES/EN a 360 y 1280 px de imágenes, teclado, comparación triple y persistencia de selección al cambiar idioma conformes. La QA integral anterior corresponde a 412b1810. Sin nuevo despacho, cambios en main ni despliegue. Realizar A8, A9, A10 y A13 en esta revisión visual. PT4.3 sigue pendiente de aceptación.
