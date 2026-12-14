@@ -1,3 +1,4 @@
+import copy from './copy.json';
 import catalog from './catalog.json';
 import { comparison, structure, verify, resolve, direction, type Assessment } from './model';
 export async function mount(
@@ -7,6 +8,7 @@ export async function mount(
   assessment: Assessment = { alternative: false, d2: false, interference: false, s3: true },
 ) {
   const en = root.lang === 'en';
+  const c = en ? copy.en : copy.es;
   const app = root.querySelector<HTMLElement>('[data-app]')!;
   const live = root.querySelector<HTMLElement>('.pg-live')!;
   let revision = 0;
@@ -32,24 +34,24 @@ export async function mount(
   const data: Record<string, number[]> = Object.fromEntries(
     catalog.rows.map((r) => [r.id, [r.estimate, r.lower, r.upper]]),
   );
+  const noProfile = ids.length;
+  const noPermission = 3;
   let m = 0,
-    i = 0,
-    on = false,
-    s = 4,
-    k = 1,
+    i = noProfile,
+    k = noPermission,
     bar = 0,
     compare = false,
     contrast = 0;
-  function table(keys: string[]) {
+  function table(keys: string[], labels: string[]) {
     return (
       '<table><caption>' +
       t('Unidades de efecto', 'Effect units') +
       '</caption><tbody>' +
       keys
         .map(
-          (key) =>
+          (key, index) =>
             '<tr><th scope="row">' +
-            key +
+            labels[index] +
             '</th>' +
             data[key]
               .map(
@@ -97,6 +99,11 @@ export async function mount(
             '<option value="' + j + '" ' + (v === j ? 'selected' : '') + '>' + x + '</option>',
         )
         .join('') +
+      (v === a.length
+        ? '<option selected disabled value="">' +
+          (id === 'k' ? c.permission : c.profile) +
+          '</option>'
+        : '') +
       '</select></label>'
     );
   }
@@ -154,12 +161,14 @@ export async function mount(
   }
   function draw(focus = '', invalid = false) {
     const free = m === 2;
-    const check = comparison(free ? k : +on, source, calculate);
+    const on = !free && i !== noProfile;
+    const pending = free ? k === noPermission : !on;
+    const check = comparison(free && !pending ? k : +on, source, calculate);
     const fallback = check?.precomputed && !free;
     const structuralError = (invalid && focus === 'k') || !check || (free && check.precomputed);
     const a = structuralError ? 2 : (check?.state ?? 2);
     const selected = !free && on && a === 1;
-    const row = resolve(ids[i], free, revision, revision, assessment, source);
+    const row = resolve(ids[i] ?? '', free, revision, revision, assessment, source);
     const issue =
       structuralError || invalid || !trusted || JSON.stringify(source) !== baseline
         ? 'integrity'
@@ -269,14 +278,13 @@ export async function mount(
         'Admission continuity is assessed. Inadequate measurement would prevent reporting an effect.',
       ],
     );
-    const status =
-      a === 2
+    const status = pending
+      ? c.pending
+      : a === 2
         ? t('Sin verificar', 'Unverified')
         : a
           ? t('1 accesible', '1 accessible')
           : t('0 accesibles', '0 accessible');
-    const block =
-      a !== 1 ? 0 : free ? (bar === 5 ? -1 : bar || -1) : i === 3 ? 1 : i === 1 ? 4 : -1;
     const sign = ready
       ? direction(data[ids[i]][1], data[ids[i]][2]) === 1
         ? t('Favorable', 'Favourable')
@@ -284,21 +292,35 @@ export async function mount(
           ? t('Adverso', 'Adverse')
           : t('Indeterminado', 'Uncertain')
       : '';
-    const none = issue
-      ? message(issue)
-      : t('Habilita la solicitud para comparar', 'Enable the request to compare');
+    const access = [c.absent, c.valid, c.unknown, c.prompt][k];
+    const obstacle = [c.none, c.reach, c.selection, c.execution, c.deployment, c.error][bar];
+    const none =
+      issue && issue !== 'coverage'
+        ? message(issue)
+        : free
+          ? [access, obstacle, c.limit, message('coverage')].join(' ')
+          : c.choose;
     const unavailable = t(
       'No se pudo verificar la comparación estructural.',
       'The structural comparison could not be verified.',
     );
-    const active = free ? (bar === 5 ? 4 : bar) : stage;
-    const title = t('¿Qué cambia al abrir una opción?', 'What changes when an option opens?');
+    const contrasts = pairs.map(([x, y]) => names[x] + ' − ' + names[y]);
+    function step(j: number) {
+      if (structuralError) return c.unconfirmed;
+      if (j === 0) return status;
+      if (j === 5)
+        return ready ? sign : issue && issue !== 'coverage' ? message(issue) : c.unconfirmed;
+      if (free && issue === 'coverage' && bar && j === Math.min(bar, 4))
+        return c.barrier + ' · ' + obstacle;
+      if (!ready || j !== stage) return c.unconfirmed;
+      return i === 3 ? c.late : i === 1 ? c.attempt : c.condition + ' · ' + names[i];
+    }
     const detailsOpen = app.querySelector('details[open]');
 
     app.innerHTML = `
 <small class="cv">PLAYGROUND · ${t('EXPERIMENTO SINTÉTICO', 'SYNTHETIC EXPERIMENT')}</small>
 ${fallback ? t('Fichas precalculadas', 'Precomputed cards') : ''}
-<h3>${title}</h3><p>${t('Un sistema puede solicitar un cambio. ¿Conseguirá mantener la admisión del servicio?', 'A system can request a change. Will it maintain service admission?')}</p>
+<h3>${c.explore}</h3><p>${c.exploreHint}</p>
 <fieldset><legend>${t('Explorar', 'Explore')}</legend><div class="modes">${t(
       ['Guía', '9 casos', 'Exploración libre'],
       ['Guide', '9 cases', 'Explore freely'],
@@ -323,43 +345,31 @@ ${fallback ? t('Fichas precalculadas', 'Precomputed cards') : ''}
             ],
             bar,
           )
-        : btn(
-            'apply',
-            on
-              ? t('↶ Deshacer apertura', '↶ Undo opening')
-              : t('Habilitar la solicitud →', 'Enable request →'),
-            null,
-            'primary',
-          ) +
-          (m === 1
-            ? sel(
-                'profile',
-                t('Perfil documentado', 'Documented profile'),
-                ids.map((x, j) => x + ' · ' + names[j]),
-                i,
-              )
-            : names
-                .slice(0, 3)
-                .map((v, j) => btn('p' + j, v, i === j))
-                .join(''))
+        : m === 1
+          ? sel('profile', t('Perfil documentado', 'Documented profile'), names, i)
+          : names
+              .slice(0, 3)
+              .map((v, j) => btn('p' + j, v, on && i === j))
+              .join('')
     }</div>
-${m === 1 && i !== 1 ? '<p class="pg-selected">' + ids[i] + ' · ' + names[i] + '</p>' : ''}
-${free ? (structuralError ? '' : '<p>' + t('Seis requisitos fijos satisfechos. Solo el permiso cambia la accesibilidad. La barrera explica una dificultad posterior.', 'Six fixed requirements are met. Only permission changes accessibility. The barrier illustrates a later obstacle.') + '</p>') + btn('restore', t('Restaurar perfil documentado', 'Restore documented profile') + ' · ' + names[i]) : ''}</section>
-<div class="grid"><article><small>01 / ${t('DEDUCCIÓN ESTRUCTURAL', 'STRUCTURAL DEDUCTION')}</small><h4>${t('Transformación disponible', 'Available transformation')}</h4>
+${m === 1 && on ? '<p class="pg-selected">' + names[i] + '</p>' : ''}
+${free ? (structuralError ? '' : '<p>' + t('Seis requisitos fijos satisfechos. Solo el permiso cambia la accesibilidad. La barrera explica una dificultad posterior.', 'Six fixed requirements are met. Only permission changes accessibility. The barrier illustrates a later obstacle.') + '</p>') + btn('restore', i === noProfile ? c.back : t('Restaurar perfil documentado', 'Restore documented profile') + ' · ' + names[i]) : ''}</section>
+<div class="grid"><article><h4>${t('Transformación disponible', 'Available transformation')}</h4>
 ${
   structuralError
     ? '<p role="alert">' + unavailable + '</p>'
-    : `<div class="pair"><div>${t('Antes', 'Before')}${diagram(0)}<b>${t('0 accesibles', '0 accessible')}</b></div><div>${t('Después', 'After')}${diagram(a)}<b>${status}</b></div></div>
-<p><b>${a === 2 ? t('Cambio desconocido', 'Unknown change') : a ? t('+1 opción abierta · 0 cerradas', '+1 option opened · 0 closed') : t('Sin cambio · 0 abiertas', 'No change · 0 opened')}</b></p>
+    : `<div class="pair"><div>${t('Antes', 'Before')}${diagram(0)}<b>${t('0 accesibles', '0 accessible')}</b></div><div>${t('Después', 'After')}${diagram(pending ? 2 : a)}<b>${status}</b></div></div>
+<p><b>${pending ? '' : a === 2 ? t('Cambio desconocido', 'Unknown change') : a ? t('+1 opción abierta · 0 cerradas', '+1 option opened · 0 closed') : t('Sin cambio · 0 abiertas', 'No change · 0 opened')}</b></p>
 <div class="note">${t('Servicio (+) y solicitud (documento). La flecha indica una posibilidad. No registra una ejecución ni predice un resultado real.', 'Service (+) and request (document). The arrow shows a possibility. It records no execution and predicts no real outcome.')}</div>`
 }</article>
-<article><small class="cv">02 / ${t('EVIDENCIA EXPERIMENTAL', 'EXPERIMENTAL EVIDENCE')}</small><h4>${t('Valor · continuidad de admisión', 'Value · admission continuity')}</h4>
+<article><h3>${c.observe}</h3><p>${c.observeHint}</p>
+${ready ? '<h4>' + c.continuity + '</h4>' : ''}
 <div class="cv result">${ready ? sign : none}</div>
 ${issue && (issue !== 'coverage' || structuralError) ? btn('retry', t('Volver a comprobar', 'Check again')) : ''}
-${ready ? plot(ids[i]) + '<p>' + ids[i] + ' · ' + reasons[i] + '</p>' + (sign === t('Indeterminado', 'Uncertain') ? t('El intervalo incluye cero. No prueba ausencia de efecto.', 'The interval includes zero. It does not prove there is no effect.') : '') : structuralError ? '' : tip}
-<p class="note">${t('La diferencia compara el permiso habilitado con su ausencia. No hay dos niveles individuales de Valor.', 'The estimate compares enabled permission against its absence. Individual before and after Value levels are unavailable.')}</p></article></div>
-<section><small>03 / ${t('ESQUEMA EXPLICATIVO', 'EXPLANATORY MODEL')}</small><h4>${t('Sigue el proceso', 'Follow the process')}</h4><div class="row">${stages.map((v, j) => btn('s' + j, j + 1 + ' · ' + v + '<span>' + (structuralError ? '' : j === block ? (a === 2 ? t('Por verificar', 'Unverified') : t('Barrera', 'Barrier')) : j === active && a === 1 && (!free || bar) ? t('Mecanismo', 'Mechanism') : '') + '</span>', s === j, 'track')).join('')}</div>
-<p><b>${stages[s]}.</b> ${description[s]} ${structuralError ? '' : block >= 0 && s > block && s < 5 ? t('Una condición previa impide confirmar este paso.', 'An earlier condition prevents confirming this step.') : ready && s === stage ? reasons[i] : free && bar === 5 && s === 4 ? t('El controlador puede actuar incorrectamente. Se desconoce el efecto.', 'The controller may act incorrectly. The effect is unknown.') : free && bar === s && s > 0 ? t('En este ejemplo el paso está bloqueado.', 'This step is blocked in this example.') : ''}</p></section>
+${ready ? plot(ids[i]) + '<p>' + names[i] + ' · ' + reasons[i] + '</p>' + (sign === t('Indeterminado', 'Uncertain') ? t('El intervalo incluye cero. No prueba ausencia de efecto.', 'The interval includes zero. It does not prove there is no effect.') : '') : ''}
+<p class="note">${ready ? t('La diferencia compara el permiso habilitado con su ausencia. No hay dos niveles individuales de Valor.', 'The estimate compares enabled permission against its absence. Individual before and after Value levels are unavailable.') : ''}</p></article></div>
+<section><h3>${c.understand}</h3><p>${c.understandHint}</p>
+<ol class="process">${stages.map((v, j) => '<li><strong>' + v + '</strong><span>' + step(j) + '</span>' + description[j] + '</li>').join('')}</ol></section>
 ${
   ready
     ? btn(
@@ -373,20 +383,18 @@ ${
           '</h4>' +
           ids
             .slice(0, 3)
-            .map((x, j) => '<div class="mini">' + x + ' · ' + names[j] + ' · ' + plot(x) + '</div>')
+            .map((x, j) => '<div class="mini">' + names[j] + ' · ' + plot(x) + '</div>')
             .join('') +
           '</section>'
         : '')
     : ''
 }
 <details ${detailsOpen ? 'open' : ''}><summary>${t('Método, fuentes y límites', 'Method, sources and limits')}</summary>
-${structuralError ? '' : `<p>${t('Accesibilidad significa que una transformación está disponible dentro del sistema, no la facilidad de uso de la interfaz. K1–K6 satisfechas. K7 acredita el permiso sobre una oportunidad existente. Los brazos Z_T=0 y 1 son condiciones alternativas. Una ruta viable no garantiza realización.', 'Accessibility here means a transformation is available within the system. Interface accessibility is a separate issue. K1–K6 are met. K7 establishes permission for an existing opportunity. Z_T=0 and 1 are alternative conditions. A feasible route does not guarantee realisation.')}</p>`}
-${ready ? `<p>${t('Efecto directo sobre V_CONT ponderado por q_X, en unidades de efecto. Intervalos simultáneos del 95 % condicionados a 20 mundos por caso, 10 asignaciones por mundo. La incertidumbre de asignación no cubre otros sistemas ni el Valor general.', 'Direct q_X-weighted effect on V_CONT in effect units. Simultaneous 95% intervals conditional on 20 worlds per case, 10 assignments per world. Assignment uncertainty does not cover other systems or general Value.')}</p>` : ''}
+${structuralError ? '' : `<p>${c.method} ${tip}</p>`}
+${ready ? `<p>${c.effect}${t(', en unidades de efecto. Intervalos simultáneos del 95 % condicionados a 20 mundos por caso, 10 asignaciones por mundo. La incertidumbre de asignación no cubre otros sistemas ni el Valor general.', ', in effect units. Simultaneous 95% intervals conditional on 20 worlds per case, 10 assignments per world. Assignment uncertainty does not cover other systems or general Value.')}</p>` : ''}
 ${
   ready
     ? '<p>' +
-      ids[i] +
-      ' · ' +
       names[i] +
       ' · ' +
       t('Parámetros de diseño', 'Design parameters') +
@@ -407,38 +415,34 @@ ${
           'Contrastes acreditados · primer caso menos segundo',
           'Documented contrasts · first case minus second',
         ),
-        pairs.map(([x, y]) => ids[x] + ' − ' + ids[y]),
+        contrasts,
         contrast,
       ) +
       '<p>' +
       plot(Object.keys(data)[9 + contrast], 0.5) +
       '</p>' +
-      table([ids[i], Object.keys(data)[9 + contrast]]) +
+      table([ids[i], Object.keys(data)[9 + contrast]], [names[i], contrasts[contrast]]) +
       t(
         'Límites conservadores. Las diferencias entre perfiles no aíslan mecanismos por sí solas.',
         'Conservative bounds. Differences between profiles alone do not isolate mechanisms.',
       )
     : ''
 }
-<p class="note">C10-S Direct Z_T · ${catalog.source} · ${catalog.scienceSHA} · ${t('Sin predicción material', 'No real-world prediction')} · PT4.1 · C10 v1.51</p></details>`;
+<p class="note">${c.source} · ${t('Sin predicción material', 'No real-world prediction')}</p></details>`;
     if (focus)
       (
         app.querySelector<HTMLElement>('#pg-' + focus) ??
         app.querySelector<HTMLElement>('#pg-retry') ??
-        app.querySelector<HTMLElement>('#pg-apply') ??
+        app.querySelector<HTMLElement>('#pg-p0') ??
         app.querySelector<HTMLElement>('#pg-m2')
       )?.focus();
     live.textContent =
       (structuralError ? unavailable : status) +
       ' · ' +
-      (ready ? sign + ' ' + n(data[ids[i]][0]) : none) +
-      ' · ' +
-      stages[s];
+      (ready ? names[i] + ' · ' + sign + ' ' + n(data[ids[i]][0]) : none);
   }
   function choose(j: number) {
     i = j;
-    on = true;
-    s = j === 3 ? 1 : [4, 5].includes(j) ? 3 : 4;
     compare = false;
   }
   app.addEventListener('click', (e) => {
@@ -458,20 +462,16 @@ ${
       return;
     }
     if (id === 'reset') {
-      m = i = bar = contrast = 0;
-      k = 1;
-      s = 4;
-      on = compare = false;
-      app.querySelector('details')?.removeAttribute('open');
-      id = 'apply';
-    } else if (id === 'apply') {
-      on = !on;
+      m = bar = contrast = 0;
+      i = noProfile;
+      k = noPermission;
       compare = false;
-      s = on ? (i === 3 ? 1 : [4, 5].includes(i) ? 3 : 4) : 0;
+      app.querySelector('details')?.removeAttribute('open');
+      return render('p0');
     }
     if (id === 'restore') {
       m = 1;
-      choose(i);
+      if (i !== noProfile) choose(i);
       id = 'profile';
     }
     if (id === 'compare') compare = !compare;
@@ -480,14 +480,18 @@ ${
       m = +id[1];
       compare = false;
       if (m === 2) {
-        k = 1;
+        k = noPermission;
         bar = 0;
-        s = 0;
-        on = false;
-      } else choose(m === 0 && i > 2 ? 0 : i);
+      } else if (i === noProfile || (m === 0 && i > 2)) {
+        i = noProfile;
+      } else choose(i);
     }
-    if (/^p\d/.test(id)) choose(+id[1]);
-    if (/^s\d/.test(id)) s = +id[1];
+    if (/^p\d/.test(id)) {
+      if (i === +id[1]) {
+        i = noProfile;
+        compare = false;
+      } else choose(+id[1]);
+    }
     render(id);
   });
   app.addEventListener('change', (e) => {
@@ -507,11 +511,9 @@ ${
     if (id === 'profile') choose(j);
     if (id === 'k') {
       k = j;
-      s = 0;
     }
     if (id === 'bar') {
       bar = j;
-      s = j === 5 ? 4 : j;
     }
     if (id === 'contrast') contrast = j;
     render(id);
@@ -523,7 +525,7 @@ ${
   }
   // Transfer bounded state only on the shared language switch.
   let resume = false;
-  const storageKey = 'tgcv.pt43';
+  const storageKey = 'tgcv.pt43.ref1';
   document.querySelectorAll('header a[hreflang]').forEach((link) =>
     link.addEventListener('click', () => {
       if (revision === 1 && !resume && !app.querySelector('details[open]')) return;
@@ -533,8 +535,6 @@ ${
           JSON.stringify([
             m,
             i,
-            +on,
-            s,
             k,
             bar,
             +compare,
@@ -553,19 +553,20 @@ ${
     sessionStorage.removeItem(storageKey);
     if (
       Array.isArray(values) &&
-      values.length === 9 &&
-      values.every((x, j) => Number.isInteger(x) && x >= 0 && x < [3, 9, 2, 6, 3, 6, 2, 6, 2][j])
+      values.length === 7 &&
+      values.every(
+        (x, j) => Number.isInteger(x) && x >= 0 && x < [3, noProfile + 1, 4, 6, 2, 6, 2][j],
+      )
     ) {
       resume = true;
       m = values[0];
       i = values[1];
-      on = m !== 2 && !!values[2];
-      s = values[3];
-      k = values[4];
-      bar = values[5];
-      compare = on && !!values[6];
-      contrast = values[7];
-      expanded = !!values[8];
+      if (m === 0 && i > 2) i = noProfile;
+      k = values[2];
+      bar = values[3];
+      compare = i !== noProfile && m !== 2 && !!values[4];
+      contrast = values[5];
+      expanded = !!values[6];
     }
   } catch {
     /* Storage is optional. */

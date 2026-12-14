@@ -5,16 +5,26 @@ for (const path of ['/', '/en/'])
     await page.goto(path);
     const pg = page.locator('.pg');
     const control = (id: string) => pg.locator('#pg-' + id);
+    const neutral = async (es: boolean) => {
+      await expect(pg.locator('.row [aria-pressed=false]')).toHaveCount(3);
+      await expect(pg.locator('.pair b').last()).toHaveText(
+        es ? 'Pendiente de intervención' : 'Awaiting intervention',
+      );
+      await expect(pg.locator('.process li')).toHaveCount(6);
+      await expect(pg.locator('.process button')).toHaveCount(0);
+    };
+    await neutral(path === '/');
     for (let j = 0; j < 2; j++) {
-      await control('apply').press('Enter');
+      await control('p0').press('Enter');
       await expect(pg).toContainText('+1');
-      await control('apply').press('Space');
+      await control('p0').press('Space');
       await expect(pg.locator('.axis')).toHaveCount(0);
     }
     await control('m1').click();
     await pg.locator('summary').click();
     for (const [j, row] of catalog.rows.entries()) {
       await control(j < 9 ? 'profile' : 'contrast').selectOption(String(j % 9));
+      await expect(pg).not.toContainText(/P1-L|C10-S|Z_T|K7|V_CONT|PT4\.1/);
       for (const x of [row.estimate, row.lower, row.upper])
         await expect(pg.locator('table')).toContainText(
           x
@@ -33,12 +43,19 @@ for (const path of ['/', '/en/'])
       for (let b = 0; b < 6; b++) {
         await control('k').selectOption(String(k));
         await control('bar').selectOption(String(b));
+        await expect(pg.locator('.process li').first()).toContainText(
+          await pg.locator('.pair b').last().innerText(),
+        );
+        await expect(pg.locator('.result')).toContainText(/valor|value/);
         await expect(pg.locator('.axis,table')).toHaveCount(0);
         expect(await pg.ariaSnapshot()).not.toMatch(/[.,]\d{6}/);
       }
     await control('restore').click();
     await expect(control('profile')).toBeFocused();
     await expect(control('profile')).toHaveValue('8');
+    await control('reset').press('Enter');
+    await neutral(path !== '/');
+    await expect(control('p0')).toBeFocused();
   });
 test('static fallback', async ({ browser, baseURL }) => {
   const p = await browser.newPage({ javaScriptEnabled: false, baseURL });
@@ -60,7 +77,7 @@ for (const [path, label] of [
     await expect(pg.locator('.mini').nth(1)).toContainText(label);
     await pg.locator('#pg-m1').click();
     const profile = pg.locator('#pg-profile');
-    await expect(profile.locator('option:checked')).toHaveText('P1-L · ' + label);
+    await expect(profile.locator('option:checked')).toHaveText(label);
     await pg.locator('summary').click();
     await expect(pg.locator('details')).toContainText(label);
     await profile.evaluate((el) => {

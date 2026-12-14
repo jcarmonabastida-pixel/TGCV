@@ -41,22 +41,7 @@ async function expectedTabOrder(page: Page): Promise<Locator[]> {
     controls.heroExplore,
     controls.heroDemo,
     controls.concepts,
-    ...[
-      'm0',
-      'm1',
-      'm2',
-      'reset',
-      'apply',
-      'p0',
-      'p1',
-      'p2',
-      's0',
-      's1',
-      's2',
-      's3',
-      's4',
-      's5',
-    ].map((id) => page.locator('#pg-' + id)),
+    ...['m0', 'm1', 'm2', 'reset', 'p0', 'p1', 'p2'].map((id) => page.locator('#pg-' + id)),
     page.locator('.pg summary'),
     ...(await controls.discover.all()),
   );
@@ -87,7 +72,7 @@ test.describe('Home — interacción mediante teclado', () => {
 
     await expect(keyboardControls(page).discover).toHaveCount(5);
 
-    expect(order).toHaveLength((await keyboardControls(page).toggle.isVisible()) ? 26 : 27);
+    expect(order).toHaveLength((await keyboardControls(page).toggle.isVisible()) ? 19 : 20);
 
     for (const target of order) {
       await page.keyboard.press('Tab');

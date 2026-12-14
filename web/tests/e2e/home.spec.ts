@@ -26,10 +26,10 @@ test.describe('Home — carga e integridad', () => {
 
     await expect(headings).toHaveText([
       /Abre nuevas posibilidades\.\s*Construye valor\./,
-      '¿Por qué TGCV?',
+      'El potencial de los sistemas',
       'Cuatro conceptos que se complementan',
-      '¿Qué nuevas posibilidades pueden abrirse?',
-      'Ámbitos para descubrir oportunidades',
+      'De las posibilidades al valor.',
+      'De la exploración a la práctica',
       'Descubre TGCV',
     ]);
   });
@@ -56,7 +56,15 @@ test.describe('Home — carga e integridad', () => {
 
     const images = page.getByRole('main').locator('img');
 
-    await expect(images).toHaveCount(6);
+    await expect(images).toHaveCount(2);
+    const icons = page.locator('.concepts__item > svg');
+    await expect(icons).toHaveCount(4);
+    for (const icon of await icons.all()) {
+      await expect(icon).toBeVisible();
+      expect(
+        await icon.locator('path').evaluate((path: SVGPathElement) => path.getTotalLength()),
+      ).toBeGreaterThan(0);
+    }
 
     for (const img of await images.all()) {
       await img.scrollIntoViewIfNeeded();

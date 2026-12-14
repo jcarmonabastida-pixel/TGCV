@@ -3,8 +3,8 @@ export const homeContent = {
     description:
       'Un programa de investigación aplicada e innovación sobre cómo la ampliación de las posibilidades de transformación de los sistemas puede contribuir a la construcción de valor.',
     hero: {
-      question:
-        '¿Qué tendría que cambiar para que un sistema pudiera hacer algo que hoy no puede hacer?',
+      support:
+        'TGCV es un programa de investigación aplicada e innovación que explora cómo ampliar las posibilidades de transformación de los sistemas y cómo estas pueden contribuir a construir valor.',
       first: 'Abre nuevas posibilidades.',
       second: 'Construye valor.',
       actions: 'Acciones principales',
@@ -12,15 +12,17 @@ export const homeContent = {
       demo: 'Ver el demostrador',
     },
     why: {
-      heading: '¿Por qué TGCV?',
-      lead: 'Los sistemas pueden llegar a realizar transformaciones que hoy están fuera de su alcance.',
+      heading: 'El potencial de los sistemas',
+      lead: 'Lo que un sistema puede hacer hoy no determina todo lo que podría llegar a hacer.',
       study:
-        'TGCV estudia cómo se amplía el conjunto de transformaciones accesibles a un sistema y qué nuevas oportunidades surgen de ello.',
+        'Al transformar sus condiciones, capacidades y relaciones, pueden abrirse posibilidades que antes estaban fuera de su alcance.',
       purpose:
-        'Su propósito es llevar esas nuevas opciones a la práctica y explorar cómo pueden contribuir a construir valor.',
+        'TGCV explora cómo identificar esas posibilidades, hacerlas realizables y aprovecharlas para construir valor.',
       alt: 'De un núcleo conectado a tres bloques parten rutas hacia nuevas combinaciones de bloques.',
     },
     concepts: {
+      intro:
+        'Comprender el potencial de los sistemas, ampliar sus posibilidades de transformación y orientarlas hacia la construcción de valor requiere integrar diferentes perspectivas y capacidades.',
       heading: 'Cuatro conceptos que se complementan',
       action: 'Conoce los fundamentos en Aprende.',
       items: [
@@ -55,8 +57,8 @@ export const homeContent = {
       ],
     },
     areas: {
-      heading: 'Ámbitos para descubrir oportunidades',
-      lead: 'TGCV abre preguntas sobre cómo ampliar las posibilidades de transformación de los sistemas en distintos ámbitos:',
+      heading: 'De la exploración a la práctica',
+      lead: 'Las nuevas posibilidades de transformación pueden abrir oportunidades para construir valor en diferentes ámbitos de actividad.',
       note: 'Estos ámbitos son orientativos y no excluyentes. Las oportunidades de transformación pueden conectar varios de ellos.',
       items: [
         {
@@ -85,6 +87,8 @@ export const homeContent = {
       ],
     },
     discover: {
+      intro:
+        'Hay diferentes maneras de acercarte a TGCV, profundizar en sus ideas, experimentar con sus propuestas y contribuir a su desarrollo.',
       heading: 'Descubre TGCV',
       items: [
         {
@@ -120,19 +124,9 @@ export const homeContent = {
       ],
     },
     possibilities: {
-      heading: '¿Qué nuevas posibilidades pueden abrirse?',
+      heading: 'De las posibilidades al valor.',
       description:
-        'Una experiencia guiada basada en un experimento sintético para observar cómo cambia el conjunto de transformaciones accesibles cuando se modifica una condición del sistema.',
-      notice: 'Maqueta de diseño · Pendiente de integración experimental',
-      before: 'Estado inicial',
-      initial: 'Representación del sistema inicial',
-      intervention: 'Intervención',
-      after: 'Nueva condición',
-      modified: 'Representación del sistema modificado',
-      question:
-        '¿Qué nuevas opciones aparecen cuando un sistema puede hacer algo que antes no estaba a su alcance?',
-      reflection:
-        'Ampliar las posibilidades de transformación de un sistema no implica necesariamente que estas se ejecuten ni que generen valor.',
+        'Experimenta cómo un cambio en las condiciones de un sistema puede abrir nuevas posibilidades de transformación y descubre por qué no todas conducen necesariamente a construir valor.',
     },
     pending: 'Destino pendiente. Vuelve al inicio.',
   },
@@ -140,7 +134,8 @@ export const homeContent = {
     description:
       'A programme of applied research and innovation exploring how expanding the transformations available to systems may contribute to value construction.',
     hero: {
-      question: 'What would need to change for a system to do something it cannot do today?',
+      support:
+        'TGCV is a programme of applied research and innovation exploring how to expand the transformation possibilities of systems and how these can contribute to building value.',
       first: 'Unlock new possibilities.',
       second: 'Build value.',
       actions: 'Main actions',
@@ -148,15 +143,17 @@ export const homeContent = {
       demo: 'View the demo',
     },
     why: {
-      heading: 'Why TGCV?',
-      lead: 'Systems can come to carry out transformations that were previously beyond their reach.',
+      heading: 'The potential of systems',
+      lead: 'What a system can do today does not determine everything it could eventually do.',
       study:
-        'TGCV studies how the set of transformations accessible to a system can be expanded, and what new opportunities this creates.',
+        'Transforming its conditions, capabilities and relationships can open up possibilities that were previously beyond its reach.',
       purpose:
-        'Its purpose is to put these new options into practice and explore how they can contribute to value construction.',
+        'TGCV explores how to identify these possibilities, make them achievable and harness them to build value.',
       alt: 'Paths lead from a hub connected to three blocks towards new combinations of blocks.',
     },
     concepts: {
+      intro:
+        'Understanding the potential of systems, expanding their transformation possibilities and directing them towards value construction requires integrating different perspectives and capabilities.',
       heading: 'Four complementary concepts',
       action: 'Explore the foundations in Learn.',
       items: [
@@ -191,8 +188,8 @@ export const homeContent = {
       ],
     },
     areas: {
-      heading: 'Areas for discovering opportunities',
-      lead: 'TGCV opens up questions about how to expand the transformation possibilities of systems across different fields:',
+      heading: 'From exploration to practice',
+      lead: 'New transformation possibilities can open up opportunities to build value across different fields of activity.',
       note: 'These areas are indicative and non-exclusive. Transformation opportunities may connect several of them.',
       items: [
         {
@@ -221,6 +218,8 @@ export const homeContent = {
       ],
     },
     discover: {
+      intro:
+        'There are different ways to engage with TGCV, explore its ideas in greater depth, experiment with its proposals and contribute to its development.',
       heading: 'Discover TGCV',
       items: [
         {
@@ -256,19 +255,9 @@ export const homeContent = {
       ],
     },
     possibilities: {
-      heading: 'What new possibilities can emerge?',
+      heading: 'From possibilities to value.',
       description:
-        'A guided experience based on a synthetic experiment, showing how the set of accessible transformations changes when a system condition is modified.',
-      notice: 'Design mock-up · Experimental integration pending',
-      before: 'Before',
-      initial: 'Representation of the initial system',
-      intervention: 'Intervention',
-      after: 'After',
-      modified: 'Representation of the modified system',
-      question:
-        'What new options emerge when a system can do something that was previously beyond its reach?',
-      reflection:
-        'Expanding a system’s transformation possibilities does not necessarily mean that those transformations will take place or generate value.',
+        "Experience how a change in a system's conditions can open up new transformation possibilities and discover why not all of them necessarily contribute to building value.",
     },
     pending: 'Destination pending. Returns to the home page.',
   },

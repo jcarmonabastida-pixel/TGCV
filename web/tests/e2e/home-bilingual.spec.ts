@@ -24,10 +24,10 @@ for (const lang of ['es', 'en']) {
     if (en) {
       await expect(page.locator('main h1, main h2')).toHaveText([
         /Unlock new possibilities\.\s*Build value\./,
-        'Why TGCV?',
+        'The potential of systems',
         'Four complementary concepts',
-        'What new possibilities can emerge?',
-        'Areas for discovering opportunities',
+        'From possibilities to value.',
+        'From exploration to practice',
         'Discover TGCV',
       ]);
       await expect(page.locator('.hero__actions a')).toHaveText([
@@ -52,7 +52,7 @@ for (const lang of ['es', 'en']) {
       await expect(link).toHaveAccessibleDescription(/pending|pendiente/);
     }
     await expect(page.locator('.possibilities__preview,footer a,.social-links')).toHaveCount(0);
-    await expect(page.locator('main img')).toHaveCount(6);
+    await expect(page.locator('main img, .concepts__item > svg')).toHaveCount(6);
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all(

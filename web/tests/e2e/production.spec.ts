@@ -37,7 +37,7 @@ test.describe('Home — comportamiento en producción', () => {
     await expect(
       introduction.getByRole('heading', {
         level: 2,
-        name: '¿Qué nuevas posibilidades pueden abrirse?',
+        name: 'De las posibilidades al valor.',
         exact: true,
       }),
     ).toBeVisible();
@@ -47,7 +47,7 @@ test.describe('Home — comportamiento en producción', () => {
     await expect(description).toBeVisible();
 
     await expect(description).toHaveText(
-      'Una experiencia guiada basada en un experimento sintético para observar cómo cambia el conjunto de transformaciones accesibles cuando se modifica una condición del sistema.',
+      'Experimenta cómo un cambio en las condiciones de un sistema puede abrir nuevas posibilidades de transformación y descubre por qué no todas conducen necesariamente a construir valor.',
     );
   });
 

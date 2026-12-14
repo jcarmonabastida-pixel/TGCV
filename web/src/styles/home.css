@@ -23,7 +23,7 @@ body:has(.home-hero-section) main > .home-hero-section {
   position: relative;
   z-index: 1;
   max-width: 610px;
-  padding-block: 48px;
+  padding-block: clamp(40px, 5vw, 72px);
   text-align: left;
 }
 .hero img {
@@ -33,11 +33,6 @@ body:has(.home-hero-section) main > .home-hero-section {
   height: 100%;
   object-fit: cover;
   mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.08) 12%, black 48%);
-}
-.hero__question {
-  max-width: 510px;
-  font-size: 18px;
-  margin: 0 0 20px;
 }
 .hero__title {
   font-size: clamp(38px, 4.2vw, 64px);
@@ -112,8 +107,15 @@ body:has(.home-hero-section) main h2 {
 .discover p {
   margin: 8px 0 12px;
 }
-.why-tgcv__lead,
-.opportunities__lead {
+.opportunities__lead,
+.home-intro {
+  font-size: 19px;
+}
+.opportunities__lead,
+.opportunities__note {
+  max-width: none;
+}
+.why-tgcv__lead {
   font-size: 19px;
   max-width: 620px;
 }

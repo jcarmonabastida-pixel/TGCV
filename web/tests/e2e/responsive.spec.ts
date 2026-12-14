@@ -106,6 +106,11 @@ async function expectHero(page: Page, width: number) {
 }
 
 async function expectLayouts(page: Page, width: number) {
+  const widths = await page
+    .locator('.opportunities__lead,.opportunities__grid,.opportunities__note')
+    .evaluateAll((els) => els.map((el) => el.clientWidth));
+  expect(widths).toHaveLength(3);
+  expect(new Set(widths).size).toBe(1);
   await expectRows(page.locator('.concepts__grid > .concepts__item'), expectedRows(width, 4));
 
   await expectRows(

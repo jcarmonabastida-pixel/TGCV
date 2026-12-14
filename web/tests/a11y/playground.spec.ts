@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 for (const path of ['/', '/en/'])
   test('Playground axe ' + path, async ({ page }) => {
     await page.goto(path);
-    await page.locator('#pg-apply').click();
+    await page.locator('#pg-p0').click();
     await page.locator('.pg summary').click();
     for (const mode of ['compare', 'm2']) {
       await page.locator('#pg-' + mode).click();
