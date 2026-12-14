@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "study": "C10-S Direct Z_T",
+  "scienceSHA": "d717c36831c7a203ec7cdc15c79bc23351f36e63",
+  "codeSHA": "9c17fcf6b45102764e83d64aa357b1bb43c9c947",
+  "decisionSHA": "ae4fedaa64ea485863601cfe9f9edf04ad7a0bf4",
+  "run": "47239499158",
+  "attempt": 1,
+  "artifactId": "15815775141",
+  "artifactSHA256": "d5b22c626663190a58c46376cb5d1a699c6908ec203424870c1a0c2f4ca56e2f",
+  "source": "00_GOVERNANCE/SIP/C10_S_DIRECT_ZT_CONFIRMATORY_RESULTS_001.md",
+  "structure": {
+    "catalogId": "DIRECT-ZT-CATALOG-001",
+    "boundaryId": "BOUNDARY-B1",
+    "contextId": "CONTEXT-FOCAL",
+    "horizon": 5,
+    "universe": ["TAU-FOCAL"],
+    "fixedOpportunity": true,
+    "arms": [
+      [1, 1, 1, 1, 1, 1, 0],
+      [1, 1, 1, 1, 1, 1, 1]
+    ]
+  },
+  "constructorFile": "c10s_direct_zt_confirmatory_profiles.py",
+  "endpoint": "V_CONT",
+  "weight": "q_X",
+  "units": "effect",
+  "method": "conditional simultaneous 95%, double radius for contrasts",
+  "worlds": 20,
+  "assignments": 10,
+  "profiles": [
+    {
+      "id": "P1-F",
+      "temporalFeasibility": 1,
+      "routes": [[1, 1, 1]],
+      "attempt": 1,
+      "installation": 1,
+      "configuration": 1,
+      "activation": 1,
+      "operation": 1,
+      "error": 0
+    },
+    {
+      "id": "P1-L",
+      "temporalFeasibility": 1,
+      "routes": [[1, 1, 1]],
+      "attempt": 0,
+      "installation": 1,
+      "configuration": 1,
+      "activation": 1,
+      "operation": 1,
+      "error": 0
+    },
+    {
+      "id": "P1-A",
+      "temporalFeasibility": 1,
+      "routes": [[1, 1, 1]],
+      "attempt": 1,
+      "installation": 1,
+      "configuration": 1,
+      "activation": 1,
+      "operation": 1,
+      "error": 1
+    },
+    {
+      "id": "P2-L",
+      "temporalFeasibility": 0,
+      "routes": [[1, 1, 1]],
+      "attempt": 1,
+      "installation": 1,
+      "configuration": 1,
+      "activation": 1,
+      "operation": 1,
+      "error": 0
+    },
+    {
+      "id": "P3-F",
+      "temporalFeasibility": 1,
+      "routes": [
+        [1, 1, 0.8],
+        [2, 1, 0.95]
+      ],
+      "attempt": 1,
+      "installation": 1,
+      "configuration": 1,
+      "activation": 1,
+      "operation": 1,
+      "error": 0.1
+    },
+    {
+      "id": "P3-L",
+      "temporalFeasibility": 1,
+      "routes": [
+        [1, 1, 0.8],
+        [2, 1, 0.2]
+      ],
+      "attempt": 1,
+      "installation": 1,
+      "configuration": 1,
+      "activation": 1,
+      "operation": 1,
+      "error": 0.1
+    },
+    {
+      "id": "P3-A",
+      "temporalFeasibility": 1,
+      "routes": [
+        [1, 1, 0.8],
+        [2, 1, 0.95]
+      ],
+      "attempt": 1,
+      "installation": 1,
+      "configuration": 1,
+      "activation": 1,
+      "operation": 1,
+      "error": 1
+    },
+    {
+      "id": "P4-F",
+      "temporalFeasibility": 1,
+      "routes": [[1, 1, 1]],
+      "attempt": 0.8,
+      "installation": 0.8,
+      "configuration": 0.8,
+      "activation": 0.8,
+      "operation": 0.8,
+      "error": 0.1
+    },
+    {
+      "id": "P4-L",
+      "temporalFeasibility": 1,
+      "routes": [[1, 1, 1]],
+      "attempt": 0.8,
+      "installation": 0.2,
+      "configuration": 0.8,
+      "activation": 0.2,
+      "operation": 0.8,
+      "error": 0.1
+    }
+  ],
+  "rows": [
+    {
+      "id": "P1-F",
+      "estimate": 0.176013,
+      "lower": 0.140434,
+      "upper": 0.211591,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Cell"
+    },
+    {
+      "id": "P1-L",
+      "estimate": -0.003978,
+      "lower": -0.039557,
+      "upper": 0.0316,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Cell"
+    },
+    {
+      "id": "P1-A",
+      "estimate": -0.168145,
+      "lower": -0.203724,
+      "upper": -0.132567,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Cell"
+    },
+    {
+      "id": "P2-L",
+      "estimate": 0.005161,
+      "lower": -0.030417,
+      "upper": 0.04074,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Cell"
+    },
+    {
+      "id": "P3-F",
+      "estimate": 0.08086,
+      "lower": 0.045282,
+      "upper": 0.116439,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Cell"
+    },
+    {
+      "id": "P3-L",
+      "estimate": 0.009131,
+      "lower": -0.026448,
+      "upper": 0.044709,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Cell"
+    },
+    {
+      "id": "P3-A",
+      "estimate": -0.097581,
+      "lower": -0.133159,
+      "upper": -0.062002,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Cell"
+    },
+    {
+      "id": "P4-F",
+      "estimate": 0.049462,
+      "lower": 0.013884,
+      "upper": 0.085041,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Cell"
+    },
+    {
+      "id": "P4-L",
+      "estimate": 0.00082,
+      "lower": -0.034759,
+      "upper": 0.036398,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Cell"
+    },
+    {
+      "id": "REFERENCE_ATTEMPT",
+      "estimate": 0.179991,
+      "lower": 0.108834,
+      "upper": 0.251148,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Contrast",
+      "lhs": "P1-F",
+      "rhs": "P1-L"
+    },
+    {
+      "id": "REFERENCE_ADVERSE",
+      "estimate": 0.344158,
+      "lower": 0.273001,
+      "upper": 0.415315,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Contrast",
+      "lhs": "P1-F",
+      "rhs": "P1-A"
+    },
+    {
+      "id": "STRUCTURAL_REACH",
+      "estimate": 0.170851,
+      "lower": 0.099694,
+      "upper": 0.242008,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Contrast",
+      "lhs": "P1-F",
+      "rhs": "P2-L"
+    },
+    {
+      "id": "ALTERNATIVE_EXECUTION",
+      "estimate": 0.071729,
+      "lower": 0.000572,
+      "upper": 0.142886,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Contrast",
+      "lhs": "P3-F",
+      "rhs": "P3-L"
+    },
+    {
+      "id": "ALTERNATIVE_ADVERSE",
+      "estimate": 0.178441,
+      "lower": 0.107284,
+      "upper": 0.249598,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Contrast",
+      "lhs": "P3-F",
+      "rhs": "P3-A"
+    },
+    {
+      "id": "OPERATIONAL_RESTRICTION",
+      "estimate": 0.048642,
+      "lower": -0.022515,
+      "upper": 0.119799,
+      "identified": true,
+      "measurementComplete": true,
+      "table": "Contrast",
+      "lhs": "P4-F",
+      "rhs": "P4-L"
+    }
+  ]
+}

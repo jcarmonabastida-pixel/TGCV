@@ -1,0 +1,23 @@
+---
+import type { Locale } from '../../lib/site-navigation';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+---
+
+<div class="pg" lang={lang}>
+  <p>
+    {lang === 'es'
+      ? 'Un servicio sin permiso no puede solicitar el despliegue. Con permiso puede solicitarlo. Que se ejecute y mejore la continuidad depende de lo que ocurra después. Más opciones no garantizan mayor Valor.'
+      : 'A service without permission cannot request deployment. With permission it can. Execution and improved continuity depend on what happens next. More options do not guarantee greater Value.'}
+  </p>
+  <div data-app></div>
+  <div class="pg-live" role="status"></div>
+</div>
+<script>
+  import { mount } from './view';
+  import './style.css';
+  const root = document.querySelector<HTMLElement>('.pg');
+  if (root) void mount(root);
+</script>
