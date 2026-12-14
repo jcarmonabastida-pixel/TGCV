@@ -337,3 +337,21 @@ Dirección [autoriza siete consultas de procedencia](work-packages/EXEC-002/DEC-
 ### DEC-WEB-PT4.3-INTEG-001 · Publicación y reserva · 2026-12-14 UTC
 
 [Acreditaciones del propietario y comprobaciones operativas](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md). Ambas ramas técnicas protegidas, publicadas y verificadas. Reservado en exclusiva el intento único de QA. Prohibido duplicar o relanzar.
+
+## DEC-WEB-DESIGN-002 · 2026-12-14 — Estándar visual transversal aprobado
+
+Dirección adopta Home v3 (`TGCV-Home-boceto-v3.html`) como referencia visual definitiva y Home y Explora conjuntamente como estándar de look & feel de TGCV Web, aplicable a todas sus páginas con adaptación a su función, incluidas las familias de navegación y contenidos. No es una plantilla rígida. Complementa DEC-WEB-HERO-001 y DEC-WEB-ID-002; prevalece sobre orientaciones visuales anteriores incompatibles, sin alterar la autoridad editorial o científica.
+
+- Hero con una imagen representativa aprobada, integrada mediante transición gradual hacia el texto, composición responsive y legibilidad; preservar activos originales y sus condiciones de uso.
+- IBM Plex Sans, titulares contundentes, jerarquía clara, mismo peso y tamaño en las dos frases del Hero de Home, diferenciadas por color corporativo.
+- Composición compacta, aprovechamiento horizontal, espaciado proporcionado, transiciones naturales y fondos suaves selectivos; evitar repetición monótona, decoración redundante y tarjetas innecesarias.
+- Iconografía SVG compartida; los cuatro conceptos de Home reutilizan exactamente layers, gear, brain y target de Explora (tres primeros TG, último CV).
+- CTA editoriales con flecha a la derecha y subrayado en hover/foco; botones reservados para acciones principales. No activar destinos pendientes.
+- Footer legible, identidad y descripción con mayor anchura (aproximadamente 40 % en escritorio), adaptación responsive. Mantener monograma L1 y descriptor aprobados.
+- Accesibilidad, contraste, teclado, foco, equivalencia ES/EN y recursos optimizados; diagramas funcionales, no evidencia científica por sí mismos.
+
+Home: Hero #F7F7F4; ¿Por qué TGCV? #EEF4F3; Cuatro conceptos #FFFFFF; ¿Qué nuevas posibilidades pueden abrirse? #FBF5EE (arena suave); Ámbitos para descubrir oportunidades #FFFFFF; Descubre TGCV #EEF4F3; Footer #E9ECE9. Esta distribución es específica de Home; las demás páginas adaptan el lenguaje visual a su contenido.
+
+**Invariancia editorial y funcional:** conservar literalmente textos, títulos, traducciones, imágenes aprobadas, orden de secciones, CTA y destinos, funcionalidades y arquitectura. Mantener texto y espacio previsto para Playground, sin anticipar integración experimental. El HTML es referencia visual, no sustituto de Astro ni de los recursos corporativos originales.
+
+**Estado:** decisión estratégica aprobada y vigente desde 2026-12-14. Referencia de Explora: candidato `deacad3f44da93c361fee6663e0d7db1f929940e`. Custodia íntegra del HTML en TGCV-Evidence, manifiesto SHA-256, recuperación remota, implementación integrada Home ES/EN, capturas, pruebas proporcionadas e invariancia y seguimiento corresponden al mandato Codex ya autorizado. No se declaran realizados por este registro. Sin nuevo WP, reapertura PT1.1, integración protegida, publicación, despliegue ni inicio PT1.3. Aplicar GOV-003 y preservar reservas QA vigentes.
