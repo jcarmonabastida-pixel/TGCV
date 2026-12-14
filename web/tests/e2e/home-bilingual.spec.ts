@@ -19,7 +19,10 @@ for (const lang of ['es', 'en']) {
         href,
       );
     }
-    await expect(page.locator('.header__identity')).toHaveAttribute('href', path);
+    await expect(page.getByRole('banner').locator('.header__identity')).toHaveAttribute(
+      'href',
+      path,
+    );
     await expect(page.locator('main h1')).toHaveCount(1);
     if (en) {
       await expect(page.locator('main h1, main h2')).toHaveText([
@@ -51,7 +54,10 @@ for (const lang of ['es', 'en']) {
       await expect(link).toHaveAccessibleName(/\S/);
       await expect(link).toHaveAccessibleDescription(/pending|pendiente/);
     }
-    await expect(page.locator('.possibilities__preview,footer a,.social-links')).toHaveCount(0);
+    await expect(
+      page.locator('.possibilities__preview,footer a:not(.header__identity),.social-links'),
+    ).toHaveCount(0);
+    await expect(page.locator('footer .header__identity')).toHaveAttribute('href', path);
     await expect(page.locator('main img, .concepts__item > svg')).toHaveCount(6);
     await page.evaluate(async () => {
       await document.fonts.ready;

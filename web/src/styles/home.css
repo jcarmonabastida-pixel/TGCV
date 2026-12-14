@@ -122,12 +122,8 @@ body:has(.home-hero-section) main h2 {
 .concepts__grid,
 .opportunities__grid,
 .discover__grid {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-.concepts__grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  --grid-gap: 18px;
+  gap: var(--grid-gap);
 }
 .concepts__item,
 .opportunities__item {
@@ -219,9 +215,11 @@ body:has(.home-hero-section) .footer {
 body:has(.home-hero-section) .footer__content {
   max-width: none;
 }
-body:has(.home-hero-section) .footer__grid {
-  grid-template-columns: 2.1fr 1fr 1fr 1.35fr;
-  gap: 36px;
+@media (width > 64rem) {
+  body:has(.home-hero-section) .footer__grid {
+    grid-template-columns: 2.1fr 1fr 1fr 1.35fr;
+    gap: 36px;
+  }
 }
 body:has(.home-hero-section) .footer__description {
   max-width: 43ch;
@@ -248,35 +246,53 @@ body:has(.home-hero-section) .footer__description {
     width: calc(100% + 44px);
     max-width: none;
     margin-inline: -22px;
-    height: 220px;
+    height: auto;
     mask-image: linear-gradient(0deg, transparent, black 35%);
   }
   .hero__content {
     padding-block: 24px;
     max-width: 100%;
   }
-  .why-tgcv,
-  .concepts__grid,
-  .opportunities__grid,
-  .discover__grid,
-  body:has(.home-hero-section) .footer__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hero__content,
+  .why-tgcv__content {
+    text-align: center;
+    margin-inline: auto;
   }
-  body:has(.home-hero-section) .footer__identity {
-    grid-column: 1/-1;
+  .hero__description,
+  .why-tgcv__lead {
+    margin-inline: auto;
+  }
+  .hero__actions {
+    justify-content: center;
+  }
+  .why-tgcv {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .why-tgcv__content {
+    border: 0;
+    padding: 0;
   }
 }
 @media (max-width: 480px) {
   body:has(.home-hero-section) main h2 {
     font-size: 28px;
   }
-  .why-tgcv,
-  .concepts__grid,
-  .opportunities__grid,
-  .discover__grid,
-  body:has(.home-hero-section) .footer__grid {
-    grid-template-columns: 1fr;
+  .hero__title {
+    font-size: clamp(30px, 9.5vw, 38px);
   }
+}
+@media (width > 64rem) {
+  .discover__item:nth-child(4) {
+    border-left: 0;
+  }
+}
+@media (width <= 64rem) {
+  .discover__item:nth-child(odd) {
+    border-left: 0;
+  }
+}
+@media (width <= 40rem) {
   .discover__item + .discover__item {
     border-left: 0;
     border-top: 1px solid #bdceca;

@@ -15,7 +15,7 @@ const t = homeContent[lang].concepts;
   <h2 class="concepts__heading">{t.heading}</h2>
   <p class="home-intro">{t.intro}</p>
 
-  <div class="concepts__grid">
+  <div class="concepts__grid editorial-grid">
     {t.items.map((concept, i) => (
       <div class="concepts__item">
         <Icon name={(['layers', 'gear', 'brain', 'target'] as const)[i]} />

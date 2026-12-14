@@ -61,3 +61,35 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* DEC-WEB-RESPONSIVE-001. Equal tracks keep the last row at the same scale. */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (width > 64rem) {
+  .editorial-grid--five {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .editorial-grid--five > * {
+    grid-column: span 2;
+  }
+  .editorial-grid--five > :nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+}
+@media (40rem < width <= 64rem) {
+  .editorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editorial-grid--five > :last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--grid-gap)) / 2);
+  }
+}
+@media (width <= 40rem) {
+  .editorial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

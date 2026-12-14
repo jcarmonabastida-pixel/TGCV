@@ -3,19 +3,19 @@ import { expect, test, type Page, type Locator } from '@playwright/test';
 const tolerance = 2;
 
 function expectedRows(width: number, items: number): number[] {
-  if (width <= 480) {
+  if (width <= 640) {
     return Array<number>(items).fill(1);
   }
 
-  if (width <= 850) {
+  if (width <= 1024) {
     return items === 4 ? [2, 2] : [2, 2, 1];
   }
 
-  return [items];
+  return items === 5 ? [3, 2] : [items];
 }
 
 function footerRows(width: number) {
-  return width > 480 && width <= 850 ? [1, 2, 1] : expectedRows(width, 4);
+  return expectedRows(width, 4);
 }
 
 async function expectRows(locator: Locator, expected: number[]) {
@@ -96,8 +96,8 @@ async function expectHero(page: Page, width: number) {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(actions.getByRole('link')).toHaveCount(2);
 
-  if (width <= 768) {
-    await expect(content).toHaveCSS('text-align', 'left');
+  if (width <= 850) {
+    await expect(content).toHaveCSS('text-align', 'center');
     await expect(actions).toHaveCSS('flex-direction', 'row');
     await expect(actions).toHaveCSS('flex-wrap', 'wrap');
   } else {
