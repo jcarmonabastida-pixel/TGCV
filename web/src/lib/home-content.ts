@@ -18,7 +18,7 @@ export const homeContent = {
         'TGCV estudia cómo se amplía el conjunto de transformaciones accesibles a un sistema y qué nuevas oportunidades surgen de ello.',
       purpose:
         'Su propósito es llevar esas nuevas opciones a la práctica y explorar cómo pueden contribuir a construir valor.',
-      alt: 'Ilustración conceptual de un sistema que amplía sus posibilidades de transformación.',
+      alt: 'De un núcleo conectado a tres bloques parten rutas hacia nuevas combinaciones de bloques.',
     },
     concepts: {
       heading: 'Cuatro conceptos que se complementan',
@@ -154,7 +154,7 @@ export const homeContent = {
         'TGCV studies how the set of transformations accessible to a system can be expanded, and what new opportunities this creates.',
       purpose:
         'Its purpose is to put these new options into practice and explore how they can contribute to value construction.',
-      alt: 'Conceptual illustration of a system expanding its transformation possibilities.',
+      alt: 'Paths lead from a hub connected to three blocks towards new combinations of blocks.',
     },
     concepts: {
       heading: 'Four complementary concepts',

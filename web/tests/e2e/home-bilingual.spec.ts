@@ -38,12 +38,21 @@ for (const lang of ['es', 'en']) {
     const actions = page.locator('main a');
     await expect(actions).toHaveCount(8);
     for (const link of await actions.all()) {
+      if (
+        /^(Explorar el programa|Explore the programme|Descubrir la propuesta|Discover the proposition)$/.test(
+          (await link.innerText()).trim(),
+        )
+      ) {
+        await expect(link).toHaveAttribute('href', en ? '/en/explore/' : '/explora/');
+        await expect(link).not.toHaveAttribute('aria-description', /.+/);
+        continue;
+      }
       await expect(link).toHaveAttribute('href', path);
       await expect(link).toHaveAccessibleName(/\S/);
       await expect(link).toHaveAccessibleDescription(/pending|pendiente/);
     }
     await expect(page.locator('.possibilities__preview,footer a,.social-links')).toHaveCount(0);
-    await expect(page.locator('main img')).toHaveCount(5);
+    await expect(page.locator('main img')).toHaveCount(6);
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all(

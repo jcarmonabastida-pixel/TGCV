@@ -1,0 +1,841 @@
+---
+import '@fontsource/ibm-plex-sans/700.css';
+import Icon from '../../components/explore/Icon.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Container from '../../components/layout/Container.astro';
+import { exploreRoutes, type Locale } from '../../lib/site-navigation';
+import { exploreContent } from '../../lib/explore-content';
+interface Props {
+  lang?: Locale;
+}
+const { lang = 'es' } = Astro.props;
+const es = lang === 'es';
+const t = exploreContent[lang];
+const anchor = es ? 'perspectiva' : 'perspective';
+---
+
+<SiteLayout lang={lang} routes={exploreRoutes} title={t.label + ' · TGCV'} description={t.lead}>
+  <section class="intro">
+    <img
+      src="/images/hero-explora.webp"
+      width="1672"
+      height="941"
+      fetchpriority="high"
+      alt={
+        es
+          ? 'Una línea discontinua prolonga el sendero de montaña hacia una cumbre lejana.'
+          : 'A dashed line extends the mountain trail towards a distant peak.'
+      }
+    />
+    <Container>
+      <div class="copy">
+        <b>{t.label}</b>
+        <h1>{t.title}</h1>
+        <p>{t.lead}</p>
+        <a class="button" href={'#' + anchor}>
+          {t.cta}
+        </a>
+      </div>
+    </Container>
+  </section>
+  <section class="system" id={anchor} tabindex="-1">
+    <Container>
+      <div class="row">
+        <div>
+          <h2>{t.system}</h2>
+          <p>{t.intro}</p>
+        </div>
+        <figure>
+          <div class="paths">
+            <svg viewBox="0 0 345 160" role="img" aria-label={t.paths[0]}>
+              <desc>{'T1, T2, T3: ' + t.paths[2] + '. T4: ' + t.paths[3]}</desc>
+              <rect x="1" y="52" width="106" height="56" rx="11" fill="currentColor" />
+              {t.paths[0].split(' ').map((word, i) => (
+                <text x="54" y={77 + i * 18} text-anchor="middle" fill="white">
+                  {word}
+                </text>
+              ))}
+              {[14, 58, 101, 146].map((y, i) => (
+                <g class:list={{ absent: i === 3 }}>
+                  <path
+                    d={`M107 ${68 + i * 11} C190 ${68 + i * 11} 195 ${y} 286 ${y}`}
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-dasharray={i === 3 ? '8 5' : undefined}
+                  />
+                  <path
+                    d={`M279 ${y - 4}l7 4 -7 4`}
+                    stroke="currentColor"
+                    fill="none"
+                    stroke-width="2"
+                  />
+                  <circle
+                    cx="301"
+                    cy={y}
+                    r="7"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill={i === 3 ? 'white' : 'currentColor'}
+                  />
+                  <text x="319" y={y + 5}>
+                    {'T' + (i + 1)}
+                  </text>
+                </g>
+              ))}
+            </svg>
+            <div class="legend">
+              <span>{t.paths[2]}</span>
+              <span>{t.paths[3]}</span>
+            </div>
+          </div>
+          <figcaption>{t.pathsNote}</figcaption>
+        </figure>
+      </div>
+    </Container>
+  </section>
+  <section>
+    <Container>
+      <div class="row">
+        <div>
+          <h2>{t.migration}</h2>
+          <p>{t.condition}</p>
+          <p class="note">{t.example}</p>
+        </div>
+        <figure>
+          <div class="pair">
+            {t.environments.map(([title, operation, dependency, status], i) => (
+              <div class:list={['panel', { absent: i === 1 }]}>
+                <h3>{title}</h3>
+                <Icon name="file" />
+                {operation}
+                <svg
+                  width="26"
+                  height="25"
+                  viewBox="0 0 26 25"
+                  role="img"
+                  aria-label={dependency + ' · ' + status}
+                >
+                  <path
+                    d="M13 3V21M6 14L13 21L20 14"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                  />
+                </svg>
+                <div class="dependency">
+                  {dependency.split(': ')[0]}: <b>{dependency.split(': ')[1]}</b>
+                </div>
+                <strong>
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 22 22"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="9" />
+                    <path d={i ? 'M7 7L15 15M7 15L15 7' : 'M6 11L10 15L16 7'} />
+                  </svg>
+                  {status}
+                </strong>
+              </div>
+            ))}
+          </div>
+          <div class="note">
+            B · {t.environments[0][2]} → {es ? 'Puede hacerse accesible' : 'May become accessible'}
+          </div>
+          <span role="link" aria-disabled="true" class="pending">
+            {t.demo}
+          </span>
+        </figure>
+      </div>
+    </Container>
+  </section>
+  <section>
+    <Container>
+      <div class="row">
+        <div>
+          <h2>{t.value}</h2>
+          <p>{t.levels}</p>
+          <p class="note">{t.caveat}</p>
+        </div>
+        <div>
+          <div class="candidate">{t.candidate}</div>
+          <div class="levels">
+            {t.assessment.map(([title, question], i) => (
+              <div>
+                <Icon name={(['search', 'gear', 'bars', 'star'] as const)[i]} />
+                <h3>{title}</h3>
+                {question}
+              </div>
+            ))}
+          </div>
+          <figure class="trajectory">
+            <svg
+              viewBox="0 0 180 48"
+              role="img"
+              aria-label={
+                es
+                  ? 'Dos trayectorias posibles desde un mismo estado'
+                  : 'Two possible paths from the same state'
+              }
+            >
+              <path
+                d="M7 24H60Q76 24 95 8H173M60 24Q76 24 95 40H173"
+                stroke="currentColor"
+                fill="none"
+                stroke-width="2"
+              />
+              {[
+                [7, 24],
+                [60, 24],
+                [108, 8],
+                [173, 8],
+                [108, 40],
+                [173, 40],
+              ].map(([x, y]) => (
+                <circle cx={x} cy={y} r="5" fill="currentColor" />
+              ))}
+            </svg>
+            <figcaption>{t.trajectory}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </Container>
+  </section>
+  <section>
+    <Container>
+      <div class="row">
+        <div>
+          <h2>{t.options}</h2>
+          <p>{t.question}</p>
+          <p>{t.relations}</p>
+        </div>
+        <figure>
+          <div class="network">
+            <svg
+              viewBox="0 0 520 208"
+              preserveAspectRatio="none"
+              role="img"
+              aria-label={t.network.join(' · ')}
+            >
+              <ellipse
+                cx="260"
+                cy="104"
+                rx="257"
+                ry="102"
+                stroke="currentColor"
+                stroke-dasharray="4 5"
+                fill="#f3f8f8"
+              />
+              <path d="M90 50H430L260 190Z" fill="none" stroke="currentColor" />
+            </svg>
+            {t.network.slice(0, 3).map((label, i) => (
+              <div>
+                <Icon name={(['layers', 'links', 'sliders'] as const)[i]} />
+                {label}
+              </div>
+            ))}
+            <strong>{t.network[3]}</strong>
+          </div>
+          <figcaption>{t.networkNote}</figcaption>
+        </figure>
+      </div>
+    </Container>
+  </section>
+  <section>
+    <Container>
+      <div class="row integration">
+        <h2>{t.integration}</h2>
+        <div class="concepts">
+          {t.concepts.map(([title, body], i) => (
+            <div>
+              <Icon name={(['layers', 'gear', 'brain', 'target'] as const)[i]} />
+              <h3>{title}</h3>
+              {body}
+            </div>
+          ))}
+        </div>
+      </div>
+      <p class="note conclusion">{t.conclusion}</p>
+    </Container>
+  </section>
+  <section class="closing">
+    <Container>
+      <h2>{t.closing}</h2>
+      <div class="next">
+        {t.next.map((label) => (
+          <span>{label}</span>
+        ))}
+      </div>
+    </Container>
+  </section>
+</SiteLayout>
+<style>
+  section {
+    --ink: #121923;
+    --cool: #e6f2f2;
+    --warm: #fbf0e2;
+    --accent: var(--color-tg);
+    color: var(--ink);
+    font-size: clamp(1rem, 1.48vw, 1.16rem);
+    line-height: 1.32;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  figure {
+    margin: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.13;
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+  h1 {
+    font-size: clamp(2rem, 3.35vw, 2.77rem);
+    margin: 0.65rem 0;
+  }
+  h2 {
+    font-size: clamp(1.48rem, 2.36vw, 1.93rem);
+    position: relative;
+  }
+  h2:before {
+    content: '';
+    position: absolute;
+    left: -1.45rem;
+    top: 0.12em;
+    width: 4px;
+    height: calc(100% - 0.24em);
+    background: var(--accent);
+    border-radius: 1rem;
+  }
+  h3 {
+    font-size: 1.07rem;
+  }
+  p {
+    margin-top: 0.8rem;
+  }
+  .intro {
+    position: relative;
+    isolation: isolate;
+    border-top: 1px solid #dfe5e5;
+    margin-bottom: 1.6rem;
+  }
+  .intro img {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 61%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 90% 44%;
+    mask-image: linear-gradient(to right, transparent, #000 42%);
+    z-index: -1;
+  }
+  .copy {
+    width: 46%;
+    padding-block: clamp(2rem, 3.5vw, 3rem) 1.65rem;
+    font-size: 1.08em;
+  }
+  .copy p {
+    max-width: 39ch;
+  }
+  .copy b,
+  .paths,
+  .trajectory svg,
+  .network > svg {
+    color: var(--accent);
+  }
+  .button {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 0.72rem 1.65rem;
+    border-radius: 4rem;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 1.25rem;
+  }
+  .button:hover {
+    background: #125762;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 32% 64%;
+    gap: 4%;
+    align-items: center;
+    padding: 1.7rem 0 1.7rem 1.45rem;
+    border-bottom: 1px solid #d8e1df;
+  }
+  .row > * {
+    min-width: 0;
+  }
+  .system,
+  .closing {
+    max-width: 81rem;
+    margin-inline: auto;
+    border-radius: 1.25rem;
+    background: #eef4f3;
+  }
+  .system .row,
+  .integration {
+    border: 0;
+  }
+  figure,
+  .levels,
+  .concepts,
+  .candidate,
+  .next {
+    font-size: clamp(0.94rem, 1.25vw, 1.05rem);
+    text-align: center;
+  }
+  figcaption,
+  .note,
+  .pending {
+    font-size: 0.92rem;
+    line-height: 1.35;
+    color: #46545a;
+    margin-top: 0.7rem;
+  }
+  .paths {
+    display: grid;
+    grid-template-columns: 62% 35%;
+    gap: 3%;
+    align-items: center;
+  }
+  .paths svg {
+    width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .absent {
+    --accent: var(--color-cv);
+    color: var(--accent);
+  }
+  .legend {
+    font-size: 0.9rem;
+    text-align: left;
+    color: var(--ink);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 1rem 0;
+  }
+  .legend span:before {
+    content: '';
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+  .legend span + span:before {
+    box-sizing: border-box;
+    background: none;
+    border: 3px solid var(--color-cv);
+  }
+  .pair,
+  .levels,
+  .concepts,
+  .next {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .panel {
+    --state: #11622c;
+    --strip: #e3f0e2;
+    background: var(--cool);
+    border: 1px solid #cfe1e0;
+    border-radius: 1rem;
+    padding-top: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--ink);
+  }
+  .panel.absent {
+    --state: #8d430e;
+    --strip: #fae9d4;
+    background: #fcf5ee;
+    border-color: #efdfcd;
+  }
+  .panel :global(svg),
+  .levels :global(svg),
+  .concepts :global(svg) {
+    color: var(--accent);
+    margin: 0.5rem auto;
+  }
+  .dependency {
+    border: 1px solid color-mix(in srgb, var(--state) 50%, white);
+    padding: 0.38rem 0.8rem;
+    border-radius: 0.75rem;
+    background: white;
+    margin: 0 0.4rem 0.65rem;
+    font-size: 0.95em;
+  }
+  .dependency b,
+  .panel strong {
+    color: var(--state);
+  }
+  .panel strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: var(--strip);
+    width: 100%;
+    padding: 0.55rem;
+    border-radius: 0 0 1rem 1rem;
+    margin-top: auto;
+  }
+  .panel strong svg {
+    color: inherit;
+    margin: 0;
+  }
+  .pending {
+    display: block;
+    font-weight: 600;
+  }
+  .candidate {
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .levels,
+  .concepts {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .levels > div {
+    background: var(--cool);
+    position: relative;
+    border-radius: 1rem;
+    padding: 0.5rem 0.3rem 1rem;
+  }
+  .levels > div:nth-child(n + 3),
+  .concepts > div:last-child {
+    --accent: var(--color-cv);
+  }
+  .levels > div:nth-child(n + 3) {
+    background: var(--warm);
+  }
+  .levels > div:not(:last-child):after {
+    position: absolute;
+    content: '→';
+    left: 100%;
+    width: 1.5rem;
+    top: 42%;
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+  .levels h3,
+  .concepts h3 {
+    margin: 0.5rem 0;
+  }
+  .trajectory {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+  }
+  .trajectory svg {
+    width: 28%;
+    flex: none;
+  }
+  .trajectory figcaption {
+    margin: 0;
+  }
+  .network {
+    max-width: 36rem;
+    margin: auto;
+    position: relative;
+    height: 14rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 1rem 0.4rem;
+    font-weight: 600;
+  }
+  .network > svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  .network > div,
+  .network strong {
+    position: relative;
+    line-height: 1.14;
+    text-wrap: balance;
+  }
+  .network > div {
+    background: var(--accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    border-radius: 3rem;
+    padding: 0.7rem 1rem;
+    max-width: 12.3rem;
+    gap: 0.4rem;
+    align-self: start;
+  }
+  .network > div :global(svg) {
+    width: 1.7rem;
+    flex: none;
+  }
+  .network > div:nth-of-type(2) {
+    justify-self: end;
+  }
+  .network > div:last-of-type {
+    background: var(--color-cv);
+    grid-column: span 2;
+    justify-self: center;
+    align-self: end;
+  }
+  .network strong {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 10rem;
+  }
+  .integration {
+    grid-template-columns: 28% 70%;
+    gap: 2%;
+    align-items: start;
+    padding-bottom: 0.25rem;
+  }
+  .concepts {
+    gap: 0;
+    grid-template-columns: 1fr 1fr 1.35fr 1.25fr;
+  }
+  .concepts > div {
+    padding-inline: 0.65rem;
+    text-wrap: balance;
+  }
+  .concepts > div + div {
+    border-left: 1px solid #d8e1df;
+  }
+  .conclusion {
+    text-align: center;
+    margin: 1rem auto 1.6rem;
+    max-width: 100ch;
+  }
+  .closing {
+    padding: 1.4rem 0 1.75rem;
+    text-align: center;
+    background: var(--cool);
+    margin-bottom: 1rem;
+  }
+  .closing h2:before {
+    display: none;
+  }
+  .next {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 42rem;
+    margin: 1.25rem auto 0;
+    color: #46545a;
+    font-weight: 600;
+  }
+  .next span {
+    border: 1px solid #829c9e;
+    border-radius: 2rem;
+    padding: 0.55rem;
+  }
+  @media (min-width: 85rem) {
+    .intro img {
+      width: calc(50% + 9rem);
+    }
+  }
+  @media (max-width: 70rem) {
+    .row {
+      grid-template-columns: 33% 64%;
+      gap: 3%;
+    }
+    .integration {
+      display: block;
+    }
+    .concepts {
+      margin-top: 1rem;
+    }
+    .levels h3 {
+      font-size: 0.94rem;
+    }
+    .levels {
+      gap: 1.2rem;
+    }
+    .levels > div:not(:last-child):after {
+      width: 1.2rem;
+    }
+    .network {
+      font-size: 0.9rem;
+    }
+  }
+  @media (max-width: 62rem) {
+    .row {
+      display: block;
+    }
+    .row > div + *,
+    .row > figure {
+      margin-top: 1.4rem;
+    }
+    .paths {
+      max-width: 39rem;
+      margin: auto;
+    }
+    .copy {
+      width: 49%;
+    }
+    .intro img {
+      width: 55%;
+    }
+    .concepts {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 1rem;
+    }
+    .concepts > div:nth-child(3) {
+      border: 0;
+    }
+  }
+  @media (max-width: 48rem) {
+    .intro {
+      display: flex;
+      flex-direction: column;
+    }
+    .intro img {
+      position: static;
+      order: 2;
+      width: 100%;
+      height: auto;
+      mask-image: linear-gradient(transparent, black 22%);
+    }
+    .copy {
+      width: auto;
+      padding: 1.5rem 0 0;
+      text-align: center;
+    }
+    .copy p {
+      margin-inline: auto;
+    }
+    .row {
+      padding: 1.6rem 0;
+    }
+    .row h2 {
+      margin-left: 1.1rem;
+    }
+    .row h2:before {
+      left: -1.1rem;
+    }
+    .pair,
+    .next {
+      gap: 0.65rem;
+    }
+    .paths {
+      display: block;
+    }
+    .paths svg {
+      max-width: 25rem;
+      margin: auto;
+    }
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .legend span {
+      margin: 0.5rem 0;
+    }
+    .legend span:before {
+      width: 0.7rem;
+      height: 0.7rem;
+    }
+    .network > div {
+      max-width: 10.4rem;
+      padding: 0.5rem;
+    }
+    .network strong {
+      width: 9rem;
+    }
+    .network {
+      padding-inline: 0;
+    }
+    .next {
+      grid-template-columns: 1fr;
+      max-width: 16rem;
+    }
+    .levels {
+      grid-template-columns: 1fr 1fr;
+    }
+    .levels > div:nth-child(2):after {
+      display: none;
+    }
+  }
+  @media (max-width: 32rem) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+    .network {
+      height: 16rem;
+      gap: 0.4rem;
+    }
+    .network > div {
+      flex-direction: column;
+      font-size: 0.875rem;
+      border-radius: 1.5rem;
+      padding: 0.6rem 0.45rem;
+      justify-self: center;
+      width: 100%;
+    }
+    .network > div :global(svg) {
+      height: 1.4rem;
+    }
+    .network strong {
+      background: #f3f8f8;
+      top: 50%;
+    }
+    .network > div:last-of-type {
+      flex-direction: row;
+      max-width: 12rem;
+    }
+    .concepts {
+      grid-template-columns: 1fr;
+    }
+    .concepts > div + div {
+      border: 0;
+    }
+    .legend {
+      display: grid;
+      gap: 0;
+    }
+    .trajectory {
+      display: block;
+      text-align: center;
+    }
+    .trajectory svg {
+      width: 55%;
+      margin: 0 auto 0.5rem;
+    }
+  }
+  @media (max-width: 23rem) {
+    .levels {
+      grid-template-columns: 1fr;
+    }
+    .levels > div:after {
+      display: none;
+    }
+    .network > div {
+      overflow-wrap: anywhere;
+    }
+  }
+</style>

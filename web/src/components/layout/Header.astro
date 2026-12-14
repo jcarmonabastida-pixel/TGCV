@@ -2,7 +2,7 @@
 import Brand from './Brand.astro';
 import Container from './Container.astro';
 
-import { site, sections, type Locale } from '../../lib/site-navigation';
+import { exploreRoutes, site, sections, type Locale } from '../../lib/site-navigation';
 import { languages, type RoutePair } from '../../lib/site-navigation';
 interface Props {
   lang: Locale;
@@ -44,7 +44,18 @@ const t = site[lang];
         <ul class="header__links">
           {sections.map((item) => (
             <li class="header__item">
-              <span>{t.navigation[item]}</span>
+              <span>
+                {item === 'explore' ? (
+                  <a
+                    href={exploreRoutes[lang]}
+                    aria-current={routes[lang] === exploreRoutes[lang] ? 'page' : undefined}
+                  >
+                    {t.navigation[item]}
+                  </a>
+                ) : (
+                  t.navigation[item]
+                )}
+              </span>
 
               {item === 'learn' && (
                 <details class="header__dropdown">
@@ -156,6 +167,15 @@ const t = site[lang];
 </script>
 
 <style>
+  .header__item a {
+    text-decoration: none;
+  }
+  .header__item a:hover,
+  .header__item a[aria-current] {
+    color: var(--color-tg);
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+  }
   .site-header {
     container-type: inline-size;
     background: var(--color-background);

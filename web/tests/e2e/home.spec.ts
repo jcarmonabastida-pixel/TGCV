@@ -56,7 +56,7 @@ test.describe('Home — carga e integridad', () => {
 
     const images = page.getByRole('main').locator('img');
 
-    await expect(images).toHaveCount(5);
+    await expect(images).toHaveCount(6);
 
     for (const img of await images.all()) {
       await img.scrollIntoViewIfNeeded();

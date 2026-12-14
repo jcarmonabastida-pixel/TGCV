@@ -33,7 +33,7 @@ async function expectedTabOrder(page: Page): Promise<Locator[]> {
   if (await controls.toggle.isVisible()) {
     order.push(controls.toggle);
   } else {
-    order.push(controls.summary);
+    order.push(controls.navigation.locator('a'), controls.summary);
   }
 
   order.push(
@@ -87,7 +87,7 @@ test.describe('Home — interacción mediante teclado', () => {
 
     await expect(keyboardControls(page).discover).toHaveCount(5);
 
-    expect(order).toHaveLength(26);
+    expect(order).toHaveLength((await keyboardControls(page).toggle.isVisible()) ? 26 : 27);
 
     for (const target of order) {
       await page.keyboard.press('Tab');
@@ -120,6 +120,8 @@ test.describe('Home — interacción mediante teclado', () => {
       await expect(toggle).toBeFocused();
       await page.keyboard.press('Enter');
 
+      await page.keyboard.press('Tab');
+      await expectVisibleFocus(keyboardControls(page).navigation.locator('a'));
       await page.keyboard.press('Tab');
       await expectVisibleFocus(summary);
     }
@@ -169,6 +171,8 @@ test.describe('Home — interacción mediante teclado', () => {
 
       await page.keyboard.press('Enter');
       await page.keyboard.press('Tab');
+      await expect(controls.navigation.locator('a')).toBeFocused();
+      await page.keyboard.press('Tab');
       await expect(controls.summary).toBeFocused();
 
       await expect(controls.submenu).toBeHidden();
@@ -184,10 +188,12 @@ test.describe('Home — interacción mediante teclado', () => {
     test.setTimeout(90_000);
 
     const initialOrder = await expectedTabOrder(page);
+    const links = await Promise.all(
+      initialOrder.map((item) => item.evaluate((el) => el.matches('a'))),
+    );
 
     for (let index = 0; index < initialOrder.length; index += 1) {
-      // F38 exercises the original ten links. F35–37 include all Playground controls.
-      if (index === 1 || (index >= 6 && index < 21)) {
+      if (!links[index]) {
         continue;
       }
 
@@ -201,7 +207,13 @@ test.describe('Home — interacción mediante teclado', () => {
       }
 
       await expect(target).toBeFocused();
-      const path = index === 2 ? '/en/' : '/';
+      const name = (await target.innerText()).trim();
+      const path =
+        name === 'EN'
+          ? '/en/'
+          : ['Explora', 'Explorar el programa', 'Descubrir la propuesta'].includes(name)
+            ? '/explora/'
+            : '/';
       await expect(target).toHaveAttribute('href', path);
 
       const responsePromise = page.waitForResponse(

@@ -60,7 +60,8 @@ export const site = {
 };
 
 // Home remains the explicit fallback until each destination has a published pair.
-const destinations: Partial<Record<SectionId | 'demo', RoutePair>> = {};
+export const exploreRoutes = { es: '/explora/', en: '/en/explore/' } as const;
+const destinations: Partial<Record<SectionId | 'demo', RoutePair>> = { explore: exploreRoutes };
 export function destination(id: SectionId | 'demo', lang: Locale, pending: string) {
   const pair = destinations[id];
   return { href: pair?.[lang] ?? homeRoutes[lang], 'aria-description': pair ? undefined : pending };

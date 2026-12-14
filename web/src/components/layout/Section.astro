@@ -2,7 +2,7 @@
 interface Props {
   class?: string;
   id?: string;
-  background?: 'default' | 'surface';
+  background?: 'default' | 'surface' | 'paper' | 'mist' | 'sand';
 }
 
 const { class: className, id, background = 'default' } = Astro.props;
@@ -23,6 +23,16 @@ const { class: className, id, background = 'default' } = Astro.props;
 
   .section--surface {
     background: var(--color-surface);
+  }
+
+  .section--paper {
+    background: var(--color-paper);
+  }
+  .section--mist {
+    background: var(--color-mist);
+  }
+  .section--sand {
+    background: var(--color-sand);
   }
 
   @media (max-width: 48rem) {
