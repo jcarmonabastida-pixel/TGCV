@@ -463,3 +463,7 @@ Dirección autoriza la incorporación a la Home visual vigente. [Revisión funci
 Dirección TGCV aprueba el [circuito administrativo Q1/Q2](work-packages/EXEC-002/DEC-WEB-PT3.4-CUST-001.md) hasta el retorno operativo por el proyecto ChatGPT. Dirección centraliza coordinación, autorización e incidencias. Codex presta apoyo documental y seguimiento. GitHub conserva el registro canónico. TGCV-Evidence requiere autorización específica previa para cualquier depósito privado.
 
 Las autoridades científicas y emisoras siguen sin acreditar. Se mantienen los siete STOP de la [admisión anterior](work-packages/EXEC-002/DEC-WEB-PT3.4-Q1Q2-001.md), siete consultas preparadas y ninguna cursada, cuatro FAIL materiales y tres bloqueos de formato. PT3.4 pendiente de aceptación y F3 abierta. Q3, C4 y segunda fase sin autorización.
+
+### PT1.3-QA-FINAL-001 · Verificación administrativa de TRACK
+
+Un clon independiente de [7e83351d](https://github.com/jcarmonabastida-pixel/TGCV/commit/7e83351d853da95ecd55359a50d151df1b4c9d83) confirmó los cuatro SHA-256 de TRACK, 46 WP y 127 registros. El histórico previo permanece íntegro. El túnel de este entorno bloqueó GitHub Pages (HTTP 403). Queda pendiente comprobar en el visor la revisión 7e83351d, el histórico, la fila de PT1.3 y la descarga de Excel (SHA-256 esperado 00c4706801c3ccc65408ad1b88cfaf483ba8efd202064a91a4995363dd94dd5e). Sin transición adicional ni ejecución de QA.
