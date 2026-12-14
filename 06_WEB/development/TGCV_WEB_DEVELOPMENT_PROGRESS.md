@@ -4,6 +4,8 @@
 
 AJ-02 y AJ-03 corregidos en 159b177f sobre ff73b0b1. Validación local ES/EN favorable. Dirección mantiene pendiente la aceptación visual definitiva. Se preservan AJ-01, AJ-04 y AJ-05. Exceso interno previo del Footer a 1025px con raíz al 200 % documentado sin intervenir.
 
+**TRACK-007 · 1c869017.** 46 WP y 110 registros. Solo PT1.1 cambia de próxima actuación. Recuperación independiente favorable de los cuatro productos, seis fuentes previas, dos archivos técnicos y 115 archivos de evidencias y registros. Persiste HTTP 403 para el visor. Pendiente comprobar revisión, histórico y descarga de GitHub Pages desde una red con acceso.
+
 ## [DEC-WEB-DESIGN-REF-001](work-packages/EXEC-002/DEC-WEB-DESIGN-REF-001/README.md) · 2026-12-14
 
 Revisión favorable de accae751. AJ-01 a AJ-05 en web/design-ref-001, ff73b0b1. Validación técnica final y comparación local bilingüe favorables. Pendiente aceptación de Dirección. Se conservan las reservas humanas de PT1.1, PT1.2 y PT4.3. Sin inicio de Investiga.
