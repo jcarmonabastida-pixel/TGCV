@@ -1,12 +1,22 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.64<br>
+**Version:** 3.65<br>
 **Date:** 2026-12-14<br>
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v8.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.8)<br>
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
+
+## DEC-WEB-HOME-REF-002 · 2026-12-14
+
+- **VIS-01.** La introducción general utiliza el mismo ancho útil que la de ámbitos en cada pantalla.
+- **VIS-02.** Presentar título y párrafo general, etiqueta del experimento sintético, contexto del servicio, título y descripción de 01, modalidades y reinicio. Mantener el contexto legible sin JavaScript.
+- **VIS-03.** Conservar Explorar / Explore como leyenda accesible del grupo, oculta visualmente y sin reservar espacio.
+- **VIS-04.** Agrupar las tres modalidades. Reiniciar / Reset es una acción secundaria con flecha circular decorativa y texto, alineada a la derecha y separada en una fila propia cuando falte espacio. Mantener altura mínima de 44 px, foco visible, teclado y restablecimiento neutro.
+- **VIS-05.** Separar etiqueta, contexto, título de 01, descripción y controles con los tokens space-3, space-8, space-3 y space-6 (12, 32, 12 y 24 px a escala normal). Repetir el ritmo título–descripción en 02 y 03 y separar los bloques sin romper la pareja de comparación.
+
+La composición es común a ambos idiomas. Se conserva el contrato de interacción 3.64 y el contenido de Home Copy 2.19.
 
 ## Home vigente · v3.64 · DEC-WEB-HOME-REF-001 · 2026-12-14
 
@@ -14,7 +24,7 @@ Hero → El potencial de los sistemas / The potential of systems → Cuatro conc
 
 El titular abre directamente la propuesta, con río y dos CTA. La ilustración acompaña tres párrafos sobre el potencial. Las introducciones de conceptos y de participación enlazan las cuatro perspectivas y las cinco invitaciones equivalentes. El Playground distingue acceso, realización y valor antes de presentar los cinco ámbitos exploratorios. Introducción y cierre de ámbitos aprovechan el ancho de la cuadrícula. Se conservan identidad, rutas, navegación y pie.
 
-Para Home prevalecen [Home Copy 2.18](TGCV_WEB_HOME_COPY_v0.1.md) y Home Experience 3.64. Son históricas todas las menciones anteriores a la pregunta inicial, rótulos y textos sustituidos, omisión de introducciones, maqueta, códigos visibles, estados y anchos incompatibles. Las demás decisiones siguen vigentes. [Especificación previa y antecedentes](https://github.com/jcarmonabastida-pixel/TGCV/blob/1d3377fabc22a4d4666ce11d01b13d2e2e525ff0/06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md).
+Para Home prevalecen [Home Copy 2.19](TGCV_WEB_HOME_COPY_v0.1.md) y Home Experience 3.65. Son históricas todas las menciones anteriores a la pregunta inicial, rótulos y textos sustituidos, omisión de introducciones, maqueta, códigos visibles, estados y anchos incompatibles. Las demás decisiones siguen vigentes. [Especificación previa y antecedentes](https://github.com/jcarmonabastida-pixel/TGCV/blob/1d3377fabc22a4d4666ce11d01b13d2e2e525ff0/06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md).
 
 Cada acción debe tener una consecuencia visible, cada mensaje una función narrativa y cada elemento interactivo un propósito inequívoco. Centrar verticalmente la composición del Hero con aire proporcional. Mantener el orden de lectura al apilar bloques en móvil, sin recortes ni desplazamiento lateral.
 

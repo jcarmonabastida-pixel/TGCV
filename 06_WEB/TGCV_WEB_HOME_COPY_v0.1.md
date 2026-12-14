@@ -1,12 +1,16 @@
 # TGCV — Home Copy
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
-**Version:** 2.18<br>
+**Version:** 2.19<br>
 **Date:** 2026-12-14<br>
 **Status:** BILINGUAL WORKING COPY — NOT APPROVED FOR PUBLICATION  
-**Historical predecessor:** Home Copy v2.14 (Git history); current editorial authority: Home Experience v3.64 and its latest approved decisions.<br>
+**Historical predecessor:** Home Copy v2.14 (Git history); current editorial authority: Home Experience v3.65 and its latest approved decisions.<br>
 **Supersedes:** v2.4 as the active Home copy. Earlier versions remain in Git history.  
 **Branch:** strategy/tgcv-web-master
+
+## DEC-WEB-HOME-REF-002 · 2026-12-14
+
+En §§2.4 y 3.4, tras el título y el párrafo introductorio, mostrar PLAYGROUND · EXPERIMENTO SINTÉTICO / PLAYGROUND · SYNTHETIC EXPERIMENT antes del contexto del servicio. Siguen el título y la descripción de 01, las tres modalidades y Reiniciar / Reset. Explorar / Explore solo se anuncia como leyenda del grupo. La flecha de reinicio es decorativa. Ningún literal cambia respecto a 2.18. El anexo 2.18 sigue vigente.
 
 ---
 

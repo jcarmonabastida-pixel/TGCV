@@ -1,5 +1,9 @@
 # TGCV — Criterios de aceptación de la web
 
+## DEC-WEB-HOME-REF-002 · 2026-12-14
+
+Verificar VIS-01 a VIS-05 en ES/EN, escritorio, tableta y móvil. Medir ancho frente a ámbitos, orden, separaciones 12/32/12/24 y ritmo de 02–03. Confirmar leyenda accesible sin representación visual, reinicio secundario con texto, icono, foco y teclado, sin desbordamientos. Comparar con 5114ab4e, preservar copia, estados, catálogo y controles de integridad. Mantener abiertos PT4.3, A8, A9, A10 y A13.
+
 ## DEC-WEB-HOME-REF-001 · 2026-12-14
 
 Contrastar los siete bloques con Home Copy 2.18 y Experience 3.64 en ambos idiomas y anchos. Verificar neutralidad, cero y desconocido, reversión, teclado, foco, tres modalidades, interpretación libre, esquema informativo y ausencia de códigos. Exigir nueve perfiles, seis contrastes y 45 magnitudes con intervalos, controles de integridad, abstención y recuperación. Conservar A8, A9, A10 y A13 y aceptación humana de PT4.3 abiertos.

@@ -1,5 +1,9 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## DEC-WEB-HOME-REF-002 · 2026-12-14
+
+Dirección aprueba VIS-01 a VIS-05 sobre 5114ab4e en web/home-visual-001. Se recupera el ancho, se antepone la etiqueta al contexto, se oculta visualmente la leyenda, se distingue el reinicio y se regula el espaciado. Rigen Home Experience 3.65 y Home Copy 2.19. Alcance exclusivamente compositivo. No cambian arquitectura, narrativa, interacción, modelo ni aceptación.
+
 ## DEC-WEB-HOME-REF-001 · 2026-12-14
 
 Dirección aprueba el refinamiento integral de Home ES/EN y su ejecución sobre 6f214b56 en web/home-visual-001. Home Copy 2.18 y anexo, Home Experience 3.64, Blueprint 9.8, Brief 5.29 e IA 8.9 gobiernan la intervención. El titular abre directamente la propuesta, con río y dos CTA. La ilustración acompaña tres párrafos sobre el potencial. Las introducciones de conceptos y de participación enlazan las cuatro perspectivas y las cinco invitaciones equivalentes. El Playground distingue acceso, realización y valor antes de presentar los cinco ámbitos exploratorios. Introducción y cierre de ámbitos aprovechan el ancho de la cuadrícula. Se conservan identidad, rutas, navegación y pie.
