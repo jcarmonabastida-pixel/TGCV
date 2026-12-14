@@ -4,6 +4,8 @@
 
 Revisión favorable de accae751. AJ-01 a AJ-05 en web/design-ref-001, ff73b0b1. Validación técnica final y comparación local bilingüe favorables. Pendiente aceptación de Dirección. Se conservan las reservas humanas de PT1.1, PT1.2 y PT4.3. Sin inicio de Investiga.
 
+**TRACK-007 · 98ed1377.** 46 WP y 109 registros. Se recuperaron y cotejaron desde GitHub los archivos de decisión, implementación, evidencias y cuatro productos de TRACK. El visor devolvió HTTP 403. Queda pendiente comprobar la revisión, el histórico y la descarga en GitHub Pages desde una red con acceso.
+
 ## [DEC-WEB-TYPOGRAPHY-001](work-packages/EXEC-002/DEC-WEB-TYPOGRAPHY-001/README.md) · 2026-12-14
 
 Reglas P1–P5 en c8ff7237 y candidato web/typography-001 en accae751 sobre 64f932df. Comparación ES/EN favorable en Chromium local. Se mantienen pendientes revisión de Dirección, matriz multimotor, criterios humanos y autorizaciones de integración.
