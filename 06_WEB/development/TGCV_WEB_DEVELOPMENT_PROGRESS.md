@@ -1,5 +1,9 @@
 # TGCV — Estado y continuidad del desarrollo
 
+## [DEC-WEB-RESPONSIVE-001](work-packages/EXEC-002/DEC-WEB-RESPONSIVE-001/README.md) · 2026-12-14
+
+Se consolidan Home 776a1d12 y Explora v2.9 aceptada visualmente en 4e69ed5e. Candidato web/responsive-001 en 64f932df. Comprobación local de retículas, navegación, teclado, axe y Playground. Pendientes revisión humana, matriz multimotor e integración protegida. Se conservan las reservas de PT1.1 y los estados de PT1.2 y PT4.3.
+
 ## [DEC-WEB-IDENTITY-003](work-packages/EXEC-002/DEC-WEB-IDENTITY-003/README.md) · 2026-12-14
 
 Recibida la aprobación visual de Home y de los cinco ajustes en 65779dba. Se consolida la identidad del Footer en Home Experience, Master Brief, arquitectura, contenido y Explora antes de implementar en web/home-visual-001. A8, A9, A10 y A13 siguen abiertos. Sin cierre de PT4.3. Candidato 776a1d12 verificado en web/home-visual-001. Validación local favorable. Aceptación humana pendiente.

@@ -1,5 +1,9 @@
 # TGCV — Registro de evidencias y artefactos
 
+## [DEC-WEB-RESPONSIVE-001](work-packages/EXEC-002/DEC-WEB-RESPONSIVE-001/README.md) · 2026-12-14
+
+RESP-001 · 72 PNG completos, comparación de texto, imágenes, destinos y filas, ocho cotejos de píxeles de escritorio, QA local y SHA-256. Sin certificación WCAG. Fuentes web/home-visual-001 y web/design-003. Candidato 64f932df.
+
 ## [DEC-WEB-IDENTITY-003](work-packages/EXEC-002/DEC-WEB-IDENTITY-003/README.md) · 2026-12-14
 
 Ocho capturas de Header y Footer ES/EN, mediciones de cuatro rutas y huellas SHA-256. Candidato 776a1d12 verificado en web/home-visual-001. Validación local favorable. Aceptación humana pendiente.
