@@ -36,6 +36,7 @@ const t = homeContent[lang].hero;
       </a>
     </nav>
   </div>
+  <img src="/images/hero-home.webp" width="1752" height="897" alt="" fetchpriority="high" />
 </header>
 
 <style>
@@ -227,6 +228,31 @@ const t = homeContent[lang].hero;
   @media (min-width: 48.01rem) {
     .hero {
       padding-top: var(--space-6);
+    }
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  .hero img {
+    display: block;
+    width: min(100%, 32rem);
+    height: auto;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+
+    .hero .hero__title {
+      font-size: clamp(2.5rem, 3.8vw, 3.25rem);
+      text-wrap: balance;
     }
   }
 </style>

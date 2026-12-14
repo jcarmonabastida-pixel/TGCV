@@ -20,6 +20,10 @@ Este registro resume las decisiones que gobiernan actualmente la web. No sustitu
 
 ## 2. Arquitectura operativa
 
+**DEC-WEB-GOV-003 · HOME-VISUAL-001.** Dirección autoriza la actualización visual en F1 con ajustes menores autónomos, comprobaciones proporcionales y un retorno integrado. El seguimiento continúa en el registro existente, sin crear WP ni reabrir PT1.1. Quedan fuera la integración en main y la publicación.
+
+**DEC-WEB-HERO-001.** Se adopta la [composición bilingüe y los activos de Home](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md) del paquete TGCV-HOME-VISUAL-001, con la cuarta versión de «¿Por qué TGCV?».
+
 **DEC-WEB-GOV-001 · 2026-12-12 · sustituida en su condición experimental por DEC-WEB-GOV-002.** Se mantienen autonomía, proporcionalidad y mínima intermediación. La versión anterior permanece en el historial Git.
 
 **DEC-WEB-GOV-002 · 2026-12-12 · vigente.** Dirección coordina directamente a Codex Cloud y utiliza ChatGPT Work como instrumento auxiliar de organización, planificación, seguimiento y control. GitHub es la fuente de verdad. No se realizará una PoC, piloto ni integración programática Work–Codex; una futura capacidad nativa documentada podrá reconsiderarse mediante decisión expresa. Se conserva la planificación, WBS, interfaces y concurrencia; se sustituye el relevo obligatorio de D06 sin alterar el cierre de PT0. El Initial Prompt es exclusivamente diagnóstico técnico. No se acepta EXEC-001 ni se autorizan encargos por esta decisión. Dirección conserva alcance, arquitectura relevante, riesgos, autorizaciones y aceptación.
