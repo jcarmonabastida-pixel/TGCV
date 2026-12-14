@@ -323,3 +323,7 @@ Dirección aprueba el dictamen independiente RC01–RC06 de la primera fase docu
 ### PT4.3-QA-001-PREFLIGHT · 2026-12-14 UTC
 
 Dirección mantiene el STOP de PT4.3-QA-001 y autoriza la [preparación B1 y B2](work-packages/EXEC-002/PT4.3-QA-001-PREFLIGHT.md). Preparación iniciada sin reabrir el desarrollo ni consumir la ejecución hospedada. PT4.3 continúa bloqueado para publicación técnica y despacho hasta acreditar las puertas.
+
+### PT4.3-QA-001-PREFLIGHT · Preparación local · 2026-12-14 UTC
+
+[Retorno y solicitud administrativa agrupada](work-packages/EXEC-002/PT4.3-QA-001-PREFLIGHT-RETORNO.md). Identidad reconstruida, coordinador local y validación de preparación disponibles. La comparación de tiempos Cloud e históricos justifica presupuestar 120 minutos y 512 MiB por siete días para una futura ejecución. Son límites propuestos, sin modificar la planificación base ni acreditar cuota. STOP hasta la revisión de B1, habilitación específica del coordinador y acreditación de B2. Ninguna ejecución consumida. Sigue pendiente la comprobación directa del visor desde una conexión con acceso a Pages.
