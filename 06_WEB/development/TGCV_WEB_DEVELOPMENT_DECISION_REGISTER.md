@@ -20,6 +20,8 @@ Este registro resume las decisiones que gobiernan actualmente la web. No sustitu
 
 ## 2. Arquitectura operativa
 
+**DEC-WEB-DESIGN-003 · 14 de diciembre de 2026.** Dirección aprueba la [Experience v2.9](../design/explora-v2.9/TGCV-Explora-Experience-v2.9.md) y el [boceto v2.9](../design/explora-v2.9/TGCV-Explora-boceto-v2.9.html) para implementar Explora ES/EN en Astro. Esta decisión actualiza el estado de propuesta de los originales, conservados íntegros. La aceptación visual del candidato, la integración y la publicación quedan pendientes. Investiga queda fuera del alcance.
+
 **DEC-WEB-DESIGN-002 · aprobada por Dirección.** El boceto v3 fija la referencia visual de Home. Home y Explora establecen el [estándar transversal](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md) de TGCV Web. El alcance se limita a la presentación de Home ES/EN sobre PT1.2, preservando Explora y el espacio del Playground. La custodia del original corresponde a TGCV-Evidence.
 
 **DEC-WEB-GOV-003 · HOME-VISUAL-001.** Dirección autoriza la actualización visual en F1 con ajustes menores autónomos, comprobaciones proporcionales y un retorno integrado. El seguimiento continúa en el registro existente, sin crear WP ni reabrir PT1.1. Quedan fuera la integración en main y la publicación.
