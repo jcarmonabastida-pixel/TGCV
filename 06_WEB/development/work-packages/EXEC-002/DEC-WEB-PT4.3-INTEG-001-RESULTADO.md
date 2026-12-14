@@ -89,3 +89,16 @@ Valores p75 por serie. El incremento se calcula frente al control de F1 original
 | 1280 EN | 864 → 876 | 12 | 0,001579 | 0 | 9957 | 18,2 |
 
 [Artefacto 16733752089](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/49250268445/artifacts/16733752089), pt43-49250268445-1, 73 100 956 bytes, expiración 21 de diciembre de 2026 a las 09:15:16 UTC. SHA-256 comunicado por GitHub y cotejado con el log 9bd1bde582820c2ea4399b8e9e31eece4a4e90807f0c49cb2f82b9cca000aadb. SHA-256 interior registrado 5c26962f978322714c22871f569fa1fe5e6a54df1107054308b5890ee0316b31. La custodia permanente se acredita por separado mediante recuperación por commit.
+
+## Integración técnica aislada de Home · 14 de diciembre de 2026 UTC
+
+[Home integrada](https://github.com/jcarmonabastida-pixel/TGCV/tree/integration/home-pt4-3-001/web) en integration/home-pt4-3-001. F1 seguía en d82330cd. Promoción directa del objeto aprobado por el run, sin crear otro commit técnico. Relectura remota Git y API conforme en 412b1810be43c91d1d34dab1d7b900c5414b9862 y árbol b18d938f2c99155406f125515bf89b9ea76e1a72. Diferencia de contenido vacía respecto al sujeto. Sin nueva ejecución ni despliegue. Main permanece en d717c36831c7a203ec7cdc15c79bc23351f36e63. La incidencia de descarga para custodia se trata independientemente de los resultados completos del job.
+
+| Home completa | Escritorio | Móvil |
+|---|---|---|
+| Español | [1280 px](PT4.3-INTEG-001/home-es-1280.png) | [360 px](PT4.3-INTEG-001/home-es-360.png) |
+| English | [1280 px](PT4.3-INTEG-001/home-en-1280.png) | [360 px](PT4.3-INTEG-001/home-en-360.png) |
+
+Capturas locales complementarias de Chromium con sandbox sobre el build del mismo candidato, sin interfaz del navegador. Se comprobó un Playground dentro de Nuevas posibilidades, un enlace de idioma en cabecera, tres casos comparados, idioma de documento, orden de secciones y ancho sin desbordamiento en los cuatro escenarios. El activo pendiente de Hero permanece independiente.
+
+Para revisar, obtener esa rama en un directorio de trabajo nuevo, cotejar el SHA y entrar en web. Con Node 22.23.5 y npm 10.9.9 ejecutar npm ci --engine-strict --strict-peer-deps --include=optional, npm run build y ./node_modules/.bin/astro preview --host 127.0.0.1. Abrir la dirección local indicada en / y /en/. Tras Cuatro conceptos, comparar los tres casos y cambiar de idioma. Revisar la sección de oportunidades a continuación. Sin sitio público. Permanecen la [evaluación experta y las sesiones reales](DEC-WEB-PT4.3-INTEG-001-HUMANA.md) y el dictamen humano definitivo.
