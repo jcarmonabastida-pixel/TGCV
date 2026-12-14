@@ -36,44 +36,29 @@ const t = homeContent[lang].hero;
       </a>
     </nav>
   </div>
-  <img src="/images/hero-home.webp" width="1752" height="897" alt="" fetchpriority="high" />
+  <img
+    src="/images/hero-home.webp"
+    width="1752"
+    height="897"
+    alt={
+      lang === 'es'
+        ? 'Dos líneas trazan rutas alternativas donde el río se bifurca.'
+        : 'Two lines trace alternative routes where the river branches.'
+    }
+    fetchpriority="high"
+  />
 </header>
 
 <style>
-  .hero {
-    padding-block: clamp(5rem, 11vw, 9rem);
-    background: var(--color-background);
-  }
-
   .hero__content {
     max-width: 64rem;
     margin-inline: auto;
   }
 
-  .hero__wordmark {
-    flex: none;
-    font-size: 2.5rem;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.045em;
-  }
-
-  .hero__wordmark-cv {
-    color: var(--color-cv);
-  }
-
-  .hero__descriptor {
-    display: flex;
-    flex-direction: column;
-    color: var(--color-text-secondary);
-    font-size: 0.875rem;
-    font-weight: 400;
-    line-height: 1.45;
-  }
-
   .hero__question {
+    text-wrap: balance;
     max-width: 48rem;
-    margin: 0 0 var(--space-8);
+    margin: 0 0 var(--space-6);
     color: var(--color-text);
     font-size: var(--font-size-lead);
     line-height: 1.5;
@@ -100,7 +85,7 @@ const t = homeContent[lang].hero;
 
   .hero__description {
     max-width: 44rem;
-    margin-block: var(--space-8) 0;
+    margin-block: var(--space-6) 0;
     color: var(--color-text-secondary);
     font-size: var(--font-size-lead);
     line-height: 1.55;
@@ -110,7 +95,7 @@ const t = homeContent[lang].hero;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4);
-    margin-top: var(--space-8);
+    margin-top: var(--space-6);
   }
 
   .hero__button {
@@ -153,21 +138,8 @@ const t = homeContent[lang].hero;
   }
 
   @media (max-width: 48rem) {
-    .hero {
-      padding-block: var(--space-16);
-    }
-
     .hero__content {
       text-align: center;
-    }
-
-    .hero__wordmark {
-      font-size: 2.2rem;
-    }
-
-    .hero__descriptor {
-      font-size: 0.75rem;
-      text-align: left;
     }
 
     .hero__question {
@@ -199,39 +171,7 @@ const t = homeContent[lang].hero;
   }
 
   .hero {
-    padding-block: clamp(2rem, 4vw, 3.5rem) var(--space-6);
-  }
-
-  .hero__question {
-    text-wrap: balance;
-    margin-bottom: var(--space-6);
-  }
-
-  .hero__description {
-    margin-top: var(--space-6);
-  }
-
-  .hero__actions {
-    margin-top: var(--space-6);
-  }
-
-  @media (max-width: 48rem) {
-    .hero {
-      padding-block: var(--space-6);
-    }
-
-    .hero__question {
-      margin-bottom: var(--space-6);
-    }
-  }
-
-  @media (min-width: 48.01rem) {
-    .hero {
-      padding-top: var(--space-6);
-    }
-  }
-
-  .hero {
+    padding-block: var(--space-6);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-8);

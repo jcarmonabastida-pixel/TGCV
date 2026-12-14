@@ -21,17 +21,23 @@ async function exposeNavigation(page: Page) {
   await expect(navigation).toBeVisible();
 }
 
-async function expectHomeLink(page: Page, link: Locator) {
+async function expectHomeDestination(page: Page, link: Locator) {
   await expect(link).toBeVisible();
-  await expect(link).toHaveAttribute('href', '/');
+  const path = ['Explorar el programa', 'Descubrir la propuesta'].includes(
+    (await link.innerText()).trim(),
+  )
+    ? '/explora/'
+    : '/';
+  await expect(link).toHaveAttribute('href', path);
 
-  const response = await page.request.get('/');
+  const response = await page.request.get(path);
 
   expect(response.status()).toBe(200);
 
   await link.click();
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL(path);
   await expect(page.getByRole('main')).toBeVisible();
+  if (path !== '/') await page.goto('/');
 }
 
 test.describe('Home — navegación y enlaces', () => {
@@ -42,7 +48,7 @@ test.describe('Home — navegación y enlaces', () => {
   test('F07 — identidad enlazada a Home', async ({ page }) => {
     const identity = controls(page).header.locator('.header__identity');
 
-    await expectHomeLink(page, identity);
+    await expectHomeDestination(page, identity);
   });
 
   test('F08 — cinco opciones principales ordenadas', async ({ page }) => {
@@ -61,12 +67,12 @@ test.describe('Home — navegación y enlaces', () => {
     await expect(actions.getByRole('link')).toHaveCount(2);
 
     for (const name of ['Explorar el programa', 'Ver el demostrador']) {
-      await expectHomeLink(page, actions.getByRole('link', { name, exact: true }));
+      await expectHomeDestination(page, actions.getByRole('link', { name, exact: true }));
     }
   });
 
   test('F10 — enlace de Conceptos', async ({ page }) => {
-    await expectHomeLink(
+    await expectHomeDestination(
       page,
       page.getByRole('link', {
         name: 'Conoce los fundamentos en Aprende.',
@@ -90,7 +96,7 @@ test.describe('Home — navegación y enlaces', () => {
     await expect(discover.getByRole('link')).toHaveText(labels);
 
     for (const name of labels) {
-      await expectHomeLink(page, discover.getByRole('link', { name, exact: true }));
+      await expectHomeDestination(page, discover.getByRole('link', { name, exact: true }));
     }
   });
 
