@@ -1,6 +1,6 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.29<br>
+**Versión:** 5.30<br>
 **Fecha:** 2026-12-14<br>
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
@@ -27,6 +27,8 @@ La Home presenta la investigación aplicada y conduce desde la transformación p
 ## Identidad vigente · DEC-WEB-ID-002 · v5.26 · 2026-12-12
 
 Dirección aprueba el [monograma generativo L1 refinado](identity/TGCV-ID-002/v0.1/assets/monograma-color.svg) de TGCV-ID-002 v0.1. Sustituye al wordmark tipográfico continuo en la cabecera compartida de Astro y Starlight. Las menciones anteriores al wordmark y al bloque de marca en el Hero quedan como antecedentes. No repetir las siglas junto al símbolo.
+
+**DEC-WEB-IDENTITY-003 · 14 de diciembre de 2026.** La misma identidad enlaza al inicio del idioma activo desde la primera columna del pie global. Sustituye las siglas tipográficas y el nombre anterior en todas las páginas que comparten Footer. Se mantienen los cinco trazados, el separador, la tipografía y los textos siguientes. La escala se ajusta al ancho disponible sin alterar la descripción, los enlaces sociales, los grupos ni la línea de derechos. En móvil la identidad encabeza las áreas apiladas.
 
 Las cuatro letras abiertas forman dos filas, TG en azul petróleo `#176B78` y CV en terracota `#9C542F`. Se congelan los cinco trazados del SVG maestro. Las versiones monocroma y negativa conservan la geometría. Usar negativo sobre fondo oscuro si falta contraste. No deformar, girar, añadir sombras ni cerrar discontinuidades.
 
@@ -1954,7 +1956,7 @@ Dirección adopta Home v3 (`TGCV-Home-boceto-v3.html`) como referencia visual de
 - Composición compacta, aprovechamiento horizontal, espaciado proporcionado, transiciones naturales y fondos suaves selectivos; evitar repetición monótona, decoración redundante y tarjetas innecesarias.
 - Iconografía SVG compartida; los cuatro conceptos de Home reutilizan exactamente layers, gear, brain y target de Explora (tres primeros TG, último CV).
 - CTA editoriales con flecha a la derecha y subrayado en hover/foco; botones reservados para acciones principales. No activar destinos pendientes.
-- Footer legible, identidad y descripción con mayor anchura (aproximadamente 40 % en escritorio), adaptación responsive. Mantener monograma L1 y descriptor aprobados.
+- Footer legible, identidad y descripción con mayor anchura (aproximadamente 40 % en escritorio), adaptación responsive. El Footer compartido reutiliza el componente Brand de la cabecera con L1 y el descriptor de la página en dos líneas (DEC-WEB-IDENTITY-003). Solo se adaptan escala y espaciado.
 - Accesibilidad, contraste, teclado, foco, equivalencia ES/EN y recursos optimizados; diagramas funcionales, no evidencia científica por sí mismos.
 
 Home: Hero #F7F7F4; El potencial de los sistemas #EEF4F3; Cuatro conceptos #FFFFFF; De las posibilidades al valor. #FBF5EE (arena suave); De la exploración a la práctica #FFFFFF; Descubre TGCV #EEF4F3; Footer #E9ECE9. Esta distribución es específica de Home; las demás páginas adaptan el lenguaje visual a su contenido.

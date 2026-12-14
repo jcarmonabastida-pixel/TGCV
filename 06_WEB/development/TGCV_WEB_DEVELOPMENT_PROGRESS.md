@@ -411,3 +411,7 @@ Dirección autoriza la incorporación a la Home visual vigente. [Revisión funci
 Dirección TGCV aprueba el [circuito administrativo Q1/Q2](work-packages/EXEC-002/DEC-WEB-PT3.4-CUST-001.md) hasta el retorno operativo por el proyecto ChatGPT. Dirección centraliza coordinación, autorización e incidencias. Codex presta apoyo documental y seguimiento. GitHub conserva el registro canónico. TGCV-Evidence requiere autorización específica previa para cualquier depósito privado.
 
 Las autoridades científicas y emisoras siguen sin acreditar. Se mantienen los siete STOP de la [admisión anterior](work-packages/EXEC-002/DEC-WEB-PT3.4-Q1Q2-001.md), siete consultas preparadas y ninguna cursada, cuatro FAIL materiales y tres bloqueos de formato. PT3.4 pendiente de aceptación y F3 abierta. Q3, C4 y segunda fase sin autorización.
+
+## DEC-WEB-IDENTITY-003 · 2026-12-14
+
+Recibida la aprobación visual de Home y de los cinco ajustes en 65779dba. Se consolida la identidad del Footer en Home Experience, Master Brief, arquitectura, contenido y Explora antes de implementar en web/home-visual-001. A8, A9, A10 y A13 siguen abiertos. Sin cierre de PT4.3.
