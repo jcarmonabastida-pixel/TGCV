@@ -1,5 +1,9 @@
 # TGCV — Registro de evidencias y artefactos
 
+## DEC-WEB-PT1.3-COR-001 · Reconciliación integral
+
+El expediente reúne el cotejo del DOM bilingüe, los registros de Playwright, las capturas antes y después, el control de reflujo y las huellas SHA-256. Se mantiene el expediente de 8d5bacc7 como referencia anterior. [Expediente y matriz de reconciliación](work-packages/PT1.3-COR-001/README.md).
+
 ## PT1.3 · Investiga y Footer transversal
 
 El candidato incluye capturas completas ES/EN, huellas, inventario, controles de navegación, comparación con Home 159b177f y comprobaciones del contenido exterior al Footer. [Expediente del candidato](work-packages/PT1.3/README.md#footer-transversal).

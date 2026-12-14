@@ -1,0 +1,4 @@
+2 investiga 640 2 640 Saltar al contenido true main #objeto
+2 en/investigate 640 2 640 Skip to content true main #focus
+4 investiga 320 4 320 Saltar al contenido true main #objeto
+4 en/investigate 320 4 320 Skip to content true main #focus

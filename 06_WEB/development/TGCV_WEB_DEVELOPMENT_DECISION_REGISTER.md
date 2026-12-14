@@ -1,5 +1,9 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## DEC-WEB-PT1.3-COR-001 · Reconciliación integral
+
+Dirección acepta PT1.3-DOC-001 en d122286f y autoriza reconciliar 8d5bacc7 con Copy y Experience v1.0, sin reabrir AJ-01 a AJ-05. Las invitaciones solo se activan con destino bilingüe pertinente. Se autoriza la retícula 3, 2 + 1 y 1 en ambos tríos de Investiga. El enlace de salto común queda condicionado a ausencia de regresiones. Se protege la geometría local y se conservan Home, Explora, Header, Footer transversal, imágenes, diagramas, iconografía, tokens y tipografía. La aceptación exige fidelidad y ausencia de regresiones simultáneas. A8, A9, A10 y A13 siguen abiertas. Sin autorización de integración, despliegue, Actions, cambio de main ni cierre. [Expediente y matriz de reconciliación](work-packages/PT1.3-COR-001/README.md).
+
 ## PT1.3 · Investiga y Footer transversal
 
 Dirección amplía DEC-WEB-EXEC-PT1.3-001 v0.2 para consolidar el Footer de Home 159b177f como estándar único de todas las páginas, sin reabrir AJ-01 a AJ-05. [Expediente del candidato](work-packages/PT1.3/README.md#footer-transversal).

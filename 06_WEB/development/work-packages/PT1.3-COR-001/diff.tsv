@@ -1,0 +1,8 @@
+9	6	web/src/components/ResearchDiagram.astro
+24	1	web/src/layouts/SiteLayout.astro
+68	26	web/src/lib/investigate-content.ts
+15	24	web/src/pages/investiga/index.astro
+2	0	web/tests/a11y/home.accessibility.spec.ts
+43	0	web/tests/e2e/investigate-copy.spec.ts
+15	1	web/tests/e2e/investigate.spec.ts
+27	2	web/tests/e2e/keyboard.spec.ts

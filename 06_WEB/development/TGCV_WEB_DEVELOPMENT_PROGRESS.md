@@ -1,5 +1,9 @@
 # TGCV — Estado y continuidad del desarrollo
 
+## DEC-WEB-PT1.3-COR-001 · Reconciliación integral
+
+Candidato reconciliado 1a2b9c82 para revisión independiente. El expediente coteja los dos idiomas y la regresión respecto a 8d5bacc7. Quedan pendientes verificación humana, cobertura de Chromium y Firefox y disponibilidad futura de destinos. PT1.3 permanece abierto. [Expediente y matriz de reconciliación](work-packages/PT1.3-COR-001/README.md).
+
 ## PT1.3 · Investiga y Footer transversal
 
 Investiga ES/EN y el Footer común están en revisión independiente. Quedan pendientes los destinos Starlight, revisión humana y cobertura de Chromium y Firefox. Se mantienen A8, A9, A10 y A13. [Expediente del candidato](work-packages/PT1.3/README.md#footer-transversal).
