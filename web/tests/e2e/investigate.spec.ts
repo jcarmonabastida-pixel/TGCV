@@ -1,0 +1,40 @@
+import { expect, test } from '@playwright/test';
+import { investigateRoutes, exploreRoutes, homeRoutes } from '../../src/lib/site-navigation';
+import { research } from '../../src/lib/investigate-content';
+for (const lang of ['es', 'en'] as const) {
+  test('PT1.3 ' + lang, async ({ page }) => {
+    const route = investigateRoutes[lang];
+    for (const source of [homeRoutes[lang], exploreRoutes[lang]]) {
+      await page.goto(source);
+      await page.locator('main a[href="' + route + '"]').press('Enter');
+      await expect(page).toHaveURL(route);
+    }
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('header a[aria-current=page]')).toHaveAttribute('href', route);
+    await expect(page.locator('main h1,main h2')).toHaveText(research[lang].map((x) => x.title));
+    await expect(page.locator('main img')).toHaveJSProperty('naturalWidth', 1774);
+    await expect(page.locator('figure figcaption').first()).toContainText('T4');
+    await expect(page.locator('figure li')).toHaveCount(4);
+    await expect(page.locator('main a')).toHaveCount(1);
+    await page.locator('main a').press('Enter');
+    await expect(page.locator('main section').nth(1)).toBeFocused();
+    await page.locator('.header__languages a').click();
+    await expect(page).toHaveURL(investigateRoutes[lang === 'es' ? 'en' : 'es']);
+  });
+  test('PT1.3 responsive ' + lang, async ({ page }) => {
+    await page.goto(investigateRoutes[lang]);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 390, 639, 640, 641, 767, 768, 769, 1023, 1024, 1025, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      for (const size of [5, 4]) {
+        const rows = await page
+          .locator('.count' + size + ' article')
+          .evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().top));
+        expect(rows.filter((y) => y === rows[0])).toHaveLength(
+          width <= 640 ? 1 : width <= 1024 ? 2 : size === 4 ? 4 : 3,
+        );
+      }
+    }
+  });
+}

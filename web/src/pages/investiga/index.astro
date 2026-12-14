@@ -1,0 +1,286 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Icon from '../../components/explore/Icon.astro';
+import ResearchDiagram from '../../components/ResearchDiagram.astro';
+import { investigateRoutes, site, type Locale } from '../../lib/site-navigation';
+import { research } from '../../lib/investigate-content';
+interface Props {
+  lang?: Locale;
+}
+const { lang = 'es' } = Astro.props;
+const es = lang === 'es';
+const label = site[lang].navigation.investigate;
+const anchor = es ? 'objeto' : 'focus';
+const [hero, object, questions, methods, evidence, lines, closing] = research[lang];
+const groups = [
+  { section: questions, icons: ['search', 'links', 'path', 'layers', 'target'] },
+  { section: evidence, icons: ['book', 'flask', 'bars', 'question'] },
+  { section: lines, icons: ['cycle', 'brain', 'target'] },
+] as const;
+const paths = {
+  path: 'M6 22V7M3 10L6 7L9 10M6 19C6 11 18 15 18 4M15 7L18 4L21 7',
+  book: 'M12 6Q7 3 2 4V19Q7 18 12 21Q17 18 22 19V4Q17 3 12 6V21',
+  flask: 'M9 3H15M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M7 15H17',
+  question:
+    'M17 17L22 22M19 11A8 8 0 1 1 3 11A8 8 0 1 1 19 11M9 9A2 2 0 1 1 12 11L11 12M11 15H11.1',
+  cycle: 'M3 11A9 9 0 0 1 19 6L20 7M20 2V7H15M21 13A9 9 0 0 1 5 18L4 17M4 22V17H9',
+};
+---
+
+<SiteLayout
+  lang={lang}
+  routes={investigateRoutes}
+  title={label + ' · TGCV'}
+  description={hero.intro[0]}
+>
+  <section class="hero">
+    <div class="wrap split">
+      <div>
+        <strong>{label}</strong>
+        <h1>{hero.title}</h1>
+        <p>{hero.intro[0]}</p>
+        <a href={'#' + anchor}>{es ? 'Descubrir la investigación' : 'Discover our research'}</a>
+      </div>
+      <img
+        src="/images/hero-investiga.webp"
+        width="1774"
+        height="887"
+        alt=""
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+  {[object, questions, methods, evidence, lines].map((section) => {
+    const group = groups.find((g) => g.section === section);
+    const focus = section === object;
+    return (
+      <section
+        id={focus ? anchor : undefined}
+        tabindex={focus ? -1 : undefined}
+        class:list={{
+          mist: focus,
+          sand: section === evidence,
+          paper: group && section !== evidence,
+        }}
+      >
+        <div class:list={['wrap', { split: !group }]}>
+          <div>
+            <h2>{section.title}</h2>
+            {section.intro.map((text) => (
+              <p>{text}</p>
+            ))}
+          </div>
+          {group ? (
+            <div class={'items count' + group.icons.length}>
+              {group.section.items.map(([title, body], index) => {
+                const icon = group.icons[index];
+                return (
+                  <article>
+                    {icon === 'path' ||
+                    icon === 'book' ||
+                    icon === 'flask' ||
+                    icon === 'question' ||
+                    icon === 'cycle' ? (
+                      <svg
+                        width="36"
+                        height="36"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d={paths[icon]} />
+                      </svg>
+                    ) : (
+                      <Icon name={icon} />
+                    )}
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <ResearchDiagram es={es} method={section === methods} />
+          )}
+        </div>
+      </section>
+    );
+  })}
+  <section class="paper end">
+    <div class="wrap">
+      <div class="mist">
+        <h2>{closing.title}</h2>
+        <div class="items">
+          <article>
+            <h3>{es ? 'Investiga más' : 'Explore the research'}</h3>
+            <p>
+              {es
+                ? 'Los métodos, protocolos y expedientes de evidencia aún no están disponibles en esta web.'
+                : 'Detailed methods, protocols and evidence records are not yet available on this site.'}
+            </p>
+          </article>
+          <article>
+            <h3>{es ? 'Participa en la investigación' : 'Contribute to the research'}</h3>
+            <p>
+              {es
+                ? '¿Se reproduce el resultado de Rust en otros sistemas? Una réplica independiente debería especificar los datos, los criterios de accesibilidad y cómo se mide el alcance. La guía y el canal de propuestas aún no están disponibles.'
+                : 'Does the Rust finding hold in other systems? An independent replication should specify the data, accessibility criteria and how reach is measured. The guide and submission channel are not yet available.'}
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+<style>
+  section {
+    padding-block: 2.6rem;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+  .wrap {
+    max-width: 82.5rem;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+    margin: auto;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.25rem);
+  }
+  .mist {
+    background: var(--color-mist);
+  }
+  .sand {
+    background: var(--color-sand);
+  }
+  .paper {
+    background: var(--color-paper);
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  h1,
+  h2 {
+    line-height: 1.13;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  h1 {
+    font-size: clamp(2rem, 3.35vw, 2.77rem);
+    margin-top: 0.8rem;
+  }
+  h2 {
+    font-size: clamp(1.48rem, 2.36vw, 1.93rem);
+  }
+  h3 {
+    font-size: 1.07rem;
+    margin-top: 0.7rem;
+    font-weight: 600;
+  }
+  p {
+    margin-top: 0.9rem;
+  }
+  .hero {
+    padding-block: 3rem;
+  }
+  .hero strong,
+  h1,
+  h3,
+  article {
+    color: var(--color-tg);
+  }
+  img {
+    height: auto;
+    width: 100%;
+  }
+  a {
+    display: inline-block;
+    background: var(--color-tg);
+    color: white;
+    margin-top: 1.4rem;
+    padding: 0.72rem 1.65rem;
+    border-radius: 4rem;
+    font-weight: 600;
+  }
+  a:hover {
+    background: var(--color-cv);
+  }
+  .items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.6rem;
+    --columns: 3;
+  }
+  .count4 {
+    --columns: 4;
+  }
+  article {
+    min-width: 0;
+    flex: 0 0 calc((100% + 1.5rem) / var(--columns) - 1.5rem);
+    border-top: 1px solid #b9ccca;
+    padding-top: 1rem;
+  }
+  article p {
+    color: var(--color-text);
+    font-size: 1rem;
+    margin-top: 0.5rem;
+  }
+  .count5 article:last-child,
+  .count3 article:last-child {
+    color: var(--color-cv);
+  }
+  .end {
+    padding-top: 0;
+  }
+  .end .mist {
+    border-radius: 1.25rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .end h2 {
+    text-align: center;
+  }
+  .end .items {
+    --columns: 2;
+  }
+  .end h3 {
+    margin: 0;
+  }
+  @media (max-width: 64rem) {
+    .count5,
+    .count4 {
+      --columns: 2;
+    }
+  }
+  @media (max-width: 48rem) {
+    .split {
+      grid-template-columns: 100%;
+    }
+    .hero {
+      text-align: center;
+    }
+    .count3,
+    .end .items {
+      --columns: 1;
+    }
+  }
+  @media (max-width: 40rem) {
+    .items {
+      --columns: 1;
+    }
+    section {
+      padding-block: 2rem;
+    }
+  }
+</style>

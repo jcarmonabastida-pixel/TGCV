@@ -33,7 +33,7 @@ async function expectedTabOrder(page: Page): Promise<Locator[]> {
   if (await controls.toggle.isVisible()) {
     order.push(controls.toggle);
   } else {
-    order.push(controls.navigation.locator('a'), controls.summary);
+    order.push(...(await controls.navigation.locator('a').all()), controls.summary);
   }
 
   order.push(
@@ -72,7 +72,7 @@ test.describe('Home — interacción mediante teclado', () => {
 
     await expect(keyboardControls(page).discover).toHaveCount(5);
 
-    expect(order).toHaveLength((await keyboardControls(page).toggle.isVisible()) ? 19 : 20);
+    expect(order).toHaveLength((await keyboardControls(page).toggle.isVisible()) ? 19 : 21);
 
     for (const target of order) {
       await page.keyboard.press('Tab');
@@ -106,7 +106,9 @@ test.describe('Home — interacción mediante teclado', () => {
       await page.keyboard.press('Enter');
 
       await page.keyboard.press('Tab');
-      await expectVisibleFocus(keyboardControls(page).navigation.locator('a'));
+      await expectVisibleFocus(keyboardControls(page).navigation.locator('a').first());
+      await page.keyboard.press('Tab');
+      await expectVisibleFocus(keyboardControls(page).navigation.locator('a').nth(1));
       await page.keyboard.press('Tab');
       await expectVisibleFocus(summary);
     }
@@ -156,7 +158,9 @@ test.describe('Home — interacción mediante teclado', () => {
 
       await page.keyboard.press('Enter');
       await page.keyboard.press('Tab');
-      await expect(controls.navigation.locator('a')).toBeFocused();
+      await expect(controls.navigation.locator('a').first()).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(controls.navigation.locator('a').nth(1)).toBeFocused();
       await page.keyboard.press('Tab');
       await expect(controls.summary).toBeFocused();
 
@@ -196,9 +200,11 @@ test.describe('Home — interacción mediante teclado', () => {
       const path =
         name === 'EN'
           ? '/en/'
-          : ['Explora', 'Explorar el programa', 'Descubrir la propuesta'].includes(name)
-            ? '/explora/'
-            : '/';
+          : ['Investiga', 'Conocer la investigación'].includes(name)
+            ? '/investiga/'
+            : ['Explora', 'Explorar el programa', 'Descubrir la propuesta'].includes(name)
+              ? '/explora/'
+              : '/';
       await expect(target).toHaveAttribute('href', path);
 
       const responsePromise = page.waitForResponse(

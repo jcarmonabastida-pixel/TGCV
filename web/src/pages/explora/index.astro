@@ -3,7 +3,7 @@ import '@fontsource/ibm-plex-sans/700.css';
 
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
-import { exploreRoutes, type Locale } from '../../lib/site-navigation';
+import { exploreRoutes, investigateRoutes, type Locale } from '../../lib/site-navigation';
 import { exploreContent } from '../../lib/explore-content';
 interface Props {
   lang?: Locale;
@@ -499,9 +499,7 @@ const anchor = es ? 'perspectiva' : 'perspective';
         <h2>{t.closing}</h2>
         <p>{t.invitation}</p>
         <div class="next">
-          <span aria-disabled="true" role="link" title={t.pending}>
-            {t.investigate}
-          </span>
+          <a href={investigateRoutes[lang]}>{t.investigate}</a>
           <span aria-disabled="true" role="link" title={t.pending}>
             {t.learn}
           </span>
@@ -836,7 +834,7 @@ const anchor = es ? 'perspectiva' : 'perspective';
     color: #176b78;
     font-weight: 600;
   }
-  .next span {
+  .next :is(span, a) {
     min-width: 0;
     padding: 0.55rem;
   }

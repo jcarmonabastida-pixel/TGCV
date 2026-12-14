@@ -2,7 +2,7 @@
 import Brand from './Brand.astro';
 import Container from './Container.astro';
 
-import { exploreRoutes, site, sections, type Locale } from '../../lib/site-navigation';
+import { available, site, sections, type Locale } from '../../lib/site-navigation';
 import { languages, type RoutePair } from '../../lib/site-navigation';
 interface Props {
   lang: Locale;
@@ -45,10 +45,10 @@ const t = site[lang];
           {sections.map((item) => (
             <li class="header__item">
               <span>
-                {item === 'explore' ? (
+                {item === 'explore' || item === 'investigate' ? (
                   <a
-                    href={exploreRoutes[lang]}
-                    aria-current={routes[lang] === exploreRoutes[lang] ? 'page' : undefined}
+                    href={available[item][lang]}
+                    aria-current={routes[lang] === available[item][lang] ? 'page' : undefined}
                   >
                     {t.navigation[item]}
                   </a>

@@ -42,6 +42,13 @@ for (const lang of ['es', 'en']) {
     await expect(actions).toHaveCount(8);
     for (const link of await actions.all()) {
       if (
+        /^(Conocer la investigación|Explore the research)$/.test((await link.innerText()).trim())
+      ) {
+        await expect(link).toHaveAttribute('href', en ? '/en/investigate/' : '/investiga/');
+        await expect(link).not.toHaveAttribute('aria-description', /.+/);
+        continue;
+      }
+      if (
         /^(Explorar el programa|Explore the programme|Descubrir la propuesta|Discover the proposition)$/.test(
           (await link.innerText()).trim(),
         )

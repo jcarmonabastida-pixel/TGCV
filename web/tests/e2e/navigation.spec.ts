@@ -23,11 +23,12 @@ async function exposeNavigation(page: Page) {
 
 async function expectHomeDestination(page: Page, link: Locator) {
   await expect(link).toBeVisible();
-  const path = ['Explorar el programa', 'Descubrir la propuesta'].includes(
-    (await link.innerText()).trim(),
-  )
-    ? '/explora/'
-    : '/';
+  const path =
+    (await link.innerText()).trim() === 'Conocer la investigación'
+      ? '/investiga/'
+      : ['Explorar el programa', 'Descubrir la propuesta'].includes((await link.innerText()).trim())
+        ? '/explora/'
+        : '/';
   await expect(link).toHaveAttribute('href', path);
 
   const response = await page.request.get(path);
