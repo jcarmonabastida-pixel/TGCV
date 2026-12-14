@@ -18,6 +18,8 @@ for (const lang of ['es', 'en'] as const) {
       t.integration,
       t.closing,
     ]);
+    await expect(page.locator('.intro img')).toHaveAttribute('src', '/images/hero-explora.webp');
+    await expect(page.locator('.intro img')).toHaveJSProperty('naturalWidth', 1672);
     await expect(page.locator('main svg[role=img]')).toHaveCount(5);
     await expect(page.locator('.panel strong')).toHaveText(t.environments.map((row) => row[3]));
     await expect(page.getByRole('link', { name: t.demo })).toBeDisabled();

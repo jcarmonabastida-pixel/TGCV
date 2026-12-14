@@ -62,6 +62,6 @@ Dirección acepta y cierra PT0-TRANS-07. LB0 queda custodiada en TGCV-Evidence (
 
 PT0 y F0: CERRADOS por Dirección con reservas controladas. [Acta de cierre global](work-packages/PT0/PT0-FINAL-CLOSURE.md). No se autoriza todavía la implementación ni nuevos despachos.
 
-## PT1.2 · En ejecución · 14 de diciembre de 2026
+## PT1.2 · Pendiente de aceptación · 14 de diciembre de 2026
 
-[Explora ES/EN y comprobaciones](work-packages/PT1.2/README.md). Pendientes los originales aprobados para completar el hero y el contraste visual. Se mantienen las reservas ordinarias de PT1.1.
+[Explora ES/EN y comprobaciones](work-packages/PT1.2/README.md). Hero original incorporado, composición contrastada y capturas actualizadas. Se mantienen las reservas ordinarias de PT1.1.
