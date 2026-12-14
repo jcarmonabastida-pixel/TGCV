@@ -31,6 +31,7 @@ const { identity } = site[lang];
 <style>
   .header__identity {
     display: flex;
+    width: fit-content;
     align-items: center;
     gap: 0.75rem;
     color: var(--sl-color-white, var(--color-text));
@@ -67,6 +68,25 @@ const { identity } = site[lang];
     font:
       500 1rem/1.35 'IBM Plex Sans',
       sans-serif;
+  }
+
+  @container (max-width: 24rem) {
+    .header__identity {
+      gap: 0.5rem;
+    }
+
+    img {
+      width: 48px;
+      height: 48px;
+    }
+
+    .header__separator {
+      height: 2rem;
+    }
+
+    .header__descriptor {
+      font-size: 0.875rem;
+    }
   }
 
   @media (max-width: 64rem) {

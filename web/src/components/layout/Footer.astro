@@ -1,4 +1,5 @@
 ---
+import Brand from './Brand.astro';
 import Container from './Container.astro';
 import SocialLinks from './SocialLinks.astro';
 
@@ -21,12 +22,7 @@ const year = new Date().getFullYear();
     <div class="footer__content">
       <div class="footer__grid">
         <div class="footer__identity">
-          <!-- prettier-ignore -->
-          <div class="footer__wordmark">
-            <span class="footer__tg">TG</span><span class="footer__cv">CV</span>
-          </div>
-
-          <p class="footer__name">{t.identity.join(' ')}</p>
+          <Brand lang={lang} />
           <p class="footer__description">{t.description}</p>
           <SocialLinks lang={lang} />
         </div>
@@ -79,32 +75,12 @@ const year = new Date().getFullYear();
     min-width: 0;
   }
 
-  .footer__wordmark {
-    margin-bottom: var(--space-4);
-    font-size: 2rem;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.045em;
-  }
-
-  .footer__tg {
-    color: var(--color-tg);
-  }
-
-  .footer__cv {
-    color: var(--color-cv);
-  }
-
-  .footer__name {
-    margin: 0 0 var(--space-4);
-    font-size: var(--font-size-body);
-    font-weight: 500;
-    line-height: 1.45;
-    color: var(--color-text);
+  .footer__identity {
+    container-type: inline-size;
   }
 
   .footer__description {
-    margin: 0;
+    margin: var(--space-4) 0 0;
     font-size: var(--font-size-small);
     line-height: 1.65;
     color: var(--color-text-secondary);
