@@ -2,9 +2,9 @@
   "version": 1,
   "generado": "2026-12-14",
   "sha256": {
-    "TGCV-WEB-TRACK-001.xlsx": "40a8de031746005c98d18900da14401fab723e3cdec3272f4412e2e69f24c7c6",
-    "WP-HISTORY.csv": "62ba2def243be44c76ac91062e968a0fb1274b45ce3f4d33f2a810ca758c5e5b",
-    "WP-STATUS.csv": "9133248f15f0b33d7d7779be0e16d713d950cdf756da45890e397bdab0752314"
+    "TGCV-WEB-TRACK-001.xlsx": "a76e4ba2e9609a63c93bff7f9ed12f2b1542a3cde9d00e5e6ce2dc5f4ef40016",
+    "WP-HISTORY.csv": "bc1310d709f059464f3e074b4b687a5ae3fe55c68fe35e04941ab52a141e2bb7",
+    "WP-STATUS.csv": "8637dc5c3de461c4fc130948daf3f6473f0c4f2937d2c12c11e4061693ded16e"
   },
   "catalogo": [
     {
@@ -2036,6 +2036,45 @@
       "aceptacion": "",
       "cierre": "",
       "integracion": "Sin detalle público",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": true,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "wp": "PT4.3",
+      "anterior": "Pendiente de aceptación",
+      "estado": "Pendiente de aceptación",
+      "aceptacion": "",
+      "cierre": "",
+      "integracion": "Sin detalle público",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": true,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "wp": "PT1.1",
+      "anterior": "Aceptado y cerrado",
+      "estado": "Aceptado y cerrado",
+      "aceptacion": "Con reservas",
+      "cierre": "Sin detalle público",
+      "integracion": "Pendiente de autorización",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": true,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "wp": "PT1.2",
+      "anterior": "Pendiente de aceptación",
+      "estado": "Pendiente de aceptación",
+      "aceptacion": "",
+      "cierre": "",
+      "integracion": "No integrada",
       "resumen": "",
       "bloqueo": false,
       "pendiente": true,
