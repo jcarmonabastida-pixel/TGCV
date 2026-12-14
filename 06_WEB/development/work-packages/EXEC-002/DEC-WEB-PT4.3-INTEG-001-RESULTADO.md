@@ -119,3 +119,7 @@ Custodia permanente completada. Complemento e23b1ac686fc25cb53d0ab9b45d03966f184
 | Registro del job | 340219 | a8fc01d77e039e95d21e1cd30361972598f6c240f8bb11be2d1e4b7bc58116f8 |
 
 Recomposición binaria ordenada de 50331648 y 22769308 bytes. Huellas parciales, tamaños, comparación byte a byte, CRC, rutas seguras y 208/208 archivos internos conformes. El log de job extraído del ZIP oficial coincide con el primer depósito. Sin nueva QA ni cambios en la integración. Solo se cierra la incidencia de custodia. PT4.3 sigue pendiente de aceptación, con A8, A9, A10 y A13 abiertas.
+
+## Restablecimiento de red · 14 de diciembre de 2026 UTC
+
+Dirección confirma el restablecimiento de la política restringida original de 150 entradas y la retirada de los tres destinos temporales. Finalizado el uso excepcional. La consulta de la instancia ya iniciada aún muestra 153 entradas y una versión de origen distinta de la última publicada. Se registra por separado la confirmación del propietario y la falta de convergencia observada en esa instancia. No volver a utilizar las excepciones. Esta observación operativa no altera la integridad de la custodia.
