@@ -1,5 +1,13 @@
 # TGCV — Línea base técnica y visual
 
+## DEC-WEB-RESPONSIVE-001 · 2026-12-14
+
+### Sistema de diseño compartido
+
+En escritorio, cuatro elementos forman una fila y cinco forman dos filas centradas de tres y dos, con igual anchura y peso. Entre 40rem (excluido) y 64rem (incluido) se usan dos columnas, con el quinto elemento centrado. Hasta 40rem inclusive se usa una. El pie mantiene cuatro columnas de proporción propia en escritorio, dos y una en los mismos cortes. Brand conserva L1, separador y descriptor localizado en ambos extremos.
+
+Mantener el hero lateral mientras quepa. Al apilar, centrar título, introducción, acciones e imagen íntegra. Home apila a 850px y Explora a 768px. Conservar lectura izquierda en desarrollos largos, fichas e interfaces. Aplicar las retículas solo a grupos equivalentes. En Starlight mantener ancho de lectura, índice, navegación y foco, limitar el desplazamiento horizontal local a contenidos intrínsecamente anchos y respetar las variantes propias de diagramas y tablas.
+
 ## 1. Plataforma
 
 La web es un proyecto Astro con Starlight integrado. Los componentes, los estilos y las rutas ES/EN pertenecen a la misma aplicación. El diseño parte de la Home implementada y de los maestros aprobados; no se incorpora una segunda plantilla completa.

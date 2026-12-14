@@ -1,11 +1,15 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.30<br>
+**Versión:** 5.31<br>
 **Fecha:** 2026-12-14<br>
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
 **Base de referencia:** GitHub `main`, estado consultado el 23-11-2026  
 **Propósito:** documento maestro de orientación conceptual, científica, tecnológica y de ecosistema para diseñar la futura web de TGCV y su entorno de investigación y aplicación.
+
+## DEC-WEB-RESPONSIVE-001 · 2026-12-14
+
+Home, Explora, Investiga, Aprende, Experimenta y Conecta comparten [las reglas adaptativas](development/TGCV_WEB_TECHNICAL_BASELINE.md#dec-web-responsive-001--2026-12-14) y la identidad L1. Starlight conserva sus controles documentales. Esta decisión no inicia páginas nuevas.
 
 ## Home vigente · v5.29 · DEC-WEB-HOME-REF-001 · 2026-12-14
 

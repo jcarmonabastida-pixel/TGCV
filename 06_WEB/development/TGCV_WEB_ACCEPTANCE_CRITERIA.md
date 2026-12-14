@@ -1,5 +1,9 @@
 # TGCV — Criterios de aceptación de la web
 
+## DEC-WEB-RESPONSIVE-001 · 2026-12-14
+
+Comparar Home y Explora ES/EN antes y después en 1440×900, 1280×800, 1024×768, 768×1024, 641×900, 640×900, 390×844, 360×800 y 320×568. Verificar filas de la línea base, centrado selectivo, recursos, textos, destinos, foco, teclado, reflujo, Brand y regresión del Playground. En escritorio aislar el cambio 3+2 y la identidad del pie. A8, A9, A10 y A13 siguen abiertos.
+
 ## DEC-WEB-HOME-REF-002 · 2026-12-14
 
 Verificar VIS-01 a VIS-05 en ES/EN, escritorio, tableta y móvil. Medir ancho frente a ámbitos, orden, separaciones 12/32/12/24 y ritmo de 02–03. Confirmar leyenda accesible sin representación visual, reinicio secundario con texto, icono, foco y teclado, sin desbordamientos. Comparar con 5114ab4e, preservar copia, estados, catálogo y controles de integridad. Mantener abiertos PT4.3, A8, A9, A10 y A13.

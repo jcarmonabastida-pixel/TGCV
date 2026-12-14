@@ -1,5 +1,11 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## DEC-WEB-RESPONSIVE-001 · 2026-12-14
+
+Se recuperan los cortes de Home y se extiende DEC-WEB-IDENTITY-003 desde 776a1d12 a Explora v2.9. La [línea base](TGCV_WEB_TECHNICAL_BASELINE.md) sustituye las cinco columnas y prevalece en adaptación. Sin cierre de PT4.3.
+
+**DEC-WEB-DESIGN-003 · 14 de diciembre de 2026.** Dirección aprueba la [Experience v2.9](../design/explora-v2.9/TGCV-Explora-Experience-v2.9.md) y el [boceto v2.9](../design/explora-v2.9/TGCV-Explora-boceto-v2.9.html) para implementar Explora ES/EN en Astro. Esta decisión actualiza el estado de propuesta de los originales, conservados íntegros. Dirección acepta definitivamente el diseño editorial y visual del candidato `4c998b37d044d685363f723c91ee0c2e096c943f` el 14 de diciembre de 2026, tras revisión independiente de las cuatro capturas ES/EN. Reservas en seguimiento: matriz oficial de tres navegadores, accesibilidad humana y destinos pendientes. La comprobación local por Dirección, el cierre administrativo de PT1.2, la integración y la publicación permanecen pendientes. Investiga queda fuera del alcance.
+
 ## [DEC-WEB-IDENTITY-003](work-packages/EXEC-002/DEC-WEB-IDENTITY-003/README.md) · 2026-12-14
 
 Dirección aprueba la revisión visual de Home y VIS-01 a VIS-05 de DEC-WEB-HOME-REF-002 en 65779dba. El pie global adopta Brand de Header, monograma L1 y descriptor ES/EN sin variante propia. Se preservan estructura, destinos y Playground. A8, A9, A10 y A13 siguen abiertos. Sin cierre de PT4.3.

@@ -1,7 +1,11 @@
 # TGCV — Explore Experience
 **Identifier:** TGCV-WEB-EXPLORE-001  
-**Version:** 2.1 · 2026-12-14  
+**Version:** 2.2 · 2026-12-14  
 **Status:** Dirección-approved editorial and visual direction for PT1.2; implementation and publication not accepted.
+
+## DEC-WEB-RESPONSIVE-001 · 2026-12-14
+
+The [approved v2.9 composition](design/explora-v2.9/TGCV-Explora-Experience-v2.9.md) and bilingual implementation at 4e69ed5e supersede the earlier mockup below. Keep the stacked, centred hero at 768px and below. Apply the [shared grid](development/TGCV_WEB_TECHNICAL_BASELINE.md) to the concept group and footer. Preserve diagram-specific reflow and reading order.
 
 ## 1. Purpose and authority
 Explora extends Home through discovery of a new perspective: not only transforming systems, but changing the transformations within their reach. Audience: interested visitors and systems practitioners. Keep Home-like length, density, typography and shared layout. This specification and [Copy v2.0](TGCV_WEB_EXPLORE_COPY_v2.0.md) govern the page under Content Blueprint P02 §13 and DEC-WEB-PT1.2-001. Preserve the [2 December manuscripts](archive/2026-12-02_pre-five-menu-architecture/) and [4 December snapshots](archive/2026-12-04/) unchanged. Scientific meaning and evidence constraints remain authoritative.

@@ -1,12 +1,16 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.66<br>
+**Version:** 3.67<br>
 **Date:** 2026-12-14<br>
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v8.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.8)<br>
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
+
+## DEC-WEB-RESPONSIVE-001 · 2026-12-14
+
+Se recuperan §§27.37–27.38 para Conceptos, Práctica, Descubre y pie. Rige la [línea base](development/TGCV_WEB_TECHNICAL_BASELINE.md). El bloque El potencial de los sistemas se centra al apilarse. Se conservan VIS-01 a VIS-05 y la interfaz del Playground.
 
 ## DEC-WEB-HOME-REF-002 · 2026-12-14
 
@@ -171,7 +175,7 @@ Mantener introducción y cierre al ancho del conjunto de cinco ámbitos.
 
 Present the five broad opportunity families from the approved Home Copy as five independent editorial blocks with equal visual weight. Each block contains its approved label and one concise sentence from the bilingual Home Copy, with no additional examples on Home. Do not group the five families under higher-level territories or imply a taxonomy, hierarchy, mutually exclusive classification or settled structure of TGCV application domains. Their arrangement is a visual/layout decision only and must not encode conceptual priority. Use the same labels in both languages:
 
-**Composición vigente.** Cinco columnas en escritorio, dos en anchos intermedios y una en móvil. Mantener el mismo peso visual para todos los elementos.
+**Composición vigente.** 3+2 en escritorio, 2+2+1 en tablet y una columna hasta 40rem según DEC-WEB-RESPONSIVE-001. Mantener el mismo peso visual para todos los elementos.
 
 1. **Transformación organizativa / Organisational transformation.**
 2. **Innovación de productos y servicios / Product and service innovation.**
@@ -199,7 +203,7 @@ Present five concise visual destination blocks, using the approved menu names an
 | **Experimenta** | **Experiment** | Explora demostradores, laboratorios y posibles aplicaciones. | Explore demonstrators, labs and potential applications. | Ver experiencias | View experiences |
 | **Conecta** | **Connect** | Descubre cómo participar y contribuir al programa. | Find out how to take part in and contribute to the programme. | Conocer cómo participar | Find out how to participate |
 
-**Composición vigente.** Cinco columnas en escritorio, dos en anchos intermedios y una en móvil. Mantener el mismo peso visual para todos los elementos.
+**Composición vigente.** 3+2 en escritorio, 2+2+1 en tablet y una columna hasta 40rem según DEC-WEB-RESPONSIVE-001. Mantener el mismo peso visual para todos los elementos.
 
 **Approved mobile composition:** stack the five blocks in one column, separated by vertical whitespace only: do not add horizontal rules, card surfaces, backgrounds, borders or shadows between them. Emphasise each destination name, place its concise invitation beneath it, then show the corresponding call to action as a discreet text link—not a button or button-like control. Keep all five destinations at equal visual weight and preserve the approved bilingual wording in the table above. This mobile treatment is intentionally distinct from the fine-rule opportunity-area blocks; it presents navigable invitations, not a second taxonomy or menu. The same text-link-only CTA treatment applies at both breakpoints; only the block layout changes. Do not recreate the old nine-item navigation or retain former top-level destinations as parallel menu items.
 
