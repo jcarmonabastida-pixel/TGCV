@@ -1,0 +1,30 @@
+import { expect, test } from '@playwright/test';
+import { homeRoutes, investigateRoutes, exploreRoutes } from '../../src/lib/site-navigation';
+for (const lang of ['es', 'en'] as const) {
+  test('Footer común ' + lang, async ({ page }) => {
+    let geometry: number[][] | undefined;
+    let reference: Buffer | undefined;
+    for (const routes of [homeRoutes, exploreRoutes, investigateRoutes]) {
+      await page.goto(routes[lang]);
+      const footer = page.getByRole('contentinfo');
+      await page.evaluate(() => document.fonts.ready);
+      await expect(footer.locator('.header__identity')).toHaveAttribute('href', homeRoutes[lang]);
+      await expect(footer.locator('.footer__grid > div')).toHaveCount(4);
+      const boxes = await footer.evaluate((el) => {
+        const top = el.getBoundingClientRect().top;
+        return [el, ...el.querySelectorAll('*')].map((node) => {
+          const { x, y, width, height } = node.getBoundingClientRect();
+          return [x, height ? y - top : 0, width, height];
+        });
+      });
+      if (geometry) expect(boxes).toEqual(geometry);
+      else geometry = boxes;
+      // Anchor the crop at y=0 after measuring the unmodified page. Fractional
+      // offsets from different main heights otherwise change font rasterisation.
+      await page.addStyleTag({ content: 'header,main{display:none!important}' });
+      const capture = await footer.screenshot({ animations: 'disabled' });
+      if (reference) expect(capture.equals(reference)).toBe(true);
+      else reference = capture;
+    }
+  });
+}

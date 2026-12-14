@@ -51,23 +51,18 @@ const year = new Date().getFullYear();
 
 <style>
   .footer {
-    padding-block: var(--space-16) var(--space-6);
+    --content-width: 77.5rem;
+    --content-padding: 2.5rem;
+    padding: 48px 0 24px;
+    font-size: 15px;
+    line-height: 1.6;
     background: var(--color-surface);
-  }
-
-  .footer__content {
-    max-width: 64rem;
-    margin-inline: auto;
   }
 
   .footer__grid {
     display: grid;
-    grid-template-columns:
-      minmax(0, 1.6fr)
-      minmax(0, 1fr)
-      minmax(0, 1fr)
-      minmax(0, 1fr);
-    gap: var(--space-8);
+    grid-template-columns: 2.1fr 1fr 1fr 1.35fr;
+    gap: 36px;
   }
 
   .footer__identity,
@@ -80,6 +75,7 @@ const year = new Date().getFullYear();
   }
 
   .footer__description {
+    max-width: 43ch;
     margin: var(--space-4) 0 0;
     font-size: var(--font-size-small);
     line-height: 1.65;
@@ -134,14 +130,16 @@ const year = new Date().getFullYear();
     }
   }
 
-  @media (max-width: 40rem) {
+  @media (max-width: 850px) {
     .footer {
-      padding-block: var(--space-12) var(--space-6);
+      --content-padding: 22px;
     }
+  }
 
+  @media (max-width: 40rem) {
     .footer__grid {
       grid-template-columns: 1fr;
-      gap: var(--space-8);
+      gap: var(--space-6);
     }
 
     .footer__bottom {
@@ -166,15 +164,5 @@ const year = new Date().getFullYear();
   .footer__links a:focus-visible {
     color: var(--color-tg);
     text-decoration: underline;
-  }
-
-  @media (max-width: 40rem) {
-    .footer {
-      padding-top: var(--space-8);
-    }
-
-    .footer__grid {
-      gap: var(--space-6);
-    }
   }
 </style>
