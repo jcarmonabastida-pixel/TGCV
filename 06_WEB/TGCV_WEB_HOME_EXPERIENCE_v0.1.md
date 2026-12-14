@@ -1,12 +1,16 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.70<br>
+**Version:** 3.71<br>
 **Date:** 2026-12-14<br>
-**Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
-**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v8.11); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.10)<br>
+**Status:** Approved visual and technical reference · WP reservations retained<br>
+**Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v8.12); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.11)<br>
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
+
+## Referencia vigente · 2026-12-14
+
+[AJ-01, AJ-02 y AJ-03 aprobados definitivamente](development/TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05) en 159b177f. Rige la variante de COR-001 descrita a continuación. Se conservan VIS-01 a VIS-05 y las reservas de PT4.3.
 
 ## DEC-WEB-DESIGN-REF-001-COR-001
 

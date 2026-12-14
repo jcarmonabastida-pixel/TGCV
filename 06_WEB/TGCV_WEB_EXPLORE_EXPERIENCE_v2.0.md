@@ -1,7 +1,11 @@
 # TGCV — Explore Experience
 **Identifier:** TGCV-WEB-EXPLORE-001  
-**Version:** 2.4 · 2026-12-14<br>
-**Status:** Dirección-approved editorial and visual direction for PT1.2; implementation and publication not accepted.
+**Version:** 2.5 · 2026-12-14<br>
+**Status:** Approved visual and technical reference. Full WP acceptance and publication remain pending.
+
+## Referencia vigente · 2026-12-14
+
+[Dirección approved AJ-04 and AJ-05](development/TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05). The bilingual implementation at 159b177f is the current visual and technical reference. PT1.2 acceptance and integration remain pending.
 
 ## DEC-WEB-DESIGN-REF-001 · 2026-12-14
 

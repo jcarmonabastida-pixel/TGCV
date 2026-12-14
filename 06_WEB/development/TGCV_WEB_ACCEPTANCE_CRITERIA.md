@@ -1,5 +1,9 @@
 # TGCV — Criterios de aceptación de la web
 
+## Referencia vigente · 2026-12-14
+
+La [aceptación definitiva de los cinco ajustes](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05) se limita a su alcance visual y técnico en 159b177f. Las comprobaciones que siguen quedan como criterios de regresión. A8, A9, A10 y A13 siguen abiertas. Se mantienen los estados integrales de los WP.
+
 ## DEC-WEB-DESIGN-REF-001 · 2026-12-14
 
 Verificar AJ-01 a AJ-05 en las 36 vistas bilingües frente a accae751. Para COR-001 contrastar ambas secciones ES/EN a 1920, 1536, 1440, 1366, 1280, 1200, 1152, 1146, 1024, 768, 641, 640, 390, 360 y 320px, incluidos ambos lados de cada transición. Medir filas, ancho útil e individual, líneas y desbordamiento frente a ff73b0b1. Conservar, igualdad de fichas, alineación selectiva, margen y enlaces del cierre, literal ES/EN, integridad de recursos, reflujo al 200 %, teclado, axe y Playground en el SHA final. A8, A9, A10 y A13 permanecen abiertos.

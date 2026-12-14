@@ -1,5 +1,9 @@
 # TGCV — Estado y continuidad del desarrollo
 
+## Referencia vigente · 2026-12-14
+
+Dirección [aprueba definitivamente AJ-01 a AJ-05](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05) en 159b177f. PT1.1 conserva su cierre funcional con reservas. PT1.2 y PT4.3 continúan pendientes de aceptación integral. A8, A9, A10 y A13 permanecen abiertas. [PT1.3](../TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md#punto-de-partida-de-investiga) tiene referencia de partida y sigue pendiente de autorización.
+
 ## [DEC-WEB-DESIGN-REF-001-COR-001](work-packages/EXEC-002/DEC-WEB-DESIGN-REF-001-COR-001/README.md) · 2026-12-14
 
 AJ-02 y AJ-03 corregidos en 159b177f sobre ff73b0b1. Validación local ES/EN favorable. Dirección mantiene pendiente la aceptación visual definitiva. Se preservan AJ-01, AJ-04 y AJ-05. Exceso interno previo del Footer a 1025px con raíz al 200 % documentado sin intervenir.

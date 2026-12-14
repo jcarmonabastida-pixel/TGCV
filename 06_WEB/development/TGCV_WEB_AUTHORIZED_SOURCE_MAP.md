@@ -1,8 +1,12 @@
 # TGCV — Mapa de fuentes autorizadas
 
+## Referencia vigente · 2026-12-14
+
+Home y Explora ES/EN se consultan en [159b177f9438c742e297cf45b60be25d7cc4191a](https://github.com/jcarmonabastida-pixel/TGCV/commit/159b177f9438c742e297cf45b60be25d7cc4191a), rama `web/design-ref-001`. El [acta](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05) sustituye las bases visuales previas. La autoridad científica permanece intacta.
+
 ## DEC-WEB-DESIGN-REF-001 · 2026-12-14
 
-Base visual accae751. AJ-02 y AJ-03 parten de ff73b0b1 según COR-001. Para AJ-01 a AJ-04 prevalecen las experiencias [Home 3.70](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md) y [Explora 2.4](../TGCV_WEB_EXPLORE_EXPERIENCE_v2.0.md). Para AJ-05 rige exclusivamente el encabezado de integración de [Explora Copy 2.1](../TGCV_WEB_EXPLORE_COPY_v2.0.md). Los originales de diseño v2.9 conservan su valor histórico.
+Base histórica accae751. AJ-02 y AJ-03 parten de ff73b0b1 según COR-001. Para AJ-01 a AJ-04 prevalecen las experiencias [Home 3.71](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md) y [Explora 2.5](../TGCV_WEB_EXPLORE_EXPERIENCE_v2.0.md). Para AJ-05 rige exclusivamente el encabezado de integración de [Explora Copy 2.1](../TGCV_WEB_EXPLORE_COPY_v2.0.md). Los originales de diseño v2.9 conservan su valor histórico.
 
 ## DEC-WEB-TYPOGRAPHY-001
 

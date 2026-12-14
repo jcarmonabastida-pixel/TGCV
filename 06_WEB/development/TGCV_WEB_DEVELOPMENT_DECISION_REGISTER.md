@@ -1,5 +1,19 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## AJ-01 a AJ-05
+
+**2026-12-14 · DEC-WEB-DESIGN-REF-001 y DEC-WEB-DESIGN-REF-001-COR-001.** Dirección aprueba definitivamente los cinco ajustes en ES y EN. La referencia visual y técnica vigente de Home y Explora es [159b177f9438c742e297cf45b60be25d7cc4191a](https://github.com/jcarmonabastida-pixel/TGCV/commit/159b177f9438c742e297cf45b60be25d7cc4191a) en `web/design-ref-001`. El SHA fija la referencia aunque la rama avance.
+
+| Ajuste | Alcance aprobado |
+|---|---|
+| AJ-01 | Centrado móvil del título y entrada de Práctica. Fichas y nota conservan la izquierda. |
+| AJ-02 | Práctica presenta cinco ámbitos de igual jerarquía desde 66,625rem útiles. |
+| AJ-03 | Descubre TGCV comparte esa adaptación, sin orden secuencial. |
+| AJ-04 | El cierre móvil de Explora conserva 22px de margen exterior a cada lado. |
+| AJ-05 | Título verbal de integración de [Explora Copy 2.1](../TGCV_WEB_EXPLORE_COPY_v2.0.md) en ambos idiomas. |
+
+El [refinamiento](work-packages/EXEC-002/DEC-WEB-DESIGN-REF-001/README.md) y la [corrección](work-packages/EXEC-002/DEC-WEB-DESIGN-REF-001-COR-001/README.md) sustentan la decisión. Quedan superadas las menciones anteriores a revisión visual pendiente de estos ajustes. Se mantienen A8, A9, A10 y A13 abiertas y todos los estados de aceptación integral, cierre e integración de los WP. Esta decisión no autoriza publicación ni ejecución de PT1.3.
+
 ## DEC-WEB-DESIGN-REF-001-COR-001 · 2026-12-14
 
 Dirección confirma AJ-01, AJ-04 y AJ-05 en ff73b0b1 y autoriza corregir exclusivamente AJ-02 y AJ-03 en web/design-ref-001. La [variante local](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md#dec-web-design-ref-001-cor-001) se basa en el ancho interior y el texto efectivo ES/EN. No cambia la retícula general. Aceptación visual definitiva y reservas humanas pendientes.

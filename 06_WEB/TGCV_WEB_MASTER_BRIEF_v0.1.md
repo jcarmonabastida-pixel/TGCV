@@ -1,11 +1,15 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.33<br>
+**Versión:** 5.34<br>
 **Fecha:** 2026-12-14<br>
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
 **Base de referencia:** GitHub `main`, estado consultado el 23-11-2026  
 **Propósito:** documento maestro de orientación conceptual, científica, tecnológica y de ecosistema para diseñar la futura web de TGCV y su entorno de investigación y aplicación.
+
+## Referencia vigente · 2026-12-14
+
+Dirección [aprueba AJ-01 a AJ-05](development/TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05). Home y Explora ES/EN en [159b177f9438c742e297cf45b60be25d7cc4191a](https://github.com/jcarmonabastida-pixel/TGCV/commit/159b177f9438c742e297cf45b60be25d7cc4191a) constituyen la referencia visual y técnica para las siguientes páginas. Investiga partirá de la identidad L1, P1–P5 y la continuidad narrativa, respetando su propósito propio. Véase el [punto de partida de PT1.3](TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md#punto-de-partida-de-investiga).
 
 ## DEC-WEB-DESIGN-REF-001 · 2026-12-14
 

@@ -1,5 +1,9 @@
 # TGCV — Registro de evidencias y artefactos
 
+## Referencia vigente · 2026-12-14
+
+[Aceptación de Dirección](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05) sobre 159b177f. Se verificaron los manifiestos de [REF-001](work-packages/EXEC-002/DEC-WEB-DESIGN-REF-001/SHA256SUMS) y [COR-001](work-packages/EXEC-002/DEC-WEB-DESIGN-REF-001-COR-001/SHA256SUMS), con 42 y 112 archivos respectivamente. Entre ff73b0b1 y 159b177f solo cambian home.css y la prueba responsive de Home. Las evidencias de Explora mantienen su validez. Se conservan las reservas documentadas, incluido el exceso interno del pie con raíz al 200 % a 1025px.
+
 ## [DEC-WEB-DESIGN-REF-001-COR-001](work-packages/EXEC-002/DEC-WEB-DESIGN-REF-001-COR-001/README.md) · 2026-12-14
 
 COR-001 · Barrido de 256 anchos útiles, 104 capturas comparativas y 208 mediciones por versión, idioma, sección y ventana en total. Build y QA local sobre 159b177f. Manifiesto SHA-256 en el dossier.

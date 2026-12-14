@@ -1,11 +1,17 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 9.10
+**Version:** 9.11
 **Date:** 2026-12-14  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
-**Parent documents:** Web Master Brief v5.33; Information Architecture v8.11. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+**Parent documents:** Web Master Brief v5.34; Information Architecture v8.12. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+
+## Referencia vigente · 2026-12-14
+
+### Punto de partida de Investiga
+
+PT1.3 permanece pendiente de autorización. Al preparar su encargo, usar [Home y Explora en 159b177f](development/TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05), la [línea base](development/TGCV_WEB_TECHNICAL_BASELINE.md) y el [mapa de fuentes](development/TGCV_WEB_AUTHORIZED_SOURCE_MAP.md). Conservar el propósito definido en el [catálogo de paquetes](development/TGCV_WEB_WORK_PACKAGES.md) para Investiga ES/EN. La entrada Astro orienta hacia formulación, preguntas científicas, métodos, evidencia y expedientes documentales. Verificar las afirmaciones contra las fuentes científicas autorizadas. La retícula de cinco de Home es local. No se inicia diseño ni implementación.
 
 ## DEC-WEB-DESIGN-REF-001 · 2026-12-14
 
