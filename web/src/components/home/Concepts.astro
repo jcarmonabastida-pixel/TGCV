@@ -1,4 +1,6 @@
 ---
+import Icon from '../explore/Icon.astro';
+import EditorialArrow from '../layout/EditorialArrow.astro';
 import { destination, type Locale } from '../../lib/site-navigation';
 import { homeContent } from '../../lib/home-content';
 interface Props {
@@ -13,17 +15,9 @@ const t = homeContent[lang].concepts;
   <h2 class="concepts__heading">{t.heading}</h2>
 
   <div class="concepts__grid">
-    {t.items.map((concept) => (
+    {t.items.map((concept, i) => (
       <div class="concepts__item">
-        <img
-          class="concepts__icon"
-          src={concept.icon}
-          alt=""
-          aria-hidden="true"
-          width="64"
-          height="51"
-          decoding="async"
-        />
+        <Icon name={(['layers', 'gear', 'brain', 'target'] as const)[i]} />
         <h3 class="concepts__title">{concept.title}</h3>
         <p class="concepts__category">{concept.category}</p>
         <p class="concepts__description">{concept.description}</p>
@@ -32,126 +26,9 @@ const t = homeContent[lang].concepts;
   </div>
 
   <p class="concepts__action">
-    <a {...destination('learn', lang, homeContent[lang].pending)}>{t.action}</a>
+    <a {...destination('learn', lang, homeContent[lang].pending)}>
+      {t.action}
+      <EditorialArrow />
+    </a>
   </p>
 </div>
-
-<style>
-  .concepts {
-    max-width: 64rem;
-    margin-inline: auto;
-  }
-
-  .concepts__heading {
-    margin: 0 0 var(--space-12);
-    font-size: var(--font-size-h2);
-    font-weight: 500;
-    line-height: 1.25;
-    color: var(--color-text);
-  }
-
-  .concepts__grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-8);
-  }
-
-  .concepts__item {
-    position: relative;
-    min-width: 0;
-  }
-
-  .concepts__item:not(:first-child)::before {
-    content: '';
-    position: absolute;
-    top: 0.25rem;
-    left: -1rem;
-    width: 1px;
-    height: 3rem;
-    background: var(--color-text-secondary);
-    opacity: 0.35;
-  }
-
-  .concepts__title {
-    margin: 0 0 var(--space-2);
-    font-size: var(--font-size-h3);
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--color-text);
-    overflow-wrap: break-word;
-  }
-
-  .concepts__category {
-    margin: 0 0 var(--space-4);
-    font-size: var(--font-size-small);
-    font-weight: 500;
-    color: var(--color-tg);
-  }
-
-  .concepts__description {
-    margin: 0;
-    font-size: var(--font-size-body);
-    line-height: 1.65;
-    color: var(--color-text-secondary);
-  }
-
-  .concepts__action {
-    margin: var(--space-8) 0 0;
-    font-weight: 500;
-  }
-
-  .concepts__action a {
-    color: var(--color-tg);
-    text-underline-offset: 0.25em;
-  }
-
-  .concepts__action a:hover {
-    color: var(--color-text);
-  }
-
-  @media (max-width: 64rem) {
-    .concepts__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .concepts__item:nth-child(odd)::before {
-      display: none;
-    }
-  }
-
-  @media (max-width: 40rem) {
-    .concepts__heading {
-      margin-bottom: var(--space-8);
-      font-size: 1.75rem;
-    }
-
-    .concepts__grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-8);
-    }
-
-    .concepts__item::before {
-      display: none;
-    }
-
-    .concepts__action {
-      margin-top: var(--space-6);
-    }
-  }
-
-  .concepts__icon {
-    display: block;
-    width: 4rem;
-    height: auto;
-    margin-bottom: var(--space-4);
-  }
-
-  .concepts__item:not(:first-child)::before {
-    top: 4.45rem;
-  }
-
-  .concepts__description {
-    color: var(--color-text-secondary);
-    text-wrap: pretty;
-  }
-</style>

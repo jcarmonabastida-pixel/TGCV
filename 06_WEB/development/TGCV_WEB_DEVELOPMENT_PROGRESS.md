@@ -2,6 +2,12 @@
 
 ## 1. Situación actual
 
+**F1 · DEC-WEB-DESIGN-002 · candidato para revisión.** Rama `web/design-002` sobre PT1.2 `deacad3f44da93c361fee6663e0d7db1f929940e`. El [estándar transversal](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md) enlaza el original recuperado y verificado. Home ES/EN incorpora la presentación v3 sin cambiar Explora ni la condición de desarrollo de la maqueta del Playground. PT1.1 permanece cerrado y PT1.3 no se ha iniciado.
+
+Validación local con 14 pruebas unitarias, compilación, análisis estático y formato satisfactorios. En WebKit, texto visible, controles, destinos y encabezados coinciden con la base en cuatro rutas y cinco anchos. Los cuatro SVG coinciden con Explora. En ambas Home, a 390 y 1440 px, axe no registró infracciones ni comprobaciones incompletas. Se verificaron los fondos, el menú móvil y el enlace a Explora. Capturas completas de compilación y desarrollo en TGCV-Evidence, rama `custody/design-002`, directorio `06_WEB/DEC-WEB-DESIGN-002/capturas`. Sin ejecución de Actions ni despliegue.
+
+### Antecedentes
+
 **F1 · HOME-VISUAL-001 · candidato para revisión.** Rama `web/home-visual-001`, base `d82330cd8b396030c664c5fea8a5e271dba83463`. DEC-WEB-HERO-001 y DEC-WEB-GOV-003 se aplican a Home ES/EN sin reabrir PT1.1 ni añadir WP. El Hero incorpora el río y «¿Por qué TGCV?» incorpora la cuarta versión aprobada. Custodia prevista en TGCV-Evidence, rama `custody/home-visual-001`, directorio `06_WEB/HOME-VISUAL-001`.
 
 Validación local satisfactoria con `npm run validate` y ocho pruebas unitarias. WebKit sin desbordamiento horizontal en 320, 390, 768, 960, 1280 y 1440 px en ambos idiomas. En 390 y 1440 px se revisaron las capturas, el foco de ambos CTA y axe sin infracciones ni comprobaciones incompletas. Se conservaron el texto visible, enlaces y orden de secciones respecto de la base. Los dos WebP suman 514 892 bytes y tienen dimensiones explícitas. Queda pendiente la revisión de Dirección. No se ejecutó la matriz de Actions ni se publicó la web.

@@ -1,4 +1,5 @@
 ---
+import '../styles/home.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { homeRoutes, type Locale } from '../lib/site-navigation';
 import { homeContent } from '../lib/home-content';
@@ -28,72 +29,33 @@ const { lang = 'es' } = Astro.props;
     </Container>
   </Section>
 
-  <Section background="default" class="home-why-section">
+  <Section background="mist" class="home-why-section">
     <Container>
       <WhyTGCV lang={lang} />
     </Container>
   </Section>
 
-  <Section background="surface">
+  <Section background="paper">
     <Container>
       <Concepts lang={lang} />
     </Container>
   </Section>
 
-  <Section background="default">
+  <Section background="sand">
     <Container>
       <NewPossibilities lang={lang} />
     </Container>
   </Section>
 
-  <Section background="default" class="home-opportunities-section">
+  <Section background="paper" class="home-opportunities-section">
     <Container>
       <OpportunityAreas lang={lang} />
     </Container>
   </Section>
 
-  <Section background="default" class="home-discover-section">
+  <Section background="mist" class="home-discover-section">
     <Container>
       <DiscoverTGCV lang={lang} />
     </Container>
   </Section>
 </SiteLayout>
-<style>
-  :global(.home-hero-section) {
-    padding-block: var(--space-4) var(--space-4);
-  }
-
-  @media (max-width: 48rem) {
-    :global(.home-hero-section) {
-      padding-block: var(--space-4);
-    }
-  }
-</style>
-
-<style>
-  :global(.home-why-section) {
-    padding-top: var(--space-6);
-  }
-</style>
-
-<style>
-  /* Ritmo transversal de Home */
-
-  :global(.home-opportunities-section) {
-    padding-bottom: var(--space-12);
-  }
-
-  :global(.home-discover-section) {
-    padding-top: var(--space-12);
-  }
-
-  @media (max-width: 48rem) {
-    :global(.home-opportunities-section) {
-      padding-bottom: var(--space-8);
-    }
-
-    :global(.home-discover-section) {
-      padding-top: var(--space-8);
-    }
-  }
-</style>

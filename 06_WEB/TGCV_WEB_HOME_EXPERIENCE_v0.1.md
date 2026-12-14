@@ -10,6 +10,18 @@
 
 ---
 
+## DEC-WEB-DESIGN-002 · Estándar visual transversal
+
+[Original verificado y manifiesto SHA-256 en TGCV-Evidence](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/tree/83130be04e77d4c635c9730826f3a01bcae36b77/06_WEB/DEC-WEB-DESIGN-002) · acceso privado.
+
+La composición de Home se define en `web/src/styles/home.css`. El contenido ocupa hasta 1240 px. La fotografía del Hero se funde con el fondo y pasa encima del texto hasta 850 px. Las filas de cuatro conceptos y cinco ámbitos o destinos pasan a dos columnas hasta 850 px y a una hasta 480 px. El pie asigna más espacio a la identidad. Los CTA editoriales reutilizan `EditorialArrow.astro`.
+
+Dirección adopta el lenguaje de Home y Explora para TGCV Web. La referencia definitiva de composición, jerarquía, ritmo y tratamiento visual de Home es `TGCV-Home-boceto-v3.html`. Esta decisión prevalece sobre indicaciones visuales anteriores incompatibles. Se mantienen IBM Plex Sans, la identidad corporativa original, las imágenes aprobadas, la estructura Astro y el contenido bilingüe de PT1.2.
+
+Las páginas siguientes reutilizarán los fondos de `Section` y los colores de `web/src/styles/tokens.css`, el componente SVG de Explora y las flechas de los enlaces editoriales. Los cuatro conceptos emplean, en orden, los trazados `layers`, `gear`, `brain` y `target`. La flecha es decorativa y conserva el nombre accesible de cada enlace.
+
+En Home el Hero usa #F7F7F4. «¿Por qué TGCV?» y «Descubre TGCV» comparten #EEF4F3. Los conceptos y los ámbitos usan #FFFFFF. El espacio reservado al Playground usa #FBF5EE y mantiene su contenido actual. El pie ampliado conserva #E9ECE9. La decisión mantiene los destinos y las funciones existentes y deja la implementación experimental para una autorización posterior.
+
 ## 1. Purpose and authority
 
 This document specifies the visitor experience, content hierarchy, narrative sequence and content requirements for the TGCV Home page under the five-action information architecture approved on 2026-12-02.

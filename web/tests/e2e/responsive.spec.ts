@@ -3,15 +3,19 @@ import { expect, test, type Page, type Locator } from '@playwright/test';
 const tolerance = 2;
 
 function expectedRows(width: number, items: number): number[] {
-  if (width <= 640) {
+  if (width <= 480) {
     return Array<number>(items).fill(1);
   }
 
-  if (width <= 1024) {
+  if (width <= 850) {
     return items === 4 ? [2, 2] : [2, 2, 1];
   }
 
-  return items === 4 ? [4] : [3, 2];
+  return [items];
+}
+
+function footerRows(width: number) {
+  return width > 480 && width <= 850 ? [1, 2, 1] : expectedRows(width, 4);
 }
 
 async function expectRows(locator: Locator, expected: number[]) {
@@ -93,9 +97,9 @@ async function expectHero(page: Page, width: number) {
   await expect(actions.getByRole('link')).toHaveCount(2);
 
   if (width <= 768) {
-    await expect(content).toHaveCSS('text-align', 'center');
-    await expect(actions).toHaveCSS('flex-direction', 'column');
-    await expect(actions).toHaveCSS('align-items', 'center');
+    await expect(content).toHaveCSS('text-align', 'left');
+    await expect(actions).toHaveCSS('flex-direction', 'row');
+    await expect(actions).toHaveCSS('flex-wrap', 'wrap');
   } else {
     await expect(actions).toHaveCSS('flex-direction', 'row');
   }
@@ -111,7 +115,7 @@ async function expectLayouts(page: Page, width: number) {
 
   await expectRows(page.locator('.discover__grid > .discover__item'), expectedRows(width, 5));
 
-  await expectRows(page.locator('.footer__grid > div'), expectedRows(width, 4));
+  await expectRows(page.locator('.footer__grid > div'), footerRows(width));
 }
 
 for (const route of ['/', '/en/']) {
@@ -151,10 +155,7 @@ for (const route of ['/', '/en/']) {
     });
 
     test('F32 — distribución del Footer', async ({ page }) => {
-      await expectRows(
-        page.locator('.footer__grid > div'),
-        expectedRows(page.viewportSize()!.width, 4),
-      );
+      await expectRows(page.locator('.footer__grid > div'), footerRows(page.viewportSize()!.width));
     });
   });
 

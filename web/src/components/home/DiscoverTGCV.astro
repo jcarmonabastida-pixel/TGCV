@@ -1,4 +1,5 @@
 ---
+import EditorialArrow from '../layout/EditorialArrow.astro';
 import { destination, type Locale } from '../../lib/site-navigation';
 import { homeContent } from '../../lib/home-content';
 interface Props {
@@ -21,113 +22,9 @@ const t = homeContent[lang].discover;
 
         <a class="discover__link" {...destination(item.id, lang, homeContent[lang].pending)}>
           {item.label}
+          <EditorialArrow />
         </a>
       </div>
     ))}
   </div>
 </div>
-
-<style>
-  .discover {
-    max-width: 64rem;
-    margin-inline: auto;
-  }
-
-  .discover__heading {
-    margin: 0 0 var(--space-12);
-    font-size: var(--font-size-h2);
-    font-weight: 500;
-    line-height: 1.25;
-    color: var(--color-text);
-  }
-
-  .discover__grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    column-gap: var(--space-8);
-    row-gap: var(--space-12);
-  }
-
-  .discover__item {
-    grid-column: span 2;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-width: 0;
-  }
-
-  .discover__item:nth-child(4) {
-    grid-column: 2 / span 2;
-  }
-
-  .discover__item:nth-child(5) {
-    grid-column: 4 / span 2;
-  }
-
-  .discover__title {
-    margin: 0 0 var(--space-4);
-    font-size: var(--font-size-h3);
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--color-text);
-  }
-
-  .discover__description {
-    margin: 0 0 var(--space-4);
-    font-size: var(--font-size-body);
-    line-height: 1.65;
-    color: var(--color-text-secondary);
-  }
-
-  .discover__link {
-    margin-top: auto;
-    padding-block: var(--space-2);
-    color: var(--color-tg);
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-  }
-
-  .discover__link:hover {
-    color: var(--color-text);
-  }
-
-  @media (max-width: 64rem) {
-    .discover__grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .discover__item:nth-child(4) {
-      grid-column: span 2;
-    }
-
-    .discover__item:nth-child(5) {
-      grid-column: 2 / span 2;
-    }
-  }
-
-  @media (max-width: 40rem) {
-    .discover__heading {
-      margin-bottom: var(--space-8);
-      font-size: 1.75rem;
-    }
-
-    .discover__grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-8);
-    }
-
-    .discover__item,
-    .discover__item:nth-child(4),
-    .discover__item:nth-child(5) {
-      grid-column: 1;
-    }
-  }
-
-  /* Refinamiento visual de Descubre TGCV */
-
-  .discover__description {
-    color: var(--color-text-secondary);
-    margin-bottom: var(--space-2);
-  }
-</style>
