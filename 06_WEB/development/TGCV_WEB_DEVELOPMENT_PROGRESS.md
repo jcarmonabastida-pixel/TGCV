@@ -1,5 +1,9 @@
 # TGCV — Estado y continuidad del desarrollo
 
+## [DEC-WEB-TYPOGRAPHY-001](work-packages/EXEC-002/DEC-WEB-TYPOGRAPHY-001/README.md) · 2026-12-14
+
+Reglas P1–P5 en c8ff7237 y candidato web/typography-001 en accae751 sobre 64f932df. Comparación ES/EN favorable en Chromium local. Se mantienen pendientes revisión de Dirección, matriz multimotor, criterios humanos y autorizaciones de integración.
+
 ## [DEC-WEB-RESPONSIVE-001](work-packages/EXEC-002/DEC-WEB-RESPONSIVE-001/README.md) · 2026-12-14
 
 Se consolidan Home 776a1d12 y Explora v2.9 aceptada visualmente en 4e69ed5e. Candidato web/responsive-001 en 64f932df. Comprobación local de retículas, navegación, teclado, axe y Playground. Pendientes revisión humana, matriz multimotor e integración protegida. Se conservan las reservas de PT1.1 y los estados de PT1.2 y PT4.3.

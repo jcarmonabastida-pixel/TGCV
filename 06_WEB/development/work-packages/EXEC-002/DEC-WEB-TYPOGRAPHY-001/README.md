@@ -1,0 +1,19 @@
+# DEC-WEB-TYPOGRAPHY-001 · 2026-12-14
+
+[Galería comparativa](galeria.md) · [Mediciones](mediciones.csv) · [Reflujo y excepciones](reflujo.json) · [QA local](QA.txt) · [SHA-256](SHA256SUMS)
+
+La [línea base P1–P5](../../../TGCV_WEB_TECHNICAL_BASELINE.md#dec-web-typography-001) se consolidó en c8ff7237 antes de implementar [accae751](https://github.com/jcarmonabastida-pixel/TGCV/commit/accae751cb364b0d2c511054516da76ba09c2469). Se reutilizan las 36 capturas posteriores de RESPONSIVE-001 en 64f932df como referencia y se midió de nuevo el build original. Las capturas nuevas proceden de Chromium con sandbox, fuentes cargadas e imágenes decodificadas. Los casos se identifican por página, idioma y ancho en píxeles CSS. El CSV usa cero para bloques ausentes. El contenedor exterior de Explora incluye su relleno.
+
+## Auditoría y resolución
+
+- P1. En las 36 vistas coinciden filas, alineaciones calculadas de títulos y párrafos y dimensiones de imágenes e identidades. Continúa el corte de una columna a 40rem. Explora usa consultas de contenedor en rem para las transiciones de 992, 768 y 512 px a escala normal. En espacio inferior a 20rem se reordenan los rótulos del diagrama y los niveles para lectura ampliada.
+- P2. Sin justificación previa. Se eliminan hyphens auto en Home y anywhere en tarjetas, Playground y Explora. global.css establece hyphens none, balance en encabezados y pretty en prosa. En titulares y marcas se permite break-word de emergencia. En escala normal se observaron cero términos alfabéticos de cuatro o más letras partidos entre líneas mediante rangos DOM y cero elementos de texto medidos con los estilos incompatibles. Al ampliar pueden partirse términos indivisibles, registrados en el JSON.
+- P3. A 768 px la descripción de Home pasa de 490 a 724 px y la de Explora de 430 a 724 px. El destacado de Home pasa de 620 a 724 px. A 641 y 640 px las descripciones llegan a 597 y 596 px. En escritorio se mantienen las reservas laterales de 490 px y 39ch. NewPossibilities elimina límites redundantes de 64rem y 44rem que home.css anulaba. El Playground conserva la medida completa, de 276 a 1240 px. La prosa de detalles mantiene su límite de 80ch.
+- P4. Con raíz CSS al 200 % se pasa de 17 a cero páginas con exceso horizontal. Header permite salto de fila, Brand limita su ancho y el par de resultados del Playground se apila por debajo de 16rem útiles. Los 22 px de extensión del Hero apilado en Home compensan el margen lateral aprobado de la imagen. Se comprobó también escala visual 2 mediante CDP, distinta del zoom de escritorio. Las consultas de texto ampliado no duplican las unidades fijas en px.
+- P5. Coinciden los hashes de texto principal normalizado, destinos y métricas de fuente (tamaño, espaciado y alineación de h1–h3 y p). Los primeros 80 px coinciden en las 36 comparaciones. En la banda inferior entre 180 y 10 px desde el borde, siete casos requieren alinear un píxel vertical por redondeo. Sin cambios en imágenes, copia, orden, código funcional, modelo, catálogo o integridad. Se preserva VIS-01 a VIS-05.
+
+## Validación
+
+npm run validate correcto con 20 pruebas unitarias, tipado, lint, formato y build de cinco páginas. Avisos de colecciones vacías y sitemap sin site. Playwright local en Chromium sobre servidor estático, perfiles 1440, 768 y 390. 38 verificaciones favorables y cuatro omisiones previstas de F34 porque la secuencia completa se inicia en escritorio. La regresión funcional se ejecutó antes del último ajuste de balance de introducciones y alineación explícita de NewPossibilities. La matriz y npm run validate corresponden al ajuste final.
+
+Para revisar, usar web/typography-001 y ejecutar npm ci y npm run dev en web. Rutas /, /en/, /explora/ y /en/explore/. Pendientes revisión visual humana, pruebas físicas, otros motores y A8, A9, A10 y A13. Sin despliegue ni cierre de paquetes.

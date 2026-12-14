@@ -1,0 +1,643 @@
+{
+  "homeES1440": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "homeES1280": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "homeES1024": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "homeES768": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ],
+    "excesos_internos_raiz_200": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ]
+  },
+  "homeES641": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [
+      "Transformaciones"
+    ],
+    "excesos_internos_normal": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ],
+    "excesos_internos_raiz_200": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ]
+  },
+  "homeES640": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ],
+    "excesos_internos_raiz_200": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ]
+  },
+  "homeES390": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ],
+    "excesos_internos_raiz_200": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ]
+  },
+  "homeES360": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [
+      "posibilidades",
+      "consecuencias"
+    ],
+    "excesos_internos_normal": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ],
+    "excesos_internos_raiz_200": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ]
+  },
+  "homeES320": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [
+      "Transformaciones",
+      "posibilidades",
+      "consecuencias",
+      "transformación",
+      "Transformaciones"
+    ],
+    "excesos_internos_normal": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ],
+    "excesos_internos_raiz_200": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ]
+  },
+  "homeEN1440": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "homeEN1280": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "homeEN1024": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "homeEN768": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ],
+    "excesos_internos_raiz_200": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ]
+  },
+  "homeEN641": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [
+      "Transformations"
+    ],
+    "excesos_internos_normal": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ],
+    "excesos_internos_raiz_200": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ]
+  },
+  "homeEN640": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ],
+    "excesos_internos_raiz_200": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ]
+  },
+  "homeEN390": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ],
+    "excesos_internos_raiz_200": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ]
+  },
+  "homeEN360": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [
+      "consequences"
+    ],
+    "excesos_internos_normal": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ],
+    "excesos_internos_raiz_200": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ]
+  },
+  "homeEN320": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [
+      "possibilities",
+      "consequences",
+      "transformation"
+    ],
+    "excesos_internos_normal": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ],
+    "excesos_internos_raiz_200": [
+      [
+        "container",
+        22
+      ],
+      [
+        "hero",
+        22
+      ]
+    ]
+  },
+  "exploraES1440": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraES1280": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraES1024": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraES768": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraES641": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [
+      "Transformaciones",
+      "Construcción"
+    ],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraES640": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraES390": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [
+      "transformaciones",
+      "transformación"
+    ],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraES360": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [
+      "Transformaciones",
+      "transformaciones",
+      "determinadas",
+      "posibilidades",
+      "posibilidades",
+      "oportunidades",
+      "transformación",
+      "Transformaciones"
+    ],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraES320": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [
+      "Transformaciones",
+      "transformaciones",
+      "determinadas",
+      "condiciones",
+      "condiciones",
+      "posibilidades",
+      "posibilidades",
+      "oportunidades",
+      "perspectiva",
+      "transformación",
+      "Transformaciones"
+    ],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraEN1440": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraEN1280": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraEN1024": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraEN768": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraEN641": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [
+      "Transformations",
+      "Construction"
+    ],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraEN640": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraEN390": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [
+      "Transformations",
+      "transformation"
+    ],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraEN360": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [
+      "Transformations",
+      "opportunities",
+      "transformation"
+    ],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  },
+  "exploraEN320": {
+    "zoom": [
+      2,
+      0
+    ],
+    "palabras_partidas_normal": [],
+    "emergencia_raiz_200": [
+      "Transformations",
+      "Transformations",
+      "possibilities",
+      "possibilities",
+      "opportunities",
+      "perspective",
+      "transformation",
+      "Transformations"
+    ],
+    "excesos_internos_normal": [],
+    "excesos_internos_raiz_200": []
+  }
+}
