@@ -327,3 +327,7 @@ Dirección mantiene el STOP de PT4.3-QA-001 y autoriza la [preparación B1 y B2]
 ### PT4.3-QA-001-PREFLIGHT · Preparación local · 2026-12-14 UTC
 
 [Retorno y solicitud administrativa agrupada](work-packages/EXEC-002/PT4.3-QA-001-PREFLIGHT-RETORNO.md). Identidad reconstruida, coordinador local y validación de preparación disponibles. La comparación de tiempos Cloud e históricos justifica presupuestar 120 minutos y 512 MiB por siete días para una futura ejecución. Son límites propuestos, sin modificar la planificación base ni acreditar cuota. STOP hasta la revisión de B1, habilitación específica del coordinador y acreditación de B2. Ninguna ejecución consumida. Sigue pendiente la comprobación directa del visor desde una conexión con acceso a Pages.
+
+### PT4.3-QA-001-REV-001 · 2026-12-14 UTC
+
+Dirección acepta el preflight y [autoriza resolver bloqueos y preparar la integración de Home](work-packages/EXEC-002/PT4.3-QA-001-REV-001.md). Sin reapertura funcional. Publicación técnica, despacho e integración siguen suspendidos. PT4.3 abierto con una ejecución disponible y reservas humanas vigentes.

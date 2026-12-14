@@ -317,3 +317,7 @@ Dirección aprueba el dictamen independiente RC01–RC06 de la primera fase docu
 ### PT4.3-QA-001-PREFLIGHT · 2026-12-14 UTC
 
 Dirección mantiene el STOP de PT4.3-QA-001 y autoriza la [preparación B1 y B2](work-packages/EXEC-002/PT4.3-QA-001-PREFLIGHT.md). Preparación iniciada sin reabrir el desarrollo ni consumir la ejecución hospedada. PT4.3 continúa bloqueado para publicación técnica y despacho hasta acreditar las puertas.
+
+### PT4.3-QA-001-REV-001 · 2026-12-14 UTC
+
+Dirección acepta el preflight y [autoriza resolver bloqueos y preparar la integración de Home](work-packages/EXEC-002/PT4.3-QA-001-REV-001.md). Sin reapertura funcional. Publicación técnica, despacho e integración siguen suspendidos. PT4.3 abierto con una ejecución disponible y reservas humanas vigentes.
