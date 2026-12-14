@@ -1,16 +1,20 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.69<br>
+**Version:** 3.70<br>
 **Date:** 2026-12-14<br>
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v8.11); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.10)<br>
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
 
+## DEC-WEB-DESIGN-REF-001-COR-001
+
+En ambas secciones, 5×1 desde 66,625rem útiles (1066px con raíz de 16px). Se preserva el margen común de 40px por lado en escritorio. El mínimo de 203,6px por ficha deja 179,6px de texto en Práctica. En el barrido bilingüe es el primer ancho estable con hasta tres líneas de título, seis de descripción y dos de enlace. Este criterio local de lectura sustituye los 75rem previos. Separaciones y rellenos laterales progresan desde 12px hasta recuperar los 18 y 16px de la composición amplia al alcanzar 1200px útiles. Sin cambios en tipo, textos ni orden. Se mantienen los demás cortes de RESPONSIVE-001.
+
 ## DEC-WEB-DESIGN-REF-001 · 2026-12-14
 
-AJ-01. Hasta 40rem inclusive, centrar solo el título y la entrada de Práctica. Conservar a la izquierda sus fichas y cierre y todo Cuatro conceptos. AJ-02 y AJ-03. Solo Práctica y Descubre usan cinco columnas iguales desde 75rem útiles. Con cuatro separaciones de 18px quedan al menos 225,6px por elemento a escala normal. Sin orden secuencial ni reducción tipográfica. Esta variante prevalece sobre el 3+2 histórico cuando cabe.
+AJ-01. Hasta 40rem inclusive, centrar solo el título y la entrada de Práctica. Conservar a la izquierda sus fichas y cierre y todo Cuatro conceptos. AJ-02 y AJ-03. Solo Práctica y Descubre aplican la variante corregida de DEC-WEB-DESIGN-REF-001-COR-001.
 
 ## DEC-WEB-TYPOGRAPHY-001
 
@@ -183,7 +187,7 @@ Mantener introducción y cierre al ancho del conjunto de cinco ámbitos.
 
 Present the five broad opportunity families from the approved Home Copy as five independent editorial blocks with equal visual weight. Each block contains its approved label and one concise sentence from the bilingual Home Copy, with no additional examples on Home. Do not group the five families under higher-level territories or imply a taxonomy, hierarchy, mutually exclusive classification or settled structure of TGCV application domains. Their arrangement is a visual/layout decision only and must not encode conceptual priority. Use the same labels in both languages:
 
-**Composición vigente.** 5×1 desde 75rem útiles, 3+2 en el resto del escritorio, 2+2+1 en tablet y una columna hasta 40rem según DEC-WEB-RESPONSIVE-001. Mantener el mismo peso visual para todos los elementos.
+**Composición vigente.** 5×1 desde 66,625rem útiles, 3+2 en el resto del escritorio, 2+2+1 en tablet y una columna hasta 40rem según DEC-WEB-RESPONSIVE-001. Mantener el mismo peso visual para todos los elementos.
 
 1. **Transformación organizativa / Organisational transformation.**
 2. **Innovación de productos y servicios / Product and service innovation.**
@@ -211,7 +215,7 @@ Present five concise visual destination blocks, using the approved menu names an
 | **Experimenta** | **Experiment** | Explora demostradores, laboratorios y posibles aplicaciones. | Explore demonstrators, labs and potential applications. | Ver experiencias | View experiences |
 | **Conecta** | **Connect** | Descubre cómo participar y contribuir al programa. | Find out how to take part in and contribute to the programme. | Conocer cómo participar | Find out how to participate |
 
-**Composición vigente.** 5×1 desde 75rem útiles, 3+2 en el resto del escritorio, 2+2+1 en tablet y una columna hasta 40rem según DEC-WEB-RESPONSIVE-001. Mantener el mismo peso visual para todos los elementos.
+**Composición vigente.** 5×1 desde 66,625rem útiles, 3+2 en el resto del escritorio, 2+2+1 en tablet y una columna hasta 40rem según DEC-WEB-RESPONSIVE-001. Mantener el mismo peso visual para todos los elementos.
 
 **Approved mobile composition:** stack the five blocks in one column, separated by vertical whitespace only: do not add horizontal rules, card surfaces, backgrounds, borders or shadows between them. Emphasise each destination name, place its concise invitation beneath it, then show the corresponding call to action as a discreet text link—not a button or button-like control. Keep all five destinations at equal visual weight and preserve the approved bilingual wording in the table above. This mobile treatment is intentionally distinct from the fine-rule opportunity-area blocks; it presents navigable invitations, not a second taxonomy or menu. The same text-link-only CTA treatment applies at both breakpoints; only the block layout changes. Do not recreate the old nine-item navigation or retain former top-level destinations as parallel menu items.
 

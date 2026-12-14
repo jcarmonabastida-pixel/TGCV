@@ -1,5 +1,9 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## DEC-WEB-DESIGN-REF-001-COR-001 · 2026-12-14
+
+Dirección confirma AJ-01, AJ-04 y AJ-05 en ff73b0b1 y autoriza corregir exclusivamente AJ-02 y AJ-03 en web/design-ref-001. La [variante local](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md#dec-web-design-ref-001-cor-001) se basa en el ancho interior y el texto efectivo ES/EN. No cambia la retícula general. Aceptación visual definitiva y reservas humanas pendientes.
+
 ## DEC-WEB-DESIGN-REF-001 · 2026-12-14
 
 Dirección revisa favorablemente RESPONSIVE-001 y TYPOGRAPHY-001 en accae751. Autoriza AJ-01 a AJ-05 según las experiencias de Home y Explora y adopta la continuidad narrativa del [Master Brief](../TGCV_WEB_MASTER_BRIEF_v0.1.md). Sin inicio de Investiga, publicación, cambios de modelo ni cierre administrativo.

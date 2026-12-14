@@ -10,7 +10,7 @@
 
 ## DEC-WEB-DESIGN-REF-001 · 2026-12-14
 
-Se mantienen jerarquía, orden y destinos de P01 y P02. Las variantes locales se especifican en Home Experience 3.69 y Explore Experience 2.4.
+Se mantienen jerarquía, orden y destinos de P01 y P02. Las variantes locales se especifican en Home Experience 3.70 y Explore Experience 2.4.
 
 ## DEC-WEB-TYPOGRAPHY-001
 

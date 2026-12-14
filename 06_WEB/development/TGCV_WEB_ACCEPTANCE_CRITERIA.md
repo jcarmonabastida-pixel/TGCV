@@ -2,7 +2,7 @@
 
 ## DEC-WEB-DESIGN-REF-001 · 2026-12-14
 
-Verificar AJ-01 a AJ-05 en las 36 vistas bilingües frente a accae751. Contrastar 1279/1280 px y 640/641 px, igualdad de fichas, alineación selectiva, margen y enlaces del cierre, literal ES/EN, integridad de recursos, reflujo al 200 %, teclado, axe y Playground en el SHA final. A8, A9, A10 y A13 permanecen abiertos.
+Verificar AJ-01 a AJ-05 en las 36 vistas bilingües frente a accae751. Para COR-001 contrastar ambas secciones ES/EN a 1920, 1536, 1440, 1366, 1280, 1200, 1152, 1146, 1024, 768, 641, 640, 390, 360 y 320px, incluidos ambos lados de cada transición. Medir filas, ancho útil e individual, líneas y desbordamiento frente a ff73b0b1. Conservar, igualdad de fichas, alineación selectiva, margen y enlaces del cierre, literal ES/EN, integridad de recursos, reflujo al 200 %, teclado, axe y Playground en el SHA final. A8, A9, A10 y A13 permanecen abiertos.
 
 ## DEC-WEB-TYPOGRAPHY-001
 

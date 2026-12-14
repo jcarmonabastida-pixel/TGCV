@@ -2,7 +2,7 @@
 
 ## DEC-WEB-DESIGN-REF-001 · 2026-12-14
 
-P1–P5 siguen vigentes. La regla general de cinco elementos conserva 3+2 en escritorio. La excepción de ancho útil se limita a las dos agrupaciones de [Home Experience 3.69](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md#dec-web-design-ref-001--2026-12-14). El cierre de Explora y la alineación móvil de Práctica son decisiones locales.
+P1–P5 siguen vigentes. La regla general de cinco elementos conserva 3+2 en escritorio. La excepción de ancho útil se limita a las dos agrupaciones de [Home Experience 3.70](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md#dec-web-design-ref-001-cor-001). El cierre de Explora y la alineación móvil de Práctica son decisiones locales.
 
 ## DEC-WEB-TYPOGRAPHY-001
 
