@@ -2,6 +2,8 @@
 
 Dirección y Codex coordinan el desarrollo en GitHub. Work apoya la planificación. Según [DEC-WEB-GOV-003](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md), cada WP ordinario reúne mandato, ejecución autónoma y retorno para aceptación. El seguimiento distingue entregas funcionales, incidencias y gestión.
 
+**Restricción de recursos de EXEC-001 y sucesores (15-12-2026):** la ampliación vinculante de [DEC-WEB-GOV-003](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#ampliación-vinculante-de-dec-web-gov-003--2026-12-15--aprobada-por-dirección) fija 0 créditos adicionales de Codex cada 30 días, indefinidamente hasta nueva decisión expresa. La cuota incluida es el único recurso Codex autorizado. Priorizar trabajo C0 en ChatGPT, agrupar encargos técnicos y QA, y adaptar concurrencia y calendario a disponibilidad de cuota. La restricción prevalece sobre fechas estimadas; no modifica WBS, dependencias, estados, autorizaciones ni criterios de aceptación. No se inventan consumos ni se recalculan fechas sin datos suficientes. La planificación detallada deberá reflejar esta restricción en su próxima actualización ordinaria, sin consumir Codex para formalizarla.
+
 ## 1. Propósito y visión de conjunto
 
 La web TGCV conecta la comunicación pública del programa con sus fundamentos, los resultados de investigación, el libro TRANSFORMATIONAL VALUE y las experiencias interactivas. Debe permitir descubrir las ideas, estudiarlas con profundidad, examinar sus evidencias y experimentar con escenarios sin confundir una ilustración didáctica con un resultado científico.

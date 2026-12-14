@@ -1,5 +1,7 @@
 # TGCV — Procedimiento de gestión con Work
 
+**DEC-WEB-GOV-003, ampliación de 2026-12-15:** ChatGPT/Work auxilia directamente diseño, edición, análisis, planificación, revisión y persistencia documental cuando sea viable, sin delegar estas actividades a Codex por defecto. Presupuesto adicional Codex: 0 créditos cada 30 días; aplicar admisión C0–C3 y reglas R01–R10 del [registro canónico](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#ampliación-vinculante-de-dec-web-gov-003--2026-12-15--aprobada-por-dirección). Mantener las autorizaciones N1–N5 y agrupar seguimiento administrativo por hitos.
+
 ## 1. Propósito y autoridad
 
 Dirección coordina directamente a Codex Cloud y utiliza ChatGPT Work como instrumento auxiliar de organización, planificación, seguimiento y control. GitHub es la fuente de verdad. No se realizará una PoC, piloto ni integración programática Work–Codex; una futura capacidad nativa documentada podrá reconsiderarse mediante decisión expresa. Véanse [Plan Maestro](TGCV_WEB_DEVELOPMENT_MASTER_PLAN.md) y [contrato de encargo y retorno](technical/TGCV_WEB_WORK_CODEX_CONTRACT.md).

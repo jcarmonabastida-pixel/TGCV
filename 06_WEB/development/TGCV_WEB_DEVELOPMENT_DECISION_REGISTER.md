@@ -284,6 +284,26 @@ Dirección aprueba el preflight de PT1.1-COR-QA-ISO-001. Autoriza, solo tras GO 
 
 GitHub es la fuente de verdad. Dirección coordina directamente con Codex y Work auxilia la planificación y el control. En WP autorizados, N1 cubre ajustes menores con prueba focalizada y registro interno. N2 cubre errores funcionales con pruebas específicas y regresión afectada. Ambos se resuelven sin otro WP ni autorización individual. N3 reúne implementación, ramas autorizadas, pruebas, correcciones, evidencias recuperables, documentación y seguimiento en un mandato y un retorno para aceptación. Resolver incidencias ordinarias y continuar lo independiente. Escalar riesgos materiales, bloqueos irresolubles, exclusiones, permisos y gastos. N4 exige autorización expresa para cambios de alcance, requisitos, arquitectura, identidad aprobada, dependencias estratégicas o decisiones canónicas. N5 la exige para integración definitiva, publicación y despliegue, con validación correspondiente. Solo QA aprobada dentro de límites. Sin gasto adicional, cambios administrativos, de ramas protegidas o workflows científicos.
 
+### Ampliación vinculante de DEC-WEB-GOV-003 · 2026-12-15 · Aprobada por Dirección
+
+**Presupuesto máximo: 0 créditos adicionales de Codex por cada periodo de 30 días, con vigencia indefinida hasta decisión expresa de Dirección.** Se permite utilizar la cuota incluida en la suscripción. No se autoriza adquirir créditos adicionales ni consumir saldo adicional de pago. Si se agota la cuota incluida, detener el trabajo dependiente de Codex hasta su renovación y continuar las líneas independientes. No se presume capacidad de imponer un límite técnico en la cuenta ni de medir por adelantado el coste exacto.
+
+Reglas transversales obligatorias:
+- R01: reservar Codex para implementación y resolución técnica que requiera sus capacidades; ChatGPT asume diseño, Copy ES/EN, Experience, bocetos, análisis, revisión, planificación, seguimiento y persistencia documental cuando disponga de acceso.
+- R02: contexto mínimo suficiente, fuentes y rutas exactas; evitar releer el repositorio completo sin necesidad.
+- R03: esfuerzo de razonamiento mínimo suficiente, proporcional al riesgo.
+- R04: agrupar actuaciones relacionadas en un mandato completo y un retorno; evitar microgestión.
+- R05: pruebas focalizadas durante desarrollo y correcciones; regresión afectada según riesgo.
+- R06: QA integral consolidada en hitos, preferentemente GitHub Actions dentro de permisos, límites y costes autorizados.
+- R07: no repetir indiscriminadamente; detener ante bloqueos de infraestructura conocidos y escalar únicamente lo material.
+- R08: documentación proporcional, solo fuentes afectadas, sin duplicidades.
+- R09: evidencias suficientes y recuperables, proporcionales al cambio; agrupar actualizaciones administrativas por hitos sin perder trazabilidad ni estados materiales.
+- R10: presupuesto cero adicional; ninguna excepción sin nueva decisión expresa de Dirección.
+
+Admisión: comprobar si ChatGPT puede resolver la tarea, si es necesaria ahora, si puede agruparse, si el contexto está acotado y si las pruebas y evidencias son proporcionales. Clasificar consumo como C0 (sin Codex), C1 (reducido: cambios localizados), C2 (moderado: implementación ordinaria) o C3 (elevado: arquitectura, seguridad o depuración compleja, autorización específica). Esta clasificación económica es independiente de los niveles de autorización N1–N5, que permanecen vigentes. No inventar estimaciones de créditos ni consumo real.
+
+EXEC-001 y sucesores: incorporar la restricción económica como condición de recursos prevalente sobre fechas estimadas; reordenar concurrencia y calendario según cuota disponible, sin alterar la WBS, dependencias, criterios de aceptación, seguridad, accesibilidad ni estados aprobados. No autoriza nuevos despachos, integraciones, publicación, despliegue ni cambios de alcance. Aplicación inmediata a todos los WP abiertos y futuros.
+
 ### DEC-WEB-COR-SIMP-001 · PT1.1 · 2026-12-13 · Aprobada por Dirección
 
 Se sustituye el procedimiento de DEC-WEB-COR-QA-EXEC-001. Cancelados la recuperación forense de 522d3af1 y el despacho extraordinario sin consumo. Conservar antecedentes, coordinador e infraestructura. Reaplicar L1 bilingüe como N1 desde la entrega autorizada sobre la base vigente de PT1.1, persistir y recuperar un candidato nuevo con capturas y validación focalizada. Regresión integral en el siguiente hito ordinario. Sin aceptación ni integración implícitas.
