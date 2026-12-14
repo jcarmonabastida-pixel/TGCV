@@ -14,7 +14,7 @@ Los expedientes científicos aprobados conservan su fuente original. TGCV-Eviden
 
 ## 3. Evidencia científica preservada
 
-PT3.1 integrado y cerrado con reservas por [DEC-WEB-PT3.1-001](work-packages/EXEC-002/DEC-WEB-PT3.1-001.md). EV-01 v0.1 queda consolidado como inventario documental inicial. PT3.2 queda integrado y cerrado con reservas documentales según [DEC-WEB-PT3.2-001](work-packages/EXEC-002/DEC-WEB-PT3.2-001.md). Las huellas de los derivados constan en el acta de cierre. PT3.3 v0.1 integrado y cerrado con reservas por [DEC-WEB-PT3.3-001](work-packages/EXEC-002/DEC-WEB-PT3.3-001.md). La aceptación cubre la plantilla y ejemplos ES/EN y el contrato conceptual [ST/EV v0.1](work-packages/PT3/pt3.3-contrato-st-ev.md). F3 sigue abierta. [PT3.4 v0.1](work-packages/EXEC-002/PT3.4.md) pendiente de aceptación. [DEC-WEB-PT3.4-RS-001](work-packages/EXEC-002/DEC-WEB-PT3.4-RS-001.md) · [PT3.4-CORR-001 v0.1](work-packages/EXEC-002/PT3.4-CORR-001.md) pendiente de autorización. La recepción confirmó el inventario y cuatro discrepancias materiales. Siguen abiertos tres patrones inválidos y las reservas científicas.
+PT3.1 integrado y cerrado con reservas por [DEC-WEB-PT3.1-001](work-packages/EXEC-002/DEC-WEB-PT3.1-001.md). EV-01 v0.1 queda consolidado como inventario documental inicial. PT3.2 queda integrado y cerrado con reservas documentales según [DEC-WEB-PT3.2-001](work-packages/EXEC-002/DEC-WEB-PT3.2-001.md). Las huellas de los derivados constan en el acta de cierre. PT3.3 v0.1 integrado y cerrado con reservas por [DEC-WEB-PT3.3-001](work-packages/EXEC-002/DEC-WEB-PT3.3-001.md). La aceptación cubre la plantilla y ejemplos ES/EN y el contrato conceptual [ST/EV v0.1](work-packages/PT3/pt3.3-contrato-st-ev.md). F3 sigue abierta. [PT3.4 v0.1](work-packages/EXEC-002/PT3.4.md) pendiente de aceptación. [DEC-WEB-PT3.4-RS-001](work-packages/EXEC-002/DEC-WEB-PT3.4-RS-001.md) · [PT3.4-CORR-001 v0.1](work-packages/EXEC-002/PT3.4-CORR-001.md) con primera fase documental revisada según [DEC-WEB-PT3.4-CORR-RC-001](work-packages/EXEC-002/DEC-WEB-PT3.4-CORR-RC-001.md) y segunda fase sin autorización. La recepción confirmó el inventario y cuatro discrepancias materiales. Siguen abiertos tres patrones inválidos y las reservas científicas.
 
 **C10-S Direct Z_T.** Se conserva como evidencia causal sintética acotada para V_CONT; no demuestra validez empírica ni capacidad predictiva.
 
@@ -98,3 +98,20 @@ Aceptación funcional de d82330cd con las reservas del registro de continuidad p
 ### PT4.3-COR-001 y PT4.3-QA-001 · 2026-12-13 UTC
 
 Ensayos del productor sobre 412b1810be43c91d1d34dab1d7b900c5414b9862. 14 pruebas unitarias y de contrato, 162 regresiones focalizadas, 60 secuencias de fallo y recuperación, 108 capturas y cuatro series A11. ZIP temporal de 21 723 378 bytes, 190 entradas, SHA-256 e7c7d5e174aeb5728c55cccb583d25148aa90abcc6f7efe737a85ee3ef560e57. Manifiesto SHA-256 261575a6c02ecb8cdc9b14418062cda095b5ea1a84685f13d3e9064fb5e8ff22. Recuperación verificada. [Admisión hospedada](work-packages/EXEC-002/PT4.3-QA-001.md) detenida antes de publicación. No existen run ni artefactos hospedados de esta operación.
+
+## DEC-WEB-PT3.4-CORR-RC-001 · 2026-12-14
+
+Dirección aprueba el dictamen independiente RC01–RC06 de la primera fase documental. **FAVORABLE CON RESERVA MENOR**. Recepción independiente completada e integridad del ZIP y manifiestos acreditada. Se reconciliaron estructuralmente 703 referencias y se vincularon 150 objetos. Hay 178 actuaciones preparadas y ninguna cursada. Persisten cuatro FAIL materiales y tres bloqueos de formato. PT3.4 pendiente de aceptación, F3 abierta y segunda fase correctiva sin autorización.
+
+| Control | Dictamen |
+|---|---|
+| RC01 | PASS |
+| RC02 | Favorable con reservas |
+| RC03 | PASS documental |
+| RC04 | Favorable con reservas |
+| RC05 | Favorable con observación aritmética |
+| RC06 | PASS de preparación |
+
+**RC05.** Q1, Q2 e I5 suman 3 × 1 h. Q3, C4, Q6, E7, E8, E9 y Q10 suman 7 × 0,5 h. Total reconciliado de **6,5 horas humanas estimadas** frente a 6 h en el resumen original. Cada grupo se cuenta una vez. La conciliación conserva el candidato y no imputa horas reales ni cambia la línea base.
+
+[DEC-WEB-PT3.4-CORR-RC-001](work-packages/EXEC-002/DEC-WEB-PT3.4-CORR-RC-001.md) · [Matriz de 16 actuaciones pendientes](work-packages/EXEC-002/PT3.4-CORR-RC-001/matriz.csv). Sin solicitudes cursadas ni cambios de custodia.

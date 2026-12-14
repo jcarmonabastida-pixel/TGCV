@@ -296,3 +296,20 @@ Dirección autoriza la entrega temporal privada única PT3.4-CORR-REV-001 de la 
 ### PT4.3 · Correctivo y QA condicionada · 2026-12-13 UTC
 
 Se regulariza la autorización previa [DEC-WEB-PT4.3-COR-001](work-packages/EXEC-002/DEC-WEB-PT4.3-COR-001.md). Dirección acepta exclusivamente OBS-01 y OBS-02 mediante [DEC-WEB-PT4.3-REV-001](work-packages/EXEC-002/DEC-WEB-PT4.3-REV-001.md). [PT4.3-QA-001](work-packages/EXEC-002/PT4.3-QA-001.md) condiciona la publicación técnica y una ejecución hospedada al cumplimiento íntegro de las puertas. PT4.3 sigue abierto.
+
+## DEC-WEB-PT3.4-CORR-RC-001 · 2026-12-14
+
+Dirección aprueba el dictamen independiente RC01–RC06 de la primera fase documental. **FAVORABLE CON RESERVA MENOR**. Recepción independiente completada e integridad del ZIP y manifiestos acreditada. Se reconciliaron estructuralmente 703 referencias y se vincularon 150 objetos. Hay 178 actuaciones preparadas y ninguna cursada. Persisten cuatro FAIL materiales y tres bloqueos de formato. PT3.4 pendiente de aceptación, F3 abierta y segunda fase correctiva sin autorización.
+
+| Control | Dictamen |
+|---|---|
+| RC01 | PASS |
+| RC02 | Favorable con reservas |
+| RC03 | PASS documental |
+| RC04 | Favorable con reservas |
+| RC05 | Favorable con observación aritmética |
+| RC06 | PASS de preparación |
+
+**RC05.** Q1, Q2 e I5 suman 3 × 1 h. Q3, C4, Q6, E7, E8, E9 y Q10 suman 7 × 0,5 h. Total reconciliado de **6,5 horas humanas estimadas** frente a 6 h en el resumen original. Cada grupo se cuenta una vez. La conciliación conserva el candidato y no imputa horas reales ni cambia la línea base.
+
+[DEC-WEB-PT3.4-CORR-RC-001](work-packages/EXEC-002/DEC-WEB-PT3.4-CORR-RC-001.md) · [Matriz de 16 actuaciones pendientes](work-packages/EXEC-002/PT3.4-CORR-RC-001/matriz.csv). Sin solicitudes cursadas ni cambios de custodia.

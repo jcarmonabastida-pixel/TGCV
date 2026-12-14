@@ -302,3 +302,20 @@ Tras DEC-WEB-EXEC-PT4.3-001 se implementó el candidato local, se verificó en C
 Respaldo [74c59178](https://github.com/jcarmonabastida-pixel/TGCV/commit/74c591783073e70128da9396815ca35039008891) y [corte TRACK-007 f4abf319](https://github.com/jcarmonabastida-pixel/TGCV/commit/f4abf3194afa19cd71b15deea4b8c82210cce29c) recuperados y verificados. El histórico conserva el prefijo y pasa de 56 a 67 registros para 46 WP. Solo cambia el estado de PT4.3. La consulta de actividad no detectó ejecuciones asociadas a esos commits.
 
 Incidencia del visor. El proxy de Cloud devuelve 403 al consultar Pages. GitHub informa de compilación publicada 232492c019014e240c0b8a31a32d07d031917bc6. Una copia local de ese visor con el JSON y el libro recuperados por API mostró la revisión f4abf319, once eventos de PT4.3 y el estado Bloqueado. El libro descargado coincidió byte a byte, SHA-256 f64460f98f94d41eaf4d532d1f7ed38a8bbce126cb3a138bcbcc6d98921413e3. Falta conciliar esos controles en Pages desde una conexión permitida. La incidencia no modifica la decisión ni el estado de otro WP.
+
+## DEC-WEB-PT3.4-CORR-RC-001 · 2026-12-14
+
+Dirección aprueba el dictamen independiente RC01–RC06 de la primera fase documental. **FAVORABLE CON RESERVA MENOR**. Recepción independiente completada e integridad del ZIP y manifiestos acreditada. Se reconciliaron estructuralmente 703 referencias y se vincularon 150 objetos. Hay 178 actuaciones preparadas y ninguna cursada. Persisten cuatro FAIL materiales y tres bloqueos de formato. PT3.4 pendiente de aceptación, F3 abierta y segunda fase correctiva sin autorización.
+
+| Control | Dictamen |
+|---|---|
+| RC01 | PASS |
+| RC02 | Favorable con reservas |
+| RC03 | PASS documental |
+| RC04 | Favorable con reservas |
+| RC05 | Favorable con observación aritmética |
+| RC06 | PASS de preparación |
+
+**RC05.** Q1, Q2 e I5 suman 3 × 1 h. Q3, C4, Q6, E7, E8, E9 y Q10 suman 7 × 0,5 h. Total reconciliado de **6,5 horas humanas estimadas** frente a 6 h en el resumen original. Cada grupo se cuenta una vez. La conciliación conserva el candidato y no imputa horas reales ni cambia la línea base.
+
+[DEC-WEB-PT3.4-CORR-RC-001](work-packages/EXEC-002/DEC-WEB-PT3.4-CORR-RC-001.md) · [Matriz de 16 actuaciones pendientes](work-packages/EXEC-002/PT3.4-CORR-RC-001/matriz.csv). Sin solicitudes cursadas ni cambios de custodia.
