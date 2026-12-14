@@ -363,3 +363,7 @@ La admisión documental del 14 de diciembre de 2026 concluye con siete STOP indi
 ### DEC-WEB-PT4.3-INTEG-001 · Publicación y reserva · 2026-12-14 UTC
 
 [Acreditaciones del propietario y comprobaciones operativas](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md). Ambas ramas técnicas protegidas, publicadas y verificadas. Reservado en exclusiva el intento único de QA. Prohibido duplicar o relanzar.
+
+### PT4.3 · Inicio de QA hospedada · 2026-12-14 UTC
+
+[Run 49250268445](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/49250268445) admitido tras reserva e7145c76. Intento 1/1 consumido. Sin reintentos.

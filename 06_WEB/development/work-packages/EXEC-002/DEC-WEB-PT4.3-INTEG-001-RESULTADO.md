@@ -57,3 +57,7 @@ El propietario confirma Actions habilitado en TGCV, ausencia de automatismos ext
 - Publicados y recuperados [coordinador](https://github.com/jcarmonabastida-pixel/TGCV/commit/662f882fd274c133d60701da973a6ff83710a2c9) y [candidato](https://github.com/jcarmonabastida-pixel/TGCV/commit/412b1810be43c91d1d34dab1d7b900c5414b9862) en las dos ramas protegidas. API protected true en ambas. Árbol candidato y workflow idénticos. Cero runs derivados de las creaciones.
 
 **Reserva PT4.3-INTEG-001/1 de 1.** Operador Codex Cloud. Workflow 445678261, ref qa/pt4-3-preflight-001 en 662f882fd274c133d60701da973a6ff83710a2c9, candidate_branch web/pt4-3-cor-001, candidate_sha 412b1810be43c91d1d34dab1d7b900c5414b9862, árbol b18d938f2c99155406f125515bf89b9ea76e1a72, mode full. Marca temporal de reserva en el commit de esta entrada. Sin despacho paralelo ni reintento. Reconciliar incertidumbre por lectura.
+
+## Ejecución única · 14 de diciembre de 2026 UTC
+
+Reserva [e7145c76](https://github.com/jcarmonabastida-pixel/TGCV/commit/e7145c76ea4aa3f1e45b17ab43eb84081a1aca15). Petición única a las 09:04:01 UTC, respuesta HTTP 204. [Run 49250268445](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/49250268445), creado a las 09:04:02 UTC, workflow_dispatch 445678261, intento 1, job 151518289905. Referencia y SHA de coordinación conformes. Runner asignado. El intento queda consumido con independencia del resultado.
