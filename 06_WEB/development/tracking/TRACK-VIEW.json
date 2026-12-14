@@ -2,9 +2,9 @@
   "version": 1,
   "generado": "2026-12-14",
   "sha256": {
-    "TGCV-WEB-TRACK-001.xlsx": "5f3b13c9e7181879089883b45e69bbf7b858205213bde28c9276474b2b1c690d",
-    "WP-HISTORY.csv": "2bface033711c3aa07ef5e0992424347cc9275989f3ae114859ed54ae74efe79",
-    "WP-STATUS.csv": "645c2d7972de6dddedcd29855e6472ae7473982223776f98f2e4366b16567cfb"
+    "TGCV-WEB-TRACK-001.xlsx": "ee738871460bbb9f9634d54aa3d3cc4929a65be834d143b94b154a94bb581aba",
+    "WP-HISTORY.csv": "3f641e22420ac5c3a6dc440770ba9dbd8678ae1f12be09ea1d2e44f145d8a3e9",
+    "WP-STATUS.csv": "60fcd61d560f614f042c7c5eef0afd07f77f6caa9bc9f0af83c3990a89f89bd0"
   },
   "catalogo": [
     {
@@ -1934,6 +1934,58 @@
       "integracion": "",
       "resumen": "",
       "bloqueo": true,
+      "pendiente": true,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "wp": "PT4.3",
+      "anterior": "Pendiente de aceptación",
+      "estado": "Autorizado",
+      "aceptacion": "",
+      "cierre": "",
+      "integracion": "Sin detalle público",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": true,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "wp": "PT4.3",
+      "anterior": "Autorizado",
+      "estado": "En ejecución",
+      "aceptacion": "",
+      "cierre": "",
+      "integracion": "Sin detalle público",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": true,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "wp": "PT4.3",
+      "anterior": "En ejecución",
+      "estado": "En QA",
+      "aceptacion": "",
+      "cierre": "",
+      "integracion": "Sin detalle público",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": true,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "wp": "PT4.3",
+      "anterior": "En QA",
+      "estado": "Pendiente de aceptación",
+      "aceptacion": "",
+      "cierre": "",
+      "integracion": "Sin detalle público",
+      "resumen": "",
+      "bloqueo": false,
       "pendiente": true,
       "accion": true
     },
