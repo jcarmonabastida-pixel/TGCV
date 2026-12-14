@@ -331,3 +331,7 @@ Dirección mantiene el STOP de PT4.3-QA-001 y autoriza la [preparación B1 y B2]
 ### PT4.3-QA-001-REV-001 · 2026-12-14 UTC
 
 Dirección acepta el preflight y [autoriza resolver bloqueos y preparar la integración de Home](work-packages/EXEC-002/PT4.3-QA-001-REV-001.md). Sin reapertura funcional. Publicación técnica, despacho e integración siguen suspendidos. PT4.3 abierto con una ejecución disponible y reservas humanas vigentes.
+
+### PT4.3-QA-001-REV-001 · Preparación de Home · 2026-12-14 UTC
+
+[Resolución técnica, procedimiento y propuesta agrupada](work-packages/EXEC-002/PT4.3-QA-001-REV-001-RETORNO.md). F1 coincide con la base del candidato, sin conflicto actual de montaje. Activo de Hero pendiente en su línea. Interfaz de despacho coincidente y filtros internos contrastados. Expediente original íntegro preparado para revisión privada. La recepción requiere verificación separada. Pendientes acreditaciones administrativas y decisión posterior. Sin ejecución ni integración.
