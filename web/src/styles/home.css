@@ -302,11 +302,11 @@ body:has(.home-hero-section) .footer__description {
   container: home-group / inline-size;
 }
 @container home-group (min-width: 75rem) {
-  .opportunities__grid,
-  .discover__grid {
+  .opportunities .opportunities__grid,
+  .discover .discover__grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
-  :is(.opportunities__grid, .discover__grid) > :nth-child(n) {
+  :is(.opportunities__grid, .discover__grid).editorial-grid--five > :nth-child(n) {
     grid-column: auto;
   }
   .discover__item:nth-child(4) {
