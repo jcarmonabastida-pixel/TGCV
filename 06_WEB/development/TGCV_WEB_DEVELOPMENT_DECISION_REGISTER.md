@@ -1,5 +1,9 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## [DEC-WEB-IDENTITY-003](work-packages/EXEC-002/DEC-WEB-IDENTITY-003/README.md) · 2026-12-14
+
+Dirección aprueba la revisión visual de Home y VIS-01 a VIS-05 de DEC-WEB-HOME-REF-002 en 65779dba. El pie global adopta Brand de Header, monograma L1 y descriptor ES/EN sin variante propia. Se preservan estructura, destinos y Playground. A8, A9, A10 y A13 siguen abiertos. Sin cierre de PT4.3.
+
 ## DEC-WEB-HOME-REF-002 · 2026-12-14
 
 Dirección aprueba VIS-01 a VIS-05 sobre 5114ab4e en web/home-visual-001. Se recupera el ancho, se antepone la etiqueta al contexto, se oculta visualmente la leyenda, se distingue el reinicio y se regula el espaciado. Rigen Home Experience 3.65 y Home Copy 2.19. Alcance exclusivamente compositivo. No cambian arquitectura, narrativa, interacción, modelo ni aceptación.
@@ -383,7 +387,3 @@ Dirección autoriza la incorporación a la Home visual vigente. [Revisión funci
 Dirección TGCV aprueba el [circuito administrativo Q1/Q2](work-packages/EXEC-002/DEC-WEB-PT3.4-CUST-001.md) hasta el retorno operativo por el proyecto ChatGPT. Dirección centraliza coordinación, autorización e incidencias. Codex presta apoyo documental y seguimiento. GitHub conserva el registro canónico. TGCV-Evidence requiere autorización específica previa para cualquier depósito privado.
 
 Las autoridades científicas y emisoras siguen sin acreditar. Se mantienen los siete STOP de la [admisión anterior](work-packages/EXEC-002/DEC-WEB-PT3.4-Q1Q2-001.md), siete consultas preparadas y ninguna cursada, cuatro FAIL materiales y tres bloqueos de formato. PT3.4 pendiente de aceptación y F3 abierta. Q3, C4 y segunda fase sin autorización.
-
-## DEC-WEB-IDENTITY-003 · 2026-12-14
-
-Dirección aprueba la revisión visual de Home y VIS-01 a VIS-05 de DEC-WEB-HOME-REF-002 en 65779dba. El pie global adopta Brand de Header, monograma L1 y descriptor ES/EN sin variante propia. Se preservan estructura, destinos y Playground. A8, A9, A10 y A13 siguen abiertos. Sin cierre de PT4.3.

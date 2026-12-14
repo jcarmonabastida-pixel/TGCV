@@ -1,5 +1,9 @@
 # TGCV — Registro de evidencias y artefactos
 
+## [DEC-WEB-IDENTITY-003](work-packages/EXEC-002/DEC-WEB-IDENTITY-003/README.md) · 2026-12-14
+
+Ocho capturas de Header y Footer ES/EN, mediciones de cuatro rutas y huellas SHA-256. Candidato 776a1d12 verificado en web/home-visual-001. Validación local favorable. Aceptación humana pendiente.
+
 ## [DEC-WEB-HOME-REF-002](work-packages/EXEC-002/DEC-WEB-HOME-REF-002/README.md) · 2026-12-14
 
 Candidato 65779dba. Doce capturas ES/EN del Playground en tres anchos, mediciones en cuatro anchos, resultados de 30 pruebas locales y huellas SHA-256. El alcance es visual y no acredita aceptación humana.

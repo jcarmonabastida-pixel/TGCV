@@ -1,5 +1,9 @@
 # TGCV — Estado y continuidad del desarrollo
 
+## [DEC-WEB-IDENTITY-003](work-packages/EXEC-002/DEC-WEB-IDENTITY-003/README.md) · 2026-12-14
+
+Recibida la aprobación visual de Home y de los cinco ajustes en 65779dba. Se consolida la identidad del Footer en Home Experience, Master Brief, arquitectura, contenido y Explora antes de implementar en web/home-visual-001. A8, A9, A10 y A13 siguen abiertos. Sin cierre de PT4.3. Candidato 776a1d12 verificado en web/home-visual-001. Validación local favorable. Aceptación humana pendiente.
+
 ## [DEC-WEB-HOME-REF-002](work-packages/EXEC-002/DEC-WEB-HOME-REF-002/README.md) · 2026-12-14
 
 Dirección autorizó VIS-01 a VIS-05. Fuentes consolidadas en 7fb67294 antes de ejecutar sobre 5114ab4e. QA local focalizada completada. Candidato 65779dba en web/home-visual-001 pendiente de revisión. PT4.3 y A8, A9, A10 y A13 siguen abiertos. Persiste HTTP 403 del visor TRACK desde este entorno. Contrastar la revisión publicada, el histórico y la descarga en una red con acceso a Pages.
@@ -411,7 +415,3 @@ Dirección autoriza la incorporación a la Home visual vigente. [Revisión funci
 Dirección TGCV aprueba el [circuito administrativo Q1/Q2](work-packages/EXEC-002/DEC-WEB-PT3.4-CUST-001.md) hasta el retorno operativo por el proyecto ChatGPT. Dirección centraliza coordinación, autorización e incidencias. Codex presta apoyo documental y seguimiento. GitHub conserva el registro canónico. TGCV-Evidence requiere autorización específica previa para cualquier depósito privado.
 
 Las autoridades científicas y emisoras siguen sin acreditar. Se mantienen los siete STOP de la [admisión anterior](work-packages/EXEC-002/DEC-WEB-PT3.4-Q1Q2-001.md), siete consultas preparadas y ninguna cursada, cuatro FAIL materiales y tres bloqueos de formato. PT3.4 pendiente de aceptación y F3 abierta. Q3, C4 y segunda fase sin autorización.
-
-## DEC-WEB-IDENTITY-003 · 2026-12-14
-
-Recibida la aprobación visual de Home y de los cinco ajustes en 65779dba. Se consolida la identidad del Footer en Home Experience, Master Brief, arquitectura, contenido y Explora antes de implementar en web/home-visual-001. A8, A9, A10 y A13 siguen abiertos. Sin cierre de PT4.3.
