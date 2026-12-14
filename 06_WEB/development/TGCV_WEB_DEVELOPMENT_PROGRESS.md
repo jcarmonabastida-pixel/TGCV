@@ -335,3 +335,7 @@ Dirección acepta el preflight y [autoriza resolver bloqueos y preparar la integ
 ### PT4.3-QA-001-REV-001 · Preparación de Home · 2026-12-14 UTC
 
 [Resolución técnica, procedimiento y propuesta agrupada](work-packages/EXEC-002/PT4.3-QA-001-REV-001-RETORNO.md). F1 coincide con la base del candidato, sin conflicto actual de montaje. Activo de Hero pendiente en su línea. Interfaz de despacho coincidente y filtros internos contrastados. Expediente original íntegro preparado para revisión privada. La recepción requiere verificación separada. Pendientes acreditaciones administrativas y decisión posterior. Sin ejecución ni integración.
+
+### PT4.3-QA-001-REV-001 · Recepción técnica · 2026-12-14 UTC
+
+[Expediente recuperado y acreditación parcial de Dirección](work-packages/EXEC-002/PT4.3-QA-001-REV-001-RETORNO.md). Original íntegro comprobado por revisión exacta. La confirmación administrativa del intercambio se limita a este depósito. Pendientes revisión independiente y controles residuales de la ficha. Continúa STOP sin consumir el intento.
