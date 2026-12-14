@@ -1,12 +1,16 @@
 # TGCV — Home Experience Specification
 
 **Identifier:** TGCV-WEB-HOME-001  
-**Version:** 3.67<br>
+**Version:** 3.68<br>
 **Date:** 2026-12-14<br>
 **Status:** STRATEGIC EXPERIENCE SPECIFICATION — WORKING DRAFT  
 **Parent:** `06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md`, §29 (v8.9); `06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md`, §20 (v9.8)<br>
 **Supersedes:** v1.9 as the active Home experience specification. The historical v1.9 snapshot is retained in `06_WEB/archive/2026-12-02_pre-five-menu-architecture/`.  
 **Branch:** `strategy/tgcv-web-master`
+
+## DEC-WEB-TYPOGRAPHY-001
+
+Conservar el espacio lateral del río. En apilado, liberar el ancho de la descripción y del texto destacado de El potencial de los sistemas. Mantener el ancho común de introducciones, práctica y Playground. Los topes históricos de columna no se trasladan a estos bloques. [P1–P5](development/TGCV_WEB_TECHNICAL_BASELINE.md#dec-web-typography-001).
 
 ## DEC-WEB-RESPONSIVE-001 · 2026-12-14
 

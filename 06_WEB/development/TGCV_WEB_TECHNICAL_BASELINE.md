@@ -1,5 +1,15 @@
 # TGCV — Línea base técnica y visual
 
+## DEC-WEB-TYPOGRAPHY-001
+
+Fuente canónica de composición · revisión 1 · 2026-12-14. Rige Home, Explora, Investiga, Aprende, Experimenta, Conecta, futuras experiencias y Starlight.
+
+1. **Adaptación.** Rigen los cortes, retículas y alineaciones de RESPONSIVE-001 descritos a continuación. Mantener el texto lateral a la izquierda y centrar solo las presentaciones apiladas. Con ampliación, adaptar la fila al espacio efectivo antes de que colisionen sus elementos.
+2. **Composición natural.** Sin justificación, guionado automático ni cortes arbitrarios. Heredar `hyphens: none`, conservar guiones editoriales y el idioma. Usar `balance` en títulos breves y `pretty` en prosa cuando resulte útil. Admitir salto de emergencia solo si un término indivisible, URL o identificador excede por sí solo el espacio, especialmente con ampliación. Las fórmulas, código y tablas pueden requerir desplazamiento local.
+3. **Ancho útil.** Un solo margen de composición por lado. Medir el interior tras descontar rellenos y separaciones. Títulos, introducciones y experiencias acceden al ancho de su grupo. Conservar reservas de imagen lateral y límites de diagramas. Al apilar, levantar topes heredados del diseño lateral.
+4. **Lectura.** Limitar selectivamente la medida de prosa larga. Preservar jerarquía, contraste, blancos, cuerpo y espaciado. Starlight mantiene columna de lectura, navegación, índice y tratamiento técnico propio. Comprobar ES/EN, zoom, ampliación de texto y foco.
+5. **Preservación.** No editar copia, recursos, destinos, Brand ni comportamiento para ajustar líneas. Conservar VIS-01 a VIS-05. Las variantes aprobadas se documentan en la experiencia de cada página. Las instrucciones históricas de ancho, guionado o alineación incompatibles quedan sustituidas por estas reglas. Las decisiones de identidad y de retículas permanecen vigentes.
+
 ## DEC-WEB-RESPONSIVE-001 · 2026-12-14
 
 ### Sistema de diseño compartido

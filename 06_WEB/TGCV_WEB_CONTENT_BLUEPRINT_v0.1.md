@@ -1,11 +1,15 @@
 # TGCV — Web Content Blueprint v0.1
 
 **Identifier:** TGCV-WEB-CONTENT-001  
-**Version:** 9.8
+**Version:** 9.9
 **Date:** 2026-12-14  
 **Status:** STRATEGIC CONTENT PLAN — WORKING DOCUMENT  
 **Branch:** strategy/tgcv-web-master  
 **Parent documents:** Web Master Brief v5.29; Information Architecture v8.9. Previous page Experience/Copy specifications are preserved as frozen snapshots under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Evidence notes and the Learning Publishing Contract remain reusable supporting assets.
+
+## DEC-WEB-TYPOGRAPHY-001
+
+Las introducciones y grupos se componen en su contenedor sin cortes editoriales manuales. Las experiencias tienen ancho propio independiente de la columna de lectura. [P1–P5](development/TGCV_WEB_TECHNICAL_BASELINE.md#dec-web-typography-001).
 
 ## Home vigente · v9.8 · DEC-WEB-HOME-REF-001 · 2026-12-14
 

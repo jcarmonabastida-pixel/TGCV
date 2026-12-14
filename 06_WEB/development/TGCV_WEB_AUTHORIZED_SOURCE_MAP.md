@@ -1,5 +1,9 @@
 # TGCV — Mapa de fuentes autorizadas
 
+## DEC-WEB-TYPOGRAPHY-001
+
+Para composición gobierna la línea base técnica. Las especificaciones de experiencia concretan las variantes. Copy conserva autoridad sobre los textos y 64f932df fija la referencia visual previa. [P1–P5](TGCV_WEB_TECHNICAL_BASELINE.md#dec-web-typography-001).
+
 ## 1. Para qué sirve
 
 Antes de escribir código, contenido o una ficha científica hay que distinguir **qué fuente gobierna el significado**, **qué fuente describe el producto** y **qué activo demuestra que algo existe o funciona**. GitHub es la fuente versionada de autoridad, pero no todos los archivos tienen el mismo alcance ni todos los datos experimentales están almacenados en Git.

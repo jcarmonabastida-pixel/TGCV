@@ -1,5 +1,9 @@
 # TGCV — Criterios de aceptación de la web
 
+## DEC-WEB-TYPOGRAPHY-001
+
+Comparar las 36 vistas de RESPONSIVE-001 antes y después. Registrar ancho efectivo de introducciones, grupos y Playground, cortes 641/640, alineación, fuentes, estilos de ruptura, texto, recursos, enlaces y desbordamiento de página y componentes. Revisar ampliación al 200 %, reflujo, teclado y Playground. A8, A9, A10 y A13 siguen abiertos. [P1–P5](TGCV_WEB_TECHNICAL_BASELINE.md#dec-web-typography-001).
+
 ## DEC-WEB-RESPONSIVE-001 · 2026-12-14
 
 Comparar Home y Explora ES/EN antes y después en 1440×900, 1280×800, 1024×768, 768×1024, 641×900, 640×900, 390×844, 360×800 y 320×568. Verificar filas de la línea base, centrado selectivo, recursos, textos, destinos, foco, teclado, reflujo, Brand y regresión del Playground. En escritorio aislar el cambio 3+2 y la identidad del pie. A8, A9, A10 y A13 siguen abiertos.

@@ -1,12 +1,16 @@
 # TGCV — Web Information Architecture
 **Identifier:** TGCV-WEB-IA-001  
-**Version:** 8.9<br>
+**Version:** 8.10<br>
 **Date:** 2026-12-14  
 **Status:** STRATEGIC DESIGN — WORKING DOCUMENT  
-**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v5.29<br>
+**Parent reference:** `06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md` v5.32<br>
 **Branch:** `strategy/tgcv-web-master`  
 **Purpose:** Convert the approved working orientation of the TGCV Web Master Brief into a coherent information architecture, navigation model, page system and staged publication plan.  
 **Authority:** This is a web-design artifact. It does not modify TGCV scientific governance, canonical definitions, evidence status or execution authorization.
+
+## DEC-WEB-TYPOGRAPHY-001
+
+Se mantienen rutas, orden e identidad. El ancho de navegación y lectura documental se adapta sin imponer la retícula de presentación. [P1–P5](development/TGCV_WEB_TECHNICAL_BASELINE.md#dec-web-typography-001).
 
 ## Home vigente · v8.9 · DEC-WEB-HOME-REF-001 · 2026-12-14
 

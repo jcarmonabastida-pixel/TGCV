@@ -1,5 +1,9 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## DEC-WEB-TYPOGRAPHY-001
+
+2026-12-14 · Dirección establece cinco principios permanentes para la web a partir de web/responsive-001 en 64f932df. Se conserva RESPONSIVE-001 y la identidad L1. Se limita la implementación a Home y Explora ES/EN. Sin publicación, cambios científicos ni cierre humano. [P1–P5](TGCV_WEB_TECHNICAL_BASELINE.md#dec-web-typography-001).
+
 ## DEC-WEB-RESPONSIVE-001 · 2026-12-14
 
 Se recuperan los cortes de Home y se extiende DEC-WEB-IDENTITY-003 desde 776a1d12 a Explora v2.9. La [línea base](TGCV_WEB_TECHNICAL_BASELINE.md) sustituye las cinco columnas y prevalece en adaptación. Sin cierre de PT4.3.

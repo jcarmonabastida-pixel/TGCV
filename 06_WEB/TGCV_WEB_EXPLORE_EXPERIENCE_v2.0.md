@@ -1,7 +1,11 @@
 # TGCV — Explore Experience
 **Identifier:** TGCV-WEB-EXPLORE-001  
-**Version:** 2.2 · 2026-12-14  
+**Version:** 2.3 · 2026-12-14  
 **Status:** Dirección-approved editorial and visual direction for PT1.2; implementation and publication not accepted.
+
+## DEC-WEB-TYPOGRAPHY-001
+
+The accepted v2.9 design takes precedence over the historical mockup. Reserve the landscape area in the split hero. Release the short lead measure when stacked. Keep diagram geometry independent of prose width and adapt narrow labels to available space. [P1–P5](development/TGCV_WEB_TECHNICAL_BASELINE.md#dec-web-typography-001).
 
 ## DEC-WEB-RESPONSIVE-001 · 2026-12-14
 

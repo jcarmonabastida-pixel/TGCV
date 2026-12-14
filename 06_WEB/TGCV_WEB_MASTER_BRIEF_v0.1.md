@@ -1,11 +1,15 @@
 # TGCV — Web Master Brief
 **Identificador:** TGCV-WEB-MASTER-001  
-**Versión:** 5.31<br>
+**Versión:** 5.32<br>
 **Fecha:** 2026-12-14<br>
 **Estado:** STRATEGIC WEB MASTER — WORKING DOCUMENT  
 **Rama:** `strategy/tgcv-web-master`  
 **Base de referencia:** GitHub `main`, estado consultado el 23-11-2026  
 **Propósito:** documento maestro de orientación conceptual, científica, tecnológica y de ecosistema para diseñar la futura web de TGCV y su entorno de investigación y aplicación.
+
+## DEC-WEB-TYPOGRAPHY-001
+
+Dirección establece la composición tipográfica y el ancho útil como requisitos transversales. Home y Explora de 64f932df son las referencias de partida. Aplicar la línea base compartida. [P1–P5](development/TGCV_WEB_TECHNICAL_BASELINE.md#dec-web-typography-001).
 
 ## DEC-WEB-RESPONSIVE-001 · 2026-12-14
 
