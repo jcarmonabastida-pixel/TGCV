@@ -30,3 +30,18 @@ Se conserva la [matriz completa de controles](PT4.3-QA-001-PREFLIGHT-RETORNO.md)
 ## Visualización
 
 Las capturas del expediente COR de 1280 y 360 píxeles en ambos idiomas corresponden al candidato conservado. Se cotejaron con el objeto de transferencia anterior. Para revisar el candidato construido en Cloud, servir localmente web/dist del checkout verificado, con enlace exclusivo a 127.0.0.1. Abrir / y /en/ y seguir Cuatro conceptos → Nuevas posibilidades → Áreas de oportunidad. Conmutar idioma tras comparar perfiles. Conservar Hero independiente. Tras QA favorable, promover el objeto exacto en rama aislada si F1 sigue igual o identificar y validar las diferencias del compuesto, sin esperar al cierre de las reservas humanas.
+
+## Protección efectiva acreditada · 14 de diciembre de 2026 UTC
+
+Dirección acredita la creación por el propietario del [ruleset 29440002](https://github.com/jcarmonabastida-pixel/TGCV/rules/29440002), activo y limitado a las dos referencias de evaluación, sin actores exentos. Resuelto el impedimento de protección del corte anterior. La denegación de escritura al conector se conserva como antecedente. No se repitió la creación.
+
+Comprobación independiente antes de publicar mediante GET /repos/jcarmonabastida-pixel/TGCV/rules/branches/{branch}. Ambas consultas devolvieron exclusivamente las tres reglas del repositorio con ID 29440002.
+
+| Referencia | Actualización | Borrado | Force push | Creación |
+|---|---|---|---|---|
+| web/pt4-3-cor-001 | update | deletion | non_fast_forward | sin restricción de creación |
+| qa/pt4-3-preflight-001 | update | deletion | non_fast_forward | sin restricción de creación |
+
+Las dos ramas todavía no existían al consultar. La protección previa queda acreditada. Tras publicar habrá que verificar ambas puntas y la marca de protección sobre los objetos creados. La autorización agrupada sigue vigente. La intervención del propietario para la protección ha terminado.
+
+Continúan pendientes únicamente las condiciones administrativas no visibles, incluidos política de Actions y retención, automatismos externos, operación efectiva, coste adicional cero y configuración del destino de custodia. La API devolvió 403 en las consultas de Actions de TGCV y del destino, hooks y consumo. La interfaz de Cloud requiere autenticación. No se infieren resultados de los 403. Sin publicación técnica, reserva ni despacho en este corte. PT1.2 avanza por separado y su última actualización documental se conserva.

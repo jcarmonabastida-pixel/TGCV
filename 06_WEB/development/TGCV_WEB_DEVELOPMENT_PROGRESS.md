@@ -347,3 +347,7 @@ Dirección acepta el preflight y [autoriza resolver bloqueos y preparar la integ
 ### DEC-WEB-PT4.3-INTEG-001 · Control de publicación · 2026-12-14 UTC
 
 [Identidades, dictamen y actuaciones](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md). Preparación local concluida. La escritura de protección específica fue denegada a la integración. Intervención del propietario agrupada. Se detiene la publicación técnica y sus dependencias. Sin reserva ni consumo de intento. Ficha humana disponible.
+
+### DEC-WEB-PT4.3-INTEG-001 · Protección acreditada · 2026-12-14 UTC
+
+Dirección acredita el ruleset 29440002. [Comprobación efectiva en los dos nombres antes de publicar](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md#protección-efectiva-acreditada--14-de-diciembre-de-2026-utc). Protección resuelta. Siguen pendientes los controles administrativos residuales. Sin reserva ni ejecución. Se mantiene la autorización agrupada.

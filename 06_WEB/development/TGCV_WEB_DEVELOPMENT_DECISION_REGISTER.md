@@ -325,3 +325,7 @@ Dirección acepta el preflight y [autoriza resolver bloqueos y preparar la integ
 ### DEC-WEB-PT4.3-INTEG-001 · 2026-12-14 UTC
 
 [Dirección recibe favorablemente el diseño del coordinador y autoriza ejecución condicionada](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001.md). Protección específica, publicación delimitada, un único intento integral, custodia permanente y promoción aislada tras QA completa favorable. Reservas humanas abiertas. Sin aceptación final ni despliegue.
+
+### DEC-WEB-PT4.3-INTEG-001 · Protección acreditada · 2026-12-14 UTC
+
+Dirección acredita el ruleset 29440002. [Comprobación efectiva en los dos nombres antes de publicar](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md#protección-efectiva-acreditada--14-de-diciembre-de-2026-utc). Protección resuelta. Siguen pendientes los controles administrativos residuales. Sin reserva ni ejecución. Se mantiene la autorización agrupada.
