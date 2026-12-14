@@ -301,15 +301,24 @@ body:has(.home-hero-section) .footer__description {
 .discover {
   container: home-group / inline-size;
 }
-@container home-group (min-width: 75rem) {
+/* Five 203.6px cards and four 12px gaps at the default root size.
+   Restore the wide spacing progressively from 1080 to 1200px. */
+@container home-group (min-width: 66.625rem) {
   .opportunities .opportunities__grid,
   .discover .discover__grid {
+    --grid-gap: clamp(12px, 5cqi - 42px, 18px);
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   :is(.opportunities__grid, .discover__grid).editorial-grid--five > :nth-child(n) {
     grid-column: auto;
+    padding-inline: clamp(12px, (100cqi - 720px) / 30, 16px);
   }
   .discover__item:nth-child(4) {
     border-left: 1px solid #bdceca;
+  }
+}
+@container home-group (66.625rem <= width < 75rem) {
+  .discover__link {
+    text-wrap: balance;
   }
 }
