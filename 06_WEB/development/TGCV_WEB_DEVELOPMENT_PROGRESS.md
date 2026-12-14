@@ -355,3 +355,7 @@ Dirección acredita el ruleset 29440002. [Comprobación efectiva en los dos nomb
 ## DEC-WEB-PT3.4-Q1Q2-001 · 2026-12-14
 
 Dirección [autoriza siete consultas de procedencia](work-packages/EXEC-002/DEC-WEB-PT3.4-Q1Q2-001.md) de alcance exclusivamente documental interno. S063–S065 y S040–S043 requieren admisión individual previa. Sin verificación material, Q3, C4 ni segunda fase. PT3.4 pendiente de aceptación y F3 abierta.
+
+### [PT3.4-Q1Q2-001 · admisión](work-packages/EXEC-002/DEC-WEB-PT3.4-Q1Q2-001.md)
+
+La admisión documental del 14 de diciembre de 2026 concluye con siete STOP individuales. Cero envíos, justificantes, respuestas recibidas o respuestas en espera. La autorización identifica alcance e ID, pero los custodios propuestos carecen de destinatario competente y canal acreditados para estas consultas. Dirección debe concretar la designación y el circuito de custodia antes de reexaminar cada envío. PT3.4 sigue pendiente de aceptación, F3 abierta y segunda fase sin autorización.

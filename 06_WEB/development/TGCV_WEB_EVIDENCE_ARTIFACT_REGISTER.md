@@ -115,3 +115,7 @@ Dirección aprueba el dictamen independiente RC01–RC06 de la primera fase docu
 **RC05.** Q1, Q2 e I5 suman 3 × 1 h. Q3, C4, Q6, E7, E8, E9 y Q10 suman 7 × 0,5 h. Total reconciliado de **6,5 horas humanas estimadas** frente a 6 h en el resumen original. Cada grupo se cuenta una vez. La conciliación conserva el candidato y no imputa horas reales ni cambia la línea base.
 
 [DEC-WEB-PT3.4-CORR-RC-001](work-packages/EXEC-002/DEC-WEB-PT3.4-CORR-RC-001.md) · [Matriz de 16 actuaciones pendientes](work-packages/EXEC-002/PT3.4-CORR-RC-001/matriz.csv). Sin solicitudes cursadas ni cambios de custodia.
+
+### [PT3.4-Q1Q2-001 · admisión](work-packages/EXEC-002/DEC-WEB-PT3.4-Q1Q2-001.md)
+
+La admisión documental del 14 de diciembre de 2026 concluye con siete STOP individuales. Cero envíos, justificantes, respuestas recibidas o respuestas en espera. La autorización identifica alcance e ID, pero los custodios propuestos carecen de destinatario competente y canal acreditados para estas consultas. Dirección debe concretar la designación y el circuito de custodia antes de reexaminar cada envío. PT3.4 sigue pendiente de aceptación, F3 abierta y segunda fase sin autorización.
