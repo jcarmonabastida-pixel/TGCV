@@ -61,3 +61,31 @@ El propietario confirma Actions habilitado en TGCV, ausencia de automatismos ext
 ## Ejecución única · 14 de diciembre de 2026 UTC
 
 Reserva [e7145c76](https://github.com/jcarmonabastida-pixel/TGCV/commit/e7145c76ea4aa3f1e45b17ab43eb84081a1aca15). Petición única a las 09:04:01 UTC, respuesta HTTP 204. [Run 49250268445](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/49250268445), creado a las 09:04:02 UTC, workflow_dispatch 445678261, intento 1, job 151518289905. Referencia y SHA de coordinación conformes. Runner asignado. El intento queda consumido con independencia del resultado.
+
+## Resultado hospedado · 14 de diciembre de 2026 UTC
+
+**Favorable en el alcance automatizado.** [Job 151518289905](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/49250268445/job/151518289905) de 09:04:07 a 09:15:23 UTC, 11 min 16 s. Un solo intento, un job, todos los pasos con éxito. Se verificaron por API y log de job las identidades de coordinador y sujeto, árbol y padres, sonda AppArmor con Seccomp y espacio PID, y retirada del perfil. Identidad de entrada y salida coincidentes. Se conserva el dictamen independiente de las reservas humanas.
+
+| Criterio | Resultado observado |
+|---|---|
+| A1 y A2 | PASS técnico. Apertura y retorno, permisos, veto y rechazo estructural. |
+| A3 y A4 | PASS técnico. Perfiles, mecanismos, comparación y P1-L ES/EN. No sustituye aprobación editorial y científica humana. |
+| A5 | PASS. Nueve perfiles, seis contrastes y 45 magnitudes contra referencia bloqueada. |
+| A6 y A7 | PASS técnico. Diez condiciones por motor e idioma, 60 recuperaciones. H3, abstención y contingencia. |
+| A8 | Parcial. Teclado, accesibilidad automatizada y estados de fallo superados. Pendientes lector real y revisión WCAG humana. |
+| A9 | Parcial. 24 combinaciones adicionales y 108 capturas validadas por el coordinador. Pendientes dispositivos y zoom real. |
+| A10 | Comprensión pendiente de evaluación humana. |
+| A11 | PASS en laboratorio. Cuatro series, 80 cargas y 120 interacciones. No representa INP de campo. |
+| A12 | PASS en el candidato. 14 unitarias y contratos. Inventario 531 E2E y 90 de accesibilidad con 72 específicos incluidos. 567 aprobados y exactamente 54 exclusiones nominativas previstas por dispositivo, sin reintentos. |
+| A13 | Pendiente de participantes. Usar la ficha bilingüe sin simular resultados. |
+
+Valores p75 por serie. El incremento se calcula frente al control de F1 original.
+
+| Ancho e idioma | LCP control → candidato (ms) | Δ LCP (ms) | CLS candidato | Δ CLS | Δ bytes | Interacción aproximada (ms) |
+|---|---|---:|---:|---:|---:|---:|
+| 360 ES | 444 → 452 | 8 | 0,001126 | 0 | 9972 | 17,4 |
+| 360 EN | 444 → 464 | 20 | 0,000877 | 0 | 9957 | 17,6 |
+| 1280 ES | 448 → 468 | 20 | 0,001452 | 0 | 9972 | 18,7 |
+| 1280 EN | 864 → 876 | 12 | 0,001579 | 0 | 9957 | 18,2 |
+
+[Artefacto 16733752089](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/49250268445/artifacts/16733752089), pt43-49250268445-1, 73 100 956 bytes, expiración 21 de diciembre de 2026 a las 09:15:16 UTC. SHA-256 comunicado por GitHub y cotejado con el log 9bd1bde582820c2ea4399b8e9e31eece4a4e90807f0c49cb2f82b9cca000aadb. SHA-256 interior registrado 5c26962f978322714c22871f569fa1fe5e6a54df1107054308b5890ee0316b31. La custodia permanente se acredita por separado mediante recuperación por commit.

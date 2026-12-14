@@ -367,3 +367,7 @@ La admisión documental del 14 de diciembre de 2026 concluye con siete STOP indi
 ### PT4.3 · Inicio de QA hospedada · 2026-12-14 UTC
 
 [Run 49250268445](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/49250268445) admitido tras reserva e7145c76. Intento 1/1 consumido. Sin reintentos.
+
+### PT4.3 · QA hospedada favorable · 2026-12-14 UTC
+
+[Resultados y matriz de aceptación](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md). Un job, 11 min 16 s, 567 aprobados y 54 exclusiones previstas. A11 favorable. Sigue abierta la validación humana. Intento consumido.
