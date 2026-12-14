@@ -339,3 +339,7 @@ Dirección acepta el preflight y [autoriza resolver bloqueos y preparar la integ
 ### PT4.3-QA-001-REV-001 · Recepción técnica · 2026-12-14 UTC
 
 [Expediente recuperado y acreditación parcial de Dirección](work-packages/EXEC-002/PT4.3-QA-001-REV-001-RETORNO.md). Original íntegro comprobado por revisión exacta. La confirmación administrativa del intercambio se limita a este depósito. Pendientes revisión independiente y controles residuales de la ficha. Continúa STOP sin consumir el intento.
+
+### DEC-WEB-PT4.3-INTEG-001 · 2026-12-14 UTC
+
+[Dirección recibe favorablemente el diseño del coordinador y autoriza ejecución condicionada](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001.md). Protección específica, publicación delimitada, un único intento integral, custodia permanente y promoción aislada tras QA completa favorable. Reservas humanas abiertas. Sin aceptación final ni despliegue.

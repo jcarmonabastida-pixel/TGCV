@@ -321,3 +321,7 @@ Dirección mantiene el STOP de PT4.3-QA-001 y autoriza la [preparación B1 y B2]
 ### PT4.3-QA-001-REV-001 · 2026-12-14 UTC
 
 Dirección acepta el preflight y [autoriza resolver bloqueos y preparar la integración de Home](work-packages/EXEC-002/PT4.3-QA-001-REV-001.md). Sin reapertura funcional. Publicación técnica, despacho e integración siguen suspendidos. PT4.3 abierto con una ejecución disponible y reservas humanas vigentes.
+
+### DEC-WEB-PT4.3-INTEG-001 · 2026-12-14 UTC
+
+[Dirección recibe favorablemente el diseño del coordinador y autoriza ejecución condicionada](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001.md). Protección específica, publicación delimitada, un único intento integral, custodia permanente y promoción aislada tras QA completa favorable. Reservas humanas abiertas. Sin aceptación final ni despliegue.
