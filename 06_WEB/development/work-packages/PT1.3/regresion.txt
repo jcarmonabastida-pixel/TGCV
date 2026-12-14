@@ -1,0 +1,12 @@
+en-1440-4334.png 0
+en-390-4334.png 0
+en-768-4334.png 0
+en-explore-1440-4334.png 94
+en-explore-390-4334.png 94
+en-explore-768-4334.png 94
+explora-1440-4334.png 78
+explora-390-4334.png 78
+explora-768-4334.png 78
+home-1440-4334.png 0
+home-390-4334.png 0
+home-768-4334.png 0
