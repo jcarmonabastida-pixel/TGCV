@@ -38,19 +38,19 @@ TGCV explora cómo identificar esas posibilidades, hacerlas realizables y aprove
 
 Comprender el potencial de los sistemas, ampliar sus posibilidades de transformación y orientarlas hacia la construcción de valor requiere integrar diferentes perspectivas y capacidades.
 
-**Pensamiento sistémico**
+**Pensamiento sistémico** · Perspectiva
 
 Una perspectiva para comprender los sistemas, sus relaciones y el contexto en el que funcionan.
 
-**Ingeniería de sistemas**
+**Ingeniería de sistemas** · Disciplina
 
 La disciplina que permite diseñar, desarrollar, integrar y transformar sistemas.
 
-**Inteligencia transformacional**
+**Inteligencia transformacional** · Capacidad integradora
 
 Una capacidad integradora en desarrollo para comprender e identificar cómo cambian las posibilidades de transformación de un sistema y evaluar qué nuevas opciones pueden abrirse.
 
-**Construcción de valor**
+**Construcción de valor** · Marco aplicado
 
 Un marco práctico para explorar oportunidades, comparar alternativas y orientar decisiones y acciones hacia la construcción de valor.
 
@@ -84,6 +84,8 @@ Nuevas capacidades mediante la evolución, integración y conexión de tecnolog�
 
 Nuevas opciones estratégicas al evaluar qué cambios pueden hacerse posibles y qué recursos requieren.
 
+Estos ámbitos son orientativos y no excluyentes. Las oportunidades de transformación pueden conectar varios de ellos.
+
 ## 2.6 Descubre TGCV
 
 Hay diferentes maneras de acercarte a TGCV, profundizar en sus ideas, experimentar con sus propuestas y contribuir a su desarrollo.
@@ -92,21 +94,31 @@ Hay diferentes maneras de acercarte a TGCV, profundizar en sus ideas, experiment
 
 Comprende la propuesta de TGCV y las ideas que la sustentan.
 
+**Descubrir la propuesta**
+
 **Investiga**
 
 Consulta las preguntas abiertas, los métodos y la evidencia disponible.
+
+**Conocer la investigación**
 
 **Aprende**
 
 Profundiza en los fundamentos y accede a cursos, guías y lecturas.
 
+**Explorar los contenidos**
+
 **Experimenta**
 
 Explora demostradores, laboratorios y posibles aplicaciones.
 
+**Ver experiencias**
+
 **Conecta**
 
 Descubre cómo participar y contribuir al programa.
+
+**Conocer cómo participar**
 
 ## 2.7 Footer
 
@@ -144,19 +156,19 @@ TGCV explores how to identify these possibilities, make them achievable and harn
 
 Understanding the potential of systems, expanding their transformation possibilities and directing them towards value construction requires integrating different perspectives and capabilities.
 
-**Systems Thinking**
+**Systems Thinking** · Perspective
 
 A perspective for understanding systems, their relationships and the context in which they operate.
 
-**Systems Engineering**
+**Systems Engineering** · Discipline
 
 The discipline of designing, developing, integrating and transforming systems.
 
-**Transformational Intelligence**
+**Transformational Intelligence** · Integrative capability
 
 A developing integrative capability for understanding and identifying how a system's transformation possibilities change, and assessing what new options may emerge.
 
-**Value Construction**
+**Value Construction** · Applied framework
 
 A practical framework for exploring opportunities, comparing alternatives and guiding decisions and actions towards value construction.
 
@@ -190,6 +202,8 @@ New capabilities through the evolution, integration and connection of technologi
 
 New strategic options that emerge when assessing which changes could be made possible and what resources they would require.
 
+These areas are indicative and non-exclusive. Transformation opportunities may connect several of them.
+
 ## 3.6 Discover TGCV
 
 There are different ways to engage with TGCV, explore its ideas in greater depth, experiment with its proposals and contribute to its development.
@@ -198,21 +212,31 @@ There are different ways to engage with TGCV, explore its ideas in greater depth
 
 Understand TGCV's proposition and the ideas behind it.
 
+**Discover the proposition**
+
 **Investigate**
 
-Explore the open questions, methods and available evidence.
+Examine open questions, methods and available evidence.
+
+**Explore the research**
 
 **Learn**
 
 Build on the foundations and access courses, guides and readings.
 
+**Explore the content**
+
 **Experiment**
 
 Explore demonstrators, labs and potential applications.
 
+**View experiences**
+
 **Connect**
 
 Find out how to take part in and contribute to the programme.
+
+**Find out how to participate**
 
 ## 3.7 Footer
 
@@ -233,6 +257,8 @@ A programme of applied research and innovation exploring how expanding the trans
 El [anexo bilingüe](content/Home-Playground-2.18.json) es parte de Home Copy. Cada clave se usa en el mismo contexto ES/EN. En la guía, pulsar una situación aplica el permiso y repetirla recupera pending y choose. En casos, profile precede a la primera selección. En libre, combinar prompt, absent, valid o unknown con none, reach, selection, execution, deployment o error, más limit y la abstención de cobertura. El esquema usa acceso, condición o barrera, pasos sin confirmar y signo solo con evidencia.
 
 Para los literales conservados rige la [base fija](https://github.com/jcarmonabastida-pixel/TGCV/tree/6f214b56bc3c4f9b5a8c2be81d53a0082d1269a0/web/src). En components/playground, Playground.astro aporta la explicación estática y view.ts las modalidades, controles, estados de verificación, message, names, parameters, stages, reasons, description, plot, table y límites. Sustituir los códigos por names, contrastes por nombre menos nombre, la notación del permiso por method, el nombre de la medida por effect y la referencia técnica por source. Retirar el titular interrogativo, aplicar/deshacer separado y las instrucciones de etapas pulsables. Conservar los intervalos y su alcance. Para identidad, alternativas, metadatos, navegación, enlaces y pie se mantienen lib/home-content.ts, lib/site-navigation.ts y components/layout de esa base donde no haya sustitución expresa.
+
+Control de correspondencia · 2026-12-14. Se explicitan las categorías, cierres y enlaces conservados por referencia. La descripción de Investigate corresponde a la Home visual de partida. No se altera el pie.
 
 ## 4. Editorial and publication notes — not visitor-facing copy
 
@@ -272,4 +298,4 @@ Preserve the bilingual working copy verbatim. For implementation, apply later ap
 
 ### CD1.5 — Current reference reconciliation (2026-12-06)
 
-Current authority references: Master Brief v5.25, Information Architecture v8.6, Content Blueprint v9.5, Home Experience v3.60 and Home Copy v2.17. Earlier version references in historical decisions retain their original meaning; this metadata reconciliation changes no visitor-facing copy, design decision or implementation. The branch in the header identifies the intended integration branch; this revision is prepared in `web/f0-documentation-consolidation` pending authorized CD1.6 integration.
+Historical references at CD1.5: Master Brief v5.25, Information Architecture v8.6, Content Blueprint v9.5, Home Experience v3.60 and Home Copy v2.17. Earlier version references in historical decisions retain their original meaning; this metadata reconciliation changes no visitor-facing copy, design decision or implementation. The branch in the header identifies the intended integration branch; this revision is prepared in `web/f0-documentation-consolidation` pending authorized CD1.6 integration.

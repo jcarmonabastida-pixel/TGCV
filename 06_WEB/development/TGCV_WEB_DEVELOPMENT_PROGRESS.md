@@ -1,5 +1,9 @@
 # TGCV — Estado y continuidad del desarrollo
 
+## [DEC-WEB-HOME-REF-001](work-packages/EXEC-002/DEC-WEB-HOME-REF-001/README.md) · 2026-12-14
+
+Dirección autorizó el refinamiento de Home. Tras consolidar la edición en a08078b6 se ejecutó sobre 6f214b56 y pasó a QA local. Candidato 5114ab4e disponible para revisión en web/home-visual-001. PT4.3 sigue pendiente de aceptación con A8, A9, A10 y A13 abiertos. El visor TRACK devuelve HTTP 403 desde este entorno. Contrastar la revisión, el histórico y la descarga en Pages cuando haya acceso.
+
 ## 1. Situación actual
 
 ### DEC-WEB-PT3.3-001 · 2026-12-13

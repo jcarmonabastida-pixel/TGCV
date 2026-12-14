@@ -1,5 +1,9 @@
 # TGCV — Registro de evidencias y artefactos
 
+## [DEC-WEB-HOME-REF-001](work-packages/EXEC-002/DEC-WEB-HOME-REF-001/README.md) · 2026-12-14
+
+Candidato 5114ab4e. Ocho capturas ES/EN, huellas, matriz de correspondencia y 150 comprobaciones locales de navegador superadas con 12 exclusiones previstas. La galería documenta la interfaz y no constituye una aceptación humana ni un experimento nuevo.
+
 ## 1. Función
 
 Este registro permite localizar y contrastar las evidencias que respaldan afirmaciones científicas, aceptación de software o capacidades de infraestructura. Ninguna de esas categorías sustituye a otra. Un PASS de un fixture no valida el producto ni una conclusión científica.

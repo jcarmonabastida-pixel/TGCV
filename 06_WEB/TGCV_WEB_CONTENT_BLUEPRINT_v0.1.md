@@ -13,7 +13,7 @@ Hero → El potencial de los sistemas / The potential of systems → Cuatro conc
 
 El titular abre directamente la propuesta, con río y dos CTA. La ilustración acompaña tres párrafos sobre el potencial. Las introducciones de conceptos y de participación enlazan las cuatro perspectivas y las cinco invitaciones equivalentes. El Playground distingue acceso, realización y valor antes de presentar los cinco ámbitos exploratorios. Introducción y cierre de ámbitos aprovechan el ancho de la cuadrícula. Se conservan identidad, rutas, navegación y pie.
 
-Para Home prevalecen [Home Copy 2.18](TGCV_WEB_HOME_COPY_v0.1.md) y Home Experience 3.64. Son históricas todas las menciones anteriores a la pregunta inicial, rótulos y textos sustituidos, omisión de introducciones, maqueta, códigos visibles, estados y anchos incompatibles. Las demás decisiones siguen vigentes.
+Para Home prevalecen [Home Copy 2.18](TGCV_WEB_HOME_COPY_v0.1.md) y Home Experience 3.64. Son históricas todas las menciones anteriores a la pregunta inicial, rótulos y textos sustituidos, omisión de introducciones, maqueta, códigos visibles, estados y anchos incompatibles. Las demás decisiones siguen vigentes. [Especificación previa y antecedentes](https://github.com/jcarmonabastida-pixel/TGCV/blob/1d3377fabc22a4d4666ce11d01b13d2e2e525ff0/06_WEB/TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md).
 
 Presentar, comprender, fundamentar, experimentar, aplicar y participar. El ejemplo sintético introduce preguntas de aplicación sin validar sectores.
 
@@ -92,28 +92,9 @@ They remain possible ecosystem capabilities, not first-release commitments.
 
 ### P01 — Home
 
-**Purpose:** deliver the Efecto Ajá, orient the visitor and route them into substantive content.
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
 
-**Core question:** “How does a change in a system alter what that system can do next?”
-
-**Required content blocks:**
-1. Headline and short supporting statement.
-2. One clear explanatory visual showing system conditions and a changed set of accessible transformations.
-3. The central insight in plain language.
-4. A short analytical sequence: system/state and conditions → candidate transformations → accessibility → realised transition → subsequent state/possibilities → trajectory → outcome; value is a separate contextual evaluation.
-5. A clear, accessible conceptual ecosystem map distinguishing TGCV, Systems Thinking, Systems Engineering, Transformational Intelligence, Value Construction/VALUE, Labs & Applications and proposed ValueLabOS; show labelled relationships, not a proven causal chain.
-6. Direct visitor routes to Explore, Research, Systems Engineering, Transformational Intelligence, Value Construction and Labs & Applications.
-7. A concise section introducing the five potential Business Translation areas, what TGCV may help make visible, and the value hypotheses that would need to be demonstrated.
-8. Two or three carefully selected candidate Application-Fit contexts only if they add explanatory value; do not confuse these specific candidates with the five broad opportunity families.
-9. Direct visitor routes to relevant sections and a planned Contact destination; activate its link when the page is implemented, without publishing a dead link or placeholder.
-
-**Draft headline for testing:** “Understanding and engineering how systems transform.”
-
-**Supporting copy direction:** “Researching how system conditions shape the transformations available, how those possibilities change, and what follows.”
-
-**Do not:** lead with value creation, AI automation, consulting services, a generic innovation promise, or a Playground that does not yet exist.
-
-**Source basis:** Home Experience v1.8 and Home Copy v1.6, aligned with the current Web Master Brief and Information Architecture. All final copy remains subject to external comprehension testing.
+Véase §20.2 para el contenido bilingüe y su relación con las páginas de destino.
 
 ### P02 — Explore
 
@@ -495,9 +476,9 @@ This section reconciles the Content Blueprint with the approved Home and ecosyst
 
 First-release navigation: **Explore, Research, Systems Engineering, Transformational Intelligence, Value Construction, Labs & Applications, About, Contact**. Systems Thinking is transversal (Home, Explore and Research), not a separate first-release page. Do not publish Community as a top-level destination. No empty or placeholder page is permitted.
 
-### 12.2 Home content contract
+### 12.2 Home content contract · antecedente histórico
 
-The Home sequence is opening question → discovery → second visitor question with a concise answer → tangible example → conceptual explanation → ecosystem → exploration. Use the approved opening question «¿Qué tendría que cambiar para que un sistema pudiera hacer algo que hoy no puede hacer?» and the second question «¿Qué nuevas opciones aparecen cuando un sistema puede hacer algo que antes no estaba a su alcance?». Its short answer must explain that newly accessible transformations create new options and possible paths that may open opportunities for value, without implying execution or guaranteed value. Retain the working headline «Comprende cómo cambian las posibilidades de un sistema» and the conceptual depth for Explore.
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
 
 The tangible example is migration of a software configuration between two different environments. It must be newly specified as an illustrative bounded scenario. It is not to be represented as an existing execution, a validated application, a feature of Juguete Colectivo or evidence from C10-S.
 
@@ -612,11 +593,11 @@ This is a public editorial decision only; it does not rename or modify scientifi
 - Aligns the content blueprint with the approved TGCV public identity and Spanish/English research-programme description.
 
 
-## 15. Home identity review and content contract (2026-11-24)
+## 15. Home identity review and content contract (2026-11-24) · antecedente histórico
 
 Use **TGCV — Transformaciones Generativas y Construcción de Valor** in the site-wide header/brand lockup; use **TGCV — Generative Transformations and Value Construction** in English. The full approved programme descriptor remains in the footer and relevant About/Research identity blocks. The opening visitor question remains the first substantive Home message; do not add a long institutional preamble.
 
-The required sequence is opening question → discovery → second question and concise answer → tangible software-configuration example → conceptual explanation → ecosystem → exploration. The second question must appear before the example in both languages.
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
 
 “Generative” refers to transformations that can change what systems can do or access. Do not imply that the programme concerns only generative AI or content generation, or that transformations must be autonomously initiated by the system.
 
@@ -997,7 +978,7 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ## 20. Superseding content architecture — five action-oriented destinations (2026-12-02)
 
-**Authority:** current visitor-facing page system is defined by Information Architecture v8.6, Section 29. This section aligns the content plan and supersedes earlier page inventories where they conflict.
+**Authority:** current visitor-facing page system is defined by Information Architecture v8.9, Section 29. This section aligns the content plan and supersedes earlier page inventories where they conflict.
 
 ### 20.1 Current page inventory
 
@@ -1017,20 +998,11 @@ Website design, navigation, publishing pipeline, accessibility, metadata and non
 
 ### 20.2 Home content brief
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.60; the active bilingual Home Copy is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md` — v2.17.
+[Home Copy 2.18](TGCV_WEB_HOME_COPY_v0.1.md) · [Home Experience 3.64](TGCV_WEB_HOME_EXPERIENCE_v0.1.md)
 
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
 
-The new Home is shorter and more executive than the former specification. Its narrative follows three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concept cards and the guided synthetic experiment preview), and **Explore possibilities** (five opportunity-area editorial blocks, five destination invitations and the footer). This is a narrative and visual-rhythm framework, not a mandatory linear funnel; direct access to all five destinations remains available. The page contains seven visually differentiated blocks: Hero (question, headline, supporting explanation and primary action; no separate tagline message); Why TGCV, with its section label followed directly by the three approved paragraphs and no added framing question; four concept cards; a visually prominent, guided synthetic experiment preview centred on its predefined intervention once ready, otherwise no simulated interaction; five independent opportunity-area editorial blocks with equal visual weight and no higher-level grouping or implied taxonomy; five brief destination invitations under the heading **Descubre TGCV / Discover TGCV** (distinct from the **Explora / Explore** navigation destination); and the global four-area footer: TGCV identity; **Descubre TGCV / Discover TGCV** with only the five primary destinations; Legal; and **Investigación abierta y software / Open Research & Software**. Contact is an action integrated within Conecta, not a separate footer destination. On desktop, use four columns with a wider identity area; stack them on mobile. The opportunity-area block uses a balanced 3 + 2 arrangement of equal-weight editorial blocks, each introduced by a fine, low-contrast horizontal rule; there are no individual card borders, background panels, icons, illustrations or CTAs. It remains visually lighter than the synthetic demonstrator and includes the brief clarification that its areas are indicative, non-exclusive and may overlap.
-
-The working tagline remains recorded in IA Section 29.3 for wider identity use, but is not displayed as an independent fourth message in the Hero. Existing methods and disciplines must not be caricatured as incapable of representing capabilities, dependencies or constraints. TGCV's contribution is framed as an explicit research focus on changes in accessible transformation spaces and their possible relationship to trajectories, outcomes and value—not as a proven solution.
-
-**Home four-concept copy hierarchy:** the section heading is followed directly by the four concept groupings. Do not include an introductory sentence or paragraph between them. The Spanish and English Home Copy v2.15 implement this reduction; all four concept names, descriptions, category labels and the existing Learn CTA remain unchanged.
-
-**Home four-concept visual treatment (desktop and mobile):** use four equal-weight editorial groupings on a very soft, lightly tinted neutral surface visibly distinct from the white/page background—not white card fills. Do not add visible borders, pronounced shadows or icons. Desktop uses a balanced four-column grid; mobile reflows the same groupings into one column, one per row, retaining the same surface treatment. Preserve left-aligned titles/descriptions and the descriptive category labels—Perspectiva / Perspective, Disciplina / Discipline, Capacidad integradora / Integrative capability and Marco aplicado / Applied framework. This is a design specification only; implementation is not implied.
-
-**Synthetic experiment preview:** use a subtly differentiated background surface as the principal container, without a pronounced outer border or shadow. On mobile, use the approved four-stage vertical sequence, one stage per row, with no horizontal scrolling. Show the initial and resulting accessibility states simultaneously in the mobile reading flow, using clearly labelled **Before** and **After** states stacked vertically. Keep the predefined intervention visible. Use internal surfaces only where they clarify the comparison; do not rely on animation, colour alone or a hidden toggle. Use only transformations and distinctions supported by the completed experiment. This is a responsive design decision only; it does not imply implementation or publication readiness.
-
-
+La propuesta abre el Hero. El potencial se explica con el texto ilustrado y las cuatro perspectivas se introducen antes de las definiciones. La guía compara situaciones, los nueve casos permiten examinar estimaciones y seis contrastes, y la exploración libre interpreta condiciones sin asignar efectos. Los tres bloques muestran la intervención, sus consecuencias y el proceso. El estado pendiente se distingue del cero y de un permiso sin verificar. La lista de etapas informa sin aceptar pulsaciones. Se preservan los límites del experimento sintético. El conjunto de ámbitos da contexto a las cinco invitaciones, sin afirmar resultados de aplicación.
 
 **Mobile opportunity areas:** use a single column with one editorial block per row. Introduce each block with a fine, low-contrast horizontal rule, including the first; use generous but controlled vertical spacing, left-aligned titles/descriptions and no individual card borders, background panels, icons, illustrations or buttons. Place the non-exclusivity clarification below the fifth block as a quieter, separate note. This is an approved responsive direction; implementation is not implied.
 
@@ -1102,7 +1074,7 @@ Frozen snapshots of the previous visitor-facing Experience and Copy documents ar
 
 ### 20.8 Home design and template handoff
 
-The Home desktop composition and design-to-implementation principles are specified in Home Experience v3.29, §6.2. The desktop baseline covers the seven Home blocks, with a restrained editorial visual language, soft borderless concept surfaces, a visually prominent but lightly framed synthetic demonstrator, fine-rule opportunity-area blocks, and a four-area footer. The fifth block's five opportunity-area blocks use the approved 3 + 2 arrangement and the visual criteria recorded in §20.2. The sixth block, **Descubre TGCV / Discover TGCV**, uses five equal-weight invitations in a balanced 3 + 2 arrangement, with the second row centred; it has an editorial, low-chrome treatment with emphasized names, concise descriptions and discreet text links, and no prominent bordered cards, icons, illustrations or button-like CTAs. On mobile, the five invitations use a single column separated by whitespace only, without rules or card-like containers. Their CTAs are discreet text links rather than buttons; this text-link-only treatment also applies on desktop, where the five invitations retain the balanced 3 + 2 layout. At neither breakpoint should the links be styled as buttons or button-like controls. The Hero, Why TGCV block, four concept groupings, synthetic experiment preview, opportunity-area blocks and destination invitations have approved mobile directions; the footer's responsive composition is specified separately.
+[Home Copy 2.18](TGCV_WEB_HOME_COPY_v0.1.md) · [Home Experience 3.64](TGCV_WEB_HOME_EXPERIENCE_v0.1.md)
 
 **Template allocation and continuity:**
 - The site is **one Astro project**, not two separate websites or independently maintained front ends.
@@ -1425,7 +1397,7 @@ Apply DEC-SP2-EDITORIAL-001: integrate only approved canonical chapters and reso
 
 ### CD1.5 — Current reference reconciliation (2026-12-06)
 
-Current authority references: Master Brief v5.25, Information Architecture v8.6, Content Blueprint v9.5, Home Experience v3.60 and Home Copy v2.17. Earlier version references in historical decisions retain their original meaning; this metadata reconciliation changes no visitor-facing copy, design decision or implementation. The branch in the header identifies the intended integration branch; this revision is prepared in `web/f0-documentation-consolidation` pending authorized CD1.6 integration.
+Historical references at CD1.5: Master Brief v5.25, Information Architecture v8.6, Content Blueprint v9.5, Home Experience v3.60 and Home Copy v2.17. Earlier version references in historical decisions retain their original meaning; this metadata reconciliation changes no visitor-facing copy, design decision or implementation. The branch in the header identifies the intended integration branch; this revision is prepared in `web/f0-documentation-consolidation` pending authorized CD1.6 integration.
 
 
 ## P02 — Implementation reconciliation · 2026-12-13
@@ -1449,7 +1421,7 @@ Dirección adopta Home v3 (`TGCV-Home-boceto-v3.html`) como referencia visual de
 - Footer legible, identidad y descripción con mayor anchura (aproximadamente 40 % en escritorio), adaptación responsive. Mantener monograma L1 y descriptor aprobados.
 - Accesibilidad, contraste, teclado, foco, equivalencia ES/EN y recursos optimizados; diagramas funcionales, no evidencia científica por sí mismos.
 
-Home: Hero #F7F7F4; ¿Por qué TGCV? #EEF4F3; Cuatro conceptos #FFFFFF; ¿Qué nuevas posibilidades pueden abrirse? #FBF5EE (arena suave); Ámbitos para descubrir oportunidades #FFFFFF; Descubre TGCV #EEF4F3; Footer #E9ECE9. Esta distribución es específica de Home; las demás páginas adaptan el lenguaje visual a su contenido.
+Home: Hero #F7F7F4; El potencial de los sistemas #EEF4F3; Cuatro conceptos #FFFFFF; De las posibilidades al valor. #FBF5EE (arena suave); De la exploración a la práctica #FFFFFF; Descubre TGCV #EEF4F3; Footer #E9ECE9. Esta distribución es específica de Home; las demás páginas adaptan el lenguaje visual a su contenido.
 
 **Invariancia editorial y funcional:** conservar literalmente textos, títulos, traducciones, imágenes aprobadas, orden de secciones, CTA y destinos, funcionalidades y arquitectura. Mantener texto y espacio previsto para Playground, sin anticipar integración experimental. El HTML es referencia visual, no sustituto de Astro ni de los recursos corporativos originales.
 

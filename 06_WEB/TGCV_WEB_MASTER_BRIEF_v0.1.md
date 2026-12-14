@@ -13,7 +13,7 @@ Hero → El potencial de los sistemas / The potential of systems → Cuatro conc
 
 El titular abre directamente la propuesta, con río y dos CTA. La ilustración acompaña tres párrafos sobre el potencial. Las introducciones de conceptos y de participación enlazan las cuatro perspectivas y las cinco invitaciones equivalentes. El Playground distingue acceso, realización y valor antes de presentar los cinco ámbitos exploratorios. Introducción y cierre de ámbitos aprovechan el ancho de la cuadrícula. Se conservan identidad, rutas, navegación y pie.
 
-Para Home prevalecen [Home Copy 2.18](TGCV_WEB_HOME_COPY_v0.1.md) y Home Experience 3.64. Son históricas todas las menciones anteriores a la pregunta inicial, rótulos y textos sustituidos, omisión de introducciones, maqueta, códigos visibles, estados y anchos incompatibles. Las demás decisiones siguen vigentes.
+Para Home prevalecen [Home Copy 2.18](TGCV_WEB_HOME_COPY_v0.1.md) y Home Experience 3.64. Son históricas todas las menciones anteriores a la pregunta inicial, rótulos y textos sustituidos, omisión de introducciones, maqueta, códigos visibles, estados y anchos incompatibles. Las demás decisiones siguen vigentes. [Especificación previa y antecedentes](https://github.com/jcarmonabastida-pixel/TGCV/blob/1d3377fabc22a4d4666ce11d01b13d2e2e525ff0/06_WEB/TGCV_WEB_MASTER_BRIEF_v0.1.md).
 
 La Home presenta la investigación aplicada y conduce desde la transformación posible a la valoración de sus consecuencias. La exploración libre es divulgativa y no amplía la evidencia.
 
@@ -607,7 +607,7 @@ El valor puede aparecer como capa posterior de evaluación y orientación, no co
 | **Community & Learning** | Participación, documentación, recursos y aprendizaje |
 | **About / Governance** | Propósito, principios, equipo/colaboración, transparencia y relación con TGCV |
 
-### 11.3 Relato recomendado para Home
+### 11.3 Relato recomendado para Home · antecedente histórico
 
 **Titular de trabajo:**
 
@@ -913,7 +913,7 @@ El Blueprint es un plan editorial estratégico; no autoriza publicar automática
 - Se fija el alcance mínimo de la web germen y sus controles de publicación.
 
 
-## 20. Home Copy v0.1
+## 20. Home Copy v0.1 · antecedente histórico
 
 The detailed first-release Home editorial draft is `06_WEB/TGCV_WEB_HOME_COPY_v0.1.md`.
 
@@ -955,7 +955,7 @@ Systems Thinking y Systems Engineering son perspectivas complementarias que cont
 
 **Research** desarrolla conocimiento, fundamentos, métodos, modelos, experimentos y evidencia. **Value Construction** presenta VALUE como framework aplicado complementario a TGCV para estructurar comprensión de oportunidades, diseño de alternativas, decisión, acción y aprendizaje. **Labs & Applications** reúne experimentación, demostradores y exploración de contextos de aplicación. Son elementos con funciones diferentes y relaciones de retroalimentación; no fases lineales ni promesas de laboratorios físicos o aplicaciones desplegadas.
 
-### 21.3 Narrativa aprobada de Home
+### 21.3 Narrativa aprobada de Home · antecedente histórico
 
 La secuencia obligatoria de diseño es:
 1. Pregunta de apertura: «¿Qué tendría que cambiar para que un sistema pudiera hacer algo que hoy no puede hacer?»
@@ -1155,7 +1155,7 @@ This is a public identity/editorial decision only. It does not rename the reposi
 - Keep the full descriptor in the footer and the relevant About/Research identity blocks. The hero may retain its concise supporting copy rather than repeat the descriptor verbatim.
 - English identity: **TGCV — Generative Transformations and Value Construction**. Descriptor: *A programme of applied research and innovation exploring how expanding the transformations available to systems may contribute to value construction.* The English version is an editorial rendering; TGCV remains the proper name.
 
-### 24.2 Corrected Home sequence
+### 24.2 Corrected Home sequence · antecedente histórico
 The controlling sequence, in both languages, is:
 1. Opening question.
 2. Discovery: a system's possibilities can change.
@@ -1957,7 +1957,7 @@ Dirección adopta Home v3 (`TGCV-Home-boceto-v3.html`) como referencia visual de
 - Footer legible, identidad y descripción con mayor anchura (aproximadamente 40 % en escritorio), adaptación responsive. Mantener monograma L1 y descriptor aprobados.
 - Accesibilidad, contraste, teclado, foco, equivalencia ES/EN y recursos optimizados; diagramas funcionales, no evidencia científica por sí mismos.
 
-Home: Hero #F7F7F4; ¿Por qué TGCV? #EEF4F3; Cuatro conceptos #FFFFFF; ¿Qué nuevas posibilidades pueden abrirse? #FBF5EE (arena suave); Ámbitos para descubrir oportunidades #FFFFFF; Descubre TGCV #EEF4F3; Footer #E9ECE9. Esta distribución es específica de Home; las demás páginas adaptan el lenguaje visual a su contenido.
+Home: Hero #F7F7F4; El potencial de los sistemas #EEF4F3; Cuatro conceptos #FFFFFF; De las posibilidades al valor. #FBF5EE (arena suave); De la exploración a la práctica #FFFFFF; Descubre TGCV #EEF4F3; Footer #E9ECE9. Esta distribución es específica de Home; las demás páginas adaptan el lenguaje visual a su contenido.
 
 **Invariancia editorial y funcional:** conservar literalmente textos, títulos, traducciones, imágenes aprobadas, orden de secciones, CTA y destinos, funcionalidades y arquitectura. Mantener texto y espacio previsto para Playground, sin anticipar integración experimental. El HTML es referencia visual, no sustituto de Astro ni de los recursos corporativos originales.
 

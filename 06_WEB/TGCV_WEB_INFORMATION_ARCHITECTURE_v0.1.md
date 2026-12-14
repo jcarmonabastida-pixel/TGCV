@@ -14,7 +14,7 @@ Hero → El potencial de los sistemas / The potential of systems → Cuatro conc
 
 El titular abre directamente la propuesta, con río y dos CTA. La ilustración acompaña tres párrafos sobre el potencial. Las introducciones de conceptos y de participación enlazan las cuatro perspectivas y las cinco invitaciones equivalentes. El Playground distingue acceso, realización y valor antes de presentar los cinco ámbitos exploratorios. Introducción y cierre de ámbitos aprovechan el ancho de la cuadrícula. Se conservan identidad, rutas, navegación y pie.
 
-Para Home prevalecen [Home Copy 2.18](TGCV_WEB_HOME_COPY_v0.1.md) y Home Experience 3.64. Son históricas todas las menciones anteriores a la pregunta inicial, rótulos y textos sustituidos, omisión de introducciones, maqueta, códigos visibles, estados y anchos incompatibles. Las demás decisiones siguen vigentes.
+Para Home prevalecen [Home Copy 2.18](TGCV_WEB_HOME_COPY_v0.1.md) y Home Experience 3.64. Son históricas todas las menciones anteriores a la pregunta inicial, rótulos y textos sustituidos, omisión de introducciones, maqueta, códigos visibles, estados y anchos incompatibles. Las demás decisiones siguen vigentes. [Especificación previa y antecedentes](https://github.com/jcarmonabastida-pixel/TGCV/blob/1d3377fabc22a4d4666ce11d01b13d2e2e525ff0/06_WEB/TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md).
 
 Los nuevos rótulos son secciones internas en / y /en/. Se mantiene #playground y el destino de cada invitación.
 
@@ -94,21 +94,9 @@ Systems Thinking is introduced on Home, explained in Explore and developed furth
 
 ### 3.1 Home
 
-**Role:** communicate the identity, central question and routes into the ecosystem within the first screen and first scroll.
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
 
-**Working headline:**  
-*Understanding and engineering how systems transform.*
-
-**Working subheading:**  
-*Research, systems engineering and transformational intelligence for exploring how systems change, what becomes possible, and how future trajectories unfold.*
-
-**Required content blocks:**
-1. The central question: systems change, and so does what they can do.
-2. A simple visual of the transformation sequence.
-3. Three entry routes: Research, Engineering, Explore.
-4. A current featured experiment or demonstrator, with evidence status.
-5. Selected application domains as examples, not as a sector catalogue.
-6. Invitation to explore, collaborate or follow the work.
+Ver §29.3. La cabecera mantiene las cinco rutas y el selector de idioma.
 
 **Avoid:** generic claims such as “unlock your potential”, “revolutionise your business”, “create value through AI”, or claims of universal predictive capability.
 
@@ -552,9 +540,9 @@ Systems Thinking is transversal, not a separate first-release page: introduce it
 
 **Navigation consistency rule:** Value Construction must appear consistently in the top-level first-release navigation, Home's ecosystem map, Home's explicit visitor-interest routes, and the Spanish and English versions of Home Copy. Learning must appear consistently in the top-level first-release navigation and the relevant Home/section routes, and must point to the complete bilingual book experience. Its presence only in the footer or explanatory ecosystem prose does not satisfy the navigation requirement.
 
-### 16.4 Home narrative and language
+### 16.4 Home narrative and language · antecedente histórico
 
-Home sequence: opening question → discovery → second visitor question and concise answer → tangible example → conceptual explanation → ecosystem → exploration. Opening question: «¿Qué tendría que cambiar para que un sistema pudiera hacer algo que hoy no puede hacer?» Second question: «¿Qué nuevas opciones aparecen cuando un sistema puede hacer algo que antes no estaba a su alcance?» Its concise answer connects newly accessible transformations with new options and possible opportunities for value, without guaranteeing execution, favourable outcomes or value. Working headline: «Comprende cómo cambian las posibilidades de un sistema.» The example is migration of a software configuration between two distinct environments. It is an illustrative editorial example, not an existing validated demonstrator.
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
 
 The first public release is Spanish and English, conceptually and editorially equivalent. Adapt naturally rather than translate literally. Home must introduce the accessible ecosystem map that distinguishes TGCV, Systems Thinking, Systems Engineering, Transformational Intelligence, Value Construction/VALUE, Labs & Applications and proposed ValueLabOS.
 
@@ -655,13 +643,13 @@ Apply this consistently to page titles, first-mention descriptions, About/Resear
 - Adds the approved public identity and bilingual naming convention to the information architecture.
 
 
-## 19. Home identity placement review (2026-11-24)
+## 19. Home identity placement review (2026-11-24) · antecedente histórico
 
 The site-wide header identifies the initiative as **TGCV — Transformaciones Generativas y Construcción de Valor**. The English rendering is **TGCV — Generative Transformations and Value Construction**; TGCV remains the proper name. The full programme descriptor is used in the footer and relevant About/Research identity blocks.
 
 The Home's first substantive message remains the approved visitor question. Do not add a long institutional introduction ahead of it. On narrow screens, the header may visually prioritise “TGCV”, provided the full name remains available accessibly.
 
-The required Home sequence is opening question → discovery → second question and concise answer → tangible software-configuration example → conceptual explanation → ecosystem → exploration. The second question precedes the example in both languages.
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
 
 “Generative” refers to transformations that can change what systems can do or access; it must not be interpreted as a reference only to generative AI, content generation or autonomous self-modification.
 
@@ -1004,8 +992,7 @@ This is an information/content architecture decision. It does not itself authori
 
 ### 29.3 Home — short executive entry point
 
-**Active page specification:** `06_WEB/TGCV_WEB_HOME_EXPERIENCE_v0.1.md` — v3.60. This specification operationalises the sequence and requirements below; the former v1.9 Home Experience is retained as historical material only.
-
+[Home Copy 2.18](TGCV_WEB_HOME_COPY_v0.1.md) · [Home Experience 3.64](TGCV_WEB_HOME_EXPERIENCE_v0.1.md)
 
 **Role:** identify TGCV quickly, establish why the programme exists, introduce its ecosystem and route visitors into the five actions.
 
@@ -1013,50 +1000,21 @@ This is an information/content architecture decision. It does not itself authori
 - ES: *Comprender cómo cambian las posibilidades de los sistemas y qué valor pueden abrir.*
 - EN: *Understanding how systems' possibilities change—and what value they may open.*
 
-**Narrative framing:** organise the Home into three broad moments: **Discover** (Hero and Why TGCV?), **Understand** (four concepts and the synthetic experiment preview), and **Explore possibilities** (opportunity areas, five destination invitations and footer). This sequence provides narrative coherence and visual rhythm; it is not a mandatory linear funnel, and visitors must retain direct access to all five destinations.
+**Secuencia interna**
 
-**Required sequence:**
-1. **Hero:** use the approved TGCV logo as the sole brand identifier, followed by a curiosity-building question, the approved headline, one short explanatory sentence and the primary Explore action. Do not repeat the expanded programme name as a separate text line or display the tagline as a fourth independent Hero message. Apply the same logo-led treatment in Spanish and English. Implement the Hero as a reusable TGCV component on the minimal Astro foundation; do not assume or require a template-specific Hero component. **Mobile composition:** centre the logo, question, headline, supporting copy and primary action in one column. Preserve the approved order, copy and hierarchy; allow supporting copy to continue below the first viewport rather than shrinking typography to force-fit the complete Hero. The desktop Hero remains left-aligned.
-2. **Why TGCV?** Retain the section label “Why TGCV?” / “¿Por qué TGCV?” and follow it directly with the approved three-paragraph progression: phenomenon of interest, research focus and practical orientation. Do not add the proposed framing question or another subheading. Present it as a restrained editorial text block, not cards: give the first paragraph stronger typographic emphasis, keep the other two as supporting text, and use a contained left-aligned column with generous whitespace on desktop. On mobile, centre the section label and all three paragraphs in one readable column, with comfortable line length and generous spacing. Do not add icons, decorative diagrams or buttons. State the problem and gap. Do not claim that existing systems approaches ignore capabilities, constraints, dependencies or change. Explain instead that these concerns can be addressed across separate models and disciplines, while TGCV makes the changing space of accessible transformations an explicit object of investigation and asks how that change may relate to trajectories, outcomes and value. TGCV addresses this gap as a research programme; do not claim the gap is already solved or that a causal contribution to value is established.
-3. **Ecosystem concepts:** present the four concise definitions as equal-weight editorial groupings on a very soft, lightly tinted neutral surface distinct from the white/page background, in Spanish on the Spanish page and English on the English page:
-   - pensamiento sistémico / systems thinking — a perspective for understanding systems, boundaries, relations and context;
-   - ingeniería de sistemas / systems engineering — an established engineering discipline and practice;
-   - inteligencia transformacional / transformational intelligence — a developing integrative capability concept, not generally validated;
-   - construcción de valor / value construction — an applied complementary framework, not a proven causal consequence of TGCV.
-   Explain their different natures; do not present them as four equivalent disciplines or departments. The section heading is followed directly by the four groupings, with no introductory sentence or paragraph between them. Preserve all four approved descriptions and category labels.
-   **Responsive visual treatment:** present the four concepts as equal-weight editorial groupings on a very soft, lightly tinted neutral surface visibly distinct from the white/page background. Do not use white card fills, visible borders, pronounced shadows or icons. Desktop uses a balanced four-column grid; mobile reflows the same groupings into one column, one per row, preserving the identical tinted surface treatment and conceptual order. Retain the descriptive labels in the page language: Perspectiva / Perspective, Disciplina / Discipline, Capacidad integradora / Integrative capability and Marco aplicado / Applied framework. They distinguish conceptual natures; they do not rank the concepts. Align titles and descriptions left and use comfortable spacing. This is a design decision, not an implementation claim.
-4. **New possibilities — synthetic experiment preview:** give the guided experience visual prominence and follow the four-step visitor sequence in §29.3.1. **Approved desktop composition (2026-12-03):** keep the heading and existing explanatory sentence in a contained upper area, then use a wide, visually dominant before/after comparison that may occupy nearly the full main content width. Give **Before / Estado inicial** and **After / Nueva condición** equal visual weight and distinct internal surfaces within the demonstrator's subtly differentiated principal surface. Use generous spacing to mark the shift from conceptual reading to observation; do not add transition copy or a decorative divider. If the visual is illustrative, retain a clear note that it is schematic and not experimental results. This is a desktop design reference only; final visual content remains subject to experimental fidelity and traceability. Publish the preview once the experiment is complete and the demonstrator faithfully represents its final, traceable results. The choice between a static image, animated GIF and interactive component remains OPEN. Readiness checks concern fidelity to the completed experiment, reproducibility and traceability, rights, and clear identification of the synthetic scope and limitations. The synthetic nature of the experiment is not, by itself, a reason to withhold publication or to require a separate publication authorization. Any interactive implementation must not imply that it is an empirical observation or that its synthetic outcomes predict real-world behaviour. No internal experiment codes, workflow details or private execution identifiers appear in visitor-facing content.
-5. **Opportunity areas:** present the five broad opportunity families approved for Home as five independent editorial blocks with equal visual weight, each with one concise sentence: organisational transformation; product and service innovation; operations and processes; AI and technological systems; and transformation and investment alternatives. For the desktop composition, use a balanced **three-plus-two (3 + 2) layout**. Give all five editorial blocks equal visual weight; centre or otherwise balance the second row so it does not read as secondary. Introduce each block with a fine, low-contrast horizontal rule. Do not enclose them in individual cards, add background panels, icons, illustrations or individual buttons/CTAs. Use generous but controlled spacing and left-aligned titles and descriptions. Keep the section visually lighter than the synthetic demonstrator. Do not group the five areas under higher-level territories or imply a taxonomy, hierarchy, mutually exclusive classification or settled structure of TGCV application domains. Their arrangement is a visual/layout decision only, not a conceptual ranking. Include the concise editorial clarification in the page language: “These areas are indicative and non-exclusive. Transformation opportunities may connect several of them.” Present them as exploratory fields, not validated applications or proven value opportunities. Keep concrete examples and specific contexts for Experimenta / Experiment, where demonstrators, exploratory Application-Fit contexts and broader opportunity areas can be distinguished.
-6. **Five action invitations — “Descubre TGCV” / “Discover TGCV”:** introduce five brief visual destination blocks under this section heading, each stating what visitors will find or be able to do there; do not duplicate the navigation menu. The heading must not reuse “Explora / Explore”, which remains the first navigation destination. Give all five blocks equal visual weight in a balanced 3 + 2 desktop arrangement, with the second row centred, and a single mobile column. Use an editorial, low-chrome treatment: emphasized destination names, concise descriptions and discreet text links, with generous separation from the primary navigation. Avoid prominent bordered cards, icons, illustrations and button-like CTAs.
-7. **Global footer:** use the four-area structure in Section 26: TGCV identity; **Descubre TGCV / Discover TGCV** with only the five primary destinations; Legal; and **Investigación abierta y software / Open Research & Software**. Contacto / Contact is integrated as an action at the end of Conecta and is not repeated as a separate footer link. Apply the responsive layout and publication gates defined there.
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
 
-### 29.3.1 Home playground — intended visitor experience
+Conservar el acceso común a Aprende después de las cuatro tarjetas. Las cinco invitaciones mantienen el orden y la jerarquía de la navegación. No crear destinos nuevos ni duplicar Contacto en el pie.
 
-The short Home playground preview is based on the bounded synthetic Direct ZT causal demonstration. Its purpose is to let visitors discover, through a concrete before/after comparison, how changing a declared system condition can change which transformations are accessible.
+### 29.3.1 Playground
 
-**Intended visitor sequence:**
-1. **Observe the starting system:** introduce the bounded synthetic system, its relevant starting conditions and the transformations initially accessible under those conditions.
-2. **Change a condition:** let the visitor inspect or apply the intervention represented in the Direct ZT demonstration. The eventual interface must make clear which condition changes and which relevant conditions remain fixed.
-3. **Compare the possibilities:** show the resulting accessible-transformation set alongside the baseline. Make visible which transformations become accessible, which remain unchanged and which remain inaccessible, to the extent represented by the completed experiment.
-4. **Understand the consequence:** explain that the observed difference is the effect of the intervention within this synthetic model and its declared conditions. Increased accessibility does not mean that the newly accessible transformations were executed, that their outcomes are favourable, or that value was created.
+La guía compara situaciones, los nueve casos permiten examinar estimaciones y seis contrastes, y la exploración libre interpreta condiciones sin asignar efectos. Los tres bloques muestran la intervención, sus consecuencias y el proceso. El estado pendiente se distingue del cero y de un permiso sin verificar. La lista de etapas informa sin aceptar pulsaciones. Se preservan los límites del experimento sintético.
 
-**Experience-design requirements:**
-- The visitor should be able to understand the intervention and the before/after contrast, not merely watch an animation or receive a predetermined conclusion.
-- Use a guided interaction centred on the single intervention defined by the experiment. The visitor may reveal, inspect or apply that predefined intervention; do not offer arbitrary interventions, free parameter variation or open-ended scenario exploration.
-- The interface must distinguish the starting conditions, the intervention and the resulting accessibility state.
-- Keep the system boundary, assumptions, fixed conditions and relevant limitations available in concise, accessible language.
-- Identify the resource as synthetic. Do not present its results as empirical observations or as predictions about real-world systems.
-- **Preferred visual direction:** reveal the change progressively so the visitor can follow the baseline, the predefined intervention and the resulting accessibility comparison. A short animation or simple guided reveal is appropriate only if it is faithful to the completed, traceable experiment.
-- **Complexity guardrail:** do not build a bespoke simulation engine or add arbitrary controls to create apparent interactivity. If animation or interaction adds disproportionate implementation effort, a clear static sequence or paired before/after states is acceptable. Fidelity, legibility and scientific scope take priority over motion.
-- The exact interaction model, exposed controls and visual representation remain design decisions. Select them only after checking that they faithfully represent the completed, traceable experiment.
+El experimento Direct ZT conserva sus límites de sistema, condiciones y supuestos. Solo cambia el permiso sobre una oportunidad existente. No presentar el efecto sintético como ejecución, predicción material o validación empírica. Los controles libres no autorizan nuevos cálculos experimentales ni afirmaciones causales generales.
 
-This visitor sequence is a content and experience requirement; it does not authorise scientific execution, alter the experiment specification or establish a general causal claim.
+### 29.3.2 Hero en móvil
 
-Home must be materially shorter and more executive than the previous Home specification. Detailed conceptual narrative belongs in Explora, Investiga or Starlight pages.
-
-### 29.3.2 Home Hero — approved mobile composition
-
-The mobile Hero uses a single centred column. Centre the TGCV logo/brand mark, curiosity-building question, headline, supporting explanation and primary action. Preserve the approved bilingual copy and sequence from §29.3; do not add a separate tagline message or repeat the expanded programme name as a Hero text line. Maintain the question as subordinate to the headline, keep the supporting copy to a comfortable reading measure, and make the primary action clearly visible. Do not shrink typography or compress spacing to force all content into the first viewport: on shorter screens, the supporting copy may continue below the fold. Use natural wrapping and comfortable side margins; avoid horizontal overflow. The desktop Hero remains left-aligned. This is an approved responsive design direction, not evidence of implementation.
+Imagen del río y texto en una columna, con las dos acciones accesibles. Se preserva la identidad localizada en la cabecera.
 
 ### 29.4 Explora / Explore
 
@@ -1547,7 +1505,7 @@ DEC-SP1-BILINGUAL-001: complete shared bilingual infrastructure, English Home an
 
 ### CD1.5 — Current reference reconciliation (2026-12-06)
 
-Current authority references: Master Brief v5.25, Information Architecture v8.6, Content Blueprint v9.5, Home Experience v3.60 and Home Copy v2.17. Earlier version references in historical decisions retain their original meaning; this metadata reconciliation changes no visitor-facing copy, design decision or implementation. The branch in the header identifies the intended integration branch; this revision is prepared in `web/f0-documentation-consolidation` pending authorized CD1.6 integration.
+Historical references at CD1.5: Master Brief v5.25, Information Architecture v8.6, Content Blueprint v9.5, Home Experience v3.60 and Home Copy v2.17. Earlier version references in historical decisions retain their original meaning; this metadata reconciliation changes no visitor-facing copy, design decision or implementation. The branch in the header identifies the intended integration branch; this revision is prepared in `web/f0-documentation-consolidation` pending authorized CD1.6 integration.
 
 
 ## DEC-WEB-HERO-001 · 2026-12-13 — Imágenes representativas de Hero
@@ -1567,7 +1525,7 @@ Dirección adopta Home v3 (`TGCV-Home-boceto-v3.html`) como referencia visual de
 - Footer legible, identidad y descripción con mayor anchura (aproximadamente 40 % en escritorio), adaptación responsive. Mantener monograma L1 y descriptor aprobados.
 - Accesibilidad, contraste, teclado, foco, equivalencia ES/EN y recursos optimizados; diagramas funcionales, no evidencia científica por sí mismos.
 
-Home: Hero #F7F7F4; ¿Por qué TGCV? #EEF4F3; Cuatro conceptos #FFFFFF; ¿Qué nuevas posibilidades pueden abrirse? #FBF5EE (arena suave); Ámbitos para descubrir oportunidades #FFFFFF; Descubre TGCV #EEF4F3; Footer #E9ECE9. Esta distribución es específica de Home; las demás páginas adaptan el lenguaje visual a su contenido.
+Home: Hero #F7F7F4; El potencial de los sistemas #EEF4F3; Cuatro conceptos #FFFFFF; De las posibilidades al valor. #FBF5EE (arena suave); De la exploración a la práctica #FFFFFF; Descubre TGCV #EEF4F3; Footer #E9ECE9. Esta distribución es específica de Home; las demás páginas adaptan el lenguaje visual a su contenido.
 
 **Invariancia editorial y funcional:** conservar literalmente textos, títulos, traducciones, imágenes aprobadas, orden de secciones, CTA y destinos, funcionalidades y arquitectura. Mantener texto y espacio previsto para Playground, sin anticipar integración experimental. El HTML es referencia visual, no sustituto de Astro ni de los recursos corporativos originales.
 

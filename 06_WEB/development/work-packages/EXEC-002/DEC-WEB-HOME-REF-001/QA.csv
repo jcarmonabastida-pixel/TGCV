@@ -1,0 +1,163 @@
+proyecto,fichero,prueba,resultado
+chromium-desktop,tests/a11y/home-bilingual.accessibility.spec.ts,Home en — selector y menú,PASS
+chromium-desktop,tests/a11y/home-bilingual.accessibility.spec.ts,Home es — selector y menú,PASS
+chromium-desktop,tests/a11y/playground.spec.ts,Playground axe /,PASS
+chromium-desktop,tests/a11y/playground.spec.ts,Playground axe /en/,PASS
+chromium-desktop,tests/e2e/home-bilingual.spec.ts,Home en — equivalencia y retorno por teclado,PASS
+chromium-desktop,tests/e2e/home-bilingual.spec.ts,Home es — equivalencia y retorno por teclado,PASS
+chromium-desktop,tests/e2e/home.spec.ts,Home — carga e integridad › F05 — integridad de recursos gráficos,PASS
+chromium-desktop,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab,PASS
+chromium-desktop,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F36 — indicador de foco visible,PASS
+chromium-desktop,tests/e2e/playground.spec.ts,OBS-01 · corrupted draft permission suppresses structural claims,PASS
+chromium-desktop,tests/e2e/playground.spec.ts,OBS-01/02 · /,PASS
+chromium-desktop,tests/e2e/playground.spec.ts,OBS-01/02 · /en/,PASS
+chromium-desktop,tests/e2e/playground.spec.ts,Playground /,PASS
+chromium-desktop,tests/e2e/playground.spec.ts,Playground /en/,PASS
+chromium-desktop,tests/e2e/playground.spec.ts,static fallback,PASS
+chromium-desktop,tests/e2e/production.spec.ts,Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible,PASS
+chromium-desktop,tests/e2e/responsive.spec.ts,/ Home — transiciones responsive › F34 — límites responsive aprobados,PASS
+chromium-desktop,tests/e2e/responsive.spec.ts,/en/ Home — transiciones responsive › F34 — límites responsive aprobados,PASS
+chromium-mobile,tests/a11y/home-bilingual.accessibility.spec.ts,Home en — selector y menú,PASS
+chromium-mobile,tests/a11y/home-bilingual.accessibility.spec.ts,Home es — selector y menú,PASS
+chromium-mobile,tests/a11y/playground.spec.ts,Playground axe /,PASS
+chromium-mobile,tests/a11y/playground.spec.ts,Playground axe /en/,PASS
+chromium-mobile,tests/e2e/home-bilingual.spec.ts,Home en — equivalencia y retorno por teclado,PASS
+chromium-mobile,tests/e2e/home-bilingual.spec.ts,Home es — equivalencia y retorno por teclado,PASS
+chromium-mobile,tests/e2e/home.spec.ts,Home — carga e integridad › F05 — integridad de recursos gráficos,PASS
+chromium-mobile,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab,PASS
+chromium-mobile,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F36 — indicador de foco visible,PASS
+chromium-mobile,tests/e2e/playground.spec.ts,OBS-01 · corrupted draft permission suppresses structural claims,PASS
+chromium-mobile,tests/e2e/playground.spec.ts,OBS-01/02 · /,PASS
+chromium-mobile,tests/e2e/playground.spec.ts,OBS-01/02 · /en/,PASS
+chromium-mobile,tests/e2e/playground.spec.ts,Playground /,PASS
+chromium-mobile,tests/e2e/playground.spec.ts,Playground /en/,PASS
+chromium-mobile,tests/e2e/playground.spec.ts,static fallback,PASS
+chromium-mobile,tests/e2e/production.spec.ts,Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible,PASS
+chromium-mobile,tests/e2e/responsive.spec.ts,/ Home — transiciones responsive › F34 — límites responsive aprobados,SKIP
+chromium-mobile,tests/e2e/responsive.spec.ts,/en/ Home — transiciones responsive › F34 — límites responsive aprobados,SKIP
+chromium-tablet,tests/a11y/home-bilingual.accessibility.spec.ts,Home en — selector y menú,PASS
+chromium-tablet,tests/a11y/home-bilingual.accessibility.spec.ts,Home es — selector y menú,PASS
+chromium-tablet,tests/a11y/playground.spec.ts,Playground axe /,PASS
+chromium-tablet,tests/a11y/playground.spec.ts,Playground axe /en/,PASS
+chromium-tablet,tests/e2e/home-bilingual.spec.ts,Home en — equivalencia y retorno por teclado,PASS
+chromium-tablet,tests/e2e/home-bilingual.spec.ts,Home es — equivalencia y retorno por teclado,PASS
+chromium-tablet,tests/e2e/home.spec.ts,Home — carga e integridad › F05 — integridad de recursos gráficos,PASS
+chromium-tablet,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab,PASS
+chromium-tablet,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F36 — indicador de foco visible,PASS
+chromium-tablet,tests/e2e/playground.spec.ts,OBS-01 · corrupted draft permission suppresses structural claims,PASS
+chromium-tablet,tests/e2e/playground.spec.ts,OBS-01/02 · /,PASS
+chromium-tablet,tests/e2e/playground.spec.ts,OBS-01/02 · /en/,PASS
+chromium-tablet,tests/e2e/playground.spec.ts,Playground /,PASS
+chromium-tablet,tests/e2e/playground.spec.ts,Playground /en/,PASS
+chromium-tablet,tests/e2e/playground.spec.ts,static fallback,PASS
+chromium-tablet,tests/e2e/production.spec.ts,Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible,PASS
+chromium-tablet,tests/e2e/responsive.spec.ts,/ Home — transiciones responsive › F34 — límites responsive aprobados,SKIP
+chromium-tablet,tests/e2e/responsive.spec.ts,/en/ Home — transiciones responsive › F34 — límites responsive aprobados,SKIP
+firefox-desktop,tests/a11y/home-bilingual.accessibility.spec.ts,Home en — selector y menú,PASS
+firefox-desktop,tests/a11y/home-bilingual.accessibility.spec.ts,Home es — selector y menú,PASS
+firefox-desktop,tests/a11y/playground.spec.ts,Playground axe /,PASS
+firefox-desktop,tests/a11y/playground.spec.ts,Playground axe /en/,PASS
+firefox-desktop,tests/e2e/home-bilingual.spec.ts,Home en — equivalencia y retorno por teclado,PASS
+firefox-desktop,tests/e2e/home-bilingual.spec.ts,Home es — equivalencia y retorno por teclado,PASS
+firefox-desktop,tests/e2e/home.spec.ts,Home — carga e integridad › F05 — integridad de recursos gráficos,PASS
+firefox-desktop,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab,PASS
+firefox-desktop,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F36 — indicador de foco visible,PASS
+firefox-desktop,tests/e2e/playground.spec.ts,OBS-01 · corrupted draft permission suppresses structural claims,PASS
+firefox-desktop,tests/e2e/playground.spec.ts,OBS-01/02 · /,PASS
+firefox-desktop,tests/e2e/playground.spec.ts,OBS-01/02 · /en/,PASS
+firefox-desktop,tests/e2e/playground.spec.ts,Playground /,PASS
+firefox-desktop,tests/e2e/playground.spec.ts,Playground /en/,PASS
+firefox-desktop,tests/e2e/playground.spec.ts,static fallback,PASS
+firefox-desktop,tests/e2e/production.spec.ts,Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible,PASS
+firefox-desktop,tests/e2e/responsive.spec.ts,/ Home — transiciones responsive › F34 — límites responsive aprobados,PASS
+firefox-desktop,tests/e2e/responsive.spec.ts,/en/ Home — transiciones responsive › F34 — límites responsive aprobados,PASS
+firefox-mobile,tests/a11y/home-bilingual.accessibility.spec.ts,Home en — selector y menú,PASS
+firefox-mobile,tests/a11y/home-bilingual.accessibility.spec.ts,Home es — selector y menú,PASS
+firefox-mobile,tests/a11y/playground.spec.ts,Playground axe /,PASS
+firefox-mobile,tests/a11y/playground.spec.ts,Playground axe /en/,PASS
+firefox-mobile,tests/e2e/home-bilingual.spec.ts,Home en — equivalencia y retorno por teclado,PASS
+firefox-mobile,tests/e2e/home-bilingual.spec.ts,Home es — equivalencia y retorno por teclado,PASS
+firefox-mobile,tests/e2e/home.spec.ts,Home — carga e integridad › F05 — integridad de recursos gráficos,PASS
+firefox-mobile,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab,PASS
+firefox-mobile,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F36 — indicador de foco visible,PASS
+firefox-mobile,tests/e2e/playground.spec.ts,OBS-01 · corrupted draft permission suppresses structural claims,PASS
+firefox-mobile,tests/e2e/playground.spec.ts,OBS-01/02 · /,PASS
+firefox-mobile,tests/e2e/playground.spec.ts,OBS-01/02 · /en/,PASS
+firefox-mobile,tests/e2e/playground.spec.ts,Playground /,PASS
+firefox-mobile,tests/e2e/playground.spec.ts,Playground /en/,PASS
+firefox-mobile,tests/e2e/playground.spec.ts,static fallback,PASS
+firefox-mobile,tests/e2e/production.spec.ts,Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible,PASS
+firefox-mobile,tests/e2e/responsive.spec.ts,/ Home — transiciones responsive › F34 — límites responsive aprobados,SKIP
+firefox-mobile,tests/e2e/responsive.spec.ts,/en/ Home — transiciones responsive › F34 — límites responsive aprobados,SKIP
+firefox-tablet,tests/a11y/home-bilingual.accessibility.spec.ts,Home en — selector y menú,PASS
+firefox-tablet,tests/a11y/home-bilingual.accessibility.spec.ts,Home es — selector y menú,PASS
+firefox-tablet,tests/a11y/playground.spec.ts,Playground axe /,PASS
+firefox-tablet,tests/a11y/playground.spec.ts,Playground axe /en/,PASS
+firefox-tablet,tests/e2e/home-bilingual.spec.ts,Home en — equivalencia y retorno por teclado,PASS
+firefox-tablet,tests/e2e/home-bilingual.spec.ts,Home es — equivalencia y retorno por teclado,PASS
+firefox-tablet,tests/e2e/home.spec.ts,Home — carga e integridad › F05 — integridad de recursos gráficos,PASS
+firefox-tablet,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab,PASS
+firefox-tablet,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F36 — indicador de foco visible,PASS
+firefox-tablet,tests/e2e/playground.spec.ts,OBS-01 · corrupted draft permission suppresses structural claims,PASS
+firefox-tablet,tests/e2e/playground.spec.ts,OBS-01/02 · /,PASS
+firefox-tablet,tests/e2e/playground.spec.ts,OBS-01/02 · /en/,PASS
+firefox-tablet,tests/e2e/playground.spec.ts,Playground /,PASS
+firefox-tablet,tests/e2e/playground.spec.ts,Playground /en/,PASS
+firefox-tablet,tests/e2e/playground.spec.ts,static fallback,PASS
+firefox-tablet,tests/e2e/production.spec.ts,Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible,PASS
+firefox-tablet,tests/e2e/responsive.spec.ts,/ Home — transiciones responsive › F34 — límites responsive aprobados,SKIP
+firefox-tablet,tests/e2e/responsive.spec.ts,/en/ Home — transiciones responsive › F34 — límites responsive aprobados,SKIP
+webkit-desktop,tests/a11y/home-bilingual.accessibility.spec.ts,Home en — selector y menú,PASS
+webkit-desktop,tests/a11y/home-bilingual.accessibility.spec.ts,Home es — selector y menú,PASS
+webkit-desktop,tests/a11y/playground.spec.ts,Playground axe /,PASS
+webkit-desktop,tests/a11y/playground.spec.ts,Playground axe /en/,PASS
+webkit-desktop,tests/e2e/home-bilingual.spec.ts,Home en — equivalencia y retorno por teclado,PASS
+webkit-desktop,tests/e2e/home-bilingual.spec.ts,Home es — equivalencia y retorno por teclado,PASS
+webkit-desktop,tests/e2e/home.spec.ts,Home — carga e integridad › F05 — integridad de recursos gráficos,PASS
+webkit-desktop,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab,PASS
+webkit-desktop,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F36 — indicador de foco visible,PASS
+webkit-desktop,tests/e2e/playground.spec.ts,OBS-01 · corrupted draft permission suppresses structural claims,PASS
+webkit-desktop,tests/e2e/playground.spec.ts,OBS-01/02 · /,PASS
+webkit-desktop,tests/e2e/playground.spec.ts,OBS-01/02 · /en/,PASS
+webkit-desktop,tests/e2e/playground.spec.ts,Playground /,PASS
+webkit-desktop,tests/e2e/playground.spec.ts,Playground /en/,PASS
+webkit-desktop,tests/e2e/playground.spec.ts,static fallback,PASS
+webkit-desktop,tests/e2e/production.spec.ts,Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible,PASS
+webkit-desktop,tests/e2e/responsive.spec.ts,/ Home — transiciones responsive › F34 — límites responsive aprobados,PASS
+webkit-desktop,tests/e2e/responsive.spec.ts,/en/ Home — transiciones responsive › F34 — límites responsive aprobados,PASS
+webkit-mobile,tests/a11y/home-bilingual.accessibility.spec.ts,Home en — selector y menú,PASS
+webkit-mobile,tests/a11y/home-bilingual.accessibility.spec.ts,Home es — selector y menú,PASS
+webkit-mobile,tests/a11y/playground.spec.ts,Playground axe /,PASS
+webkit-mobile,tests/a11y/playground.spec.ts,Playground axe /en/,PASS
+webkit-mobile,tests/e2e/home-bilingual.spec.ts,Home en — equivalencia y retorno por teclado,PASS
+webkit-mobile,tests/e2e/home-bilingual.spec.ts,Home es — equivalencia y retorno por teclado,PASS
+webkit-mobile,tests/e2e/home.spec.ts,Home — carga e integridad › F05 — integridad de recursos gráficos,PASS
+webkit-mobile,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab,PASS
+webkit-mobile,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F36 — indicador de foco visible,PASS
+webkit-mobile,tests/e2e/playground.spec.ts,OBS-01 · corrupted draft permission suppresses structural claims,PASS
+webkit-mobile,tests/e2e/playground.spec.ts,OBS-01/02 · /,PASS
+webkit-mobile,tests/e2e/playground.spec.ts,OBS-01/02 · /en/,PASS
+webkit-mobile,tests/e2e/playground.spec.ts,Playground /,PASS
+webkit-mobile,tests/e2e/playground.spec.ts,Playground /en/,PASS
+webkit-mobile,tests/e2e/playground.spec.ts,static fallback,PASS
+webkit-mobile,tests/e2e/production.spec.ts,Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible,PASS
+webkit-mobile,tests/e2e/responsive.spec.ts,/ Home — transiciones responsive › F34 — límites responsive aprobados,SKIP
+webkit-mobile,tests/e2e/responsive.spec.ts,/en/ Home — transiciones responsive › F34 — límites responsive aprobados,SKIP
+webkit-tablet,tests/a11y/home-bilingual.accessibility.spec.ts,Home en — selector y menú,PASS
+webkit-tablet,tests/a11y/home-bilingual.accessibility.spec.ts,Home es — selector y menú,PASS
+webkit-tablet,tests/a11y/playground.spec.ts,Playground axe /,PASS
+webkit-tablet,tests/a11y/playground.spec.ts,Playground axe /en/,PASS
+webkit-tablet,tests/e2e/home-bilingual.spec.ts,Home en — equivalencia y retorno por teclado,PASS
+webkit-tablet,tests/e2e/home-bilingual.spec.ts,Home es — equivalencia y retorno por teclado,PASS
+webkit-tablet,tests/e2e/home.spec.ts,Home — carga e integridad › F05 — integridad de recursos gráficos,PASS
+webkit-tablet,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F35 — recorrido secuencial mediante Tab,PASS
+webkit-tablet,tests/e2e/keyboard.spec.ts,Home — interacción mediante teclado › F36 — indicador de foco visible,PASS
+webkit-tablet,tests/e2e/playground.spec.ts,OBS-01 · corrupted draft permission suppresses structural claims,PASS
+webkit-tablet,tests/e2e/playground.spec.ts,OBS-01/02 · /,PASS
+webkit-tablet,tests/e2e/playground.spec.ts,OBS-01/02 · /en/,PASS
+webkit-tablet,tests/e2e/playground.spec.ts,Playground /,PASS
+webkit-tablet,tests/e2e/playground.spec.ts,Playground /en/,PASS
+webkit-tablet,tests/e2e/playground.spec.ts,static fallback,PASS
+webkit-tablet,tests/e2e/production.spec.ts,Home — comportamiento en producción › F40 — introducción de Nuevas posibilidades visible,PASS
+webkit-tablet,tests/e2e/responsive.spec.ts,/ Home — transiciones responsive › F34 — límites responsive aprobados,SKIP
+webkit-tablet,tests/e2e/responsive.spec.ts,/en/ Home — transiciones responsive › F34 — límites responsive aprobados,SKIP
