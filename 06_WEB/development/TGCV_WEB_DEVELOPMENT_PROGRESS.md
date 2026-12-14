@@ -375,3 +375,7 @@ La admisión documental del 14 de diciembre de 2026 concluye con siete STOP indi
 ### PT4.3 · Integración técnica en Home · 2026-12-14 UTC
 
 [Promoción verificada y galería ES/EN](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md). integration/home-pt4-3-001 coincide con el objeto 412b1810 evaluado. Sin modificación de main ni despliegue. PT4.3 sigue abierto.
+
+### PT4.3 · Custodia parcial · 2026-12-14 UTC
+
+[Primer acuse privado verificado](work-packages/EXEC-002/DEC-WEB-PT4.3-INTEG-001-RESULTADO.md). Cuatro JSON y registro textual del job. Pendientes originales ZIP. Home permanece integrada en rama aislada.
