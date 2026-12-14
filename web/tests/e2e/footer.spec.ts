@@ -17,8 +17,22 @@ for (const lang of ['es', 'en'] as const) {
           return [x, height ? y - top : 0, width, height];
         });
       });
-      if (geometry) expect(boxes).toEqual(geometry);
-      else geometry = boxes;
+      if (geometry) {
+        // Firefox introduces subpixel floating-point noise when subtracting page offsets.
+        // Run 49421888138: maximum observed delta 0.00048828125 CSS px.
+        const tolerance = 0.001;
+        expect(boxes).toHaveLength(geometry.length);
+        for (const [index, box] of boxes.entries()) {
+          const expected = geometry[index];
+          expect(box).toHaveLength(expected.length);
+          for (const [axis, value] of box.entries()) {
+            expect(
+              Math.abs(value - expected[axis]),
+              `Footer element ${index}, coordinate ${axis}`,
+            ).toBeLessThanOrEqual(tolerance);
+          }
+        }
+      } else geometry = boxes;
       // Anchor the crop at y=0 after measuring the unmodified page. Fractional
       // offsets from different main heights otherwise change font rasterisation.
       await page.addStyleTag({ content: 'header,main{display:none!important}' });
