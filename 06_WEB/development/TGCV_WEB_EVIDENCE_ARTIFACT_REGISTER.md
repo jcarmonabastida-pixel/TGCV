@@ -1,5 +1,9 @@
 # TGCV — Registro de evidencias y artefactos
 
+## [DEC-WEB-DESIGN-REF-001-COR-001](work-packages/EXEC-002/DEC-WEB-DESIGN-REF-001-COR-001/README.md) · 2026-12-14
+
+COR-001 · Barrido de 256 anchos útiles, 104 capturas comparativas y 208 mediciones por versión, idioma, sección y ventana en total. Build y QA local sobre 159b177f. Manifiesto SHA-256 en el dossier.
+
 ## [DEC-WEB-DESIGN-REF-001](work-packages/EXEC-002/DEC-WEB-DESIGN-REF-001/README.md) · 2026-12-14
 
 REF-001 · Galería de 36 pares, 80 filas de medición incluyendo el punto adicional a 1279px, registros de QA sobre ff73b0b1 y SHA-256. Base de comparación accae751.

@@ -1,0 +1,110 @@
+159b177f9438c742e297cf45b60be25d7cc4191a
+
+> web@0.0.1 validate
+> npm run check && npm run lint && npm run format:check && npm run test && npm run build
+
+
+> web@0.0.1 check
+> astro check
+
+20:12:45 [content] Syncing content
+20:12:45 [content] Synced content
+20:12:45 [types] Generated 647ms
+Result (49 files):
+- 0 errors
+- 0 warnings
+- 0 hints
+
+
+> web@0.0.1 lint
+> eslint .
+
+
+> web@0.0.1 format:check
+> prettier --check "**/*.{astro,js,mjs,cjs,ts,tsx,jsx,css,scss,json}"
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> web@0.0.1 test
+> vitest run
+
+
+
+
+ Test Files  3 passed (3)
+      Tests  20 passed (20)
+   Start at  20:12:51
+   Duration  367ms (import 35%, tests 29%, transform 23%, worker 13%)
+
+
+> web@0.0.1 build
+> astro build
+
+20:12:53 [content] Syncing content
+20:12:53 [content] Synced content
+20:12:53 [types] Generated 592ms
+20:12:53 [build] output: "static"
+20:12:53 [build] mode: "static"
+20:12:53 [build] Collecting build info...
+20:12:53 [build] ✓ Completed in 764ms.
+20:12:53 [build] Building static entrypoints...
+20:12:54 [vite] ✓ built in 351ms
+20:12:54 [vite] ✓ built in 45ms
+20:12:54 [build] Rearranging server assets...
+
+ generating static routes
+20:12:54 [WARN] [content] The collection "i18n" does not exist or is empty. Please check your content config file for errors.
+20:12:54 [WARN] [content] The collection "docs" does not exist or is empty. Please check your content config file for errors.
+20:12:54   ├─ /404.html (+21ms)
+20:12:54   ├─ /en/explore/index.html (+6ms)
+20:12:54   ├─ /en/index.html (+4ms)
+20:12:54   ├─ /explora/index.html (+2ms)
+20:12:54   ├─ /index.html (+4ms)
+20:12:54 ✓ Completed in 66ms.
+
+20:12:54 [build] ✓ Completed in 507ms.
+20:12:54 [starlight:pagefind] Building search index with Pagefind...
+20:12:54 [starlight:pagefind] Found 5 HTML files.
+20:12:54 [starlight:pagefind] Finished building search index in 21ms.
+20:12:54 [WARN] [@astrojs/sitemap] The Sitemap integration requires the `site` astro.config option. Skipping.
+20:12:54 [build] 5 page(s) built in 1.30s
+20:12:54 [build] Complete!
+  ✓   1 [chromium-desktop] › tests/e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado (3.8s)
+  ✓   2 [chromium-desktop] › tests/a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú (5.1s)
+  ✓   3 [chromium-desktop] › tests/e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado (2.5s)
+  ✓   4 [chromium-desktop] › tests/a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú (2.8s)
+  ✓   6 [chromium-desktop] › tests/e2e/responsive.spec.ts:149:5 › / Home — composición responsive › F30 — distribución de Ámbitos (651ms)
+  ✓   7 [chromium-desktop] › tests/e2e/responsive.spec.ts:156:5 › / Home — composición responsive › F31 — distribución de Descubre TGCV (585ms)
+  ✓   5 [chromium-desktop] › tests/e2e/playground.spec.ts:4:3 › Playground / (6.2s)
+  ✓   8 [chromium-desktop] › tests/e2e/responsive.spec.ts:211:5 › / Home — transiciones responsive › F34 — límites responsive aprobados (4.1s)
+  ✓  10 [chromium-desktop] › tests/e2e/responsive.spec.ts:149:5 › /en/ Home — composición responsive › F30 — distribución de Ámbitos (489ms)
+  ✓  11 [chromium-desktop] › tests/e2e/responsive.spec.ts:156:5 › /en/ Home — composición responsive › F31 — distribución de Descubre TGCV (464ms)
+  ✓  12 [chromium-desktop] › tests/e2e/responsive.spec.ts:211:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados (3.0s)
+  ✓   9 [chromium-desktop] › tests/e2e/playground.spec.ts:4:3 › Playground /en/ (6.6s)
+  ✓  13 [chromium-tablet] › tests/a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú (3.2s)
+  ✓  14 [chromium-tablet] › tests/e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado (2.6s)
+  ✓  16 [chromium-tablet] › tests/e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado (1.8s)
+  ✓  15 [chromium-tablet] › tests/a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú (3.3s)
+  ✓  18 [chromium-tablet] › tests/e2e/responsive.spec.ts:149:5 › / Home — composición responsive › F30 — distribución de Ámbitos (843ms)
+  ✓  19 [chromium-tablet] › tests/e2e/responsive.spec.ts:156:5 › / Home — composición responsive › F31 — distribución de Descubre TGCV (521ms)
+  -  20 [chromium-tablet] › tests/e2e/responsive.spec.ts:211:5 › / Home — transiciones responsive › F34 — límites responsive aprobados
+  ✓  21 [chromium-tablet] › tests/e2e/responsive.spec.ts:149:5 › /en/ Home — composición responsive › F30 — distribución de Ámbitos (681ms)
+  ✓  22 [chromium-tablet] › tests/e2e/responsive.spec.ts:156:5 › /en/ Home — composición responsive › F31 — distribución de Descubre TGCV (790ms)
+  -  23 [chromium-tablet] › tests/e2e/responsive.spec.ts:211:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados
+  ✓  17 [chromium-tablet] › tests/e2e/playground.spec.ts:4:3 › Playground / (6.3s)
+  ✓  24 [chromium-mobile] › tests/a11y/home-bilingual.accessibility.spec.ts:5:3 › Home es — selector y menú (3.1s)
+  ✓  26 [chromium-mobile] › tests/a11y/home-bilingual.accessibility.spec.ts:5:3 › Home en — selector y menú (2.4s)
+  ✓  27 [chromium-mobile] › tests/e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado (1.3s)
+  ✓  25 [chromium-tablet] › tests/e2e/playground.spec.ts:4:3 › Playground /en/ (5.9s)
+  ✓  28 [chromium-mobile] › tests/e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado (1.4s)
+  ✓  30 [chromium-mobile] › tests/e2e/responsive.spec.ts:149:5 › / Home — composición responsive › F30 — distribución de Ámbitos (608ms)
+  ✓  31 [chromium-mobile] › tests/e2e/responsive.spec.ts:156:5 › / Home — composición responsive › F31 — distribución de Descubre TGCV (1.2s)
+  -  32 [chromium-mobile] › tests/e2e/responsive.spec.ts:211:5 › / Home — transiciones responsive › F34 — límites responsive aprobados
+  ✓  33 [chromium-mobile] › tests/e2e/responsive.spec.ts:149:5 › /en/ Home — composición responsive › F30 — distribución de Ámbitos (533ms)
+  ✓  34 [chromium-mobile] › tests/e2e/responsive.spec.ts:156:5 › /en/ Home — composición responsive › F31 — distribución de Descubre TGCV (614ms)
+  -  35 [chromium-mobile] › tests/e2e/responsive.spec.ts:211:5 › /en/ Home — transiciones responsive › F34 — límites responsive aprobados
+  ✓  29 [chromium-mobile] › tests/e2e/playground.spec.ts:4:3 › Playground / (6.2s)
+  ✓  36 [chromium-mobile] › tests/e2e/playground.spec.ts:4:3 › Playground /en/ (5.0s)
+  4 skipped
+  32 passed (51.5s)

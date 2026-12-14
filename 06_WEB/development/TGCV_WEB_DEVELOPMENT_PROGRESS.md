@@ -1,5 +1,9 @@
 # TGCV — Estado y continuidad del desarrollo
 
+## [DEC-WEB-DESIGN-REF-001-COR-001](work-packages/EXEC-002/DEC-WEB-DESIGN-REF-001-COR-001/README.md) · 2026-12-14
+
+AJ-02 y AJ-03 corregidos en 159b177f sobre ff73b0b1. Validación local ES/EN favorable. Dirección mantiene pendiente la aceptación visual definitiva. Se preservan AJ-01, AJ-04 y AJ-05. Exceso interno previo del Footer a 1025px con raíz al 200 % documentado sin intervenir.
+
 ## [DEC-WEB-DESIGN-REF-001](work-packages/EXEC-002/DEC-WEB-DESIGN-REF-001/README.md) · 2026-12-14
 
 Revisión favorable de accae751. AJ-01 a AJ-05 en web/design-ref-001, ff73b0b1. Validación técnica final y comparación local bilingüe favorables. Pendiente aceptación de Dirección. Se conservan las reservas humanas de PT1.1, PT1.2 y PT4.3. Sin inicio de Investiga.
