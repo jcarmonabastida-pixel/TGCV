@@ -2,7 +2,7 @@
 
 ## 1. Situación actual
 
-**F1 · DEC-WEB-DESIGN-003 · Explora pendiente de aceptación visual.** [Candidato ES/EN](https://github.com/jcarmonabastida-pixel/TGCV/commit/4c998b37d044d685363f723c91ee0c2e096c943f) en `web/design-003` sobre `d39775469ccd3fc6d1fce187fce9cc0d2ad7ce13`. [Fuentes aprobadas](../design/explora-v2.9/) y [capturas completas con SHA-256 verificado tras recuperación](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/tree/1c95c9f362c743737c61be990bbb6982e4046f31/06_WEB/DEC-WEB-DESIGN-003). Se mantiene la cabecera y el pie compartidos. Home permanece intacta. Las rutas activas son /explora/ y /en/explore/ con cambio de idioma y ancla interna. Los cuatro conceptos, el ejemplo interactivo y los tres accesos finales se identifican como pendientes hasta disponer de destinos canónicos implementados.
+**F1 · DEC-WEB-DESIGN-003 · Explora aceptada editorial y visualmente por Dirección el 14 de diciembre de 2026, con reservas técnicas controladas.** [Candidato ES/EN](https://github.com/jcarmonabastida-pixel/TGCV/commit/4c998b37d044d685363f723c91ee0c2e096c943f) en `web/design-003` sobre `d39775469ccd3fc6d1fce187fce9cc0d2ad7ce13`. [Fuentes aprobadas](../design/explora-v2.9/) y [capturas completas con SHA-256 verificado tras recuperación](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/tree/1c95c9f362c743737c61be990bbb6982e4046f31/06_WEB/DEC-WEB-DESIGN-003). Se mantiene la cabecera y el pie compartidos. Home permanece intacta. Las rutas activas son /explora/ y /en/explore/ con cambio de idioma y ancla interna. Los cuatro conceptos, el ejemplo interactivo y los tres accesos finales se identifican como pendientes hasta disponer de destinos canónicos implementados.
 
 - Validación local satisfactoria con Astro, ESLint, Prettier, 14 pruebas unitarias y compilación de cinco páginas. Avisos de Starlight por la carpeta docs ausente y de sitemap por falta de site.
 - Inspección local en Chromium para ambos idiomas a 320, 360, 390, 512, 513, 600, 768, 769, 820, 992, 993, 1024, 1100, 1150, 1151, 1280, 1281, 1366 y 1440 px. Sin desbordamiento horizontal de página ni solapamiento entre etiquetas del diagrama. A 1440 px coinciden los ejes de ambas cuadrículas. Con IBM Plex Sans, texto ES normalizado y alturas de las siete secciones coinciden con el boceto a 1440 px. A 390 px solo cambia la altura de la sección de posibilidades (+32 px). Se añade espacio al diagrama hasta 512 px y entre 993 y 1280 px para evitar colisiones.
@@ -77,6 +77,6 @@ Dirección acepta y cierra PT0-TRANS-07. LB0 queda custodiada en TGCV-Evidence (
 
 PT0 y F0: CERRADOS por Dirección con reservas controladas. [Acta de cierre global](work-packages/PT0/PT0-FINAL-CLOSURE.md). No se autoriza todavía la implementación ni nuevos despachos.
 
-## PT1.2 · Pendiente de aceptación · 14 de diciembre de 2026
+## PT1.2 · Diseño aceptado; cierre administrativo pendiente · 14 de diciembre de 2026
 
 [Explora ES/EN y comprobaciones](work-packages/PT1.2/README.md). Hero original incorporado, composición contrastada y capturas actualizadas. Se mantienen las reservas ordinarias de PT1.1.

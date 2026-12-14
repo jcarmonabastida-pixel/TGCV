@@ -20,7 +20,7 @@ Este registro resume las decisiones que gobiernan actualmente la web. No sustitu
 
 ## 2. Arquitectura operativa
 
-**DEC-WEB-DESIGN-003 · 14 de diciembre de 2026.** Dirección aprueba la [Experience v2.9](../design/explora-v2.9/TGCV-Explora-Experience-v2.9.md) y el [boceto v2.9](../design/explora-v2.9/TGCV-Explora-boceto-v2.9.html) para implementar Explora ES/EN en Astro. Esta decisión actualiza el estado de propuesta de los originales, conservados íntegros. La aceptación visual del candidato, la integración y la publicación quedan pendientes. Investiga queda fuera del alcance.
+**DEC-WEB-DESIGN-003 · 14 de diciembre de 2026.** Dirección aprueba la [Experience v2.9](../design/explora-v2.9/TGCV-Explora-Experience-v2.9.md) y el [boceto v2.9](../design/explora-v2.9/TGCV-Explora-boceto-v2.9.html) para implementar Explora ES/EN en Astro. Esta decisión actualiza el estado de propuesta de los originales, conservados íntegros. Dirección acepta definitivamente el diseño editorial y visual del candidato `4c998b37d044d685363f723c91ee0c2e096c943f` el 14 de diciembre de 2026, tras revisión independiente de las cuatro capturas ES/EN. Reservas en seguimiento: matriz oficial de tres navegadores, accesibilidad humana y destinos pendientes. La comprobación local por Dirección, el cierre administrativo de PT1.2, la integración y la publicación permanecen pendientes. Investiga queda fuera del alcance.
 
 **DEC-WEB-DESIGN-002 · aprobada por Dirección.** El boceto v3 fija la referencia visual de Home. Home y Explora establecen el [estándar transversal](../TGCV_WEB_HOME_EXPERIENCE_v0.1.md) de TGCV Web. El alcance se limita a la presentación de Home ES/EN sobre PT1.2, preservando Explora y el espacio del Playground. La custodia del original corresponde a TGCV-Evidence.
 
