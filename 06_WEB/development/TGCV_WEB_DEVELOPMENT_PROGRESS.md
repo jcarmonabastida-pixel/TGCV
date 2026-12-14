@@ -319,3 +319,7 @@ Dirección aprueba el dictamen independiente RC01–RC06 de la primera fase docu
 **RC05.** Q1, Q2 e I5 suman 3 × 1 h. Q3, C4, Q6, E7, E8, E9 y Q10 suman 7 × 0,5 h. Total reconciliado de **6,5 horas humanas estimadas** frente a 6 h en el resumen original. Cada grupo se cuenta una vez. La conciliación conserva el candidato y no imputa horas reales ni cambia la línea base.
 
 [DEC-WEB-PT3.4-CORR-RC-001](work-packages/EXEC-002/DEC-WEB-PT3.4-CORR-RC-001.md) · [Matriz de 16 actuaciones pendientes](work-packages/EXEC-002/PT3.4-CORR-RC-001/matriz.csv). Sin solicitudes cursadas ni cambios de custodia.
+
+### PT4.3-QA-001-PREFLIGHT · 2026-12-14 UTC
+
+Dirección mantiene el STOP de PT4.3-QA-001 y autoriza la [preparación B1 y B2](work-packages/EXEC-002/PT4.3-QA-001-PREFLIGHT.md). Preparación iniciada sin reabrir el desarrollo ni consumir la ejecución hospedada. PT4.3 continúa bloqueado para publicación técnica y despacho hasta acreditar las puertas.
