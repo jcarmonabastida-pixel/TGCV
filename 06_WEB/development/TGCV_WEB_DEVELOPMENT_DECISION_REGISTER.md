@@ -493,3 +493,20 @@ Dirección aprueba TGCV-Aprende-boceto-v0.7.html, que sustituye a v0.6 como refe
 ## DEC-WEB-DESIGN-COLOR-001 · Regla cromática transversal de los fundamentos (2026-12-15)
 
 Dirección aprueba la regla transversal ES/EN para Home, Explora, Investiga, Aprende y futuras páginas que presenten los cuatro fundamentos: separador, icono, título y CTA específicamente asociados a Construcción de Valor / Value Construction utilizarán el token --color-cv (#9C542F); los elementos equivalentes de los otros tres fundamentos utilizarán --color-tg (#176B78). Los textos descriptivos conservan los tokens neutros de lectura. La regla no obliga a añadir elementos inexistentes ni cambia CTA generales, Header, Footer o enlaces no asociados al concepto. Mantener contraste, foco visible, estados hover/focus y subrayado de enlaces activos; no depender exclusivamente del color para transmitir significado. SVG compartidos deben heredar currentColor o aplicar el token correspondiente sin trazos verdes fijos que anulen la regla. Comprobar estilos computados ES/EN, responsive y regresiones de las páginas afectadas. Aprende v0.9 incorpora esta corrección sobre v0.7; su comprobación visual y depósito siguen pendientes. Esta decisión documental no acredita cambios de producción ni autoriza integración o publicación.
+
+
+## DEC-WEB-DESIGN-REF-003 · Consolidación de ajustes PT1.4 · 2026-12-15
+
+AJ-10 (ampliado): en Home, Explora, Investiga y Aprende, ES/EN, título y texto Hero deben quedar fuera de la zona fotográfica visible que interfiera con su lectura. En disposición horizontal, referencia técnica de texto hasta 46% e imagen 50%, degradado lateral; en móvil, apilado y degradado vertical conforme a cada diseño aprobado, imagen a ancho completo. Conservar activos, CTA propios de Home y ausencia de CTA redundantes en las otras páginas. El resultado visual prevalece sobre porcentajes CSS; aplicar a futuras páginas principales.
+
+AJ-11 (ampliado): los cuatro separadores de Fundamentos de Aprende ocupan el ancho completo de cada tarjeta en 4×1, 2×2 y 1×4, en ES/EN y cualquier viewport. Tres TG y cuarto CV, según DEC-WEB-DESIGN-COLOR-001. No extender automáticamente a otros tipos de separador.
+
+AJ-12: CTA de navegación editorial con texto y flecha sin subrayado en reposo; subrayado al hover/foco y foco visible. AJ-13: activar Aprende/Learn desde Home, Explora e Investiga hacia /aprende/ y /en/learn/ respectivamente; no habilitar destinos aún inexistentes ni enlaces conceptuales específicos sin ruta autorizada.
+
+AJ-14 (identificador asignado para trazabilidad): título de sección Home «De las posibilidades al valor» / «From possibilities to value», sin punto final, misma jerarquía h2, tamaño responsive, peso 700 e interlineado que las demás secciones Home. No modificar descripción ni Playground.
+
+AJ-15 (identificador asignado para trazabilidad): Hero Explora con el mismo tratamiento que Investiga y Aprende: TG #176B78, IBM Plex Sans, peso 600, tamaño responsive, interlineado y espaciado equivalentes. Home conserva su título singular bicolor.
+
+Validación exigida: matriz 4 páginas × 2 idiomas × 5 viewports (1440×900, 1152×900, 900×1152, 390×844, 360×800), 40 comprobaciones Hero con capturas y resultado individual. Verificar ausencia de interferencia visual, legibilidad, reflujo y no regresión; separadores Aprende a ancho completo y colores computados; CTA reales ES/EN, sin subrayado en reposo, hover/foco y teclado; equivalencia tipográfica de h2 Home y Hero Explora; conservar Header/Footer y contenido restante. Registrar fallos y repetir controles afectados. No declarar PASS sin evidencia renderizada.
+
+Estado: requisitos solicitados por Dirección y persistidos para prevenir regresiones; aceptación visual final pendiente. Candidatos técnicos sucesivos 5a55d60fef0d2c23d8d04dbb66419380410eaec3, 838ef4b159e77a3c014ac5bd8ddcbde15c41bc5a y 6e1415bf8b15c0d2350535919d4540b1593486d3 (rama web/pt1-4-aprende). No acreditan QA, cierre de WP, integración protegida ni publicación. Esta enmienda prevalece sobre especificaciones anteriores incompatibles; conservar las referencias históricas.

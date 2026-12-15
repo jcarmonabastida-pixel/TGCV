@@ -60,7 +60,7 @@ Un marco práctico para explorar oportunidades, comparar alternativas y orientar
 
 **Conoce los fundamentos en Aprende.**
 
-## 2.4 De las posibilidades al valor.
+## 2.4 De las posibilidades al valor
 
 Experimenta cómo un cambio en las condiciones de un sistema puede abrir nuevas posibilidades de transformación y descubre por qué no todas conducen necesariamente a construir valor.
 
@@ -178,7 +178,7 @@ A practical framework for exploring opportunities, comparing alternatives and gu
 
 **Explore the foundations in Learn.**
 
-## 3.4 From possibilities to value.
+## 3.4 From possibilities to value
 
 Experience how a change in a system's conditions can open up new transformation possibilities and discover why not all of them necessarily contribute to building value.
 
@@ -303,3 +303,10 @@ Preserve the bilingual working copy verbatim. For implementation, apply later ap
 ### CD1.5 — Current reference reconciliation (2026-12-06)
 
 Historical references at CD1.5: Master Brief v5.25, Information Architecture v8.6, Content Blueprint v9.5, Home Experience v3.60 and Home Copy v2.17. Earlier version references in historical decisions retain their original meaning; this metadata reconciliation changes no visitor-facing copy, design decision or implementation. The branch in the header identifies the intended integration branch; this revision is prepared in `web/f0-documentation-consolidation` pending authorized CD1.6 integration.
+
+
+## DEC-WEB-DESIGN-REF-003 · Consolidación de ajustes PT1.4 · 2026-12-15
+
+AJ-14 (identificador asignado para trazabilidad): título de sección Home «De las posibilidades al valor» / «From possibilities to value», sin punto final, misma jerarquía h2, tamaño responsive, peso 700 e interlineado que las demás secciones Home. No modificar descripción ni Playground.
+
+Estado: requisitos solicitados por Dirección y persistidos para prevenir regresiones; aceptación visual final pendiente. Candidatos técnicos sucesivos 5a55d60fef0d2c23d8d04dbb66419380410eaec3, 838ef4b159e77a3c014ac5bd8ddcbde15c41bc5a y 6e1415bf8b15c0d2350535919d4540b1593486d3 (rama web/pt1-4-aprende). No acreditan QA, cierre de WP, integración protegida ni publicación. Esta enmienda prevalece sobre especificaciones anteriores incompatibles; conservar las referencias históricas.

@@ -22,7 +22,7 @@ Se mantienen rutas, orden e identidad. El ancho de navegación y lectura documen
 
 ## Home vigente · v8.9 · DEC-WEB-HOME-REF-001 · 2026-12-14
 
-Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor / From possibilities to value → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
 
 El titular abre directamente la propuesta, con río y dos CTA. La ilustración acompaña tres párrafos sobre el potencial. Las introducciones de conceptos y de participación enlazan las cuatro perspectivas y las cinco invitaciones equivalentes. El Playground distingue acceso, realización y valor antes de presentar los cinco ámbitos exploratorios. Introducción y cierre de ámbitos aprovechan el ancho de la cuadrícula. Se conservan identidad, rutas, navegación y pie.
 
@@ -106,7 +106,7 @@ Systems Thinking is introduced on Home, explained in Explore and developed furth
 
 ### 3.1 Home
 
-Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor / From possibilities to value → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
 
 Ver §29.3. La cabecera mantiene las cinco rutas y el selector de idioma.
 
@@ -554,7 +554,7 @@ Systems Thinking is transversal, not a separate first-release page: introduce it
 
 ### 16.4 Home narrative and language · antecedente histórico
 
-Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor / From possibilities to value → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
 
 The first public release is Spanish and English, conceptually and editorially equivalent. Adapt naturally rather than translate literally. Home must introduce the accessible ecosystem map that distinguishes TGCV, Systems Thinking, Systems Engineering, Transformational Intelligence, Value Construction/VALUE, Labs & Applications and proposed ValueLabOS.
 
@@ -661,7 +661,7 @@ The site-wide header identifies the initiative as **TGCV — Transformaciones Ge
 
 The Home's first substantive message remains the approved visitor question. Do not add a long institutional introduction ahead of it. On narrow screens, the header may visually prioritise “TGCV”, provided the full name remains available accessibly.
 
-Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor / From possibilities to value → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
 
 “Generative” refers to transformations that can change what systems can do or access; it must not be interpreted as a reference only to generative AI, content generation or autonomous self-modification.
 
@@ -1014,7 +1014,7 @@ This is an information/content architecture decision. It does not itself authori
 
 **Secuencia interna**
 
-Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor. / From possibilities to value. → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
+Hero → El potencial de los sistemas / The potential of systems → Cuatro conceptos que se complementan / Four complementary concepts → De las posibilidades al valor / From possibilities to value → De la exploración a la práctica / From exploration to practice → Descubre TGCV / Discover TGCV → Footer.
 
 Conservar el acceso común a Aprende después de las cuatro tarjetas. Las cinco invitaciones mantienen el orden y la jerarquía de la navegación. No crear destinos nuevos ni duplicar Contacto en el pie.
 
@@ -1539,7 +1539,7 @@ Dirección adopta Home v3 (`TGCV-Home-boceto-v3.html`) como referencia visual de
 - Footer legible, identidad y descripción con mayor anchura (aproximadamente 40 % en escritorio), adaptación responsive. El Footer compartido reutiliza el componente Brand de la cabecera con L1 y el descriptor de la página en dos líneas (DEC-WEB-IDENTITY-003). Solo se adaptan escala y espaciado.
 - Accesibilidad, contraste, teclado, foco, equivalencia ES/EN y recursos optimizados; diagramas funcionales, no evidencia científica por sí mismos.
 
-Home: Hero #F7F7F4; El potencial de los sistemas #EEF4F3; Cuatro conceptos #FFFFFF; De las posibilidades al valor. #FBF5EE (arena suave); De la exploración a la práctica #FFFFFF; Descubre TGCV #EEF4F3; Footer #E9ECE9. Esta distribución es específica de Home; las demás páginas adaptan el lenguaje visual a su contenido.
+Home: Hero #F7F7F4; El potencial de los sistemas #EEF4F3; Cuatro conceptos #FFFFFF; De las posibilidades al valor #FBF5EE (arena suave); De la exploración a la práctica #FFFFFF; Descubre TGCV #EEF4F3; Footer #E9ECE9. Esta distribución es específica de Home; las demás páginas adaptan el lenguaje visual a su contenido.
 
 **Invariancia editorial y funcional:** conservar literalmente textos, títulos, traducciones, imágenes aprobadas, orden de secciones, CTA y destinos, funcionalidades y arquitectura. Mantener texto y espacio previsto para Playground, sin anticipar integración experimental. El HTML es referencia visual, no sustituto de Astro ni de los recursos corporativos originales.
 
