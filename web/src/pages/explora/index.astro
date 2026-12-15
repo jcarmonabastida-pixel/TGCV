@@ -995,4 +995,8 @@ const anchor = es ? 'perspectiva' : 'perspective';
   }
   .next a { text-decoration: none; color: inherit; }
   .next a:hover, .next a:focus-visible { text-decoration: underline; }
+  @container (48rem < width <= 64rem) {
+    .copy { width: 46%; }
+    .intro img { width: 50%; mask-image: linear-gradient(to right, transparent, #000 35%); }
+  }
 </style>

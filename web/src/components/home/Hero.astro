@@ -48,9 +48,9 @@ const t = homeContent[lang].hero;
 </header>
 
 <style>
-@media (48rem < width <= 64rem) {
+@media (850px < width <= 1024px) {
   .hero { isolation: isolate; }
-  .hero__content { position: relative; z-index: 1; }
-  .hero img { mask-image: linear-gradient(to right, transparent 20%, #000 65%); }
+  .hero__content { position: relative; z-index: 1; max-width: 46%; }
+  .hero img { width: 50%; mask-image: linear-gradient(to right, transparent, #000 35%); }
 }
 </style>

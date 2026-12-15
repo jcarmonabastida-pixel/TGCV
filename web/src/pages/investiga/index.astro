@@ -313,4 +313,8 @@ const paths = {
   }
   a.invitation { text-decoration: none; }
   a.invitation:hover, a.invitation:focus-visible { text-decoration: underline; }
+  @media (48rem < width <= 64rem) {
+    .hero-copy { width: 46%; }
+    .hero img { width: 50%; mask-image: linear-gradient(to right, transparent, #000 35%); }
+  }
 </style>
