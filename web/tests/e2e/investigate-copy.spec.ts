@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { expect, test } from '@playwright/test';
-import { investigateRoutes } from '../../src/lib/site-navigation';
+import { investigateRoutes, learnRoutes } from '../../src/lib/site-navigation';
 
 // SHA-256 of visible units joined with LF, no trailing LF. Source:
 // d122286f / 06_WEB / TGCV_WEB_INVESTIGATE_COPY_v1.0.md.
@@ -132,7 +132,7 @@ for (const lang of ['es', 'en'] as const) {
   test('Copy v1.0 + AJ-06 ' + lang, async ({ page }) => {
     await page.goto(investigateRoutes[lang]);
     const main = page.getByRole('main');
-    const body = await main.locator('h1,h2,h3,p,a').allInnerTexts();
+    const body = await main.locator('h1,h2,h3,p,a:not(p a)').allInnerTexts();
     const labels = await main
       .locator('.hero strong,figure strong,figure span,figure figcaption,figure li')
       .allInnerTexts();
@@ -145,7 +145,12 @@ for (const lang of ['es', 'en'] as const) {
           .digest('hex'),
       ),
     ).toEqual([approved[lang][1]]);
-    await expect(main.getByRole('link')).toHaveCount(0);
-    await expect(main.locator('article :is(a,button,[tabindex],[role=link])')).toHaveCount(0);
+    const link = main.getByRole('link');
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAccessibleName(lang === 'es' ? 'Acceder al conocimiento →' : 'Access knowledge →');
+    await expect(link).toHaveAttribute('href', learnRoutes[lang]);
+    await expect(main.locator('article :is(a,button,[tabindex],[role=link])')).toHaveCount(1);
+    await link.press('Enter');
+    await expect(page).toHaveURL(learnRoutes[lang]);
   });
 }
