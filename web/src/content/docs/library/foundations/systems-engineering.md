@@ -3,6 +3,8 @@ title: Ingeniería de Sistemas
 pagefind: false
 ---
 
+![](/icons/systems-engineering.svg)
+
 **Candidato de revisión editorial — no aprobado para publicación.**
 
 
