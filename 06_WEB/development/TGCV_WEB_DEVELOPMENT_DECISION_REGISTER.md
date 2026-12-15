@@ -1,5 +1,9 @@
 # TGCV — Registro de decisiones de desarrollo
 
+## Lectura normativa consolidada · DEC-WEB-QA-RECON-001 · 2026-12-15
+
+Dirección aprueba preservar el diseño revisado y distinguir requisitos vigentes de antecedentes. Las enmiendas aprobadas prevalecen únicamente en las materias que modifican; el resto de requisitos permanece aplicable. DEC-WEB-NAV-002 sustituye las disposiciones históricas sobre el desplegable global Aprende/Learn por un enlace directo ES/EN; no afecta a los controles documentales propios de Starlight. AJ-13 sustituye los destinos provisionales de Aprende en Home, Explora e Investiga por /aprende/ y /en/learn/. AJ-14 fija el título Home «De las posibilidades al valor» / «From possibilities to value» sin punto final. AJ-12 conserva foco visible y subrayado al hover/foco. Las referencias anteriores incompatibles se conservan exclusivamente como historial, no como requisitos de implementación o QA. No se modifican las restantes decisiones, composición, identidad, copy, cobertura ni puertas de aceptación. Véase [expediente de reconciliación](work-packages/EXEC-002/DEC-WEB-QA-RECON-001.md).
+
 ## DEC-WEB-PT1.3-COR-002 · Aceptación del correctivo y preparación de QA
 
 Dirección acepta PT1.3-DOC-001 y el correctivo PT1.3-COR-001, incluido el retorno de 9a198097. Autoriza exclusivamente preparar PT1.3-QA-FINAL-001 reutilizando PT0, sin modificar el candidato ni ejecutar Actions. Quedan sujetos a autorización posterior el despacho y cualquier reintento. PT1.3 continúa pendiente de aceptación integral, sin integración, despliegue ni cierre. Permanecen aprobados AJ-01 a AJ-05 y abiertas A8, A9, A10 y A13. [Expediente único](work-packages/PT1.3-QA-FINAL-001/README.md).
