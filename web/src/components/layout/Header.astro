@@ -1,5 +1,6 @@
 ---
 import Brand from './Brand.astro';
+import ThemeSelect from './ThemeSelect.astro';
 import Container from './Container.astro';
 
 import { available, site, sections, type Locale } from '../../lib/site-navigation';
@@ -8,8 +9,9 @@ interface Props {
   lang: Locale;
   routes: RoutePair;
   themed?: boolean;
+  showTheme?: boolean;
 }
-const { lang, routes, themed = false } = Astro.props;
+const { lang, routes, themed = false, showTheme = false } = Astro.props;
 const locales: Locale[] = ['es', 'en'];
 const t = site[lang];
 ---
@@ -83,6 +85,7 @@ const t = site[lang];
           </>
         ))}
       </nav>
+      {showTheme && <ThemeSelect {lang} />}
     </div>
   </Container>
 </header>

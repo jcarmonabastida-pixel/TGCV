@@ -1,0 +1,30 @@
+---
+import type { Locale } from '../../lib/site-navigation';
+const { lang } = Astro.props as { lang: Locale };
+---
+<label class="theme-select">
+  <span class="theme-label">{lang === 'es' ? 'Apariencia' : 'Appearance'}</span>
+  <select data-tgcv-theme aria-label={lang === 'es' ? 'Apariencia' : 'Appearance'}>
+    <option value="light">{lang === 'es' ? 'Claro' : 'Light'}</option>
+    <option value="dark">{lang === 'es' ? 'Oscuro' : 'Dark'}</option>
+    <option value="auto">{lang === 'es' ? 'Automático' : 'Auto'}</option>
+  </select>
+</label>
+<script>
+  const key = 'starlight-theme';
+  const media = matchMedia('(prefers-color-scheme: dark)');
+  const select = document.querySelector<HTMLSelectElement>('[data-tgcv-theme]');
+  let preference = 'auto';
+  function read() { try { const v = localStorage.getItem(key); return v === 'light' || v === 'dark' ? v : 'auto'; } catch { return preference; } }
+  function apply() { document.documentElement.dataset.theme = preference === 'auto' ? (media.matches ? 'dark' : 'light') : preference; if (select) select.value = preference; }
+  preference = read(); apply();
+  select?.addEventListener('change', () => { preference = select.value; try { localStorage.setItem(key, preference === 'auto' ? '' : preference); } catch {} apply(); });
+  media.addEventListener('change', () => { if (preference === 'auto') apply(); });
+  window.addEventListener('storage', (event) => { if (event.key === key || event.key === null) { preference = read(); apply(); } });
+  window.addEventListener('pageshow', () => { preference = read(); apply(); });
+</script>
+<style>
+.theme-select { display:flex; align-items:center; gap:.3rem; }
+.theme-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+select { color:var(--color-text); background:var(--color-background); border:1px solid var(--color-text-secondary); border-radius:4px; padding:.3rem; font-size:.875rem; max-width:100%; min-height:2rem; }
+</style>

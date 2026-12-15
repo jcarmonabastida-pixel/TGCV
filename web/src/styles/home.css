@@ -311,3 +311,12 @@ body:has(.home-hero-section) main h2 {
   .hero__content { max-width: min(610px, 46%); }
   .hero img { width: 50%; mask-image: linear-gradient(to right, transparent, #000 35%); }
 }
+
+/* Dark theme only: preserve the approved light presentation. */
+:root[data-theme='dark'] body:has(.home-hero-section) .site-header { background:var(--color-paper); }
+:root[data-theme='dark'] .hero__button--primary { color:var(--color-background); }
+:root[data-theme='dark'] .concepts__item { background:var(--color-mist); }
+:root[data-theme='dark'] .concepts__item:last-child, :root[data-theme='dark'] .opportunities__item { background:var(--color-sand); }
+:root[data-theme='dark'] .opportunities__item { border-color:var(--color-cv); }
+:root[data-theme='dark'] .discover__item { border-color:#53636b; }
+:root[data-theme='dark'] .home-hero-section ~ .section .possibilities__preview { background:var(--color-paper); border-color:#53636b; }

@@ -44,3 +44,11 @@
   --focus-outline: 3px solid var(--color-tg);
   --focus-offset: 3px;
 }
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-tg:#83c9d0; --color-cv:#e6ad89;
+  --color-background:#171b20; --color-paper:#20262c;
+  --color-mist:#20363b; --color-sand:#3d2c24; --color-surface:#262c31;
+  --color-text:#e6e9ec; --color-text-secondary:#c4cbd1;
+}
