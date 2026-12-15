@@ -3,6 +3,8 @@ title: Pensamiento Sistémico
 pagefind: false
 ---
 
+![](/icons/systems-thinking.svg)
+
 **Candidato de revisión editorial — no aprobado para publicación.**
 
 
