@@ -881,3 +881,7 @@ Estado: requisitos solicitados por Dirección y persistidos para prevenir regres
 ## DEC-WEB-THEME-001 · Referencia temática Home
 
 Dirección aprueba el sistema global claro, oscuro y automático. Home será la primera referencia visual del modo oscuro, preservando íntegramente el diseño claro aprobado, composición, identidad, copy, activos y navegación. Adaptar tokens, monograma negativo, iconos y degradados Hero; validar ambos idiomas, cinco viewports, contraste y persistencia entre Astro y Starlight. Candidato y aceptación visual pendientes. Véase Master Brief y Acceptance Criteria.
+
+### DEC-WEB-THEME-001-IMP-001 · Revisión visual de referencia
+
+El 2026-12-15 Dirección confirma funcionamiento favorable de Home tras el correctivo de contraste del Playground. Candidato `web/theme-001`, commit `21ad4d1fc0c559bc6105c637c4f1d4ca2d7f07b7`. Se adopta como referencia para extender la adaptación temática a Explora, Investiga y Aprende. Esta confirmación visual no acredita por sí sola QA integral, contraste WCAG, sincronización exhaustiva ni integración/publicación. Pendiente armonizar selector con Starlight y validar regresiones.
