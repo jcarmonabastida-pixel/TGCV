@@ -10,3 +10,18 @@ Original revision 5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f
 - 06_WEB/design/foundations/illustrations/PS-03.en.svg: 05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-051/source/pressure-feedback-loop.en.svg (blob dfb10c7f9eee801b818180c140a9148c5d0a5cd3)
 
 Exact source copies; visual and editorial acceptance pending. No public deployment.
+
+## New draft diagrams
+
+- IS-01: Necesidades, requisitos y arquitectura / Needs, requirements and architecture. Source: Foundations Copy v0.1, commit 78e702a0. New schematic draft; visual and scientific review pending.
+- IS-02: Diseño, integración y evaluación / Design, integration and assessment. Source: Foundations Copy v0.1, commit 78e702a0. New schematic draft; visual and scientific review pending.
+- IS-03: Migración de configuración / Configuration migration. Source: Foundations Copy v0.1, commit 78e702a0. New schematic draft; visual and scientific review pending.
+- IT-01: Ejecutar frente a razonar / Executing versus reasoning. Source: Foundations Copy v0.1, commit 78e702a0. New schematic draft; visual and scientific review pending.
+- IT-02: Dimensiones candidatas / Candidate dimensions. Source: Foundations Copy v0.1, commit 78e702a0. New schematic draft; visual and scientific review pending.
+- IT-03: Anticipar posibilidades futuras / Anticipating future possibilities. Source: Foundations Copy v0.1, commit 78e702a0. New schematic draft; visual and scientific review pending.
+- CV-01: Oportunidad y valor contextual / Opportunity and contextual value. Source: Foundations Copy v0.1, commit 78e702a0. New schematic draft; visual and scientific review pending.
+- CV-02: Alternativas y decisiones / Alternatives and decisions. Source: Foundations Copy v0.1, commit 78e702a0. New schematic draft; visual and scientific review pending.
+- CV-03: Resultados y aprendizaje / Outcomes and learning. Source: Foundations Copy v0.1, commit 78e702a0. New schematic draft; visual and scientific review pending.
+- INT-01: Cuatro perspectivas complementarias / Four complementary perspectives. Source: Foundations Copy v0.1, commit 78e702a0. New schematic draft; visual and scientific review pending.
+
+These are preliminary labelled compositions, not final explanatory diagrams. No validated relationships or causal claims implied.
