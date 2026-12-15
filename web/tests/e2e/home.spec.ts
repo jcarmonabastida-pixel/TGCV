@@ -28,7 +28,7 @@ test.describe('Home — carga e integridad', () => {
       /Abre nuevas posibilidades\.\s*Construye valor\./,
       'El potencial de los sistemas',
       'Cuatro conceptos que se complementan',
-      'De las posibilidades al valor.',
+      'De las posibilidades al valor',
       'De la exploración a la práctica',
       'Descubre TGCV',
     ]);
