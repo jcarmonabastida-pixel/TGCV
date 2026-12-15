@@ -118,6 +118,20 @@ for (const lang of ['es','en']) {
         return {shortcutInside: k.width===0 || (k.left>=b.left-1 && k.right<=b.right+1 && k.top>=b.top-1 && k.bottom<=b.bottom+1), fullWidth: Math.abs(g.width-h.width)<=1, overflow:document.documentElement.scrollWidth>innerWidth+1};
       });
       expect(geometry).toEqual({shortcutInside:true,fullWidth:true,overflow:false});
+      const residual = await header.evaluate(el => {
+        const button=el.querySelector('button[data-open-modal]')!;
+        const icon=button.querySelector('svg')!.getBoundingClientRect();
+        const label=button.querySelector('span')!.getBoundingClientRect();
+        const global=el.querySelector('.tgcv-global')!;
+        const shadow=getComputedStyle(global).boxShadow;
+        return {labelGap:label.width>0?label.left-icon.right:0,shadow,globalRight:global.getBoundingClientRect().right,viewport:document.documentElement.clientWidth};
+      });
+      if(width>=900) expect(residual.labelGap).toBeLessThanOrEqual(16);
+      if(width<800) {
+        expect(residual.shadow).not.toBe('none');
+        const offset=Number(residual.shadow.match(/(-?[\d.]+)px/)?.[1]??0);
+        expect(residual.globalRight+offset).toBeGreaterThanOrEqual(residual.viewport-24);
+      }
       await testInfo.attach(`COR008-${lang}-${width}-auto`,{body:await page.screenshot(),contentType:'image/png'});
       await select.selectOption('dark');
       await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
