@@ -8,7 +8,7 @@ Routes: /library/foundations/{systems-thinking,systems-engineering,transformatio
 
 # ES
 
-## Pensamiento sistémico
+## Pensamiento Sistémico
 
 Comprender un sistema exige mirar más allá de sus componentes. Importa cómo se organizan, qué relaciones mantienen y bajo qué condiciones funcionan.
 
@@ -34,9 +34,9 @@ El pensamiento sistémico aporta una perspectiva para comprender el sistema. TGC
 
 ### Referencias
 
-Meadows (2008), *Thinking in Systems*; INCOSE (2023), *Systems Engineering Handbook*. Base editorial: Valor Transformacional, capítulo 1, versión 1.20.
+Meadows (2008), *Thinking in Systems*; INCOSE (2023), *Ingeniería de Sistemas Handbook*. Base editorial: Valor Transformacional, capítulo 1, versión 1.20.
 
-## Ingeniería de sistemas: comprender, diseñar e integrar sistemas
+## Ingeniería de Sistemas: comprender, diseñar e integrar sistemas
 
 Los sistemas diseñados y construidos reúnen componentes, relaciones, interfaces y condiciones de operación. Para desarrollarlos o intervenir en ellos no basta con estudiar cada elemento por separado: es necesario comprender cómo funciona el conjunto y qué necesita para responder a su propósito.
 
@@ -89,11 +89,11 @@ Que una transformación sea accesible no significa que se ejecute. Que se ejecut
 
 ## Perspectivas relacionadas, funciones diferentes
 
-**Systems Thinking — comprender el sistema**
+**Pensamiento Sistémico — comprender el sistema**
 
 Una perspectiva para examinar límites, elementos, relaciones, condiciones y dinámicas, y evitar reducir el sistema a sus componentes aislados.
 
-**Systems Engineering — trabajar con el sistema**
+**Ingeniería de Sistemas — trabajar con el sistema**
 
 Una disciplina de ingeniería que aplica prácticas y métodos para definir necesidades y requisitos, modelar, diseñar, desarrollar, integrar y evaluar sistemas.
 
@@ -101,7 +101,7 @@ Una disciplina de ingeniería que aplica prácticas y métodos para definir nece
 
 Un programa de investigación que estudia cómo cambian las transformaciones accesibles de los sistemas y qué consecuencias pueden seguirse.
 
-**Transformational Intelligence — razonar sobre esas posibilidades**
+**Inteligencia Transformacional — razonar sobre esas posibilidades**
 
 Un concepto de capacidad integradora en desarrollo, relacionado con comprender sistemas, razonar sobre transformaciones accesibles y trayectorias, y orientar el cambio. No se presenta como una capacidad operativa generalmente validada.
 
@@ -112,15 +112,15 @@ Estas perspectivas están relacionadas, pero no son equivalentes ni forman neces
 Estas referencias ofrecen marcos y guías reconocidos para profundizar en la disciplina:
 
 - [ISO/IEC/IEEE 15288:2023 — Systems and software engineering: System life cycle processes](https://www.iso.org/standard/81702.html). Norma internacional que establece un marco común de procesos del ciclo de vida; no prescribe un único modelo de ciclo de vida ni una metodología concreta.
-- [INCOSE Systems Engineering Handbook, 5th edition](https://www.incose.org/resources-publications/technical-publications/se-handbook/). Guía de referencia sobre conceptos, procesos y prácticas de ingeniería de sistemas.
-- [NASA Systems Engineering Handbook](https://science.nasa.gov/wp-content/uploads/2023/04/nasa_systems_engineering_handbook_0.pdf). Manual práctico de referencia disponible públicamente.
+- [INCOSE Ingeniería de Sistemas Handbook, 5th edition](https://www.incose.org/resources-publications/technical-publications/se-handbook/). Guía de referencia sobre conceptos, procesos y prácticas de ingeniería de sistemas.
+- [NASA Ingeniería de Sistemas Handbook](https://science.nasa.gov/wp-content/uploads/2023/04/nasa_systems_engineering_handbook_0.pdf). Manual práctico de referencia disponible públicamente.
 
 
-## Transformational Intelligence: razonar sobre lo que un sistema puede llegar a hacer
+## Inteligencia Transformacional: razonar sobre lo que un sistema puede llegar a hacer
 
 ¿Qué cambiaría si un sistema no solo pudiera ejecutar las transformaciones que tiene disponibles, sino también comprender cómo se relacionan sus posibilidades y cómo pueden cambiar?
 
-**Transformational Intelligence (Inteligencia Transformacional, TI)** es un concepto de capacidad en desarrollo que explora cómo un sistema puede representar, evaluar y utilizar información sobre las transformaciones que tiene a su alcance y sobre cómo esas posibilidades pueden evolucionar, para orientar sus elecciones y adaptar su comportamiento.
+**Inteligencia Transformacional (Inteligencia Transformacional, TI)** es un concepto de capacidad en desarrollo que explora cómo un sistema puede representar, evaluar y utilizar información sobre las transformaciones que tiene a su alcance y sobre cómo esas posibilidades pueden evolucionar, para orientar sus elecciones y adaptar su comportamiento.
 
 No se trata únicamente de hacer más cosas. Se trata de investigar cómo un sistema puede utilizar información sobre su propio espacio de posibilidades para considerar qué puede hacer, qué alternativas tiene y cómo una transformación puede modificar lo que estará a su alcance después.
 
@@ -134,13 +134,13 @@ Conviene distinguir tres cuestiones:
 
 - **Dinámica del espacio de transformaciones:** cómo cambian las transformaciones accesibles de un sistema cuando cambian sus condiciones, relaciones o estado.
 - **Manejo de transformaciones:** cómo se identifican, comparan, seleccionan, coordinan y realizan transformaciones.
-- **Inteligencia transformacional:** la hipótesis de que un sistema puede utilizar información sobre la estructura y evolución de ese espacio para razonar sobre sus posibilidades y adaptar su comportamiento.
+- **Inteligencia Transformacional:** la hipótesis de que un sistema puede utilizar información sobre la estructura y evolución de ese espacio para razonar sobre sus posibilidades y adaptar su comportamiento.
 
 Observar que el espacio de transformaciones cambia no demuestra que el sistema razone sobre esos cambios. Y que una transformación se ejecute correctamente tampoco demuestra, por sí solo, que exista inteligencia transformacional.
 
 ## Una capacidad que estamos explorando
 
-La investigación sobre Transformational Intelligence considera varias dimensiones funcionales. Son dimensiones candidatas que ayudan a formular y estudiar la capacidad; no constituyen componentes validados ni una secuencia obligatoria.
+La investigación sobre Inteligencia Transformacional considera varias dimensiones funcionales. Son dimensiones candidatas que ayudan a formular y estudiar la capacidad; no constituyen componentes validados ni una secuencia obligatoria.
 
 **Representación**
 
@@ -180,23 +180,23 @@ La cuestión cambia si el sistema también utiliza información sobre las posibi
 
 La diferencia que queremos explorar está en el uso de información sobre el espacio de transformaciones para orientar la actuación, no simplemente en la ejecución de una operación.
 
-Este ejemplo es una ilustración conceptual. No describe una implementación de Transformational Intelligence ni un caso experimental validado.
+Este ejemplo es una ilustración conceptual. No describe una implementación de Inteligencia Transformacional ni un caso experimental validado.
 
-## ¿Es Transformational Intelligence lo mismo que inteligencia artificial?
+## ¿Es Inteligencia Transformacional lo mismo que inteligencia artificial?
 
 No. Son conceptos de distinto tipo.
 
 **Inteligencia artificial** agrupa métodos y sistemas computacionales diseñados para realizar tareas asociadas a capacidades como la percepción, el aprendizaje, la predicción, la generación o la toma de decisiones.
 
-**Transformational Intelligence** es un concepto de capacidad que pregunta cómo un sistema puede utilizar información sobre sus transformaciones accesibles y la evolución de sus posibilidades para orientar sus elecciones y adaptar su comportamiento.
+**Inteligencia Transformacional** es un concepto de capacidad que pregunta cómo un sistema puede utilizar información sobre sus transformaciones accesibles y la evolución de sus posibilidades para orientar sus elecciones y adaptar su comportamiento.
 
 Algunas técnicas de inteligencia artificial podrían contribuir a implementar funciones relacionadas con TI. También podrían utilizarse software convencional, razonamiento humano o sistemas híbridos. TI no requiere necesariamente inteligencia artificial generativa y no es una nueva denominación para la IA.
 
 Tampoco sustituye a otras perspectivas y disciplinas:
 
-- **Systems Thinking** aporta una perspectiva para comprender sistemas, límites, relaciones, contexto y dinámicas.
-- **Systems Engineering** reúne prácticas de ingeniería para definir, modelar, diseñar, integrar e evaluar sistemas.
-- **Transformational Intelligence** explora una capacidad relacionada con el uso de información sobre las transformaciones accesibles y cómo evolucionan.
+- **Pensamiento Sistémico** aporta una perspectiva para comprender sistemas, límites, relaciones, contexto y dinámicas.
+- **Ingeniería de Sistemas** reúne prácticas de ingeniería para definir, modelar, diseñar, integrar e evaluar sistemas.
+- **Inteligencia Transformacional** explora una capacidad relacionada con el uso de información sobre las transformaciones accesibles y cómo evolucionan.
 
 Son conceptos relacionados, pero no equivalentes ni intercambiables.
 
@@ -226,20 +226,20 @@ Pero estas son posibilidades que motivan la investigación, no beneficios demost
 
 ## Una línea de investigación abierta
 
-Transformational Intelligence continúa siendo un concepto en desarrollo. Entre las cuestiones abiertas están su definición operacional, la identificación de medidas independientes, su diferenciación respecto a capacidades ya conocidas y la evidencia necesaria para establecer si aporta una contribución explicativa propia.
+Inteligencia Transformacional continúa siendo un concepto en desarrollo. Entre las cuestiones abiertas están su definición operacional, la identificación de medidas independientes, su diferenciación respecto a capacidades ya conocidas y la evidencia necesaria para establecer si aporta una contribución explicativa propia.
 
-**TGCV investiga cómo cambian las transformaciones accesibles de los sistemas y qué consecuencias pueden seguirse de esos cambios. Transformational Intelligence explora si y cómo un sistema puede utilizar información sobre esas posibilidades para orientar su comportamiento.**
+**TGCV investiga cómo cambian las transformaciones accesibles de los sistemas y qué consecuencias pueden seguirse de esos cambios. Inteligencia Transformacional explora si y cómo un sistema puede utilizar información sobre esas posibilidades para orientar su comportamiento.**
 
 La relación entre ambas líneas es objeto de investigación; no debe interpretarse como una capacidad ya demostrada ni como una garantía de construcción de valor.
 
 
-## Value Construction
+## Construcción de Valor
 
 ### ¿Cómo puede un sistema convertir una oportunidad en valor?
 
 Una oportunidad no se convierte en valor por el simple hecho de identificarla. Antes de decidir qué hacer, necesitamos comprender qué está ocurriendo, a quién afecta, cómo funciona el sistema y qué condiciones podrían permitir un cambio útil.
 
-**Value Construction** aborda precisamente ese recorrido: combinar conocimiento, capacidades y oportunidades para producir resultados que tengan valor en un contexto determinado.
+**Construcción de Valor** aborda precisamente ese recorrido: combinar conocimiento, capacidades y oportunidades para producir resultados que tengan valor en un contexto determinado.
 
 **VALUE** es el nombre de trabajo de un framework aplicado —con el descriptor **Transformational Value Framework**— que estructura cómo abordar ese trabajo: comprender la oportunidad y el sistema, conectar conocimiento y evidencia, explorar alternativas, decidir, actuar cuando exista autorización y aprender de los resultados. Su metodología está en desarrollo y debe evaluarse por sus propios méritos; no es una metodología validada por TGCV.
 
@@ -883,3 +883,8 @@ The relationship between TGCV and VALUE is complementary and represents a line o
 - 06_WEB/archive/2026-12-04/TGCV_WEB_VALUE_CONSTRUCTION_COPY_v0.1.md
 
 Pending: reconcile TI with current Core and VALUE with current methodology; review archived claims and references; harmonise headings and length; integrate conceptual symbols and real links; bilingual review and QA. No publication or acceptance implied.
+
+
+## Requisitos editoriales de Dirección · 2026-12-15
+
+Denominaciones ES: Pensamiento Sistémico, Ingeniería de Sistemas, Inteligencia Transformacional y Construcción de Valor. Aplicar a títulos, navegación, texto conceptual, referencias cruzadas e ilustraciones; conservar títulos bibliográficos originales, nombres propios y rutas técnicas. Incorporar ilustraciones didácticas clave ES/EN, reutilizando figuras aprobadas del libro cuando proceda y preservando su autoridad. Propuesta de producción (cantidad y selección aún no aprobadas): tres parejas por fundamento y una integradora; SVG nativo, IBM Plex Sans, paleta TGCV, pies y textos alternativos, contraste y revisión móvil. No representar hipótesis como evidencia ni relaciones complementarias como cadena causal. Revisar la localización automática para conservar títulos bibliográficos originales antes de aceptación.
