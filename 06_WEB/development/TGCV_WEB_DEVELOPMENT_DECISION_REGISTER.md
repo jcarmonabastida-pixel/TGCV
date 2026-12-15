@@ -596,3 +596,7 @@ Dirección aprueba separar lectura pública, consulta científica especializada 
 
 ## DEC-WEB-PT3.5-PILOT-QA-FINAL-001
 Dirección autoriza campaña completa hospedada, preparación, custodia, corrección y repetición afectada. Build v0.5 comunicado PASS y revisión visual favorable por Dirección, sin log nuevo recibido. Candidato editorial 8d4204f25e8ca0350fa50a0eda874c24414986ea; rama QA qa/pt3-5-next2-final-001 SHA 4a1e036023decc8a77a76d4977c4c778a63a2a03. Workflow existente en main, despacho full con rama y SHA exactos, sin modificar main. Dos archivos de pruebas añadidos; ejecución pendiente, cobertura efectiva por verificar. Inspección SVG tipográfica y accesibilidad humana pendientes. No publicación ni gasto adicional Codex. TRACK pendiente.
+
+
+## PT2.2-COR-008-A · Aceptación de diseño por Dirección · 2026-12-15
+Dirección acepta AJ-18–22 y congela c23bdea423d8045439df37242de631ab2f09cf0b. Dos filas de cabecera y tercera banda intradocumental en compacto; tres funciones independientes. QA-002 49611215788: 198/198 PASS. Requisitos vigentes detallados en Starlight Experience y Acceptance Criteria, prevalecen sobre antecedentes incompatibles. No reabrir diseño salvo defecto acreditado. Pendientes revisión EN, regresión full, custodia, integración y TRACK; no cierre PT2.2 ni publicación.
