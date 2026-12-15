@@ -33,3 +33,7 @@ Prioridad no implica permiso ni integridad. Mantener reservas PT3.4, C09 empíri
 
 ## Procedimiento reutilizable
 Aplicar [Scientific Sheet Production Protocol v0.1](pt3.5-scientific-sheet-production-protocol-v0.1.md) y [matriz maestra v0.2](pt3.5-catalogue-master-v0.2.csv). Se preserva v0.1. Dirección solicita persistir proceso, prioridad y propósito antes de Rust.
+
+
+## Modelo escalable
+El procedimiento vigente es [Scientific Sheet Production Protocol v0.2](pt3.5-scientific-sheet-production-protocol-v0.2.md). Sustituye v0.1 en el modelo operativo, conserva sus controles. Producción y aceptación por lotes, revisión científica individual. Primer lote PT3.5-LOT-01 propuesto.

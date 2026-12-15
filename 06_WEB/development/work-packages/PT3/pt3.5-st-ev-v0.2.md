@@ -19,3 +19,7 @@ Dirección aprueba separar lectura pública, consulta científica especializada 
 
 ## PT3.5-CAT-REV-001 · Procedimiento y prioridades
 Aplicar catálogo v0.2, matriz maestra v0.2 y protocolo reutilizable de producción v0.1 del mismo directorio. No sustituye restricciones ST/EV ni autorización individual. TRACK pendiente.
+
+
+## Producción escalable por lotes
+Aplicar pt3.5-scientific-sheet-production-protocol-v0.2.md, conservando controles individuales de ST/EV. Dirección solicita persistencia del modelo y diagrama. Sin autorización implícita de integración/publicación. TRACK pendiente.
