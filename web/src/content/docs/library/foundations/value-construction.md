@@ -18,6 +18,10 @@ Una oportunidad no se convierte en valor por el simple hecho de identificarla. A
 
 No se trata de aplicar una receta ni de empezar eligiendo una solución. Se trata de comprender primero, explorar después y decidir con fundamento qué merece la pena hacer, qué hace falta para hacerlo y cómo aprender de lo que ocurra.
 
+Imaginemos una clínica ambulatoria de tamaño medio que recibe quejas por demoras en la asignación de citas. La dirección sospecha que puede haber problemas de coordinación entre recepción, administración y profesionales sanitarios, pero todavía no conoce la causa.
+
+Este escenario es ficticio. Sirve para mostrar cómo podría organizarse el razonamiento con VALUE; no describe una intervención real ni una experiencia validada.
+
 ## 1. Construir valor empieza por comprender la oportunidad
 
 ¿Qué significa mejorar una situación? ¿Para quién sería una mejora? ¿Qué debería cambiar y qué no podemos poner en riesgo?
@@ -36,6 +40,10 @@ El valor es contextual. Depende de quién considera valioso un resultado, de qu�
 
 **Una oportunidad merece ser investigada; todavía no es una solución ni un resultado valioso.**
 
+
+**El ejemplo de la clínica.** La pregunta no es simplemente cómo asignar citas más deprisa. Es cómo mejorar el acceso oportuno sin deteriorar la calidad asistencial, perjudicar a pacientes con mayores necesidades ni generar una carga de trabajo insostenible.
+
+Antes de proponer cambios habría que averiguar dónde se acumulan las solicitudes, cuánto tiempo permanecen pendientes, qué tipos de solicitudes se ven afectados, qué capacidad existe y qué información está realmente disponible. La sospecha inicial sobre la coordinación es solo una hipótesis entre varias.
 
 ![Clínica ficticia: criterios contextuales](/images/foundations/CV-01.es.svg)
 
@@ -63,6 +71,10 @@ El modelo tampoco pretende describir exhaustivamente toda una organización. Su 
 
 **Comprender el sistema no significa tener toda la información. Significa saber qué conocemos, qué no conocemos y qué necesitamos averiguar para avanzar con responsabilidad.**
 
+**El ejemplo de la clínica.** El análisis considera a pacientes y cuidadores, recepción, administración de citas, coordinación, profesionales sanitarios, sistemas de registro y dirección de operaciones. Examina cómo se reciben y registran las solicitudes, cómo se revisan y asignan, cuándo se requiere una interfaz clínica y cómo se comunica y sigue el estado de cada solicitud.
+
+El modelo también hace visibles las incertidumbres: qué funciones existen realmente, quién tiene autoridad, qué datos se registran, qué dependencias condicionan el proceso y dónde podrían producirse bloqueos. No se presupone que la representación inicial sea ya una descripción verificada de una clínica real.
+
 ## 3. Explorar posibilidades sin dar por supuesta la respuesta
 
 Cuando entendemos mejor la oportunidad y el sistema, podemos explorar alternativas.
@@ -85,6 +97,16 @@ La evidencia acompaña todo el recorrido. No consiste únicamente en reunir dato
 
 **Diseñar alternativas es abrir posibilidades de intervención y, al mismo tiempo, hacer explícito qué tendría que ser cierto para que cada una merezca la pena.**
 
+**El ejemplo de la clínica.** El caso considera cinco opciones:
+
+- Mantener el proceso y mejorar la medición.
+- Revisar diariamente las solicitudes pendientes y sus bloqueos.
+- Mejorar la información disponible al recibir cada solicitud.
+- Aumentar la capacidad si los datos justifican esa necesidad.
+- Rediseñar el proceso completo.
+
+Cada alternativa responde a una posible explicación distinta y exige comprobar supuestos diferentes. No se asigna una puntuación artificial ni se presenta una opción como ganadora por anticipado.
+
 ## 4. Decidir con evidencia y actuar con responsabilidad
 
 Explorar opciones no obliga a elegir una ni a ejecutarla.
@@ -105,6 +127,12 @@ La ejecución requiere autorización explícita de la autoridad competente, con 
 Cuando se actúa, también importa observar cómo se desarrolla el trabajo, qué se ha llevado a cabo realmente, qué se ha desviado del plan y qué efectos aparecen. La actividad completada no demuestra por sí misma que se haya creado valor.
 
 
+**El ejemplo de la clínica.** Dentro del escenario ficticio, se selecciona la revisión diaria de solicitudes pendientes como opción preferida para desarrollar el diseño de una posible prueba limitada. Pero esa selección no constituye autorización para ejecutarla. Antes habría que acordar criterios de evaluación, confirmar capacidad y responsabilidades, proteger las reglas clínicas de prioridad y obtener autorización formal.
+
+El caso incluye un diseño hipotético de prueba y cifras inventadas para ilustrar cómo podrían registrarse resultados y efectos adversos. No hubo ejecución real, no existen observaciones de una clínica y esas cifras no prueban eficacia ni causalidad. Por tanto, el ejemplo no permite afirmar que la revisión diaria funcione ni que se haya construido valor.
+
+Lo que muestra es otra cosa: cómo pasar de una sospecha inicial a una oportunidad delimitada, comprender el sistema, comparar alternativas, hacer explícita una decisión y reconocer qué falta antes de actuar.
+
 ![Alternativas y autorización](/images/foundations/CV-02.es.svg)
 
 *Alternativas y autorización.*
@@ -124,6 +152,8 @@ VALUE concibe este recorrido como un proceso iterativo, no como una secuencia r�
 
 El propósito es desarrollar la capacidad de un sistema para construir valor de forma deliberada y aprender de ese proceso. Esa es una capacidad objetivo de la metodología, no una medida de eficacia ya validada.
 
+
+En la clínica ficticia, una evaluación hipotética compararía el acceso, las salvaguardas de prioridad clínica y la carga del personal. La figura ilustra cómo esas observaciones podrían orientar la decisión de mantener, revisar o detener la intervención; no se ha realizado ninguna prueba real.
 
 ![Resultados y aprendizaje](/images/foundations/CV-03.es.svg)
 
@@ -161,49 +191,9 @@ ALIGN es la condición de entrada y gobernanza; las seis fases constituyen el ci
 
 El framework se apoya en registros conectados que ayudan a mantener la trazabilidad entre intención, oportunidad, comprensión del sistema, alternativas, evidencia, decisiones, planes y aprendizaje. No son ocho fases adicionales ni un conjunto de formularios que deban cumplimentarse mecánicamente. Su función es conservar el razonamiento, las fuentes, las decisiones y los cambios a lo largo del trabajo.
 
-## El ciclo operativo de VALUE
+El Value Construction Loop de cinco pasos es un resumen comunicativo, no un segundo proceso. Value Architecture integra el VSM con el VCF. VALUE sigue siendo una metodología de referencia en evolución, separada del Core científico.
 
-ALIGN (alinear valor) establece la entrada y la gobernanza. El VCF comprende seis fases iterativas: SENSE (percibir y descubrir), CONNECT (comprender e integrar), DESIGN (diseñar alternativas), DECIDE (decidir con evidencia), ACT (ejecutar y adoptar) y LEARN (aprender y renovar). Una fase puede reabrirse y una decisión puede concluir que no se debe continuar. El Value Construction Loop de cinco pasos es un resumen comunicativo, no un segundo proceso. El VSM representa el sistema; Value Architecture integra ese modelo con el VCF. Una oportunidad no es una solución. VALUE es una metodología de referencia en evolución, separada del Core científico.
-
-## 7. Un caso ficticio: mejorar el acceso a citas en una clínica
-
-Imaginemos una clínica ambulatoria de tamaño medio que recibe quejas por demoras en la asignación de citas. La dirección sospecha que puede haber problemas de coordinación entre recepción, administración y profesionales sanitarios, pero todavía no conoce la causa.
-
-Este escenario es ficticio. Sirve para mostrar cómo podría organizarse el razonamiento con VALUE; no describe una intervención real ni una experiencia validada.
-
-**Primero, delimitar la oportunidad.**
-
-La pregunta no es simplemente cómo asignar citas más deprisa. Es cómo mejorar el acceso oportuno sin deteriorar la calidad asistencial, perjudicar a pacientes con mayores necesidades ni generar una carga de trabajo insostenible.
-
-Antes de proponer cambios habría que averiguar dónde se acumulan las solicitudes, cuánto tiempo permanecen pendientes, qué tipos de solicitudes se ven afectados, qué capacidad existe y qué información está realmente disponible. La sospecha inicial sobre la coordinación es solo una hipótesis entre varias.
-
-**Después, comprender el sistema.**
-
-El análisis considera a pacientes y cuidadores, recepción, administración de citas, coordinación, profesionales sanitarios, sistemas de registro y dirección de operaciones. Examina cómo se reciben y registran las solicitudes, cómo se revisan y asignan, cuándo se requiere una interfaz clínica y cómo se comunica y sigue el estado de cada solicitud.
-
-El modelo también hace visibles las incertidumbres: qué funciones existen realmente, quién tiene autoridad, qué datos se registran, qué dependencias condicionan el proceso y dónde podrían producirse bloqueos. No se presupone que la representación inicial sea ya una descripción verificada de una clínica real.
-
-**A continuación, comparar alternativas.**
-
-El caso considera cinco opciones:
-
-- Mantener el proceso y mejorar la medición.
-- Revisar diariamente las solicitudes pendientes y sus bloqueos.
-- Mejorar la información disponible al recibir cada solicitud.
-- Aumentar la capacidad si los datos justifican esa necesidad.
-- Rediseñar el proceso completo.
-
-Cada alternativa responde a una posible explicación distinta y exige comprobar supuestos diferentes. No se asigna una puntuación artificial ni se presenta una opción como ganadora por anticipado.
-
-**Por último, decidir qué puede hacerse.**
-
-Dentro del escenario ficticio, se selecciona la revisión diaria de solicitudes pendientes como opción preferida para desarrollar el diseño de una posible prueba limitada. Pero esa selección no constituye autorización para ejecutarla. Antes habría que acordar criterios de evaluación, confirmar capacidad y responsabilidades, proteger las reglas clínicas de prioridad y obtener autorización formal.
-
-El caso incluye un diseño hipotético de prueba y cifras inventadas para ilustrar cómo podrían registrarse resultados y efectos adversos. No hubo ejecución real, no existen observaciones de una clínica y esas cifras no prueban eficacia ni causalidad. Por tanto, el ejemplo no permite afirmar que la revisión diaria funcione ni que se haya construido valor.
-
-Lo que muestra es otra cosa: cómo pasar de una sospecha inicial a una oportunidad delimitada, comprender el sistema, comparar alternativas, hacer explícita una decisión y reconocer qué falta antes de actuar.
-
-## 8. Capacidad de Construcción de Valor e Índice de Valor Sistémico
+## 7. Capacidad de Construcción de Valor e Índice de Valor Sistémico
 
 VALUE persigue desarrollar la **Capacidad de Construcción de Valor (CCV)**: la capacidad de un sistema para construir valor de forma repetida y renovar las capacidades que hacen posible ese trabajo.
 
@@ -213,7 +203,7 @@ El **Índice de Valor Sistémico (IVS)** es una línea de medición exploratoria
 
 Por tanto, CCV e IVS no deben utilizarse para puntuar o comparar organizaciones ni para afirmar que VALUE ha producido más valor. Son líneas de desarrollo que requieren definición y evaluación específicas. Ninguna de ellas es necesaria para recorrer o aplicar el framework.
 
-## 9. Value Discovery Sprint: una intervención piloto en diseño
+## 8. Value Discovery Sprint: una intervención piloto en diseño
 
 El **Value Discovery Sprint** es un diseño de intervención acotada que busca aplicar VALUE a una oportunidad concreta que todavía no está suficientemente definida.
 
@@ -225,7 +215,7 @@ El diseño actual contempla cinco jornadas de trabajo distribuidas en una o dos 
 
 Si de un Sprint surgiera la propuesta de realizar una prueba o intervención, su ejecución requeriría una decisión y autorización separadas. El Sprint no incluye por sí mismo la implantación ni la demostración de resultados. Tampoco requiere calcular CCV o IVS.
 
-## 10. VALUE, TGCV y ValueLabOS: tres funciones complementarias
+## 9. VALUE, TGCV y ValueLabOS: tres funciones complementarias
 
 VALUE forma parte de un ecosistema conceptual más amplio, pero no debe confundirse con sus otros elementos.
 
