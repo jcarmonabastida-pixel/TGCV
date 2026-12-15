@@ -29,6 +29,8 @@ It is useful to distinguish three questions:
 Observing that a transformation space changes does not demonstrate that the system reasons about those changes. Nor does the successful execution of a transformation, on its own, demonstrate Transformational Intelligence.
 
 
+The two paths in the figure distinguish carrying out an operation from using information about alternatives to guide a choice. The second path illustrates the research hypothesis; it does not establish that the capability exists.
+
 ![Execution versus reasoning](/images/foundations/IT-01.en.svg)
 
 *Execution versus reasoning.*
@@ -65,6 +67,8 @@ Adjusting how transformations are handled and selected as the system, its condit
 These dimensions may relate to one another in different ways. Their precise definition, measurement and individual contribution remain open research questions.
 
 
+The five dimensions surround a common capability hypothesis. Representation can inform evaluation and selection; anticipation can inform present choices, and adaptation can revise how choices are made. These are possible functional relationships, not a validated architecture.
+
 ![Five candidate dimensions](/images/foundations/IT-02.en.svg)
 
 *Five candidate dimensions.*
@@ -88,6 +92,8 @@ The distinction we want to explore lies in using information about the transform
 
 This example is a conceptual illustration. It does not describe an implementation of Transformational Intelligence or a validated experimental case.
 
+
+The figure compares the possibilities before and after a candidate transformation. In the migration example, a choice could change which configurations are subsequently accessible. Anticipating that change requires more than knowing whether the immediate migration is possible.
 
 ![Hypothetical changes in possibilities](/images/foundations/IT-03.en.svg)
 
@@ -125,6 +131,8 @@ Research needs to address questions such as:
 5. Can it anticipate how a transformation changes future possibilities and adapt its behaviour?
 6. Can this capability be distinguished from established mechanisms such as search, selection, learning and adaptation?
 7. Can it be identified across different systems and contexts without depending on a single measure or demonstration?
+
+A particularly useful comparison would hold the currently accessible transformations and relevant conditions constant while varying the information available about their structure or evolution. The question is whether subsequent selection or handling changes in a way that cannot be adequately explained by ordinary execution or existing mechanisms. This is a proposed research strategy, not an experimental result.
 
 Each step requires appropriate measures and tests. Observing transformation-space dynamics is not the same as demonstrating intelligence; demonstrating execution is not the same as demonstrating reasoning; and observing a favourable outcome does not, by itself, establish the existence of this capability.
 
