@@ -10,6 +10,12 @@ pagefind: false
 
 Comprender un sistema exige mirar más allá de sus componentes. Importa cómo se organizan, qué relaciones mantienen y bajo qué condiciones funcionan.
 
+## Comprender el conjunto
+
+Un sistema es un conjunto delimitable de elementos organizados y relacionados cuyo comportamiento se interpreta en un contexto y durante un periodo determinados. Esta definición operativa no exige que todos los elementos interactúen directamente ni que exista un propósito explícito.
+
+Conviene distinguir el sistema de interés, la unidad de análisis y la perspectiva analítica. Podemos estudiar una red de agua, observar una estación de bombeo y adoptar una perspectiva energética o de continuidad del servicio.
+
 ## Delimitar el sistema
 
 El sistema de interés se selecciona según la pregunta del análisis. Su frontera distingue qué elementos y relaciones consideramos dentro y fuera; no tiene por qué coincidir con un perímetro físico. El entorno comprende los elementos y condiciones externos relevantes. El contexto permite interpretar el sistema y su comportamiento. Conviene distinguir el propósito del análisis del propósito, las funciones y los objetivos del propio sistema.
@@ -29,6 +35,12 @@ Las capacidades de los elementos no bastan para explicar el comportamiento del c
 
 *Bucle de realimentación.*
 
+
+## Estados, capacidades y condiciones
+
+El estado describe la condición del sistema en un momento de referencia; el comportamiento describe lo que hace o cómo evoluciona. Una capacidad no equivale a su ejercicio efectivo: una bomba disponible puede depender del suministro eléctrico, del control y de las condiciones hidráulicas para funcionar.
+
+Los sistemas abiertos intercambian materia, energía o información con su entorno. La realimentación puede modificar su respuesta a lo largo del tiempo; los efectos de una intervención pueden aparecer en otros lugares o con retraso.
 
 ## Representar para comprender
 
