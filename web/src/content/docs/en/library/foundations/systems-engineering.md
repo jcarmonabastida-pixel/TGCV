@@ -19,6 +19,8 @@ The starting point is to define the system we intend to develop or modify. This 
 We then represent its elements and how they relate: subsystems, interfaces, dependencies, resources, configurations and constraints. These relationships matter. The capabilities of an individual component do not, by themselves, determine what the complete system can do; the connections between elements and the conditions under which the system operates matter too.
 
 
+The figure connects stakeholder needs to requirements and architecture. Requirements express conditions the system must satisfy; architecture describes how components and interfaces are organised to address them. These relationships can be revisited as understanding improves.
+
 ![Needs, requirements and architecture](/images/foundations/IS-01.en.svg)
 
 *Needs, requirements and architecture.*
@@ -35,6 +37,8 @@ Two activities help assess the system from different perspectives:
 
 This is not a single recipe or necessarily linear sequence. Activities may recur, overlap and be applied at different system levels. Appropriate methods and levels of detail depend on the system, its context, the risks and the objectives of the work.
 
+
+The figure distinguishes two complementary checks: verification against requirements and validation against stakeholder needs. Integration and assessment can reveal issues that require revisiting design decisions.
 
 ![Design, integration and assessment](/images/foundations/IS-02.en.svg)
 
@@ -56,10 +60,16 @@ Verification and validation activities are planned and carried out throughout th
 This is an illustration of engineering reasoning, not a report of an executed migration or a validated case.
 
 
+The figure compares two hypothetical target environments. A configuration that can be migrated when a relevant dependency is available may not be migratable when it is absent. Availability alone does not establish that all other conditions are satisfied.
+
 ![Configuration migration and dependencies](/images/foundations/IS-03.en.svg)
 
 *Configuration migration and dependencies.*
 
+
+## Describing a transformation precisely
+
+A migration plan, an attempted operation and a confirmed change of configuration are not equivalent. To describe a transformation, identify the relevant initial state, the intended or actual modification, and the resulting state using comparable properties. Distinguish observed evidence from assumptions. A confirmed change does not establish that the desired outcome or value has been achieved.
 
 ## A complementary question: how do a system's possibilities change?
 
