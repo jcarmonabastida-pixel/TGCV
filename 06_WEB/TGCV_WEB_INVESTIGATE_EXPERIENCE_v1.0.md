@@ -102,3 +102,9 @@ AJ-10 (ampliado): en Home, Explora, Investiga y Aprende, ES/EN, título y texto 
 AJ-12: CTA de navegación editorial con texto y flecha sin subrayado en reposo; subrayado al hover/foco y foco visible. AJ-13: activar Aprende/Learn desde Home, Explora e Investiga hacia /aprende/ y /en/learn/ respectivamente; no habilitar destinos aún inexistentes ni enlaces conceptuales específicos sin ruta autorizada.
 
 Estado: requisitos solicitados por Dirección y persistidos para prevenir regresiones; aceptación visual final pendiente. Candidatos técnicos sucesivos 5a55d60fef0d2c23d8d04dbb66419380410eaec3, 838ef4b159e77a3c014ac5bd8ddcbde15c41bc5a y 6e1415bf8b15c0d2350535919d4540b1593486d3 (rama web/pt1-4-aprende). No acreditan QA, cierre de WP, integración protegida ni publicación. Esta enmienda prevalece sobre especificaciones anteriores incompatibles; conservar las referencias históricas.
+
+### DEC-WEB-THEME-001 · Consolidación de correctivos y no regresión · 2026-12-15
+
+Investiga: superficies y separadores temáticos; en ResearchDiagram, etiquetas T1–T4 con color de texto y S con color de fondo sobre nodo TG luminoso; conservar líneas continuas/discontinuas, geometría y significado. Correctivo 0903c7ee020c4d89bb9d79cbf65ed7d9465a7747. Verificar legibilidad de ambas configuraciones ES/EN en escritorio/móvil.
+
+Candidato temático `web/theme-001` en `0903c7ee020c4d89bb9d79cbf65ed7d9465a7747`. Mantener modo claro aprobado. Validación final pendiente; no implica integración ni publicación.

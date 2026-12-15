@@ -82,3 +82,9 @@ AJ-12: CTA de navegación editorial con texto y flecha sin subrayado en reposo; 
 AJ-15 (identificador asignado para trazabilidad): Hero Explora con el mismo tratamiento que Investiga y Aprende: TG #176B78, IBM Plex Sans, peso 600, tamaño responsive, interlineado y espaciado equivalentes. Home conserva su título singular bicolor.
 
 Estado: requisitos solicitados por Dirección y persistidos para prevenir regresiones; aceptación visual final pendiente. Candidatos técnicos sucesivos 5a55d60fef0d2c23d8d04dbb66419380410eaec3, 838ef4b159e77a3c014ac5bd8ddcbde15c41bc5a y 6e1415bf8b15c0d2350535919d4540b1593486d3 (rama web/pt1-4-aprende). No acreditan QA, cierre de WP, integración protegida ni publicación. Esta enmienda prevalece sobre especificaciones anteriores incompatibles; conservar las referencias históricas.
+
+### DEC-WEB-THEME-001 · Consolidación de correctivos y no regresión · 2026-12-15
+
+Explora: superficies TG/CV temáticas, SVG y etiquetas legibles, paneles de dependencias y estados diferenciados. Las cuatro tarjetas Accesibilidad/Ejecución/Resultado/Valor conservan composición y semántica; en oscuro las dos TG usan fondo #20363b y borde #638f95; las dos CV fondo #49362b y borde #a77a60, iconos CV mediante token temático. Correctivo 0ca8ca325ffb4dd5f7f13d7b8b9877e0487ec6ea. Verificar los cuatro bloques y diagramas en escritorio/móvil ES/EN.
+
+Candidato temático `web/theme-001` en `0903c7ee020c4d89bb9d79cbf65ed7d9465a7747`. Mantener modo claro aprobado. Validación final pendiente; no implica integración ni publicación.

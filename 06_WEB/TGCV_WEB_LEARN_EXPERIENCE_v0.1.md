@@ -54,3 +54,9 @@ AJ-12: CTA de navegación editorial con texto y flecha sin subrayado en reposo; 
 Validación exigida: matriz 4 páginas × 2 idiomas × 5 viewports (1440×900, 1152×900, 900×1152, 390×844, 360×800), 40 comprobaciones Hero con capturas y resultado individual. Verificar ausencia de interferencia visual, legibilidad, reflujo y no regresión; separadores Aprende a ancho completo y colores computados; CTA reales ES/EN, sin subrayado en reposo, hover/foco y teclado; equivalencia tipográfica de h2 Home y Hero Explora; conservar Header/Footer y contenido restante. Registrar fallos y repetir controles afectados. No declarar PASS sin evidencia renderizada.
 
 Estado: requisitos solicitados por Dirección y persistidos para prevenir regresiones; aceptación visual final pendiente. Candidatos técnicos sucesivos 5a55d60fef0d2c23d8d04dbb66419380410eaec3, 838ef4b159e77a3c014ac5bd8ddcbde15c41bc5a y 6e1415bf8b15c0d2350535919d4540b1593486d3 (rama web/pt1-4-aprende). No acreditan QA, cierre de WP, integración protegida ni publicación. Esta enmienda prevalece sobre especificaciones anteriores incompatibles; conservar las referencias históricas.
+
+### DEC-WEB-THEME-001 · Consolidación de correctivos y no regresión · 2026-12-15
+
+Aprende: superficies y textos mediante tokens temáticos; portada original del libro preservada, contorno oscuro #53636b con separación de 2px. Hero original y máscara conservados. Verificar ES/EN y responsive.
+
+Candidato temático `web/theme-001` en `0903c7ee020c4d89bb9d79cbf65ed7d9465a7747`. Mantener modo claro aprobado. Validación final pendiente; no implica integración ni publicación.

@@ -885,3 +885,9 @@ Dirección aprueba el sistema global claro, oscuro y automático. Home será la 
 ### DEC-WEB-THEME-001-IMP-001 · Revisión visual de referencia
 
 El 2026-12-15 Dirección confirma funcionamiento favorable de Home tras el correctivo de contraste del Playground. Candidato `web/theme-001`, commit `21ad4d1fc0c559bc6105c637c4f1d4ca2d7f07b7`. Se adopta como referencia para extender la adaptación temática a Explora, Investiga y Aprende. Esta confirmación visual no acredita por sí sola QA integral, contraste WCAG, sincronización exhaustiva ni integración/publicación. Pendiente armonizar selector con Starlight y validar regresiones.
+
+### DEC-WEB-THEME-001 · Consolidación de correctivos y no regresión · 2026-12-15
+
+Playground: adaptar texto, encabezados, botones, estados activos, tablas, indicadores, tarjetas y superficies en oscuro, sin modificar lógica ni modo claro. Correctivo 21ad4d1fc0c559bc6105c637c4f1d4ca2d7f07b7; revisión favorable de Dirección registrada previamente.
+
+Candidato temático `web/theme-001` en `0903c7ee020c4d89bb9d79cbf65ed7d9465a7747`. Mantener modo claro aprobado. Validación final pendiente; no implica integración ni publicación.
