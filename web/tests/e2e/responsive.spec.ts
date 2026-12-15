@@ -179,33 +179,32 @@ for (const route of ['/', '/en/']) {
     test('F33 — restablecimiento del menú al cambiar de anchura', async ({ page }) => {
       const toggle = page.locator('.header__toggle');
       const navigation = page.locator('#primary-navigation');
-      const dropdown = navigation.locator('details');
-      const summary = dropdown.locator('summary');
+      const learn = navigation.getByRole('link', { name: route === '/' ? 'Aprende' : 'Learn', exact: true });
 
       await page.setViewportSize({ width: 1024, height: 900 });
 
       await expectHeader(page, 1024);
       await toggle.click();
-      await summary.click();
+      await expect(learn).toBeVisible();
 
       await expect(navigation).toBeVisible();
-      await expect(dropdown).toHaveJSProperty('open', true);
+      await expect(learn).toHaveAttribute('href', route === '/' ? '/aprende/' : '/en/learn/');
 
       await page.setViewportSize({ width: 1025, height: 900 });
 
       await expect(toggle).toBeHidden();
       await expect(navigation).toBeVisible();
       await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-      await expect(dropdown).toHaveJSProperty('open', false);
+      await expect(navigation.locator('details')).toHaveCount(0);
 
       await page.setViewportSize({ width: 1024, height: 900 });
 
       await expectHeader(page, 1024);
-      await expect(dropdown).toHaveJSProperty('open', false);
+      await expect(navigation.locator('details')).toHaveCount(0);
 
       await toggle.click();
       await expect(navigation).toBeVisible();
-      await expect(dropdown).toHaveJSProperty('open', false);
+      await expect(navigation.locator('details')).toHaveCount(0);
     });
 
     test('F34 — límites responsive aprobados', async ({ page }) => {
@@ -226,14 +225,14 @@ for (const route of ['/', '/en/']) {
           if (width <= 1024) {
             const toggle = page.locator('.header__toggle');
             const navigation = page.locator('#primary-navigation');
-            const summary = navigation.locator('summary');
+            const learn = navigation.getByRole('link', { name: route === '/' ? 'Aprende' : 'Learn', exact: true });
 
             await toggle.click();
             await expect(navigation).toBeVisible();
             await expectNoOverflow(page);
 
             await summary.click();
-            await expect(navigation.locator('.header__submenu')).toBeVisible();
+            await expect(learn).toHaveAttribute('href', route === '/' ? '/aprende/' : '/en/learn/');
             await expectNoOverflow(page);
 
             await toggle.click();
