@@ -71,3 +71,8 @@ Dirección autoriza sustituir las excepciones provisionales de COR-001: footer o
 Fundamentos presenta cuatro perspectivas complementarias para orientar las transformaciones de los sistemas, sin jerarquía ni secuencia obligatoria y distinguiendo disciplinas consolidadas de hipótesis de investigación. TGCV es el programa, no un quinto fundamento. Contextualizar cada diagrama antes de mostrarlo; en Pensamiento Sistémico introducir la red de agua desde el comienzo y relacionar PS-01, PS-02 y PS-03 con inventario/configuración, delimitación y regulación de presión. Mantener fuentes originales y ejemplos pertinentes de los demás conceptos. Aplicar también a Investigación y Libro cuando proceda.
 
 Candidato [8333ea05](https://github.com/jcarmonabastida-pixel/TGCV/commit/8333ea05eb28b08ac88dbb35bf9d985d58f530b1). Pendiente de revisión integral de figuras, build, accesibilidad y aceptación visual/editorial; sin cierre ni publicación.
+
+
+### Confirmación de Dirección · PT2.2-COR-002 (2026-12-15)
+
+Dirección confirma los ajustes del correctivo («Corregidos») sobre el candidato 8333ea05. Se mantiene la revisión técnica y editorial integral pendiente, incluida la comprobación individual de diagramas restantes. No constituye cierre formal de PT2.2 ni autorización de publicación. Continuar PT2.3 conforme a EXEC-003.
