@@ -4,11 +4,7 @@ function controls(page: Page) {
   const header = page.getByRole('banner');
   const navigation = header.locator('#primary-navigation');
   const toggle = header.locator('button[aria-controls="primary-navigation"]');
-  const dropdown = navigation.locator('details');
-  const summary = dropdown.locator('summary');
-  const submenu = dropdown.locator('ul');
-
-  return { header, navigation, toggle, dropdown, summary, submenu };
+  return { header, navigation, toggle };
 }
 
 async function exposeNavigation(page: Page) {
@@ -115,70 +111,22 @@ test.describe('Home — navegación y enlaces', () => {
   });
 });
 
-test.describe('Home — desplegable Aprende', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/');
-    await exposeNavigation(page);
-  });
-
-  test('F13 — apertura mediante clic', async ({ page }) => {
-    const { dropdown, summary, submenu } = controls(page);
-
-    await expect(submenu).toBeHidden();
-    await summary.click();
-
-    await expect(dropdown).toHaveJSProperty('open', true);
-    await expect(submenu).toBeVisible();
-    await expect(submenu.locator('li')).toHaveText(['Fundamentos', 'Cursos y guías', 'Lecturas']);
-  });
-
-  test('F14 — cierre mediante clic', async ({ page }) => {
-    const { dropdown, summary, submenu } = controls(page);
-
-    await summary.click();
-    await expect(submenu).toBeVisible();
-
-    await summary.click();
-
-    await expect(dropdown).toHaveJSProperty('open', false);
-    await expect(submenu).toBeHidden();
-  });
-
-  test('F15 — cierre mediante clic exterior', async ({ page }) => {
-    const { dropdown, summary, submenu } = controls(page);
-
-    await summary.click();
-    await expect(submenu).toBeVisible();
-
-    await controls(page).header.locator('.header__current-language').click();
-
-    await expect(dropdown).toHaveJSProperty('open', false);
-    await expect(submenu).toBeHidden();
-  });
-
-  test('F16 — apertura mediante Enter', async ({ page }) => {
-    const { summary, dropdown, submenu } = controls(page);
-
-    await summary.focus();
-    await expect(summary).toBeFocused();
-    await page.keyboard.press('Enter');
-
-    await expect(dropdown).toHaveJSProperty('open', true);
-    await expect(submenu).toBeVisible();
-  });
-
-  test('F17 — Escape y recuperación del foco', async ({ page }) => {
-    const { summary, dropdown, submenu } = controls(page);
-
-    await summary.click();
-    await expect(submenu).toBeVisible();
-
-    await page.keyboard.press('Escape');
-
-    await expect(dropdown).toHaveJSProperty('open', false);
-    await expect(submenu).toBeHidden();
-    await expect(summary).toBeFocused();
-  });
+test.describe('Home — navegación plana DEC-WEB-NAV-002', () => {
+  for (const [home, learn, label] of [['/', '/aprende/', 'Aprende'], ['/en/', '/en/learn/', 'Learn']]) {
+    test('Aprende directo ' + home, async ({ page }) => {
+      await page.goto(home);
+      await exposeNavigation(page);
+      const nav = controls(page).navigation;
+      await expect(nav.locator('details')).toHaveCount(0);
+      const link = nav.getByRole('link', { name: label, exact: true });
+      await expect(link).toHaveAttribute('href', learn);
+      await link.focus();
+      await expect(link).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(learn);
+      await expect(page.getByRole('main')).toBeVisible();
+    });
+  }
 });
 
 test.describe('Home — menú compacto', () => {
@@ -230,32 +178,14 @@ test.describe('Home — menú compacto', () => {
     await expect(toggle).toHaveAccessibleName('Abrir menú de navegación');
   });
 
-  test('F22 — Aprende operativo dentro del menú', async ({ page }) => {
-    const { toggle, summary, submenu } = controls(page);
-
+  test('F22/F23 — enlace Aprende en menú compacto y cierre', async ({ page }) => {
+    const { toggle, navigation } = controls(page);
     await toggle.click();
-    await summary.click();
-
-    await expect(submenu).toBeVisible();
-    await expect(submenu.locator('li')).toHaveCount(3);
-  });
-
-  test('F23 — cierre conjunto de menú y Aprende', async ({ page }) => {
-    const { toggle, navigation, summary, dropdown, submenu } = controls(page);
-
+    await expect(navigation.getByRole('link', { name: 'Aprende', exact: true })).toHaveAttribute('href', '/aprende/');
     await toggle.click();
-    await summary.click();
-    await expect(submenu).toBeVisible();
-
-    await toggle.click();
-
     await expect(navigation).toBeHidden();
-    await expect(dropdown).toHaveJSProperty('open', false);
-
     await toggle.click();
-
-    await expect(navigation).toBeVisible();
-    await expect(submenu).toBeHidden();
+    await expect(navigation.getByRole('link', { name: 'Aprende', exact: true })).toBeVisible();
   });
 
   test('F24 — apertura y cierre mediante teclado', async ({ page }) => {
@@ -271,34 +201,13 @@ test.describe('Home — menú compacto', () => {
     await expect(navigation).toBeHidden();
   });
 
-  test('F25 — Escape y recuperación del foco', async ({ page }) => {
-    const { toggle, navigation, summary } = controls(page);
-
+  test('F25/F26 — Escape desde Aprende y recuperación del foco', async ({ page }) => {
+    const { toggle, navigation } = controls(page);
     await toggle.click();
-    await summary.focus();
-    await expect(summary).toBeFocused();
-
+    const link = navigation.getByRole('link', { name: 'Aprende', exact: true });
+    await link.focus();
+    await expect(link).toBeFocused();
     await page.keyboard.press('Escape');
-
-    await expect(navigation).toBeHidden();
-    await expect(toggle).toBeFocused();
-  });
-
-  test('F26 — Escape consecutivo en Aprende y menú', async ({ page }) => {
-    const { toggle, navigation, summary, dropdown, submenu } = controls(page);
-
-    await toggle.click();
-    await summary.click();
-    await expect(submenu).toBeVisible();
-
-    await page.keyboard.press('Escape');
-
-    await expect(dropdown).toHaveJSProperty('open', false);
-    await expect(navigation).toBeVisible();
-    await expect(summary).toBeFocused();
-
-    await page.keyboard.press('Escape');
-
     await expect(navigation).toBeHidden();
     await expect(toggle).toBeFocused();
   });
