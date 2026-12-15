@@ -12,6 +12,22 @@ const routes = { es: slug, en: '/en' + slug };
     <span class="tgcv-library-label">{lang === 'es' ? 'Biblioteca' : 'Library'}</span>
     <ThemeSelect />
     <Search />
+    <script>
+      function syncSearchName() {
+        const button = document.querySelector<HTMLButtonElement>('.tgcv-document-tools button[data-open-modal]');
+        if (!button) return;
+        const label = button.getAttribute('aria-label');
+        const shortcut = button.querySelector('kbd');
+        if (label && shortcut) {
+          const visibleShortcut = shortcut.textContent?.trim().replace(/\s+/g, ' ');
+          if (visibleShortcut && !label.includes(visibleShortcut)) {
+            button.setAttribute('aria-label', label + ' ' + visibleShortcut);
+          }
+        }
+      }
+      syncSearchName();
+      document.addEventListener('astro:page-load', syncSearchName);
+    </script>
   </div>
 </div>
 <style is:global>
