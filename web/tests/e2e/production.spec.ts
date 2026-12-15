@@ -37,7 +37,7 @@ test.describe('Home — comportamiento en producción', () => {
     await expect(
       introduction.getByRole('heading', {
         level: 2,
-        name: 'De las posibilidades al valor.',
+        name: 'De las posibilidades al valor',
         exact: true,
       }),
     ).toBeVisible();
