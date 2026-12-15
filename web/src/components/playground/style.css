@@ -358,3 +358,24 @@
     overflow-wrap: break-word;
   }
 }
+
+/* DEC-WEB-THEME-001: Playground dark palette, including interactive states. */
+:root[data-theme='dark'] .pg {
+  color: var(--color-text);
+  em, .cv, .process span { color: var(--color-cv); }
+  .process strong, .process li::marker { color: var(--color-tg); }
+  button, select, summary { color: var(--color-tg); background: var(--color-paper); border-color: #70878c; }
+  button:hover, summary:hover, #pg-reset:hover { background: var(--color-mist); }
+  .modes button { background: transparent; border-color: #70878c; }
+  .modes button:hover { background: var(--color-mist); }
+  [aria-pressed='true'], .primary, .modes button[aria-pressed='true'] { color: #fff; background: #176b78; }
+  button[aria-pressed='true']:hover, .primary:hover { background: #12525c; }
+  section, article, details { background: var(--color-paper); border-color: #53636b; }
+  section { background: var(--color-surface); }
+  .pair div { background: var(--color-mist); }
+  .note { color: var(--color-text-secondary); }
+  .mini, td, th { border-color: #70878c; }
+  .axis { background: linear-gradient(90deg, transparent 49.8%, #c4cbd1 49.8% 50.2%, transparent 50.2%), linear-gradient(transparent 46%, #70878c 46% 54%, transparent 54%); }
+  .axis i, .axis b { background: var(--color-cv); }
+  .axis b { border-color: var(--color-paper); }
+}
