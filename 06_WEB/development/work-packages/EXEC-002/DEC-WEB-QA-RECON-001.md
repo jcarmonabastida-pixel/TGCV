@@ -52,3 +52,7 @@ Se acredita que DEC-WEB-NAV-002, AJ-13 y AJ-14 ya estaban persistidas antes de e
 | Development Decision Register | 6a3296cf8314efc8b7ba46c4401fd3b7cb4be89a |
 
 Recuperación exacta de los nueve documentos verificada. Alcance: aclaración normativa de las divergencias identificadas, no auditoría exhaustiva de todas las decisiones históricas ni cierre de QA. Queda revisión estática integral y regresión full.
+
+## B5 · Regresión general PASS · 2026-12-15
+
+Run [49569394942](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/49569394942). Candidato c38b2c7e74a8e4e4323e39555ee3affbc0bcc989; workflow 5500e11954d2489f4d2f1deaecdbf1822f3415d0. Logs y jobs consultados directamente: Chromium, Firefox y WebKit, cada uno 243 E2E PASS, 15 omitidas, 41 A11y PASS, 1 omitida, cero fallos. Total 852 PASS, 48 omitidas, cero fallos. Fundamentos 48 PASS por motor, 144 total incluidos en E2E. Seis artefactos generados: E2E Chromium 16895282552, Firefox 16894968360, WebKit 16895278202; A11y Chromium 16893728171, Firefox 16895742169, WebKit 16895114249. Caducidad 2026-12-22. Custodia permanente y verificación binaria pendientes. No implica aceptación humana, integración, publicación ni cierre de WP. B6 pendiente.
