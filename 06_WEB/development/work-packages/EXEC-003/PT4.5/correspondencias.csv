@@ -1,0 +1,41 @@
+id,grupo,capacidad,actuacion,fase,artefactos
+FC01,Representación,Modelo de estados y transiciones,R,CONNECT,A3
+FC02,Representación,Editor visual,A,CONNECT,A3
+FC03,Representación,Importación JSON,R+A,CONNECT,A3
+FC04,Representación,Transcripción acotada,A,SENSE/CONNECT,A2 A3
+FC05,Representación,Condiciones,R+A,CONNECT/DESIGN,A3 A4
+FC06,Representación,Grafo TGCV,R+A,CONNECT/DESIGN,A3 A4
+FC07,Representación,Derivación de correspondencias,R+A,CONNECT,A3
+FC08,Representación,Revisión y conflictos,R+A,CONNECT,A3 A5
+FC09,Representación,Aplicación e invalidación,R+A,CONNECT/DESIGN,A3 A4
+FC10,Representación,Importación desde imágenes,D,CONNECT,A3
+FC11,Exploración,Escenarios,R+A,DESIGN,A3 A4
+FC12,Exploración,Intervenciones,R+A,DESIGN,A4
+FC13,Exploración,Accesibilidad operativa,R,CONNECT/DESIGN,A3 A4 A5
+FC14,Exploración,Alcanzabilidad,R,CONNECT/DESIGN,A3 A4 A5
+FC15,Exploración,Comparación de escenarios,R+A,DESIGN/DECIDE,A4 A5 A6
+FC16,Exploración,Trayectorias TGCV,R,DESIGN,A4
+FC17,Exploración,Límites y resultados parciales,R+A,DESIGN/DECIDE,A4 A5
+FC18,Exploración,Instantáneas de candidatos,R,DESIGN/DECIDE,A4 A5
+FC19,Evaluación,Restricciones,R+E,ALIGN/DESIGN/DECIDE,A1 A4 A6
+FC20,Evaluación,Preferencias,R+E,ALIGN/DECIDE,A1 A6
+FC21,Evaluación,Ordenación heurística,R,DECIDE,A4 A6
+FC22,Evaluación,Explicación y empates,R+A,DECIDE,A5 A6
+FC23,Evaluación,Abstención,R+E,DECIDE,A5 A6
+FC24,Evaluación,Evaluación metodológica,N,DESIGN/DECIDE,A1 A4 A5 A6
+FC25,Evaluación,Registro de decisiones,E,DECIDE,A6
+FC26,Realización,Ejecución secuencial,R,ACT,A7
+FC27,Realización,Diagnóstico de bloqueos,R+A,ACT/LEARN,A5 A7 A8
+FC28,Realización,Trazas,R,ACT/LEARN,A5 A7
+FC29,Realización,Resultados,R+E,ACT/LEARN,A5 A7 A8
+FC30,Realización,Comparación de ejecuciones,R+A,LEARN,A5 A8
+FC31,Realización,Valoración contextual,R+E,LEARN,A1 A5 A8
+FC32,Realización,Comparabilidad,E,DECIDE/LEARN,A4 A6 A8
+FC33,Realización,Aprendizaje y reformulación,N,LEARN,A8 A1 A2 A3
+FC34,Integridad,Identidad e integridad,R,Transversal,A1-A8
+FC35,Integridad,Exportación/importación,R+A,Transversal,A1-A8
+FC36,Integridad,Replay,R,Transversal,A3-A8
+FC37,Integridad,Concordancia Python/JS,R+A,Validación técnica,Resultados computacionales
+FC38,Integridad,Estado compartido,N,Transversal,A1-A8
+FC39,Integridad,Recorrido integrado,N,Transversal,A1-A8
+FC40,Integridad,ES/EN y accesibilidad,A+E,Transversal,A1-A8

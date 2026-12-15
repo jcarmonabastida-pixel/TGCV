@@ -1,0 +1,49 @@
+id,requisito,estado
+VSM01,Modelo contextual compartido,PROPUESTO
+VSM02,IDs estables,PROPUESTO
+VSM03,Cinco vistas compartidas,PROPUESTO
+VSM04,Filtros de fricciones y restricciones,PROPUESTO
+VSM05,Comparación actual/deseada,PROPUESTO
+VSM06,Estado epistemológico y procedencia,PROPUESTO
+VSM07,Formalización explícita,PROPUESTO
+VSM08,Grafos vinculados,PROPUESTO
+VSM09,Trazabilidad modelo hipótesis evidencia,PROPUESTO
+VSM10,Versionado,PROPUESTO
+VSM11,Proporcionalidad,PROPUESTO
+UX01,Profundidad progresiva,PROPUESTO
+UX02,Evitar redundancias,PROPUESTO
+UX03,Conservar contexto,PROPUESTO
+UX04,Criterios y salvaguardas visibles,PROPUESTO
+UX05,Distinguir ficción hipótesis observación,PROPUESTO
+UX06,Sin puntuación universal,PROPUESTO
+UX07,Incertidumbre y brechas,PROPUESTO
+UX08,Interrumpir y reanudar,PROPUESTO
+UX09,Revisión móvil,PROPUESTO
+UX10,Casos precargados,PROPUESTO
+UX11,No inferir valor global de mejora parcial,PROPUESTO
+UX12,Reconstruir decisiones,PROPUESTO
+VM01,Intención y criterios,PROPUESTO
+VM02,Oportunidades contextualizadas,PROPUESTO
+VM03,VSM contextual,PROPUESTO
+VM04,Hipótesis y mecanismos,PROPUESTO
+VM05,Evidencia y contradicciones,PROPUESTO
+VM06,Evaluación multidimensional,PROPUESTO
+VM07,Decisiones y autorizaciones,PROPUESTO
+VM08,Planes y adopción,PROPUESTO
+VM09,Valoración contextual,PROPUESTO
+VM10,Aprendizaje y renovación,PROPUESTO
+INT01,Seleccionar crear recuperar casos,PROPUESTO
+INT02,Alternar guiado y libre,PROPUESTO
+INT03,Propósito visible,PROPUESTO
+INT04,Seis instrumentos compartidos,PROPUESTO
+INT05,Editar y consultar VSM,PROPUESTO
+INT06,Formalización explícita,PROPUESTO
+INT07,Escenarios sin destruir referencia,PROPUESTO
+INT08,Explorar transformaciones y trayectorias,PROPUESTO
+INT09,Evaluar y justificar,PROPUESTO
+INT10,Ejecutar y diagnosticar bloqueos,PROPUESTO
+INT11,Resultados y valoraciones,PROPUESTO
+INT12,Artefactos evidencia versiones,PROPUESTO
+INT13,Reabrir y revisar dependencias,PROPUESTO
+INT14,Exportar recuperar reproducir,PROPUESTO
+INT15,ES/EN responsive accesible,PROPUESTO
