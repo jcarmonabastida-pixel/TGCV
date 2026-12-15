@@ -7,14 +7,4 @@ const { lang } = Astro.locals.starlightRoute;
 
 <Brand lang={lang.split('-')[0] === 'es' ? 'es' : 'en'} themed />
 
-<style is:global>
-  :root[data-theme] {
-    --sl-nav-height: calc(64px + 2 * var(--sl-nav-pad-y) + 1px);
-  }
 
-  @media (max-width: 64rem) {
-    :root[data-theme] {
-      --sl-nav-height: calc(48px + 2 * var(--sl-nav-pad-y) + 1px);
-    }
-  }
-</style>
