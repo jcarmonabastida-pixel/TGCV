@@ -7,8 +7,9 @@ import { languages, type RoutePair } from '../../lib/site-navigation';
 interface Props {
   lang: Locale;
   routes: RoutePair;
+  themed?: boolean;
 }
-const { lang, routes } = Astro.props;
+const { lang, routes, themed = false } = Astro.props;
 const locales: Locale[] = ['es', 'en'];
 const t = site[lang];
 ---
@@ -16,7 +17,7 @@ const t = site[lang];
 <header class="site-header">
   <Container>
     <div class="header__inner">
-      <Brand lang={lang} />
+      <Brand lang={lang} {themed} />
 
       <button
         class="header__toggle"
