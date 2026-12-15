@@ -1,0 +1,79 @@
+# TGCV Web Learn Copy v1.0
+
+Referencia editorial: TGCV-Aprende-boceto-v0.9.html. Transcripción del contenido principal aprobado. Header y Footer comunes quedan fuera de esta transcripción. Invitaciones sin destino operativo se muestran como texto, no enlaces ficticios.
+
+## ES
+
+### Aprende
+Comprender mejor. Transformar con propósito.
+
+Desarrolla conocimientos y capacidades para comprender los sistemas, explorar sus posibilidades de transformación y orientar sus cambios hacia la construcción de valor.
+
+### Fundamentos
+Cuatro perspectivas complementarias para comprender los sistemas, sus posibilidades y el valor que podemos construir mediante su transformación.
+
+- Pensamiento sistémico — Comprender los sistemas a través de sus relaciones, interdependencias y dinámicas.
+- Ingeniería de sistemas — Diseñar, integrar y transformar sistemas para responder a necesidades y propósitos.
+- Inteligencia transformacional — Explorar y desarrollar capacidades para comprender, anticipar y orientar las posibilidades de transformación.
+- Construcción de valor — Orientar las decisiones y las transformaciones hacia la generación de valor en su contexto.
+
+Invitación de cada fundamento: Aprende más →
+
+### Cursos y guías
+VALOR TRANSFORMACIONAL
+
+Comprender, diseñar y materializar el valor en sistemas cambiantes
+
+Un recorrido para comprender las transformaciones de los sistemas, diseñar el valor y explorar cómo puede evolucionar.
+
+Lee más →
+
+### Lecturas
+Artículos, reflexiones y publicaciones para profundizar en los conceptos, explorar nuevas perspectivas y acompañar la evolución del programa TGCV.
+
+Explora las lecturas →
+
+### Continúa aprendiendo
+- Investiga — Conoce las preguntas, los métodos y las evidencias. — Explora la investigación →
+- Experimenta — Lleva los conceptos a la experiencia. — Ver experiencias →
+- Conecta — Comparte conocimiento y nuevas perspectivas. — Participar →
+
+## EN
+
+### Learn
+Understand better. Transform with purpose.
+
+Develop the knowledge and capabilities to understand systems, explore their possibilities for transformation and guide their evolution towards value construction.
+
+### Foundations
+Four complementary perspectives for understanding systems, their possibilities and the value we can create through their transformation.
+
+- Systems Thinking — Understand systems through their relationships, interdependencies and dynamics.
+- Systems Engineering — Design, integrate and transform systems to address needs and purposes.
+- Transformational Intelligence — Explore and develop capabilities to understand, anticipate and guide possibilities for transformation.
+- Value Construction — Guide decisions and transformations towards value creation in their context.
+
+Invitation for each foundation: Learn more →
+
+### Courses & Guides
+TRANSFORMATIONAL VALUE
+
+Understanding, Designing and Realizing Value in Changing Systems
+
+A journey through understanding system transformations, designing value and exploring how it can evolve.
+
+Read more →
+
+### Readings
+Articles, reflections and publications to deepen understanding, explore new perspectives and follow the evolution of the TGCV programme.
+
+Explore readings →
+
+### Continue learning
+- Investigate — Discover the questions, methods and evidence. — Explore the research →
+- Experiment — Bring concepts into experience. — View experiences →
+- Connect — Share knowledge and new perspectives. — Take part →
+
+## Implementation constraints
+
+DEC-WEB-NAV-002, DEC-WEB-ICON-001, DEC-WEB-PT1.4-DESIGN-001 and DEC-WEB-DESIGN-COLOR-001 apply. Book cover text duplicates the accessible adjacent title and subtitle; decorative cover and Hero imagery must not create redundant accessible names. No partial public book release. This document does not attest deposit of original HTML or assets, implementation or QA.
