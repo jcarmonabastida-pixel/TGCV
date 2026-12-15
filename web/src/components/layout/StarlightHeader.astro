@@ -15,12 +15,18 @@ const routes = { es: slug, en: '/en' + slug };
   </div>
 </div>
 <script>
-  // The native search button already exposes the keyboard shortcut separately.
-  // Keep the decorative shortcut out of the accessible name calculation.
   for (const button of document.querySelectorAll<HTMLButtonElement>('.tgcv-document-tools button[data-open-modal]')) {
-    for (const shortcut of button.querySelectorAll('kbd')) shortcut.setAttribute('aria-hidden', 'true');
-    const visible = button.innerText.replace(/\s+/g, ' ').trim();
-    if (visible) button.setAttribute('aria-label', visible);
+    const label = button.querySelector('span');
+    if (!label) continue;
+    const name = label.textContent?.trim() || button.getAttribute('aria-label') || 'Search';
+    const sync = () => {
+      label.removeAttribute('aria-hidden');
+      for (const shortcut of button.querySelectorAll('kbd')) shortcut.removeAttribute('aria-hidden');
+      if (getComputedStyle(label).display === 'none') button.setAttribute('aria-label', name);
+      else button.removeAttribute('aria-label');
+    };
+    sync();
+    window.addEventListener('resize', sync);
   }
 </script>
 <style is:global>
