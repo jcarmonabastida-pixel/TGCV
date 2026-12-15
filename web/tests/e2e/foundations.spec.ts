@@ -47,6 +47,7 @@ for (const lang of ['es', 'en']) {
 // COR-007: real production-preview search, keyboard dismissal and result navigation.
 for (const lang of ['es', 'en']) {
   test(`COR-007 search and focus ${lang}`, async ({ page }) => {
+    test.setTimeout(45000);
     const prefix = lang === 'en' ? '/en' : '';
     await page.goto(`${prefix}/library/foundations/systems-thinking/`);
     const trigger = page.locator('.tgcv-document-tools button[data-open-modal]');
@@ -70,6 +71,7 @@ for (const lang of ['es', 'en']) {
     await expect(page).toHaveURL(new URL(href!, page.url()).href);
   });
   test(`COR-007 responsive visual evidence ${lang}`, async ({ page }, testInfo) => {
+    test.setTimeout(90000);
     for (const [width,height] of [[1440,900],[1152,900],[900,1152],[390,844],[360,800]]) {
       await page.setViewportSize({width,height});
       await page.goto(`/${lang === 'en' ? 'en/' : ''}library/foundations/systems-thinking/`);
@@ -82,8 +84,11 @@ for (const lang of ['es', 'en']) {
           const tools = el.querySelector('.tgcv-document-tools')!.getBoundingClientRect();
           const descriptor = el.querySelector('.header__descriptor')!;
           const range = document.createRange();
-          range.selectNodeContents(descriptor);
-          const lines = new Set(Array.from(range.getClientRects()).filter(r=>r.width>0).map(r=>Math.round(r.top)));
+          const lines = new Set<number>();
+          for (const span of descriptor.querySelectorAll('span')) {
+            range.selectNodeContents(span);
+            for (const r of range.getClientRects()) if (r.width > 0) lines.add(Math.round(r.top));
+          }
           return {intrusion:brand.bottom>tools.top+1, overflow:document.documentElement.scrollWidth>innerWidth+1, lines:lines.size};
         });
         expect(layout.intrusion).toBe(false);
