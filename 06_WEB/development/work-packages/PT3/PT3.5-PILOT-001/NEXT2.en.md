@@ -1,0 +1,32 @@
+# Decision selection under future correspondences
+TI-001 · V012 NEXT2 · B196 · sheet v0.1 · EN
+
+**Methodological evidence — non-confirmatory primary result.** Case closed with a secondary traceability limitation. This neither confirms nor falsifies TGCV as a whole.
+
+## What is being investigated?
+Whether the relationship between action identity and reassigned future correspondence differs under informative mapping versus an uninformative negative control. This tests one operationalization of a decision-selection mechanism, not generated value.
+
+## Experimental design
+The pre-specified direct contrast compares INFORMATIVE and UNINFORMATIVE_NULL. There were 22,435 valid decisions overall and 11,182 in the primary comparison. Mixed-effects logistic regression used a decision-unit random intercept and adjusted for presentation, operationalization and domain. The full model includes the three-way action identity × future assignment × mapping condition interaction; the reduced model omits that three-way interaction.
+
+## Primary result
+| Indicator | Result |
+|---|---:|
+| Likelihood-ratio χ²(9) | 13.9707 |
+| Global p | 0.1234 |
+| Reduced AIC | 32015.8285 |
+| Full AIC | 32019.8579 |
+
+The global contrast does not establish the predicted mechanism direction: stronger action-selection dependence on reassigned future correspondence under the informative condition. Two individual slot-3 terms have nominal p-values below 0.05, but do not replace the global contrast. Replication cannot be assessed from a single execution.
+
+## Secondary check
+The exploratory mutual-information difference MI(action;f) − MI(action;z) under the negative control is documented as 0.002143 bits. The audit found no reproducible computation artifact within the TI-001 scope: NOT_EXECUTED. It is not reproduced computational evidence and cannot replace the primary result.
+
+## What remains open?
+The result does not confirm the specific mechanism, but does not falsify the broader theory. Independent replication and evaluation of other operationalizations remain open. It establishes no causal, value, superiority or general Transformational Intelligence claim.
+
+## Related claims
+C16: bounded, non-confirmatory methodological qualification; no level change. C02, C07, C08, C10 and C11: no status change or positive propagation. It does not identify a general admissibility predicate, general temporal T_acc dynamics, a causal trajectory effect, a value pathway or cross-domain validity.
+
+## Provenance and access
+Matrix v1.51, B196, lines 196–240; audited revision d717c36831c7a203ec7cdc15c79bc23351f36e63. Primary result and secondary audit: integrity contrasted according to PT3.4; closure audit: repeatable without independent reference digest. Closure audit is not a new scientific execution. Own-material editorial authorization DEC-WEB-F3-PERM-001; links and downloads disabled in this candidate. See internal admission record.

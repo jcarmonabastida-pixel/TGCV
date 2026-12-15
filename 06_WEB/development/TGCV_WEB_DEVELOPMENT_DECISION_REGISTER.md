@@ -574,3 +574,6 @@ Dirección aprueba [preparación documental PT3.5](work-packages/EXEC-002/DEC-WE
 
 ## DEC-WEB-F3-PERM-001 · 2026-12-15
 Dirección confirma facultades editoriales sobre producción propia TGCV, incluido NEXT2. Régimen común condicionado a titularidad y alcance acreditados; terceros y recursos restringidos excluidos de autorización automática. Registrar permiso nuevo por recurso y operación, sin alterar registros históricos PT3.4. Descarga y redistribución de originales específicas. Sin autorización de producción, integración ni publicación por esta decisión. TRACK-007 pendiente de regeneración canónica.
+
+## PT3.5-PILOT-001
+Autorizado y candidato documental NEXT2 ES/EN v0.1 preparado para revisión. Sin integración, publicación ni cierre. TRACK-007 pendiente.
