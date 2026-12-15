@@ -34,12 +34,11 @@ const paths = {
   description={hero.intro[0]}
 >
   <section class="hero">
-    <div class="wrap split">
-      <div>
+    <div class="wrap">
+      <div class="hero-copy">
         <strong>{label}</strong>
         <h1>{hero.title}</h1>
         <p>{hero.intro[0]}</p>
-        <a href={'#' + anchor}>{hero.invitation}</a>
       </div>
       <img
         src="/images/hero-investiga.webp"
@@ -69,7 +68,7 @@ const paths = {
             {section.intro.map((text) => (
               <p>{text}</p>
             ))}
-            {section === methods && <p>{methods.invitation}</p>}
+            {section === methods && <p class="invitation">{methods.invitation}</p>}
           </div>
           {group ? (
             <div class={'items count' + group.icons.length}>
@@ -107,7 +106,7 @@ const paths = {
           ) : (
             <ResearchDiagram es={es} method={section === methods} />
           )}
-          {section === evidence && <p>{evidence.invitation}</p>}
+          {section === evidence && <p class="invitation">{evidence.invitation}</p>}
         </div>
       </section>
     );
@@ -121,7 +120,7 @@ const paths = {
             <article>
               <h3>{title}</h3>
               <p>{body}</p>
-              <p>{invitation}</p>
+              <p class="invitation">{invitation}</p>
             </article>
           ))}
         </div>
@@ -184,7 +183,20 @@ const paths = {
     margin-top: 0.9rem;
   }
   .hero {
-    padding-block: 3rem;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-paper);
+    padding-block: 0;
+    margin-bottom: 1.6rem;
+  }
+  .hero-copy {
+    width: 46%;
+    padding: 3rem 0 1.65rem;
+    font-size: 1.08em;
+  }
+  .hero-copy p {
+    max-width: 39ch;
   }
   .hero strong,
   h1,
@@ -192,21 +204,21 @@ const paths = {
   article {
     color: var(--color-tg);
   }
-  img {
-    height: auto;
-    width: 100%;
+  .hero img {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 61%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 90% 44%;
+    mask-image: linear-gradient(to right, transparent, #000 42%);
+    z-index: -1;
   }
-  a {
-    display: inline-block;
-    background: var(--color-tg);
-    color: white;
-    margin-top: 1.4rem;
-    padding: 0.72rem 1.65rem;
-    border-radius: 4rem;
+  .invitation,
+  article .invitation {
+    color: var(--color-tg);
     font-weight: 600;
-  }
-  a:hover {
-    background: var(--color-cv);
   }
   .items {
     display: flex;
@@ -251,6 +263,11 @@ const paths = {
   .end h3 {
     margin: 0;
   }
+  @media (max-width: 62rem) {
+    .hero-copy {
+      width: 49%;
+    }
+  }
   @media (max-width: 64rem) {
     .count3,
     .count5,
@@ -263,14 +280,31 @@ const paths = {
       grid-template-columns: 100%;
     }
     .hero {
+      display: flex;
+      flex-direction: column;
       text-align: center;
+    }
+    .hero-copy {
+      width: auto;
+      padding: 1.5rem 0 0;
+    }
+    .hero-copy p {
+      max-width: none;
+      margin-inline: auto;
+      text-wrap: balance;
+    }
+    .hero img {
+      position: static;
+      width: 100%;
+      height: auto;
+      mask-image: linear-gradient(transparent, black 22%);
     }
   }
   @media (max-width: 40rem) {
     .items {
       --columns: 1;
     }
-    section {
+    section:not(.hero) {
       padding-block: 2rem;
     }
   }

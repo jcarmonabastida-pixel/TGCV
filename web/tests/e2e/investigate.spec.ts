@@ -15,9 +15,12 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('main img')).toHaveJSProperty('naturalWidth', 1774);
     await expect(page.locator('figure').first()).toContainText('T4');
     await expect(page.locator('figure li')).toHaveCount(4);
-    await expect(page.locator('main a')).toHaveCount(1);
-    await page.locator('main a').press('Enter');
-    await expect(page.locator('main section').nth(1)).toBeFocused();
+    await expect(page.locator('main a')).toHaveCount(0);
+    await expect(page.locator('main .invitation')).toHaveCount(5);
+    for (const invitation of await page.locator('main .invitation').all()) {
+      await expect(invitation).toHaveCSS('color', 'rgb(23, 107, 120)');
+      await expect(invitation).toHaveCSS('font-weight', '600');
+    }
     await page.locator('.header__languages a').click();
     await expect(page).toHaveURL(investigateRoutes[lang === 'es' ? 'en' : 'es']);
   });

@@ -29,8 +29,7 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('.panel strong')).toHaveText(t.environments.map((row) => row[3]));
     await expect(page.getByRole('link', { name: t.demo })).toBeDisabled();
     await expect(page.locator('.levels h3')).toHaveText(t.assessment.map((row) => row[0]));
-    await page.getByRole('link', { name: t.cta }).press('Enter');
-    await expect(page.locator('main section').nth(1)).toBeFocused();
+    await expect(page.locator('.intro a')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );

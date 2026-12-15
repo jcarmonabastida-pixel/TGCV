@@ -3,7 +3,6 @@ export const exploreContent = {
     label: 'Explora',
     title: 'Más allá de lo que un sistema puede hacer hoy',
     lead: 'Comprende cómo cambian las posibilidades de transformación de los sistemas y qué oportunidades pueden abrir esos cambios.',
-    cta: 'Descubre la perspectiva',
     system: 'Un sistema es también lo que puede llegar a hacer',
     observation:
       'Cuando observamos un sistema, solemos prestar atención a cómo está organizado, qué capacidades tiene y cómo funciona.',
@@ -89,7 +88,6 @@ export const exploreContent = {
     label: 'Explore',
     title: 'Beyond what a system can do today',
     lead: 'Understand how the possibilities for transforming systems change and what opportunities those changes can open up.',
-    cta: 'Discover the perspective',
     system: 'A system is also what it could come to do',
     observation:
       'When we observe a system, we tend to focus on how it is organised, what capabilities it has and how it works.',

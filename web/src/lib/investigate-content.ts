@@ -5,7 +5,6 @@ export const research = {
       intro: [
         'Investigamos cómo se configuran y evolucionan las posibilidades de transformación de los sistemas, cómo podemos anticipar sus cambios y en qué condiciones pueden contribuir a la construcción de valor.',
       ],
-      invitation: 'Descubrir la investigación',
       items: [],
     },
     {
@@ -123,7 +122,6 @@ export const research = {
       intro: [
         'We study how possibilities for transformation in systems take shape and evolve, how we might anticipate changes and under what conditions they may contribute to value creation.',
       ],
-      invitation: 'Discover our research',
       items: [],
     },
     {
