@@ -36,3 +36,32 @@
 /* PT2.2-COR-001: brand foreground follows its actual surface. */
 :root[data-theme='dark'] .tgcv-global { --tgcv-brand-foreground: var(--sl-color-white); }
 .footer { --tgcv-brand-foreground: var(--color-text); }
+
+/* PT2.2-COR-001: explicit theme variants; preserve original SVG sources. */
+:root[data-theme='dark'] .sl-markdown-content img[src^='/images/foundations/'] { background:#171b20; }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/PS-01.es.svg'] { content:url('/images/foundations/PS-01.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/PS-01.en.svg'] { content:url('/images/foundations/PS-01.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/PS-02.es.svg'] { content:url('/images/foundations/PS-02.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/PS-02.en.svg'] { content:url('/images/foundations/PS-02.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/PS-03.es.svg'] { content:url('/images/foundations/PS-03.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/PS-03.en.svg'] { content:url('/images/foundations/PS-03.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-01.es.svg'] { content:url('/images/foundations/IS-01.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-01.en.svg'] { content:url('/images/foundations/IS-01.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-02.es.svg'] { content:url('/images/foundations/IS-02.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-02.en.svg'] { content:url('/images/foundations/IS-02.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-03.es.svg'] { content:url('/images/foundations/IS-03.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-03.en.svg'] { content:url('/images/foundations/IS-03.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-01.es.svg'] { content:url('/images/foundations/IT-01.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-01.en.svg'] { content:url('/images/foundations/IT-01.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-02.es.svg'] { content:url('/images/foundations/IT-02.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-02.en.svg'] { content:url('/images/foundations/IT-02.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-03.es.svg'] { content:url('/images/foundations/IT-03.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-03.en.svg'] { content:url('/images/foundations/IT-03.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-01.es.svg'] { content:url('/images/foundations/CV-01.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-01.en.svg'] { content:url('/images/foundations/CV-01.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-02.es.svg'] { content:url('/images/foundations/CV-02.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-02.en.svg'] { content:url('/images/foundations/CV-02.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-03.es.svg'] { content:url('/images/foundations/CV-03.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-03.en.svg'] { content:url('/images/foundations/CV-03.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/INT-01.es.svg'] { content:url('/images/foundations/INT-01.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/INT-01.en.svg'] { content:url('/images/foundations/INT-01.en.dark.svg'); }
