@@ -7,8 +7,7 @@ function keyboardControls(page: Page) {
     identity: header.locator('.header__identity'),
     toggle: header.locator('.header__toggle'),
     navigation: header.locator('#primary-navigation'),
-    summary: header.locator('.header__dropdown summary'),
-    submenu: header.locator('.header__submenu'),
+    learn: header.locator('#primary-navigation').getByRole('link', { name: 'Aprende', exact: true }),
     heroExplore: page.getByRole('link', {
       name: 'Explorar el programa',
       exact: true,
@@ -33,7 +32,7 @@ async function expectedTabOrder(page: Page): Promise<Locator[]> {
   if (await controls.toggle.isVisible()) {
     order.push(controls.toggle);
   } else {
-    order.push(...(await controls.navigation.locator('a').all()), controls.summary);
+    order.push(...(await controls.navigation.locator('a').all()));
   }
 
   order.push(
@@ -94,7 +93,7 @@ test.describe('Home — interacción mediante teclado', () => {
       await expectVisibleFocus(target);
     }
 
-    const { toggle, summary } = keyboardControls(page);
+    const { toggle, learn } = keyboardControls(page);
 
     if (await toggle.isVisible()) {
       await page.goto('/');
@@ -111,7 +110,7 @@ test.describe('Home — interacción mediante teclado', () => {
       await page.keyboard.press('Tab');
       await expectVisibleFocus(keyboardControls(page).navigation.locator('a').nth(1));
       await page.keyboard.press('Tab');
-      await expectVisibleFocus(summary);
+      await expectVisibleFocus(learn);
     }
   });
 
@@ -119,7 +118,7 @@ test.describe('Home — interacción mediante teclado', () => {
     const controls = keyboardControls(page);
     const compact = await controls.toggle.isVisible();
 
-    await expect(controls.submenu).toBeHidden();
+    await expect(controls.navigation.locator('details')).toHaveCount(0);
 
     if (compact) {
       await expect(controls.navigation).toBeHidden();
@@ -164,9 +163,9 @@ test.describe('Home — interacción mediante teclado', () => {
       await page.keyboard.press('Tab');
       await expect(controls.navigation.locator('a').nth(1)).toBeFocused();
       await page.keyboard.press('Tab');
-      await expect(controls.summary).toBeFocused();
+      await expect(controls.learn).toBeFocused();
 
-      await expect(controls.submenu).toBeHidden();
+      await expect(controls.navigation.locator('details')).toHaveCount(0);
 
       await page.keyboard.press('Tab');
       await expect(page.locator('.header__languages a')).toBeFocused();
@@ -212,7 +211,9 @@ test.describe('Home — interacción mediante teclado', () => {
             ? '/investiga/'
             : ['Explora', 'Explorar el programa', 'Descubrir la propuesta'].includes(name)
               ? '/explora/'
-              : '/';
+              : ['Aprende', 'Conoce los fundamentos en Aprende.', 'Explorar los contenidos'].includes(name)
+                ? '/aprende/'
+                : '/';
       await expect(target).toHaveAttribute('href', path);
 
       const responsePromise = page.waitForResponse(
