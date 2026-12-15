@@ -1,7 +1,7 @@
 {
   "CONSOLIDACION.md": {
-    "bytes": 600,
-    "sha256": "3bc48f54364dce0dbf133850263141b617367f2857f936e09609cc54db7dc752"
+    "bytes": 867,
+    "sha256": "13c555c4dec7dadd898b944be6564f0b43cb8b6c9f904309303f04202f82f913"
   },
   "MANDATO-IMPLEMENTACION.md": {
     "bytes": 1704,
@@ -20,8 +20,8 @@
     "sha256": "1cf7ab1cfe85d06818aed8808321db9a44e81c9064528b13a2acb7d5e90efb6c"
   },
   "aceptacion-individual.csv": {
-    "bytes": 14477,
-    "sha256": "08161238cf64e6d2e7e37d6126bc8f3845e93ea122c6e3f6d8b4208c4d2cee99"
+    "bytes": 15006,
+    "sha256": "64c95b9c712c053dd45441c9049b56aa17dd507b0e9cceef9bf23b8eaff59de6"
   },
   "aceptacion.csv": {
     "bytes": 15309,
@@ -260,8 +260,8 @@
     "sha256": "7255e0d2c4a76001f01a792a207b3cec146f0a764d44292f74ceb944dfae4110"
   },
   "matriz-consolidada.csv": {
-    "bytes": 18290,
-    "sha256": "5a9929613df852cec61e89a38e623605ae58b69332222f2700bf7cb0450e95b4"
+    "bytes": 18819,
+    "sha256": "1646c906062537aadc11d6ab257f7ac642ace04b8390746a569828984364f88d"
   },
   "recorrido-value.md": {
     "bytes": 30488,
@@ -276,8 +276,8 @@
     "sha256": "e29d68d3c94d1b59847df58a365dd86b06e5ffeb3cd0f77734e7fdeaf2260324"
   },
   "trazabilidad-individual-canonica.csv": {
-    "bytes": 24451,
-    "sha256": "f3e2f0a6a3ec89611b94286e31f912622f3abb8088a4fd3af31921235735a7dc"
+    "bytes": 24980,
+    "sha256": "ab7fe6b399e72ebc8847f4f10e90991633b8d8d31d4837a6c3cdde05e3e003bc"
   },
   "trazabilidad.csv": {
     "bytes": 12122,

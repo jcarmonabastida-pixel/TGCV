@@ -4,3 +4,6 @@ Se incorporan EX03 → INT03, REC07 → MD06 e INS13 → CT13, conservando las r
 
 ## v0.5
 Activo L1 color incorporado sin modificación, con identidad Git verificada. Pendientes: variantes, inspección gráfica integral, validación semántica y depósito remoto.
+
+## Correctivo semántico v0.7
+Doce criterios precisados sin cambiar requisitos originales. Recepción, renderizado y persistencia v0.6 acreditados por run 49638587421. Revisión visual y conformidad semántica integral pendientes. Pruebas funcionales no ejecutadas.

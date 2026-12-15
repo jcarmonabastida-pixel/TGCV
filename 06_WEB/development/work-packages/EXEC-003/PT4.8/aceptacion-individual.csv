@@ -2,12 +2,12 @@
 EX01,Comprender antes de exigir configuración.,64,Abrir caso guiado; mostrar propósito antes de pedir configuración,PENDIENTE
 EX02,Aprender mediante interacción y experimentación.,64,Cambiar condición y ejecutar cálculo; mostrar resultado y explicación,PENDIENTE
 EX03,Mostrar el propósito de cada operación.,64,Inspeccionar operación; mostrar propósito antes de ejecutarla,PENDIENTE
-EX04,Visualizar las posibilidades y sus cambios.,64,Comparar escenarios; identificar diferencias con etiquetas,PENDIENTE
-EX05,"Explicar resultados, restricciones e incertidumbre.",64,Inspeccionar resultado bloqueado o truncado; mostrar causa y límites,PENDIENTE
+EX04,Visualizar las posibilidades y sus cambios.,64,Comparar escenarios; mostrar por separado cambios de transformaciones accesibles y estados alcanzables con etiquetas,PENDIENTE
+EX05,"Explicar resultados, restricciones e incertidumbre.",64,"Inspeccionar resultados satisfactorios, bloqueados y truncados; explicar resultados, restricciones, causas, límites e incertidumbre",PENDIENTE
 EX06,Ofrecer profundidad progresiva.,64,Cambiar profundidad; conservar revisión y datos,PENDIENTE
 EX07,Mantener continuidad entre modos.,64,"Alternar modos; conservar caso, escenario y selección",PENDIENTE
 EX08,Evitar formularios y registros redundantes.,64,Editar entidad en un instrumento; comprobar misma referencia en otro,PENDIENTE
-EX09,"Distinguir posibilidades, decisiones y valor.",64,Comparar alternativa y registrar decisión; no generar valoración automática,PENDIENTE
+EX09,"Distinguir posibilidades, decisiones y valor.",64,"Mostrar posibilidades, decisiones y valor como categorías distintas; registrar decisión sin generar valoración automática",PENDIENTE
 EX10,Facilitar la autonomía del usuario.,64,"Crear, explorar y recuperar caso sin completar fases",PENDIENTE
 NAV01,Integración reconocible en la navegación TGCV.,69,Entrar desde Experimenta ES/EN; conservar cabecera común,PENDIENTE
 NAV02,Contexto del caso siempre identificable.,70,Cambiar instrumento; mostrar caso y revisión activos,PENDIENTE
@@ -31,11 +31,11 @@ REC04,Permitir navegación iterativa y no lineal.,76,Volver a fase previa sin bo
 REC05,Reutilizar información sin duplicar artefactos.,76,Editar artefacto compartido; no crear duplicado,PENDIENTE
 REC06,Diferenciar oportunidad y solución.,76,Registrar oportunidad sin seleccionar solución,PENDIENTE
 REC07,Mostrar VSM y formalización computacional diferenciados.,77,Mostrar VSM y formalización como entidades distintas vinculadas,PENDIENTE
-REC08,Comparar escenarios preservando la referencia.,77,Crear variante; referencia permanece intacta,PENDIENTE
+REC08,Comparar escenarios preservando la referencia.,77,Crear variante y comparar ambos escenarios; verificar referencia intacta,PENDIENTE
 REC09,Vincular posibilidades computacionales con hipótesis de valor.,77,Vincular resultado computacional a hipótesis identificada,PENDIENTE
 REC10,Facilitar evaluación multidimensional y abstención.,77,Comparar criterios incompatibles; permitir abstención,PENDIENTE
 REC11,Registrar fundamentos y autoridad de decisión.,77,Registrar decisión con fundamento y autoridad,PENDIENTE
-REC12,"Diferenciar selección, diseño y autorización de ejecución.",77,Seleccionar alternativa; no autorizar automáticamente,PENDIENTE
+REC12,"Diferenciar selección, diseño y autorización de ejecución.",77,Registrar selección y diseño por separado; exigir autorización explícita independiente antes de ejecutar,PENDIENTE
 REC13,Separar ejecución computacional y realización efectiva.,77,Registrar simulación; no generar realización efectiva,PENDIENTE
 REC14,Mantener evidencia transversal y contradicciones visibles.,77,Consultar evidencia A5 y contradicciones desde fases,PENDIENTE
 REC15,Facilitar revisión humana de las puertas G0–G6.,77,Revisar G0–G6 explícitamente; no aprobar por navegación,PENDIENTE
@@ -50,11 +50,11 @@ INS05,Formalización explícita y revisable.,83,Registrar formalización con ref
 INS06,"Derivación, revisión y aplicación separadas de correspondencias.",83,"Derivar candidato, rechazarlo; verificar ausencia de efecto; aceptar otro y aplicar explícitamente",PENDIENTE
 INS07,Creación de variantes sin sobrescribir la referencia.,83,Crear variante; verificar referencia intacta,PENDIENTE
 INS08,Comparación simultánea de escenarios.,83,Mostrar escenarios lado a lado con mismas referencias,PENDIENTE
-INS09,Identificación de intervenciones y condiciones efectivas.,83,Inspeccionar condición efectiva y procedencia,PENDIENTE
+INS09,Identificación de intervenciones y condiciones efectivas.,83,Identificar intervenciones y sus efectos sobre condiciones efectivas y procedencia,PENDIENTE
 INS10,Diferenciación entre accesibilidad y alcanzabilidad.,83,Mostrar transformaciones accesibles y estados alcanzables por separado,PENDIENTE
 INS11,Exploración de trayectorias con límites visibles.,83,Limitar enumeración; mostrar truncamiento y límite,PENDIENTE
-INS12,Diagnóstico de bloqueos y resultados incompletos.,83,Provocar bloqueo; mostrar causa y ausencia de resultado completo,PENDIENTE
-INS13,Preferencias computacionales explícitas y reproducibles.,83,Repetir ranking con mismas preferencias y entradas; comprobar equivalencia,PENDIENTE
+INS12,Diagnóstico de bloqueos y resultados incompletos.,83,"Provocar bloqueo y resultado incompleto por separado; mostrar causa, límites y estado de cada uno",PENDIENTE
+INS13,Preferencias computacionales explícitas y reproducibles.,83,Mostrar preferencias y entradas explícitas; repetir ranking con las mismas y comprobar equivalencia,PENDIENTE
 INS14,Evaluación multidimensional sin agregación universal.,83,Comparar criterios heterogéneos sin puntuación universal,PENDIENTE
 INS15,"Visibilidad de restricciones, incertidumbres e incomparabilidad.",83,"Mostrar restricciones, incertidumbre e incomparabilidad",PENDIENTE
 INS16,"Vinculación de hipótesis, evidencia y decisiones.",83,"Vincular hipótesis, evidencia y decisión por identificadores",PENDIENTE
@@ -76,7 +76,7 @@ CAS07,Mantener las diez etapas computacionales de Full Chain.,90,Mostrar diez et
 CAS08,Mostrar cambios de accesibilidad y alcanzabilidad diferenciados.,90,Comparar accesibilidad y alcanzabilidad separadamente,PENDIENTE
 CAS09,Conservar el recorrido VALUE y los artefactos A1–A8.,90,Consultar A1–A8 y fases VALUE,PENDIENTE
 CAS10,"Diferenciar ficción, hipótesis, cálculo y observación.",90,"Etiquetar ficción, hipótesis, cálculo y observación",PENDIENTE
-CAS11,Evitar atribuciones causales no fundamentadas.,90,Mostrar resultados ficticios sin afirmación causal,PENDIENTE
+CAS11,Evitar atribuciones causales no fundamentadas.,90,Comprobar con datos ficticios y no ficticios que no se afirma causalidad sin fundamento,PENDIENTE
 CAS12,Conectar las posibilidades con el propósito y los criterios de valor.,90,Vincular posibilidad a propósito y criterio,PENDIENTE
 CAS13,Incorporar profundidad progresiva sin duplicar modelos.,90,Cambiar profundidad sin duplicar modelo,PENDIENTE
 CAS14,Facilitar la continuidad entre experimentación y aprendizaje.,90,Registrar aprendizaje vinculado a experimento,PENDIENTE
@@ -85,16 +85,16 @@ CAS16,No presentar formalizaciones pendientes como capacidades acreditadas.,90,M
 ACC-D01,Navegación completa mediante teclado.,97,Completar tareas con teclado sin ratón,PENDIENTE
 ACC-D02,Orden de foco coherente con la tarea.,97,Recorrer foco en orden lógico,PENDIENTE
 ACC-D03,Foco visible y no oculto por paneles.,97,Comprobar foco visible y no oculto,PENDIENTE
-ACC-D04,Equivalencia funcional de grafos y editores estructurados.,97,Editar mismo modelo mediante vista estructurada,PENDIENTE
+ACC-D04,Equivalencia funcional de grafos y editores estructurados.,97,Editar y consultar el mismo modelo desde grafo y editor estructurado; comprobar equivalencia funcional bidireccional,PENDIENTE
 ACC-D05,Alternativa a arrastrar y soltar.,97,Realizar operación de arrastre mediante alternativa,PENDIENTE
 ACC-D06,"Estados diferenciados mediante texto, símbolos y forma, además del color.",97,Comprobar estados sin color,PENDIENTE
 ACC-D07,"Contraste de texto, controles y elementos gráficos significativos.",97,Medir contraste WCAG aplicable,PENDIENTE
-ACC-D08,Anuncio accesible de resultados y diagnósticos dinámicos.,97,Verificar anuncio de resultado con lector de pantalla,PENDIENTE
+ACC-D08,Anuncio accesible de resultados y diagnósticos dinámicos.,97,Verificar anuncio accesible de resultados y diagnósticos dinámicos con lector de pantalla,PENDIENTE
 ACC-D09,Etiquetas y mensajes de error asociados a sus controles.,97,Comprobar nombres accesibles y asociación de errores,PENDIENTE
 ACC-D10,Ampliación y reorganización sin pérdida funcional.,97,Ampliar y reorganizar sin pérdida funcional,PENDIENTE
 ACC-D11,Respeto a la preferencia de movimiento reducido.,97,Activar movimiento reducido; evitar animaciones no esenciales,PENDIENTE
 ACC-D12,Controles táctiles suficientemente amplios y separados.,97,Medir objetivos táctiles y separación según WCAG,PENDIENTE
-VIS01,Reutilizar la identidad y los tokens TGCV vigentes.,98,Comparar estilos con tokens canónicos exactos,PENDIENTE
+VIS01,Reutilizar la identidad y los tokens TGCV vigentes.,98,Comparar identidad corporativa y estilos con activos y tokens canónicos exactos,PENDIENTE
 VIS02,Mantener IBM Plex Sans y la jerarquía tipográfica común.,98,Inspeccionar fuente computada y jerarquía,PENDIENTE
 VIS03,Utilizar la identidad L1 sin duplicación corporativa.,98,Comparar L1 con activo autorizado; una cabecera,PENDIENTE
 VIS04,Adaptar el espacio de trabajo a la anchura disponible.,98,Probar seis anchuras; reorganizar paneles,PENDIENTE

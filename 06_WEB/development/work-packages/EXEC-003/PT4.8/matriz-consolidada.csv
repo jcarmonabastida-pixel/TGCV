@@ -2,12 +2,12 @@
 EX01,Comprender antes de exigir configuración.,64,True,8,Abrir caso guiado; mostrar propósito antes de pedir configuración,PT4.9 / PT4.11,P04,NO EJECUTADO
 EX02,Aprender mediante interacción y experimentación.,64,True,8,Cambiar condición y ejecutar cálculo; mostrar resultado y explicación,PT4.9 / PT4.11,P04,NO EJECUTADO
 EX03,Mostrar el propósito de cada operación.,64,True,8,Inspeccionar operación; mostrar propósito antes de ejecutarla,PT4.9 / PT4.11,P04,NO EJECUTADO
-EX04,Visualizar las posibilidades y sus cambios.,64,True,8,Comparar escenarios; identificar diferencias con etiquetas,PT4.9 / PT4.11,P04,NO EJECUTADO
-EX05,"Explicar resultados, restricciones e incertidumbre.",64,True,8,Inspeccionar resultado bloqueado o truncado; mostrar causa y límites,PT4.9 / PT4.11,P04,NO EJECUTADO
+EX04,Visualizar las posibilidades y sus cambios.,64,True,8,Comparar escenarios; mostrar por separado cambios de transformaciones accesibles y estados alcanzables con etiquetas,PT4.9 / PT4.11,P04,NO EJECUTADO
+EX05,"Explicar resultados, restricciones e incertidumbre.",64,True,8,"Inspeccionar resultados satisfactorios, bloqueados y truncados; explicar resultados, restricciones, causas, límites e incertidumbre",PT4.9 / PT4.11,P04,NO EJECUTADO
 EX06,Ofrecer profundidad progresiva.,64,True,8,Cambiar profundidad; conservar revisión y datos,PT4.9 / PT4.11,P04,NO EJECUTADO
 EX07,Mantener continuidad entre modos.,64,True,8,"Alternar modos; conservar caso, escenario y selección",PT4.9 / PT4.11,P04,NO EJECUTADO
 EX08,Evitar formularios y registros redundantes.,64,True,8,Editar entidad en un instrumento; comprobar misma referencia en otro,PT4.9 / PT4.11,P04,NO EJECUTADO
-EX09,"Distinguir posibilidades, decisiones y valor.",64,True,8,Comparar alternativa y registrar decisión; no generar valoración automática,PT4.9 / PT4.11,P04,NO EJECUTADO
+EX09,"Distinguir posibilidades, decisiones y valor.",64,True,8,"Mostrar posibilidades, decisiones y valor como categorías distintas; registrar decisión sin generar valoración automática",PT4.9 / PT4.11,P04,NO EJECUTADO
 EX10,Facilitar la autonomía del usuario.,64,True,8,"Crear, explorar y recuperar caso sin completar fases",PT4.9 / PT4.11,P04,NO EJECUTADO
 NAV01,Integración reconocible en la navegación TGCV.,69,True,19,Entrar desde Experimenta ES/EN; conservar cabecera común,PT4.9 / PT4.10,P03 / P04,NO EJECUTADO
 NAV02,Contexto del caso siempre identificable.,70,True,19,Cambiar instrumento; mostrar caso y revisión activos,PT4.9 / PT4.10,P03 / P04,NO EJECUTADO
@@ -31,11 +31,11 @@ REC04,Permitir navegación iterativa y no lineal.,76,True,34,Volver a fase previ
 REC05,Reutilizar información sin duplicar artefactos.,76,True,34,Editar artefacto compartido; no crear duplicado,PT4.9 / PT4.11,P04,NO EJECUTADO
 REC06,Diferenciar oportunidad y solución.,76,True,34,Registrar oportunidad sin seleccionar solución,PT4.9 / PT4.11,P04,NO EJECUTADO
 REC07,Mostrar VSM y formalización computacional diferenciados.,77,True,34,Mostrar VSM y formalización como entidades distintas vinculadas,PT4.9 / PT4.11,P04,NO EJECUTADO
-REC08,Comparar escenarios preservando la referencia.,77,True,34,Crear variante; referencia permanece intacta,PT4.9 / PT4.11,P04,NO EJECUTADO
+REC08,Comparar escenarios preservando la referencia.,77,True,34,Crear variante y comparar ambos escenarios; verificar referencia intacta,PT4.9 / PT4.11,P04,NO EJECUTADO
 REC09,Vincular posibilidades computacionales con hipótesis de valor.,77,True,34,Vincular resultado computacional a hipótesis identificada,PT4.9 / PT4.11,P04,NO EJECUTADO
 REC10,Facilitar evaluación multidimensional y abstención.,77,True,34,Comparar criterios incompatibles; permitir abstención,PT4.9 / PT4.11,P04,NO EJECUTADO
 REC11,Registrar fundamentos y autoridad de decisión.,77,True,34,Registrar decisión con fundamento y autoridad,PT4.9 / PT4.11,P04,NO EJECUTADO
-REC12,"Diferenciar selección, diseño y autorización de ejecución.",77,True,34,Seleccionar alternativa; no autorizar automáticamente,PT4.9 / PT4.11,P04,NO EJECUTADO
+REC12,"Diferenciar selección, diseño y autorización de ejecución.",77,True,34,Registrar selección y diseño por separado; exigir autorización explícita independiente antes de ejecutar,PT4.9 / PT4.11,P04,NO EJECUTADO
 REC13,Separar ejecución computacional y realización efectiva.,77,True,34,Registrar simulación; no generar realización efectiva,PT4.9 / PT4.11,P04,NO EJECUTADO
 REC14,Mantener evidencia transversal y contradicciones visibles.,77,True,34,Consultar evidencia A5 y contradicciones desde fases,PT4.9 / PT4.11,P04,NO EJECUTADO
 REC15,Facilitar revisión humana de las puertas G0–G6.,77,True,34,Revisar G0–G6 explícitamente; no aprobar por navegación,PT4.9 / PT4.11,P04,NO EJECUTADO
@@ -50,11 +50,11 @@ INS05,Formalización explícita y revisable.,83,True,46,Registrar formalización
 INS06,"Derivación, revisión y aplicación separadas de correspondencias.",83,True,46,"Derivar candidato, rechazarlo; verificar ausencia de efecto; aceptar otro y aplicar explícitamente",PT4.7 / PT4.9,P05,NO EJECUTADO
 INS07,Creación de variantes sin sobrescribir la referencia.,83,True,46,Crear variante; verificar referencia intacta,PT4.7 / PT4.9,P05,NO EJECUTADO
 INS08,Comparación simultánea de escenarios.,83,True,46,Mostrar escenarios lado a lado con mismas referencias,PT4.7 / PT4.9,P05,NO EJECUTADO
-INS09,Identificación de intervenciones y condiciones efectivas.,83,True,46,Inspeccionar condición efectiva y procedencia,PT4.7 / PT4.9,P05,NO EJECUTADO
+INS09,Identificación de intervenciones y condiciones efectivas.,83,True,46,Identificar intervenciones y sus efectos sobre condiciones efectivas y procedencia,PT4.7 / PT4.9,P05,NO EJECUTADO
 INS10,Diferenciación entre accesibilidad y alcanzabilidad.,83,True,46,Mostrar transformaciones accesibles y estados alcanzables por separado,PT4.7 / PT4.9,P05,NO EJECUTADO
 INS11,Exploración de trayectorias con límites visibles.,83,True,46,Limitar enumeración; mostrar truncamiento y límite,PT4.7 / PT4.9,P05,NO EJECUTADO
-INS12,Diagnóstico de bloqueos y resultados incompletos.,83,True,46,Provocar bloqueo; mostrar causa y ausencia de resultado completo,PT4.7 / PT4.9,P05,NO EJECUTADO
-INS13,Preferencias computacionales explícitas y reproducibles.,83,True,46,Repetir ranking con mismas preferencias y entradas; comprobar equivalencia,PT4.7 / PT4.9,P05,NO EJECUTADO
+INS12,Diagnóstico de bloqueos y resultados incompletos.,83,True,46,"Provocar bloqueo y resultado incompleto por separado; mostrar causa, límites y estado de cada uno",PT4.7 / PT4.9,P05,NO EJECUTADO
+INS13,Preferencias computacionales explícitas y reproducibles.,83,True,46,Mostrar preferencias y entradas explícitas; repetir ranking con las mismas y comprobar equivalencia,PT4.7 / PT4.9,P05,NO EJECUTADO
 INS14,Evaluación multidimensional sin agregación universal.,83,True,46,Comparar criterios heterogéneos sin puntuación universal,PT4.7 / PT4.9,P05,NO EJECUTADO
 INS15,"Visibilidad de restricciones, incertidumbres e incomparabilidad.",83,True,46,"Mostrar restricciones, incertidumbre e incomparabilidad",PT4.7 / PT4.9,P05,NO EJECUTADO
 INS16,"Vinculación de hipótesis, evidencia y decisiones.",83,True,46,"Vincular hipótesis, evidencia y decisión por identificadores",PT4.7 / PT4.9,P05,NO EJECUTADO
@@ -76,7 +76,7 @@ CAS07,Mantener las diez etapas computacionales de Full Chain.,90,True,61,Mostrar
 CAS08,Mostrar cambios de accesibilidad y alcanzabilidad diferenciados.,90,True,61,Comparar accesibilidad y alcanzabilidad separadamente,PT4.7 / PT4.9 / PT4.11,P06,NO EJECUTADO
 CAS09,Conservar el recorrido VALUE y los artefactos A1–A8.,90,True,61,Consultar A1–A8 y fases VALUE,PT4.7 / PT4.9 / PT4.11,P06,NO EJECUTADO
 CAS10,"Diferenciar ficción, hipótesis, cálculo y observación.",90,True,61,"Etiquetar ficción, hipótesis, cálculo y observación",PT4.7 / PT4.9 / PT4.11,P06,NO EJECUTADO
-CAS11,Evitar atribuciones causales no fundamentadas.,90,True,61,Mostrar resultados ficticios sin afirmación causal,PT4.7 / PT4.9 / PT4.11,P06,NO EJECUTADO
+CAS11,Evitar atribuciones causales no fundamentadas.,90,True,61,Comprobar con datos ficticios y no ficticios que no se afirma causalidad sin fundamento,PT4.7 / PT4.9 / PT4.11,P06,NO EJECUTADO
 CAS12,Conectar las posibilidades con el propósito y los criterios de valor.,90,True,61,Vincular posibilidad a propósito y criterio,PT4.7 / PT4.9 / PT4.11,P06,NO EJECUTADO
 CAS13,Incorporar profundidad progresiva sin duplicar modelos.,90,True,61,Cambiar profundidad sin duplicar modelo,PT4.7 / PT4.9 / PT4.11,P06,NO EJECUTADO
 CAS14,Facilitar la continuidad entre experimentación y aprendizaje.,90,True,61,Registrar aprendizaje vinculado a experimento,PT4.7 / PT4.9 / PT4.11,P06,NO EJECUTADO
@@ -85,16 +85,16 @@ CAS16,No presentar formalizaciones pendientes como capacidades acreditadas.,90,T
 ACC-D01,Navegación completa mediante teclado.,97,True,76,Completar tareas con teclado sin ratón,PT4.9 / PT4.11 / PT5.1,P09,NO EJECUTADO
 ACC-D02,Orden de foco coherente con la tarea.,97,True,76,Recorrer foco en orden lógico,PT4.9 / PT4.11 / PT5.1,P09,NO EJECUTADO
 ACC-D03,Foco visible y no oculto por paneles.,97,True,76,Comprobar foco visible y no oculto,PT4.9 / PT4.11 / PT5.1,P09,NO EJECUTADO
-ACC-D04,Equivalencia funcional de grafos y editores estructurados.,97,True,76,Editar mismo modelo mediante vista estructurada,PT4.9 / PT4.11 / PT5.1,P09,NO EJECUTADO
+ACC-D04,Equivalencia funcional de grafos y editores estructurados.,97,True,76,Editar y consultar el mismo modelo desde grafo y editor estructurado; comprobar equivalencia funcional bidireccional,PT4.9 / PT4.11 / PT5.1,P09,NO EJECUTADO
 ACC-D05,Alternativa a arrastrar y soltar.,97,True,76,Realizar operación de arrastre mediante alternativa,PT4.9 / PT4.11 / PT5.1,P09,NO EJECUTADO
 ACC-D06,"Estados diferenciados mediante texto, símbolos y forma, además del color.",97,True,76,Comprobar estados sin color,PT4.9 / PT4.11 / PT5.1,P09,NO EJECUTADO
 ACC-D07,"Contraste de texto, controles y elementos gráficos significativos.",97,True,76,Medir contraste WCAG aplicable,PT4.9 / PT4.11 / PT5.1,P09,NO EJECUTADO
-ACC-D08,Anuncio accesible de resultados y diagnósticos dinámicos.,97,True,76,Verificar anuncio de resultado con lector de pantalla,PT4.9 / PT4.11 / PT5.1,P09,NO EJECUTADO
+ACC-D08,Anuncio accesible de resultados y diagnósticos dinámicos.,97,True,76,Verificar anuncio accesible de resultados y diagnósticos dinámicos con lector de pantalla,PT4.9 / PT4.11 / PT5.1,P09,NO EJECUTADO
 ACC-D09,Etiquetas y mensajes de error asociados a sus controles.,97,True,76,Comprobar nombres accesibles y asociación de errores,PT4.9 / PT4.11 / PT5.1,P09,NO EJECUTADO
 ACC-D10,Ampliación y reorganización sin pérdida funcional.,97,True,76,Ampliar y reorganizar sin pérdida funcional,PT4.9 / PT4.11 / PT5.1,P09,NO EJECUTADO
 ACC-D11,Respeto a la preferencia de movimiento reducido.,97,True,76,Activar movimiento reducido; evitar animaciones no esenciales,PT4.9 / PT4.11 / PT5.1,P09,NO EJECUTADO
 ACC-D12,Controles táctiles suficientemente amplios y separados.,97,True,76,Medir objetivos táctiles y separación según WCAG,PT4.9 / PT4.11 / PT5.1,P09,NO EJECUTADO
-VIS01,Reutilizar la identidad y los tokens TGCV vigentes.,98,True,79,Comparar estilos con tokens canónicos exactos,PT4.9 / PT4.10,P07 / P08,NO EJECUTADO
+VIS01,Reutilizar la identidad y los tokens TGCV vigentes.,98,True,79,Comparar identidad corporativa y estilos con activos y tokens canónicos exactos,PT4.9 / PT4.10,P07 / P08,NO EJECUTADO
 VIS02,Mantener IBM Plex Sans y la jerarquía tipográfica común.,98,True,79,Inspeccionar fuente computada y jerarquía,PT4.9 / PT4.10,P07 / P08,NO EJECUTADO
 VIS03,Utilizar la identidad L1 sin duplicación corporativa.,98,True,79,Comparar L1 con activo autorizado; una cabecera,PT4.9 / PT4.10,P07 / P08,NO EJECUTADO
 VIS04,Adaptar el espacio de trabajo a la anchura disponible.,98,True,79,Probar seis anchuras; reorganizar paneles,PT4.9 / PT4.10,P07 / P08,NO EJECUTADO
