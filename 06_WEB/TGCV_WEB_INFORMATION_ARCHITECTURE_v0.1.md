@@ -1555,3 +1555,8 @@ Home: Hero #F7F7F4; El potencial de los sistemas #EEF4F3; Cuatro conceptos #FFFF
 - Conservar identidad, Footer, accesibilidad, selector de idioma y comportamiento responsive. Revisar enlaces de Home y demás páginas afectados; no eliminar destinos de detalle por retirar el desplegable.
 - Implementación del Header común y página Aprende durante PT1.4, conforme a EXEC-003 y DEC-WEB-GOV-003. Validar navegación ES/EN, escritorio/móvil, teclado, foco, estado activo y ausencia de regresiones. No implica autorización de publicación ni altera el contrato de publicación íntegra bilingüe del libro; Parte I en candidata privada.
 - Learn Experience deberá incorporar esta decisión. La propuesta de Copy, composición e imagen Hero permanece pendiente de aprobación específica.
+
+
+## DEC-WEB-PT2.1-DESIGN-001 · Starlight Experience (2026-12-15)
+
+Dirección acepta el boceto v0.1 como referencia visual de PT2.1. La especificación canónica es [Starlight Experience](TGCV_WEB_STARLIGHT_EXPERIENCE_v0.1.md). Una plataforma Astro, identidad y navegación global compartidas, árbol documental, lectura central e índice contextual accesible en todos los tamaños; búsqueda real del corpus, equivalencia ES/EN y rutas autorizadas. Validación de tres tipos de documento en cinco viewports y dos idiomas (30 combinaciones), build, accesibilidad y no regresión. El boceto no acredita implementación ni publicación. Incorporar fundamentos e investigación antes del libro conforme a EXEC-003 y SP2-IE. Sin cierre ni autorización de despliegue.

@@ -1,0 +1,36 @@
+# TGCV — Starlight Experience v0.1
+
+**Fecha:** 2026-12-15  
+**Estado:** referencia de diseño aceptada por Dirección; implementación y aceptación técnica pendientes.  
+**Decisión:** DEC-WEB-PT2.1-DESIGN-001  
+**Referencia visual:** TGCV-Starlight-boceto-v0.1.html, revisado por Dirección.  
+**Fuentes:** Information Architecture §29 y enmiendas vigentes; Master Brief; EXEC-003; Work Packages PT2.1–PT2.8; DEC-WEB-NAV-002, DEC-WEB-ICON-001, DEC-WEB-DESIGN-COLOR-001 y DEC-WEB-DESIGN-REF-003.
+
+## 1. Propósito y alcance
+
+Una plataforma Astro, dos familias de presentación. Starlight es la experiencia de lectura y consulta en profundidad, no una web independiente ni una segunda fuente editorial. Reutilizar la integración existente y sus versiones fijadas; no reinstalar ni actualizar dependencias sin necesidad justificada.
+
+## 2. Identidad compartida
+
+Reutilizar monograma L1 original, descriptor bilingüe en dos líneas, separador vertical, IBM Plex Sans y tokens corporativos. Cabecera y Footer comunes, adaptados mediante componentes compatibles. Cinco destinos principales planos: Explora / Investiga / Aprende / Experimenta / Conecta; Explore / Investigate / Learn / Experiment / Connect. Sin menú corporativo paralelo ni enlaces ficticios. Mantener el comportamiento de idioma y foco compartido. TG #176B78, CV #9C542F, blanco de lectura, mist #EEF4F3 para navegación contextual, sand #FBF5EE para notas pertinentes, texto neutro. Aplicar regla cromática de fundamentos y distinción entre iconos convencionales y diagramas conceptuales. No imponer Hero fotográfico a documentos de lectura.
+
+## 3. Composición
+
+Escritorio: cabecera global, barra izquierda de navegación documental, columna central blanca y barra derecha con índice del documento. Referencia del boceto: columnas laterales 270 y 220 px, contenido máximo 900 px incluyendo padding, texto base 16 px/1.65, H1 TG peso 600 tamaño fluido 28–40 px, separador corto 48 px, H2 24 px. Son referencias visuales, no dimensiones rígidas: priorizar legibilidad, espacio para fórmulas, tablas y diagramas y ausencia de desbordamiento. Mantener migas contextuales, jerarquía semántica y navegación anterior/siguiente según secuencia editorial real.
+
+## 4. Navegación documental
+
+Árbol agrupado por corpus, documento activo identificable visual y semánticamente. Fundamentos: cuatro conceptos; Investigación: arquitectura y contenidos según PT2.3; Libro: estructura editorial según PT2.4 y SP2-IE. Lecturas, guías, evidencias y legal se incorporan según sus paquetes y destinos autorizados. No duplicar definiciones ni crear enlaces a páginas inexistentes. Índice interno generado de encabezados reales. Búsqueda Starlight/Pagefind del corpus autorizado, con resultados y navegación accesibles y tratamiento ES/EN; no confundir filtrado de títulos del prototipo con búsqueda real. URLs estables, conservar prefijo de biblioteca previsto en IA §29.5; contrato exacto de rutas y correspondencias se comprobará antes de activar CTA. Selector de idioma conserva documento equivalente cuando existe, sin simular traducciones.
+
+## 5. Responsive y accesibilidad
+
+En escritorio amplio tres columnas; en tamaños intermedios reducir columnas sin perder acceso al índice; en móvil lectura de una columna, menú documental e índice accesibles mediante controles desplegables. Conservar acceso a navegación global también en móvil. La cabecera sticky del boceto es orientativa y no sustituye el comportamiento global aprobado; evitar ocultar foco o anclas. Validar 1440×900, 1152×900, 900×1152, 390×844 y 360×800 en ambos idiomas, tres tipos de documento. Teclado, salto a contenido, foco visible, estados expandidos, nombres accesibles, contraste, reflujo, zoom, lectura de tablas y diagramas. Enlaces editoriales sin subrayado en reposo cuando su identificación sea inequívoca; hover/foco subrayados; enlaces dentro de prosa claramente distinguibles. No declarar conformidad WCAG completa por pruebas automáticas.
+
+## 6. Referencia de contenido y límites
+
+Boceto: Pensamiento sistémico (extracto Learn Copy v1.0), Las posibilidades de transformación también cambian (extracto Investigate Copy v1.0), Valor Transformacional · Parte I (estructura, no manuscrito). No son corpus completos. El HTML representa navegación de tres ejemplos, selector ES/EN, índice, paginación y filtro local; cabecera y Footer simulados, otros fundamentos no navegables, índice oculto en tamaños intermedios y fuente dependiente del entorno. Estas limitaciones no son requisitos del producto. No publicar contenido provisional. Libro: Parte I completa aprobada, capítulos 1–6 ES/EN, síntesis, glosario e ilustraciones; sincronización unidireccional desde fuente editorial y publicación íntegra bilingüe, no parcial.
+
+## 7. Aceptación y secuencia
+
+PT2.1 implementará identidad y navegación sobre Starlight existente, con tres documentos de prueba delimitados, build y rutas comprobados, sin regresiones Astro. Verificar 30 combinaciones representativas (3 documentos × 2 idiomas × 5 viewports), navegación global y contextual, índice, búsqueda, idioma, anterior/siguiente y accesibilidad. Evidencias y aceptación visual de Dirección pendientes. PT2.2 y PT2.3 incorporan corpus de fundamentos e investigación; PT2.4 y SP2-IE integran libro posteriormente. Sin cierre de PT2.1, autorización de publicación, modificación de main ni despacho de Actions por esta decisión. Aplicar GOV-003: cero créditos adicionales, trabajo directo ChatGPT/GitHub y QA proporcionada.
+
