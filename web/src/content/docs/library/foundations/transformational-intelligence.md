@@ -29,6 +29,8 @@ Conviene distinguir tres cuestiones:
 Observar que el espacio de transformaciones cambia no demuestra que el sistema razone sobre esos cambios. Y que una transformación se ejecute correctamente tampoco demuestra, por sí solo, que exista inteligencia transformacional.
 
 
+Los dos recorridos de la figura distinguen realizar una operación de utilizar información sobre alternativas para orientar una elección. El segundo recorrido ilustra la hipótesis de investigación; no acredita la existencia de la capacidad.
+
 ![Ejecución frente a razonamiento](/images/foundations/IT-01.es.svg)
 
 *Ejecución frente a razonamiento.*
@@ -65,6 +67,8 @@ Ajustar la forma de manejar y seleccionar transformaciones cuando cambian el sis
 Estas dimensiones pueden estar relacionadas de distintas maneras. Su definición precisa, su medición y su contribución específica siguen siendo cuestiones de investigación.
 
 
+Las cinco dimensiones rodean una hipótesis de capacidad común. La representación puede informar la evaluación y la selección; la anticipación puede orientar elecciones presentes y la adaptación puede revisar cómo se elige. Son relaciones funcionales posibles, no una arquitectura validada.
+
 ![Cinco dimensiones candidatas](/images/foundations/IT-02.es.svg)
 
 *Cinco dimensiones candidatas.*
@@ -88,6 +92,8 @@ La diferencia que queremos explorar está en el uso de información sobre el esp
 
 Este ejemplo es una ilustración conceptual. No describe una implementación de Inteligencia Transformacional ni un caso experimental validado.
 
+
+La figura compara las posibilidades anteriores y posteriores a una transformación candidata. En el ejemplo de migración, una elección podría cambiar qué configuraciones estarán después al alcance. Anticipar ese cambio requiere algo más que saber si la migración inmediata es posible.
 
 ![Cambios hipotéticos en las posibilidades](/images/foundations/IT-03.es.svg)
 
@@ -125,6 +131,8 @@ La investigación debe avanzar, entre otras, sobre preguntas como estas:
 5. ¿Puede anticipar cómo una transformación modifica las posibilidades futuras y adaptar su comportamiento?
 6. ¿Se distingue esta capacidad de mecanismos conocidos como búsqueda, selección, aprendizaje y adaptación?
 7. ¿Puede identificarse en sistemas y contextos diferentes, sin depender de una única medida o demostración?
+
+Una comparación especialmente útil mantendría constantes las transformaciones actualmente accesibles y las condiciones relevantes, variando la información disponible sobre su estructura o evolución. La pregunta es si la selección o el manejo posterior cambia de una forma que no pueda explicarse adecuadamente mediante la ejecución ordinaria o mecanismos ya conocidos. Es una estrategia de investigación propuesta, no un resultado experimental.
 
 Cada paso requiere medidas y pruebas apropiadas. Observar dinámica transformacional no equivale a demostrar inteligencia; demostrar ejecución no equivale a demostrar razonamiento; y observar un resultado favorable no demuestra por sí mismo la existencia de esta capacidad.
 
