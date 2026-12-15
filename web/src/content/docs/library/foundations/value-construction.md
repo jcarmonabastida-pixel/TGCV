@@ -3,6 +3,8 @@ title: Construcción de Valor
 pagefind: false
 ---
 
+![](/icons/value-construction.svg)
+
 **Candidato de revisión editorial — no aprobado para publicación.**
 
 
