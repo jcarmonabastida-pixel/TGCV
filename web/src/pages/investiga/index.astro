@@ -40,14 +40,14 @@ const paths = {
         <h1>{hero.title}</h1>
         <p>{hero.intro[0]}</p>
       </div>
-      <img
-        src="/images/hero-investiga.webp"
-        width="1774"
-        height="887"
-        alt=""
-        fetchpriority="high"
-      />
     </div>
+    <img
+      src="/images/hero-investiga.webp"
+      width="1774"
+      height="887"
+      alt=""
+      fetchpriority="high"
+    />
   </section>
   {[object, questions, methods, evidence, lines].map((section) => {
     const group = groups.find((g) => g.section === section);
@@ -283,6 +283,9 @@ const paths = {
       display: flex;
       flex-direction: column;
       text-align: center;
+    }
+    .hero > .wrap {
+      width: 100%;
     }
     .hero-copy {
       width: auto;
