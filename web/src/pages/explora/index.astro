@@ -3,7 +3,7 @@ import '@fontsource/ibm-plex-sans/700.css';
 
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
-import { exploreRoutes, investigateRoutes, type Locale } from '../../lib/site-navigation';
+import { exploreRoutes, investigateRoutes, learnRoutes, type Locale } from '../../lib/site-navigation';
 import { exploreContent } from '../../lib/explore-content';
 interface Props {
   lang?: Locale;
@@ -497,9 +497,7 @@ const anchor = es ? 'perspectiva' : 'perspective';
         <p>{t.invitation}</p>
         <div class="next">
           <a href={investigateRoutes[lang]}>{t.investigate}</a>
-          <span aria-disabled="true" role="link" title={t.pending}>
-            {t.learn}
-          </span>
+          <a href={learnRoutes[lang]}>{t.learn}</a>
           <span aria-disabled="true" role="link" title={t.pending}>
             {t.experiment}
           </span>
@@ -995,4 +993,6 @@ const anchor = es ? 'perspectiva' : 'perspective';
       max-width: 100%;
     }
   }
+  .next a { text-decoration: none; color: inherit; }
+  .next a:hover, .next a:focus-visible { text-decoration: underline; }
 </style>
