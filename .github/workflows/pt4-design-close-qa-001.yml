@@ -1,0 +1,49 @@
+name: PT4-DESIGN-CLOSE-QA-001
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact documentary candidate SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Validate target
+        env:
+          SHA: ${{ inputs.candidate_sha }}
+        run: |
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$GITHUB_REF" = refs/heads/strategy/tgcv-web-master
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate documentary candidate
+        env:
+          SHA: ${{ inputs.candidate_sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SHA"
+          git merge-base --is-ancestor "$SHA" origin/strategy/tgcv-web-master
+          python3 - <<'PY'
+          import csv, json, hashlib, pathlib, xml.etree.ElementTree as ET
+          p=pathlib.Path('06_WEB/development/work-packages/EXEC-003/PT4.8')
+          m=json.loads((p/'manifest.json').read_text())
+          for name, info in m.items():
+              f=(p/name).resolve()
+              assert f.is_relative_to(p.resolve()) and f.is_file(), name
+              b=f.read_bytes()
+              assert len(b)==info['bytes'] and hashlib.sha256(b).hexdigest()==info['sha256'], name
+          with (p/'matriz-consolidada.csv').open(encoding='utf-8-sig',newline='') as f:
+              rows=list(csv.DictReader(f))
+          assert len(rows)==len({r['id'] for r in rows})==113
+          assert all(r['criterio'].strip() and r['redaccion_original'].strip() for r in rows)
+          for f in (p/'autonomos').glob('*.svg'):
+              ET.parse(f)
+          print('PASS: manifest, 113 unique requirements and SVG XML. Semantic and visual acceptance excluded.')
+          PY
