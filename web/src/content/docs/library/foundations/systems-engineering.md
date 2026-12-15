@@ -45,6 +45,10 @@ La figura distingue dos comprobaciones complementarias: la verificación frente 
 *Diseño, integración y evaluación.*
 
 
+![Actividades de ingeniería y realimentación. La realimentación permite revisar decisiones anteriores; no es un ciclo prescrito.](/images/foundations/IS-04.es.svg)
+
+*La realimentación permite revisar decisiones anteriores; no es un ciclo prescrito.*
+
 ## Un ejemplo: migrar una configuración de software
 
 Imaginemos que queremos trasladar una configuración de software desde un entorno a otro.

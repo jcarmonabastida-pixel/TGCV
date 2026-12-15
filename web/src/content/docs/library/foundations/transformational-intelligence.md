@@ -36,6 +36,10 @@ Los dos recorridos de la figura distinguen realizar una operación de utilizar i
 *Ejecución frente a razonamiento.*
 
 
+![Tres distinciones analíticas. Niveles analíticos distintos; no constituyen una secuencia causal demostrada.](/images/foundations/IT-04.es.svg)
+
+*Niveles analíticos distintos; no constituyen una secuencia causal demostrada.*
+
 ## El objeto de investigación
 
 La accesibilidad de una transformación depende del estado del sistema y de que se satisfagan sus condiciones pertinentes de realización. La estructura de transformaciones accesibles puede expandirse, contraerse, reconfigurarse o experimentar sustituciones. Estos cambios pueden modificar los resultados alcanzables y las trayectorias posteriores. El valor pertenece a una evaluación ulterior y contextual. La dinámica de esa estructura no constituye por sí misma evidencia de Inteligencia Transformacional.

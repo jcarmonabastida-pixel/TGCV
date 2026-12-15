@@ -45,6 +45,10 @@ The figure distinguishes two complementary checks: verification against requirem
 *Design, integration and assessment.*
 
 
+![Engineering activities and feedback. Feedback allows earlier decisions to be revisited; not a prescribed life cycle.](/images/foundations/IS-04.en.svg)
+
+*Feedback allows earlier decisions to be revisited; not a prescribed life cycle.*
+
 ## An example: migrating a software configuration
 
 Imagine that we need to move a software configuration from one environment to another.

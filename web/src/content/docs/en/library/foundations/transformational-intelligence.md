@@ -36,6 +36,10 @@ The two paths in the figure distinguish carrying out an operation from using inf
 *Execution versus reasoning.*
 
 
+![Three analytical distinctions. Distinct analytical levels; no demonstrated causal sequence.](/images/foundations/IT-04.en.svg)
+
+*Distinct analytical levels; no demonstrated causal sequence.*
+
 ## The object of research
 
 A transformation's accessibility depends on the system state and satisfaction of its relevant realisation conditions. The structure of accessible transformations may expand, contract, be reconfigured or undergo substitution. Such changes may modify reachable outcomes and subsequent trajectories. Value belongs to a subsequent contextual assessment. The dynamics of that structure do not in themselves constitute evidence of Transformational Intelligence.
