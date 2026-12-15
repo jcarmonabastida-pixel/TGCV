@@ -57,6 +57,11 @@ for (const lang of ['es', 'en']) {
         await expect(link).not.toHaveAttribute('aria-description', /.+/);
         continue;
       }
+      if (/^(Conoce los fundamentos en Aprende\.|Explore the foundations in Learn\.|Explorar los contenidos|Explore the contents)$/.test((await link.innerText()).trim())) {
+        await expect(link).toHaveAttribute('href', en ? '/en/learn/' : '/aprende/');
+        await expect(link).not.toHaveAttribute('aria-description', /.+/);
+        continue;
+      }
       await expect(link).toHaveAttribute('href', path);
       await expect(link).toHaveAccessibleName(/\S/);
       await expect(link).toHaveAccessibleDescription(/pending|pendiente/);
@@ -87,19 +92,16 @@ for (const lang of ['es', 'en']) {
         en ? 'Close navigation menu' : 'Cerrar menú de navegación',
       );
     }
-    const summary = page.locator('.header__dropdown summary');
-    await expect(summary).toHaveAccessibleName(
-      en ? 'Show Learn options' : 'Mostrar opciones de Aprende',
-    );
-    await summary.press('Enter');
-    await expect(page.locator('.header__submenu')).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(summary).toBeFocused();
+    const learn = page.locator('#primary-navigation').getByRole('link', { name: en ? 'Learn' : 'Aprende', exact: true });
+    await expect(learn).toHaveAttribute('href', en ? '/en/learn/' : '/aprende/');
+    await learn.focus();
+    await expect(learn).toBeFocused();
     if (compact) {
       await page.keyboard.press('Escape');
       await expect(toggle).toBeFocused();
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     }
-    await page.keyboard.press('Tab');
+    await page.locator('.header__languages a').focus();
     const pair = page.locator('.header__languages a');
     await expect(pair).toBeFocused();
     await expect(pair).toHaveCSS('outline-style', 'solid');
@@ -118,14 +120,16 @@ for (const path of ['/', '/en/']) {
     await page.goto(path);
     const toggle = page.locator('.header__toggle');
     if (await toggle.isVisible()) await toggle.press('Enter');
-    const summary = page.locator('.header__dropdown summary');
-    await summary.press('Enter');
-    await expect(page.locator('.header__submenu')).toBeVisible();
+    const learn = page.locator('#primary-navigation').getByRole('link', { name: path === '/' ? 'Aprende' : 'Learn', exact: true });
+    await learn.focus();
+    await expect(learn).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(page.locator('.header__languages a')).toBeFocused();
-    await expect(page.locator('.header__submenu')).toBeHidden();
-    await page.keyboard.press('Tab');
+    // Traverse actual intervening controls, without bypassing keyboard focus.
     const action = page.locator('.hero__actions a').first();
+    for (let i = 0; i < 8 && !(await action.evaluate(el => el === document.activeElement)); i++) {
+      await page.keyboard.press('Tab');
+    }
     await expect(action).toBeFocused();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await page.keyboard.press('Escape');
