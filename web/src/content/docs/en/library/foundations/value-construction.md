@@ -22,7 +22,7 @@ Imagine a fictional medium-sized outpatient clinic receiving complaints about de
 
 This scenario is fictional. It illustrates how VALUE could structure the reasoning; it does not describe a real intervention or a validated experience.
 
-## 1. Constructing value starts with understanding the opportunity
+## Constructing value starts with understanding the opportunity
 
 What would it mean to improve a situation? For whom would it be an improvement? What should change, and what must not be put at risk?
 
@@ -50,7 +50,7 @@ Before proposing changes, we would need to find out where requests accumulate, h
 *Fictional clinic: contextual criteria.*
 
 
-## 2. Understand the system before intervening
+## Understand the system before intervening
 
 Once the opportunity has been framed, we need to understand the system in which it arises.
 
@@ -75,7 +75,7 @@ Nor is the VSM intended to describe an entire organisation exhaustively. Its sco
 
 The model also makes uncertainties visible: which functions actually exist, who has authority, what data are recorded, which dependencies constrain the process and where blockages might occur. The initial representation is not assumed to be a verified description of a real clinic.
 
-## 3. Explore possibilities without assuming the answer
+## Explore possibilities without assuming the answer
 
 Once we have a better understanding of the opportunity and the system, we can explore alternatives.
 
@@ -107,7 +107,7 @@ Evidence accompanies the entire journey. It is not simply a matter of collecting
 
 Each option addresses a different possible explanation and requires different assumptions to be checked. No artificial score is assigned, and no option is presented as the winner in advance.
 
-## 4. Make evidence-informed decisions and act responsibly
+## Make evidence-informed decisions and act responsibly
 
 Exploring options does not require choosing one, let alone implementing it.
 
@@ -138,7 +138,7 @@ What it does show is how to move from an initial suspicion to a defined opportun
 *Alternatives and authorisation.*
 
 
-## 5. Learn from outcomes and renew the system's capabilities
+## Learn from outcomes and renew the system's capabilities
 
 The work does not end when a decision is made or an intervention is completed.
 
@@ -160,7 +160,7 @@ In the fictional clinic, a hypothetical evaluation would compare access, clinica
 *Outcomes and learning.*
 
 
-## 6. VALUE: a framework for structuring the journey
+## VALUE: a framework for structuring the journey
 
 **VALUE — Transformational Value Framework** is an applied framework that organises value-construction work from initial intent through action and learning.
 
@@ -197,7 +197,7 @@ The five-step Value Construction Loop is a communication summary, not a second p
 
 *Integrated architecture of VALUE; capability development is an objective, not a guaranteed outcome.*
 
-## 7. Value Construction Capability and Systemic Value Index
+## Value Construction Capability and Systemic Value Index
 
 VALUE aims to develop **CCV (Capacidad de Construcción de Valor; Value Construction Capability in English)**: a system's ability to construct value repeatedly and renew the capabilities that make this possible.
 
@@ -207,7 +207,7 @@ The **IVS (Índice de Valor Sistémico; Systemic Value Index in English)** is an
 
 CCV and IVS should therefore not be used to score or compare organisations, or to claim that VALUE has produced more value. They are development lines that require their own definition and evaluation. Neither is required to understand or apply the framework.
 
-## 8. Value Discovery Sprint: a pilot intervention in development
+## Value Discovery Sprint: a pilot intervention in development
 
 The **Value Discovery Sprint** is a proposed, bounded intervention designed to apply VALUE to a specific opportunity that is not yet sufficiently understood or defined.
 
@@ -219,7 +219,7 @@ The current design envisages five working days distributed over one or two weeks
 
 If a Sprint leads to a proposal for a test or intervention, execution requires a separate decision and authorisation. The Sprint does not itself include implementation or proof of outcomes. Nor does it require CCV or IVS to be calculated.
 
-## 9. VALUE, TGCV and ValueLabOS: three complementary roles
+## VALUE, TGCV and ValueLabOS: three complementary roles
 
 VALUE is part of a broader conceptual ecosystem, but it should not be confused with its other elements.
 

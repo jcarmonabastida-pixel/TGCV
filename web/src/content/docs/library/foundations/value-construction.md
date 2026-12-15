@@ -22,7 +22,7 @@ Imaginemos una clínica ambulatoria de tamaño medio que recibe quejas por demor
 
 Este escenario es ficticio. Sirve para mostrar cómo podría organizarse el razonamiento con VALUE; no describe una intervención real ni una experiencia validada.
 
-## 1. Construir valor empieza por comprender la oportunidad
+## Construir valor empieza por comprender la oportunidad
 
 ¿Qué significa mejorar una situación? ¿Para quién sería una mejora? ¿Qué debería cambiar y qué no podemos poner en riesgo?
 
@@ -50,7 +50,7 @@ Antes de proponer cambios habría que averiguar dónde se acumulan las solicitud
 *Clínica ficticia: criterios contextuales.*
 
 
-## 2. Comprender el sistema antes de intervenir
+## Comprender el sistema antes de intervenir
 
 Una vez delimitada la oportunidad, necesitamos comprender el sistema en el que aparece.
 
@@ -75,7 +75,7 @@ El modelo tampoco pretende describir exhaustivamente toda una organización. Su 
 
 El modelo también hace visibles las incertidumbres: qué funciones existen realmente, quién tiene autoridad, qué datos se registran, qué dependencias condicionan el proceso y dónde podrían producirse bloqueos. No se presupone que la representación inicial sea ya una descripción verificada de una clínica real.
 
-## 3. Explorar posibilidades sin dar por supuesta la respuesta
+## Explorar posibilidades sin dar por supuesta la respuesta
 
 Cuando entendemos mejor la oportunidad y el sistema, podemos explorar alternativas.
 
@@ -107,7 +107,7 @@ La evidencia acompaña todo el recorrido. No consiste únicamente en reunir dato
 
 Cada alternativa responde a una posible explicación distinta y exige comprobar supuestos diferentes. No se asigna una puntuación artificial ni se presenta una opción como ganadora por anticipado.
 
-## 4. Decidir con evidencia y actuar con responsabilidad
+## Decidir con evidencia y actuar con responsabilidad
 
 Explorar opciones no obliga a elegir una ni a ejecutarla.
 
@@ -138,7 +138,7 @@ Lo que muestra es otra cosa: cómo pasar de una sospecha inicial a una oportunid
 *Alternativas y autorización.*
 
 
-## 5. Aprender de los resultados y renovar la capacidad del sistema
+## Aprender de los resultados y renovar la capacidad del sistema
 
 El trabajo no termina al tomar una decisión ni al completar una intervención.
 
@@ -160,7 +160,7 @@ En la clínica ficticia, una evaluación hipotética compararía el acceso, las 
 *Resultados y aprendizaje.*
 
 
-## 6. VALUE: un framework para estructurar el recorrido
+## VALUE: un framework para estructurar el recorrido
 
 **VALUE — Transformational Value Framework** es un framework aplicado que organiza el trabajo de construcción de valor desde la intención inicial hasta la acción y el aprendizaje.
 
@@ -197,7 +197,7 @@ El Value Construction Loop de cinco pasos es un resumen comunicativo, no un segu
 
 *Arquitectura integrada de VALUE; desarrollar capacidad es un objetivo, no un resultado garantizado.*
 
-## 7. Capacidad de Construcción de Valor e Índice de Valor Sistémico
+## Capacidad de Construcción de Valor e Índice de Valor Sistémico
 
 VALUE persigue desarrollar la **Capacidad de Construcción de Valor (CCV)**: la capacidad de un sistema para construir valor de forma repetida y renovar las capacidades que hacen posible ese trabajo.
 
@@ -207,7 +207,7 @@ El **Índice de Valor Sistémico (IVS)** es una línea de medición exploratoria
 
 Por tanto, CCV e IVS no deben utilizarse para puntuar o comparar organizaciones ni para afirmar que VALUE ha producido más valor. Son líneas de desarrollo que requieren definición y evaluación específicas. Ninguna de ellas es necesaria para recorrer o aplicar el framework.
 
-## 8. Value Discovery Sprint: una intervención piloto en diseño
+## Value Discovery Sprint: una intervención piloto en diseño
 
 El **Value Discovery Sprint** es un diseño de intervención acotada que busca aplicar VALUE a una oportunidad concreta que todavía no está suficientemente definida.
 
@@ -219,7 +219,7 @@ El diseño actual contempla cinco jornadas de trabajo distribuidas en una o dos 
 
 Si de un Sprint surgiera la propuesta de realizar una prueba o intervención, su ejecución requeriría una decisión y autorización separadas. El Sprint no incluye por sí mismo la implantación ni la demostración de resultados. Tampoco requiere calcular CCV o IVS.
 
-## 9. VALUE, TGCV y ValueLabOS: tres funciones complementarias
+## VALUE, TGCV y ValueLabOS: tres funciones complementarias
 
 VALUE forma parte de un ecosistema conceptual más amplio, pero no debe confundirse con sus otros elementos.
 
