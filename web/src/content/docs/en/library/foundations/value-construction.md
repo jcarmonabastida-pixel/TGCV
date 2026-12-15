@@ -235,6 +235,10 @@ VALUE is part of a broader conceptual ecosystem, but it should not be confused w
 
 The relationship between TGCV and VALUE is complementary and represents a line of articulation that still needs to be developed and evaluated. VALUE is not a literal implementation of TGCV, nor is its validity established by TGCV research.
 
+## An integrated perspective on system transformation
+
+Systems Thinking helps us understand the system in context; Systems Engineering provides methods to design, integrate and assess interventions; Transformational Intelligence explores a candidate capability for reasoning about accessible transformations and how they evolve; Value Construction guides the contextual assessment of opportunities, decisions and outcomes. Together they offer complementary perspectives for orienting system transformations, not a prescribed sequence or a guarantee of value. TGCV investigates their articulation without equating established disciplines with research hypotheses.
+
 ## Continue learning
 
 - [Systems Thinking](/en/library/foundations/systems-thinking/)

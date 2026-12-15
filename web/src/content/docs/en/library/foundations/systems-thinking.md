@@ -16,10 +16,18 @@ A system is a delimitable set of organised and related elements whose behaviour 
 
 It is useful to distinguish the system of interest, the unit of analysis and the analytical perspective. We may study a water network, observe a pumping station and adopt an energy or service-continuity perspective.
 
+Throughout this page, we use an illustrative water supply network. The same six components can be listed separately or connected to show water flows, measurements and control orders. The configuration, not the inventory alone, helps explain service continuity.
+
+![Components and organised system](/images/foundations/PS-01.en.svg)
+
+*Components and organised system.*
+
 ## Delimiting the system
 
 The system of interest is selected according to the analytical question. Its boundary distinguishes the elements and relationships considered inside and outside; it need not coincide with a physical perimeter. The environment comprises relevant external elements and conditions. Context helps interpret the system and its behaviour. Distinguish the purpose of the analysis from the system's purpose, functions and objectives.
 
+
+A hydraulic question may include reservoirs, pumps, pipes and valves; a service-continuity question may also include control and maintenance. Drought and service priorities provide context for both boundaries.
 
 ![Purpose, boundary, environment and context](/images/foundations/PS-02.en.svg)
 
@@ -30,6 +38,8 @@ The system of interest is selected according to the analytical question. Its bou
 
 Individual capabilities alone cannot explain the behaviour of the whole. Dependencies, exchanges and interactions may condition responses over time. Emergent behaviour is a specific case requiring consideration of organisation and interactions, not a label for every behaviour.
 
+
+A sensor measures network pressure, the controller compares it with a setpoint and adjusts pumping. The loop is compensating if the action reduces the deviation; delays and operating limits may affect stability.
 
 ![Pressure feedback loop](/images/foundations/PS-03.en.svg)
 
@@ -51,9 +61,6 @@ A useful description identifies elements, relationships, conditions, states and 
 Listing reservoirs, pumps and pipes does not by itself explain continuity of supply. Connections, demand, pressure conditions, energy and control dependencies also matter. A local improvement may not improve the service of the whole. This example is illustrative.
 
 
-![Components and organised system](/images/foundations/PS-01.en.svg)
-
-*Components and organised system.*
 
 
 ## Relationship with TGCV
@@ -63,6 +70,10 @@ Systems Thinking provides a perspective for understanding the system. TGCV inves
 ## Further reading
 
 Meadows (2008), *Thinking in Systems*; INCOSE (2023), *Systems Engineering Handbook*. Editorial basis: Transformational Value, chapter 1, version 1.20.
+
+## An integrated perspective on system transformation
+
+Systems Thinking helps us understand the system in context; Systems Engineering provides methods to design, integrate and assess interventions; Transformational Intelligence explores a candidate capability for reasoning about accessible transformations and how they evolve; Value Construction guides the contextual assessment of opportunities, decisions and outcomes. Together they offer complementary perspectives for orienting system transformations, not a prescribed sequence or a guarantee of value. TGCV investigates their articulation without equating established disciplines with research hypotheses.
 
 ## Continue learning
 

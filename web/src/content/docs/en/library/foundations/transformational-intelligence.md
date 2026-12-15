@@ -144,6 +144,10 @@ Transformational Intelligence remains a developing concept. Open questions inclu
 
 The relationship between these two lines of work is itself a subject of research. It should not be interpreted as an already demonstrated capability or as a guarantee of value construction.
 
+## An integrated perspective on system transformation
+
+Systems Thinking helps us understand the system in context; Systems Engineering provides methods to design, integrate and assess interventions; Transformational Intelligence explores a candidate capability for reasoning about accessible transformations and how they evolve; Value Construction guides the contextual assessment of opportunities, decisions and outcomes. Together they offer complementary perspectives for orienting system transformations, not a prescribed sequence or a guarantee of value. TGCV investigates their articulation without equating established disciplines with research hypotheses.
+
 ## Continue learning
 
 - [Systems Thinking](/en/library/foundations/systems-thinking/)

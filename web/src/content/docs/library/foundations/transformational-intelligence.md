@@ -144,6 +144,10 @@ Inteligencia Transformacional continúa siendo un concepto en desarrollo. Entre 
 
 La relación entre ambas líneas es objeto de investigación; no debe interpretarse como una capacidad ya demostrada ni como una garantía de construcción de valor.
 
+## Una perspectiva integrada de la transformación de los sistemas
+
+El Pensamiento Sistémico ayuda a comprender el sistema en contexto; la Ingeniería de Sistemas aporta métodos para diseñar, integrar y evaluar intervenciones; la Inteligencia Transformacional explora una capacidad candidata para razonar sobre las transformaciones accesibles y su evolución; la Construcción de Valor orienta la evaluación contextual de oportunidades, decisiones y resultados. Juntas ofrecen perspectivas complementarias para orientar las transformaciones de los sistemas, no una secuencia prescrita ni una garantía de valor. TGCV investiga su articulación sin equiparar disciplinas consolidadas con hipótesis de investigación.
+
 ## Continúa aprendiendo
 
 - [Pensamiento Sistémico](/library/foundations/systems-thinking/)

@@ -85,9 +85,9 @@ Una perspectiva para examinar límites, elementos, relaciones, condiciones y din
 
 Una disciplina de ingeniería que aplica prácticas y métodos para definir necesidades y requisitos, modelar, diseñar, desarrollar, integrar y evaluar sistemas.
 
-**TGCV — investigar cómo cambian sus posibilidades**
+**Construcción de Valor — orientar y evaluar el cambio**
 
-Un programa de investigación que estudia cómo cambian las transformaciones accesibles de los sistemas y qué consecuencias pueden seguirse.
+Una perspectiva para considerar oportunidades, criterios contextuales, decisiones y resultados, sin suponer que una ejecución satisfactoria garantiza valor.
 
 **Inteligencia Transformacional — razonar sobre esas posibilidades**
 
@@ -102,6 +102,10 @@ Estas referencias ofrecen marcos y guías reconocidos para profundizar en la dis
 - [ISO/IEC/IEEE 15288:2023 — Systems and software engineering: System life cycle processes](https://www.iso.org/standard/81702.html). Norma internacional que establece un marco común de procesos del ciclo de vida; no prescribe un único modelo de ciclo de vida ni una metodología concreta.
 - [INCOSE Systems Engineering Handbook, 5th edition](https://www.incose.org/resources-publications/technical-publications/se-handbook/). Guía de referencia sobre conceptos, procesos y prácticas de ingeniería de sistemas.
 - [NASA Systems Engineering Handbook](https://science.nasa.gov/wp-content/uploads/2023/04/nasa_systems_engineering_handbook_0.pdf). Manual práctico de referencia disponible públicamente.
+
+## Una perspectiva integrada de la transformación de los sistemas
+
+El Pensamiento Sistémico ayuda a comprender el sistema en contexto; la Ingeniería de Sistemas aporta métodos para diseñar, integrar y evaluar intervenciones; la Inteligencia Transformacional explora una capacidad candidata para razonar sobre las transformaciones accesibles y su evolución; la Construcción de Valor orienta la evaluación contextual de oportunidades, decisiones y resultados. Juntas ofrecen perspectivas complementarias para orientar las transformaciones de los sistemas, no una secuencia prescrita ni una garantía de valor. TGCV investiga su articulación sin equiparar disciplinas consolidadas con hipótesis de investigación.
 
 ## Continúa aprendiendo
 

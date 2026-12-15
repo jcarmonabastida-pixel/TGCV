@@ -235,6 +235,10 @@ VALUE forma parte de un ecosistema conceptual más amplio, pero no debe confundi
 
 La relación entre TGCV y VALUE es complementaria y constituye una línea de articulación que debe desarrollarse y evaluarse. VALUE no es una implementación literal de TGCV ni su validez queda demostrada por la investigación de TGCV.
 
+## Una perspectiva integrada de la transformación de los sistemas
+
+El Pensamiento Sistémico ayuda a comprender el sistema en contexto; la Ingeniería de Sistemas aporta métodos para diseñar, integrar y evaluar intervenciones; la Inteligencia Transformacional explora una capacidad candidata para razonar sobre las transformaciones accesibles y su evolución; la Construcción de Valor orienta la evaluación contextual de oportunidades, decisiones y resultados. Juntas ofrecen perspectivas complementarias para orientar las transformaciones de los sistemas, no una secuencia prescrita ni una garantía de valor. TGCV investiga su articulación sin equiparar disciplinas consolidadas con hipótesis de investigación.
+
 ## Continúa aprendiendo
 
 - [Pensamiento Sistémico](/library/foundations/systems-thinking/)

@@ -85,9 +85,9 @@ A perspective for examining boundaries, elements, relationships, conditions and 
 
 An engineering discipline applying practices and methods to define needs and requirements, model, design, develop, integrate and evaluate systems.
 
-**TGCV — investigating how its possibilities change**
+**Value Construction — orienting and assessing change**
 
-A research programme studying how the accessible transformations of systems change and what consequences may follow.
+A perspective for considering opportunities, contextual criteria, decisions and outcomes, without assuming that successful execution guarantees value.
 
 **Transformational Intelligence — reasoning about those possibilities**
 
@@ -102,6 +102,10 @@ These references provide recognised frameworks and guidance for exploring the di
 - [ISO/IEC/IEEE 15288:2023 — Systems and software engineering: System life cycle processes](https://www.iso.org/standard/81702.html). An international standard establishing a common framework of life-cycle processes; it does not prescribe one life-cycle model or a specific methodology.
 - [INCOSE Systems Engineering Handbook, 5th edition](https://www.incose.org/resources-publications/technical-publications/se-handbook/). A reference guide to systems-engineering concepts, processes and practices.
 - [NASA Systems Engineering Handbook](https://science.nasa.gov/wp-content/uploads/2023/04/nasa_systems_engineering_handbook_0.pdf). A publicly available practical reference.
+
+## An integrated perspective on system transformation
+
+Systems Thinking helps us understand the system in context; Systems Engineering provides methods to design, integrate and assess interventions; Transformational Intelligence explores a candidate capability for reasoning about accessible transformations and how they evolve; Value Construction guides the contextual assessment of opportunities, decisions and outcomes. Together they offer complementary perspectives for orienting system transformations, not a prescribed sequence or a guarantee of value. TGCV investigates their articulation without equating established disciplines with research hypotheses.
 
 ## Continue learning
 
