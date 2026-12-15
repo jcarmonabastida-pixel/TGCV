@@ -68,3 +68,7 @@ Dirección aprueba AJ-18 (lupa, texto y atajo visualmente agrupados, semántica 
 
 ## PT2.2-COR-008 · 2026-12-15
 Dirección aprueba el correctivo integrado tras revisión real ES en cinco resoluciones. COR-007 QA-002 run 49596342356: 180/180 PASS, Firefox segundo intento. AJ-18: contenedor explícito del buscador, atajo visual fuera del nombre accesible. AJ-22: anchura de cabecera móvil y distribución de controles. Preservar AJ-20, identidad, contenidos y tres niveles de navegación. AJ-19 contraste mínimo 4.5:1 y AJ-21 Automático pendientes de comprobación; revisión EN pendiente. Candidato `web/pt2-2-cor-008` SHA `9fa4fb4c4d5906a832cbdc874095cc0114275bc1`. Mantener 180 pruebas previas y añadir 18 comprobaciones de aceptación. No integrar ni publicar antes de QA y aceptación humana. Custodia permanente pendiente.
+
+
+### PT2.2-COR-008-QA-001 — PASS
+Run 49608032173: 66/66 por motor, 198/198 total, sin fallos ni omisiones. Artefactos Chromium 16912752377, Firefox 16912686669, WebKit 16910614906. Contraste automatizado >=4.5:1 superado según suite; ratios individuales y custodia pendientes de recuperación. Aceptación visual humana y regresión general pendientes. No integración.
