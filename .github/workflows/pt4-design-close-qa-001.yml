@@ -5,6 +5,7 @@ on:
       - strategy/tgcv-web-master
     paths:
       - '06_WEB/development/work-packages/EXEC-003/PT4.8/**'
+      - '!06_WEB/development/work-packages/EXEC-003/PT4.8/inbox/**'
   workflow_dispatch:
     inputs:
       candidate_sha:
