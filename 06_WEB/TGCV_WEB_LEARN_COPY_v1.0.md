@@ -77,3 +77,8 @@ Explore readings →
 ## Implementation constraints
 
 DEC-WEB-NAV-002, DEC-WEB-ICON-001, DEC-WEB-PT1.4-DESIGN-001 and DEC-WEB-DESIGN-COLOR-001 apply. Book cover text duplicates the accessible adjacent title and subtitle; decorative cover and Hero imagery must not create redundant accessible names. No partial public book release. This document does not attest deposit of original HTML or assets, implementation or QA.
+
+
+## PT2.2-COR-002 · Criterio editorial de Fundamentos
+
+La invitación aprobada de Aprende se desarrolla en los cuatro documentos bilingües como perspectiva integrada: Pensamiento Sistémico / Systems Thinking (comprender el sistema), Ingeniería de Sistemas / Systems Engineering (diseñar, integrar y evaluar intervenciones), Inteligencia Transformacional / Transformational Intelligence (explorar una capacidad candidata para razonar sobre posibilidades accesibles y su evolución), Construcción de Valor / Value Construction (orientar y evaluar oportunidades, decisiones y resultados en contexto). No imponer secuencia ni jerarquía, no sustituir Construcción de Valor por TGCV, ni presentar hipótesis como capacidades validadas. Introducir los ejemplos antes de sus figuras y explicar su relación con el argumento; conservar la fuente editorial y la equivalencia ES/EN. No modifica la transcripción aprobada de Aprende. Candidato 8333ea05; aceptación editorial pendiente.
