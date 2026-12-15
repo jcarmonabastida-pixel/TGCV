@@ -10,6 +10,12 @@ pagefind: false
 
 Understanding a system requires looking beyond its components. How they are organised, how they relate and the conditions under which they operate matter.
 
+## Understanding the whole
+
+A system is a delimitable set of organised and related elements whose behaviour is interpreted within a context and over a specified period. This working definition does not require every element to interact directly or the system to have an explicit purpose.
+
+It is useful to distinguish the system of interest, the unit of analysis and the analytical perspective. We may study a water network, observe a pumping station and adopt an energy or service-continuity perspective.
+
 ## Delimiting the system
 
 The system of interest is selected according to the analytical question. Its boundary distinguishes the elements and relationships considered inside and outside; it need not coincide with a physical perimeter. The environment comprises relevant external elements and conditions. Context helps interpret the system and its behaviour. Distinguish the purpose of the analysis from the system's purpose, functions and objectives.
@@ -29,6 +35,12 @@ Individual capabilities alone cannot explain the behaviour of the whole. Depende
 
 *Pressure feedback loop.*
 
+
+## States, capabilities and conditions
+
+State describes the condition of a system at a reference time; behaviour describes what it does or how it evolves. A capability is not equivalent to its actual exercise: an available pump may depend on electricity, control and hydraulic conditions to operate.
+
+Open systems exchange matter, energy or information with their environment. Feedback may modify their response over time; the effects of an intervention may appear elsewhere or after a delay.
 
 ## Representing to understand
 
