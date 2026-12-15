@@ -18,6 +18,10 @@ An opportunity does not become value simply because it has been identified. Befo
 
 It is not about applying a recipe or starting by choosing a solution. It is about understanding first, exploring next, and then making a reasoned decision about what is worth doing, what it will take and how to learn from what happens.
 
+Imagine a fictional medium-sized outpatient clinic receiving complaints about delays in appointment allocation. Management suspects there may be coordination problems between reception, administration and healthcare professionals, but the cause is not yet known.
+
+This scenario is fictional. It illustrates how VALUE could structure the reasoning; it does not describe a real intervention or a validated experience.
+
 ## 1. Constructing value starts with understanding the opportunity
 
 What would it mean to improve a situation? For whom would it be an improvement? What should change, and what must not be put at risk?
@@ -36,6 +40,10 @@ Value is contextual. It depends on who considers an outcome valuable, what the o
 
 **An opportunity is worth investigating; it is not yet a solution or a valuable outcome.**
 
+
+**The clinic example.** The question is not simply how to allocate appointments faster. It is how to improve timely access without undermining quality of care, disadvantaging patients with greater needs or creating an unsustainable workload.
+
+Before proposing changes, we would need to find out where requests accumulate, how long they remain pending, which types of requests are affected, what capacity is available and what information can actually be accessed. The initial suspicion about coordination is only one hypothesis among several.
 
 ![Fictional clinic: contextual criteria](/images/foundations/CV-01.en.svg)
 
@@ -63,6 +71,10 @@ Nor is the VSM intended to describe an entire organisation exhaustively. Its sco
 
 **Understanding the system does not mean having all the information. It means knowing what we know, what we do not know and what we need to find out to move forward responsibly.**
 
+**The clinic example.** The analysis considers patients and carers, reception, appointment administration, coordination, healthcare professionals, record systems and operations management. It examines how requests are received and recorded, how they are reviewed and allocated, when a clinical interface is required and how each request's status is communicated and followed up.
+
+The model also makes uncertainties visible: which functions actually exist, who has authority, what data are recorded, which dependencies constrain the process and where blockages might occur. The initial representation is not assumed to be a verified description of a real clinic.
+
 ## 3. Explore possibilities without assuming the answer
 
 Once we have a better understanding of the opportunity and the system, we can explore alternatives.
@@ -85,6 +97,16 @@ Evidence accompanies the entire journey. It is not simply a matter of collecting
 
 **Designing alternatives means opening up possible interventions while making explicit what would need to be true for each one to be worthwhile.**
 
+**The clinic example.** The case considers five options:
+
+- Maintain the process and improve measurement.
+- Review pending requests and blockages daily.
+- Improve the information available when each request is received.
+- Increase capacity if the evidence supports that need.
+- Redesign the entire process.
+
+Each option addresses a different possible explanation and requires different assumptions to be checked. No artificial score is assigned, and no option is presented as the winner in advance.
+
 ## 4. Make evidence-informed decisions and act responsibly
 
 Exploring options does not require choosing one, let alone implementing it.
@@ -105,6 +127,12 @@ Execution requires explicit authorisation from the competent authority, with a d
 When action does take place, it is also important to observe how the work unfolds, what was actually carried out, where it differed from the plan and which effects emerge. Completing activities does not in itself demonstrate that value has been created.
 
 
+**The clinic example.** Within the fictional scenario, daily review of pending requests is selected as the preferred option for developing the design of a possible limited test. But that selection does not authorise execution. Before any test could begin, evaluation criteria and responsibilities would need to be agreed, capacity confirmed, clinical-priority rules protected and formal authorisation obtained.
+
+The case includes a hypothetical test design and invented figures to illustrate how outcomes and adverse effects might be recorded. No real execution took place, there are no observations from a clinic, and those figures do not prove effectiveness or causality. The example therefore cannot establish that daily review works or that value has been created.
+
+What it does show is how to move from an initial suspicion to a defined opportunity, understand the system, compare alternatives, make a decision explicit and recognise what remains unresolved before action.
+
 ![Alternatives and authorisation](/images/foundations/CV-02.en.svg)
 
 *Alternatives and authorisation.*
@@ -124,6 +152,8 @@ VALUE treats this journey as iterative, not as a rigid sequence. Understanding o
 
 The aim is to develop a system's ability to construct value deliberately and learn from that process. This is a capability objective of the framework, not an already validated measure of effectiveness.
 
+
+In the fictional clinic, a hypothetical evaluation would compare access, clinical-priority safeguards and staff workload. The figure illustrates how these observations could inform a decision to maintain, revise or stop the intervention; no actual test has taken place.
 
 ![Outcomes and learning](/images/foundations/CV-03.en.svg)
 
@@ -161,49 +191,9 @@ ALIGN is the entry and governance condition; the six phases form the VCF operati
 
 The framework is supported by connected records that preserve traceability across intent, opportunity, system understanding, alternatives, evidence, decisions, plans and learning. These are not eight additional phases or forms to be completed mechanically. Their purpose is to retain the reasoning, sources, decisions and changes throughout the work.
 
-## The VALUE operational cycle
+The five-step Value Construction Loop is a communication summary, not a second process. Value Architecture integrates the VSM with the VCF. VALUE remains an evolving reference methodology, separate from the scientific Core.
 
-ALIGN establishes entry conditions and governance. The VCF comprises six iterative phases: SENSE (sense and discover), CONNECT (understand and integrate), DESIGN (design alternatives), DECIDE (decide with evidence), ACT (execute and adopt) and LEARN (learn and renew). A phase may be reopened and a decision may conclude that work should not proceed. The five-step Value Construction Loop is a communication summary, not a second process. The VSM represents the system; Value Architecture integrates that model with the VCF. An opportunity is not a solution. VALUE is an evolving reference methodology, separate from the scientific Core.
-
-## 7. A fictional case: improving appointment access at a clinic
-
-Imagine a fictional medium-sized outpatient clinic receiving complaints about delays in appointment allocation. Management suspects there may be coordination problems between reception, administration and healthcare professionals, but the cause is not yet known.
-
-This scenario is fictional. It illustrates how VALUE could structure the reasoning; it does not describe a real intervention or a validated experience.
-
-**First, frame the opportunity.**
-
-The question is not simply how to allocate appointments faster. It is how to improve timely access without undermining quality of care, disadvantaging patients with greater needs or creating an unsustainable workload.
-
-Before proposing changes, we would need to find out where requests accumulate, how long they remain pending, which types of requests are affected, what capacity is available and what information can actually be accessed. The initial suspicion about coordination is only one hypothesis among several.
-
-**Then, understand the system.**
-
-The analysis considers patients and carers, reception, appointment administration, coordination, healthcare professionals, record systems and operations management. It examines how requests are received and recorded, how they are reviewed and allocated, when a clinical interface is required and how each request's status is communicated and followed up.
-
-The model also makes uncertainties visible: which functions actually exist, who has authority, what data are recorded, which dependencies constrain the process and where blockages might occur. The initial representation is not assumed to be a verified description of a real clinic.
-
-**Next, compare alternatives.**
-
-The case considers five options:
-
-- Maintain the process and improve measurement.
-- Review pending requests and blockages daily.
-- Improve the information available when each request is received.
-- Increase capacity if the evidence supports that need.
-- Redesign the entire process.
-
-Each option addresses a different possible explanation and requires different assumptions to be checked. No artificial score is assigned, and no option is presented as the winner in advance.
-
-**Finally, decide what can be done.**
-
-Within the fictional scenario, daily review of pending requests is selected as the preferred option for developing the design of a possible limited test. But that selection does not authorise execution. Before any test could begin, evaluation criteria and responsibilities would need to be agreed, capacity confirmed, clinical-priority rules protected and formal authorisation obtained.
-
-The case includes a hypothetical test design and invented figures to illustrate how outcomes and adverse effects might be recorded. No real execution took place, there are no observations from a clinic, and those figures do not prove effectiveness or causality. The example therefore cannot establish that daily review works or that value has been created.
-
-What it does show is how to move from an initial suspicion to a defined opportunity, understand the system, compare alternatives, make a decision explicit and recognise what remains unresolved before action.
-
-## 8. Value Construction Capability and Systemic Value Index
+## 7. Value Construction Capability and Systemic Value Index
 
 VALUE aims to develop **CCV (Capacidad de Construcción de Valor; Value Construction Capability in English)**: a system's ability to construct value repeatedly and renew the capabilities that make this possible.
 
@@ -213,7 +203,7 @@ The **IVS (Índice de Valor Sistémico; Systemic Value Index in English)** is an
 
 CCV and IVS should therefore not be used to score or compare organisations, or to claim that VALUE has produced more value. They are development lines that require their own definition and evaluation. Neither is required to understand or apply the framework.
 
-## 9. Value Discovery Sprint: a pilot intervention in development
+## 8. Value Discovery Sprint: a pilot intervention in development
 
 The **Value Discovery Sprint** is a proposed, bounded intervention designed to apply VALUE to a specific opportunity that is not yet sufficiently understood or defined.
 
@@ -225,7 +215,7 @@ The current design envisages five working days distributed over one or two weeks
 
 If a Sprint leads to a proposal for a test or intervention, execution requires a separate decision and authorisation. The Sprint does not itself include implementation or proof of outcomes. Nor does it require CCV or IVS to be calculated.
 
-## 10. VALUE, TGCV and ValueLabOS: three complementary roles
+## 9. VALUE, TGCV and ValueLabOS: three complementary roles
 
 VALUE is part of a broader conceptual ecosystem, but it should not be confused with its other elements.
 
