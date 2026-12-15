@@ -101,7 +101,7 @@ for (const lang of ['es', 'en']) {
       await expect(toggle).toBeFocused();
       await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     }
-    await page.locator('.header__languages a').focus();
+    await page.keyboard.press('Tab');
     const pair = page.locator('.header__languages a');
     await expect(pair).toBeFocused();
     await expect(pair).toHaveCSS('outline-style', 'solid');
@@ -125,11 +125,8 @@ for (const path of ['/', '/en/']) {
     await expect(learn).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(page.locator('.header__languages a')).toBeFocused();
-    // Traverse actual intervening controls, without bypassing keyboard focus.
     const action = page.locator('.hero__actions a').first();
-    for (let i = 0; i < 8 && !(await action.evaluate(el => el === document.activeElement)); i++) {
-      await page.keyboard.press('Tab');
-    }
+    await page.keyboard.press('Tab');
     await expect(action).toBeFocused();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await page.keyboard.press('Escape');
