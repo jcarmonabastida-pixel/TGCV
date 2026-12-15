@@ -1,0 +1,2 @@
+# NEXT2 v0.4 isolated candidate
+Authorized DEC-WEB-PT3.5-PILOT-REAL-001. Base cf7b69b042217b769de3c5749df952591246ac80; documentary source d1b952b38f5e711643fdfe83d34ec6902cf35050. Candidate route only, not approved manifest. Native Starlight navigation, theme and Markdown tables; pagefind false. Eight SVG derived with unique IDs. No original links/downloads. Build/browser/accessibility and scientific independent review pending. No Actions or publication authorized.

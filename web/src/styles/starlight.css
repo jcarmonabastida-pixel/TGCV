@@ -84,3 +84,11 @@
 
 /* PT2.2-COR-003: CV title and inherited separator follow the semantic token. */
 :root:has(.sl-markdown-content img[src='/icons/value-construction.svg']) #_top { color:var(--color-cv); }
+
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/next2/ILL-01.es.svg'] { content:url('/images/research/next2/ILL-01.es.dark.svg'); }
+
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/next2/ILL-02.es.svg'] { content:url('/images/research/next2/ILL-02.es.dark.svg'); }
+
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/next2/ILL-01.en.svg'] { content:url('/images/research/next2/ILL-01.en.dark.svg'); }
+
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/next2/ILL-02.en.svg'] { content:url('/images/research/next2/ILL-02.en.dark.svg'); }

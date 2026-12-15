@@ -20,7 +20,7 @@ export default defineConfig({
       },
       sidebar: [
         { label: 'Fundamentos', translations: { en: 'Foundations' }, items: [{ slug: 'library/foundations/systems-thinking' }, { slug: 'library/foundations/systems-engineering' }, { slug: 'library/foundations/transformational-intelligence' }, { slug: 'library/foundations/value-construction' }] },
-        { label: 'Investigación', translations: { en: 'Research' }, items: [{ slug: 'library/preview/research' }] },
+        { label: 'Investigación', translations: { en: 'Research' }, items: [{ slug: 'library/preview/research' }, { slug: 'library/research/evidence/next2' }] },
         { label: 'Libro', translations: { en: 'Book' }, items: [{ slug: 'library/preview/book' }] },
       ],
       favicon: '/favicon.svg',
