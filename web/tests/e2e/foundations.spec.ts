@@ -43,3 +43,54 @@ for (const lang of ['es', 'en']) {
     }
   }
 }
+
+// COR-007: real production-preview search, keyboard dismissal and result navigation.
+for (const lang of ['es', 'en']) {
+  test(`COR-007 search and focus ${lang}`, async ({ page }) => {
+    const prefix = lang === 'en' ? '/en' : '';
+    await page.goto(`${prefix}/library/foundations/systems-thinking/`);
+    const trigger = page.locator('.tgcv-document-tools button[data-open-modal]');
+    await trigger.focus();
+    await trigger.press('Enter');
+    const dialog = page.locator('dialog[open]');
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await page.keyboard.press('Control+k');
+    await expect(dialog).toBeVisible();
+    const input = dialog.locator('input').first();
+    await input.fill(lang === 'es' ? 'sistema' : 'system');
+    const result = dialog.locator('a[href*="/library/foundations/"]').first();
+    await expect(result).toBeVisible({ timeout: 10000 });
+    const href = await result.getAttribute('href');
+    expect(href).toBeTruthy();
+    expect(new URL(href!, page.url()).pathname.startsWith(prefix + '/library/foundations/')).toBeTruthy();
+    await result.click();
+    await expect(page).toHaveURL(new URL(href!, page.url()).href);
+  });
+  test(`COR-007 responsive visual evidence ${lang}`, async ({ page }, testInfo) => {
+    for (const [width,height] of [[1440,900],[1152,900],[900,1152],[390,844],[360,800]]) {
+      await page.setViewportSize({width,height});
+      await page.goto(`/${lang === 'en' ? 'en/' : ''}library/foundations/systems-thinking/`);
+      for (const theme of ['light','dark']) {
+        await page.locator('starlight-theme-select select').selectOption(theme);
+        await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+        await page.evaluate(() => document.fonts.ready);
+        const layout = await page.locator('.tgcv-starlight-header').evaluate(el => {
+          const brand = el.querySelector('.header__identity')!.getBoundingClientRect();
+          const tools = el.querySelector('.tgcv-document-tools')!.getBoundingClientRect();
+          const descriptor = el.querySelector('.header__descriptor')!;
+          const range = document.createRange();
+          range.selectNodeContents(descriptor);
+          const lines = new Set(Array.from(range.getClientRects()).filter(r=>r.width>0).map(r=>Math.round(r.top)));
+          return {intrusion:brand.bottom>tools.top+1, overflow:document.documentElement.scrollWidth>innerWidth+1, lines:lines.size};
+        });
+        expect(layout.intrusion).toBe(false);
+        expect(layout.overflow).toBe(false);
+        expect(layout.lines).toBe(2);
+        await testInfo.attach(`COR007-${lang}-${width}x${height}-${theme}`,{body:await page.screenshot(),contentType:'image/png'});
+      }
+    }
+  });
+}
