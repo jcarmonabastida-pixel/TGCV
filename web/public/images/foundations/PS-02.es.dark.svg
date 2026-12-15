@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="486" viewBox="0 0 960 486" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Propósito, frontera, entorno y contexto</title>
+<desc id="desc">Dos fronteras para la misma red. La primera incluye infraestructura hidráulica. La segunda incluye también control y mantenimiento. Una sequía y las prioridades de servicio sitúan ambas preguntas.</desc>
+<defs>
+<marker id="water" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#83c9d0"/></marker>
+<marker id="info" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#e6e9ec"/></marker>
+<marker id="power" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#e6ad89"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#a4b0ba"/></marker>
+</defs>
+<rect width="960" height="486" fill="#171b20"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="44" text-anchor="middle" font-size="28" font-weight="600" fill="#e6e9ec">Propósito, frontera, entorno y contexto</text>
+<text x="250" y="103" text-anchor="middle" font-size="21" font-weight="600" fill="#e6e9ec">¿Cómo circula el agua?</text>
+<rect x="40" y="132" width="420" height="129" rx="9" fill="#20363b" stroke="#83c9d0" stroke-width="1.7" stroke-dasharray="8 5"/>
+<text x="250" y="167" text-anchor="middle" font-size="17" font-weight="600" fill="#83c9d0">Dentro de la frontera</text>
+<text x="250" y="208" text-anchor="middle" font-size="17" font-weight="400" fill="#e6e9ec">Depósito, bombas, tuberías y válvulas</text>
+<text x="250" y="303" text-anchor="middle" font-size="17" font-weight="600" fill="#83c9d0">Entorno</text>
+<text x="250" y="335" text-anchor="middle" font-size="16" font-weight="400" fill="#e6e9ec">Control, mantenimiento, demanda y energía</text>
+<text x="710" y="103" text-anchor="middle" font-size="21" font-weight="600" fill="#e6e9ec">¿Cómo se mantiene el suministro?</text>
+<rect x="500" y="132" width="420" height="129" rx="9" fill="#20363b" stroke="#83c9d0" stroke-width="1.7" stroke-dasharray="8 5"/>
+<text x="710" y="167" text-anchor="middle" font-size="17" font-weight="600" fill="#83c9d0">Dentro de la frontera</text>
+<text x="710" y="208" text-anchor="middle" font-size="17" font-weight="400" fill="#e6e9ec">Infraestructura hidráulica</text>
+<text x="710" y="230" text-anchor="middle" font-size="17" font-weight="400" fill="#e6e9ec">Control y mantenimiento</text>
+<text x="710" y="303" text-anchor="middle" font-size="17" font-weight="600" fill="#83c9d0">Entorno</text>
+<text x="710" y="335" text-anchor="middle" font-size="16" font-weight="400" fill="#e6e9ec">Demanda y suministro eléctrico</text>
+<text x="480" y="403" text-anchor="middle" font-size="20" font-weight="600" fill="#e6ad89">Contexto de interpretación</text>
+<text x="480" y="436" text-anchor="middle" font-size="17" font-weight="400" fill="#e6e9ec">Sequía prolongada · prioridades de continuidad del servicio</text>
+<text x="480" y="462" text-anchor="middle" font-size="15" font-weight="500" fill="#a4b0ba">Dos delimitaciones analíticas de la misma red.</text>
+</g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="497" viewBox="0 0 960 497" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Bucle de realimentación</title>
+<desc id="desc">La presión se mide y se compara con una consigna externa. El control ordena un ajuste al bombeo y se vuelve a medir la presión resultante. El bucle es compensador si reduce la desviación.</desc>
+<defs>
+<marker id="water" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#83c9d0"/></marker>
+<marker id="info" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#e6e9ec"/></marker>
+<marker id="power" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#e6ad89"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#a4b0ba"/></marker>
+</defs>
+<rect width="960" height="497" fill="#171b20"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="44" text-anchor="middle" font-size="28" font-weight="600" fill="#e6e9ec">Bucle de realimentación</text>
+<rect x="637" y="77" width="164" height="48" rx="9" fill="#3d2c24" stroke="#e6ad89" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="719.0" y="106.61" text-anchor="middle" font-size="17" font-weight="500" fill="#e6e9ec">Consigna externa</text>
+<path d="M719 125 V206" fill="none" stroke="#e6e9ec" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#info)"/>
+<rect x="62" y="206" width="164" height="66" rx="9" fill="#20363b" stroke="#83c9d0" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="144.0" y="244.61" text-anchor="middle" font-size="17" font-weight="500" fill="#e6e9ec">Presión en la red</text>
+<rect x="348" y="206" width="177" height="66" rx="9" fill="#3d2c24" stroke="#e6ad89" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="436.5" y="233.61" text-anchor="middle" font-size="17" font-weight="500" fill="#e6e9ec">Medición</text>
+<text x="436.5" y="255.61" text-anchor="middle" font-size="17" font-weight="500" fill="#e6e9ec">de presión</text>
+<rect x="628" y="206" width="182" height="66" rx="9" fill="#3d2c24" stroke="#e6ad89" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="719.0" y="233.78" text-anchor="middle" font-size="16" font-weight="500" fill="#e6e9ec">Control</text>
+<text x="719.0" y="254.78" text-anchor="middle" font-size="16" font-weight="500" fill="#e6e9ec">compara con consigna</text>
+<rect x="628" y="343" width="182" height="62" rx="9" fill="#20363b" stroke="#83c9d0" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="719.0" y="368.61" text-anchor="middle" font-size="17" font-weight="500" fill="#e6e9ec">Actuación</text>
+<text x="719.0" y="390.61" text-anchor="middle" font-size="17" font-weight="500" fill="#e6e9ec">de la bomba</text>
+<path d="M226 239 H348" fill="none" stroke="#a4b0ba" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#dependency)"/>
+<text x="287" y="225" text-anchor="middle" font-size="15" font-weight="500" fill="#e6e9ec">Se mide</text>
+<path d="M525 239 H628" fill="none" stroke="#e6e9ec" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#info)"/>
+<text x="577" y="225" text-anchor="middle" font-size="15" font-weight="500" fill="#e6e9ec">Lectura</text>
+<path d="M719 272 V343" fill="none" stroke="#e6e9ec" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#info)"/>
+<text x="735" y="311" text-anchor="start" font-size="15" font-weight="500" fill="#e6e9ec">Orden de ajuste</text>
+<path d="M628 374 H144 V272" fill="none" stroke="#83c9d0" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#water)"/>
+<text x="384" y="359" text-anchor="middle" font-size="16" font-weight="500" fill="#e6e9ec">El bombeo modifica la presión</text>
+<text x="480" y="450" text-anchor="middle" font-size="17" font-weight="600" fill="#83c9d0">Bucle compensador si la actuación reduce la desviación.</text>
+<text x="480" y="473" text-anchor="middle" font-size="15" font-weight="500" fill="#a4b0ba">Los retardos y límites pueden afectar a la estabilidad.</text>
+</g>
+</svg>
