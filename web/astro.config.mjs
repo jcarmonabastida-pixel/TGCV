@@ -10,7 +10,19 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'TGCV',
-      components: { SiteTitle: './src/components/layout/StarlightTitle.astro' },
+      defaultLocale: 'root',
+      locales: { root: { label: 'Español', lang: 'es' }, en: { label: 'English', lang: 'en' } },
+      customCss: ['./src/styles/starlight.css'],
+      components: {
+        SiteTitle: './src/components/layout/StarlightTitle.astro',
+        Header: './src/components/layout/StarlightHeader.astro',
+        Footer: './src/components/layout/StarlightFooter.astro',
+      },
+      sidebar: [
+        { label: 'Fundamentos', translations: { en: 'Foundations' }, items: [{ slug: 'library/preview/foundations' }] },
+        { label: 'Investigación', translations: { en: 'Research' }, items: [{ slug: 'library/preview/research' }] },
+        { label: 'Libro', translations: { en: 'Book' }, items: [{ slug: 'library/preview/book' }] },
+      ],
       favicon: '/favicon.svg',
       head: [
         {

@@ -1,0 +1,18 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import './tokens.css';
+:root { --sl-font: 'IBM Plex Sans', sans-serif; --sl-content-width: 56rem; --sl-sidebar-width: 16.875rem; --sl-color-accent: #176b78; }
+:root[data-theme='light'] { --sl-color-accent: #176b78; --sl-color-accent-high: #176b78; --sl-color-accent-low: #d6e6e4; --sl-color-bg: #fff; --sl-color-bg-sidebar: #eef4f3; --sl-color-bg-nav: #fff; }
+:root[data-theme='dark'] { --sl-color-accent: #83c9d0; --sl-color-accent-high: #b7e5e9; }
+#_top { color:var(--sl-color-accent-high); font-weight:600; font-size:clamp(1.75rem,3vw,2.5rem); }
+#_top::after { content:''; display:block; width:3rem; height:3px; background:currentColor; margin-top:1rem; }
+.sl-markdown-content { font-size:1rem; line-height:1.65; overflow-wrap:anywhere; }
+.sl-markdown-content h2 { font-size:1.5rem; }
+.sl-markdown-content table { max-width:100%; overflow-x:auto; }
+.tgcv-global a { color:var(--color-text); }
+.tgcv-global .header__identity { color:var(--color-text); }
+.tgcv-global .site-header { background:var(--color-background); }
+.tgcv-global .header__navigation.is-open { background:var(--color-background); }
+.tgcv-global .header__navigation.is-open a { color:var(--color-text); }
+:focus-visible { outline:3px solid var(--sl-color-accent-high); outline-offset:3px; }

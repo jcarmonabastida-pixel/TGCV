@@ -1,0 +1,16 @@
+---
+import DefaultHeader from '@astrojs/starlight/components/Header.astro';
+import Header from './Header.astro';
+const lang = Astro.locals.starlightRoute.lang.startsWith('es') ? 'es' : 'en';
+const slug = Astro.url.pathname.replace(/^\/en\//, '/').replace(/\/?$/, '/');
+const routes = { es: slug, en: '/en' + slug };
+---
+<div class="tgcv-global"><Header {lang} {routes} /></div>
+<div class="tgcv-tools"><DefaultHeader /></div>
+<style is:global>
+.tgcv-tools .site-title, .tgcv-tools starlight-lang-select { display:none; }
+.tgcv-global { width:100%; }
+.tgcv-tools { width:100%; }
+:root[data-theme] { --sl-nav-height: 10rem; }
+@media(max-width:64rem) { :root[data-theme] { --sl-nav-height: 12rem; } }
+</style>
