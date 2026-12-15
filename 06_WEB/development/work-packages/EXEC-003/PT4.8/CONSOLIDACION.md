@@ -7,3 +7,6 @@ Activo L1 color incorporado sin modificación, con identidad Git verificada. Pen
 
 ## Correctivo semántico v0.7
 Doce criterios precisados sin cambiar requisitos originales. Recepción, renderizado y persistencia v0.6 acreditados por run 49638587421. Revisión visual y conformidad semántica integral pendientes. Pruebas funcionales no ejecutadas.
+
+## v0.8 — candidato de cierre
+Base remota v0.7: 770b6ae6951268581ef77cca88e37994237fb607. Se sustituyen los diagramas autónomos de arquitectura y recorrido VALUE (DOT, SVG, PNG) por los candidatos revisados favorablemente. Se reconcilia la procedencia L1 sin modificar los activos. Las reproducciones originales se conservan; revisión a escala reducida. Reserva: renderizado efectivo IBM Plex Sans no acreditado. La conformidad semántica integral no se declara acreditada; las pruebas funcionales siguen no ejecutadas. Pendiente persistencia remota y aceptación de Dirección.

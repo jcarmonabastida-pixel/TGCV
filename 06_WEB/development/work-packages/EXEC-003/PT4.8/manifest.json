@@ -1,7 +1,7 @@
 {
   "CONSOLIDACION.md": {
-    "bytes": 867,
-    "sha256": "13c555c4dec7dadd898b944be6564f0b43cb8b6c9f904309303f04202f82f913"
+    "bytes": 1451,
+    "sha256": "17f4b011f6ba7444851cb88f1388d0d8d19dec598f775e68def39d4d0d06007f"
   },
   "MANDATO-IMPLEMENTACION.md": {
     "bytes": 1704,
@@ -28,16 +28,16 @@
     "sha256": "fb01b1c0cbe664e8e7940cbeb706b4223f6b5f95931382b7d88635f8b683937e"
   },
   "autonomos/arquitectura.dot": {
-    "bytes": 324,
-    "sha256": "e8c21ae4c4737be04f99e878f3cb4c5293c41f3389e86c2f082616cc5092ff8b"
+    "bytes": 2376,
+    "sha256": "d9664511587b61127c60a0a4b41ba08d6b33f1865e5ffda2443620c484cb0aa9"
   },
   "autonomos/arquitectura.png": {
-    "bytes": 20881,
-    "sha256": "987c6a28851ba4dbec900e58420ded90b698dcb074f65d77cc94d19fd762c45f"
+    "bytes": 101198,
+    "sha256": "74c61ca3a2c9382f325ff9a705b052fe7155ad0960b049f4d223eae10b9d06c1"
   },
   "autonomos/arquitectura.svg": {
-    "bytes": 4788,
-    "sha256": "863645a46591a8210e6771abfedeae74d7abd4b3c2c2e4d14ce7cc888790affe"
+    "bytes": 7768,
+    "sha256": "60500b80acb754373574f642f97472ae652256850c38e78a1eb3a55d91473993"
   },
   "autonomos/instrumentos.dot": {
     "bytes": 307,
@@ -52,16 +52,16 @@
     "sha256": "4563b09e562861ac8e968d2c9892c7f4308d30f8c14e973824aa579c6b0b170e"
   },
   "autonomos/recorrido.dot": {
-    "bytes": 361,
-    "sha256": "3c99d20244342d4cd8529c0de9bc76229297d70ecf10a83c994f27b64695b10b"
+    "bytes": 1931,
+    "sha256": "b8f8348d52c334aa01f3393e1088b00b7226114024f6abaacdeb90cdc1061cdb"
   },
   "autonomos/recorrido.png": {
-    "bytes": 31784,
-    "sha256": "885c38e570bd96975d3e56b498e9140d59dad119c0064f47bb3db2c09eaf2ff8"
+    "bytes": 177211,
+    "sha256": "dd85057c82ff872988dee758e0a652f24e6d646687d454856768b339206137c4"
   },
   "autonomos/recorrido.svg": {
-    "bytes": 6886,
-    "sha256": "5544d5c33d4274e96af09472ea1ea7e8dfec904622c9002a336978f22202731c"
+    "bytes": 13898,
+    "sha256": "148df73b098f55d081431a198218f3bf3aa78bbd4be56916e695dd47823323f8"
   },
   "casos.md": {
     "bytes": 27298,
@@ -240,8 +240,8 @@
     "sha256": "92207c8b045dbfcaf83d8368eabbb611b1d310ca48b98555ed3ad3a7739dadb2"
   },
   "identidad/PROCEDENCIA.md": {
-    "bytes": 631,
-    "sha256": "417ad117ae231f1446ea9453fc25863f3214303b28c21b1dc8d0101c498fb9c7"
+    "bytes": 657,
+    "sha256": "9a286159c1af10024199ca9ac426e87e7f8443abfebeed748ad4526f98a9ad29"
   },
   "identidad/monograma-color.svg": {
     "bytes": 918,

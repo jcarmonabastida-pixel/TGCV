@@ -1,1 +1,19 @@
-digraph G { graph [bgcolor="white",rankdir=TB,pad=0.3]; node [shape=box,style="rounded,filled",fillcolor="#F7F7F4",color="#176B78",fontname="IBM Plex Sans",fontsize=14]; edge [color="#9C542F"]; ALIGN -> SENSE;SENSE -> CONNECT;CONNECT -> DESIGN;DESIGN -> DECIDE;DECIDE -> ACT;ACT -> LEARN;LEARN -> ALIGN;A5 -> DESIGN [style=dashed];A5 -> DECIDE [style=dashed]; }
+digraph VALUE {
+ graph [rankdir=TB,bgcolor="white",pad=.35,nodesep=.35,ranksep=.5,label="Recorrido VALUE · navegación iterativa y evidencia transversal",labelloc=t,fontname="IBM Plex Sans",fontsize=20];
+ node [shape=box,style="rounded,filled",fillcolor="#F7F7F4",color="#176B78",fontname="IBM Plex Sans",fontsize=13,margin=".18,.12"];
+ edge [color="#176B78",fontname="IBM Plex Sans",fontsize=10];
+ ALIGN [label="ALIGN · Alinear valor\nA1 · Intención de valor\nG0 · Encargo aceptado"];
+ SENSE [label="SENSE · Percibir y descubrir\nA2 · Oportunidad de valor\nG1 · Oportunidad entendible"];
+ CONNECT [label="CONNECT · Comprender e integrar\nA3 · Modelo del sistema de valor\nG2 · Sistema suficientemente comprendido"];
+ DESIGN [label="DESIGN · Diseñar alternativas\nA4 · Hipótesis y alternativas\nG3 · Alternativas contrastables\nInicio del desarrollo de A7"];
+ DECIDE [label="DECIDE · Decidir con evidencia\nA6 · Decisión de valor\nG4 · Decisión justificada"];
+ ACT [label="ACT · Ejecutar y adoptar\nA7 · Plan y registro de realización\nG5 · Ejecución registrada\nActuación sujeta a autorización"];
+ LEARN [label="LEARN · Aprender y renovar\nA8 · Registro de aprendizaje\nG6 · Aprendizaje convertido en acción"];
+ A5 [label="A5 · Registro de evidencia transversal\nDisponible desde todas las etapas",fillcolor="#E9ECE9",color="#9C542F"];
+ N [label="Navegación libre y revisión iterativa\nVisitar una fase no implica aprobar una puerta\nDecisión, autorización y realización son actos distintos",color="#9C542F"];
+ ALIGN -> SENSE -> CONNECT -> DESIGN -> DECIDE -> ACT -> LEARN [dir=both,arrowtail=vee,arrowhead=vee];
+ LEARN -> ALIGN [constraint=false,color="#9C542F",label="Renovación del ciclo"];
+ {rank=same; DESIGN; A5; N;}
+ A5 -> {ALIGN SENSE CONNECT DESIGN DECIDE ACT LEARN} [style=dashed,dir=none,color="#9C542F",constraint=false];
+ N -> DESIGN [style=dotted,dir=none,constraint=false];
+}
