@@ -1,0 +1,41 @@
+id,grupo,capacidad,actuacion
+FC01,Representación,Modelo de estados y transiciones,R
+FC02,Representación,Editor visual,A
+FC03,Representación,Importación JSON,R+A
+FC04,Representación,Transcripción acotada,A
+FC05,Representación,Condiciones,R+A
+FC06,Representación,Grafo TGCV,R+A
+FC07,Representación,Derivación de correspondencias,R+A
+FC08,Representación,Revisión y conflictos,R+A
+FC09,Representación,Aplicación e invalidación,R+A
+FC10,Representación,Importación desde imágenes,D
+FC11,Exploración,Escenarios,R+A
+FC12,Exploración,Intervenciones,R+A
+FC13,Exploración,Accesibilidad operativa,R
+FC14,Exploración,Alcanzabilidad,R
+FC15,Exploración,Comparación de escenarios,R+A
+FC16,Exploración,Trayectorias TGCV,R
+FC17,Exploración,Límites y resultados parciales,R+A
+FC18,Exploración,Instantáneas de candidatos,R
+FC19,Evaluación,Restricciones,R+E
+FC20,Evaluación,Preferencias,R+E
+FC21,Evaluación,Ordenación heurística,R
+FC22,Evaluación,Explicación y empates,R+A
+FC23,Evaluación,Abstención,R+E
+FC24,Evaluación,Evaluación metodológica,N
+FC25,Evaluación,Registro de decisiones,E
+FC26,Realización,Ejecución secuencial,R
+FC27,Realización,Diagnóstico de bloqueos,R+A
+FC28,Realización,Trazas,R
+FC29,Realización,Resultados,R+E
+FC30,Realización,Comparación de ejecuciones,R+A
+FC31,Realización,Valoración contextual,R+E
+FC32,Realización,Comparabilidad,E
+FC33,Realización,Aprendizaje y reformulación,N
+FC34,Integridad,Identidad e integridad,R
+FC35,Integridad,Exportación/importación,R+A
+FC36,Integridad,Replay,R
+FC37,Integridad,Concordancia Python/JS,R+A
+FC38,Integridad,Estado compartido,N
+FC39,Integridad,Recorrido integrado,N
+FC40,Integridad,ES/EN y accesibilidad,A+E
