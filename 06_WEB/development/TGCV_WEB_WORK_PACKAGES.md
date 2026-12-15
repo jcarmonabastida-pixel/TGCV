@@ -215,3 +215,6 @@ Dirección adopta [DEC-WEB-F3-CONC-001](work-packages/EXEC-002/DEC-WEB-F3-CONC-0
 ## DEC-WEB-PT3.5-PREP-001 · 2026-12-15
 
 Dirección aprueba [preparación documental PT3.5](work-packages/EXEC-002/DEC-WEB-PT3.5-PREP-001.md), dos tipos de ficha, CAT-01/02, REL-01, ST/EV v0.2 y [ficha de trabajo](work-packages/EXEC-002/PT3.5.md). NEXT2 piloto previsto. Producción e integración no autorizadas; PT3.4 y sus restricciones intactas. TRACK-007 pendiente de regeneración canónica.
+
+## DEC-WEB-F3-PERM-001 · 2026-12-15
+Dirección confirma facultades editoriales sobre producción propia TGCV, incluido NEXT2. Régimen común condicionado a titularidad y alcance acreditados; terceros y recursos restringidos excluidos de autorización automática. Registrar permiso nuevo por recurso y operación, sin alterar registros históricos PT3.4. Descarga y redistribución de originales específicas. Sin autorización de producción, integración ni publicación por esta decisión. TRACK-007 pendiente de regeneración canónica.

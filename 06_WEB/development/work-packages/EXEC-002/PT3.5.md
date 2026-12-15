@@ -8,3 +8,6 @@ CAT-01, CAT-02, REL-01, ST/EV v0.2; matriz v1.51 corte auditado d717c36831c7a203
 3. Tras autorización, producir pares de afirmaciones y expedientes admitidos, manifiesto selectivo con claves y revisiones. No inventar destinos. PT3.6 integra y PT3.7 revisa.
 ## Aceptación
 16 afirmaciones y 226 relaciones preservadas, 44 registros reconciliados (31 secciones, 13 menciones), sin duplicados de claves ni pérdida de reservas; cada par completo equivalente, citas y síntesis diferenciadas, permisos por operación, enlaces solo por manifiesto aprobado, pruebas negativas de ausencia, ambigüedad, idioma, revisión, permiso y discrepancia. No convertir inventario en autorización. QA visual y técnica de integración corresponde a PT3.6; revisión científica PT3.7. Estimación y calendario pendientes de reconciliación EXEC-003. Sin gasto adicional ni Actions.
+
+## DEC-WEB-F3-PERM-001 · 2026-12-15
+Dirección confirma facultades editoriales sobre producción propia TGCV, incluido NEXT2. Régimen común condicionado a titularidad y alcance acreditados; terceros y recursos restringidos excluidos de autorización automática. Registrar permiso nuevo por recurso y operación, sin alterar registros históricos PT3.4. Descarga y redistribución de originales específicas. Sin autorización de producción, integración ni publicación por esta decisión. TRACK-007 pendiente de regeneración canónica.
