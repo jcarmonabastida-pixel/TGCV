@@ -127,6 +127,8 @@ for (const path of ['/', '/en/']) {
     await expect(page.locator('.header__languages a')).toBeFocused();
     const action = page.locator('.hero__actions a').first();
     await page.keyboard.press('Tab');
+    await expect(page.locator('select[data-tgcv-theme]')).toBeFocused();
+    await page.keyboard.press('Tab');
     await expect(action).toBeFocused();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await page.keyboard.press('Escape');
