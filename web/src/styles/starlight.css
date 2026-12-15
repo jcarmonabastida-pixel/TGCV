@@ -32,3 +32,7 @@
 /* PT2.2: preserve original concept SVGs and their contrast in both themes. */
 .sl-markdown-content img[src^='/icons/'] { display:block; width:6.25rem; height:5rem; object-fit:contain; padding:.35rem; background:#f7f7f4; border-radius:.5rem; }
 .sl-markdown-content img[src^='/images/foundations/'] { display:block; max-width:100%; height:auto; margin-inline:auto; background:#fff; }
+
+/* PT2.2-COR-001: brand foreground follows its actual surface. */
+:root[data-theme='dark'] .tgcv-global { --tgcv-brand-foreground: var(--sl-color-white); }
+.footer { --tgcv-brand-foreground: var(--color-text); }
