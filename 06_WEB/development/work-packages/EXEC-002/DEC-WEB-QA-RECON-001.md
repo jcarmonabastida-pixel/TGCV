@@ -56,3 +56,7 @@ Recuperación exacta de los nueve documentos verificada. Alcance: aclaración no
 ## B5 · Regresión general PASS · 2026-12-15
 
 Run [49569394942](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/49569394942). Candidato c38b2c7e74a8e4e4323e39555ee3affbc0bcc989; workflow 5500e11954d2489f4d2f1deaecdbf1822f3415d0. Logs y jobs consultados directamente: Chromium, Firefox y WebKit, cada uno 243 E2E PASS, 15 omitidas, 41 A11y PASS, 1 omitida, cero fallos. Total 852 PASS, 48 omitidas, cero fallos. Fundamentos 48 PASS por motor, 144 total incluidos en E2E. Seis artefactos generados: E2E Chromium 16895282552, Firefox 16894968360, WebKit 16895278202; A11y Chromium 16893728171, Firefox 16895742169, WebKit 16895114249. Caducidad 2026-12-22. Custodia permanente y verificación binaria pendientes. No implica aceptación humana, integración, publicación ni cierre de WP. B6 pendiente.
+
+## B6.1 · Custodia permanente PASS · 2026-12-15
+
+Repositorio privado TGCV-Evidence, rama custody/web-qa-recon-001, commit [c9925df8eca64a763bcbc8d084b1499b0ce0720e](https://github.com/jcarmonabastida-pixel/TGCV-Evidence/commit/c9925df8eca64a763bcbc8d084b1499b0ce0720e). Ruta 06_WEB/DEC-WEB-QA-RECON-001/TGCV-QA-RECON-001-evidencias.zip. SHA-256 fda7a7ffdedcdbaf1510516122d46e004d351611ba4b641270cdda345b6bf961. Commit y SHA256SUMS recuperados mediante conector; Dirección acredita mediante retorno de WSL un clon independiente, checkout exacto y sha256sum -c SHA256SUMS: OK. Custodia cerrada; aceptación visual y humana, integración y TRACK pendientes. No se modifica main.
