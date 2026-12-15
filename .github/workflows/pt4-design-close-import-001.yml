@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   inspect:
-    if: github.event.head_commit.message != 'PT4-DESIGN-CLOSE: apply semantic corrections'
+    if: ${{ !contains(github.event.head_commit.message, 'apply semantic corrections') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -137,7 +137,7 @@ jobs:
           print('PASS: remote candidate verified; semantic and visual acceptance pending')
           PY
   semantic:
-    if: github.event.head_commit.message == 'PT4-DESIGN-CLOSE: apply semantic corrections'
+    if: ${{ contains(github.event.head_commit.message, 'apply semantic corrections') }}
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -161,9 +161,10 @@ jobs:
               reader=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
               rows=list(reader)
               assert len(rows)==113 and len({r['id'] for r in rows})==113
-              assert 'criterio' in reader.fieldnames
+              field='criterio_propuesto' if name=='aceptacion-individual.csv' else 'criterio'
+              assert field in reader.fieldnames
               for r in rows:
-                  if r['id'] in changes: r['criterio']=changes[r['id']]
+                  if r['id'] in changes: r[field]=changes[r['id']]
               with f.open('w',encoding='utf-8-sig' if raw.startswith(b'\xef\xbb\xbf') else 'utf-8',newline='') as out:
                   writer=csv.DictWriter(out,fieldnames=reader.fieldnames)
                   writer.writeheader()
