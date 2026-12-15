@@ -515,3 +515,8 @@ Estado: requisitos solicitados por Dirección y persistidos para prevenir regres
 ## DEC-WEB-PT2.1-DESIGN-001 · Starlight Experience (2026-12-15)
 
 Dirección acepta el boceto v0.1 como referencia visual de PT2.1. La especificación canónica es [Starlight Experience](../TGCV_WEB_STARLIGHT_EXPERIENCE_v0.1.md). Una plataforma Astro, identidad y navegación global compartidas, árbol documental, lectura central e índice contextual accesible en todos los tamaños; búsqueda real del corpus, equivalencia ES/EN y rutas autorizadas. Validación de tres tipos de documento en cinco viewports y dos idiomas (30 combinaciones), build, accesibilidad y no regresión. El boceto no acredita implementación ni publicación. Incorporar fundamentos e investigación antes del libro conforme a EXEC-003 y SP2-IE. Sin cierre ni autorización de despliegue.
+
+
+## DEC-WEB-PT2.1-DESIGN-002 · AJ-16 y AJ-17 (2026-12-15)
+
+Dirección confirma la corrección visual de ambos ajustes en el candidato [810661c8](https://github.com/jcarmonabastida-pixel/TGCV/commit/810661c81e2bec9ebaf3a59b50e12e75a589653b). AJ-16: una sola identidad corporativa en la cabecera global; la franja de herramientas Starlight conserva búsqueda y selector de tema sin repetir monograma ni descriptor. AJ-17: modo claro con monograma bicolor y texto oscuro; modo oscuro con monograma negativo original, fondo oscuro, descriptor, separador, navegación y controles con contraste adecuado. Modo automático sigue preferencia del sistema. Aplicar ES/EN y cinco viewports, comprobar foco y ausencia de regresiones en Astro. Confirmación visual de Dirección no equivale a matriz QA completa ni cierre PT2.1.

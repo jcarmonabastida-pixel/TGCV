@@ -34,3 +34,8 @@ Boceto: Pensamiento sistémico (extracto Learn Copy v1.0), Las posibilidades de 
 
 PT2.1 implementará identidad y navegación sobre Starlight existente, con tres documentos de prueba delimitados, build y rutas comprobados, sin regresiones Astro. Verificar 30 combinaciones representativas (3 documentos × 2 idiomas × 5 viewports), navegación global y contextual, índice, búsqueda, idioma, anterior/siguiente y accesibilidad. Evidencias y aceptación visual de Dirección pendientes. PT2.2 y PT2.3 incorporan corpus de fundamentos e investigación; PT2.4 y SP2-IE integran libro posteriormente. Sin cierre de PT2.1, autorización de publicación, modificación de main ni despacho de Actions por esta decisión. Aplicar GOV-003: cero créditos adicionales, trabajo directo ChatGPT/GitHub y QA proporcionada.
 
+
+
+## DEC-WEB-PT2.1-DESIGN-002 · AJ-16 y AJ-17 (2026-12-15)
+
+Dirección confirma la corrección visual de ambos ajustes en el candidato [810661c8](https://github.com/jcarmonabastida-pixel/TGCV/commit/810661c81e2bec9ebaf3a59b50e12e75a589653b). AJ-16: una sola identidad corporativa en la cabecera global; la franja de herramientas Starlight conserva búsqueda y selector de tema sin repetir monograma ni descriptor. AJ-17: modo claro con monograma bicolor y texto oscuro; modo oscuro con monograma negativo original, fondo oscuro, descriptor, separador, navegación y controles con contraste adecuado. Modo automático sigue preferencia del sistema. Aplicar ES/EN y cinco viewports, comprobar foco y ausencia de regresiones en Astro. Confirmación visual de Dirección no equivale a matriz QA completa ni cierre PT2.1.
