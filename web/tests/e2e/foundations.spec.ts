@@ -19,9 +19,11 @@ for (const lang of ['es', 'en']) {
         const layout = await header.evaluate(el => {
           const brand = el.querySelector('.header__identity')!.getBoundingClientRect();
           const tools = el.querySelector('.tgcv-document-tools')!.getBoundingClientRect();
-          return { overlap: brand.bottom > tools.top + 1, overflow: document.documentElement.scrollWidth > innerWidth + 1 };
+          const overlap = Math.min(brand.right, tools.right) - Math.max(brand.left, tools.left) > 1 &&
+            Math.min(brand.bottom, tools.bottom) - Math.max(brand.top, tools.top) > 1;
+          return { overlap, rowIntrusion: brand.bottom > tools.top + 1, overflow: document.documentElement.scrollWidth > innerWidth + 1 };
         });
-        expect(layout).toEqual({ overlap: false, overflow: false });
+        expect(layout).toEqual({ overlap: false, rowIntrusion: false, overflow: false });
         const images = page.locator('.sl-markdown-content img');
         expect(await images.count()).toBeGreaterThanOrEqual(5);
         for (const image of await images.all()) {
