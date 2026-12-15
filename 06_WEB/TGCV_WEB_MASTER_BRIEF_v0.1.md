@@ -2011,3 +2011,13 @@ Aprobados por Dirección tras revisión localhost. Esta enmienda prevalece sobre
 - Conservar identidad, Footer, accesibilidad, selector de idioma y comportamiento responsive. Revisar enlaces de Home y demás páginas afectados; no eliminar destinos de detalle por retirar el desplegable.
 - Implementación del Header común y página Aprende durante PT1.4, conforme a EXEC-003 y DEC-WEB-GOV-003. Validar navegación ES/EN, escritorio/móvil, teclado, foco, estado activo y ausencia de regresiones. No implica autorización de publicación ni altera el contrato de publicación íntegra bilingüe del libro; Parte I en candidata privada.
 - Learn Experience deberá incorporar esta decisión. La propuesta de Copy, composición e imagen Hero permanece pendiente de aprobación específica.
+
+## DEC-WEB-ICON-001 · Dos familias de iconografía TGCV · 2026-12-15
+
+**Aprobada por Dirección.** Se distinguen dos niveles complementarios de lenguaje visual:
+
+- **Iconografía convencional — identificar y reconocer.** Mantener los iconos actualmente aprobados en Home, Explora e Investiga y reutilizar exactamente esa familia en Aprende y las restantes páginas principales cuando corresponda. No sustituirlos por los SVG históricos ni rediseñar los componentes ya aceptados.
+- **Iconografía conceptual propia TGCV — comprender y explicar.** Conservar los cuatro SVG originales de Pensamiento sistémico, Ingeniería de sistemas, Inteligencia transformacional y Construcción de valor como activos didácticos. Su uso preferente corresponde a los fundamentos de detalle en Starlight, el libro, contenidos científicos y experiencias guiadas cuando resulte pertinente. No implica sustituir ilustraciones editoriales ya aprobadas.
+- Los originales representan relaciones, estructuras, apertura de posibilidades y convergencia hacia configuraciones de valor. Constituyen una base potencial para una gramática visual propia, cuyo desarrollo futuro no queda autorizado automáticamente por esta decisión.
+- Preservar geometrías, paleta y trazabilidad de los originales. Referencia técnica recuperada: commit 87b2344cd91603eb011cb85e8181f5ad68eb703a, directorio web/public/icons/, archivos systems-thinking.svg, systems-engineering.svg, transformational-intelligence.svg y value-construction.svg. Esta referencia identifica la familia conceptual, no los iconos convencionales actualmente renderizados.
+- Aprende v0.4 deberá reutilizar la iconografía convencional efectiva de Home, comprobando los componentes renderizados y no únicamente los nombres de archivos. Mantener el resto de ajustes de v0.3. La aprobación de esta distinción no equivale a aceptación del boceto completo ni autoriza integración o publicación.
