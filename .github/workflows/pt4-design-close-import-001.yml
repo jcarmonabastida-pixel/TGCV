@@ -1,0 +1,57 @@
+name: PT4-DESIGN-CLOSE-IMPORT-001
+on:
+  push:
+    branches:
+      - strategy/tgcv-web-master
+    paths:
+      - '06_WEB/development/work-packages/EXEC-003/PT4.8/inbox/PT4-DESIGN-CLOSE-001-v06.zip'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and stage archive
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, hashlib, json, stat, csv
+          root=pathlib.Path('06_WEB/development/work-packages/EXEC-003/PT4.8')
+          archive=root/'inbox/PT4-DESIGN-CLOSE-001-v06.zip'
+          out=pathlib.Path('verified-candidate')
+          out.mkdir()
+          with zipfile.ZipFile(archive) as z:
+              entries=z.infolist()
+              assert len(entries)<=256
+              assert sum(i.file_size for i in entries)<=256*1024*1024
+              names=set()
+              for i in entries:
+                  p=pathlib.PurePosixPath(i.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in i.filename
+                  assert i.filename not in names
+                  names.add(i.filename)
+                  assert stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG,stat.S_IFDIR)
+              m=json.loads(z.read('manifest.json'))
+              assert len(m)==71
+              assert {i.filename for i in entries if not i.is_dir()}==set(m)|{'manifest.json'}
+              for name, info in m.items():
+                  b=z.read(name)
+                  assert len(b)==info['bytes'] and hashlib.sha256(b).hexdigest()==info['sha256'],name
+                  f=out/name
+                  f.parent.mkdir(parents=True,exist_ok=True)
+                  f.write_bytes(b)
+              (out/'manifest.json').write_bytes(z.read('manifest.json'))
+          with (out/'matriz-consolidada.csv').open(encoding='utf-8-sig',newline='') as f:
+              rows=list(csv.DictReader(f))
+          assert len(rows)==len({r['id'] for r in rows})==113
+          print('Archive SHA256:',hashlib.sha256(archive.read_bytes()).hexdigest())
+          print('PASS: 71 files and 113 unique requirements; no publication performed')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PT4-DESIGN-CLOSE-verified-candidate
+          path: verified-candidate/
+          if-no-files-found: error
