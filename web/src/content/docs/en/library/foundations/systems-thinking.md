@@ -3,6 +3,8 @@ title: Systems Thinking
 pagefind: false
 ---
 
+![](/icons/systems-thinking.svg)
+
 **Editorial review candidate — not approved for publication.**
 
 
