@@ -17,10 +17,14 @@ const routes = { es: slug, en: '/en' + slug };
         const button = document.querySelector<HTMLButtonElement>('.tgcv-document-tools button[data-open-modal]');
         if (!button) return;
         const label = button.querySelector('span')?.textContent?.trim();
-        const shortcut = button.querySelector('kbd');
         if (!label) return;
-        const keys = shortcut ? Array.from(shortcut.querySelectorAll('kbd')).map(key => key.textContent?.trim()).filter(Boolean).join(' ') : '';
-        button.setAttribute('aria-label', [label, keys].filter(Boolean).join(' '));
+        button.setAttribute('aria-label', label);
+        const shortcut = button.querySelector('kbd');
+        if (shortcut) {
+          shortcut.setAttribute('aria-hidden', 'true');
+          button.insertAdjacentElement('afterend', shortcut);
+          shortcut.classList.add('tgcv-search-shortcut');
+        }
       }
       syncSearchName();
       document.addEventListener('astro:page-load', syncSearchName);
@@ -66,4 +70,5 @@ const routes = { es: slug, en: '/en' + slug };
   .tgcv-starlight-header .tgcv-global .header__descriptor { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   .tgcv-starlight-header .tgcv-global .header__separator { display:none; }
 }
+.tgcv-document-tools .tgcv-search-shortcut { pointer-events:none; font-size:.75rem; white-space:nowrap; }
 </style>
