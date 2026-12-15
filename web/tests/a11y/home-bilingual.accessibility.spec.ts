@@ -7,12 +7,16 @@ for (const lang of ['es', 'en']) {
     const selector = page.getByRole('navigation', { name: lang === 'es' ? 'Idioma' : 'Language' });
     await expect(selector.getByRole('link')).toHaveCount(1);
     await expect(selector.locator('[aria-current=true]')).toHaveText(lang.toUpperCase());
-    for (const state of ['initial', 'learn']) {
-      if (state === 'learn') {
+    for (const state of ['initial', 'navigation']) {
+      if (state === 'navigation') {
         const toggle = page.locator('.header__toggle');
         if (await toggle.isVisible()) await toggle.click();
-        await page.locator('.header__dropdown summary').click();
-        await expect(page.locator('.header__submenu')).toBeVisible();
+        const navigation = page.locator('#primary-navigation');
+        await expect(navigation).toBeVisible();
+        const learn = navigation.getByRole('link', { name: lang === 'es' ? 'Aprende' : 'Learn', exact: true });
+        await expect(learn).toHaveAttribute('href', lang === 'es' ? '/aprende/' : '/en/learn/');
+        await learn.focus();
+        await expect(learn).toBeFocused();
       }
       const result = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'])
