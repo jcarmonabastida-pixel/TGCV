@@ -19,7 +19,7 @@ export default defineConfig({
         Footer: './src/components/layout/StarlightFooter.astro',
       },
       sidebar: [
-        { label: 'Fundamentos', translations: { en: 'Foundations' }, items: [{ slug: 'library/preview/foundations' }] },
+        { label: 'Fundamentos', translations: { en: 'Foundations' }, items: [{ slug: 'library/foundations/systems-thinking' }, { slug: 'library/foundations/systems-engineering' }, { slug: 'library/foundations/transformational-intelligence' }, { slug: 'library/foundations/value-construction' }] },
         { label: 'Investigación', translations: { en: 'Research' }, items: [{ slug: 'library/preview/research' }] },
         { label: 'Libro', translations: { en: 'Book' }, items: [{ slug: 'library/preview/book' }] },
       ],
