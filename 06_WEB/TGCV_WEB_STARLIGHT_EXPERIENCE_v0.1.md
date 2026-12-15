@@ -53,3 +53,12 @@ Aprobado por Dirección. Starlight mantiene una biblioteca integrada en Astro, c
 - Información legal: condiciones, privacidad y licencias autorizadas.
 
 Conexiones: Explora → Fundamentos; Investiga → Investigación y evidencias; Aprende → Fundamentos, Libro y Lecturas; Experimenta → Guías de experiencias; Conecta → Guía de contribución; Footer → Legal y licencias. Una fuente editorial por documento, menú ampliable, búsqueda del corpus autorizado. Validar correspondencia de rutas, enlaces, navegación, búsqueda y ausencia de destinos inexistentes en ambos idiomas. La aprobación no acredita implementación, QA, cierre PT2.1 ni publicación. Siguiente corpus PT2.2 conforme EXEC-003.
+
+
+## PT2.2-COR-001 · Adaptación temática y terminología (2026-12-15)
+
+Dirección autoriza una intervención agrupada para Fundamentos y la consolidación transversal de estos criterios para Investigación, Libro y demás corpus. Mantener claro, oscuro y automático. La identidad responde a la superficie efectiva: monograma bicolor y descriptor oscuro en superficies claras; monograma negativo original y descriptor claro en superficies oscuras. El footer compartido conserva su superficie clara mientras no se apruebe una variante oscura completa; no hereda el color de texto de la cabecera oscura.
+
+Ilustraciones: preservar los SVG originales y su identidad binaria; generar variantes de presentación oscuras separadas, con idéntica geometría, textos, semántica y relaciones cromáticas TG/CV. Seleccionar según el tema activo de Starlight, no solo la preferencia del sistema. Paleta candidata: fondo #171B20, texto #E6E9EC, TG #83C9D0, CV #E6AD89, superficies TG #20363B y CV #3D2C24. Evitar inversión automática. Los símbolos originales pueden mantenerse sobre soporte neutro claro delimitado hasta acreditar una variante temática equivalente. Verificar contraste, legibilidad, tamaño, cambio de tema, ambos idiomas y cinco viewports; conservar texto alternativo y comprobar tecnologías de asistencia. Aplicar a nuevas ilustraciones mediante variantes derivadas trazables, sin alterar fuentes editoriales.
+
+Terminología: primera mención ES «Inteligencia Transformacional (TI)»; EN «Transformational Intelligence (TI)». Evitar duplicación por traducción. Candidato de implementación [083c8d7e](https://github.com/jcarmonabastida-pixel/TGCV/commit/083c8d7ed659df9225e7ed5e98fb2dbf48943939): 26 variantes oscuras de Fundamentos, selección CSS, corrección de descriptor y redundancia ES. Pendiente de build, revisión visual y accesibilidad; no implica aceptación de PT2.2 ni publicación.
