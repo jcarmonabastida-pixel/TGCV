@@ -460,3 +460,14 @@ Aprobados por Dirección tras revisión localhost. Esta enmienda prevalece sobre
 ## DEC-WEB-EXEC-ALT-001 · Aprobada por Dirección · 2026-12-15
 
 Se adopta EXEC-003 v0.1 como escenario operativo prioritario para el 15–21 de diciembre, conservando EXEC-001 v0.2 como referencia, los 46 WP y sus criterios de aceptación. ChatGPT y GitHub lideran los primeros cuatro días; Codex Cloud se reserva prioritariamente para el demostrador los últimos tres, condicionado a cuota disponible. Presupuesto adicional vigente: cero créditos cada 30 días; cualquier excepción requiere autorización expresa previa. Fechas objetivo, no compromiso de cierre. Parte I completa ES/EN incluida; nuevos contenidos de partes II y III excluidos. Primera actuación: PT1.4 Aprende, acreditación de implementación integral Astro directa. No se autoriza implícitamente integración, publicación ni gasto. Los estados reales de TRACK permanecen intactos.
+
+## DEC-WEB-NAV-002 · Unificación de la navegación principal · 2026-12-15
+
+**Estado: aprobada por Dirección.** Esta decisión prevalece sobre las disposiciones anteriores incompatibles relativas al menú desplegable de Aprende/Learn.
+
+- Navegación principal plana, cinco destinos equivalentes: Explora / Investiga / Aprende / Experimenta / Conecta; EN: Explore / Investigate / Learn / Experiment / Connect.
+- Aprende/Learn es una única página de entrada Astro, sin submenú ni desplegable en Header, escritorio o móvil, ES/EN. Mantiene Fundamentos, Cursos y guías y Lecturas como secciones de contenido, no como opciones del menú principal.
+- Los contenidos de detalle se organizan en Starlight integrado en el mismo proyecto Astro: cuatro fundamentos, libro y futuras guías, artículos y publicaciones. Conservar navegación contextual, jerarquía, equivalencia bilingüe y URLs estables; activar únicamente destinos reales autorizados.
+- Conservar identidad, Footer, accesibilidad, selector de idioma y comportamiento responsive. Revisar enlaces de Home y demás páginas afectados; no eliminar destinos de detalle por retirar el desplegable.
+- Implementación del Header común y página Aprende durante PT1.4, conforme a EXEC-003 y DEC-WEB-GOV-003. Validar navegación ES/EN, escritorio/móvil, teclado, foco, estado activo y ausencia de regresiones. No implica autorización de publicación ni altera el contrato de publicación íntegra bilingüe del libro; Parte I en candidata privada.
+- Learn Experience deberá incorporar esta decisión. La propuesta de Copy, composición e imagen Hero permanece pendiente de aprobación específica.

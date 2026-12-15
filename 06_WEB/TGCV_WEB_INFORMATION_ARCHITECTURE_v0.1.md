@@ -1544,3 +1544,14 @@ Home: Hero #F7F7F4; El potencial de los sistemas #EEF4F3; Cuatro conceptos #FFFF
 **Invariancia editorial y funcional:** conservar literalmente textos, títulos, traducciones, imágenes aprobadas, orden de secciones, CTA y destinos, funcionalidades y arquitectura. Mantener texto y espacio previsto para Playground, sin anticipar integración experimental. El HTML es referencia visual, no sustituto de Astro ni de los recursos corporativos originales.
 
 **Estado:** decisión estratégica aprobada y vigente desde 2026-12-14. Referencia de Explora: candidato `deacad3f44da93c361fee6663e0d7db1f929940e`. Custodia íntegra del HTML en TGCV-Evidence, manifiesto SHA-256, recuperación remota, implementación integrada Home ES/EN, capturas, pruebas proporcionadas e invariancia y seguimiento corresponden al mandato Codex ya autorizado. No se declaran realizados por este registro. Sin nuevo WP, reapertura PT1.1, integración protegida, publicación, despliegue ni inicio PT1.3. Aplicar GOV-003 y preservar reservas QA vigentes.
+
+## DEC-WEB-NAV-002 · Unificación de la navegación principal · 2026-12-15
+
+**Estado: aprobada por Dirección.** Esta decisión prevalece sobre las disposiciones anteriores incompatibles relativas al menú desplegable de Aprende/Learn.
+
+- Navegación principal plana, cinco destinos equivalentes: Explora / Investiga / Aprende / Experimenta / Conecta; EN: Explore / Investigate / Learn / Experiment / Connect.
+- Aprende/Learn es una única página de entrada Astro, sin submenú ni desplegable en Header, escritorio o móvil, ES/EN. Mantiene Fundamentos, Cursos y guías y Lecturas como secciones de contenido, no como opciones del menú principal.
+- Los contenidos de detalle se organizan en Starlight integrado en el mismo proyecto Astro: cuatro fundamentos, libro y futuras guías, artículos y publicaciones. Conservar navegación contextual, jerarquía, equivalencia bilingüe y URLs estables; activar únicamente destinos reales autorizados.
+- Conservar identidad, Footer, accesibilidad, selector de idioma y comportamiento responsive. Revisar enlaces de Home y demás páginas afectados; no eliminar destinos de detalle por retirar el desplegable.
+- Implementación del Header común y página Aprende durante PT1.4, conforme a EXEC-003 y DEC-WEB-GOV-003. Validar navegación ES/EN, escritorio/móvil, teclado, foco, estado activo y ausencia de regresiones. No implica autorización de publicación ni altera el contrato de publicación íntegra bilingüe del libro; Parte I en candidata privada.
+- Learn Experience deberá incorporar esta decisión. La propuesta de Copy, composición e imagen Hero permanece pendiente de aprobación específica.
