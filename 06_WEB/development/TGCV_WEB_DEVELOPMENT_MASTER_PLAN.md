@@ -326,3 +326,7 @@ Hito de aceptación PT1.1/WEB-01 alcanzado para el candidato exacto; integració
 ## DEC-WEB-EXEC-ALT-001 · Aprobada por Dirección · 2026-12-15
 
 Se adopta EXEC-003 v0.1 como escenario operativo prioritario para el 15–21 de diciembre, conservando EXEC-001 v0.2 como referencia, los 46 WP y sus criterios de aceptación. ChatGPT y GitHub lideran los primeros cuatro días; Codex Cloud se reserva prioritariamente para el demostrador los últimos tres, condicionado a cuota disponible. Presupuesto adicional vigente: cero créditos cada 30 días; cualquier excepción requiere autorización expresa previa. Fechas objetivo, no compromiso de cierre. Parte I completa ES/EN incluida; nuevos contenidos de partes II y III excluidos. Primera actuación: PT1.4 Aprende, acreditación de implementación integral Astro directa. No se autoriza implícitamente integración, publicación ni gasto. Los estados reales de TRACK permanecen intactos.
+
+## DEC-WEB-F3-CONC-001 · 2026-12-15
+
+Dirección adopta [DEC-WEB-F3-CONC-001](work-packages/EXEC-002/DEC-WEB-F3-CONC-001.md): PT3.4 sigue abierto con todos los STOP y reservas; la preparación de PT3.5 puede avanzar sobre corte documental admisible sin esperar su cierre total. Catálogo y contraste ST/EV–Starlight, piloto ES/EN, producción selectiva, integración PT3.6 coordinada con PT2.2/PT2.3 y revisión PT3.7. Ejecución, integración y publicación requieren autorización separada. Sin cambios de WBS, estados reales, permisos ni criterios de aceptación.

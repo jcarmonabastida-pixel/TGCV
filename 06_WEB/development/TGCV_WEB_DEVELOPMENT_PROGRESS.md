@@ -467,3 +467,7 @@ Las autoridades científicas y emisoras siguen sin acreditar. Se mantienen los s
 ### PT1.3-QA-FINAL-001 · Verificación administrativa de TRACK
 
 Un clon independiente de [7e83351d](https://github.com/jcarmonabastida-pixel/TGCV/commit/7e83351d853da95ecd55359a50d151df1b4c9d83) confirmó los cuatro SHA-256 de TRACK, 46 WP y 127 registros. El histórico previo permanece íntegro. El túnel de este entorno bloqueó GitHub Pages (HTTP 403). Queda pendiente comprobar en el visor la revisión 7e83351d, el histórico, la fila de PT1.3 y la descarga de Excel (SHA-256 esperado 00c4706801c3ccc65408ad1b88cfaf483ba8efd202064a91a4995363dd94dd5e). Sin transición adicional ni ejecución de QA.
+
+## DEC-WEB-F3-CONC-001 · 2026-12-15
+
+Dirección adopta [DEC-WEB-F3-CONC-001](work-packages/EXEC-002/DEC-WEB-F3-CONC-001.md): PT3.4 sigue abierto con todos los STOP y reservas; la preparación de PT3.5 puede avanzar sobre corte documental admisible sin esperar su cierre total. Catálogo y contraste ST/EV–Starlight, piloto ES/EN, producción selectiva, integración PT3.6 coordinada con PT2.2/PT2.3 y revisión PT3.7. Ejecución, integración y publicación requieren autorización separada. Sin cambios de WBS, estados reales, permisos ni criterios de aceptación.

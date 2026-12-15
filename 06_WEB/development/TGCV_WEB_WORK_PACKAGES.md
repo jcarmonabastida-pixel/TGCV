@@ -207,3 +207,7 @@ Aplicar [DEC-WEB-TRACK-007](work-packages/TRACK-002/DEC-WEB-TRACK-007.md) con el
 
 ### PT1.2 · DEC-WEB-PT1.2-001
 Autorizado N3; aplicar [Experience v2.0](../TGCV_WEB_EXPLORE_EXPERIENCE_v2.0.md) y [Copy v2.0](../TGCV_WEB_EXPLORE_COPY_v2.0.md). Sin nuevo Playground; implementación pendiente. WBS y criterios de aceptación sin cambios.
+
+## DEC-WEB-F3-CONC-001 · 2026-12-15
+
+Dirección adopta [DEC-WEB-F3-CONC-001](work-packages/EXEC-002/DEC-WEB-F3-CONC-001.md): PT3.4 sigue abierto con todos los STOP y reservas; la preparación de PT3.5 puede avanzar sobre corte documental admisible sin esperar su cierre total. Catálogo y contraste ST/EV–Starlight, piloto ES/EN, producción selectiva, integración PT3.6 coordinada con PT2.2/PT2.3 y revisión PT3.7. Ejecución, integración y publicación requieren autorización separada. Sin cambios de WBS, estados reales, permisos ni criterios de aceptación.
