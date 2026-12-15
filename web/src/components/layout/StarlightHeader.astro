@@ -1,16 +1,33 @@
 ---
 import DefaultHeader from '@astrojs/starlight/components/Header.astro';
+import ThemeSelect from './ThemeSelect.astro';
 import Header from './Header.astro';
 const lang = Astro.locals.starlightRoute.lang.startsWith('es') ? 'es' : 'en';
 const slug = Astro.url.pathname.replace(/^\/en\//, '/').replace(/\/?$/, '/');
 const routes = { es: slug, en: '/en' + slug };
 ---
 <div class="tgcv-global"><Header {lang} {routes} themed /></div>
-<div class="tgcv-tools"><DefaultHeader /></div>
+<div class="tgcv-tools"><div class="tgcv-mobile-theme"><ThemeSelect {lang} /></div><DefaultHeader /></div>
 <style is:global>
 .tgcv-tools .site-title, .tgcv-tools .header__identity, .tgcv-tools starlight-lang-select { display:none; }
 .tgcv-global { width:100%; }
 .tgcv-tools { width:100%; }
 :root[data-theme] { --sl-nav-height: 10rem; }
-@media(max-width:64rem) { :root[data-theme] { --sl-nav-height: 12rem; } }
+ .tgcv-mobile-theme { display:none; }
+@media(max-width:64rem) {
+  :root[data-theme] { --sl-nav-height: 7rem; }
+  .tgcv-global .site-header { padding-block: .25rem; }
+  .tgcv-global .header__inner { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.25rem; }
+  .tgcv-global .header__identity { grid-column:1; grid-row:1; min-width:0; }
+  .tgcv-global .header__toggle { grid-column:2; grid-row:1; width:2.75rem; }
+  .tgcv-global .header__languages { grid-column:1; grid-row:2; margin:0; justify-self:start; }
+  .tgcv-global .header__navigation.is-open { position:absolute; inset-inline:0; top:3rem; z-index:30; padding:1rem; }
+  .tgcv-tools { position:absolute; inset-inline-start:5rem; inset-inline-end:3.5rem; top:3.5rem; display:flex; align-items:center; justify-content:flex-end; gap:.5rem; }
+  .tgcv-tools > .header { flex:0 1 auto; padding:0; gap:.5rem; }
+  .tgcv-mobile-theme { display:block; }
+  .tgcv-mobile-theme select { max-width:6.5rem; font-size:.75rem; }
+  .tgcv-tools starlight-theme-select { display:none; }
+  starlight-menu-button { top:3.5rem; }
+}
+
 </style>
