@@ -211,3 +211,7 @@ Autorizado N3; aplicar [Experience v2.0](../TGCV_WEB_EXPLORE_EXPERIENCE_v2.0.md)
 ## DEC-WEB-F3-CONC-001 · 2026-12-15
 
 Dirección adopta [DEC-WEB-F3-CONC-001](work-packages/EXEC-002/DEC-WEB-F3-CONC-001.md): PT3.4 sigue abierto con todos los STOP y reservas; la preparación de PT3.5 puede avanzar sobre corte documental admisible sin esperar su cierre total. Catálogo y contraste ST/EV–Starlight, piloto ES/EN, producción selectiva, integración PT3.6 coordinada con PT2.2/PT2.3 y revisión PT3.7. Ejecución, integración y publicación requieren autorización separada. Sin cambios de WBS, estados reales, permisos ni criterios de aceptación.
+
+## DEC-WEB-PT3.5-PREP-001 · 2026-12-15
+
+Dirección aprueba [preparación documental PT3.5](work-packages/EXEC-002/DEC-WEB-PT3.5-PREP-001.md), dos tipos de ficha, CAT-01/02, REL-01, ST/EV v0.2 y [ficha de trabajo](work-packages/EXEC-002/PT3.5.md). NEXT2 piloto previsto. Producción e integración no autorizadas; PT3.4 y sus restricciones intactas. TRACK-007 pendiente de regeneración canónica.
