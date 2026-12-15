@@ -24,7 +24,9 @@ for (const lang of ['es','en']) {
         await page.screenshot({path:info.outputPath(`${lang}-${theme}-${width}.png`),fullPage:true});
       }
       const other = lang==='es'?'/en'+route:route.replace(/^\/en/,'');
-      await page.locator('.tgcv-starlight-header').locator(`a[href="${other}"]`).click();
+      await test.step('Language switch at 360px without pointer interception', async () => {
+        await page.locator('.tgcv-starlight-header').locator(`a[href="${other}"]`).click({timeout:5000});
+      });
       await expect(page).toHaveURL(new RegExp(other+'$'));
       await expect(page.locator('html')).toHaveAttribute('data-theme',theme==='auto'?'dark':theme);
     });
