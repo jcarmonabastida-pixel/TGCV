@@ -65,3 +65,11 @@
 :root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-03.en.svg'] { content:url('/images/foundations/CV-03.en.dark.svg'); }
 :root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/INT-01.es.svg'] { content:url('/images/foundations/INT-01.es.dark.svg'); }
 :root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/INT-01.en.svg'] { content:url('/images/foundations/INT-01.en.dark.svg'); }
+
+/* PT2.2-COR-002: dark footer and concept symbols. */
+:root[data-theme='dark'] .footer { --color-surface:var(--sl-color-bg-nav); --color-text:#e6e9ec; --color-text-secondary:#c4cbd1; --tgcv-brand-foreground:#e6e9ec; --color-tg:#83c9d0; color:var(--color-text); }
+:root[data-theme='dark'] .sl-markdown-content img[src^='/icons/'] { background:transparent; }
+:root[data-theme='dark'] .sl-markdown-content img[src='/icons/systems-thinking.svg'] { content:url('/icons/systems-thinking.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/icons/systems-engineering.svg'] { content:url('/icons/systems-engineering.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/icons/transformational-intelligence.svg'] { content:url('/icons/transformational-intelligence.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/icons/value-construction.svg'] { content:url('/icons/value-construction.dark.svg'); }
