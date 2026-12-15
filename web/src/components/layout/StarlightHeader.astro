@@ -101,4 +101,20 @@ const routes = { es: slug, en: '/en' + slug };
   .tgcv-starlight-header .tgcv-global .header__descriptor > span { white-space:nowrap; }
 }
 
+/* COR-008-A: override native search label centering and reserve full corporate row. */
+@media(min-width:50rem) {
+  .tgcv-document-tools .tgcv-search-frame button[data-open-modal] > span {
+    flex:0 0 auto; margin:0 auto 0 0; text-align:start;
+  }
+}
+@media(max-width:49.999rem) {
+  .tgcv-starlight-header .tgcv-global {
+    background:var(--color-background);
+    box-shadow:calc(var(--sl-menu-button-size) + .5rem) 0 0 var(--color-background);
+  }
+  :root[data-theme='dark'] .tgcv-starlight-header .tgcv-global {
+    background:var(--sl-color-bg-nav);
+    box-shadow:calc(var(--sl-menu-button-size) + .5rem) 0 0 var(--sl-color-bg-nav);
+  }
+}
 </style>
