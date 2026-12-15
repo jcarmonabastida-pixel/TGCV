@@ -1,5 +1,10 @@
 name: PT4-DESIGN-CLOSE-QA-001
 on:
+  push:
+    branches:
+      - strategy/tgcv-web-master
+    paths:
+      - '06_WEB/development/work-packages/EXEC-003/PT4.8/**'
   workflow_dispatch:
     inputs:
       candidate_sha:
@@ -15,20 +20,20 @@ jobs:
     steps:
       - name: Validate target
         env:
-          SHA: ${{ inputs.candidate_sha }}
+          SHA: ${{ inputs.candidate_sha || github.sha }}
         run: |
           [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
           test "$GITHUB_REF" = refs/heads/strategy/tgcv-web-master
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.candidate_sha }}
+          ref: ${{ inputs.candidate_sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Install rendering tools
         run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
       - name: Validate documentary candidate
         env:
-          SHA: ${{ inputs.candidate_sha }}
+          SHA: ${{ inputs.candidate_sha || github.sha }}
         run: |
           test "$(git rev-parse HEAD)" = "$SHA"
           git merge-base --is-ancestor "$SHA" origin/strategy/tgcv-web-master
@@ -47,7 +52,7 @@ jobs:
           assert all(r['criterio'].strip() and r['redaccion_original'].strip() for r in rows)
           import subprocess
           out=pathlib.Path('qa-evidence'); out.mkdir(exist_ok=True)
-          svgs=list((p/'autonomos').glob('*.svg'))+list((p/'diagramas').glob('*.svg'))
+          svgs=list((p/'autonomos').glob('*.svg'))+list((p/'diagramas').glob('*.svg'))+list((p/'identidad').glob('*.svg'))
           assert svgs, 'No SVG files'
           for f in svgs:
               ET.parse(f)
