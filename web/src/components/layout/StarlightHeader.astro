@@ -79,4 +79,12 @@ const routes = { es: slug, en: '/en' + slug };
   }
   .tgcv-starlight-header .tgcv-global .header__separator { display:none; }
 }
+@media(max-width:49.999rem) {
+  .tgcv-starlight-header .header__languages a {
+    display:inline-flex; align-items:center; justify-content:center;
+    box-sizing:border-box; min-width:32px; min-height:28px; flex:none;
+  }
+  .tgcv-starlight-header .header__languages { gap:8px; }
+  .tgcv-starlight-header .header__toggle { min-width:32px; min-height:32px; }
+}
 </style>
