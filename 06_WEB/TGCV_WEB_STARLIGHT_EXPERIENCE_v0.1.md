@@ -39,3 +39,17 @@ PT2.1 implementará identidad y navegación sobre Starlight existente, con tres 
 ## DEC-WEB-PT2.1-DESIGN-002 · AJ-16 y AJ-17 (2026-12-15)
 
 Dirección confirma la corrección visual de ambos ajustes en el candidato [810661c8](https://github.com/jcarmonabastida-pixel/TGCV/commit/810661c81e2bec9ebaf3a59b50e12e75a589653b). AJ-16: una sola identidad corporativa en la cabecera global; la franja de herramientas Starlight conserva búsqueda y selector de tema sin repetir monograma ni descriptor. AJ-17: modo claro con monograma bicolor y texto oscuro; modo oscuro con monograma negativo original, fondo oscuro, descriptor, separador, navegación y controles con contraste adecuado. Modo automático sigue preferencia del sistema. Aplicar ES/EN y cinco viewports, comprobar foco y ausencia de regresiones en Astro. Confirmación visual de Dirección no equivale a matriz QA completa ni cierre PT2.1.
+
+
+## DEC-WEB-PT2.1-NAV-001 · Arquitectura documental y contrato de rutas (2026-12-15)
+
+Aprobado por Dirección. Starlight mantiene una biblioteca integrada en Astro, con seis corpus y segmentos técnicos comunes ES/EN. Prefijos ES: `/library/foundations/`, `/library/research/`, `/library/book/`, `/library/readings/`, `/library/guides/`, `/library/legal/`. EN añade `/en` al prefijo ES. Identificadores estables por documento, correspondencia bilingüe explícita, referencias cruzadas del mismo idioma y activación solo de destinos reales autorizados. No confundir rutas provisionales /library/preview/ con rutas definitivas.
+
+- Fundamentos: pensamiento sistémico, ingeniería de sistemas, inteligencia transformacional, construcción de valor.
+- Investigación: visión y posicionamiento, concepto y Core, evidencias y preguntas abiertas, impacto y transferencia, mapa de oportunidades, guía de investigación. Las fichas de evidencia pertenecen a este corpus, sin duplicación científica.
+- Libro Valor Transformacional / Transformational Value: Parte I (capítulos 1–6, síntesis y reflexión), Partes II y III, anexos, glosario y referencias según fuente editorial aprobada. Integración privada progresiva, publicación pública íntegra bilingüe únicamente.
+- Lecturas: artículos y publicaciones autorizados.
+- Guías: contribución y demostrador, según sus paquetes.
+- Información legal: condiciones, privacidad y licencias autorizadas.
+
+Conexiones: Explora → Fundamentos; Investiga → Investigación y evidencias; Aprende → Fundamentos, Libro y Lecturas; Experimenta → Guías de experiencias; Conecta → Guía de contribución; Footer → Legal y licencias. Una fuente editorial por documento, menú ampliable, búsqueda del corpus autorizado. Validar correspondencia de rutas, enlaces, navegación, búsqueda y ausencia de destinos inexistentes en ambos idiomas. La aprobación no acredita implementación, QA, cierre PT2.1 ni publicación. Siguiente corpus PT2.2 conforme EXEC-003.
