@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="514" viewBox="0 0 960 514" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Isolated components and organised system</title>
+<desc id="desc">The same inventory appears first without connections and then as a network. Water flows from the reservoir to users through the pump and pipes. The sensor measures the network and the controller sends commands to the pump.</desc>
+<defs>
+<marker id="water" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#176B78"/></marker>
+<marker id="info" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#242B31"/></marker>
+<marker id="power" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#9C542F"/></marker>
+<marker id="dependency" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#52616B"/></marker>
+</defs>
+<rect width="960" height="514" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="480" y="44" text-anchor="middle" font-size="28" font-weight="600" fill="#242B31">Isolated components and organised system</text>
+<text x="45" y="76" text-anchor="start" font-size="20" font-weight="600" fill="#176B78">Inventory</text>
+<text x="45" y="224" text-anchor="start" font-size="20" font-weight="600" fill="#176B78">Network configuration</text>
+<rect x="45" y="99" width="130" height="54" rx="9" fill="white" stroke="#52616B" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="110.0" y="131.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Reservoir</text>
+<rect x="192" y="99" width="130" height="54" rx="9" fill="white" stroke="#52616B" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="257.0" y="131.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Pump</text>
+<rect x="339" y="99" width="130" height="54" rx="9" fill="white" stroke="#52616B" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="404.0" y="131.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Pipes</text>
+<rect x="486" y="99" width="130" height="54" rx="9" fill="white" stroke="#52616B" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="551.0" y="131.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Users</text>
+<rect x="633" y="99" width="130" height="54" rx="9" fill="white" stroke="#52616B" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="698.0" y="131.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Sensor</text>
+<rect x="780" y="99" width="130" height="54" rx="9" fill="white" stroke="#52616B" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="845.0" y="131.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Controller</text>
+<rect x="45" y="266" width="180" height="52" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="135.0" y="297.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Reservoir</text>
+<rect x="275" y="266" width="180" height="52" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="365.0" y="297.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Pump</text>
+<path d="M225 292 H275" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#water)"/>
+<rect x="505" y="266" width="180" height="52" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="595.0" y="297.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Pipes</text>
+<path d="M455 292 H505" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#water)"/>
+<rect x="735" y="266" width="180" height="52" rx="9" fill="#EDF6F7" stroke="#176B78" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="825.0" y="297.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Users</text>
+<path d="M685 292 H735" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#water)"/>
+<rect x="505" y="376" width="180" height="50" rx="9" fill="#FAF1EA" stroke="#9C542F" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="595.0" y="406.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Sensor</text>
+<rect x="275" y="376" width="180" height="50" rx="9" fill="#FAF1EA" stroke="#9C542F" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="365.0" y="406.61" text-anchor="middle" font-size="17" font-weight="500" fill="#242B31">Controller</text>
+<path d="M595 318 V376" fill="none" stroke="#242B31" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#info)"/>
+<path d="M505 401 H455" fill="none" stroke="#242B31" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#info)"/>
+<path d="M365 376 V318" fill="none" stroke="#242B31" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#info)"/>
+<path d="M56.0 466 h38" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#water)"/>
+<text x="105.0" y="471" text-anchor="start" font-size="15" font-weight="500" fill="#242B31">Water flow</text>
+<path d="M486.0 466 h38" fill="none" stroke="#242B31" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#info)"/>
+<text x="535.0" y="471" text-anchor="start" font-size="15" font-weight="500" fill="#242B31">Readings and commands</text>
+<text x="480" y="490" text-anchor="middle" font-size="15" font-weight="500" fill="#52616B">Six components are shown to compare inventory and organisation.</text>
+</g>
+</svg>
