@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { investigateRoutes, exploreRoutes, homeRoutes } from '../../src/lib/site-navigation';
+import { investigateRoutes, exploreRoutes, homeRoutes, learnRoutes } from '../../src/lib/site-navigation';
 import { research } from '../../src/lib/investigate-content';
 for (const lang of ['es', 'en'] as const) {
   test('PT1.3 ' + lang, async ({ page }) => {
@@ -15,7 +15,8 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('main img')).toHaveJSProperty('naturalWidth', 1774);
     await expect(page.locator('figure').first()).toContainText('T4');
     await expect(page.locator('figure li')).toHaveCount(4);
-    await expect(page.locator('main a')).toHaveCount(0);
+    await expect(page.locator('main a')).toHaveCount(1);
+    await expect(page.locator('main a')).toHaveAttribute('href', learnRoutes[lang]);
     await expect(page.locator('main .invitation')).toHaveCount(5);
     for (const invitation of await page.locator('main .invitation').all()) {
       await expect(invitation).toHaveCSS('color', 'rgb(23, 107, 120)');
