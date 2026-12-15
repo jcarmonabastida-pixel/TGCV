@@ -1024,4 +1024,9 @@ const anchor = es ? 'perspectiva' : 'perspective';
   :global([data-theme='dark']) .explore svg :is(g,text,path,circle)[fill='#9c542f'] { fill:var(--color-cv); }
   :global([data-theme='dark']) .explore svg [fill='#f3f8f8'] { fill:var(--color-mist); }
   @container (max-width:32rem) { :global([data-theme='dark']) .network strong { background:var(--color-mist); } }
+  /* Dark cards: keep both semantic families distinct from their surrounding surface. */
+  :global([data-theme='dark']) .levels > div { background:#20363b; box-shadow:inset 0 0 0 1px #638f95; }
+  :global([data-theme='dark']) .levels > div:nth-child(n + 3) { background:#49362b; box-shadow:inset 0 0 0 1px #a77a60; }
+  :global([data-theme='dark']) .levels > div:nth-child(n + 3) .ico { color:var(--color-cv); }
+  :global([data-theme='dark']) .levels > div:nth-child(n + 3) svg { stroke:var(--color-cv); }
 </style>
