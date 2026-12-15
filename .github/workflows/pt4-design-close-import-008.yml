@@ -1,0 +1,141 @@
+name: PT4-DESIGN-CLOSE-IMPORT-008
+on:
+  push:
+    branches:
+      - strategy/tgcv-web-master
+    paths:
+      - '06_WEB/development/work-packages/EXEC-003/PT4.8/inbox/PUBLISH-V08.md'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and stage archive
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, hashlib, json, stat, csv
+          root=pathlib.Path('06_WEB/development/work-packages/EXEC-003/PT4.8')
+          archive=root/'inbox/PT4-DESIGN-CLOSE-001-v08.zip'
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()=='9d47b97b7e8eeb1651cbbd65cac6a4c20ca511cd492f9fa9c4850f9b61e05783'
+          out=pathlib.Path('verified-candidate')
+          out.mkdir()
+          with zipfile.ZipFile(archive) as z:
+              entries=z.infolist()
+              assert len(entries)<=256
+              assert sum(i.file_size for i in entries)<=256*1024*1024
+              names=set()
+              for i in entries:
+                  p=pathlib.PurePosixPath(i.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in i.filename
+                  assert i.filename not in names
+                  names.add(i.filename)
+                  assert stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG,stat.S_IFDIR)
+              m=json.loads(z.read('manifest.json'))
+              assert len(m)==71
+              assert {i.filename for i in entries if not i.is_dir()}==set(m)|{'manifest.json'}
+              for name, info in m.items():
+                  b=z.read(name)
+                  assert len(b)==info['bytes'] and hashlib.sha256(b).hexdigest()==info['sha256'],name
+                  f=out/name
+                  f.parent.mkdir(parents=True,exist_ok=True)
+                  f.write_bytes(b)
+              (out/'manifest.json').write_bytes(z.read('manifest.json'))
+          with (out/'matriz-consolidada.csv').open(encoding='utf-8-sig',newline='') as f:
+              rows=list(csv.DictReader(f))
+          assert len(rows)==len({r['id'] for r in rows})==113
+          print('Archive SHA256:',hashlib.sha256(archive.read_bytes()).hexdigest())
+          print('PASS: 71 files and 113 unique requirements; no publication performed')
+          PY
+      - name: Render and validate all SVG
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          python3 - <<'PY'
+          import pathlib, subprocess, xml.etree.ElementTree as ET, json
+          p=pathlib.Path('verified-candidate')
+          out=pathlib.Path('qa-evidence')
+          out.mkdir()
+          svgs=sorted(p.rglob('*.svg'))
+          assert len(svgs)==46, len(svgs)
+          for f in svgs:
+              ET.parse(f)
+              target=out/('--'.join(f.relative_to(p).parts)+'.png')
+              subprocess.run(['rsvg-convert','--width','1600','--output',str(target),str(f)],check=True)
+          (out/'report.json').write_text(json.dumps({'rendered':len(svgs),'semantic_acceptance':'NOT_ASSESSED','visual_acceptance':'NOT_ASSESSED'},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PT4-DESIGN-CLOSE-rendered-evidence
+          path: qa-evidence/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PT4-DESIGN-CLOSE-verified-candidate
+          path: verified-candidate/
+          if-no-files-found: error
+  persist:
+    needs: inspect
+    if: github.ref == 'refs/heads/strategy/tgcv-web-master'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: strategy/tgcv-web-master
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: PT4-DESIGN-CLOSE-verified-candidate
+          path: verified-candidate
+      - name: Persist verified candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import pathlib, hashlib, json, shutil
+          p=pathlib.Path('verified-candidate')
+          dst=pathlib.Path('06_WEB/development/work-packages/EXEC-003/PT4.8')
+          m=json.loads((p/'manifest.json').read_text())
+          assert len(m)==71
+          for name, info in m.items():
+              f=p/name
+              assert f.resolve().is_relative_to(p.resolve())
+              b=f.read_bytes()
+              assert len(b)==info['bytes'] and hashlib.sha256(b).hexdigest()==info['sha256']
+          old=json.loads((dst/'manifest.json').read_text())
+          assert set(old)==set(m)
+          for name,info in old.items():
+              target=dst/name
+              assert target.resolve().is_relative_to(dst.resolve())
+              b=target.read_bytes()
+              assert len(b)==info['bytes'] and hashlib.sha256(b).hexdigest()==info['sha256'],name
+          allowed={'autonomos/arquitectura.dot','autonomos/arquitectura.png','autonomos/arquitectura.svg','autonomos/recorrido.dot','autonomos/recorrido.png','autonomos/recorrido.svg','identidad/PROCEDENCIA.md','CONSOLIDACION.md','README.md','RECONCILIACION.md','MANDATO-IMPLEMENTACION.md','TGCV_WEB_DEMONSTRATOR_EXPERIENCE.md'}
+          assert {n for n in m if m[n]!=old[n]}<=allowed, {n for n in m if m[n]!=old[n]}
+          for name in list(m)+['manifest.json']:
+              target=dst/name
+              target.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p/name,target)
+          PY
+          git add -- 06_WEB/development/work-packages/EXEC-003/PT4.8
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet || git commit -m 'PT4-DESIGN-CLOSE-001: persist verified v0.8 candidate'
+          git push origin HEAD:refs/heads/strategy/tgcv-web-master
+          SHA=$(git rev-parse HEAD)
+          git fetch origin strategy/tgcv-web-master
+          test "$(git rev-parse FETCH_HEAD)" = "$SHA"
+          python3 - <<'PY'
+          import pathlib, json, hashlib, subprocess
+          p='06_WEB/development/work-packages/EXEC-003/PT4.8/'
+          m=json.loads(subprocess.check_output(['git','show','FETCH_HEAD:'+p+'manifest.json']))
+          for name,info in m.items():
+              b=subprocess.check_output(['git','show','FETCH_HEAD:'+p+name])
+              assert len(b)==info['bytes'] and hashlib.sha256(b).hexdigest()==info['sha256']
+          print('PASS: remote candidate verified; semantic and visual acceptance pending')
+          PY
