@@ -24,7 +24,9 @@ async function expectHomeDestination(page: Page, link: Locator) {
       ? '/investiga/'
       : ['Explorar el programa', 'Descubrir la propuesta'].includes((await link.innerText()).trim())
         ? '/explora/'
-        : '/';
+        : ['Conoce los fundamentos en Aprende.', 'Explorar los contenidos'].includes((await link.innerText()).trim())
+          ? '/aprende/'
+          : '/';
   await expect(link).toHaveAttribute('href', path);
 
   const response = await page.request.get(path);
