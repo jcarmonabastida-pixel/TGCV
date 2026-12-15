@@ -231,7 +231,7 @@ for (const route of ['/', '/en/']) {
             await expect(navigation).toBeVisible();
             await expectNoOverflow(page);
 
-            await summary.click();
+            await expect(learn).toBeVisible();
             await expect(learn).toHaveAttribute('href', route === '/' ? '/aprende/' : '/en/learn/');
             await expectNoOverflow(page);
 
