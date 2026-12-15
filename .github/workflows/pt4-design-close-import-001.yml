@@ -6,10 +6,12 @@ on:
     paths:
       - '06_WEB/development/work-packages/EXEC-003/PT4.8/inbox/PT4-DESIGN-CLOSE-001-v06.zip'
       - '06_WEB/development/work-packages/EXEC-003/PT4.8/inbox/PUBLISH.md'
+      - '06_WEB/development/work-packages/EXEC-003/PT4.8/inbox/SEMANTIC.md'
 permissions:
   contents: read
 jobs:
   inspect:
+    if: github.event.head_commit.message != 'PT4-DESIGN-CLOSE: apply semantic corrections'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -134,3 +136,51 @@ jobs:
               assert len(b)==info['bytes'] and hashlib.sha256(b).hexdigest()==info['sha256']
           print('PASS: remote candidate verified; semantic and visual acceptance pending')
           PY
+  semantic:
+    if: github.event.head_commit.message == 'PT4-DESIGN-CLOSE: apply semantic corrections'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply documentary corrections
+        run: |
+          python3 - <<'PY'
+          import pathlib,csv,json,hashlib,io
+          p=pathlib.Path('06_WEB/development/work-packages/EXEC-003/PT4.8/')
+          m=json.loads((p/'manifest.json').read_text())
+          changes=json.loads("{\"EX04\":\"Comparar escenarios; mostrar por separado cambios de transformaciones accesibles y estados alcanzables con etiquetas\",\"EX05\":\"Inspeccionar resultados satisfactorios, bloqueados y truncados; explicar resultados, restricciones, causas, límites e incertidumbre\",\"EX09\":\"Mostrar posibilidades, decisiones y valor como categorías distintas; registrar decisión sin generar valoración automática\",\"REC08\":\"Crear variante y comparar ambos escenarios; verificar referencia intacta\",\"REC12\":\"Registrar selección y diseño por separado; exigir autorización explícita independiente antes de ejecutar\",\"INS09\":\"Identificar intervenciones y sus efectos sobre condiciones efectivas y procedencia\",\"INS12\":\"Provocar bloqueo y resultado incompleto por separado; mostrar causa, límites y estado de cada uno\",\"INS13\":\"Mostrar preferencias y entradas explícitas; repetir ranking con las mismas y comprobar equivalencia\",\"CAS11\":\"Comprobar con datos ficticios y no ficticios que no se afirma causalidad sin fundamento\",\"ACC-D04\":\"Editar y consultar el mismo modelo desde grafo y editor estructurado; comprobar equivalencia funcional bidireccional\",\"ACC-D08\":\"Verificar anuncio accesible de resultados y diagnósticos dinámicos con lector de pantalla\",\"VIS01\":\"Comparar identidad corporativa y estilos con activos y tokens canónicos exactos\"}")
+          for name,info in m.items():
+              b=(p/name).read_bytes()
+              assert len(b)==info['bytes'] and hashlib.sha256(b).hexdigest()==info['sha256'],name
+          for name in ['trazabilidad-individual-canonica.csv','matriz-consolidada.csv','aceptacion-individual.csv']:
+              f=p/name
+              raw=f.read_bytes()
+              reader=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
+              rows=list(reader)
+              assert len(rows)==113 and len({r['id'] for r in rows})==113
+              assert 'criterio' in reader.fieldnames
+              for r in rows:
+                  if r['id'] in changes: r['criterio']=changes[r['id']]
+              with f.open('w',encoding='utf-8-sig' if raw.startswith(b'\xef\xbb\xbf') else 'utf-8',newline='') as out:
+                  writer=csv.DictWriter(out,fieldnames=reader.fieldnames)
+                  writer.writeheader()
+                  writer.writerows(rows)
+          f=p/'CONSOLIDACION.md'
+          with f.open('a') as out:
+              out.write('\n## Correctivo semántico v0.7\nDoce criterios precisados sin cambiar requisitos originales. Recepción, renderizado y persistencia v0.6 acreditados por run 49638587421. Revisión visual y conformidad semántica integral pendientes. Pruebas funcionales no ejecutadas.\n')
+          for name in m:
+              b=(p/name).read_bytes()
+              m[name]={'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+          (p/'manifest.json').write_text(json.dumps(m,indent=2,ensure_ascii=False)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- 06_WEB/development/work-packages/EXEC-003/PT4.8/
+          git commit -m 'PT4-DESIGN-CLOSE: persist semantic criteria v0.7'
+          git push origin HEAD:refs/heads/strategy/tgcv-web-master
+          SHA=$(git rev-parse HEAD)
+          git fetch origin strategy/tgcv-web-master
+          test "$(git rev-parse FETCH_HEAD)" = "$SHA"
