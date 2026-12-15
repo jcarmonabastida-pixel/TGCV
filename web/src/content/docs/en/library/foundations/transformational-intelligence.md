@@ -160,10 +160,10 @@ The relationship between these two lines of work is itself a subject of research
 
 Systems Thinking helps us understand the system in context; Systems Engineering provides methods to design, integrate and assess interventions; Transformational Intelligence explores a candidate capability for reasoning about accessible transformations and how they evolve; Value Construction guides the contextual assessment of opportunities, decisions and outcomes. Together they offer complementary perspectives for orienting system transformations, not a prescribed sequence or a guarantee of value. TGCV investigates their articulation without equating established disciplines with research hypotheses.
 
+![Four complementary perspectives](/images/foundations/INT-01.en.svg)
+
 ## Continue learning
 
 - [Systems Thinking](/en/library/foundations/systems-thinking/)
 - [Systems Engineering](/en/library/foundations/systems-engineering/)
 - [Value Construction](/en/library/foundations/value-construction/)
-
-![Four complementary perspectives](/images/foundations/INT-01.en.svg)

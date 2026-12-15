@@ -75,10 +75,10 @@ Meadows (2008), *Thinking in Systems*; INCOSE (2023), *Systems Engineering Handb
 
 El Pensamiento Sistémico ayuda a comprender el sistema en contexto; la Ingeniería de Sistemas aporta métodos para diseñar, integrar y evaluar intervenciones; la Inteligencia Transformacional explora una capacidad candidata para razonar sobre las transformaciones accesibles y su evolución; la Construcción de Valor orienta la evaluación contextual de oportunidades, decisiones y resultados. Juntas ofrecen perspectivas complementarias para orientar las transformaciones de los sistemas, no una secuencia prescrita ni una garantía de valor. TGCV investiga su articulación sin equiparar disciplinas consolidadas con hipótesis de investigación.
 
+![Cuatro perspectivas complementarias](/images/foundations/INT-01.es.svg)
+
 ## Continúa aprendiendo
 
 - [Ingeniería de Sistemas](/library/foundations/systems-engineering/)
 - [Inteligencia Transformacional](/library/foundations/transformational-intelligence/)
 - [Construcción de Valor](/library/foundations/value-construction/)
-
-![Cuatro perspectivas complementarias](/images/foundations/INT-01.es.svg)

@@ -121,10 +121,10 @@ Estas referencias ofrecen marcos y guías reconocidos para profundizar en la dis
 
 El Pensamiento Sistémico ayuda a comprender el sistema en contexto; la Ingeniería de Sistemas aporta métodos para diseñar, integrar y evaluar intervenciones; la Inteligencia Transformacional explora una capacidad candidata para razonar sobre las transformaciones accesibles y su evolución; la Construcción de Valor orienta la evaluación contextual de oportunidades, decisiones y resultados. Juntas ofrecen perspectivas complementarias para orientar las transformaciones de los sistemas, no una secuencia prescrita ni una garantía de valor. TGCV investiga su articulación sin equiparar disciplinas consolidadas con hipótesis de investigación.
 
+![Cuatro perspectivas complementarias](/images/foundations/INT-01.es.svg)
+
 ## Continúa aprendiendo
 
 - [Pensamiento Sistémico](/library/foundations/systems-thinking/)
 - [Inteligencia Transformacional](/library/foundations/transformational-intelligence/)
 - [Construcción de Valor](/library/foundations/value-construction/)
-
-![Cuatro perspectivas complementarias](/images/foundations/INT-01.es.svg)
