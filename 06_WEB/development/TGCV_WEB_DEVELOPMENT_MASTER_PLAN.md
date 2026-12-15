@@ -322,3 +322,7 @@ PT0 y F0: CERRADOS por Dirección con reservas controladas. [Acta de cierre glob
 ### DEC-WEB-ACC-001 · 2026-12-12
 
 Hito de aceptación PT1.1/WEB-01 alcanzado para el candidato exacto; integración y revalidación de compatibilidad del candidato integrado pendientes de autorización. F1 continúa abierto. Referencia funcional de F1 [d82330cd](https://github.com/jcarmonabastida-pixel/TGCV/commit/d82330cd8b396030c664c5fea8a5e271dba83463) con reservas de QA ordinaria según [DEC-WEB-PT1.1-002](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md). PT1.2 requiere autorización específica. [Acta inicial](work-packages/EXEC-002/DEC-WEB-ACC-001.md). Sin modificación de main, publicación ni nuevos despachos de Actions.
+
+## DEC-WEB-EXEC-ALT-001 · Aprobada por Dirección · 2026-12-15
+
+Se adopta EXEC-003 v0.1 como escenario operativo prioritario para el 15–21 de diciembre, conservando EXEC-001 v0.2 como referencia, los 46 WP y sus criterios de aceptación. ChatGPT y GitHub lideran los primeros cuatro días; Codex Cloud se reserva prioritariamente para el demostrador los últimos tres, condicionado a cuota disponible. Presupuesto adicional vigente: cero créditos cada 30 días; cualquier excepción requiere autorización expresa previa. Fechas objetivo, no compromiso de cierre. Parte I completa ES/EN incluida; nuevos contenidos de partes II y III excluidos. Primera actuación: PT1.4 Aprende, acreditación de implementación integral Astro directa. No se autoriza implícitamente integración, publicación ni gasto. Los estados reales de TRACK permanecen intactos.

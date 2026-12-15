@@ -1,8 +1,8 @@
 # TGCV Web · EXEC-003 · Plan alternativo de ejecución a 7 días
 
 **Versión:** 0.1 · 2026-12-15  
-**Estado:** depósito autorizado por Dirección; escenario propuesto, sin autorización implícita de ejecución, integración, publicación ni gasto adicional.  
-**Decisión propuesta:** DEC-WEB-EXEC-ALT-001.  
+**Estado:** aprobado por Dirección; escenario operativo prioritario, sin autorización implícita de ejecución, integración, publicación ni gasto adicional.  
+**Decisión aprobada:** DEC-WEB-EXEC-ALT-001.  
 **Ventana objetivo:** 15–21 de diciembre de 2026.
 
 ## 1. Modelo de ejecución
@@ -108,10 +108,14 @@ Objetivo acelerado, no duración acreditada. Incertidumbres:
 
 No incluir nuevos exploradores conceptuales del libro en ruta crítica. No rebajar criterios de aceptación para cumplir el plazo.
 
-## 8. Decisión propuesta
+## 8. Decisión aprobada
 
 DEC-WEB-EXEC-ALT-001: adoptar el escenario operativo prioritario de siete días, conservando EXEC-001 v0.2 como referencia, los 46 WP y criterios vigentes. Tras aprobación operativa, actualizar planificación de seguimiento sin alterar estados reales.
 
 Primer trabajo: PT1.4 Aprende, para avanzar y acreditar desarrollo integral Astro sin Codex Cloud.
 
 El depósito de este documento ha sido autorizado por Dirección. No implica por sí mismo autorización de cada WP, gasto adicional, integración o publicación. Las fechas, distribución diaria y reserva porcentual son propuestas de planificación.
+
+## DEC-WEB-EXEC-ALT-001 · Aprobada por Dirección · 2026-12-15
+
+Se adopta EXEC-003 v0.1 como escenario operativo prioritario para el 15–21 de diciembre, conservando EXEC-001 v0.2 como referencia, los 46 WP y sus criterios de aceptación. ChatGPT y GitHub lideran los primeros cuatro días; Codex Cloud se reserva prioritariamente para el demostrador los últimos tres, condicionado a cuota disponible. Presupuesto adicional vigente: cero créditos cada 30 días; cualquier excepción requiere autorización expresa previa. Fechas objetivo, no compromiso de cierre. Parte I completa ES/EN incluida; nuevos contenidos de partes II y III excluidos. Primera actuación: PT1.4 Aprende, acreditación de implementación integral Astro directa. No se autoriza implícitamente integración, publicación ni gasto. Los estados reales de TRACK permanecen intactos.
