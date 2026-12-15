@@ -50,6 +50,28 @@ jobs:
           print('Archive SHA256:',hashlib.sha256(archive.read_bytes()).hexdigest())
           print('PASS: 71 files and 113 unique requirements; no publication performed')
           PY
+      - name: Render and validate all SVG
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          python3 - <<'PY'
+          import pathlib, subprocess, xml.etree.ElementTree as ET, json
+          p=pathlib.Path('verified-candidate')
+          out=pathlib.Path('qa-evidence')
+          out.mkdir()
+          svgs=sorted(p.rglob('*.svg'))
+          assert len(svgs)==46, len(svgs)
+          for f in svgs:
+              ET.parse(f)
+              target=out/('--'.join(f.relative_to(p).parts)+'.png')
+              subprocess.run(['rsvg-convert','--width','1600','--output',str(target),str(f)],check=True)
+          (out/'report.json').write_text(json.dumps({'rendered':len(svgs),'semantic_acceptance':'NOT_ASSESSED','visual_acceptance':'NOT_ASSESSED'},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PT4-DESIGN-CLOSE-rendered-evidence
+          path: qa-evidence/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: PT4-DESIGN-CLOSE-verified-candidate
