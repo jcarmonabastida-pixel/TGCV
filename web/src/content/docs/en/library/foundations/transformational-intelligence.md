@@ -3,6 +3,8 @@ title: Transformational Intelligence
 pagefind: false
 ---
 
+![](/icons/transformational-intelligence.svg)
+
 **Editorial review candidate — not approved for publication.**
 
 
