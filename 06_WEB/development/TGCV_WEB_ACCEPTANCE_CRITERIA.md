@@ -188,3 +188,7 @@ Aprobado por Dirección. Extender claro, oscuro y automático a toda la platafor
 Regresiones específicas obligatorias: Playground (texto, controles activos/inactivos, tablas y estados); Explora (cuatro tarjetas diferenciadas TG/CV, iconos y bordes, SVG); Investiga (T1–T4 y S legibles, líneas continuas/discontinuas); Aprende (portada delimitada). Comprobar claro/oscuro/auto, ES/EN, escritorio y móvil 390×844, demás viewports canónicos, contraste y persistencia. No acreditar PASS sin evidencia.
 
 Candidato temático `web/theme-001` en `0903c7ee020c4d89bb9d79cbf65ed7d9465a7747`. Mantener modo claro aprobado. Validación final pendiente; no implica integración ni publicación.
+
+### PT2.2-COR-003 · Coherencia editorial y cromática · 2026-12-15
+
+En Fundamentos ES/EN, título y separador de Construcción de Valor usan --color-cv en claro y oscuro; los otros tres conservan TG. Los encabezados de sección de los cuatro fundamentos no llevan numeración ordinal; preservar orden, contenido y numeración interna cuando tenga significado. Aplicar como criterio de regresión. Candidato `738c3ab94510c5984daed90fdb3cfd173c1c2055` en web/theme-001. Revisar visualmente y repetir comprobaciones afectadas, incluidos anclajes; no implica aceptación formal.

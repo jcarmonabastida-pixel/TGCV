@@ -429,7 +429,7 @@ Imaginemos una clínica ambulatoria de tamaño medio que recibe quejas por demor
 
 Este escenario es ficticio. Sirve para mostrar cómo podría organizarse el razonamiento con VALUE; no describe una intervención real ni una experiencia validada.
 
-## 1. Construir valor empieza por comprender la oportunidad
+## Construir valor empieza por comprender la oportunidad
 
 ¿Qué significa mejorar una situación? ¿Para quién sería una mejora? ¿Qué debería cambiar y qué no podemos poner en riesgo?
 
@@ -457,7 +457,7 @@ Antes de proponer cambios habría que averiguar dónde se acumulan las solicitud
 *Clínica ficticia: criterios contextuales.*
 
 
-## 2. Comprender el sistema antes de intervenir
+## Comprender el sistema antes de intervenir
 
 Una vez delimitada la oportunidad, necesitamos comprender el sistema en el que aparece.
 
@@ -482,7 +482,7 @@ El modelo tampoco pretende describir exhaustivamente toda una organización. Su 
 
 El modelo también hace visibles las incertidumbres: qué funciones existen realmente, quién tiene autoridad, qué datos se registran, qué dependencias condicionan el proceso y dónde podrían producirse bloqueos. No se presupone que la representación inicial sea ya una descripción verificada de una clínica real.
 
-## 3. Explorar posibilidades sin dar por supuesta la respuesta
+## Explorar posibilidades sin dar por supuesta la respuesta
 
 Cuando entendemos mejor la oportunidad y el sistema, podemos explorar alternativas.
 
@@ -514,7 +514,7 @@ La evidencia acompaña todo el recorrido. No consiste únicamente en reunir dato
 
 Cada alternativa responde a una posible explicación distinta y exige comprobar supuestos diferentes. No se asigna una puntuación artificial ni se presenta una opción como ganadora por anticipado.
 
-## 4. Decidir con evidencia y actuar con responsabilidad
+## Decidir con evidencia y actuar con responsabilidad
 
 Explorar opciones no obliga a elegir una ni a ejecutarla.
 
@@ -545,7 +545,7 @@ Lo que muestra es otra cosa: cómo pasar de una sospecha inicial a una oportunid
 *Alternativas y autorización.*
 
 
-## 5. Aprender de los resultados y renovar la capacidad del sistema
+## Aprender de los resultados y renovar la capacidad del sistema
 
 El trabajo no termina al tomar una decisión ni al completar una intervención.
 
@@ -567,7 +567,7 @@ En la clínica ficticia, una evaluación hipotética compararía el acceso, las 
 *Resultados y aprendizaje.*
 
 
-## 6. VALUE: un framework para estructurar el recorrido
+## VALUE: un framework para estructurar el recorrido
 
 **VALUE — Transformational Value Framework** es un framework aplicado que organiza el trabajo de construcción de valor desde la intención inicial hasta la acción y el aprendizaje.
 
@@ -604,7 +604,7 @@ El Value Construction Loop de cinco pasos es un resumen comunicativo, no un segu
 
 *Arquitectura integrada de VALUE; desarrollar capacidad es un objetivo, no un resultado garantizado.*
 
-## 7. Capacidad de Construcción de Valor e Índice de Valor Sistémico
+## Capacidad de Construcción de Valor e Índice de Valor Sistémico
 
 VALUE persigue desarrollar la **Capacidad de Construcción de Valor (CCV)**: la capacidad de un sistema para construir valor de forma repetida y renovar las capacidades que hacen posible ese trabajo.
 
@@ -614,7 +614,7 @@ El **Índice de Valor Sistémico (IVS)** es una línea de medición exploratoria
 
 Por tanto, CCV e IVS no deben utilizarse para puntuar o comparar organizaciones ni para afirmar que VALUE ha producido más valor. Son líneas de desarrollo que requieren definición y evaluación específicas. Ninguna de ellas es necesaria para recorrer o aplicar el framework.
 
-## 8. Value Discovery Sprint: una intervención piloto en diseño
+## Value Discovery Sprint: una intervención piloto en diseño
 
 El **Value Discovery Sprint** es un diseño de intervención acotada que busca aplicar VALUE a una oportunidad concreta que todavía no está suficientemente definida.
 
@@ -626,7 +626,7 @@ El diseño actual contempla cinco jornadas de trabajo distribuidas en una o dos 
 
 Si de un Sprint surgiera la propuesta de realizar una prueba o intervención, su ejecución requeriría una decisión y autorización separadas. El Sprint no incluye por sí mismo la implantación ni la demostración de resultados. Tampoco requiere calcular CCV o IVS.
 
-## 9. VALUE, TGCV y ValueLabOS: tres funciones complementarias
+## VALUE, TGCV y ValueLabOS: tres funciones complementarias
 
 VALUE forma parte de un ecosistema conceptual más amplio, pero no debe confundirse con sus otros elementos.
 
@@ -1074,7 +1074,7 @@ Imagine a fictional medium-sized outpatient clinic receiving complaints about de
 
 This scenario is fictional. It illustrates how VALUE could structure the reasoning; it does not describe a real intervention or a validated experience.
 
-## 1. Constructing value starts with understanding the opportunity
+## Constructing value starts with understanding the opportunity
 
 What would it mean to improve a situation? For whom would it be an improvement? What should change, and what must not be put at risk?
 
@@ -1102,7 +1102,7 @@ Before proposing changes, we would need to find out where requests accumulate, h
 *Fictional clinic: contextual criteria.*
 
 
-## 2. Understand the system before intervening
+## Understand the system before intervening
 
 Once the opportunity has been framed, we need to understand the system in which it arises.
 
@@ -1127,7 +1127,7 @@ Nor is the VSM intended to describe an entire organisation exhaustively. Its sco
 
 The model also makes uncertainties visible: which functions actually exist, who has authority, what data are recorded, which dependencies constrain the process and where blockages might occur. The initial representation is not assumed to be a verified description of a real clinic.
 
-## 3. Explore possibilities without assuming the answer
+## Explore possibilities without assuming the answer
 
 Once we have a better understanding of the opportunity and the system, we can explore alternatives.
 
@@ -1159,7 +1159,7 @@ Evidence accompanies the entire journey. It is not simply a matter of collecting
 
 Each option addresses a different possible explanation and requires different assumptions to be checked. No artificial score is assigned, and no option is presented as the winner in advance.
 
-## 4. Make evidence-informed decisions and act responsibly
+## Make evidence-informed decisions and act responsibly
 
 Exploring options does not require choosing one, let alone implementing it.
 
@@ -1190,7 +1190,7 @@ What it does show is how to move from an initial suspicion to a defined opportun
 *Alternatives and authorisation.*
 
 
-## 5. Learn from outcomes and renew the system's capabilities
+## Learn from outcomes and renew the system's capabilities
 
 The work does not end when a decision is made or an intervention is completed.
 
@@ -1212,7 +1212,7 @@ In the fictional clinic, a hypothetical evaluation would compare access, clinica
 *Outcomes and learning.*
 
 
-## 6. VALUE: a framework for structuring the journey
+## VALUE: a framework for structuring the journey
 
 **VALUE — Transformational Value Framework** is an applied framework that organises value-construction work from initial intent through action and learning.
 
@@ -1249,7 +1249,7 @@ The five-step Value Construction Loop is a communication summary, not a second p
 
 *Integrated architecture of VALUE; capability development is an objective, not a guaranteed outcome.*
 
-## 7. Value Construction Capability and Systemic Value Index
+## Value Construction Capability and Systemic Value Index
 
 VALUE aims to develop **CCV (Capacidad de Construcción de Valor; Value Construction Capability in English)**: a system's ability to construct value repeatedly and renew the capabilities that make this possible.
 
@@ -1259,7 +1259,7 @@ The **IVS (Índice de Valor Sistémico; Systemic Value Index in English)** is an
 
 CCV and IVS should therefore not be used to score or compare organisations, or to claim that VALUE has produced more value. They are development lines that require their own definition and evaluation. Neither is required to understand or apply the framework.
 
-## 8. Value Discovery Sprint: a pilot intervention in development
+## Value Discovery Sprint: a pilot intervention in development
 
 The **Value Discovery Sprint** is a proposed, bounded intervention designed to apply VALUE to a specific opportunity that is not yet sufficiently understood or defined.
 
@@ -1271,7 +1271,7 @@ The current design envisages five working days distributed over one or two weeks
 
 If a Sprint leads to a proposal for a test or intervention, execution requires a separate decision and authorisation. The Sprint does not itself include implementation or proof of outcomes. Nor does it require CCV or IVS to be calculated.
 
-## 9. VALUE, TGCV and ValueLabOS: three complementary roles
+## VALUE, TGCV and ValueLabOS: three complementary roles
 
 VALUE is part of a broader conceptual ecosystem, but it should not be confused with its other elements.
 
@@ -1302,3 +1302,7 @@ INT-01 precede a la navegación final en los ocho documentos. Candidato e90d5e19
 ## PT2.2-REV-006 · Revisión textual EN · 2026-12-15
 
 Revisados los rótulos de las 16 ilustraciones EN del candidato e90d5e1975f3b6bd1c8ad2a3df62645850d37cb1: PS-01–03, IS-01–04, IT-01–04, CV-01–04 e INT-01. Dictamen textual favorable; VSM y VCF desarrollados, hipótesis y escenarios diferenciados de resultados. No acredita inspección gráfica, contraste, equivalencia exhaustiva ni QA integral. PT2.2 permanece en ejecución hasta aceptación formal. Continuar preparación de PT2.3 según EXEC-003.
+
+### PT2.2-COR-003 · Coherencia editorial y cromática · 2026-12-15
+
+En Fundamentos ES/EN, título y separador de Construcción de Valor usan --color-cv en claro y oscuro; los otros tres conservan TG. Los encabezados de sección de los cuatro fundamentos no llevan numeración ordinal; preservar orden, contenido y numeración interna cuando tenga significado. Aplicar como criterio de regresión. Candidato `738c3ab94510c5984daed90fdb3cfd173c1c2055` en web/theme-001. Revisar visualmente y repetir comprobaciones afectadas, incluidos anclajes; no implica aceptación formal.
