@@ -19,6 +19,8 @@ El punto de partida es definir qué sistema queremos desarrollar o modificar. Es
 Después es necesario representar sus elementos y cómo se relacionan: subsistemas, interfaces, dependencias, recursos, configuraciones y restricciones. Estas relaciones importan. Las capacidades de un componente no determinan por sí solas lo que puede hacer el sistema completo; también cuentan las conexiones entre sus elementos y las condiciones en las que opera.
 
 
+La figura relaciona las necesidades de los actores con los requisitos y la arquitectura. Los requisitos expresan condiciones que el sistema debe satisfacer; la arquitectura representa cómo se organizan los componentes y sus interfaces para responder a ellas. Estas relaciones pueden revisarse a medida que mejora la comprensión del sistema.
+
 ![Necesidades, requisitos y arquitectura](/images/foundations/IS-01.es.svg)
 
 *Necesidades, requisitos y arquitectura.*
@@ -35,6 +37,8 @@ Dos actividades ayudan a comprobarlo desde perspectivas diferentes:
 
 No se trata de una receta única ni de una secuencia necesariamente lineal. Las actividades pueden repetirse, solaparse y aplicarse a distintos niveles del sistema. Los métodos y el nivel de detalle adecuados dependen del tipo de sistema, su contexto, los riesgos y los objetivos del trabajo.
 
+
+La figura distingue dos comprobaciones complementarias: la verificación frente a los requisitos y la validación frente a las necesidades de los actores. La integración y la evaluación pueden revelar problemas que obliguen a revisar decisiones de diseño.
 
 ![Diseño, integración y evaluación](/images/foundations/IS-02.es.svg)
 
@@ -56,10 +60,16 @@ A lo largo del trabajo se planifican y realizan comprobaciones: la verificación
 Este recorrido es una ilustración del razonamiento de ingeniería, no la descripción de una migración ejecutada ni de un caso validado.
 
 
+La figura compara dos entornos de destino hipotéticos. Una configuración que puede migrarse cuando una dependencia relevante está disponible podría no poder migrarse cuando esta falta. Su disponibilidad no demuestra por sí sola que se satisfagan las demás condiciones.
+
 ![Migración y dependencias](/images/foundations/IS-03.es.svg)
 
 *Migración y dependencias.*
 
+
+## Describir una transformación con precisión
+
+Un plan de migración, un intento de operación y un cambio de configuración confirmado no son equivalentes. Para describir una transformación, identifica el estado inicial relevante, la modificación prevista o realizada y el estado resultante mediante propiedades comparables. Distingue la evidencia observada de los supuestos. Confirmar un cambio no demuestra que se haya alcanzado el resultado deseado ni que se haya construido valor.
 
 ## Una pregunta complementaria: ¿cómo cambian las posibilidades del sistema?
 
