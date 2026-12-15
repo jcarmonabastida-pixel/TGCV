@@ -76,3 +76,7 @@ Run 49608032173: 66/66 por motor, 198/198 total, sin fallos ni omisiones. Artefa
 
 ### PT2.2-COR-008-A / QA-002 — 2026-12-15
 Dirección aprobó el complemento AJ-18 (alineación lupa/texto) y AJ-22 (extensión cromática móvil sin desplazar controles). Candidato `c23bdea423d8045439df37242de631ab2f09cf0b`, run 49611215788: SHA confirmado en los tres motores, 66/66 cada uno, 198/198 PASS. Pruebas reforzadas de separación y cobertura superadas. Pendientes aceptación visual real, regresión general, custodia e integración.
+
+
+## PT2.2-COR-008-A · Aceptación de diseño por Dirección · 2026-12-15
+Dirección acepta AJ-18–22 y congela c23bdea423d8045439df37242de631ab2f09cf0b. Dos filas de cabecera y tercera banda intradocumental en compacto; tres funciones independientes. QA-002 49611215788: 198/198 PASS. Requisitos vigentes detallados en Starlight Experience y Acceptance Criteria, prevalecen sobre antecedentes incompatibles. No reabrir diseño salvo defecto acreditado. Pendientes revisión EN, regresión full, custodia, integración y TRACK; no cierre PT2.2 ni publicación.
