@@ -16,6 +16,15 @@ for (const lang of ['es', 'en']) {
         await expect(header.locator('.header__identity')).toBeVisible();
         await expect(header.locator('starlight-theme-select select')).toBeVisible();
         await expect(header.locator('button[data-open-modal]')).toBeVisible();
+        const diagnostic = await header.evaluate(el => {
+          const selectors = ['.tgcv-global', '.site-header', '.header__inner', '.header__identity', '.header__descriptor', '.tgcv-document-tools', 'button[data-open-modal]', 'button[data-open-modal] kbd'];
+          return { viewport: { width: innerWidth, height: innerHeight }, elements: [el, ...selectors.flatMap(s => Array.from(el.querySelectorAll(s)))].map(node => {
+            const css = getComputedStyle(node);
+            return { tag: node.tagName, className: node.getAttribute('class'), rect: node.getBoundingClientRect().toJSON(), display: css.display, height: css.height, minHeight: css.minHeight, padding: css.padding, gap: css.gap, gridTemplateRows: css.gridTemplateRows, alignItems: css.alignItems, lineHeight: css.lineHeight, flexWrap: css.flexWrap, position: css.position };
+          }), search: el.querySelector('button[data-open-modal]')?.outerHTML, visibleText: (el.querySelector('button[data-open-modal]') as HTMLElement | null)?.innerText };
+        });
+        console.log('COR005_DIAGNOSTIC ' + JSON.stringify({ lang, concept, theme, project: test.info().project.name, ...diagnostic }));
+        await test.info().attach('COR005-diagnostic', { body: JSON.stringify(diagnostic, null, 2), contentType: 'application/json' });
         const layout = await header.evaluate(el => {
           const brand = el.querySelector('.header__identity')!.getBoundingClientRect();
           const tools = el.querySelector('.tgcv-document-tools')!.getBoundingClientRect();
