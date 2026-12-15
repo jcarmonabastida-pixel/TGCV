@@ -99,3 +99,43 @@ for (const lang of ['es', 'en']) {
     }
   });
 }
+
+ // COR-008: verify actual shortcut geometry, automatic theme and dark TOC contrast.
+for (const lang of ['es','en']) {
+  test(`COR-008 header acceptance ${lang}`, async ({page},testInfo) => {
+    test.setTimeout(90000);
+    for (const [width,height] of [[1440,900],[1152,900],[900,1152],[390,844],[360,800]]) {
+      await page.setViewportSize({width,height});
+      await page.goto(`/${lang === 'en' ? 'en/' : ''}library/foundations/systems-thinking/`);
+      const header = page.locator('.tgcv-starlight-header');
+      const select = header.locator('starlight-theme-select select');
+      await select.selectOption('auto');
+      await expect(select).toHaveValue('auto');
+      await page.evaluate(() => document.fonts.ready);
+      const geometry = await header.evaluate(el => {
+        const rect = (s:string) => el.querySelector(s)!.getBoundingClientRect();
+        const b=rect('button[data-open-modal]'), k=rect('.tgcv-search-shortcut'), g=rect('.tgcv-global .site-header'), h=el.getBoundingClientRect();
+        return {shortcutInside: k.width===0 || (k.left>=b.left-1 && k.right<=b.right+1 && k.top>=b.top-1 && k.bottom<=b.bottom+1), fullWidth: Math.abs(g.width-h.width)<=1, overflow:document.documentElement.scrollWidth>innerWidth+1};
+      });
+      expect(geometry).toEqual({shortcutInside:true,fullWidth:true,overflow:false});
+      await testInfo.attach(`COR008-${lang}-${width}-auto`,{body:await page.screenshot(),contentType:'image/png'});
+      await select.selectOption('dark');
+      await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+      if(width>=1152) {
+        const ratios = await page.locator('starlight-toc a:visible').evaluateAll(links => {
+          const rgb=(s:string)=>s.match(/[\d.]+/g)!.map(Number);
+          const lum=(v:number[])=>v.slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);
+          return links.map(a=>{
+            let p:Element|null=a; let bg='rgba(0, 0, 0, 0)';
+            while(p){bg=getComputedStyle(p).backgroundColor;const v=rgb(bg);if(v.length===3||v[3]===1)break;p=p.parentElement;}
+            const f=lum(rgb(getComputedStyle(a).color)), b=lum(rgb(bg));
+            return {text:a.textContent,ratio:(Math.max(f,b)+.05)/(Math.min(f,b)+.05)};
+          });
+        });
+        expect(ratios.length).toBeGreaterThan(0);
+        await testInfo.attach(`contrast-${lang}-${width}`,{body:JSON.stringify(ratios),contentType:'application/json'});
+        for(const item of ratios) expect(item.ratio,item.text??'TOC').toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+}
