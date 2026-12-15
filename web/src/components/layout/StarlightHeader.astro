@@ -24,6 +24,7 @@ const routes = { es: slug, en: '/en' + slug };
           shortcut.setAttribute('aria-hidden', 'true');
           button.insertAdjacentElement('afterend', shortcut);
           shortcut.classList.add('tgcv-search-shortcut');
+          button.parentElement?.classList.add('tgcv-search-control');
         }
       }
       syncSearchName();
@@ -70,5 +71,25 @@ const routes = { es: slug, en: '/en' + slug };
   .tgcv-starlight-header .tgcv-global .header__descriptor { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   .tgcv-starlight-header .tgcv-global .header__separator { display:none; }
 }
-.tgcv-document-tools .tgcv-search-shortcut { pointer-events:none; font-size:.75rem; white-space:nowrap; }
+/* COR-007: visual grouping without including shortcut in button name. */
+.tgcv-document-tools .tgcv-search-control { position:relative; min-width:0; }
+.tgcv-document-tools .tgcv-search-shortcut { pointer-events:none; font-size:.75rem; white-space:nowrap; position:absolute; inset-inline-end:.65rem; top:50%; transform:translateY(-50%); gap:.2rem; }
+.tgcv-document-tools .tgcv-search-shortcut kbd { border:1px solid var(--sl-color-gray-5); border-radius:.25rem; padding:.1rem .25rem; }
+.tgcv-document-tools button[data-open-modal] span { margin-inline-end:auto; }
+.tgcv-document-tools starlight-theme-select { flex:none; }
+.tgcv-document-tools starlight-theme-select select { width:auto; max-width:none; min-width:7.5rem; text-overflow:clip; }
+@media(min-width:50rem) {
+  .tgcv-document-tools button[data-open-modal] { padding-inline-end:5rem; }
+}
+@media(max-width:30rem) {
+  .tgcv-starlight-header .tgcv-global .header__inner { gap:.25rem; }
+  .tgcv-starlight-header .tgcv-global .header__identity { gap:.2rem; }
+  .tgcv-starlight-header .tgcv-global .header__descriptor { letter-spacing:-.015em; }
+  .tgcv-document-tools { gap:.25rem; }
+  .tgcv-library-label { font-size:.75rem; }
+}
+@media(min-width:22.001rem) and (max-width:24rem) {
+  .tgcv-starlight-header .tgcv-global .header__descriptor > span { white-space:nowrap; }
+}
+
 </style>
