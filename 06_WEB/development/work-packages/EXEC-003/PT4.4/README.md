@@ -106,3 +106,7 @@ VALUE orienta; instrumentos invocables en distintos momentos; Full Chain computa
 
 ## Límites y siguiente paso
 Propósito antes de optimización; restricciones antes de preferencias; preferencia no equivale a valor; separar expectativas y resultados; contextualidad y abstención. Propuestas a contrastar con VALUE. Diferimiento de imágenes no aprobado específicamente. No pruebas nuevas, no aceptación técnica Astro, no cambio de estados TRACK, WBS, dependencias, main ni publicación. Consumo Codex cero. PT4.5: auditar fuentes metodológicas. La clasificación corrige el recuento gráfico preliminar según la matriz literal.
+
+## Aceptación de Dirección — 2026-12-15
+
+Dirección acepta PT4.4 v0.1 como auditoría preparatoria, incluida la matriz y el diagrama SVG depositados en 0f0c3d1e9eba5e0bf700b21357b6686c0400b3bb. Se mantiene la directriz VALUE–Full Chain. No implica validación de migración, aprobación definitiva de extensiones, autorización de implementación ni gasto. Siguiente: PT4.5. Actualización TRACK pendiente por procedimiento canónico.
