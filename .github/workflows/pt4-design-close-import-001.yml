@@ -5,6 +5,7 @@ on:
       - strategy/tgcv-web-master
     paths:
       - '06_WEB/development/work-packages/EXEC-003/PT4.8/inbox/PT4-DESIGN-CLOSE-001-v06.zip'
+      - '06_WEB/development/work-packages/EXEC-003/PT4.8/inbox/PUBLISH.md'
 permissions:
   contents: read
 jobs:
@@ -77,3 +78,59 @@ jobs:
           name: PT4-DESIGN-CLOSE-verified-candidate
           path: verified-candidate/
           if-no-files-found: error
+  persist:
+    needs: inspect
+    if: github.ref == 'refs/heads/strategy/tgcv-web-master'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: strategy/tgcv-web-master
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: PT4-DESIGN-CLOSE-verified-candidate
+          path: verified-candidate
+      - name: Persist verified candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import pathlib, hashlib, json, shutil
+          p=pathlib.Path('verified-candidate')
+          dst=pathlib.Path('06_WEB/development/work-packages/EXEC-003/PT4.8')
+          m=json.loads((p/'manifest.json').read_text())
+          assert len(m)==71
+          for name, info in m.items():
+              f=p/name
+              assert f.resolve().is_relative_to(p.resolve())
+              b=f.read_bytes()
+              assert len(b)==info['bytes'] and hashlib.sha256(b).hexdigest()==info['sha256']
+          for name in list(m)+['manifest.json']:
+              target=dst/name
+              assert target.resolve().is_relative_to(dst.resolve())
+              assert not target.exists() or target.read_bytes()==(p/name).read_bytes(), f'Collision: {name}'
+          for name in list(m)+['manifest.json']:
+              target=dst/name
+              target.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p/name,target)
+          PY
+          git add -- 06_WEB/development/work-packages/EXEC-003/PT4.8
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet || git commit -m 'PT4-DESIGN-CLOSE-001: persist verified v0.6 candidate'
+          git push origin HEAD:refs/heads/strategy/tgcv-web-master
+          SHA=$(git rev-parse HEAD)
+          git fetch origin strategy/tgcv-web-master
+          test "$(git rev-parse FETCH_HEAD)" = "$SHA"
+          python3 - <<'PY'
+          import pathlib, json, hashlib, subprocess
+          p='06_WEB/development/work-packages/EXEC-003/PT4.8/'
+          m=json.loads(subprocess.check_output(['git','show','FETCH_HEAD:'+p+'manifest.json']))
+          for name,info in m.items():
+              b=subprocess.check_output(['git','show','FETCH_HEAD:'+p+name])
+              assert len(b)==info['bytes'] and hashlib.sha256(b).hexdigest()==info['sha256']
+          print('PASS: remote candidate verified; semantic and visual acceptance pending')
+          PY
