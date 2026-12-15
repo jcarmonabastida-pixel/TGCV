@@ -37,6 +37,7 @@ async function expectedTabOrder(page: Page): Promise<Locator[]> {
 
   order.push(
     page.locator('.header__languages a'),
+    page.locator('select[data-tgcv-theme]'),
     controls.heroExplore,
     controls.heroDemo,
     controls.concepts,
@@ -71,7 +72,7 @@ test.describe('Home — interacción mediante teclado', () => {
 
     await expect(keyboardControls(page).discover).toHaveCount(5);
 
-    expect(order).toHaveLength((await keyboardControls(page).toggle.isVisible()) ? 20 : 22);
+    expect(order).toHaveLength((await keyboardControls(page).toggle.isVisible()) ? 21 : 23);
 
     for (const target of order) {
       await page.keyboard.press('Tab');
@@ -169,6 +170,8 @@ test.describe('Home — interacción mediante teclado', () => {
 
       await page.keyboard.press('Tab');
       await expect(page.locator('.header__languages a')).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('select[data-tgcv-theme]')).toBeFocused();
       await page.keyboard.press('Tab');
       await expect(controls.heroExplore).toBeFocused();
     }
