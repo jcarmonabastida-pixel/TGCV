@@ -35,3 +35,6 @@ Recorrido VALUE, instrumentos compartidos, expediente A1–A8. Dos modos guiado/
 - [caso-clinic.svg](caso-clinic.svg)
 - [recorrido-integrado.svg](recorrido-integrado.svg)
 - [espacio-trabajo.svg](espacio-trabajo.svg)
+
+## Aceptación de Dirección — 2026-12-15
+Dirección acepta PT4.5 v0.1 como base funcional para PT4.6, incluidos 40 correspondencias, 48 requisitos, seis instrumentos, dos modos y siete diagramas conceptuales. Se mantienen las reservas documentadas: renderizado SVG no acreditado, formalización CLINIC pendiente, FC10 diferimiento no resuelto, sin equivalencia científica ni autorización de implementación o gasto. Siguiente PT4.6. TRACK pendiente de actualización por procedimiento canónico.
