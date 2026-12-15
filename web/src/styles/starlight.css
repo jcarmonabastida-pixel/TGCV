@@ -84,3 +84,6 @@
 
 /* PT2.2-COR-003: CV title and inherited separator follow the semantic token. */
 :root:has(.sl-markdown-content img[src='/icons/value-construction.svg']) #_top { color:var(--color-cv); }
+
+/* COR-007: improve inactive document index legibility in dark mode. */
+:root[data-theme='dark'] starlight-toc a:not([aria-current='true']) { color:#b8c2cc; }
