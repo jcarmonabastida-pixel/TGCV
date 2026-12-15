@@ -9,3 +9,6 @@ Complementa [v0.1](pt3.3-contrato-st-ev.md), conserva todas sus restricciones. A
 
 ## DEC-WEB-F3-PERM-001 · 2026-12-15
 Dirección confirma facultades editoriales sobre producción propia TGCV, incluido NEXT2. Régimen común condicionado a titularidad y alcance acreditados; terceros y recursos restringidos excluidos de autorización automática. Registrar permiso nuevo por recurso y operación, sin alterar registros históricos PT3.4. Descarga y redistribución de originales específicas. Sin autorización de producción, integración ni publicación por esta decisión. TRACK-007 pendiente de regeneración canónica.
+
+## PT3.5-PILOT-COR-001
+Correctivo autorizado y candidato v0.2 documental preparado: dos fichas, ocho SVG, HTML autónomo y modelo editorial candidato. Pendiente aceptación, sin integración/publicación. TRACK-007 pendiente.

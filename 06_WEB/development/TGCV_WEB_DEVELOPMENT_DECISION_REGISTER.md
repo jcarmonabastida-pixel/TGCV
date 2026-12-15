@@ -577,3 +577,6 @@ Dirección confirma facultades editoriales sobre producción propia TGCV, inclui
 
 ## PT3.5-PILOT-001
 Autorizado y candidato documental NEXT2 ES/EN v0.1 preparado para revisión. Sin integración, publicación ni cierre. TRACK-007 pendiente.
+
+## PT3.5-PILOT-COR-001
+Correctivo autorizado y candidato v0.2 documental preparado: dos fichas, ocho SVG, HTML autónomo y modelo editorial candidato. Pendiente aceptación, sin integración/publicación. TRACK-007 pendiente.
