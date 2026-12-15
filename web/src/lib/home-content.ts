@@ -124,7 +124,7 @@ export const homeContent = {
       ],
     },
     possibilities: {
-      heading: 'De las posibilidades al valor.',
+      heading: 'De las posibilidades al valor',
       description:
         'Experimenta cómo un cambio en las condiciones de un sistema puede abrir nuevas posibilidades de transformación y descubre por qué no todas conducen necesariamente a construir valor.',
     },
@@ -255,7 +255,7 @@ export const homeContent = {
       ],
     },
     possibilities: {
-      heading: 'From possibilities to value.',
+      heading: 'From possibilities to value',
       description:
         "Experience how a change in a system's conditions can open up new transformation possibilities and discover why not all of them necessarily contribute to building value.",
     },

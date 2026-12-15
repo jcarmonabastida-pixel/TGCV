@@ -305,3 +305,9 @@ body:has(.home-hero-section) main h2 {
     text-wrap: balance;
   }
 }
+
+/* Keep the copy outside the photographic area in split layouts. */
+@media (width > 850px) {
+  .hero__content { max-width: min(610px, 46%); }
+  .hero img { width: 50%; mask-image: linear-gradient(to right, transparent, #000 35%); }
+}
