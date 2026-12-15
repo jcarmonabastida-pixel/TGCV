@@ -3,6 +3,8 @@ title: Value Construction
 pagefind: false
 ---
 
+![](/icons/value-construction.svg)
+
 **Editorial review candidate — not approved for publication.**
 
 
