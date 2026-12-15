@@ -29,7 +29,7 @@ for (const lang of ['es', 'en']) {
         /Unlock new possibilities\.\s*Build value\./,
         'The potential of systems',
         'Four complementary concepts',
-        'From possibilities to value.',
+        'From possibilities to value',
         'From exploration to practice',
         'Discover TGCV',
       ]);
@@ -57,7 +57,7 @@ for (const lang of ['es', 'en']) {
         await expect(link).not.toHaveAttribute('aria-description', /.+/);
         continue;
       }
-      if (/^(Conoce los fundamentos en Aprende\.|Explore the foundations in Learn\.|Explorar los contenidos|Explore the contents)$/.test((await link.innerText()).trim())) {
+      if (/^(Conoce los fundamentos en Aprende\.|Explore the foundations in Learn\.|Explorar los contenidos|Explore the content)$/.test((await link.innerText()).trim())) {
         await expect(link).toHaveAttribute('href', en ? '/en/learn/' : '/aprende/');
         await expect(link).not.toHaveAttribute('aria-description', /.+/);
         continue;
