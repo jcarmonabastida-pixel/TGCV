@@ -3,6 +3,8 @@ title: Inteligencia Transformacional
 pagefind: false
 ---
 
+![](/icons/transformational-intelligence.svg)
+
 **Candidato de revisión editorial — no aprobado para publicación.**
 
 
