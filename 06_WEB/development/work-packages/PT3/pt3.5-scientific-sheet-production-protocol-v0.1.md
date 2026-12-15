@@ -1,0 +1,18 @@
+# TGCV Scientific Sheet Production Protocol v0.1
+
+2026-12-15 · PT3.5-CAT-REV-001. Procedimiento reutilizable derivado de NEXT2 y de ST/EV v0.2. Aplicable a fichas de investigación y, adaptando método y resultados, a fichas de afirmación. No sustituye autorización de producción, admisión ni publicación.
+
+| Etapa | Trabajo | Entregable y criterio de paso |
+|---|---|---|
+| 1. Delimitación | Identificar sección, expediente, revisión, pregunta, familia, propósito y relaciones; resolver agrupaciones sin duplicar estudios | Ficha de alcance y correspondencia CAT/REL; identidad inequívoca o STOP de la parte afectada |
+| 2. Contraste y admisión | Recuperar fuentes exactas; distinguir plan, ejecución, resultado, límites, integridad y permisos por recurso/operación; conservar reservas PT3.4 | Registro interno de fuentes y admisión; no promover menciones ni inferir respaldo o derechos |
+| 3. Redacción ES/EN | Aplicar modelo NEXT2; explicar conceptos y resultados en lenguaje accesible, mantener precisión científica y equivalencia | Par completo con referencias internas exactas, resultados y límites contrastados |
+| 4. Ilustraciones | Diseñar solo si aportan comprensión; separar explicación de datos; SVG ES/EN claro/oscuro, IBM Plex Sans, etiquetas legibles y sin solapes | Figuras, pies, textos alternativos y revisión visual; reutilización con contexto y trazabilidad |
+| 5. Revisión | Contraste científico, editorial, bilingüe, trazabilidad y permisos; documentar discrepancias y resolver o delimitar reservas; QA técnica y humana sobre base F2 validada | Dictamen, correctivos y evidencias; no confundir revisión documental con reproducción independiente |
+| 6. Admisión e incorporación | Dirección acepta alcance; manifiesto ST/EV exacto por idioma/revisión; navegación, enlaces y descargas solo autorizados; integración PT3.6 y revisión PT3.7 según mandato | Ficha admitida, registro canónico, evidencias custodiadas y TRACK regenerado por procedimiento canónico |
+
+## Estructura editorial
+Identificación y alcance; ¿Qué se investiga?; contexto y explicación conceptual; hallazgo principal; diseño experimental; resultados; comprobaciones complementarias si proceden; ¿Qué queda abierto?; relación con investigación TGCV; referencias y materiales científicos. Adaptar a estudios teóricos, metodológicos o no ejecutados sin inventar resultados. Separar lectura pública, consulta especializada y gobernanza interna. No mostrar códigos administrativos ordinarios. Mantener identificadores científicos necesarios para citar.
+
+## Prioridad y concurrencia
+Consultar catálogo v0.2 y matriz v0.2. Prioridad editorial se basa en contribución al hilo científico y divulgativo, no en fuerza probatoria por sí sola. Preparar en paralelo cuando sea viable; una reserva bloquea solo el uso afectado, no autoriza eludirla. No iniciar correctivos paralelos de infraestructura F2. NEXT2 v0.6 redacciones aprobadas; incorporación efectiva y QA pendientes. Dirección conserva aceptación y autorizaciones. No se altera evidencia científica original.
