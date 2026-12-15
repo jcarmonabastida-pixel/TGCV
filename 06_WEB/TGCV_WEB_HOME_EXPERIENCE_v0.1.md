@@ -877,3 +877,7 @@ AJ-14 (identificador asignado para trazabilidad): título de sección Home «De 
 AJ-12: CTA de navegación editorial con texto y flecha sin subrayado en reposo; subrayado al hover/foco y foco visible. AJ-13: activar Aprende/Learn desde Home, Explora e Investiga hacia /aprende/ y /en/learn/ respectivamente; no habilitar destinos aún inexistentes ni enlaces conceptuales específicos sin ruta autorizada.
 
 Estado: requisitos solicitados por Dirección y persistidos para prevenir regresiones; aceptación visual final pendiente. Candidatos técnicos sucesivos 5a55d60fef0d2c23d8d04dbb66419380410eaec3, 838ef4b159e77a3c014ac5bd8ddcbde15c41bc5a y 6e1415bf8b15c0d2350535919d4540b1593486d3 (rama web/pt1-4-aprende). No acreditan QA, cierre de WP, integración protegida ni publicación. Esta enmienda prevalece sobre especificaciones anteriores incompatibles; conservar las referencias históricas.
+
+## DEC-WEB-THEME-001 · Referencia temática Home
+
+Dirección aprueba el sistema global claro, oscuro y automático. Home será la primera referencia visual del modo oscuro, preservando íntegramente el diseño claro aprobado, composición, identidad, copy, activos y navegación. Adaptar tokens, monograma negativo, iconos y degradados Hero; validar ambos idiomas, cinco viewports, contraste y persistencia entre Astro y Starlight. Candidato y aceptación visual pendientes. Véase Master Brief y Acceptance Criteria.
