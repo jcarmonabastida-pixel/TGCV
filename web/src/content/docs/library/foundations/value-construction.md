@@ -193,6 +193,10 @@ El framework se apoya en registros conectados que ayudan a mantener la trazabili
 
 El Value Construction Loop de cinco pasos es un resumen comunicativo, no un segundo proceso. Value Architecture integra el VSM con el VCF. VALUE sigue siendo una metodología de referencia en evolución, separada del Core científico.
 
+![Arquitectura VALUE: ALIGN, Value System Model (VSM), Value Construction Framework (VCF) y capacidad objetivo (CCV).](/images/foundations/CV-04.es.svg)
+
+*Arquitectura integrada de VALUE; desarrollar capacidad es un objetivo, no un resultado garantizado.*
+
 ## 7. Capacidad de Construcción de Valor e Índice de Valor Sistémico
 
 VALUE persigue desarrollar la **Capacidad de Construcción de Valor (CCV)**: la capacidad de un sistema para construir valor de forma repetida y renovar las capacidades que hacen posible ese trabajo.

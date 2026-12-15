@@ -78,3 +78,6 @@
 :root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-04.es.svg'] { content:url('/images/foundations/IT-04.es.dark.svg'); }
 :root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-04.en.svg'] { content:url('/images/foundations/IS-04.en.dark.svg'); }
 :root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-04.en.svg'] { content:url('/images/foundations/IT-04.en.dark.svg'); }
+
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-04.es.svg'] { content:url('/images/foundations/CV-04.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-04.en.svg'] { content:url('/images/foundations/CV-04.en.dark.svg'); }
