@@ -318,4 +318,7 @@ const paths = {
     .hero img { width: 50%; mask-image: linear-gradient(to right, transparent, #000 35%); }
   }
   @media (width > 48rem) { .hero-copy { width: 46%; } .hero img { width: 50%; mask-image: linear-gradient(to right, transparent, #000 35%); } }
+
+  :global([data-theme='dark']) article { border-color:#70878c; }
+  :global([data-theme='dark']) .end article { border:0; }
 </style>

@@ -1002,4 +1002,26 @@ const anchor = es ? 'perspectiva' : 'perspective';
   .copy h1 { color: var(--color-tg); font-weight: 600; letter-spacing: -0.02em; margin: .8rem 0 0; }
   .copy p { margin-top: .9rem; }
   @container (width > 48rem) { .copy { width: 46%; } .intro img { width: 50%; mask-image: linear-gradient(to right, transparent, #000 35%); } }
+
+  :global([data-theme='dark']) .explore { color:var(--color-text); background:var(--color-paper); }
+  :global([data-theme='dark']) .intro { background:var(--color-background); }
+  :global([data-theme='dark']) :is(.copy b,.ico,.candidate,.down,.next,.concept-link,.trajectory svg) { color:var(--color-tg); }
+  :global([data-theme='dark']) .row { border-color:#53636b; }
+  :global([data-theme='dark']) .row h2:before { background:var(--color-tg); }
+  :global([data-theme='dark']) :is(.system,.closing,.panel,.levels > div) { background:var(--color-mist); }
+  :global([data-theme='dark']) :is(.value,.panel.absent,.levels > div:nth-child(n + 3)) { background:var(--color-sand); }
+  :global([data-theme='dark']) .value h2:before { background:var(--color-cv); }
+  :global([data-theme='dark']) :is(figcaption,.note,.pending) { color:var(--color-text-secondary); }
+  :global([data-theme='dark']) :is(.panel,.dependency) { border-color:#70878c; }
+  :global([data-theme='dark']) :is(.absent .ico,.absent b,.absent strong,.levels > div:nth-child(n + 3) .ico,.concepts > div:last-child .ico,.concepts > div:last-child .concept-link) { color:var(--color-cv); }
+  :global([data-theme='dark']) .dependency { background:var(--color-paper); }
+  :global([data-theme='dark']) .panel strong { background:#234332; color:#b5e5c4; }
+  :global([data-theme='dark']) .panel.absent strong { background:#513522; color:#f3c59e; }
+  :global([data-theme='dark']) .network > div .ico { color:white; }
+  :global([data-theme='dark']) .explore svg [stroke='#176b78'] { stroke:var(--color-tg); }
+  :global([data-theme='dark']) .explore svg [stroke='#9c542f'] { stroke:var(--color-cv); }
+  :global([data-theme='dark']) .explore svg :is(g,text,path,circle)[fill='#176b78'] { fill:var(--color-tg); }
+  :global([data-theme='dark']) .explore svg :is(g,text,path,circle)[fill='#9c542f'] { fill:var(--color-cv); }
+  :global([data-theme='dark']) .explore svg [fill='#f3f8f8'] { fill:var(--color-mist); }
+  @container (max-width:32rem) { :global([data-theme='dark']) .network strong { background:var(--color-mist); } }
 </style>
