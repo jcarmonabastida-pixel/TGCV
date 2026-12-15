@@ -45,7 +45,7 @@ const t = site[lang];
           {sections.map((item) => (
             <li class="header__item">
               <span>
-                {item === 'explore' || item === 'investigate' ? (
+                {item === 'explore' || item === 'investigate' || item === 'learn' ? (
                   <a
                     href={available[item][lang]}
                     aria-current={routes[lang] === available[item][lang] ? 'page' : undefined}
@@ -56,32 +56,6 @@ const t = site[lang];
                   t.navigation[item]
                 )}
               </span>
-
-              {item === 'learn' && (
-                <details class="header__dropdown">
-                  <summary aria-label={t.learn}>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      aria-hidden="true"
-                    >
-                      <path d="m6 9 6 6 6-6" />
-                    </svg>
-                  </summary>
-
-                  <ul class="header__submenu">
-                    {t.learning.map((link) => (
-                      <li>
-                        <span>{link}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
             </li>
           ))}
         </ul>

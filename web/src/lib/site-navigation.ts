@@ -62,7 +62,8 @@ export const site = {
 // Home remains the explicit fallback until each destination has a published pair.
 export const exploreRoutes = { es: '/explora/', en: '/en/explore/' } as const;
 export const investigateRoutes = { es: '/investiga/', en: '/en/investigate/' } as const;
-export const available = { explore: exploreRoutes, investigate: investigateRoutes };
+export const learnRoutes = { es: '/aprende/', en: '/en/learn/' } as const;
+export const available = { explore: exploreRoutes, investigate: investigateRoutes, learn: learnRoutes };
 const destinations: Partial<Record<SectionId | 'demo', RoutePair>> = available;
 export function destination(id: SectionId | 'demo', lang: Locale, pending: string) {
   const pair = destinations[id];

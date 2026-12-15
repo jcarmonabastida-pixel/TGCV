@@ -1,0 +1,27 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Icon from '../../components/explore/Icon.astro';
+import { learnRoutes, investigateRoutes, type Locale } from '../../lib/site-navigation';
+import { learn } from '../../lib/learn-content';
+const { lang = 'es' } = Astro.props as { lang?: Locale };
+const t = learn[lang];
+const icons = ['layers','gear','brain','target'] as const;
+---
+<SiteLayout lang={lang} routes={learnRoutes} title={t.label + ' · TGCV'} description={t.intro}>
+<section class="hero"><div class="wrap"><div class="hero-copy"><strong>{t.label}</strong><h1>{t.title}</h1><p>{t.intro}</p></div></div></section>
+<section class="surface"><div class="wrap"><h2>{t.foundations}</h2><p>{t.foundationIntro}</p><div class="items four">{t.items.map(([title,body],i)=><article class:list={{cv:i===3}}><Icon name={icons[i]}/><h3>{title}</h3><p>{body}</p><span class="cta">{lang==='es'?'Aprende más →':'Learn more →'}</span></article>)}</div></div></section>
+<section class="sand"><div class="wrap"><h2>{t.courses}</h2><div class="split"><div class="cover" aria-hidden="true"><strong>{t.book}</strong><hr/><span>{t.subtitle}</span><svg viewBox="0 0 300 150" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 100L80 25L150 90L220 15L290 85L220 140L150 90L80 140L10 100M80 25L220 15"/>{[[10,100],[80,25],[150,90],[220,15],[290,85],[220,140],[80,140]].map(([x,y])=><circle cx={x} cy={y} r="5" fill="currentColor"/>)}</svg></div><div><h3>{t.book}</h3><p>{t.subtitle}</p><p>{t.bookIntro}</p><span class="cta">{t.bookCta}</span></div></div></div></section>
+<section><div class="wrap"><h2>{t.readings}</h2><p>{t.readingIntro}</p><span class="cta">{t.readingCta}</span></div></section>
+<section class="end"><div class="wrap"><div class="surface closing"><h2>{t.closing}</h2><div class="items three">{t.links.map(([title,body,cta],i)=><article><h3>{title}</h3><p>{body}</p>{i===0?<a class="cta" href={investigateRoutes[lang]}>{cta}</a>:<span class="cta">{cta}</span>}</article>)}</div></div></div></section>
+</SiteLayout>
+<style>
+section{padding-block:2.6rem;font-size:1.0625rem;line-height:1.4;overflow-wrap:break-word}
+.wrap{max-width:82.5rem;padding-inline:clamp(1.25rem,4vw,2.5rem);margin:auto}
+.hero{background:var(--color-paper)}.hero-copy{max-width:48ch}.hero strong,h1{color:var(--color-tg)}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.13;font-weight:600;letter-spacing:-.02em}h1{font-size:clamp(2rem,3.35vw,2.77rem);margin-top:.8rem}h2{font-size:clamp(1.48rem,2.36vw,1.93rem)}h3{font-size:1.07rem;font-weight:600;margin-top:.7rem}p{margin-top:.9rem;color:var(--color-text)}
+.surface{background:var(--color-surface)}.sand{background:var(--color-sand)}
+.items{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;margin-top:1.6rem;--columns:3}.four{--columns:4}
+article{min-width:0;flex:0 0 calc((100% + 1.5rem)/var(--columns) - 1.5rem);color:var(--color-tg);padding-top:1rem}article:before{content:'';display:block;width:3rem;height:2px;background:currentColor;margin-bottom:1rem}article.cv{color:var(--color-cv)}article p{font-size:1rem;margin-top:.5rem}.cta{display:inline-block;margin-top:1rem;color:var(--color-tg);font-weight:600;text-decoration:none}.cv .cta{color:var(--color-cv)}a.cta:hover,a.cta:focus-visible{text-decoration:underline}
+.split{display:grid;grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);align-items:center;gap:clamp(1.5rem,4vw,3.25rem);margin-top:1.6rem}.cover{background:var(--color-tg);color:white;max-width:18rem;width:100%;aspect-ratio:3/4;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;margin:auto;border-left:.4rem solid var(--color-text)}.cover strong{font-size:clamp(1rem,2vw,1.35rem)}.cover hr{width:3rem;margin:0;border:1px solid currentColor}.cover svg{width:100%}.end{padding-top:0}.closing{border-radius:1.25rem;padding:clamp(1.25rem,3vw,2.5rem)}.closing h2{text-align:center}.closing article:before{display:none}
+@media(max-width:64rem){.items{--columns:2}}@media(max-width:48rem){.split{grid-template-columns:100%}.hero{text-align:center}.hero-copy{margin:auto}}@media(max-width:40rem){.items{--columns:1}section{padding-block:2rem}}
+</style>
