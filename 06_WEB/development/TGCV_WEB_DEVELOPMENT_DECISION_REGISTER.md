@@ -447,3 +447,12 @@ Dirección autoriza la incorporación a la Home visual vigente. [Revisión funci
 Dirección TGCV aprueba el [circuito administrativo Q1/Q2](work-packages/EXEC-002/DEC-WEB-PT3.4-CUST-001.md) hasta el retorno operativo por el proyecto ChatGPT. Dirección centraliza coordinación, autorización e incidencias. Codex presta apoyo documental y seguimiento. GitHub conserva el registro canónico. TGCV-Evidence requiere autorización específica previa para cualquier depósito privado.
 
 Las autoridades científicas y emisoras siguen sin acreditar. Se mantienen los siete STOP de la [admisión anterior](work-packages/EXEC-002/DEC-WEB-PT3.4-Q1Q2-001.md), siete consultas preparadas y ninguna cursada, cuatro FAIL materiales y tres bloqueos de formato. PT3.4 pendiente de aceptación y F3 abierta. Q3, C4 y segunda fase sin autorización.
+
+## DEC-WEB-DESIGN-REF-002 · Ajustes AJ-06–AJ-09 · 2026-12-15
+
+Aprobados por Dirección tras revisión localhost. Esta enmienda prevalece sobre referencias anteriores incompatibles; conserva los bocetos históricos.
+
+- AJ-06: retirar CTA de desplazamiento inmediato del Hero de Explora e Investiga en ES/EN; conservar los dos CTA de Home. En futuras páginas principales, usar CTA Hero solo cuando aporte navegación significativa.
+- AJ-07: Hero Investiga integrado como Explora, fondo y degradado lateral en escritorio, apilado centrado y degradado vertical en móvil; preservar activo original, ajustar encuadre sin alterar el archivo. Aplicar este criterio a futuras páginas principales.
+- AJ-08/AJ-09: cinco invitaciones de Investiga en TG #176B78, peso 600, flecha editorial. Mientras no existan destinos autorizados, texto no interactivo sin subrayado, href ni foco; al activar destinos reales, subrayado en hover/foco conforme al criterio común. No inventar destinos.
+- Preservar restantes contenidos, diagramas, identidad, Header, Footer y Home. Candidato de ajuste `489da9fba9f8343225237cb1ccad962178d9d1fd`, rama `web/pt1-3-investiga`; revisión visual y pruebas proporcionadas pendientes. No implica cierre, integración o publicación. Sin Codex.

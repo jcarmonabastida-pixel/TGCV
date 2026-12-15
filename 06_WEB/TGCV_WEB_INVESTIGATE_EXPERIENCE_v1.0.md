@@ -1,6 +1,6 @@
 # TGCV Web Investigate Experience v1.0
 
-**Estado:** aprobado por Dirección (DEC-WEB-PT1.3-DESIGN-001). Pendiente de persistencia en GitHub. No autoriza cambios de código.
+**Estado:** aprobado por Dirección (DEC-WEB-PT1.3-DESIGN-001), con enmienda DEC-WEB-DESIGN-REF-002.
 
 ## 1. Autoridad y referencias protegidas
 
@@ -21,7 +21,7 @@ Home abre posibilidades; Explora desarrolla la perspectiva; Investiga profundiza
 
 | Bloque | Composición | Superficie de referencia | Elementos preservados |
 |---|---|---|---|
-| Hero | Texto e imagen lateral; apilado centrado | #F7F7F4 | Etiqueta, H1, párrafo, CTA principal, imagen de hoja del candidato |
+| Hero | Texto e imagen lateral; apilado centrado | #F7F7F4 | Etiqueta, H1, párrafo, imagen de hoja integrada con degradado |
 | Objeto | Texto y diagrama lateral | #EEF4F3 | Tres párrafos; configuraciones A/B |
 | Mecanismos | Introducción de ancho útil y cinco elementos equivalentes | Blanco | 3 + 2 centrados, iconos, separadores finos |
 | Métodos | Texto y diagrama lateral | #F7F7F4 | Ciclo de cuatro etapas y realimentación; invitación editorial |
@@ -61,7 +61,7 @@ No crear jerarquía implícita entre elementos equivalentes. Conservar ancho út
 
 ## 7. Navegación y cierre
 
-CTA Hero hacia objeto de investigación. Mantener intención de profundización científica en secciones 4 y 5 y participación en el cierre. Los tres bloques Aprende, Experimenta y Conecta del boceto constituyen la referencia compositiva. Resolver con Dirección la correspondencia exacta con las dos acciones de IA 8.12 antes de cambiar el cierre del candidato. No crear destinos ficticios, enlaces rotos ni avisos temporales como contenido definitivo. Mantener rutas ES/EN existentes y Footer intacto.
+Hero sin CTA de desplazamiento inmediato. Mantener intención de profundización científica en secciones 4 y 5 y participación en el cierre. Los tres bloques Aprende, Experimenta y Conecta del boceto constituyen la referencia compositiva. Resolver con Dirección la correspondencia exacta con las dos acciones de IA 8.12 antes de cambiar el cierre del candidato. No crear destinos ficticios, enlaces rotos ni avisos temporales como contenido definitivo. Mantener rutas ES/EN existentes y Footer intacto.
 
 ## 8. Reconciliación delimitada
 
@@ -84,3 +84,12 @@ Ejecutar pruebas proporcionadas, registrar resultados y limitaciones. Evidencia 
 ## 10. Control documental
 
 Tras aprobación de Dirección, persistir Copy y Experience reconciliados en rama documental, actualizar referencias cruzadas y registro de decisiones, verificar recuperación remota y fijar revisión exacta para Codex. Registrar toda desviación de contenido o diseño antes de implementarla. No confundir propuesta documental con aprobación o persistencia efectiva.
+
+## DEC-WEB-DESIGN-REF-002 · Ajustes AJ-06–AJ-09 · 2026-12-15
+
+Aprobados por Dirección tras revisión localhost. Esta enmienda prevalece sobre referencias anteriores incompatibles; conserva los bocetos históricos.
+
+- AJ-06: retirar CTA de desplazamiento inmediato del Hero de Explora e Investiga en ES/EN; conservar los dos CTA de Home. En futuras páginas principales, usar CTA Hero solo cuando aporte navegación significativa.
+- AJ-07: Hero Investiga integrado como Explora, fondo y degradado lateral en escritorio, apilado centrado y degradado vertical en móvil; preservar activo original, ajustar encuadre sin alterar el archivo. Aplicar este criterio a futuras páginas principales.
+- AJ-08/AJ-09: cinco invitaciones de Investiga en TG #176B78, peso 600, flecha editorial. Mientras no existan destinos autorizados, texto no interactivo sin subrayado, href ni foco; al activar destinos reales, subrayado en hover/foco conforme al criterio común. No inventar destinos.
+- Preservar restantes contenidos, diagramas, identidad, Header, Footer y Home. Candidato de ajuste `489da9fba9f8343225237cb1ccad962178d9d1fd`, rama `web/pt1-3-investiga`; revisión visual y pruebas proporcionadas pendientes. No implica cierre, integración o publicación. Sin Codex.

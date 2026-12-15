@@ -1,6 +1,6 @@
 # TGCV Web Investigate Copy v1.0
 
-**Estado:** aprobado por Dirección (DEC-WEB-PT1.3-DESIGN-001); pendiente de persistencia en GitHub.
+**Estado:** aprobado por Dirección (DEC-WEB-PT1.3-DESIGN-001), con enmienda DEC-WEB-DESIGN-REF-002.
 **Fuente ES:** TGCV-Investiga-boceto-v2.html, SHA-256 `3d808b5c86734941f0e53a20caa9617aefd7039474870eee4adb9e32aaa88efc`.
 **Referencias:** Content Blueprint 9.11, IA 8.12, Master Brief 5.34; consolidación `bc965d2d462ad026c670209ee95b032746bf9675`. Candidato técnico `8d5bacc713b8fa7097f48da3e82d1a112663291a`.
 
@@ -16,7 +16,6 @@ Comprender cómo evolucionan las posibilidades de transformación
 
 Investigamos cómo se configuran y evolucionan las posibilidades de transformación de los sistemas, cómo podemos anticipar sus cambios y en qué condiciones pueden contribuir a la construcción de valor.
 
-Descubrir la investigación
 
 ### EN
 
@@ -24,7 +23,6 @@ Understanding how possibilities for transformation evolve
 
 We study how possibilities for transformation in systems take shape and evolve, how we might anticipate changes and under what conditions they may contribute to value creation.
 
-Discover our research
 
 ## 02. Las posibilidades de transformación también cambian
 
@@ -288,3 +286,12 @@ El cierre aprobado conserva Aprende, Experimenta y Conecta. IA exige además dis
 ## Diferencias conocidas del candidato
 
 Eliminar el párrafo añadido sobre Rust y la pregunta de réplica en el cierre. Restituir las dos invitaciones interiores y el cierre de tres bloques del boceto, con verificación pendiente de los destinos del contrato IA anterior. Revisar la equivalencia inglesa completa, incluidos los párrafos de programa y objeto. No modificar afirmaciones científicas ni incorporar nuevas sin autorización. La revisión de fuentes F3 completa queda pendiente; no se declara realizada por este documento.
+
+## DEC-WEB-DESIGN-REF-002 · Ajustes AJ-06–AJ-09 · 2026-12-15
+
+Aprobados por Dirección tras revisión localhost. Esta enmienda prevalece sobre referencias anteriores incompatibles; conserva los bocetos históricos.
+
+- AJ-06: retirar CTA de desplazamiento inmediato del Hero de Explora e Investiga en ES/EN; conservar los dos CTA de Home. En futuras páginas principales, usar CTA Hero solo cuando aporte navegación significativa.
+- AJ-07: Hero Investiga integrado como Explora, fondo y degradado lateral en escritorio, apilado centrado y degradado vertical en móvil; preservar activo original, ajustar encuadre sin alterar el archivo. Aplicar este criterio a futuras páginas principales.
+- AJ-08/AJ-09: cinco invitaciones de Investiga en TG #176B78, peso 600, flecha editorial. Mientras no existan destinos autorizados, texto no interactivo sin subrayado, href ni foco; al activar destinos reales, subrayado en hover/foco conforme al criterio común. No inventar destinos.
+- Preservar restantes contenidos, diagramas, identidad, Header, Footer y Home. Candidato de ajuste `489da9fba9f8343225237cb1ccad962178d9d1fd`, rama `web/pt1-3-investiga`; revisión visual y pruebas proporcionadas pendientes. No implica cierre, integración o publicación. Sin Codex.

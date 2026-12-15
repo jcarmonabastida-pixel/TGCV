@@ -9,7 +9,6 @@
 # Más allá de lo que un sistema puede hacer hoy
 Comprende cómo cambian las posibilidades de transformación de los sistemas y qué oportunidades pueden abrir esos cambios.
 
-**Descubre la perspectiva**
 
 ## Un sistema es más que su estado actual
 Importa tanto cómo es un sistema como las transformaciones que están a su alcance.
@@ -67,7 +66,6 @@ Investiga · Aprende · Experimenta
 # Beyond what a system can do today
 Understand how systems' transformation possibilities change and what opportunities those changes may open.
 
-**Discover the perspective**
 
 ## A system is more than its current state
 What matters is both what a system is like and the transformations within its reach.
@@ -123,3 +121,12 @@ Investigate · Learn · Experiment
 Retain the Spanish wording approved in the mockup. Added concise captions/clarifications preserve P02 §13: candidate vs accessible, boundary, controlled dependency, separate trajectory, contextual value and maturity. English is an editorial adaptation, not separately visually accepted yet. Systems Thinking is a perspective; Systems Engineering an established discipline; TI is neither AI nor a validated discipline; VALUE is not derived causally from TGCV. Use approved navigation labels from PT1.1 if English labels differ. Do not claim experimental evidence, autonomous change or guaranteed benefit. No new simulator. Preserve historical manuscripts.
 
 The migration CTA belongs immediately below the A/B diagram in both languages; activate only when the corresponding demonstrator is available. No dead link.
+
+## DEC-WEB-DESIGN-REF-002 · Ajustes AJ-06–AJ-09 · 2026-12-15
+
+Aprobados por Dirección tras revisión localhost. Esta enmienda prevalece sobre referencias anteriores incompatibles; conserva los bocetos históricos.
+
+- AJ-06: retirar CTA de desplazamiento inmediato del Hero de Explora e Investiga en ES/EN; conservar los dos CTA de Home. En futuras páginas principales, usar CTA Hero solo cuando aporte navegación significativa.
+- AJ-07: Hero Investiga integrado como Explora, fondo y degradado lateral en escritorio, apilado centrado y degradado vertical en móvil; preservar activo original, ajustar encuadre sin alterar el archivo. Aplicar este criterio a futuras páginas principales.
+- AJ-08/AJ-09: cinco invitaciones de Investiga en TG #176B78, peso 600, flecha editorial. Mientras no existan destinos autorizados, texto no interactivo sin subrayado, href ni foco; al activar destinos reales, subrayado en hover/foco conforme al criterio común. No inventar destinos.
+- Preservar restantes contenidos, diagramas, identidad, Header, Footer y Home. Candidato de ajuste `489da9fba9f8343225237cb1ccad962178d9d1fd`, rama `web/pt1-3-investiga`; revisión visual y pruebas proporcionadas pendientes. No implica cierre, integración o publicación. Sin Codex.
