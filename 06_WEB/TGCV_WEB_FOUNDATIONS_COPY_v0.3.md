@@ -84,13 +84,13 @@ Meadows (2008), *Thinking in Systems*; INCOSE (2023), *Systems Engineering Handb
 
 El Pensamiento Sistémico ayuda a comprender el sistema en contexto; la Ingeniería de Sistemas aporta métodos para diseñar, integrar y evaluar intervenciones; la Inteligencia Transformacional explora una capacidad candidata para razonar sobre las transformaciones accesibles y su evolución; la Construcción de Valor orienta la evaluación contextual de oportunidades, decisiones y resultados. Juntas ofrecen perspectivas complementarias para orientar las transformaciones de los sistemas, no una secuencia prescrita ni una garantía de valor. TGCV investiga su articulación sin equiparar disciplinas consolidadas con hipótesis de investigación.
 
+![Cuatro perspectivas complementarias](/images/foundations/INT-01.es.svg)
+
 ## Continúa aprendiendo
 
 - [Ingeniería de Sistemas](/library/foundations/systems-engineering/)
 - [Inteligencia Transformacional](/library/foundations/transformational-intelligence/)
 - [Construcción de Valor](/library/foundations/value-construction/)
-
-![Cuatro perspectivas complementarias](/images/foundations/INT-01.es.svg)
 
 
 
@@ -219,13 +219,13 @@ Estas referencias ofrecen marcos y guías reconocidos para profundizar en la dis
 
 El Pensamiento Sistémico ayuda a comprender el sistema en contexto; la Ingeniería de Sistemas aporta métodos para diseñar, integrar y evaluar intervenciones; la Inteligencia Transformacional explora una capacidad candidata para razonar sobre las transformaciones accesibles y su evolución; la Construcción de Valor orienta la evaluación contextual de oportunidades, decisiones y resultados. Juntas ofrecen perspectivas complementarias para orientar las transformaciones de los sistemas, no una secuencia prescrita ni una garantía de valor. TGCV investiga su articulación sin equiparar disciplinas consolidadas con hipótesis de investigación.
 
+![Cuatro perspectivas complementarias](/images/foundations/INT-01.es.svg)
+
 ## Continúa aprendiendo
 
 - [Pensamiento Sistémico](/library/foundations/systems-thinking/)
 - [Inteligencia Transformacional](/library/foundations/transformational-intelligence/)
 - [Construcción de Valor](/library/foundations/value-construction/)
-
-![Cuatro perspectivas complementarias](/images/foundations/INT-01.es.svg)
 
 
 
@@ -393,13 +393,13 @@ La relación entre ambas líneas es objeto de investigación; no debe interpreta
 
 El Pensamiento Sistémico ayuda a comprender el sistema en contexto; la Ingeniería de Sistemas aporta métodos para diseñar, integrar y evaluar intervenciones; la Inteligencia Transformacional explora una capacidad candidata para razonar sobre las transformaciones accesibles y su evolución; la Construcción de Valor orienta la evaluación contextual de oportunidades, decisiones y resultados. Juntas ofrecen perspectivas complementarias para orientar las transformaciones de los sistemas, no una secuencia prescrita ni una garantía de valor. TGCV investiga su articulación sin equiparar disciplinas consolidadas con hipótesis de investigación.
 
+![Cuatro perspectivas complementarias](/images/foundations/INT-01.es.svg)
+
 ## Continúa aprendiendo
 
 - [Pensamiento Sistémico](/library/foundations/systems-thinking/)
 - [Ingeniería de Sistemas](/library/foundations/systems-engineering/)
 - [Construcción de Valor](/library/foundations/value-construction/)
-
-![Cuatro perspectivas complementarias](/images/foundations/INT-01.es.svg)
 
 
 
@@ -640,13 +640,13 @@ La relación entre TGCV y VALUE es complementaria y constituye una línea de art
 
 El Pensamiento Sistémico ayuda a comprender el sistema en contexto; la Ingeniería de Sistemas aporta métodos para diseñar, integrar y evaluar intervenciones; la Inteligencia Transformacional explora una capacidad candidata para razonar sobre las transformaciones accesibles y su evolución; la Construcción de Valor orienta la evaluación contextual de oportunidades, decisiones y resultados. Juntas ofrecen perspectivas complementarias para orientar las transformaciones de los sistemas, no una secuencia prescrita ni una garantía de valor. TGCV investiga su articulación sin equiparar disciplinas consolidadas con hipótesis de investigación.
 
+![Cuatro perspectivas complementarias](/images/foundations/INT-01.es.svg)
+
 ## Continúa aprendiendo
 
 - [Pensamiento Sistémico](/library/foundations/systems-thinking/)
 - [Ingeniería de Sistemas](/library/foundations/systems-engineering/)
 - [Inteligencia Transformacional](/library/foundations/transformational-intelligence/)
-
-![Cuatro perspectivas complementarias](/images/foundations/INT-01.es.svg)
 
 
 
@@ -729,13 +729,13 @@ Meadows (2008), *Thinking in Systems*; INCOSE (2023), *Systems Engineering Handb
 
 Systems Thinking helps us understand the system in context; Systems Engineering provides methods to design, integrate and assess interventions; Transformational Intelligence explores a candidate capability for reasoning about accessible transformations and how they evolve; Value Construction guides the contextual assessment of opportunities, decisions and outcomes. Together they offer complementary perspectives for orienting system transformations, not a prescribed sequence or a guarantee of value. TGCV investigates their articulation without equating established disciplines with research hypotheses.
 
+![Four complementary perspectives](/images/foundations/INT-01.en.svg)
+
 ## Continue learning
 
 - [Systems Engineering](/en/library/foundations/systems-engineering/)
 - [Transformational Intelligence](/en/library/foundations/transformational-intelligence/)
 - [Value Construction](/en/library/foundations/value-construction/)
-
-![Four complementary perspectives](/images/foundations/INT-01.en.svg)
 
 
 
@@ -864,13 +864,13 @@ These references provide recognised frameworks and guidance for exploring the di
 
 Systems Thinking helps us understand the system in context; Systems Engineering provides methods to design, integrate and assess interventions; Transformational Intelligence explores a candidate capability for reasoning about accessible transformations and how they evolve; Value Construction guides the contextual assessment of opportunities, decisions and outcomes. Together they offer complementary perspectives for orienting system transformations, not a prescribed sequence or a guarantee of value. TGCV investigates their articulation without equating established disciplines with research hypotheses.
 
+![Four complementary perspectives](/images/foundations/INT-01.en.svg)
+
 ## Continue learning
 
 - [Systems Thinking](/en/library/foundations/systems-thinking/)
 - [Transformational Intelligence](/en/library/foundations/transformational-intelligence/)
 - [Value Construction](/en/library/foundations/value-construction/)
-
-![Four complementary perspectives](/images/foundations/INT-01.en.svg)
 
 
 
@@ -1038,13 +1038,13 @@ The relationship between these two lines of work is itself a subject of research
 
 Systems Thinking helps us understand the system in context; Systems Engineering provides methods to design, integrate and assess interventions; Transformational Intelligence explores a candidate capability for reasoning about accessible transformations and how they evolve; Value Construction guides the contextual assessment of opportunities, decisions and outcomes. Together they offer complementary perspectives for orienting system transformations, not a prescribed sequence or a guarantee of value. TGCV investigates their articulation without equating established disciplines with research hypotheses.
 
+![Four complementary perspectives](/images/foundations/INT-01.en.svg)
+
 ## Continue learning
 
 - [Systems Thinking](/en/library/foundations/systems-thinking/)
 - [Systems Engineering](/en/library/foundations/systems-engineering/)
 - [Value Construction](/en/library/foundations/value-construction/)
-
-![Four complementary perspectives](/images/foundations/INT-01.en.svg)
 
 
 
@@ -1285,11 +1285,16 @@ The relationship between TGCV and VALUE is complementary and represents a line o
 
 Systems Thinking helps us understand the system in context; Systems Engineering provides methods to design, integrate and assess interventions; Transformational Intelligence explores a candidate capability for reasoning about accessible transformations and how they evolve; Value Construction guides the contextual assessment of opportunities, decisions and outcomes. Together they offer complementary perspectives for orienting system transformations, not a prescribed sequence or a guarantee of value. TGCV investigates their articulation without equating established disciplines with research hypotheses.
 
+![Four complementary perspectives](/images/foundations/INT-01.en.svg)
+
 ## Continue learning
 
 - [Systems Thinking](/en/library/foundations/systems-thinking/)
 - [Systems Engineering](/en/library/foundations/systems-engineering/)
 - [Transformational Intelligence](/en/library/foundations/transformational-intelligence/)
 
-![Four complementary perspectives](/images/foundations/INT-01.en.svg)
 
+
+## PT2.2-REV-005 · Orden de cierre
+
+INT-01 precede a la navegación final en los ocho documentos. Candidato e90d5e1975f3b6bd1c8ad2a3df62645850d37cb1. Revisión textual de rótulos ES realizada; revisión EN, contraste y renderizado pendientes.
