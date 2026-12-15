@@ -1,0 +1,36 @@
+﻿contexto,es,en,estado
+interfaz,Modelizar,Model,original
+interfaz,Experimentar,Experiment,original
+interfaz,Explorar,Explore,original
+interfaz,Evaluar,Evaluate,original
+interfaz,Realizar,Realize,original
+interfaz,Valorar,Assess Value,original
+ALIGN,Alinear valor,Align Value,original
+SENSE,Percibir y descubrir,Sense and Discover,original
+CONNECT,Comprender e integrar,Understand and Connect,original
+DESIGN,Diseñar alternativas,Design Alternatives,original
+DECIDE,Decidir con evidencia,Decide with Evidence,original
+ACT,Ejecutar y adoptar,Act and Adopt,original
+LEARN,Aprender y renovar,Learn and Renew,original
+interfaz,Crear caso,Create case,original
+interfaz,Crear variante,Create variant,original
+interfaz,Comparar escenarios,Compare scenarios,original
+interfaz,Calcular accesibilidad,Compute accessibility,original
+interfaz,Explorar trayectorias,Explore trajectories,original
+interfaz,Ejecutar secuencia,Execute sequence,original
+interfaz,Registrar resultado,Record outcome,original
+interfaz,Revisar evidencia,Review evidence,original
+interfaz,Registrar decisión,Record decision,original
+interfaz,Registrar autorización,Record authorization,original
+interfaz,Valorar resultado,Assess outcome value,original
+interfaz,Reabrir fase,Reopen phase,original
+interfaz,Exportar expediente,Export case package,original
+interfaz,Recuperar caso,Restore case,original
+hero,De las posibilidades al valor,From possibilities to value,ES reconciliado; EN propuesto
+diagnóstico,No se ha determinado si la condición se satisface.,Whether the condition is satisfied has not been determined.,original
+diagnóstico,Pueden existir otras trayectorias no exploradas.,Other unexplored trajectories may exist.,original
+diagnóstico,Las entradas han cambiado. Vuelve a calcular el resultado.,The inputs have changed. Recompute the result.,original
+diagnóstico,La información disponible no permite fundamentar esta conclusión.,The available information does not support this conclusion.,original
+diagnóstico,El resultado todavía no se ha valorado en su contexto.,The outcome has not yet been assessed in context.,original
+diagnóstico,No se han guardado los últimos cambios. Puedes exportar el caso.,The latest changes have not been saved. You can export the case.,original
+diagnóstico,La decisión registrada no autoriza esta actuación.,The recorded decision does not authorize this action.,original

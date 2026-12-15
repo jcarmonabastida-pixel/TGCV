@@ -1,0 +1,114 @@
+﻿id,redaccion_original,pagina_pdf
+EX01,Comprender antes de exigir configuración.,64
+EX02,Aprender mediante interacción y experimentación.,64
+EX03,Mostrar el propósito de cada operación.,64
+EX04,Visualizar las posibilidades y sus cambios.,64
+EX05,"Explicar resultados, restricciones e incertidumbre.",64
+EX06,Ofrecer profundidad progresiva.,64
+EX07,Mantener continuidad entre modos.,64
+EX08,Evitar formularios y registros redundantes.,64
+EX09,"Distinguir posibilidades, decisiones y valor.",64
+EX10,Facilitar la autonomía del usuario.,64
+NAV01,Integración reconocible en la navegación TGCV.,69
+NAV02,Contexto del caso siempre identificable.,70
+NAV03,"Separación de navegación global, metodológica e instrumental.",70
+NAV04,Acceso no lineal a las fases VALUE.,70
+NAV05,Acceso directo a los seis instrumentos.,70
+NAV06,Continuidad entre modos guiado y libre.,70
+NAV07,Profundidad progresiva sin modificación del dominio.,70
+NAV08,Composiciones adaptables a la actividad.,70
+NAV09,Comparación simultánea cuando el espacio lo permita.,70
+NAV10,Expediente A1–A8 accesible transversalmente.,70
+NAV11,"Distinción entre navegación, revisión y autorización.",70
+NAV12,"Visibilidad de vigencia, incertidumbre y diagnósticos.",70
+NAV13,Equivalencia funcional escritorio y móvil.,70
+NAV14,Recuperación del contexto y del trabajo guardado.,70
+NAV15,Navegación accesible mediante teclado y tecnologías de asistencia.,70
+REC01,Mantener ALIGN y las seis fases canónicas VALUE.,76
+REC02,Presentar propósito y preguntas guía en cada fase.,76
+REC03,Facilitar actividades mediante instrumentos compartidos.,76
+REC04,Permitir navegación iterativa y no lineal.,76
+REC05,Reutilizar información sin duplicar artefactos.,76
+REC06,Diferenciar oportunidad y solución.,76
+REC07,Mostrar VSM y formalización computacional diferenciados.,77
+REC08,Comparar escenarios preservando la referencia.,77
+REC09,Vincular posibilidades computacionales con hipótesis de valor.,77
+REC10,Facilitar evaluación multidimensional y abstención.,77
+REC11,Registrar fundamentos y autoridad de decisión.,77
+REC12,"Diferenciar selección, diseño y autorización de ejecución.",77
+REC13,Separar ejecución computacional y realización efectiva.,77
+REC14,Mantener evidencia transversal y contradicciones visibles.,77
+REC15,Facilitar revisión humana de las puertas G0–G6.,77
+REC16,Relacionar resultados con criterios y contexto.,77
+REC17,Permitir aprendizaje y renovación del ciclo.,77
+REC18,Conservar historia y gestionar revisiones selectivamente.,77
+INS01,Gramática de interacción común a los seis instrumentos.,82
+INS02,Contexto activo identificable en todas las operaciones.,83
+INS03,Edición visual y estructurada sobre el mismo modelo.,83
+INS04,Diferenciación entre VSM y los dos grafos computacionales.,83
+INS05,Formalización explícita y revisable.,83
+INS06,"Derivación, revisión y aplicación separadas de correspondencias.",83
+INS07,Creación de variantes sin sobrescribir la referencia.,83
+INS08,Comparación simultánea de escenarios.,83
+INS09,Identificación de intervenciones y condiciones efectivas.,83
+INS10,Diferenciación entre accesibilidad y alcanzabilidad.,83
+INS11,Exploración de trayectorias con límites visibles.,83
+INS12,Diagnóstico de bloqueos y resultados incompletos.,83
+INS13,Preferencias computacionales explícitas y reproducibles.,83
+INS14,Evaluación multidimensional sin agregación universal.,83
+INS15,"Visibilidad de restricciones, incertidumbres e incomparabilidad.",83
+INS16,"Vinculación de hipótesis, evidencia y decisiones.",83
+INS17,Separación de decisión y autorización.,83
+INS18,Inspección de secuencias y trazas de ejecución.,83
+INS19,Separación de ejecución computacional y realización efectiva.,83
+INS20,Plan de realización vinculado al alcance autorizado.,83
+INS21,Valoración desde diferentes perspectivas contextuales.,83
+INS22,"Distinción entre resultados, valor y atribución causal.",83
+INS23,Aprendizaje y renovación de capacidades.,83
+INS24,Continuidad del estado y trazabilidad entre instrumentos.,83
+CAS01,Incorporar Diamond y CLINIC-001 como referencias complementarias.,90
+CAS02,Mantener la trazabilidad con sus fuentes canónicas.,90
+CAS03,Utilizar la misma arquitectura e instrumentos en ambos casos.,90
+CAS04,Preservar los casos originales y generar copias editables.,90
+CAS05,Facilitar la creación e importación de casos propios.,90
+CAS06,Permitir descubrimiento mediante intervención activa.,90
+CAS07,Mantener las diez etapas computacionales de Full Chain.,90
+CAS08,Mostrar cambios de accesibilidad y alcanzabilidad diferenciados.,90
+CAS09,Conservar el recorrido VALUE y los artefactos A1–A8.,90
+CAS10,"Diferenciar ficción, hipótesis, cálculo y observación.",90
+CAS11,Evitar atribuciones causales no fundamentadas.,90
+CAS12,Conectar las posibilidades con el propósito y los criterios de valor.,90
+CAS13,Incorporar profundidad progresiva sin duplicar modelos.,90
+CAS14,Facilitar la continuidad entre experimentación y aprendizaje.,90
+CAS15,Vincular los descubrimientos con fundamentos y contenidos del libro.,90
+CAS16,No presentar formalizaciones pendientes como capacidades acreditadas.,90
+ACC-D01,Navegación completa mediante teclado.,97
+ACC-D02,Orden de foco coherente con la tarea.,97
+ACC-D03,Foco visible y no oculto por paneles.,97
+ACC-D04,Equivalencia funcional de grafos y editores estructurados.,97
+ACC-D05,Alternativa a arrastrar y soltar.,97
+ACC-D06,"Estados diferenciados mediante texto, símbolos y forma, además del color.",97
+ACC-D07,"Contraste de texto, controles y elementos gráficos significativos.",97
+ACC-D08,Anuncio accesible de resultados y diagnósticos dinámicos.,97
+ACC-D09,Etiquetas y mensajes de error asociados a sus controles.,97
+ACC-D10,Ampliación y reorganización sin pérdida funcional.,97
+ACC-D11,Respeto a la preferencia de movimiento reducido.,97
+ACC-D12,Controles táctiles suficientemente amplios y separados.,97
+VIS01,Reutilizar la identidad y los tokens TGCV vigentes.,98
+VIS02,Mantener IBM Plex Sans y la jerarquía tipográfica común.,98
+VIS03,Utilizar la identidad L1 sin duplicación corporativa.,98
+VIS04,Adaptar el espacio de trabajo a la anchura disponible.,98
+VIS05,Conservar las capacidades funcionales en móvil.,98
+VIS06,Diferenciar visualmente estados y transformaciones.,98
+VIS07,Identificar las relaciones mediante convenciones explícitas.,98
+VIS08,"Facilitar comparación simultánea, diferencial y estructurada.",98
+VIS09,Preservar la estabilidad espacial de los grafos comparados.,98
+VIS10,"Diferenciar estados computacionales, documentales y de vigencia.",98
+VIS11,No utilizar exclusivamente el color para transmitir significado.,98
+VIS12,Heredar los modos claro y oscuro de TGCV Web.,98
+VIS13,Mantener equivalencia editorial ES/EN.,98
+VIS14,Separar códigos técnicos de textos localizados.,98
+VIS15,Mantener terminología científica y metodológica rigurosa.,98
+VIS16,Facilitar diagnóstico comprensible y recuperación ante errores.,98
+VIS17,Validar visualmente las configuraciones representativas.,98
+VIS18,Mantener carga progresiva y rendimiento verificable.,98

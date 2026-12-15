@@ -1,0 +1,1 @@
+digraph G { graph [bgcolor="white",rankdir=TB,pad=0.3]; node [shape=box,style="rounded,filled",fillcolor="#F7F7F4",color="#176B78",fontname="IBM Plex Sans",fontsize=14]; edge [color="#9C542F"]; ALIGN -> SENSE;SENSE -> CONNECT;CONNECT -> DESIGN;DESIGN -> DECIDE;DECIDE -> ACT;ACT -> LEARN;LEARN -> ALIGN;A5 -> DESIGN [style=dashed];A5 -> DECIDE [style=dashed]; }

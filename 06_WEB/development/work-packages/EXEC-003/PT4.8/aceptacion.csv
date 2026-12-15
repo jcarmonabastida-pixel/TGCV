@@ -1,0 +1,114 @@
+﻿id,criterio_original,metodo_propuesto,estado
+EX01,Comprender antes de exigir configuración.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+EX02,Aprender mediante interacción y experimentación.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+EX03,Mostrar el propósito de cada operación.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+EX04,Visualizar las posibilidades y sus cambios.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+EX05,"Explicar resultados, restricciones e incertidumbre.",Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+EX06,Ofrecer profundidad progresiva.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+EX07,Mantener continuidad entre modos.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+EX08,Evitar formularios y registros redundantes.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+EX09,"Distinguir posibilidades, decisiones y valor.",Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+EX10,Facilitar la autonomía del usuario.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+NAV01,Integración reconocible en la navegación TGCV.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+NAV02,Contexto del caso siempre identificable.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+NAV03,"Separación de navegación global, metodológica e instrumental.",Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+NAV04,Acceso no lineal a las fases VALUE.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+NAV05,Acceso directo a los seis instrumentos.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+NAV06,Continuidad entre modos guiado y libre.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+NAV07,Profundidad progresiva sin modificación del dominio.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+NAV08,Composiciones adaptables a la actividad.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+NAV09,Comparación simultánea cuando el espacio lo permita.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+NAV10,Expediente A1–A8 accesible transversalmente.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+NAV11,"Distinción entre navegación, revisión y autorización.",Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+NAV12,"Visibilidad de vigencia, incertidumbre y diagnósticos.",Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+NAV13,Equivalencia funcional escritorio y móvil.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+NAV14,Recuperación del contexto y del trabajo guardado.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+NAV15,Navegación accesible mediante teclado y tecnologías de asistencia.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+REC01,Mantener ALIGN y las seis fases canónicas VALUE.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC02,Presentar propósito y preguntas guía en cada fase.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC03,Facilitar actividades mediante instrumentos compartidos.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC04,Permitir navegación iterativa y no lineal.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC05,Reutilizar información sin duplicar artefactos.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC06,Diferenciar oportunidad y solución.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC07,Mostrar VSM y formalización computacional diferenciados.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC08,Comparar escenarios preservando la referencia.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC09,Vincular posibilidades computacionales con hipótesis de valor.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC10,Facilitar evaluación multidimensional y abstención.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC11,Registrar fundamentos y autoridad de decisión.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC12,"Diferenciar selección, diseño y autorización de ejecución.",Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC13,Separar ejecución computacional y realización efectiva.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC14,Mantener evidencia transversal y contradicciones visibles.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC15,Facilitar revisión humana de las puertas G0–G6.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC16,Relacionar resultados con criterios y contexto.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC17,Permitir aprendizaje y renovación del ciclo.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+REC18,Conservar historia y gestionar revisiones selectivamente.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS01,Gramática de interacción común a los seis instrumentos.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS02,Contexto activo identificable en todas las operaciones.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS03,Edición visual y estructurada sobre el mismo modelo.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS04,Diferenciación entre VSM y los dos grafos computacionales.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS05,Formalización explícita y revisable.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS06,"Derivación, revisión y aplicación separadas de correspondencias.",Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS07,Creación de variantes sin sobrescribir la referencia.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS08,Comparación simultánea de escenarios.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS09,Identificación de intervenciones y condiciones efectivas.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS10,Diferenciación entre accesibilidad y alcanzabilidad.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS11,Exploración de trayectorias con límites visibles.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS12,Diagnóstico de bloqueos y resultados incompletos.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS13,Preferencias computacionales explícitas y reproducibles.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS14,Evaluación multidimensional sin agregación universal.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS15,"Visibilidad de restricciones, incertidumbres e incomparabilidad.",Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS16,"Vinculación de hipótesis, evidencia y decisiones.",Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS17,Separación de decisión y autorización.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS18,Inspección de secuencias y trazas de ejecución.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS19,Separación de ejecución computacional y realización efectiva.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS20,Plan de realización vinculado al alcance autorizado.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS21,Valoración desde diferentes perspectivas contextuales.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS22,"Distinción entre resultados, valor y atribución causal.",Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS23,Aprendizaje y renovación de capacidades.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+INS24,Continuidad del estado y trazabilidad entre instrumentos.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS01,Incorporar Diamond y CLINIC-001 como referencias complementarias.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS02,Mantener la trazabilidad con sus fuentes canónicas.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS03,Utilizar la misma arquitectura e instrumentos en ambos casos.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS04,Preservar los casos originales y generar copias editables.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS05,Facilitar la creación e importación de casos propios.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS06,Permitir descubrimiento mediante intervención activa.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS07,Mantener las diez etapas computacionales de Full Chain.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS08,Mostrar cambios de accesibilidad y alcanzabilidad diferenciados.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS09,Conservar el recorrido VALUE y los artefactos A1–A8.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS10,"Diferenciar ficción, hipótesis, cálculo y observación.",Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS11,Evitar atribuciones causales no fundamentadas.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS12,Conectar las posibilidades con el propósito y los criterios de valor.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS13,Incorporar profundidad progresiva sin duplicar modelos.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS14,Facilitar la continuidad entre experimentación y aprendizaje.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS15,Vincular los descubrimientos con fundamentos y contenidos del libro.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+CAS16,No presentar formalizaciones pendientes como capacidades acreditadas.,Caso de prueba y revisión de evidencia frente al requisito,PENDIENTE
+ACC-D01,Navegación completa mediante teclado.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+ACC-D02,Orden de foco coherente con la tarea.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+ACC-D03,Foco visible y no oculto por paneles.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+ACC-D04,Equivalencia funcional de grafos y editores estructurados.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+ACC-D05,Alternativa a arrastrar y soltar.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+ACC-D06,"Estados diferenciados mediante texto, símbolos y forma, además del color.",Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+ACC-D07,"Contraste de texto, controles y elementos gráficos significativos.",Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+ACC-D08,Anuncio accesible de resultados y diagnósticos dinámicos.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+ACC-D09,Etiquetas y mensajes de error asociados a sus controles.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+ACC-D10,Ampliación y reorganización sin pérdida funcional.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+ACC-D11,Respeto a la preferencia de movimiento reducido.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+ACC-D12,Controles táctiles suficientemente amplios y separados.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS01,Reutilizar la identidad y los tokens TGCV vigentes.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS02,Mantener IBM Plex Sans y la jerarquía tipográfica común.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS03,Utilizar la identidad L1 sin duplicación corporativa.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS04,Adaptar el espacio de trabajo a la anchura disponible.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS05,Conservar las capacidades funcionales en móvil.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS06,Diferenciar visualmente estados y transformaciones.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS07,Identificar las relaciones mediante convenciones explícitas.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS08,"Facilitar comparación simultánea, diferencial y estructurada.",Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS09,Preservar la estabilidad espacial de los grafos comparados.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS10,"Diferenciar estados computacionales, documentales y de vigencia.",Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS11,No utilizar exclusivamente el color para transmitir significado.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS12,Heredar los modos claro y oscuro de TGCV Web.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS13,Mantener equivalencia editorial ES/EN.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS14,Separar códigos técnicos de textos localizados.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS15,Mantener terminología científica y metodológica rigurosa.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS16,Facilitar diagnóstico comprensible y recuperación ante errores.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS17,Validar visualmente las configuraciones representativas.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
+VIS18,Mantener carga progresiva y rendimiento verificable.,Inspección y tarea funcional con evidencia; teclado/AT cuando aplique,PENDIENTE
