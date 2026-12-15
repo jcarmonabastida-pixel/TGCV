@@ -1298,3 +1298,7 @@ Systems Thinking helps us understand the system in context; Systems Engineering 
 ## PT2.2-REV-005 · Orden de cierre
 
 INT-01 precede a la navegación final en los ocho documentos. Candidato e90d5e1975f3b6bd1c8ad2a3df62645850d37cb1. Revisión textual de rótulos ES realizada; revisión EN, contraste y renderizado pendientes.
+
+## PT2.2-REV-006 · Revisión textual EN · 2026-12-15
+
+Revisados los rótulos de las 16 ilustraciones EN del candidato e90d5e1975f3b6bd1c8ad2a3df62645850d37cb1: PS-01–03, IS-01–04, IT-01–04, CV-01–04 e INT-01. Dictamen textual favorable; VSM y VCF desarrollados, hipótesis y escenarios diferenciados de resultados. No acredita inspección gráfica, contraste, equivalencia exhaustiva ni QA integral. PT2.2 permanece en ejecución hasta aceptación formal. Continuar preparación de PT2.3 según EXEC-003.
