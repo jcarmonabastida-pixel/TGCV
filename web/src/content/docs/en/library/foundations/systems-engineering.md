@@ -3,6 +3,8 @@ title: Systems Engineering
 pagefind: false
 ---
 
+![](/icons/systems-engineering.svg)
+
 **Editorial review candidate — not approved for publication.**
 
 
