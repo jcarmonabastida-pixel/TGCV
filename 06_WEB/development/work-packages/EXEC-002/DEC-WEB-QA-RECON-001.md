@@ -34,3 +34,21 @@ Workflow: qa/web-recon-workflow-001, 5500e11954d2489f4d2f1deaecdbf1822f3415d0.
 Comparación previa 49884b84623127d1fc45d49c07de1f0c9ee51436: cambios restringidos a nueve archivos de pruebas, sin cambios de producto; último correctivo restringido a home-bilingual.spec.ts.
 No se han desactivado reglas axe ni eliminado casos deliberadamente. Revisión estática parcial, no compilación ni ejecución acreditada. La trazabilidad individual de las decisiones originales y su propagación a todos los documentos maestros sigue pendiente de contraste; esta acta consolida el criterio y las diferencias observadas, no certifica retroactivamente toda la documentación.
 Puerta siguiente: regresión full, tres motores, custodia, revisión visual/funcional y aceptación expresa. No integrar main ni actualizar TRACK como aceptado antes de superar las puertas.
+
+## Consolidación de lectura normativa aprobada por Dirección · 2026-12-15
+
+Se acredita que DEC-WEB-NAV-002, AJ-13 y AJ-14 ya estaban persistidas antes de esta consolidación. La divergencia observada corresponde principalmente a expectativas históricas de QA. Se incorpora una nota de prevalencia al inicio de nueve documentos, preservando el texto histórico y sin introducir nuevas decisiones de diseño. Versiones internas anteriores conservadas; commits identifican la revisión documental.
+
+| Documento | Commit de consolidación |
+|---|---|
+| Master Brief | 56570c3dc0ec1309046d180e0b4f56263d1bcd57 |
+| Information Architecture | 4f533c60d8bd89afbee17c1683461b6634546649 |
+| Content Blueprint | de22486c51908556615e3bf6688187c4a7a7f6cf |
+| Home Experience | d531c33a31eb2068c4c34de676b93d60c9941fb2 |
+| Explora Experience | 59f2ca1750b4f188b27ef161a26eff8cfe0d8d0b |
+| Investiga Experience | 4897ffff9aeb31c0dc5e31fc247e7b17ebb98bdc |
+| Starlight Experience | ad7a49a6ebcaf564c4ec517da708a415f43c74d9 |
+| Acceptance Criteria | 222d58e9323ae3cc6e277f9508128587206372e7 |
+| Development Decision Register | 6a3296cf8314efc8b7ba46c4401fd3b7cb4be89a |
+
+Recuperación exacta de los nueve documentos verificada. Alcance: aclaración normativa de las divergencias identificadas, no auditoría exhaustiva de todas las decisiones históricas ni cierre de QA. Queda revisión estática integral y regresión full.
