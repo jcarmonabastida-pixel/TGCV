@@ -4,7 +4,6 @@ pagefind: false
 ---
 
 **Isolated review candidate — not authorized for publication.**
-TI-001 · V012 NEXT2 · B196 · sheet v0.4 · EN
 
 **Methodological evidence — non-confirmatory primary result.** Case closed with a secondary traceability limitation. This neither confirms nor falsifies TGCV as a whole.
 
@@ -24,7 +23,7 @@ The design crosses four domains, five future-space operationalizations, four pre
 
 ![Design and primary contrast](/images/research/next2/ILL-02.en.svg)
 
-The pre-specified direct contrast compares INFORMATIVE and UNINFORMATIVE_NULL. There were 22,435 valid decisions overall and 11,182 in the primary comparison. Mixed-effects logistic regression used a decision-unit random intercept and adjusted for presentation, operationalization and domain. The full model includes the three-way action identity × future assignment × mapping condition interaction; the reduced model omits that three-way interaction.
+The pre-specified direct contrast compares the informative and uninformative null conditions. There were 22,435 valid decisions overall and 11,182 in the primary comparison. Mixed-effects logistic regression used a decision-unit random intercept and adjusted for presentation, operationalization and domain. The full model includes the three-way action identity × future assignment × mapping condition interaction; the reduced model omits that three-way interaction.
 
 ## Primary result
 The Akaike information criterion (AIC) compares model fit and complexity; a lower value favors the model in that comparison. The p-value is not the probability that the hypothesis is true.
@@ -41,15 +40,17 @@ The global contrast does not establish the predicted mechanism direction: strong
 ## Secondary check
 Mutual information quantifies statistical dependence between variables; it does not establish causality.
 
-The exploratory mutual-information (MI) difference MI(action;f) − MI(action;z) under the negative control is documented as 0.002143 bits. The audit found no reproducible computation artifact within the TI-001 scope: NOT_EXECUTED. It is not reproduced computational evidence and cannot replace the primary result.
+The exploratory mutual-information (MI) difference MI(action;f) − MI(action;z) under the negative control is documented as 0.002143 bits. The audit found no artifact allowing the computation to be reproduced. It is not reproduced computational evidence and cannot replace the primary result.
 
 ## What remains open?
 The result does not confirm the specific mechanism, but does not falsify the broader theory. Independent replication and evaluation of other operationalizations remain open. It establishes no causal, value, superiority or general Transformational Intelligence claim.
 
-## Related claims
-C16: bounded, non-confirmatory methodological qualification; no level change. C02, C07, C08, C10 and C11: no status change or positive propagation. It does not identify a general admissibility predicate, general temporal T_acc dynamics, a causal trajectory effect, a value pathway or cross-domain validity.
+## Relationship to TGCV research
 
-## Provenance and access
-Traceability note: the design specification declares 30 replicates per cell, but the generator implements three (REPLICATES = range(1,4)). The factorial product with three matches the 23,040 units in the audit, freeze and execution records. This describes the implemented design; the specification discrepancy remains recorded without changing the scientific source.
+The study provides a bounded, non-confirmatory methodological qualification of decision selection. It establishes no general transformation admissibility criterion, general temporal dynamics of accessible transformations, causal trajectory effect, value construction pathway or cross-domain validity. It does not change the scientific support for these questions.
 
-Matrix v1.51, B196, lines 196–240; audited revision d717c36831c7a203ec7cdc15c79bc23351f36e63. Primary result and secondary audit: integrity contrasted according to PT3.4; closure audit: repeatable without independent reference digest. Closure audit is not a new scientific execution. Own-material editorial authorization DEC-WEB-F3-PERM-001; links and downloads disabled in this candidate. See internal admission record.
+## References and scientific materials
+
+Study sources: design specification, experimental generator, execution record, primary contrast report, closure and secondary traceability audits. Links to original materials will be added when enabled.
+
+The specification declares thirty replicates per cell, whereas the generator implements three, consistent with the 23,040 registered decisions. The implemented design is described here. No reproducible computation has been located for the secondary check.

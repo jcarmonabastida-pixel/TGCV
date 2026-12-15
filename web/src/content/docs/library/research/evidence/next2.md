@@ -4,7 +4,6 @@ pagefind: false
 ---
 
 **Candidato aislado de revisión — no autorizado para publicación.**
-TI-001 · V012 NEXT2 · B196 · ficha v0.4 · ES
 
 **Evidencia metodológica — resultado primario no confirmatorio.** Expediente cerrado con limitación de trazabilidad secundaria. No implica confirmación ni refutación general de TGCV.
 
@@ -24,7 +23,7 @@ El diseño cruza cuatro dominios, cinco operacionalizaciones del espacio futuro,
 
 ![Diseño y contraste primario](/images/research/next2/ILL-02.es.svg)
 
-El contraste directo preespecificado compara INFORMATIVE y UNINFORMATIVE_NULL. Se registraron 22.435 decisiones válidas en total, 11.182 en la comparación primaria. Se empleó regresión logística de efectos mixtos, con intercepto aleatorio por unidad de decisión y ajustes por presentación, operacionalización y dominio. El modelo completo incorpora la interacción triple identidad de acción × asignación futura × condición de mapeo; el reducido omite esa interacción triple.
+El contraste directo preespecificado compara la condición informativa y la nula no informativa. Se registraron 22.435 decisiones válidas en total, 11.182 en la comparación primaria. Se empleó regresión logística de efectos mixtos, con intercepto aleatorio por unidad de decisión y ajustes por presentación, operacionalización y dominio. El modelo completo incorpora la interacción triple identidad de acción × asignación futura × condición de mapeo; el reducido omite esa interacción triple.
 
 ## Resultado primario
 El criterio de información de Akaike (AIC) compara ajuste y complejidad de modelos; un valor menor favorece el modelo en esa comparación. El valor p no mide la probabilidad de que la hipótesis sea cierta.
@@ -41,15 +40,17 @@ El contraste global no establece la dirección prevista del mecanismo: mayor dep
 ## Comprobación secundaria
 La información mutua cuantifica dependencia estadística entre variables; no establece causalidad.
 
-La diferencia exploratoria de información mutua (MI, mutual information) MI(action;f) − MI(action;z) en el control negativo figura documentada como 0,002143 bits. La auditoría no encontró artefacto de cálculo reproducible en el ámbito TI-001: NOT_EXECUTED. No es evidencia computacional reproducida ni reemplaza el resultado primario.
+La diferencia exploratoria de información mutua (MI, mutual information) MI(action;f) − MI(action;z) en el control negativo figura documentada como 0,002143 bits. La auditoría no encontró un artefacto que permitiera reproducir el cálculo. No es evidencia computacional reproducida ni reemplaza el resultado primario.
 
 ## ¿Qué queda abierto?
 El resultado no confirma el mecanismo concreto, pero tampoco refuta la teoría general. Quedan abiertas la replicación independiente y la evaluación de otras operacionalizaciones. No acredita causalidad, valor, superioridad ni Inteligencia Transformacional general.
 
-## Afirmaciones relacionadas
-C16: calificación metodológica acotada, no confirmatoria; sin cambio de nivel. C02, C07, C08, C10 y C11: sin cambio de estado ni propagación positiva. No identifica un predicado general de admisibilidad, dinámica temporal general de T_acc, efecto causal sobre trayectorias, vía de valor ni validez transversal.
+## Relación con la investigación de TGCV
 
-## Procedencia y acceso
-Nota de trazabilidad: la especificación de diseño declara 30 repeticiones por celda, pero el generador implementa tres (REPLICATES = range(1,4)). El producto factorial con tres coincide con las 23.040 unidades de los registros de auditoría, congelación y ejecución. Se describe el diseño implementado; la discrepancia de la especificación permanece registrada, sin modificar la fuente científica.
+El estudio aporta una calificación metodológica acotada y no confirmatoria al examen de la selección de decisiones. No establece un criterio general de admisibilidad de transformaciones, una dinámica temporal general de las transformaciones accesibles, un efecto causal sobre trayectorias, una vía de construcción de valor ni validez transversal. No modifica el respaldo científico de estas cuestiones.
 
-Matriz v1.51, B196, líneas 196–240; revisión auditada d717c36831c7a203ec7cdc15c79bc23351f36e63. Resultado primario y auditoría secundaria: integridad contrastada según PT3.4; auditoría de cierre: repetible sin patrón independiente. La auditoría de cierre no es una nueva ejecución científica. Autorización editorial propia DEC-WEB-F3-PERM-001; enlaces y descargas no activados en este candidato. Véase registro interno de admisión.
+## Referencias y materiales científicos
+
+Fuentes del estudio: especificación del diseño, generador experimental, registro de ejecución, informe del contraste primario y auditorías de cierre y de trazabilidad secundaria. Los enlaces a materiales originales se incorporarán cuando estén habilitados.
+
+La especificación declara treinta repeticiones por celda, mientras que el generador implementa tres, coherentes con las 23.040 decisiones registradas. Aquí se describe el diseño implementado. La comprobación secundaria no dispone de un cálculo reproducible localizado.
