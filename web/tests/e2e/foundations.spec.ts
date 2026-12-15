@@ -76,7 +76,7 @@ for (const lang of ['es', 'en']) {
       await page.setViewportSize({width,height});
       await page.goto(`/${lang === 'en' ? 'en/' : ''}library/foundations/systems-thinking/`);
       for (const theme of ['light','dark']) {
-        await page.locator('starlight-theme-select select').selectOption(theme);
+        await page.locator('.tgcv-starlight-header starlight-theme-select select').selectOption(theme);
         await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
         await page.evaluate(() => document.fonts.ready);
         const layout = await page.locator('.tgcv-starlight-header').evaluate(el => {
