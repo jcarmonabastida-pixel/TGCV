@@ -51,3 +51,8 @@ Dirección confirma el centrado visual en Concepto y Core ES (2467c6cdf083594672
 ### DEC-WEB-SCI-001 (2026-12-16)
 
 Dirección aprueba comunicación científica mediante contenidos de Investigación y fichas resumen F3 ES/EN, sin enlaces ni exposición de artefactos internos. Mantener referencias externas, fuentes originales de datos, trazabilidad interna y reservas científicas. No se exige acceso público a originales; STOP materiales y permisos siguen vigentes. Cierre administrativo PT3.4 sujeto a contraste de criterios restantes y TRACK; no equivale a verificación material integral.
+
+
+### PT2.3-REV-FINAL-001 · Retorno humano 2026-12-16
+
+Dirección confirma favorablemente las dos comprobaciones restantes: tablas sin división silábica y composición de Guía de investigación. Se conserva la validación previa de navegación oscura, índice, visión, evidencias y centrado de ecuaciones. Candidato 87f72ce820c13250579e1ffb3c4acbaa9920f1ed. Revisión humana de los correctivos favorable; no equivale a aceptación formal del WP. Pendientes reconciliación residual, resolución de referencias externas y QA hospedada final.
