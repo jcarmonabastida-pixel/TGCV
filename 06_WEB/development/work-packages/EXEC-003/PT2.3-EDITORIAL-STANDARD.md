@@ -45,3 +45,8 @@ Dirección valida responsive de tarjetas a 1152 × 900. Adoptar columnas según 
 ### PT2.3-COR-MATH-001 — normalización matemática (2026-12-16)
 
 Dirección confirma el centrado visual en Concepto y Core ES (2467c6cdf083594672602dfde36bc4b4dcc83def). Las ecuaciones independientes deben usar delimitadores `$$` en líneas propias, con la expresión entre ellos; las fórmulas en línea conservan `$...$`. Remark-math y rehype-katex generan el bloque nativo KaTeX, sin nuevas sobrescrituras CSS. Este criterio sustituye la tolerancia provisional de alineación izquierda para ecuaciones independientes. Candidato bilingüe e14df024101622c1fbfcbfe78d41487a41b1067a; QA integrada y comprobación EN pendientes. No implica aceptación de PT2.3.
+
+
+### Correctivo final de tablas e índice (2026-12-16)
+
+Tablas: text-align:left, hyphens:none, saltos entre palabras y desplazamiento horizontal de tabla cuando proceda. Índice En esta página: etiquetas completas en varias líneas, sin truncamiento, ambos temas e idiomas. Regresión hyphens:auto detectada en revisión humana; candidato 39810aa369ab7517228ca49d9cc8eade2fbd3943. Verificación visual y QA pendientes.
