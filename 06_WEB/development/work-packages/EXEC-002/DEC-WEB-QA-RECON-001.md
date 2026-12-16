@@ -96,3 +96,7 @@ Depósito confirmado en TGCV-Evidence, commit f1df7d5a2da3284fbfa8fded856021f2b7
 
 ## PT2.2-QA-FINAL · Cierre de custodia · 2026-12-16
 Dirección confirma recuperación independiente desde TGCV-Evidence, commit f1df7d5a2da3284fbfa8fded856021f2b7907243, y resultado literal `PT2.2-QA-FINAL-49621323934.zip: OK` mediante sha256sum -c SHA256SUMS. Custodia PASS y cerrada. Pendientes revisión humana EN restante, autorización de integración y sincronización TRACK. No modificación de main ni cierre formal PT2.2.
+
+
+## PT2.2-ACC-FINAL · Aceptación definitiva · 2026-12-16
+Dirección confirma expresamente las seis comprobaciones humanas EN favorables: identidad y descriptor, composición del buscador, selector de tema, tres niveles de navegación, responsive y equivalencia ES/EN. Aceptación definitiva del diseño Starlight, candidato c23bdea423d8045439df37242de631ab2f09cf0b, incluidos AJ-18 a AJ-22. QA específica 198 PASS; regresión 906 PASS, 48 omisiones justificadas, cero fallos; custodia cerrada en TGCV-Evidence f1df7d5a2da3284fbfa8fded856021f2b7907243. No reabrir diseño salvo defecto acreditado. Pendientes integración técnica autorizada, cierre formal del paquete y sincronización TRACK; no autorización implícita de main.
