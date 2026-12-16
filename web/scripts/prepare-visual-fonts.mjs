@@ -13,6 +13,7 @@ for (const weight of weights) {
     const url = face.match(/url\(\.\/files\/([^)]*\.woff2)\)/);
     if (!url) throw new Error('Missing WOFF2 in font declaration');
     const data = await readFile(resolve(fonts, 'files', url[1]));
+    if (!url[1].includes('-latin-') && !url[1].includes('-latin-ext-')) continue;
     faces.push(face.replace(/src:[^;]+;/, 'src:url(data:font/woff2;base64,' + data.toString('base64') + ') format("woff2");'));
   }
 }
