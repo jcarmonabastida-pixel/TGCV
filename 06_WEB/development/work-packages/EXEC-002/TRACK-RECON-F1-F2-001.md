@@ -12,3 +12,7 @@ Mandato de Dirección: resolver conjuntamente desfase F1/F2 sin reabrir diseños
 | PT2.2 | Acta a1f9c40b y TRACK ef1db67a | Cerrado, sin nueva transición. |
 
 Fuentes: TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md, TGCV_WEB_ACCEPTANCE_CRITERIA.md, TGCV_WEB_STARLIGHT_EXPERIENCE_v0.1.md, work-packages/PT1.3-QA-FINAL-001/README.md y suites exactas del candidato. Pendiente resolución agrupada de Dirección sobre alcance de cierre y reservas; no modificar TRACK hasta contar con hechos acreditados. No confundir aceptación de diseño, cierre de WP, integración global y publicación.
+
+
+## TRACK-RECON-F1-F2-001 · Resolución de Dirección · 2026-12-16
+Dirección aprueba expresamente las cinco resoluciones: PT1.1 ratificado cerrado y reservas QA superadas actualizadas; PT1.2 Explora, PT1.3 Investiga, PT1.4 Aprende (revisión humana integral favorable confirmada) y PT2.1 Starlight aceptados y cerrados. PT2.2 permanece cerrado. Evidencia transversal: run 49621323934, 906 PASS, 48 omisiones justificadas, candidato c23bdea423d8045439df37242de631ab2f09cf0b, integración aislada 42293a00bb89e0652242d5ea16298ebd542c1c37. No atribuir suite específica inexistente a Aprende ni cobertura de tres corpus a Fundamentos. Validación específica de Investigación y Libro trasladada a PT2.3 y PT2.4; preservar limitaciones de accesibilidad no acreditadas, dependencias futuras y puertas de publicación. Autorizada sincronización agrupada TRACK; pendiente commit atómico y verificación visor. No modificar producto ni main.
