@@ -71,3 +71,7 @@ To examine whether the representation can transfer to other domains, we conducte
 Independent replication of the trajectory contribution, empirical causal extension of the synthetic result, separate value prediction, longer-horizon trajectory sufficiency, transversal usefulness and comparison with prior art are distinct questions. Resolving one does not automatically resolve the others.
 
 These findings enable intervention hypotheses and exploration of their transfer potential.
+
+## External source for the rural banking study
+
+- Barboni, G., Field, E. & Pande, R. (2022). [Rural Banks Can Reduce Poverty: Experimental Evidence from 870 Indian Villages](https://isps.yale.edu/resource/rural-banks-can-reduce-poverty-experimental-evidence-from-870-indian-villages). Yale ISPS (institutional record; distinct from the TGCV analysis).
