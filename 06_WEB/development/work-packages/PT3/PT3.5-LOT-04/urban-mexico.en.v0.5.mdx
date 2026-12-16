@@ -1,0 +1,56 @@
+---
+title: "Urban infrastructure and transformation possibilities"
+pagefind: false
+---
+
+import ScientificFigure from '../../../../../../components/ScientificFigure.astro';
+
+Editorial candidate — not authorised for publication.
+
+## Question
+
+Does a randomized intervention change the net number of structurally accessible transformations?
+
+## Context
+
+McIntosh, Alegría, Ordóñez and Zenteno (2018) study urban investment in Mexico. 370 polygons were randomized, 176 treatment and 194 control.
+
+## Main finding
+
+No statistically detectable effect was found on the bounded outcome.
+
+## Design
+
+Openings and closures were defined for six dimensions: water, sewerage, electricity, curbs and medians, sidewalks and paving. Opening is feasible below full coverage; closure above zero coverage. Assignment is excluded from these rules.
+
+<ScientificFigure light="/images/research/lot04/urban-universe.en.light.svg" dark="/images/research/lot04/urban-universe.en.dark.svg" alt={"Twelve candidate transformations"} caption={"Twelve candidate transformations"} />
+
+## Results
+
+The indicator is subsequent minus initial cardinality:
+
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Δ</mi><msub><mi>T</mi><mtext>net</mtext></msub><mo>=</mo><mo>|</mo><msubsup><mi>T</mi><mrow><mtext>acc</mtext><mo>,</mo><mn>1</mn></mrow><mo>*</mo></msubsup><mo>|</mo><mo>−</mo><mo>|</mo><msubsup><mi>T</mi><mrow><mtext>acc</mtext><mo>,</mo><mn>0</mn></mrow><mo>*</mo></msubsup><mo>|</mo></mrow></math>
+
+Conceptual example: if the set changes from A, B, C, D to A, B, C, E, membership changes but the indicator is zero. The estimand concerns this bounded structural measure, not all effective accessibility.
+
+Among 342 longitudinal polygons, 238 have changes in the accessible set and 217 have nonzero net cardinality change. The intention-to-treat estimate was −0.0314; 95% interval [−0.309, 0.246], p = 0.8354 using a cluster bootstrap with 9,999 draws.
+
+<ScientificFigure light="/images/research/lot04/urban-changes.en.light.svg" dark="/images/research/lot04/urban-changes.en.dark.svg" alt={"Changes in 342 polygons"} caption={"Changes in 342 polygons"} />
+
+<ScientificFigure light="/images/research/lot04/urban-effect.en.light.svg" dark="/images/research/lot04/urban-effect.en.dark.svg" alt={"Estimate and 95% interval"} caption={"Estimate and 95% interval"} />
+
+## Checks
+
+The outcome was frozen before testing as subsequent minus initial cardinality. Economic outcomes were excluded from accessibility rules.
+
+## Limits and open questions
+
+Municipal interference remains unresolved. The value pathway was not executed. Non-significance does not demonstrate zero effect.
+
+## Relationship to TGCV
+
+The case demonstrates bounded falsifiable testing, not general confirmation or refutation of TGCV.
+
+## Scientific references
+
+McIntosh, Alegría, Ordóñez and Zenteno (2018), The Neighborhood Impacts of Local Infrastructure Investment: Evidence from Urban Mexico. [DOI 10.1257/app.20160429](https://doi.org/10.1257/app.20160429). OpenICPSR 113705, version 1. TGCV causal closure report.
