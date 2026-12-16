@@ -1,6 +1,6 @@
 ---
 title: Ingeniería de Sistemas
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/systems-engineering.svg)
