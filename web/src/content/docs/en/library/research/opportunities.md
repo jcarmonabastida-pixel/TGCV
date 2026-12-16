@@ -98,3 +98,8 @@ In manufacturing, identifying a technical alternative is insufficient when its d
 Software dependency evolution suggests monitoring changing possibilities. Adaptive models suggest research on reconfiguration and process redesign. Rural banking informs questions about service access and trajectories. Synthetic value experiments inform comparison of alternatives through independent endpoints. Transformational intelligence raises decision-support hypotheses. These signals are neither validated applications nor new admissions to the controlled map.
 
 Each context opens questions requiring specific methods and designs, developed in the research guide.
+
+## Research sources and evidence
+
+- [Industrial opportunity map](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/MOI/TGCV-EXT-MOI-001_v0.2.md).
+- [Audit of synthetic cross-domain experiments](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/SIP/TGCV_APPLICATION_FIT_WP2_TSTC_POST_EXECUTION_AUDIT_002.md).
