@@ -622,3 +622,8 @@ Dirección confirma alcance transversal obligatorio: Fundamentos, Investigación
 ## DEC-WEB-ILL-004 — Contenido editorial nativo de Starlight
 
 Dirección autoriza la transformación de V01 y V13–V18 en contenido HTML semántico y la generación del corpus integrado PT2.3. Aplicación transversal a Fundamentos, Investigación, registro científico, libro y futuros contenidos: texto indexable y accesible, iconos independientes, diseño responsive y tema activo; SVG completo reservado a representaciones gráficas con valor explicativo. V01 índice navegable; V02–V12 ilustraciones científicas; V13–V18 composiciones editoriales nativas. Conservar originales como referencias. Candidato aislado web/ill-003-transversal; no publicación ni modificación de main. Validación de compilación, accesibilidad, representación matemática y referencias pendiente.
+
+
+## DEC-WEB-ILL-005 — Correctivo de revisión integrada PT2.3
+
+Dirección solicita siete ajustes: eliminar abreviatura redundante de Inteligencia Transformacional ES/EN; homogeneizar tarjetas V01; centrar ecuaciones independientes; corregir delimitadores en instanciación didáctica y diccionario; sustituir código Mermaid visible por V08 existente; garantizar tablas responsive. Infraestructura matemática persistida en b4bbfc9e58740163435f43293ef2c5f925faf4f0; candidato correctivo ab067acd9296dd6c5996efa9dba2e39d35b77164. Aplicación transversal según Starlight Experience. Revisión visual y QA pendientes; no cierre ni publicación.
