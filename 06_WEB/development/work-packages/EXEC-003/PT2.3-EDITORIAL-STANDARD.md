@@ -15,3 +15,8 @@ F07 causalidad: C09 empírico delimitado y C10 sintético delimitado V_CONT; est
 F08 transición arquitectónica: Core intacto; derivación gobernada pendiente, no incorporar arquitectura candidata como consolidada.
 ## Controles de aceptación
 Cobertura de formulaciones vigentes y de instanciaciones experimentales seleccionadas; cada fórmula clasificada como definición vigente, operacionalización específica, derivación didáctica o hipótesis; no regresión de niveles causales; sin identificadores internos en prosa, captions, alt, títulos ni navegación; referencias públicas verificadas; equivalencia ES/EN; ejemplos diferenciados de resultados; diagramas accesibles y modo oscuro; auditoría de páginas existentes sin modificación unilateral. No declarar corpus completo hasta recuperación especializada y revisión de seis pares.
+
+
+## Contextualización narrativa de la investigación — criterio aprobado
+
+Cada primera mención pública de un estudio debe identificarlo mediante un título descriptivo, su pregunta científica, contexto y naturaleza (análisis de datos externos, experimento propio, reconstrucción o revisión). Desarrollar metodología, hallazgo, contribución y transición a la siguiente pregunta sin imponer una plantilla mecánica. No atribuir a TGCV la ejecución de intervenciones externas analizadas. Las menciones posteriores deben recuperar el referente descriptivo, no introducir resultados como hechos aislados. Aplicar en ES/EN, figuras y pies. Los códigos internos permanecen exclusivamente en trazabilidad editorial. El índice visual articula las seis preguntas conductoras; los enlaces se activarán solo tras verificar destinos. Preservar el estado científico vigente y separar evidencia de hipótesis de aplicación.
