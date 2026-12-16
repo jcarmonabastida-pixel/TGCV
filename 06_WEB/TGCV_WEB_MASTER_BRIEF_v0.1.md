@@ -2067,3 +2067,8 @@ Aprobado por Dirección. Extender claro, oscuro y automático a toda la platafor
 Requisito de no regresión: cada adaptación temática específica se conserva en su Experience canónica; no sustituir diagramas originales ni alterar semántica, copy o composición clara. Verificar los correctivos en futuras integraciones.
 
 Candidato temático `web/theme-001` en `0903c7ee020c4d89bb9d79cbf65ed7d9465a7747`. Mantener modo claro aprobado. Validación final pendiente; no implica integración ni publicación.
+
+
+### DEC-WEB-SCI-001 (2026-12-16)
+
+Dirección aprueba comunicación científica mediante contenidos de Investigación y fichas resumen F3 ES/EN, sin enlaces ni exposición de artefactos internos. Mantener referencias externas, fuentes originales de datos, trazabilidad interna y reservas científicas. No se exige acceso público a originales; STOP materiales y permisos siguen vigentes. Cierre administrativo PT3.4 sujeto a contraste de criterios restantes y TRACK; no equivale a verificación material integral.
