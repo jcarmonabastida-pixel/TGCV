@@ -20,7 +20,7 @@ Analysis of 516,061 adjacent version pairs distinguished 3,786 contractions, 8,2
 
 ### From possibility spaces to people's lives
 
-Observing structural change is not enough to establish whether it influences what happens next. Studying that relationship requires an identifiable intervention and a subsequent trajectory that can be measured separately. To investigate that relationship, we conducted an empirical study of rural bank branch opening, analysing a randomized early-opening design. The case distinguishes structural service availability from subsequent household decisions.
+Observing structural change is not enough to establish whether it influences what happens next. Studying that relationship requires an identifiable intervention and a subsequent trajectory that can be measured separately. We conducted a TGCV analysis of the rural bank branch opening study by [Barboni, Field and Pande (2022)](https://isps.yale.edu/resource/rural-banks-can-reduce-poverty-experimental-evidence-from-870-indian-villages), based on a randomized early-opening design. The case distinguishes structural service availability from subsequent household decisions.
 
 The distinction matters: defining access to a loan by whether it was taken up would confuse possibility with realization. Random assignment of early opening allows changes in access conditions to be studied without defining them through later behaviour.
 
@@ -48,7 +48,7 @@ The favorable mechanism was embedded in the synthetic generator. Recovering it s
 
 Transformational intelligence poses an experimental challenge: a choice apparently sensitive to the future could reflect a stable action preference. To distinguish these explanations, we developed a series of selection experiments reassigning future transformation structures.
 
-In one experiment, reassignment produced a condition-dependent reorganization of the correspondence between selected action and associated profile. The interaction test between action identity, profile and condition yielded a chi-square statistic of 2902.9464 with nine degrees of freedom. This locates a difference in that correspondence but does not identify a unique mechanism or establish general transformational intelligence.
+In one exploratory experiment, reassignment produced a condition-dependent reorganization of the correspondence between selected action and associated profile. The interaction test between action identity, profile and condition yielded a chi-square statistic of 2902.9464 with nine degrees of freedom. This locates a difference in that correspondence but does not identify a unique mechanism or establish general transformational intelligence.
 
 A complementary methodological study examined design sensitivity through Monte Carlo simulation: forty design conditions and one thousand replicates per condition. Null calibration and increasing power behavior inform future test design, rather than establish construct validity. The question remains how to convincingly discriminate future-possibility tracking from alternative explanations.
 
