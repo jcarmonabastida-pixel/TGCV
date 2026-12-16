@@ -37,3 +37,8 @@ Exigir claves resolubles en ambas direcciones salvo pendientes explícitos, cero
 Estimación preliminar de planificación de 4–8 h de agente y 2–4 h humanas para inventario y primer cotejo de fuentes accesibles. Reestimar tras identificar objetos únicos, volumen y licencias. Esperas externas y revisión jurídica sin cuantificar. Sin gasto previsto. No altera la línea base.
 
 PT3.5 consumirá solo resultados revisados para redactar pares ES/EN y manifiesto con reservas. PT3.6 resolverá rutas del mismo idioma sobre destinos aprobados y comprobará integración. Sin inicio de sucesores, cambios de fuentes, web o contratos compartidos, escrituras remotas de candidato, publicación, Actions, TinyFish, corrector ni API de pago.
+
+
+### DEC-WEB-SCI-001 (2026-12-16)
+
+Dirección aprueba comunicación científica mediante contenidos de Investigación y fichas resumen F3 ES/EN, sin enlaces ni exposición de artefactos internos. Mantener referencias externas, fuentes originales de datos, trazabilidad interna y reservas científicas. No se exige acceso público a originales; STOP materiales y permisos siguen vigentes. Cierre administrativo PT3.4 sujeto a contraste de criterios restantes y TRACK; no equivale a verificación material integral.
