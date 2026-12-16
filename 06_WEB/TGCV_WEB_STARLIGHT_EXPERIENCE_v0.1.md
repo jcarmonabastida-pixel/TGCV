@@ -158,3 +158,8 @@ Por indicación de Dirección, alinear a la izquierda encabezados y textos de ce
 ## PT2.3-DOC-FINAL-001 · Búsqueda y prevención de regresiones · 2026-12-16
 
 Las páginas documentales destinadas a búsqueda deben estar indexadas por Pagefind en ambos idiomas; no usar pagefind: false salvo exclusión editorial explícita y justificada. La indexación en candidato QA no autoriza publicación. Comprobar generación del índice en build, acceso desde preview, apertura por teclado, Escape y restitución de foco, resultados de título conocido y navegación a ruta exacta del idioma. La incidencia COR-007 se debió a exclusión de ocho páginas de Fundamentos, no a ausencia del índice. Candidato e9457120b3104929e868af037a7da83af1b8ed8d, run 49850439059: 906 PASS (783 E2E, 123 accesibilidad), tres motores y tres perfiles. Ampliar cobertura a los otros tres conceptos y consultas genéricas; no inferir cobertura de cinco configuraciones visuales de todo el corpus ni certificación WCAG. Mantener DEC-WEB-ILL-004/005 y revisión humana pendiente.
+
+
+### PT2.3-COR-VIS · Disposición final 2026-12-16
+
+Dirección valida responsive de tarjetas a 1152 × 900. Adoptar columnas según ancho útil (mínimo 19rem limitado al 100% del contenedor), sin rupturas arbitrarias de títulos. Centrado de ecuaciones independientes preferente, no obligatorio; alineación izquierda aceptable. Dos intentos de centrado sin efecto visual retirados; preservar estilos matemáticos del candidato base. Candidato limpio 3448659b98ecce76335d16d9a649fc7b10ce3573; recuperación remota verificada. Pendiente QA técnica del nuevo SHA y restantes puertas editoriales y bibliográficas; no implica aceptación global ni actualización TRACK.
