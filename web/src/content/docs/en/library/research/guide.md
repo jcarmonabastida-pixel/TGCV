@@ -40,13 +40,48 @@ The systematic review identified close antecedents and local redundancy. The pos
 
 Imagine studying whether changing an AI agent's permissions alters its possibilities for solving a task. Observing that the agent completed a task and retrospectively inferring that all operations used were accessible would not suffice. We must reconstruct the conditions under which it could act before knowing the outcome.
 
-1. **Delimit the question.** Identify the relationship, unit of analysis, system, time horizon and observations that could refute the explanation.
-2. **Understand prior work.** Consult literature, existing experiments and their boundaries; select a conventional reference representation.
-3. **Operationalize accessibility.** Identify candidate transformations, state, context, constraints and an outcome-independent admissibility rule. Exhaustive enumeration is not mandatory if concrete candidates suffice to answer the question.
-4. **Freeze the design before observing outcomes.** Fix decision-time conditions, temporal rules, controls, metrics, stopping criteria and inference boundaries.
-5. **Execute or reconstruct.** Record transitions, realized transformations, conditions and deviations. Preserve data, versions, code and configuration where appropriate.
-6. **Test and reproduce.** Compare explanations, verify execution, seek negative controls and distinguish exact replay from independent replication.
-7. **Interpret and integrate.** Communicate favorable, negative and indeterminate findings, their scope and remaining questions. Incorporate learning without unjustifiably broadening scientific claims.
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-17-0 "></span><div>
+
+**Delimit the question.** Identify the relationship, unit of analysis, system, time horizon and observations that could refute the explanation.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-17-1 "></span><div>
+
+**Understand prior work.** Consult literature, existing experiments and their boundaries; select a conventional reference representation.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-17-2 "></span><div>
+
+**Operationalize accessibility.** Identify candidate transformations, state, context, constraints and an outcome-independent admissibility rule. Exhaustive enumeration is not mandatory if concrete candidates suffice to answer the question.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-17-3 cv"></span><div>
+
+**Freeze the design before observing outcomes.** Fix decision-time conditions, temporal rules, controls, metrics, stopping criteria and inference boundaries.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-17-4 cv"></span><div>
+
+**Execute or reconstruct.** Record transitions, realized transformations, conditions and deviations. Preserve data, versions, code and configuration where appropriate.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-17-5 cv"></span><div>
+
+**Test and reproduce.** Compare explanations, verify execution, seek negative controls and distinguish exact replay from independent replication.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-17-6 cv"></span><div>
+
+**Interpret and integrate.** Communicate favorable, negative and indeterminate findings, their scope and remaining questions. Incorporate learning without unjustifiably broadening scientific claims.
+
+</div></div>
+
 
 This process does not authorize execution. Each new operation requires its own design, preflight checks and applicable authorization.
 
@@ -67,14 +102,54 @@ Causal tests must examine assignment or identification strategy, prior comparabi
 
 The programme's work can be organized into eight connected areas:
 
-- **Scientific consolidation:** maintain coherence between concepts, claims, evidence and boundaries.
-- **Transformational dynamics:** study the evolution of accessible spaces and structural consequences.
-- **Cross-domain applicability:** operationalize, compare and translate across heterogeneous domains.
-- **Transformational intelligence:** differentiate and test the construct and its mechanisms.
-- **Trajectories, outcomes and value:** replicate empirical causal evidence, extend synthetic value evidence and evaluate prediction separately.
-- **Transfer:** formulate application hypotheses, mature instruments and design controlled demonstrators.
-- **Architecture and ontology:** assess the sufficiency of current distinctions and review the Core only when warranted by evidence.
-- **Doctoral research:** articulate falsifiable questions, prior work, designs and cumulative contributions.
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-0 "></span><div>
+
+**Scientific consolidation:** maintain coherence between concepts, claims, evidence and boundaries.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-1 "></span><div>
+
+**Transformational dynamics:** study the evolution of accessible spaces and structural consequences.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-2 "></span><div>
+
+**Cross-domain applicability:** operationalize, compare and translate across heterogeneous domains.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-3 cv"></span><div>
+
+**Transformational intelligence:** differentiate and test the construct and its mechanisms.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-4 cv"></span><div>
+
+**Trajectories, outcomes and value:** replicate empirical causal evidence, extend synthetic value evidence and evaluate prediction separately.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-5 cv"></span><div>
+
+**Transfer:** formulate application hypotheses, mature instruments and design controlled demonstrators.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-6 cv"></span><div>
+
+**Architecture and ontology:** assess the sufficiency of current distinctions and review the Core only when warranted by evidence.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-7 cv"></span><div>
+
+**Doctoral research:** articulate falsifiable questions, prior work, designs and cumulative contributions.
+
+</div></div>
+
 
 These are not eight authorized projects or a schedule. They form a research map. Proposal priority depends on uncertainty reduction, falsification, independent reproducible evidence, preservation of domain meaning and required effort.
 
