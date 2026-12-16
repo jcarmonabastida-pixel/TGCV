@@ -71,3 +71,7 @@ Para comprobar si la representación puede trasladarse a otros dominios, desarro
 La replicación independiente de la contribución a trayectorias, la extensión causal empírica del resultado sintético, la predicción separada de valor, la suficiencia de trayectorias de mayor horizonte, la utilidad transversal y la comparación con antecedentes son preguntas distintas. Resolver una no cierra automáticamente las demás.
 
 Estos resultados permiten formular hipótesis de intervención y explorar su potencial de transferencia.
+
+## Fuente externa del estudio de banca rural
+
+- Barboni, G., Field, E. & Pande, R. (2022). [Rural Banks Can Reduce Poverty: Experimental Evidence from 870 Indian Villages](https://isps.yale.edu/resource/rural-banks-can-reduce-poverty-experimental-evidence-from-870-indian-villages). Yale ISPS (registro institucional; análisis TGCV diferenciado).
