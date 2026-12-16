@@ -1,0 +1,54 @@
+---
+title: "Accesibilidad dinámica en sistemas autoadaptativos"
+pagefind: false
+---
+
+import ScientificFigure from '../../../../../components/ScientificFigure.astro';
+
+**Candidato aislado — no autorizado para publicación.**
+
+## Pregunta
+
+¿Puede reconstruirse la accesibilidad antes de observar el resultado?
+
+## Contexto
+
+SWIM permite estudiar decisiones de adaptación de recursos y servicio. Una acción candidata puede existir aunque no sea admisible en el estado actual: por ejemplo, retirar un servidor cuando solo queda uno.
+
+Sistema SWIM de adaptación de recursos y nivel de servicio.
+
+<ScientificFigure light="/images/research/lot02/swim-r0-system.es.light.svg" dark="/images/research/lot02/swim-r0-system.es.dark.svg" alt={"Distinción entre estado, accesibilidad y selección."} caption={"Distinción entre estado, accesibilidad y selección."} />
+
+## Hallazgo principal
+
+La accesibilidad cambia con el estado y es reconstruible independientemente del resultado posterior.
+
+## Diseño
+
+Reconstrucción de una ejecución congelada mediante semántica de origen y registros de ejecución.
+
+<ScientificFigure light="/images/research/lot02/swim-r0-capacity.es.light.svg" dark="/images/research/lot02/swim-r0-capacity.es.dark.svg" alt={"Límites de capacidad que condicionan añadir o retirar servidores."} caption={"Límites de capacidad que condicionan añadir o retirar servidores."} />
+
+## Resultados
+
+La reconstrucción separa las condiciones previas de admisibilidad de la selección posterior. En los intervalos 600–660 y 4680–4740 cambia la accesibilidad de añadir servidores; en 660–3960 y 3960–4680 cambia la de retirarlos.
+
+Añadir y retirar servidores y modificar el nivel de servicio son familias diferenciadas. La accesibilidad de añadir o retirar servidores cambia al alcanzar límites de capacidad.
+
+<ScientificFigure light="/images/research/lot02/swim-r0-access.es.light.svg" dark="/images/research/lot02/swim-r0-access.es.dark.svg" alt={"Cambios de accesibilidad reconstruidos en la ejecución."} caption={"Cambios de accesibilidad reconstruidos en la ejecución."} />
+
+## Comprobaciones
+
+Se documentan controles de procedencia, reproducibilidad y ausencia de dependencia del resultado.
+
+## Límites y preguntas abiertas
+
+No acredita generalidad, novedad transversal ni utilidad industrial.
+
+## Relación con TGCV
+
+Operacionalización metodológica de la distinción entre existencia, accesibilidad, selección y resultado.
+
+## Referencias científicas
+
+Registro científico de referencia: TGCV_SWIM_REACTIVE0_OPERATIONALIZATION_DISPOSITION_001. Referencia pública pendiente de admisión.
