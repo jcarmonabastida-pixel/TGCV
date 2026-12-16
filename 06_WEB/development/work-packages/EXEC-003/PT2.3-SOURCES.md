@@ -33,3 +33,17 @@ Ocho DOI inventariados en copy v0.20. Correcciones candidatas de revisión: Ross
 ### Puerta editorial
 
 Separar referencias públicas verificadas de trazabilidad interna; no publicar registros de gobernanza sin autorización. Mantener copy histórico, producir revisión bilingüe derivada tras resolver reservas y comprobar correspondencia de las catorce páginas, incluidos enlaces, fórmulas y composiciones. Repetir QA afectada sobre nuevo candidato. No modificar main, TRACK ni estado de aceptación por esta adenda.
+
+
+### Contraste externo 2026-12-16
+
+Identidad bibliográfica de ocho DOI corroborada mediante registros editoriales o bibliográficos y versiones de registro. No equivale a prueba HTTP directa 8/8.
+- Gheibi/Weyns: versión de registro ACM, 19(1), artículo 5, 57 páginas: https://urn.kb.se/resolve?urn=urn:nbn:se:lnu:diva-129008
+- Dagnino/Mariani: páginas 321–341 confirmadas: https://link.springer.com/chapter/10.1007/978-3-540-49465-2_17
+- Cunha/Madeira/Barbosa: congreso 2024, edición 2026 según versión editorial LNCS 15551, 105–111: https://lmf.di.uminho.pt/Ibex/cunha25d.pdf ; https://dblp.uni-trier.de/rec/conf/sefm/CunhaMB24.html
+- Ross/Jirsa/McIntosh: 61(5), e70038: https://pubmed.ncbi.nlm.nih.gov/40075500/
+- Maidens et al.: 49(7), 2017–2029: https://www.sciencedirect.com/science/article/pii/S0005109813001891
+- Smith/Whitehead: PCGames@FDG 2010, 4:1–4:7: https://dblp.org/rec/conf/fdg/0001W10.html
+- Teece et al.: 18(7), 509–533, 1997: https://doi.org/10.1002/%28SICI%291097-0266%28199708%2918%3A7%3C509%3A%3AAID-SMJ882%3E3.0.CO%3B2-Z
+- Devereaux et al.: 34, 489–514: https://link.springer.com/article/10.1007/s00191-024-00855-9
+- Yale ISPS registro institucional Barboni, Field y Pande (2022), https://isps.yale.edu/resource/rural-banks-can-reduce-poverty-experimental-evidence-from-870-indian-villages . No citar el manuscrito preliminar que solicita no ser citado. Falta enlace directo de dataset D178 y autorización de enlaces internos.
