@@ -12,27 +12,27 @@ TGCV ofrece así un espacio de investigación para disciplinas diferentes: desde
 
 ## Las preguntas que orientan el programa
 
-### ¿Cómo evolucionan las posibilidades de transformación?
+### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-16-0 "></span> ¿Cómo evolucionan las posibilidades de transformación?
 
 El estudio de ecosistemas de software ha mostrado que una estructura accesible puede reconfigurarse sin crecer y que accesibilidad y alcance potencial de un paso no son equivalentes. Interesa ahora estudiar persistencia, pérdida, novedad, reversibilidad, dependencia histórica y ramificación, así como horizontes superiores y otros dominios. Una investigación puede comparar la información aportada por la composición del espacio frente a su cardinalidad y frente a representaciones nativas.
 
-### ¿Qué podemos aprender al conectar dominios?
+### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-16-1 "></span> ¿Qué podemos aprender al conectar dominios?
 
 Los estudios de planificación, verificación probabilística, ingeniería de modelos y el demostrador sintético multidominio han aportado operacionalizaciones acotadas. La pregunta siguiente es si una traducción conserva información relevante, permite comparar fenómenos y descubre relaciones que no resultan explícitas en las representaciones de referencia. La equivalencia local observada no es superioridad: constituye una base de comparación. Una prueba debe mantener las semánticas nativas y ofrecer la misma información a los modelos comparados.
 
-### ¿Cómo reconocer la inteligencia transformacional?
+### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-16-2 "></span> ¿Cómo reconocer la inteligencia transformacional?
 
 El constructo de trabajo comprende razonar sobre las transformaciones accesibles, navegar entre ellas, adaptarse a los cambios del espacio y orientar trayectorias hacia resultados deseados bajo un modelo de valor independiente. No se define por el éxito observado. Los experimentos realizados aportan evidencia acotada de mecanismos y potencia de diseño; sigue siendo necesario discriminar el seguimiento de posibilidades futuras frente a preferencias estables, aprendizaje, búsqueda y otros mecanismos alternativos. Una línea de investigación puede reasignar perfiles futuros manteniendo controladas las preferencias por acciones y evaluar si la selección sigue la estructura reasignada.
 
-### ¿Cuándo cambian las trayectorias?
+### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-16-3 cv"></span> ¿Cuándo cambian las trayectorias?
 
 El análisis de la intervención aleatorizada de apertura temprana de sucursales rurales ha identificado una contribución causal empírica acotada a trayectorias. La cuestión siguiente es replicarla en contextos independientes, determinar horizontes relevantes y estudiar cuándo una diferencia de accesibilidad se traduce en una diferencia de trayectoria y cuándo no. No se presupone suficiencia general ni se identifica automáticamente una trayectoria con su resultado.
 
-### ¿Cuándo contribuyen las transformaciones a construir valor?
+### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-16-4 cv"></span> ¿Cuándo contribuyen las transformaciones a construir valor?
 
 El experimento sintético sobre continuidad de admisión ha establecido una contribución causal acotada a ese indicador, bajo condiciones explícitas. El desafío es extender esa evidencia a indicadores empíricos de valor definidos independientemente, sin trasladar automáticamente el mecanismo sintético a sistemas reales. Otra investigación, separada, debe estudiar capacidad predictiva mediante pruebas prospectivas o fuera de muestra. La causalidad y la predicción son preguntas diferentes. Los resultados nulos y adversos son tan informativos como los favorables.
 
-### ¿Dónde están los límites de la arquitectura?
+### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-16-5 cv"></span> ¿Dónde están los límites de la arquitectura?
 
 La revisión sistemática ha identificado antecedentes cercanos y redundancia local. La posible contribución residual de traducción transversal, su utilidad explicativa y su originalidad requieren comparaciones adicionales. También permanece abierta la revisión de la arquitectura científica: la evidencia debe preceder a cualquier modificación del Core, actualmente centrado en el sistema S. Una investigación puede concluir que un constructo es redundante, que una representación nativa basta o que una extensión conceptual no está justificada.
 
