@@ -1,0 +1,3 @@
+# PT2.3-RECON-FINAL-001 · Reconciliación editorial
+
+2026-12-16. Candidato 87f72ce820c13250579e1ffb3c4acbaa9920f1ed. Ocho páginas Fundamentos coinciden con copy; catorce Investigación contrastadas por párrafos extensos y diferencias residuales. Índice seis tarjetas por idioma conserva títulos, preguntas y descripciones; guía conserva siete etapas y ocho ámbitos en HTML. Cuatro diferencias de Visión son años de citas, reconciliados en copy 90fdb818baf6063eea98317ff5aac6fe2a666ef2. Enlaces internos excluidos conforme DEC-WEB-SCI-001. Revisión humana favorable. Control no exhaustivo de cada elemento breve. Doce destinos externos inventariados; resolución HTTP y correspondencia D178 pendientes. QA final pendiente; sin aceptación, publicación ni TRACK.
