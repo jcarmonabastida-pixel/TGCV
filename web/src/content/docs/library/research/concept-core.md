@@ -16,13 +16,19 @@ Esta distinción es fruto de una revisión de la arquitectura científica: el es
 
 El núcleo ontológico vigente es el sistema S. El espacio accesible no es un segundo objeto ontológico independiente: es una representación analítica del sistema bajo condiciones relevantes. La interacción puede explicar modificaciones del sistema y su contexto, sin constituir un primitivo adicional.
 
-$$\mathrm{Core}_{ontological}=S$$
+$$
+\mathrm{Core}_{ontological}=S
+$$
 
-$$T_{\mathrm{acc},t}=F(S_t,C_t,L)$$
+$$
+T_{\mathrm{acc},t}=F(S_t,C_t,L)
+$$
 
 Sea $U_\tau$ el universo candidato declarado y $P_\tau$ una regla de accesibilidad previa a la ejecución:
 
-$$T_{\mathrm{acc},t}=\{\tau\in U_\tau\mid P_\tau(S_t,C_t,L)=1\}$$
+$$
+T_{\mathrm{acc},t}=\{\tau\in U_\tau\mid P_\tau(S_t,C_t,L)=1\}
+$$
 
 Aquí $C_t$ representa el contexto y $L$ las restricciones, recursos y condiciones de admisibilidad. Una transformación candidata no es un estado, ni su ejecución demuestra por sí sola que era accesible bajo las condiciones de decisión originales. La regla no puede utilizar información futura ni el resultado que se pretende explicar.
 
@@ -36,14 +42,20 @@ La ejecución de una operación puede modificar el estado del sistema; también 
 
 La formulación científica vigente expresa el cambio estructural, no una resta escalar:
 
-$$\Delta T_{\mathrm{acc}}(t,t+1)=T_{\mathrm{acc},t+1}\not\simeq T_{\mathrm{acc},t}$$
+$$
+\Delta T_{\mathrm{acc}}(t,t+1)=T_{\mathrm{acc},t+1}\not\simeq T_{\mathrm{acc},t}
+$$
 
 La notación representa la diferencia estructural bajo la semántica declarada; no asigna por sí misma magnitud ni signo de valor.
 
 El fenómeno central es la modificación de la estructura accesible. Para conjuntos comparables A y B en instantes consecutivos, la siguiente descomposición es una derivación didáctica de teoría de conjuntos, no un axioma adicional:
 
-$$A=T_{\mathrm{acc},t},\quad B=T_{\mathrm{acc},t+1}$$
-$$G=B\setminus A,\quad D=A\setminus B,\quad K=A\cap B$$
+$$
+A=T_{\mathrm{acc},t},\quad B=T_{\mathrm{acc},t+1}
+$$
+$$
+G=B\setminus A,\quad D=A\setminus B,\quad K=A\cap B
+$$
 
 En conjuntos finitos, $|B|-|A|=|G|-|D|$. La expansión estricta conserva las alternativas anteriores e incorpora otras; la contracción estricta pierde alternativas sin incorporar otras; la persistencia conserva el conjunto; la reconfiguración combina ganancias y pérdidas. Una reconfiguración puede mantener o cambiar la cardinalidad.
 
@@ -55,19 +67,25 @@ Ejemplo didáctico: A contiene a,b,c y B contiene a,b,d. Ambos tienen tres eleme
 
 La accesibilidad responde a una pregunta sobre transformaciones: ¿qué operaciones son admisibles ahora? La alcanzabilidad responde a una pregunta diferente: ¿a qué configuraciones permiten llegar esas operaciones? Para ilustrar la diferencia, consideremos un modelo determinista de un paso, con una función de transición $f(s,\tau)$. Esta es una instanciación didáctica, no una definición universal de Reach.
 
-$$R_1(s)=\{f(s,\tau):\tau\in T_{\mathrm{acc}}(s)\}$$
+$$
+R_1(s)=\{f(s,\tau):\tau\in T_{\mathrm{acc}}(s)\}
+$$
 
 Supongamos que dos operaciones distintas, a y b, conducen a la configuración x, mientras c conduce a y. Si inicialmente son accesibles a y c, y posteriormente b y c, el espacio de transformaciones cambia, pero el conjunto de destinos sigue siendo {x,y}. Si desaparece c, el alcance se reduce a {x}. Si se incorpora una operación hacia z, aparece un nuevo destino. La comparación exige mantener explícitas las condiciones y la semántica de transición.
 
 Para una extensión didáctica de horizonte finito, definimos $R_0=\{s_0\}$ y:
 
-$$R_{h+1}=\bigcup_{s\in R_h}\{f(s,\tau):\tau\in T_{\mathrm{acc}}(s)\}$$
+$$
+R_{h+1}=\bigcup_{s\in R_h}\{f(s,\tau):\tau\in T_{\mathrm{acc}}(s)\}
+$$
 
 Esta recurrencia presupone que el estado contiene las condiciones necesarias para evaluar cada transición; si contexto, restricciones o tiempo cambian, deben incorporarse explícitamente al modelo. No presupone que los sistemas reales sean deterministas. Tampoco implica que el estudio empírico de alcance potencial de un paso haya validado horizontes superiores.
 
 Una trayectoria admisible de longitud n puede representarse como:
 
-$$\omega=(s_0,\tau_0,s_1,\ldots,\tau_{n-1},s_n),\qquad \tau_i\in T_{\mathrm{acc}}(s_i),\quad s_{i+1}=f(s_i,\tau_i)$$
+$$
+\omega=(s_0,\tau_0,s_1,\ldots,\tau_{n-1},s_n),\qquad \tau_i\in T_{\mathrm{acc}}(s_i),\quad s_{i+1}=f(s_i,\tau_i)
+$$
 
 Dos trayectorias pueden alcanzar el mismo destino con diferentes operaciones, costes o tiempos. El conjunto de destinos no conserva necesariamente esa información. Una trayectoria posible tampoco es una trayectoria realizada.
 
@@ -100,9 +118,13 @@ No es universalmente necesario enumerar exhaustivamente todas las alternativas. 
 
 ![Ilustración conceptual de investigación](/images/research/V08-es.svg)
 
-$$\text{mecanismo}\to(S_t,C_t)\to(S_{t+1},C_{t+1})$$
+$$
+\text{mecanismo}\to(S_t,C_t)\to(S_{t+1},C_{t+1})
+$$
 
-$$\to\Delta T_{\mathrm{acc}}\to\Delta Reach\to\Delta Trajectory\to Outcome\to Value$$
+$$
+\to\Delta T_{\mathrm{acc}}\to\Delta Reach\to\Delta Trajectory\to Outcome\to Value
+$$
 
 La primera parte representa la modificación de las condiciones del sistema; la segunda examina sus consecuencias analíticas y evaluativas. La interacción es un mecanismo explicativo posible, no un primitivo ontológico. Las flechas no afirman causalidad universal ni identifican efectos mediados individuales.
 
