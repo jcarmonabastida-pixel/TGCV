@@ -1,0 +1,5 @@
+# NUCLEAR-GRAPH-QA-001 — Resultado hospedado
+
+PASS geométrico, no aceptación visual/editorial completa. Candidato 590b37b6d185c998fc08c8239133b8f7b590fa0a; QA 7f60dfdf2add24f6ba34f345e86bdc3da673692e; run 49933980896; job 153904577253. Logs recuperados independientemente: 64 renders; 0 geometry failures. Identidad Git superada. Artefacto 17062101127, 1868132 bytes, SHA256 declarado por GitHub 7de270b2edb5c3264284d433606f9a71b8acd6bd56e15a02f801b0393ed7eb42; expiración 2027-03-16. [Run](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/49933980896) · [Artefacto](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/49933980896/artifacts/17062101127).
+
+Primer run 49933736715 falló antes de render por incompatibilidad Ubuntu 26.04/Playwright; correctivo Ubuntu 24.04 e historial completo. Usuario confirma PASS; contraste con logs y metadatos favorable. No se han recuperado los bytes del ZIP ni inspeccionado las capturas; digest no recalculado. Pendientes revisión humana, contraste, tamaños efectivos, fidelidad científica y consolidación Copy. No cambios Astro/main ni cierre formal.
