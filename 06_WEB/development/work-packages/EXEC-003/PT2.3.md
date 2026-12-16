@@ -30,3 +30,9 @@ Arquitectura aprobada. Autorizados conjuntamente bloques A y B (inventario y pro
 ## PT2.3-DOC-FINAL-001 · Estado de revisión · 2026-12-16
 
 Candidato técnico e9457120b3104929e868af037a7da83af1b8ed8d, rama qa/pt2-3-search-001. Run 49850439059: 906/906 PASS (783 E2E y 123 accesibilidad), Chromium, Firefox y WebKit. Run inicial 49828401101: 18 fallos COR-007; diagnóstico 49835734311 confirmó búsqueda funcional pero Fundamentos excluidos mediante pagefind: false. Correctivo habilita ocho páginas y prueba resultado exacto de Pensamiento Sistémico ES/EN. No acredita consultas genéricas ni los otros tres conceptos individualmente. Foundations Copy reconciliado d4dad04fbb891158e6859a71ba80302c6f6778b7; fuentes y reservas 43baa0e715607d0b77a0afaee589492bdd7f5ba1. Catorce páginas de Investigación recuperadas; diferencias de referencias y composición respecto a copy v0.20, COR-REF-001 abierto. Pendientes: reconciliación definitiva copy–páginas, bibliografía y permisos, revisión humana ES/EN en cinco configuraciones y temas, QA afectada de cualquier nuevo candidato, aceptación formal, integración y TRACK. No declarar cierre ni publicación.
+
+
+### PT2.3-REV-FINAL-001 · Observaciones humanas 2026-12-16
+
+- OBS-01: ecuaciones independientes alineadas a izquierda; centrado deseable, no obligatorio según Dirección. No bloqueante.
+- OBS-02: a 1152 × 900, índice Investigación muestra ruptura de «posicionamiento» con letra final aislada. Correctivo responsive pendiente. Propuesta: adaptar columnas al ancho útil del contenedor, preservar legibilidad, iconos y homogeneidad; validar ES/EN, temas y cinco configuraciones. No se presume aceptación del resto de comprobaciones.
