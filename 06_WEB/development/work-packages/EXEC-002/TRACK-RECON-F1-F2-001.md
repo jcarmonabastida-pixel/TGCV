@@ -20,3 +20,7 @@ Dirección aprueba expresamente las cinco resoluciones: PT1.1 ratificado cerrado
 
 ## Verificación remota TRACK · 2026-12-16
 PASS: corte c56a4c0be4658c377b28b18367d4c4565e5ad144 coincide con HEAD documental en consulta. Commit modifica exactamente los cuatro productos canónicos. Recuperados WP-STATUS, WP-HISTORY y TRACK-VIEW: cinco eventos correctos, 143 registros, 22/46 cerrados (47,8 %). PT1.1 conserva reservas de lectores de pantalla/dispositivos físicos. Excel presente en commit y digest declarado en visor; no verificación binaria independiente en esta consulta. Representación efectiva en navegador pendiente de confirmación. Sin cambios en main ni producto.
+
+
+## Recuperación independiente · 2026-12-16
+Dirección confirma recuperación del corte c56a4c0be4658c377b28b18367d4c4565e5ad144 mediante git archive y track.py check: OK · 46 WP · 143 registros. SHA-256 Excel b200baeee43e95e756ec57bbeafd03098b8e712e4db4ad9f950597f902ff3f79 coincide con TRACK-VIEW. Integridad independiente PASS. Reconciliación de datos cerrada; representación efectiva del visor aún no confirmada expresamente.
