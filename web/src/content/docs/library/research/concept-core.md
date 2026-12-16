@@ -36,7 +36,7 @@ La ejecución de una operación puede modificar el estado del sistema; también 
 
 La formulación científica vigente expresa el cambio estructural, no una resta escalar:
 
-$\Delta T_{\mathrm{acc}}(t,t+1)=T_{\mathrm{acc},t+1}\not\simeq T_{\mathrm{acc},t}$
+$$\Delta T_{\mathrm{acc}}(t,t+1)=T_{\mathrm{acc},t+1}\not\simeq T_{\mathrm{acc},t}$$
 
 La notación representa la diferencia estructural bajo la semántica declarada; no asigna por sí misma magnitud ni signo de valor.
 
@@ -53,21 +53,21 @@ Ejemplo didáctico: A contiene a,b,c y B contiene a,b,d. Ambos tienen tres eleme
 
 ![Ilustración conceptual de investigación](/images/research/V05-es.svg)
 
-La accesibilidad responde a una pregunta sobre transformaciones: ¿qué operaciones son admisibles ahora? La alcanzabilidad responde a una pregunta diferente: ¿a qué configuraciones permiten llegar esas operaciones? Para ilustrar la diferencia, consideremos un modelo determinista de un paso, con una función de transición \(f(s,\tau)\). Esta es una instanciación didáctica, no una definición universal de Reach.
+La accesibilidad responde a una pregunta sobre transformaciones: ¿qué operaciones son admisibles ahora? La alcanzabilidad responde a una pregunta diferente: ¿a qué configuraciones permiten llegar esas operaciones? Para ilustrar la diferencia, consideremos un modelo determinista de un paso, con una función de transición $f(s,\tau)$. Esta es una instanciación didáctica, no una definición universal de Reach.
 
-$R_1(s)=\{f(s,\tau):\tau\in T_{\mathrm{acc}}(s)\}$
+$$R_1(s)=\{f(s,\tau):\tau\in T_{\mathrm{acc}}(s)\}$$
 
 Supongamos que dos operaciones distintas, a y b, conducen a la configuración x, mientras c conduce a y. Si inicialmente son accesibles a y c, y posteriormente b y c, el espacio de transformaciones cambia, pero el conjunto de destinos sigue siendo {x,y}. Si desaparece c, el alcance se reduce a {x}. Si se incorpora una operación hacia z, aparece un nuevo destino. La comparación exige mantener explícitas las condiciones y la semántica de transición.
 
-Para una extensión didáctica de horizonte finito, definimos \(R_0=\{s_0\}\) y:
+Para una extensión didáctica de horizonte finito, definimos $R_0=\{s_0\}$ y:
 
-$R_{h+1}=\bigcup_{s\in R_h}\{f(s,\tau):\tau\in T_{\mathrm{acc}}(s)\}$
+$$R_{h+1}=\bigcup_{s\in R_h}\{f(s,\tau):\tau\in T_{\mathrm{acc}}(s)\}$$
 
 Esta recurrencia presupone que el estado contiene las condiciones necesarias para evaluar cada transición; si contexto, restricciones o tiempo cambian, deben incorporarse explícitamente al modelo. No presupone que los sistemas reales sean deterministas. Tampoco implica que el estudio empírico de alcance potencial de un paso haya validado horizontes superiores.
 
 Una trayectoria admisible de longitud n puede representarse como:
 
-$\omega=(s_0,\tau_0,s_1,\ldots,\tau_{n-1},s_n),\qquad \tau_i\in T_{\mathrm{acc}}(s_i),\quad s_{i+1}=f(s_i,\tau_i)$
+$$\omega=(s_0,\tau_0,s_1,\ldots,\tau_{n-1},s_n),\qquad \tau_i\in T_{\mathrm{acc}}(s_i),\quad s_{i+1}=f(s_i,\tau_i)$$
 
 Dos trayectorias pueden alcanzar el mismo destino con diferentes operaciones, costes o tiempos. El conjunto de destinos no conserva necesariamente esa información. Una trayectoria posible tampoco es una trayectoria realizada.
 
@@ -75,7 +75,7 @@ Dos trayectorias pueden alcanzar el mismo destino con diferentes operaciones, co
 
 ![Ilustración conceptual de investigación](/images/research/V06-es.svg)
 
-En una instanciación didáctica, sea \(O(\omega)\) una medida de resultado y \(v(O(\omega),c)\) una regla evaluativa explícita en un contexto c. No se propone una función universal de valor. Por ejemplo, dos procesos pueden completar la misma tarea, pero requerir recursos distintos; si el criterio de evaluación incluye esos recursos, los resultados funcionales iguales pueden recibir evaluaciones distintas. Inversamente, añadir una alternativa que nunca se utiliza puede dejar inalterado el indicador de valor.
+En una instanciación didáctica, sea $O(\omega)$ una medida de resultado y $v(O(\omega),c)$ una regla evaluativa explícita en un contexto c. No se propone una función universal de valor. Por ejemplo, dos procesos pueden completar la misma tarea, pero requerir recursos distintos; si el criterio de evaluación incluye esos recursos, los resultados funcionales iguales pueden recibir evaluaciones distintas. Inversamente, añadir una alternativa que nunca se utiliza puede dejar inalterado el indicador de valor.
 
 La evidencia sintética disponible demuestra precisamente que el incremento de accesibilidad no implica necesariamente incremento de valor. El experimento causal posterior identifica una contribución a un indicador específico de continuidad de admisión, bajo condiciones explícitas. La formulación general debe conservar ambas conclusiones.
 
@@ -100,21 +100,12 @@ No es universalmente necesario enumerar exhaustivamente todas las alternativas. 
 
 ![Ilustración conceptual de investigación](/images/research/V08-es.svg)
 
-$\text{mecanismo}\to(S_t,C_t)\to(S_{t+1},C_{t+1})$
-$\to\Delta T_{\mathrm{acc}}\to\Delta Reach\to\Delta Trajectory\to Outcome\to Value$
+$$\text{mecanismo}\to(S_t,C_t)\to(S_{t+1},C_{t+1})$$
+
+$$\to\Delta T_{\mathrm{acc}}\to\Delta Reach\to\Delta Trajectory\to Outcome\to Value$$
 
 La primera parte representa la modificación de las condiciones del sistema; la segunda examina sus consecuencias analíticas y evaluativas. La interacción es un mecanismo explicativo posible, no un primitivo ontológico. Las flechas no afirman causalidad universal ni identifican efectos mediados individuales.
 
-~~~mermaid
-flowchart TD
- M["Mecanismo"] --> S["Sistema y contexto: antes y después"]
- S --> A["Espacio accesible: T_acc"]
- A --> D["Cambio de accesibilidad"]
- D --> R["Cambio de alcanzabilidad"]
- R --> T["Cambio de trayectorias"]
- T --> O["Resultado"]
- O --> V["Valor"]
-~~~
 
 La evidencia estructural distingue accesibilidad y alcance potencial de un paso. La evidencia de banca rural identifica una contribución causal empírica delimitada a trayectorias. La evidencia sintética identifica una contribución causal delimitada de una intervención estructural a continuidad de admisión, sin identificar por separado todos los eslabones intermedios. El criterio de valor debe permanecer independiente. La extensión empírica del vínculo con valor, su predicción y la generalización siguen siendo preguntas de investigación.
 
@@ -122,11 +113,11 @@ La evidencia estructural distingue accesibilidad y alcance potencial de un paso.
 
 | Concepto | Definición y frontera |
 |---|---|
-| Sistema \(S\) | Objeto ontológico mínimo; su representación de estado depende del dominio. |
-| Contexto \(C\) | Condiciones relevantes para evaluar las transformaciones. |
-| Restricciones y recursos \(L\) | Condiciones de admisibilidad de la operacionalización. |
-| Transformación \(\tau\) | Operación candidata distinguible del estado y de su resultado. |
-| Accesibilidad | Admisibilidad de una transformación bajo condiciones declaradas antes de observar el resultado, expresada por \(P_\tau(S,C,L)=1\). |
+| Sistema $S$ | Objeto ontológico mínimo; su representación de estado depende del dominio. |
+| Contexto $C$ | Condiciones relevantes para evaluar las transformaciones. |
+| Restricciones y recursos $L$ | Condiciones de admisibilidad de la operacionalización. |
+| Transformación $\tau$ | Operación candidata distinguible del estado y de su resultado. |
+| Accesibilidad | Admisibilidad de una transformación bajo condiciones declaradas antes de observar el resultado, expresada por $P_\tau(S,C,L)=1$. |
 | Espacio accesible | Conjunto de candidatos que satisfacen esa regla. |
 | Cambio de accesibilidad | Modificación de membresía o estructura, sin signo valorativo inherente. |
 | Alcanzabilidad (Reach) | Configuraciones o estados alcanzables mediante transiciones admisibles, bajo semántica y horizonte declarados. |
