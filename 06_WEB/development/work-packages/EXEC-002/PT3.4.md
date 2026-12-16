@@ -42,3 +42,8 @@ PT3.5 consumirá solo resultados revisados para redactar pares ES/EN y manifiest
 ### DEC-WEB-SCI-001 (2026-12-16)
 
 Dirección aprueba comunicación científica mediante contenidos de Investigación y fichas resumen F3 ES/EN, sin enlaces ni exposición de artefactos internos. Mantener referencias externas, fuentes originales de datos, trazabilidad interna y reservas científicas. No se exige acceso público a originales; STOP materiales y permisos siguen vigentes. Cierre administrativo PT3.4 sujeto a contraste de criterios restantes y TRACK; no equivale a verificación material integral.
+
+
+### Cierre PT3.4-CLOSE-001
+
+Aceptado y cerrado con reservas en alcance web revisado el 2026-12-16. Véase [acta de cierre](PT3.4-CLOSE-001.md). No certifica originales afectados por STOP. TRACK pendiente de aplicación canónica.
