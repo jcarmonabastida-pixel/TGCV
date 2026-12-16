@@ -42,32 +42,32 @@ The following scenarios are illustrative research proposals, not newly admitted 
 
 ### Six areas for imagining new applications
 
-#### AI agents
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-15-0 "></span> AI agents
 How do an agent's effective capabilities evolve as tools, permissions and dependencies change?
 
 **Potential:** agent architectures, planning, autonomy and multi-agent coordination.
 
-#### Digital twins
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-15-1 "></span> Digital twins
 Can a representation of system state be complemented by a representation of transformation possibilities?
 
 **Potential:** maintenance, alternative simulation, evolution and adaptive operation.
 
-#### Digital infrastructure and telecommunications
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-15-2 "></span> Digital infrastructure and telecommunications
 Which recovery and reconfiguration alternatives remain accessible when operating conditions change?
 
 **Potential:** resilience, orchestration, automation and network management.
 
-#### Energy and mobility
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-15-3 cv"></span> Energy and mobility
 How does a transformation in the energy system change possibilities for action in mobility systems?
 
 **Potential:** cross-domain coupling, flexibility and resource management.
 
-#### Organizations and social systems
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-15-4 cv"></span> Organizations and social systems
 How can structural interventions change effective opportunities and trajectories for people and organizations?
 
 **Potential:** public policy, organizational transformation and service access.
 
-#### Manufacturing and production systems
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-15-5 cv"></span> Manufacturing and production systems
 Which production possibilities open or close when resources, tooling and configurations change?
 
 **Potential:** flexible manufacturing, planning and industrial reconfiguration.
