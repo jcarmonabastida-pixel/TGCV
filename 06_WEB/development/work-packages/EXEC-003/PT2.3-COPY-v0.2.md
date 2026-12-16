@@ -1,0 +1,215 @@
+# Corpus de investigación v0.2 — candidato editorial
+Metadatos internos no renderizables: corte d717c36831c7a203ec7cdc15c79bc23351f36e63. Fuentes: VP v0.4, RP v0.3, TCP v0.5, ARM v0.3, SIP v0.3, RII v0.2, MOI v0.2. Desarrollo editorial, no publicación. Referencias y figuras pendientes de auditoría.
+
+# ES — Visión y posicionamiento
+
+## Comprender las posibilidades de transformación
+Dos sistemas con resultados presentes semejantes pueden disponer de posibilidades futuras muy diferentes. Una organización puede incorporar una capacidad que todavía no utiliza; un sistema tecnológico puede perder una alternativa de configuración sin dejar de funcionar. El objeto de investigación de TGCV es precisamente la estructura de esas posibilidades, su evolución y las condiciones bajo las cuales contribuyen a trayectorias y valor.
+
+La perspectiva sistémica permite situar las transformaciones en su contexto. La ingeniería de sistemas aporta instrumentos para representar configuraciones, restricciones y transiciones. La inteligencia transformacional plantea cómo reconocer y navegar posibilidades cambiantes. La construcción de valor pregunta por las consecuencias evaluadas de esas trayectorias. Son perspectivas complementarias, no cuatro mecanismos cuya eficacia general se presuponga demostrada.
+
+## Una contribución transversal
+Las tradiciones de investigación sobre sistemas adaptativos, capacidades, affordances, evolución y alcanzabilidad ya estudian aspectos de este problema. TGCV no reivindica la invención aislada del espacio de posibilidades. Su contribución candidata consiste en una arquitectura de traducción que preserve el significado de los objetos de cada dominio y permita comparar sus relaciones analíticas. La investigación comparativa ha encontrado antecedentes próximos y redundancia local; la utilidad adicional de la traducción debe contrastarse.
+
+## Un programa acumulativo
+El estudio de versiones de paquetes de software ha mostrado que las posibilidades accesibles cambian frecuentemente y que su cambio no equivale al cambio de alcance potencial. La investigación sobre banca rural ha identificado una contribución causal empírica delimitada a trayectorias posteriores. Un experimento sintético sobre continuidad de admisión ha establecido una contribución causal delimitada a un indicador de valor. Estos resultados no son intercambiables: responden a preguntas distintas con diseños distintos.
+
+El horizonte científico es establecer cuándo la representación añade información, cuándo las relaciones son identificables y cuándo la traducción conserva significado. Los resultados negativos y las fronteras de identificación forman parte de ese horizonte.
+
+# EN — Vision and positioning
+
+## Understanding transformation possibilities
+Two systems with similar present outcomes may have very different future possibilities. An organization may acquire a capability it has not yet used; a technological system may lose a configuration alternative while continuing to operate. TGCV investigates the structure of these possibilities, their evolution and the conditions under which they contribute to trajectories and value.
+
+Systems thinking places transformations in context. Systems engineering supplies tools for representing configurations, constraints and transitions. Transformational intelligence asks how changing possibilities can be recognized and navigated. Value construction concerns the evaluated consequences of trajectories. These are complementary perspectives, not four mechanisms assumed to have demonstrated general efficacy.
+
+## A transversal contribution
+Research traditions in adaptive systems, capabilities, affordances, evolution and reachability already address aspects of this problem. TGCV does not claim to invent possibility space in isolation. Its candidate contribution is a translation architecture that preserves the meaning of domain-native objects while allowing comparison of their analytical relationships. Comparative research has identified close precedents and local redundancy; the additional usefulness of translation must be tested.
+
+## An accumulating programme
+Research on software package versions has shown that accessible possibilities frequently change and that their change is distinct from potential reachability change. Rural banking research has identified a bounded empirical causal contribution to subsequent trajectories. A synthetic experiment on continuity of admission has established a bounded causal contribution to a value endpoint. These findings are not interchangeable: they address different questions through different designs.
+
+The scientific horizon is to establish when the representation adds information, when relationships are identifiable and when translation preserves meaning. Negative findings and identification boundaries are part of that horizon.
+
+# ES — Concepto y Core
+
+## Sistema y representación
+El núcleo ontológico vigente es el sistema S. El espacio accesible no es un segundo objeto ontológico independiente: es una representación analítica del sistema bajo condiciones relevantes. La interacción puede explicar modificaciones del sistema y su contexto, sin constituir un primitivo adicional.
+
+$$\mathrm{Core}_{ontological}=S$$
+
+$$T_{\mathrm{acc},t}=F(S_t,C_t,L)$$
+
+Sea $U_\tau$ el universo candidato declarado y $P_\tau$ una regla de accesibilidad previa a la ejecución:
+
+$$T_{\mathrm{acc},t}=\{\tau\in U_\tau\mid P_\tau(S_t,C_t,L)=1\}$$
+
+Aquí $C_t$ representa el contexto y $L$ las restricciones, recursos y condiciones de admisibilidad. Una transformación candidata no es un estado, ni su ejecución demuestra por sí sola que era accesible bajo las condiciones de decisión originales. La regla no puede utilizar información futura ni el resultado que se pretende explicar.
+
+## Dinámica
+El fenómeno central es la modificación de la estructura accesible. Para conjuntos comparables A y B en instantes consecutivos, la siguiente descomposición es una derivación didáctica de teoría de conjuntos, no un axioma adicional:
+
+$$A=T_{\mathrm{acc},t},\quad B=T_{\mathrm{acc},t+1}$$
+$$G=B\setminus A,\quad D=A\setminus B,\quad K=A\cap B$$
+
+En conjuntos finitos, $|B|-|A|=|G|-|D|$. La expansión estricta conserva las alternativas anteriores e incorpora otras; la contracción estricta pierde alternativas sin incorporar otras; la persistencia conserva el conjunto; la reconfiguración combina ganancias y pérdidas. Una reconfiguración puede mantener o cambiar la cardinalidad.
+
+Ejemplo didáctico: A contiene a,b,c y B contiene a,b,d. Ambos tienen tres elementos, pero c deja de ser accesible y d pasa a serlo. El cambio no se detecta contando alternativas.
+
+## Alcance, trayectoria y valor
+Reach designa estados o configuraciones alcanzables bajo una semántica y horizonte declarados. La trayectoria representa el desarrollo ordenado a través del tiempo. Dos transformaciones distintas pueden conducir a una misma configuración; por ello una modificación de accesibilidad no implica necesariamente modificación de Reach. El alcance potencial de un paso tampoco equivale a una trayectoria observada.
+
+La arquitectura analítica conecta mecanismo, cambio de estado y contexto, cambio de accesibilidad, alcance, trayectoria, resultado y valor. Las flechas organizan preguntas; no constituyen una demostración causal de toda la cadena. El resultado observado debe distinguirse de su evaluación mediante un criterio de valor independiente.
+
+## Inteligencia transformacional
+La capacidad de seleccionar acciones atendiendo a cómo cambian las posibilidades futuras constituye una línea de investigación. Una preferencia estable por una acción puede parecer navegación inteligente sin que exista seguimiento del espacio futuro. Los diseños experimentales deben discriminar ambas explicaciones. La evidencia disponible localiza mecanismos y límites de discriminación, sin establecer una capacidad general validada.
+
+## Identificación parcial
+No es universalmente necesario enumerar exhaustivamente todas las alternativas. Una investigación puede identificar una transformación concreta, reconstruir el estado y contexto previos, especificar una regla de admisibilidad independiente del resultado y reconstruir la transición. La falta de información sobre otras alternativas limita el alcance de la inferencia, pero no invalida automáticamente el estudio.
+
+# EN — Concept and Core
+
+## System and representation
+The current ontological core is the system S. Accessible space is not a second independent ontological object: it is an analytical representation of the system under relevant conditions. Interaction may explain changes in system and context without constituting an additional primitive.
+
+$$\mathrm{Core}_{ontological}=S$$
+$$T_{\mathrm{acc},t}=F(S_t,C_t,L)$$
+
+Let $U_\tau$ be the declared candidate universe and $P_\tau$ a pre-execution accessibility rule:
+
+$$T_{\mathrm{acc},t}=\{\tau\in U_\tau\mid P_\tau(S_t,C_t,L)=1\}$$
+
+Here $C_t$ represents context and $L$ constraints, resources and admissibility conditions. A candidate transformation is not a state, nor does its execution alone establish that it was accessible under the original decision conditions. The rule cannot use future information or the outcome it is intended to explain.
+
+## Dynamics
+The central phenomenon is change in accessible structure. For comparable sets A and B at consecutive times, the following decomposition is a didactic set-theoretic derivation, not an additional axiom:
+
+$$A=T_{\mathrm{acc},t},\quad B=T_{\mathrm{acc},t+1}$$
+$$G=B\setminus A,\quad D=A\setminus B,\quad K=A\cap B$$
+
+For finite sets, $|B|-|A|=|G|-|D|$. Strict expansion retains previous alternatives and adds others; strict contraction loses alternatives without adding others; persistence retains the set; reconfiguration combines gains and losses. Reconfiguration may preserve or change cardinality.
+
+Didactic example: A contains a,b,c and B contains a,b,d. Both have three elements, but c ceases to be accessible and d becomes accessible. Counting alternatives does not detect this change.
+
+## Reach, trajectory and value
+Reach denotes states or configurations attainable under declared semantics and horizon. Trajectory represents ordered development through time. Different transformations may lead to the same configuration; accessibility change therefore need not change Reach. One-step potential reachability is not an observed trajectory either.
+
+The analytical architecture connects mechanism, state and context change, accessibility change, reachability, trajectory, outcome and value. The arrows organize questions; they do not demonstrate causality throughout the chain. Observed outcomes must be distinguished from their evaluation through an independent value criterion.
+
+## Transformational intelligence
+The ability to select actions with regard to changing future possibilities is a research direction. A stable action preference may resemble intelligent navigation without tracking future space. Experimental designs must discriminate these explanations. Available evidence localizes mechanisms and discrimination boundaries without establishing a validated general capability.
+
+## Partial identification
+Exhaustive enumeration of alternatives is not universally required. Research may identify a concrete transformation, reconstruct prior state and context, specify an outcome-independent admissibility rule and reconstruct the transition. Missing information about other alternatives limits inference but does not automatically invalidate the study.
+
+# ES — Evidencias y preguntas abiertas
+
+## Dinámica en ecosistemas de software
+El análisis de 516.061 pares de versiones adyacentes distinguió 3.786 contracciones, 8.295 expansiones, 77.858 persistencias y 426.122 reconfiguraciones. El 84,91 % mostró cambios. La representación estructural permitió distinguir 159.921 cambios de accesibilidad sin cambio de alcance potencial de un paso y 278.282 con cambio de alcance. En 266.201 pares se observó igual cardinalidad del alcance con distinta pertenencia. Estos resultados corresponden a la representación estructural estudiada, no a ejecución observada del gestor de paquetes.
+
+## De la accesibilidad a las trayectorias
+La apertura temprana aleatorizada de sucursales bancarias rurales modifica la infraestructura de acceso a servicios financieros. La representación distingue las capacidades estructurales introducidas —préstamos, ahorro, seguros y asesoramiento— de su utilización posterior. La reconstrucción longitudinal, con 74 de 74 archivos auditados, sustenta una contribución causal empírica delimitada a trayectorias posteriores. No identifica un efecto universal ni un efecto causal sobre valor.
+
+## De la accesibilidad al valor
+Un experimento sintético estudió una intervención estructural directa sobre la accesibilidad y su contribución a la continuidad de admisión, definida como indicador de valor en esa construcción. Tras 6.400 asignaciones de calibración, la confirmación utilizó nueve condiciones, veinte mundos por condición, 744 unidades y 186 grupos por mundo, diez asignaciones por mundo. Los 1.800 registros primarios se reprodujeron exactamente en una fase independiente; no se combinaron para inferencia.
+
+La condición favorable de referencia presentó un efecto de +17,6013 puntos porcentuales, con intervalo simultáneo condicional del 95 % [14,0434; 21,1591]. Tres condiciones mostraron efectos positivos, dos adversos y cuatro inciertos. Cinco de seis contrastes preespecificados fueron direccionales. La atribución exige contraste efectivo de accesibilidad, condiciones previas comunes, exclusión de vías alternativas no resueltas, aislamiento de interferencia y medición completa del resultado especificado.
+
+El mecanismo favorable estaba incorporado al generador sintético. Recuperarlo respalda la operacionalización causal dentro de esa construcción, no una ley descubierta independientemente en sistemas materiales. La inferencia se limita al banco finito y a la incertidumbre de asignación. La extensión empírica y la predicción requieren estudios propios. Otro estudio sintético mostró que una alternativa accesible adicional puede coexistir con valor construido inalterado.
+
+## Evidencia metodológica y límites
+Los estudios de software adaptativo, planificación, verificación probabilística y transformación de modelos aportan reconstrucción e instrumentación reproducibles bajo semánticas específicas. Otros estudios muestran que disponer de datos estructurales y longitudinales no basta para identificar accesibilidad. La evidencia negativa y los resultados indeterminados delimitan la aplicabilidad, no se reinterpretan como confirmaciones.
+
+## Preguntas que continúan
+La replicación independiente de la contribución a trayectorias, la extensión causal empírica del resultado sintético, la predicción separada de valor, la suficiencia de trayectorias de mayor horizonte, la utilidad transversal y la comparación con antecedentes son preguntas distintas. Resolver una no cierra automáticamente las demás.
+
+# EN — Evidence and open questions
+
+## Dynamics in software ecosystems
+Analysis of 516,061 adjacent version pairs distinguished 3,786 contractions, 8,295 expansions, 77,858 persistences and 426,122 reconfigurations. Changes occurred in 84.91%. The structural representation distinguished 159,921 accessibility changes without one-step potential reachability change and 278,282 with reachability change. In 266,201 pairs, reachability cardinality was equal but membership differed. These findings concern the studied structural representation, not observed package-manager execution.
+
+## From accessibility to trajectories
+Randomized early opening of rural banking branches changes infrastructure for access to financial services. The representation distinguishes introduced structural capabilities — loans, savings, insurance and advice — from subsequent use. Longitudinal reconstruction, with 74 of 74 files audited, supports a bounded empirical causal contribution to subsequent trajectories. It identifies neither a universal effect nor a causal effect on value.
+
+## From accessibility to value
+A synthetic experiment studied a direct structural accessibility intervention and its contribution to continuity of admission, defined as a value endpoint within that construction. After 6,400 calibration assignments, confirmation used nine conditions, twenty worlds per condition, 744 units and 186 clusters per world, and ten assignments per world. The 1,800 primary records were reproduced exactly in an independent phase; they were not pooled for inference.
+
+The favorable reference condition showed an effect of +17.6013 percentage points, with a simultaneous conditional 95% interval [14.0434, 21.1591]. Three conditions showed positive effects, two adverse and four uncertain. Five of six prespecified contrasts were directional. Attribution requires effective accessibility contrast, common pre-intervention conditions, exclusion of unresolved alternative pathways, interference isolation and complete measurement of the specified endpoint.
+
+The favorable mechanism was embedded in the synthetic generator. Recovering it supports causal operationalization within that construction, not an independently discovered law of material systems. Inference is limited to the finite bank and assignment uncertainty. Empirical extension and prediction require their own studies. Another synthetic study showed that an additional accessible alternative can coexist with unchanged constructed value.
+
+## Methodological evidence and boundaries
+Studies of adaptive software, planning, probabilistic verification and model transformation provide reproducible reconstruction and instrumentation under specific semantics. Other studies show that structural and longitudinal data alone do not identify accessibility. Negative and indeterminate findings delimit applicability rather than being reinterpreted as confirmations.
+
+## Continuing questions
+Independent replication of the trajectory contribution, empirical causal extension of the synthetic result, separate value prediction, longer-horizon trajectory sufficiency, transversal usefulness and comparison with prior art are distinct questions. Resolving one does not automatically resolve the others.
+
+# ES — Impacto y transferencia
+
+## De la evidencia a una aplicación
+Una representación de posibilidades cambiantes puede ayudar a formular hipótesis de intervención: qué restricciones modificar, qué capacidades incorporar o qué alternativas conservar. Su utilidad práctica debe medirse, no deducirse de la elegancia de la representación. La madurez científica, la viabilidad técnica, la preparación para transferencia y el impacto realizado son dimensiones diferentes.
+
+Un proceso de transferencia comienza con un problema concreto y una línea de base. Define las transformaciones candidatas, sus condiciones de accesibilidad y el mecanismo de intervención. Después establece qué resultado se medirá y, si se reivindica valor, qué criterio independiente permitirá evaluarlo. Un demostrador puede verificar funcionamiento técnico sin demostrar beneficio organizativo.
+
+## Colaboración y maduración
+La investigación académica, las tesis doctorales, los programas competitivos y la investigación industrial ofrecen vías complementarias. Los resultados causales actuales permiten formular hipótesis más precisas sobre trayectorias y valor, incluyendo efectos adversos o nulos. No trasladan automáticamente magnitudes de efecto a otros dominios. La progresión desde hipótesis hasta impacto requiere evidencia específica, comparación y condiciones de parada.
+
+# EN — Impact and transfer
+
+## From evidence to application
+A representation of changing possibilities may help formulate intervention hypotheses: which constraints to modify, which capabilities to acquire or which alternatives to preserve. Practical usefulness must be measured, not inferred from representational elegance. Scientific maturity, technical feasibility, transfer readiness and realized impact are different dimensions.
+
+Transfer begins with a concrete problem and baseline. It defines candidate transformations, accessibility conditions and the intervention mechanism. It then establishes which outcome will be measured and, if value is claimed, which independent criterion will evaluate it. A demonstrator may verify technical functioning without demonstrating organizational benefit.
+
+## Collaboration and maturation
+Academic research, doctoral work, competitive programmes and industrial research offer complementary channels. Current causal findings enable more precise hypotheses about trajectories and value, including adverse or null effects. They do not automatically transfer effect magnitudes to other domains. Progression from hypothesis to impact requires specific evidence, comparison and stop conditions.
+
+# ES — Mapa de oportunidades
+
+## Sistemas tecnológicos y operaciones
+La recuperación funcional de una infraestructura cloud muestra la importancia de distinguir una reparación interna de las condiciones externas que permiten utilizar el sistema recuperado. El caso aporta una ruta de descubrimiento respaldada por evidencia delimitada. En operaciones de movilidad de redes, la reconstrucción de un evento permite estudiar condiciones de decisión y transiciones sin afirmar mejoras de rendimiento.
+
+## Fronteras de aplicación
+En fabricación, identificar una alternativa técnica no basta cuando sus condiciones de admisibilidad en el momento de decisión son desconocidas. En decisiones reguladas de ingeniería, la ausencia de reconstrucción independiente suficiente impide una inferencia industrial. Ambos casos orientan futuras preguntas, no constituyen oportunidades listas para despliegue.
+
+## Señales para explorar
+La evolución de dependencias de software sugiere estudiar la monitorización de posibilidades cambiantes. Los modelos adaptativos sugieren investigar reconfiguración y rediseño de procesos. La banca rural orienta preguntas sobre acceso a servicios y trayectorias. Los experimentos sintéticos de valor orientan la comparación de alternativas mediante indicadores independientes. La inteligencia transformacional plantea hipótesis de apoyo a decisiones. Estas señales no equivalen a aplicaciones validadas ni a nuevas admisiones al mapa controlado.
+
+# EN — Opportunity map
+
+## Technological systems and operations
+Functional recovery of cloud infrastructure illustrates why internal repair must be distinguished from external conditions enabling use of the recovered system. The case provides a discovery route informed by bounded evidence. In network mobility operations, event reconstruction enables study of decision conditions and transitions without claiming performance improvement.
+
+## Application boundaries
+In manufacturing, identifying a technical alternative is insufficient when its decision-time admissibility conditions are unknown. In regulated engineering decisions, insufficient independent reconstruction prevents industrial inference. Both cases guide future questions rather than constituting deployment-ready opportunities.
+
+## Signals to explore
+Software dependency evolution suggests monitoring changing possibilities. Adaptive models suggest research on reconfiguration and process redesign. Rural banking informs questions about service access and trajectories. Synthetic value experiments inform comparison of alternatives through independent endpoints. Transformational intelligence raises decision-support hypotheses. These signals are neither validated applications nor new admissions to the controlled map.
+
+# ES — Guía de investigación
+
+## Diseñar una investigación
+Comenzar por una pregunta identificable, delimitar sistema, unidad de análisis y horizonte temporal. Declarar el universo candidato y la regla de accesibilidad antes de observar resultados. Registrar condiciones previas y distinguir transformaciones accesibles de las efectivamente realizadas. Reconstruir transiciones, alcance y trayectoria con semánticas explícitas. Definir Outcome y, cuando proceda, Value de manera independiente.
+
+## Contrastar explicaciones
+Una asociación temporal no identifica causalidad. Un diseño causal debe justificar el contraste, la comparabilidad y las vías alternativas. Un diseño predictivo debe evaluar información disponible en el momento de predicción contra referencias adecuadas y datos separados. Una reproducción exacta comprueba reproducibilidad de una ejecución; una replicación independiente examina si el resultado sobrevive a una nueva operacionalización.
+
+## Traducir sin borrar diferencias
+La traducción transversal conserva las distinciones analíticas comunes sin imponer idéntica semántica a sistemas diferentes. Una regla de admisibilidad de software no es una regla de acceso financiero. Ambas pueden ocupar una posición analítica comparable si su significado y evidencia permanecen explícitos.
+
+## Leer la evidencia
+Consultar las fichas de estudios por pregunta, diseño, resultado y alcance. Distinguir resultados estructurales, metodológicos, experimentales y causales. Buscar las fuentes primarias y condiciones de reproducción. La imposibilidad de identificar un constructo, la redundancia o un resultado negativo son resultados científicos admisibles. La evidencia precede a cualquier revisión ontológica.
+
+# EN — Research guide
+
+## Designing research
+Begin with an identifiable question and delimit the system, unit of analysis and time horizon. Declare the candidate universe and accessibility rule before observing outcomes. Record prior conditions and distinguish accessible from realized transformations. Reconstruct transitions, reach and trajectory with explicit semantics. Define Outcome and, where appropriate, Value independently.
+
+## Testing explanations
+Temporal association does not identify causality. A causal design must justify contrast, comparability and alternative pathways. A predictive design must evaluate information available at prediction time against appropriate baselines and separate data. Exact replay checks execution reproducibility; independent replication examines whether a finding survives a new operationalization.
+
+## Translating without erasing differences
+Transversal translation preserves common analytical distinctions without imposing identical semantics on different systems. A software admissibility rule is not a financial access rule. Both may occupy a comparable analytical position if their meaning and evidence remain explicit.
+
+## Reading evidence
+Consult study records by question, design, finding and scope. Distinguish structural, methodological, experimental and causal results. Seek primary sources and reproduction conditions. Failure to identify a construct, redundancy and negative findings are admissible scientific results. Evidence precedes any ontological revision.
