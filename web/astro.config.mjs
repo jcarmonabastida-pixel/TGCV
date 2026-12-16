@@ -20,7 +20,7 @@ export default defineConfig({
       },
       sidebar: [
         { label: 'Fundamentos', translations: { en: 'Foundations' }, items: [{ slug: 'library/foundations/systems-thinking' }, { slug: 'library/foundations/systems-engineering' }, { slug: 'library/foundations/transformational-intelligence' }, { slug: 'library/foundations/value-construction' }] },
-        { label: 'Investigación', translations: { en: 'Research' }, items: [{ slug: 'library/preview/research' }] },
+        { label: 'Investigación', translations: { en: 'Research' }, items: [{ slug: 'library/research' }, { slug: 'library/research/vision' }, { slug: 'library/research/concept-core' }, { slug: 'library/research/evidence-open-questions' }, { slug: 'library/research/impact-transfer' }, { slug: 'library/research/opportunities' }, { slug: 'library/research/guide' }] },
         { label: 'Libro', translations: { en: 'Book' }, items: [{ slug: 'library/preview/book' }] },
       ],
       favicon: '/favicon.svg',
