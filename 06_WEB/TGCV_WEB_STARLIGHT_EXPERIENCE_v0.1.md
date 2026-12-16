@@ -148,3 +148,8 @@ Dirección confirma alcance transversal obligatorio: Fundamentos, Investigación
 ## DEC-WEB-ILL-005 — Matemáticas y legibilidad transversal
 
 Aplicar a todo Starlight ES/EN: remark-math 6.0.0, rehype-katex 7.0.1 y katex 0.16.22, con lockfile reproducible, HTML y MathML, tipografía matemática propia y texto editorial IBM Plex Sans. Usar delimitadores $...$ en línea y $$...$$ para ecuaciones independientes centradas; comprobar también tablas y glosarios. Ecuaciones largas con desplazamiento horizontal sin desbordar página. No mostrar código Mermaid como sustituto de una ilustración: utilizar representación gráfica equivalente, accesible y adaptada al tema. Tarjetas de una misma cuadrícula con dimensiones homogéneas; una columna en móvil. Tablas semánticas con anchuras legibles, sin ruptura arbitraria de palabras y desplazamiento horizontal contenido cuando sea necesario. Comprobar ambos idiomas, temas y cinco viewports canónicos. No declarar conformidad visual hasta comprobar navegador.
+
+
+### DEC-WEB-ILL-005 — Adenda de legibilidad de tablas (2026-12-16)
+
+Por indicación de Dirección, alinear a la izquierda encabezados y textos de celdas, incluidos párrafos y listas; desactivar la separación silábica automática (`hyphens: none`). Conservar anchuras legibles, desplazamiento horizontal contenido y centrado de ecuaciones independientes. Aplicación transversal Starlight ES/EN, ambos temas y todos los corpus. Implementación: `1f9e7e659ba183664b3fbf1d65ffdb3b14557430`; recuperación documental verificada, revisión visual pendiente. No altera el copy científico.
