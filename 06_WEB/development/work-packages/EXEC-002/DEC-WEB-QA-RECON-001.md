@@ -84,3 +84,7 @@ Dirección acepta AJ-18–22 y congela c23bdea423d8045439df37242de631ab2f09cf0b.
 
 ## PT2.2-QA-FINAL · Regresión definitiva PASS · 2026-12-15
 Run [49621323934](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/49621323934), candidato c23bdea423d8045439df37242de631ab2f09cf0b confirmado en los tres motores; workflow 5500e11954d2489f4d2f1deaecdbf1822f3415d0. Logs verificados: 261 E2E PASS y 15 omitidas, 41 a11y PASS y 1 omitida por motor; total 906 PASS, 48 omitidas, cero fallos. Artefactos E2E Chromium 16919231756, Firefox 16917998717, WebKit 16917244691; a11y Chromium 16919042135, Firefox 16919340949, WebKit 16918394881. Caducidad 22-12-2026. Pendientes comprobación individual de omisiones, recuperación y custodia binaria, revisión humana EN restante, integración autorizada y TRACK. No cierre formal ni publicación.
+
+
+## PT2.2-QA-FINAL · Verificación independiente · 2026-12-16
+Seis ZIP originales recuperados, SHA-256 contrastados con metadatos GitHub y CRC íntegros. Informes Playwright inspeccionados: 906 expected, 48 skipped, 198 Fundamentos expected. Omisiones: 24 secuencia dinámica una vez por motor, 21 control exclusivo tableta/móvil, 3 menú compacto a11y. Expediente PT2.2-QA-FINAL-49621323934.zip, 42373612 bytes, SHA-256 7fe291004765c8295266997f1922cb7b2a96fe53c5a4152603aa54423858ff79, seis ZIP originales y MANIFEST.json, CRC PASS. Preparado para depósito privado TGCV-Evidence en rama aislada custody/pt2-2-qa-final. Depósito y recuperación independiente remota pendientes; no cierre ni integración.
