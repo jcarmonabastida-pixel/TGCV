@@ -266,7 +266,7 @@
 .sl-markdown-content .katex-display{text-align:center}
 .sl-markdown-content .katex-display>.katex{display:inline-block;text-align:center;min-width:max-content}
 .sl-markdown-content table{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-wrap:normal;word-break:normal}
-.sl-markdown-content :is(th,td){min-width:9rem;overflow-wrap:normal;word-break:normal;hyphens:auto;vertical-align:top}
+.sl-markdown-content :is(th,td){min-width:9rem;overflow-wrap:normal;word-break:normal;hyphens:none;text-align:left;vertical-align:top}
 .sl-markdown-content :is(th,td):not(:first-child){min-width:13rem}
 @media(max-width:650px){.sl-markdown-content .tgcv-research-grid{grid-auto-rows:auto}}
 
@@ -280,3 +280,7 @@
   word-break: normal;
   hyphens: none;
 }
+
+/* PT2.3 final review: wrap document outline labels without clipping. */
+starlight-toc li, starlight-toc a { min-width: 0; max-width: 100%; }
+starlight-toc a { white-space: normal; overflow-wrap: anywhere; word-break: normal; hyphens: none; }
