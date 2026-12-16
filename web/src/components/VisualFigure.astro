@@ -10,8 +10,8 @@ const valid = /^\/(?:images|icons)\/[a-zA-Z0-9_./-]+\.svg$/;
 if (![light, dark].every(p => valid.test(p) && !p.includes('..'))) throw new Error('Invalid visual asset path');
 ---
 <figure class="tgcv-visual">
-  <img class="tgcv-visual-light" src={light} alt={alt} decoding="async" />
-  <img class="tgcv-visual-dark" src={dark} alt={alt} decoding="async" />
+  <img class="tgcv-visual-light" src={`/visual-derived${light}`} alt={alt} decoding="async" />
+  <img class="tgcv-visual-dark" src={`/visual-derived${dark}`} alt={alt} decoding="async" />
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 <style>
