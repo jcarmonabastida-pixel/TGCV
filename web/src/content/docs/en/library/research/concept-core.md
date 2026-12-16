@@ -126,3 +126,8 @@ Structural evidence distinguishes accessibility from one-step potential reachabi
 | Transformational intelligence | Research construct concerning recognition and navigation of changing possibilities; general validity requires discriminating tests. |
 
 With this architecture we can distinguish what each study has established and which questions remain open.
+
+## Research sources and evidence
+
+- [Testable concept paper](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/TCP/TGCV-EXT-TCP-001_v0.5.md).
+- [Architectural research map](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/ARM/TGCV-EXT-ARM-001_v0.3.md).
