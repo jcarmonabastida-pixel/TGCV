@@ -627,3 +627,8 @@ Dirección autoriza la transformación de V01 y V13–V18 en contenido HTML sem�
 ## DEC-WEB-ILL-005 — Correctivo de revisión integrada PT2.3
 
 Dirección solicita siete ajustes: eliminar abreviatura redundante de Inteligencia Transformacional ES/EN; homogeneizar tarjetas V01; centrar ecuaciones independientes; corregir delimitadores en instanciación didáctica y diccionario; sustituir código Mermaid visible por V08 existente; garantizar tablas responsive. Infraestructura matemática persistida en b4bbfc9e58740163435f43293ef2c5f925faf4f0; candidato correctivo ab067acd9296dd6c5996efa9dba2e39d35b77164. Aplicación transversal según Starlight Experience. Revisión visual y QA pendientes; no cierre ni publicación.
+
+
+### DEC-WEB-ILL-005 — Adenda de legibilidad de tablas (2026-12-16)
+
+Por indicación de Dirección, alinear a la izquierda encabezados y textos de celdas, incluidos párrafos y listas; desactivar la separación silábica automática (`hyphens: none`). Conservar anchuras legibles, desplazamiento horizontal contenido y centrado de ecuaciones independientes. Aplicación transversal Starlight ES/EN, ambos temas y todos los corpus. Implementación: `1f9e7e659ba183664b3fbf1d65ffdb3b14557430`; recuperación documental verificada, revisión visual pendiente. No altera el copy científico.
