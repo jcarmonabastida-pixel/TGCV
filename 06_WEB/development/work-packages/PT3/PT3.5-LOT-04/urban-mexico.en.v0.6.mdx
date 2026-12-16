@@ -1,0 +1,79 @@
+---
+title: "Urban infrastructure and transformation possibilities"
+pagefind: false
+---
+
+import ScientificFigure from '../../../../../../components/ScientificFigure.astro';
+
+Editorial candidate — not authorised for publication.
+
+## Question
+
+Does a randomized intervention change the net number of structurally accessible transformations?
+
+## Context
+
+McIntosh, Alegría, Ordóñez and Zenteno (2018) study urban investment in Mexico. 370 polygons were randomized, 176 treatment and 194 control.
+
+## Main finding
+
+No statistically detectable effect was found on the bounded outcome.
+
+## Design
+
+Openings and closures were defined for six dimensions: water, sewerage, electricity, curbs and medians, sidewalks and paving. Opening is feasible below full coverage; closure above zero coverage. Assignment is excluded from these rules.
+
+<ScientificFigure light="/images/research/lot04/urban-universe.en.light.svg" dark="/images/research/lot04/urban-universe.en.dark.svg" alt={"Twelve candidate transformations"} caption={"Twelve candidate transformations"} />
+
+## Results
+
+### Observed structural evolution
+
+The longitudinal sample comprises 342 polygons (166 treated, 176 controls), observed in both rounds. Each state component is a weighted proportion of sampled households with the corresponding infrastructure.
+
+| Dimension | Initial | Subsequent |
+|---|---:|---:|
+| Water | 89.21% | 91.07% |
+| Sewerage | 75.51% | 79.41% |
+| Electricity | 98.64% | 99.15% |
+| Curbs | 47.96% | 53.16% |
+| Sidewalks | 46.26% | 53.80% |
+| Paving | 57.09% | 64.68% |
+
+These are descriptive pooled changes, not treatment effects. All six dimensions exhibit both positive and negative changes across polygons. The feasibility rules represent a minimal structural boundary, not verified mechanisms, resources or permissions for actual transformations.
+
+### Change in transformation possibilities
+
+The indicator is subsequent minus initial cardinality:
+
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Δ</mi><msub><mi>T</mi><mtext>net</mtext></msub><mo>=</mo><mo>|</mo><msubsup><mi>T</mi><mrow><mtext>acc</mtext><mo>,</mo><mn>1</mn></mrow><mo>*</mo></msubsup><mo>|</mo><mo>−</mo><mo>|</mo><msubsup><mi>T</mi><mrow><mtext>acc</mtext><mo>,</mo><mn>0</mn></mrow><mo>*</mo></msubsup><mo>|</mo></mrow></math>
+
+Conceptual example: if the set changes from A, B, C, D to A, B, C, E, membership changes but the indicator is zero. The estimand concerns this bounded structural measure, not all effective accessibility.
+
+Among 342 longitudinal polygons, 238 have changes in the accessible set and 217 have nonzero net cardinality change. The intention-to-treat estimate was −0.0314; 95% interval [−0.309, 0.246], p = 0.8354 using a cluster bootstrap with 9,999 draws.
+
+<ScientificFigure light="/images/research/lot04/urban-changes.en.light.svg" dark="/images/research/lot04/urban-changes.en.dark.svg" alt={"Changes in 342 polygons"} caption={"Changes in 342 polygons"} />
+
+<ScientificFigure light="/images/research/lot04/urban-effect.en.light.svg" dark="/images/research/lot04/urban-effect.en.dark.svg" alt={"Estimate and 95% interval"} caption={"Estimate and 95% interval"} />
+
+### Interpretation of the causal contrast
+
+The pre-specified unadjusted intention-to-treat comparison estimates the difference in mean net cardinality change between assigned groups, in elementary transformation families per polygon. The estimate is −0.0314 families, with municipality-clustered standard error 0.1646 (60 municipalities). The bootstrap interval includes both negative and positive effects. Of the 342 polygons, 125 have zero net change; 21 of these nevertheless change set membership (238 minus 217). This illustrates why cardinality alone cannot capture composition.
+
+The result does not establish equivalence or absence of an effect. It concerns only the frozen scalar outcome and minimal feasibility predicates, not infrastructure improvement itself or mechanistic accessibility. Unlike KGFS, which studies subsequent trajectories after an assigned structural expansion, this test asks whether assignment changes the reconstructed accessibility measure itself. The two results are not contradictory and do not jointly establish a complete causal chain.
+
+## Checks
+
+The outcome was frozen before testing as subsequent minus initial cardinality. Economic outcomes were excluded from accessibility rules.
+
+## Limits and open questions
+
+All 60 municipalities contain both assigned groups; municipal saturation and interference remain unresolved. Property-value endpoints are observed in only 138 of 342 polygons (204 missing), and the upstream endpoint-selection mechanism is not recoverable from the deposited scripts. No value regression was executed. This gap is separate from the structural outcome. Non-significance does not demonstrate zero effect.
+
+## Relationship to TGCV
+
+The case demonstrates bounded falsifiable testing, not general confirmation or refutation of TGCV.
+
+## Scientific references
+
+McIntosh, Alegría, Ordóñez and Zenteno (2018), The Neighborhood Impacts of Local Infrastructure Investment: Evidence from Urban Mexico. [DOI 10.1257/app.20160429](https://doi.org/10.1257/app.20160429). OpenICPSR 113705, version 1. TGCV causal closure report.
