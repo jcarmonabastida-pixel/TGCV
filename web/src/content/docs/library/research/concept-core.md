@@ -127,3 +127,8 @@ La evidencia estructural distingue accesibilidad y alcance potencial de un paso.
 | Inteligencia transformacional | Constructo de investigación sobre reconocimiento y navegación de posibilidades cambiantes; su validez general requiere pruebas discriminantes. |
 
 Con esta arquitectura podemos distinguir qué ha demostrado cada estudio y qué preguntas siguen abiertas.
+
+## Fuentes de investigación y evidencias
+
+- [Documento de concepto contrastable](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/TCP/TGCV-EXT-TCP-001_v0.5.md).
+- [Mapa de arquitectura de investigación](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/ARM/TGCV-EXT-ARM-001_v0.3.md).
