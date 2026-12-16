@@ -56,3 +56,8 @@ Dirección aprueba comunicación científica mediante contenidos de Investigaci�
 ### PT2.3-REV-FINAL-001 · Retorno humano 2026-12-16
 
 Dirección confirma favorablemente las dos comprobaciones restantes: tablas sin división silábica y composición de Guía de investigación. Se conserva la validación previa de navegación oscura, índice, visión, evidencias y centrado de ecuaciones. Candidato 87f72ce820c13250579e1ffb3c4acbaa9920f1ed. Revisión humana de los correctivos favorable; no equivale a aceptación formal del WP. Pendientes reconciliación residual, resolución de referencias externas y QA hospedada final.
+
+
+### PT2.3-QA-FINAL-001 · PASS verificado
+
+Run 49870116284, job 153677773483, SHA 87f72ce820c13250579e1ffb3c4acbaa9920f1ed. Logs recuperados: 783 E2E y 123 a11y PASS, 906 total. Todos los pasos e informes PASS. Candidato posterior 48a428bbaacacca9c635706823c25e08113796c6 añade citas D178 ES/EN; requiere validación posterior. No cierre ni TRACK.
