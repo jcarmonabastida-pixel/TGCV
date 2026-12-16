@@ -77,3 +77,9 @@ Estas etapas distinguen cuatro dimensiones: madurez científica, técnica, de tr
 La investigación académica, las tesis doctorales, los programas competitivos y la investigación industrial ofrecen vías complementarias. Los resultados causales actuales permiten formular hipótesis más precisas sobre trayectorias y valor, incluyendo efectos adversos o nulos. No trasladan automáticamente magnitudes de efecto a otros dominios. La progresión desde hipótesis hasta impacto requiere evidencia específica, comparación y condiciones de parada.
 
 El siguiente capítulo sitúa estas posibilidades en contextos concretos de aplicación.
+
+## Fuentes de investigación y evidencias
+
+- [Investigación e impacto](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/RII/TGCV-EXT-RII-001_v0.2.md).
+- [Prospecto de investigación](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/Research_Prospectus/TGCV-EXT-RP-001_v0.3.md).
+- [Consolidación de evidencia causal sintética sobre valor](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/SIP/TGCV_C10_CLAIM_LEVEL_CONSOLIDATION_RECORD_001.md).
