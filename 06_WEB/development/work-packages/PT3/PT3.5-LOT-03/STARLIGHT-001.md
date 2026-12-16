@@ -1,0 +1,3 @@
+# LOT-03 — STARLIGHT-001
+
+Candidato web/pt3-5-lot-03-starlight, commit ec821c8cf0ee3ff4016d8afd8c6b7cd8d960c712, base fe49dfe9586526a432e47aa5167174b287fc51db. Fuente documental 7f9051ba7f3eecf9a1de02e52a1e9cc1678c0631. Recuperadas ocho fichas v0.3 e inventario 48 SVG; 24 componentes ScientificFigure. Curvas NEXT4 trasladadas a resultados; corrección de espacio antes de punto. Verificación remota: 13 rutas por idioma, 48 SVG nuevos, rama exacta. NEXT2 conservado; V007 excluido. Pagefind desactivado en nuevas fichas; no publicación. Pendientes compilación, inspección gráfica, admisión, reconciliación F2, denominadores NEXT4 y TRACK. No main ni Actions.
