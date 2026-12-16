@@ -35,3 +35,8 @@ Por indicación de Dirección, alinear a la izquierda encabezados y textos de ce
 ## PT2.3-DOC-FINAL-001 · Integridad editorial y búsqueda · 2026-12-16
 
 El copy es autoridad editorial; no eliminar referencias para igualar implementación. Contrastar las catorce páginas ES/EN con copy vigente, incluyendo fórmulas, figuras, tablas, referencias y composición. Diferenciar bibliografía pública verificada de trazabilidad interna; consultar PT2.3-SOURCES.md y mantener COR-REF-001 abierto hasta resolver identidad, DOI, dataset y permisos. Preservar límites científicos y carácter exploratorio de TI-001. Indexar páginas destinadas a búsqueda en ambos idiomas y verificar resultado exacto y navegación; exclusiones justificadas explícitamente. QA técnica favorable no sustituye aceptación editorial, visual ni autorización de publicación.
+
+
+### PT2.3-COR-VIS · Disposición final 2026-12-16
+
+Dirección valida responsive de tarjetas a 1152 × 900. Adoptar columnas según ancho útil (mínimo 19rem limitado al 100% del contenedor), sin rupturas arbitrarias de títulos. Centrado de ecuaciones independientes preferente, no obligatorio; alineación izquierda aceptable. Dos intentos de centrado sin efecto visual retirados; preservar estilos matemáticos del candidato base. Candidato limpio 3448659b98ecce76335d16d9a649fc7b10ce3573; recuperación remota verificada. Pendiente QA técnica del nuevo SHA y restantes puertas editoriales y bibliográficas; no implica aceptación global ni actualización TRACK.
