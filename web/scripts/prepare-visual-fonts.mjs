@@ -28,7 +28,17 @@ async function walk(dir) {
       const style = '<style><![CDATA[' + faces.join('\n') + '\ntext,tspan {font-family:"IBM Plex Sans",sans-serif !important;}]]></style>';
       const dest = resolve(output,relative(root,path));
       await mkdir(dirname(dest),{recursive:true});
-      await writeFile(dest,svg.replace(/<svg\b[^>]*>/,m=>m+style));
+      const derived = svg.replace(/<svg\b[^>]*>/,m=>m+style);
+      await writeFile(dest,derived);
+      if (relative(root,path).startsWith('images/research/') && !e.name.endsWith('.dark.svg')) {
+        const palette = {'#f8faf9':'#171b20','#24343b':'#e6e9ec','#176b78':'#83c9d0','#9c542f':'#e6ad89','#62747b':'#c4cbd1'};
+        const dark = svg.replace(/#[0-9a-f]{6}\b/gi, color => {
+          const replacement = palette[color.toLowerCase()];
+          if (!replacement) throw new Error('Unmapped research color '+color+' in '+path);
+          return replacement;
+        }).replace(/<svg\b[^>]*>/,m=>m+style);
+        await writeFile(dest.replace(/\.svg$/,'.dark.svg'),dark);
+      }
       console.log(relative(root,dest));
     }
   }
