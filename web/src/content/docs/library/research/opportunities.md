@@ -98,3 +98,8 @@ En fabricación, identificar una alternativa técnica no basta cuando sus condic
 La evolución de dependencias de software sugiere estudiar la monitorización de posibilidades cambiantes. Los modelos adaptativos sugieren investigar reconfiguración y rediseño de procesos. La banca rural orienta preguntas sobre acceso a servicios y trayectorias. Los experimentos sintéticos de valor orientan la comparación de alternativas mediante indicadores independientes. La inteligencia transformacional plantea hipótesis de apoyo a decisiones. Estas señales no equivalen a aplicaciones validadas ni a nuevas admisiones al mapa controlado.
 
 Cada contexto abre preguntas que requieren métodos y diseños específicos, desarrollados en la guía de investigación.
+
+## Fuentes de investigación y evidencias
+
+- [Mapa de oportunidades industriales](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/MOI/TGCV-EXT-MOI-001_v0.2.md).
+- [Auditoría de experimentos sintéticos entre dominios](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/SIP/TGCV_APPLICATION_FIT_WP2_TSTC_POST_EXECUTION_AUDIT_002.md).
