@@ -30,3 +30,8 @@ En ES/EN mantener denominación Inteligencia Transformacional sin abreviatura re
 ### DEC-WEB-ILL-005 — Adenda de legibilidad de tablas (2026-12-16)
 
 Por indicación de Dirección, alinear a la izquierda encabezados y textos de celdas, incluidos párrafos y listas; desactivar la separación silábica automática (`hyphens: none`). Conservar anchuras legibles, desplazamiento horizontal contenido y centrado de ecuaciones independientes. Aplicación transversal Starlight ES/EN, ambos temas y todos los corpus. Implementación: `1f9e7e659ba183664b3fbf1d65ffdb3b14557430`; recuperación documental verificada, revisión visual pendiente. No altera el copy científico.
+
+
+## PT2.3-DOC-FINAL-001 · Integridad editorial y búsqueda · 2026-12-16
+
+El copy es autoridad editorial; no eliminar referencias para igualar implementación. Contrastar las catorce páginas ES/EN con copy vigente, incluyendo fórmulas, figuras, tablas, referencias y composición. Diferenciar bibliografía pública verificada de trazabilidad interna; consultar PT2.3-SOURCES.md y mantener COR-REF-001 abierto hasta resolver identidad, DOI, dataset y permisos. Preservar límites científicos y carácter exploratorio de TI-001. Indexar páginas destinadas a búsqueda en ambos idiomas y verificar resultado exacto y navegación; exclusiones justificadas explícitamente. QA técnica favorable no sustituye aceptación editorial, visual ni autorización de publicación.
