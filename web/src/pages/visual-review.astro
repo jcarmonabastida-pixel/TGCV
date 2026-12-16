@@ -1,0 +1,18 @@
+---
+import VisualFigure from '../components/VisualFigure.astro';
+import '../styles/tokens.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/600.css';
+const figures = Array.from({length:18},(_,i)=>'V'+String(i+1).padStart(2,'0'));
+---
+<html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Revisión visual TGCV</title></head>
+<body><main><h1>Revisión visual de Investigación</h1><label>Tema <select id="theme"><option value="light">Claro</option><option value="dark">Oscuro</option><option value="auto">Automático</option></select></label> <label>Idioma <select id="lang"><option value="es">Español</option><option value="en">English</option></select></label>
+{['es','en'].map(lang=><section data-lang={lang} hidden={lang!=='es'}>{figures.map(id=><VisualFigure light={`/images/research/${id}-${lang}.svg`} dark={`/images/research/${id}-${lang}.dark.svg`} alt={`${id} — ${lang}`} caption={id}/>)}</section>)}</main>
+<script>
+const theme = document.querySelector<HTMLSelectElement>('#theme')!;
+const lang = document.querySelector<HTMLSelectElement>('#lang')!;
+const media = matchMedia('(prefers-color-scheme: dark)');
+function apply(){document.documentElement.dataset.theme=theme.value==='auto'?(media.matches?'dark':'light'):theme.value; document.querySelectorAll<HTMLElement>('[data-lang]').forEach(el=>el.hidden=el.dataset.lang!==lang.value);}
+theme.addEventListener('change',apply);lang.addEventListener('change',apply);media.addEventListener('change',apply);apply();
+</script>
+<style>body{background:var(--color-background);color:var(--color-text);font-family:var(--font-family-base);margin:0}main{max-width:960px;margin:auto;padding:1rem}select{font:inherit}section{margin-top:2rem}</style></body></html>
