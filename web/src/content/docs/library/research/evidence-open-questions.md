@@ -75,3 +75,4 @@ Estos resultados permiten formular hipótesis de intervención y explorar su pot
 ## Fuente externa del estudio de banca rural
 
 - Barboni, G., Field, E. & Pande, R. (2022). [Rural Banks Can Reduce Poverty: Experimental Evidence from 870 Indian Villages](https://isps.yale.edu/resource/rural-banks-can-reduce-poverty-experimental-evidence-from-870-indian-villages). Yale ISPS (registro institucional; análisis TGCV diferenciado).
+- Pande, R., Barboni, G. & Field, E. (2022). [Rural Banks Can Reduce Poverty: Experimental Evidence from 870 Indian Villages - Household Data](https://doi.org/10.60600/YU/M5AO1B). Yale Dataverse, V2.
