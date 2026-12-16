@@ -10,7 +10,7 @@ pagefind: false
 
 What would change if a system could do more than execute the transformations currently available to it? What if it could also understand how its possibilities relate to one another and how they may change?
 
-**Transformational Intelligence (TI)** is a developing capability concept that explores how a system may represent, evaluate and use information about the transformations within its reach, and how those possibilities may evolve, in order to orient its choices and adapt its behaviour.
+**Transformational Intelligence** is a developing capability concept that explores how a system may represent, evaluate and use information about the transformations within its reach, and how those possibilities may evolve, in order to orient its choices and adapt its behaviour.
 
 This is not simply about doing more things. It is about investigating how a system may use information about its own space of possibilities to consider what it can do, which alternatives are available and how one transformation may change what becomes accessible next.
 
