@@ -1,0 +1,39 @@
+# Accesibilidad y trayectorias observadas
+
+Candidato editorial v0.1 — no publicado.
+
+## Pregunta
+
+¿Pueden seguirse trayectorias posteriores a cambios de accesibilidad?
+
+## Contexto
+
+Análisis secundario de la ejecución Reactive 0, sin nueva simulación.
+
+## Hallazgo principal
+
+Se reconstruye una asociación temporal y estructural acotada, no causal.
+
+## Diseño
+
+Ordenación de eventos y transiciones mediante registros existentes y semántica del sistema.
+
+## Resultados
+
+Las incorporaciones de servidores registradas en 3960 y 4680 corresponden a transiciones de uno a dos y de dos a tres servidores; después se observan ajustes de servicio y retirada de servidores.
+
+## Comprobaciones
+
+Los controles de procedencia, separación previa a la decisión y orden de eventos constan como superados.
+
+## Límites y preguntas abiertas
+
+Coincidencias temporales no garantizan equivalencia de estados previos; no hay contraste contrafactual.
+
+## Relación con TGCV
+
+Vinculación metodológica entre cambios de accesibilidad y trayectoria observada, sin atribución causal.
+
+## Referencias científicas
+
+Fuente documental TGCV; enlace público pendiente de admisión.
