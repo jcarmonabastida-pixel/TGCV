@@ -1,0 +1,39 @@
+# Action preference and future structures
+
+Documentary candidate v0.1 — based on the evidence matrix; unpublished.
+
+## Question
+
+Can future-structure consideration be distinguished from stable action preference?
+
+## Context
+
+A choice may match a future structure without that structure determining the choice. The design balances informative correspondence across two actions.
+
+## Main finding
+
+Fixed selection of A prevents mechanism discrimination.
+
+## Design
+
+Controlled 72-unit experiment separating predecision information from the realised future.
+
+## Results
+
+72/72 valid responses. Informative correspondence 18/36 (50%); A selected 18/18 and B 0/18 in their respective informative groups. A is always selected in the baseline as well.
+
+## Checks
+
+Decision–successor state–accessibility reconstruction 72/72. Descriptive audit passed according to the matrix.
+
+## Limits and open questions
+
+The 50% match does not identify future-structure tracking. No causal or value estimate.
+
+## Relationship with TGCV
+
+Traceability is reproducible, but discrimination requires distinct predictions for competing mechanisms. NEXT2 introduces a direct negative-control contrast.
+
+## Scientific references
+
+TGCV — Controlled study of action selection and future correspondence.
