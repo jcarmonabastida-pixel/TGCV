@@ -47,3 +47,8 @@ Identidad bibliográfica de ocho DOI corroborada mediante registros editoriales 
 - Teece et al.: 18(7), 509–533, 1997: https://doi.org/10.1002/%28SICI%291097-0266%28199708%2918%3A7%3C509%3A%3AAID-SMJ882%3E3.0.CO%3B2-Z
 - Devereaux et al.: 34, 489–514: https://link.springer.com/article/10.1007/s00191-024-00855-9
 - Yale ISPS registro institucional Barboni, Field y Pande (2022), https://isps.yale.edu/resource/rural-banks-can-reduce-poverty-experimental-evidence-from-870-indian-villages . No citar el manuscrito preliminar que solicita no ser citado. Falta enlace directo de dataset D178 y autorización de enlaces internos.
+
+
+### PT2.3-COR-REF-004 — identificadores de materiales Yale (2026-12-16)
+
+La ficha institucional ISPS 22-10 enlaza expresamente dos materiales Yale Dataverse: https://doi.org/10.60600/YU/M5AO1B y https://doi.org/10.60600/YU/0G5PJG. Fuente: https://isps.yale.edu/resource/rural-banks-can-reduce-poverty-experimental-evidence-from-870-indian-villages . Ambos enlaces fueron recuperados de la ficha oficial; resolución directa fallida en herramienta de consulta. No se asigna ninguno específicamente al D178 sin contraste adicional. Manifiesto primario recuperado en d717c36831c7a203ec7cdc15c79bc23351f36e63, 03_EXPERIMENTS/C09_KGFS_TRAJECTORY_AUDIT/output/KGFS_D178_DOWNLOAD_MANIFEST.json: 74/74 verificados/reconciliados; D178F70 Dataverse file 28730, version 928, discrepancia histórica preservada. No implica ampliación de claims. Los dos DOI pueden presentarse como materiales relacionados según Yale, no como identificación inequívoca del dataset utilizado. Referencias internas TI y demás experimentos pendientes de autorización de exposición.
