@@ -20,3 +20,8 @@ Cobertura de formulaciones vigentes y de instanciaciones experimentales seleccio
 ## Contextualización narrativa de la investigación — criterio aprobado
 
 Cada primera mención pública de un estudio debe identificarlo mediante un título descriptivo, su pregunta científica, contexto y naturaleza (análisis de datos externos, experimento propio, reconstrucción o revisión). Desarrollar metodología, hallazgo, contribución y transición a la siguiente pregunta sin imponer una plantilla mecánica. No atribuir a TGCV la ejecución de intervenciones externas analizadas. Las menciones posteriores deben recuperar el referente descriptivo, no introducir resultados como hechos aislados. Aplicar en ES/EN, figuras y pies. Los códigos internos permanecen exclusivamente en trazabilidad editorial. El índice visual articula las seis preguntas conductoras; los enlaces se activarán solo tras verificar destinos. Preservar el estado científico vigente y separar evidencia de hipótesis de aplicación.
+
+
+## Correctivo editorial integrado — DEC-WEB-ILL-005
+
+En ES/EN mantener denominación Inteligencia Transformacional sin abreviatura redundante. V01 tarjetas homogéneas y responsive; V08 representa la cadena analítica sin código Mermaid visible. Usar delimitadores matemáticos compatibles con remark-math en texto, tablas y diccionario; ecuaciones independientes centradas. Preservar expresiones y significado científico, no modificar afirmaciones. Tablas con columnas legibles y desplazamiento contenido. Candidato ab067acd9296dd6c5996efa9dba2e39d35b77164; revisión visual pendiente. Incorporar estas reglas a futuras revisiones del copy y comprobar contra el candidato antes de regenerar páginas.
