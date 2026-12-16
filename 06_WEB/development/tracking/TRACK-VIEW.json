@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generado": "2026-12-15",
+  "generado": "2026-12-16",
   "sha256": {
-    "TGCV-WEB-TRACK-001.xlsx": "7a1ab183cce5b77c86091089431099ddcd88f87e0fdda05ac033c9efa9ef9add",
-    "WP-HISTORY.csv": "af86e8f7ac3ffe64a5c9e9a6e78b5e7ba34d863555a6471e6d747e049281d0e9",
-    "WP-STATUS.csv": "521fe38620d89313d610f2b4218ab76d0f00ede8604534aeaf8deda92e63dc0e"
+    "TGCV-WEB-TRACK-001.xlsx": "f3482ce37e3b66baa4171b63ea2371725538cfbb25579f9507e24a6636df5631",
+    "WP-HISTORY.csv": "8040147076e5952be7c8379ab01b64e7b5a37d4cdf0a5456fd0ac95586f0daa5",
+    "WP-STATUS.csv": "967c8c2d25bd2987756e94836a08b2d36308dd6ab25be97e8ff81a19985cd36e"
   },
   "catalogo": [
     {
@@ -2442,6 +2442,97 @@
       "resumen": "",
       "bloqueo": false,
       "pendiente": true,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-15",
+      "wp": "PT4.4",
+      "anterior": "Pendiente",
+      "estado": "Aceptado y cerrado",
+      "aceptacion": "Con reservas",
+      "cierre": "WP",
+      "integracion": "Documental integrada",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": false,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-15",
+      "wp": "PT4.5",
+      "anterior": "Pendiente",
+      "estado": "Aceptado y cerrado",
+      "aceptacion": "Con reservas",
+      "cierre": "WP",
+      "integracion": "Documental integrada",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": false,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-15",
+      "wp": "PT4.8",
+      "anterior": "Pendiente",
+      "estado": "Aceptado y cerrado",
+      "aceptacion": "Con reservas",
+      "cierre": "WP",
+      "integracion": "Documental integrada",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": false,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-15",
+      "wp": "PT4.7",
+      "anterior": "Pendiente",
+      "estado": "Autorizado",
+      "aceptacion": "",
+      "cierre": "",
+      "integracion": "",
+      "resumen": "",
+      "bloqueo": true,
+      "pendiente": false,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-15",
+      "wp": "PT4.9",
+      "anterior": "Pendiente",
+      "estado": "Autorizado",
+      "aceptacion": "",
+      "cierre": "",
+      "integracion": "",
+      "resumen": "",
+      "bloqueo": true,
+      "pendiente": false,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-15",
+      "wp": "PT4.10",
+      "anterior": "Pendiente",
+      "estado": "Autorizado",
+      "aceptacion": "",
+      "cierre": "",
+      "integracion": "",
+      "resumen": "",
+      "bloqueo": true,
+      "pendiente": false,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-16",
+      "wp": "PT4.6",
+      "anterior": "Pendiente",
+      "estado": "Aceptado y cerrado",
+      "aceptacion": "Con reservas",
+      "cierre": "WP",
+      "integracion": "Documental integrada",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": false,
       "accion": true
     }
   ]
