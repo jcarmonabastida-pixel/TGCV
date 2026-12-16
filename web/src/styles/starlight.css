@@ -281,6 +281,3 @@
   hyphens: none;
 }
 
-/* PT2.3 final review: wrap document outline labels without clipping. */
-starlight-toc li, starlight-toc a { min-width: 0; max-width: 100%; }
-starlight-toc a { white-space: normal; overflow-wrap: anywhere; word-break: normal; hyphens: none; }
