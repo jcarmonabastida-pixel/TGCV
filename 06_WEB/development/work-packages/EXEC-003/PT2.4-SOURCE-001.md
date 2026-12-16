@@ -1,0 +1,14 @@
+# PT2.4-SOURCE-001 · Admisión documental del corpus editorial Parte I
+Fecha: 2026-12-17. Dictamen favorable para diseño de experiencia e integración posterior; no aceptación web ni autorización de publicación.
+## Fuentes fijadas
+Repositorio TGCV, rama strategy/transformational-value-learning, SHA 5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f, raíz 05_ASSETS/TRANSFORMATIONAL_VALUE/. Acta metadata/reviews/TV_PART_I_INTEGRATED_EDITORIAL_REVIEW_v0.1.md, aprobación Dirección 2026-12-11. Base manuscritos 69c7442642b785df188b234696ebd396ec2a832d. Base web aceptada PT2.3: 48a428bbaacacca9c635706823c25e08113796c6.
+## Controles independientes
+- Registro content-registry.yml: seis capítulos approved ES/EN. Doce manuscritos y dos síntesis recuperados, 14/14 blob SHA coincidentes con árbol actual y con base editorial aprobada. Encabezados principales equivalentes en número 7/7 pares.
+- Figuras por capítulo 11,11,12,12,10,33 pares; 178 SVG localizados y 178 referencias de imagen en manuscritos. No renderizados en esta admisión.
+- 572 enlaces Markdown convencionales en capítulos y síntesis; cero destinos relativos a archivos ausentes. 72 enlaces locales #ref- del capítulo 6 (36 por idioma) con ancla HTML existente. No prueba de navegador ni validación exhaustiva de enlaces externos o restantes fragmentos.
+- Glosario: 86 archivos (43 pares), 86/86 blob SHA idénticos al cierre de reconciliación a1ebacedda2a4f847a3d860c04cd4eede326a8bb. Acta TV_PART_I_GLOSSARY_EDITORIAL_REVIEW_v0.1.md acredita aprobación. Intento de relectura individual masiva limitado por cuota de llamadas; comparación de árboles completada.
+- Síntesis v0.4 aprobada según TV_PART_I_SYNTHESIS_EDITORIAL_REVIEW_v0.1.md, doce preguntas bilingües. Dos bibliografías recuperadas; references/references.yml localizado. Sin auditoría externa nueva.
+## Contrato de entrada
+Fuentes editoriales originales, documentos maestros web e infraestructura Starlight aceptada. PoC histórica fuera del flujo obligatorio; consulta excepcional si necesidad concreta. No reconstruir glosario, bibliografía o referencias existentes. Adaptación reproducible unidireccional, conservar contenido, numeración, imágenes, semántica y trazabilidad; cambios editoriales en fuente autorizada. Diseñar rutas ES/EN, navegación, anclas, matemáticas, temas, accesibilidad y búsqueda antes de implementación. No modificar rama editorial ni main. Mantener 17 obligaciones Parte II abiertas, límites científicos y puertas independientes Learning/publicación. No cambios TRACK por esta admisión.
+## Pendientes
+Validación completa de fragmentos, bibliografía externa según alcance, sintaxis matemática, render SVG, fidelidad y QA web en candidato posterior. Preparar TGCV Web Book Experience como extensión de Starlight Experience para aprobación. No se ejecutó build ni Actions, no se consumieron créditos Codex.
