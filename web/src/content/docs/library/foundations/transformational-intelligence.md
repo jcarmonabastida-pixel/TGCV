@@ -10,7 +10,7 @@ pagefind: false
 
 ¿Qué cambiaría si un sistema no solo pudiera ejecutar las transformaciones que tiene disponibles, sino también comprender cómo se relacionan sus posibilidades y cómo pueden cambiar?
 
-**Inteligencia Transformacional (TI)** es un concepto de capacidad en desarrollo que explora cómo un sistema puede representar, evaluar y utilizar información sobre las transformaciones que tiene a su alcance y sobre cómo esas posibilidades pueden evolucionar, para orientar sus elecciones y adaptar su comportamiento.
+**Inteligencia Transformacional** es un concepto de capacidad en desarrollo que explora cómo un sistema puede representar, evaluar y utilizar información sobre las transformaciones que tiene a su alcance y sobre cómo esas posibilidades pueden evolucionar, para orientar sus elecciones y adaptar su comportamiento.
 
 No se trata únicamente de hacer más cosas. Se trata de investigar cómo un sistema puede utilizar información sobre su propio espacio de posibilidades para considerar qué puede hacer, qué alternativas tiene y cómo una transformación puede modificar lo que estará a su alcance después.
 
