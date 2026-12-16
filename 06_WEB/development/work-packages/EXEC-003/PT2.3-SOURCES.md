@@ -72,3 +72,8 @@ API Yale /api/files/28730 y /metadata: respuesta positiva aportada por Direcció
 ### PT2.3-REF-FINAL-003 · Identificación DOI D178 (2026-12-16)
 
 Dirección recuperó desde la ficha oficial https://dataverse.yale.edu/file.xhtml?fileId=28730 el enlace HTML dataset.xhtml?persistentId=doi:10.60600/YU/M5AO1B&amp;version=2.0. Corresponde al archivo D178F70 previamente corroborado por API (ID 28730, versión de archivo 928, original 5660036 bytes, MD5 42b62693db82e8725ef0f40021e0b84e). DOI padre identificado por evidencia aportada por Dirección: https://doi.org/10.60600/YU/M5AO1B. La versión 2.0 es la enlazada por la ficha actual, no se afirma identidad con la versión histórica de adquisición. Pendiente recuperar título/cita completa del dataset y comprobar resolución directa; incorporar referencia al copy y Starlight ES/EN antes de QA definitiva del candidato actualizado. Se mantiene la reserva HTTP de otros DOI. Sin aceptación ni publicación.
+
+
+### PT2.3-REF-FINAL-004 · Cita oficial D178 confirmada por Dirección
+
+Captura de ficha Yale Dataverse aportada el 2026-12-16: Pande, R.; Barboni, G.; Field, E. (2022). Rural Banks Can Reduce Poverty: Experimental Evidence from 870 Indian Villages - Household Data. Yale Dataverse, V2. https://doi.org/10.60600/YU/M5AO1B. Ficha pública accesible en navegador de Dirección. DOI y cita confirmados; no se afirma que V2 sea la versión histórica adquirida ni que el redirect DOI haya sido probado. Incorporar referencia diferenciada del estudio original en copy y candidato ES/EN. No queda reserva de identificación del DOI padre.
