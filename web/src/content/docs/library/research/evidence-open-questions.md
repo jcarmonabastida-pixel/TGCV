@@ -71,3 +71,11 @@ Para comprobar si la representación puede trasladarse a otros dominios, desarro
 La replicación independiente de la contribución a trayectorias, la extensión causal empírica del resultado sintético, la predicción separada de valor, la suficiencia de trayectorias de mayor horizonte, la utilidad transversal y la comparación con antecedentes son preguntas distintas. Resolver una no cierra automáticamente las demás.
 
 Estos resultados permiten formular hipótesis de intervención y explorar su potencial de transferencia.
+
+## Fuentes de investigación y evidencias
+
+- [Reconstrucción temporal de accesibilidad en Rust](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/03_EXPERIMENTS/EXT-1.1_Rust/AUDIT_TGCV_RUST_FULL_TEMPORAL_TACC_DELTA_TACC_v0.1_RESULT_REVIEW.md).
+- [Reconstrucción de alcanzabilidad potencial en Rust](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/03_EXPERIMENTS/EXT-1.1_Rust/AUDIT_TGCV_RUST_POTENTIAL_REACH_TEMPORAL_RECONSTRUCTION_v0.1_RESULT_REVIEW.md).
+- [Consolidación de evidencia causal empírica sobre trayectorias](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/SIP/TGCV_C09_CLAIM_LEVEL_CONSOLIDATION_RECORD_001.md).
+- [Consolidación de evidencia causal sintética sobre valor](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/SIP/TGCV_C10_CLAIM_LEVEL_CONSOLIDATION_RECORD_001.md).
+- [Auditoría de experimentos sintéticos entre dominios](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/SIP/TGCV_APPLICATION_FIT_WP2_TSTC_POST_EXECUTION_AUDIT_002.md).
