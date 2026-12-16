@@ -24,31 +24,31 @@ Imagine a team responsible for infrastructure that must continue delivering serv
 
 
 
-#### Monitor transformation possibilities
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-13-0 "></span> Monitor transformation possibilities
 
 Identify how a system's available alternatives evolve, beyond monitoring its current state and behavior.
 
 **Scientific connection:** the structural study of Rust packages shows accessibility changes and their distinction from potential reach.
 
-#### Understand transformation mechanisms
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-13-1 "></span> Understand transformation mechanisms
 
 Identify which changes in capabilities, resources, constraints and interactions open or close possibilities.
 
 **Scientific connection:** adaptive software studies and the synthetic cross-domain demonstrator represent admissibility changes under explicit conditions.
 
-#### Design systems and architectures
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-13-2 "></span> Design systems and architectures
 
 Explore architectures in terms of their possibilities for adaptation, recovery and evolution.
 
 **Scientific connection:** transition reconstruction and functional recovery studies motivate comparison of architectural alternatives.
 
-#### Develop intelligent decision systems
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-13-3 cv"></span> Develop intelligent decision systems
 
 Investigate decisions that account for consequences for future transformation spaces.
 
 **Scientific connection:** transformational intelligence experiments investigate how to distinguish future-possibility tracking from stable preferences.
 
-#### Construct value through transformation
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-13-4 cv"></span> Construct value through transformation
 
 Design interventions and evaluate their effects on trajectories, outcomes and value.
 
