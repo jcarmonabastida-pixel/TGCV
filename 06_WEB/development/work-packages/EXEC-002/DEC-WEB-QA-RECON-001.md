@@ -92,3 +92,7 @@ Seis ZIP originales recuperados, SHA-256 contrastados con metadatos GitHub y CRC
 
 ## PT2.2-QA-FINAL · Depósito remoto · 2026-12-16
 Depósito confirmado en TGCV-Evidence, commit f1df7d5a2da3284fbfa8fded856021f2b7907243, ruta 06_WEB/PT2/PT2.2-QA-FINAL/. Commit y presencia de ZIP y SHA256SUMS verificados por API; manifiesto recuperado coincide con huella registrada. Pendiente recuperación binaria independiente y cálculo SHA-256 remoto. No cierre formal.
+
+
+## PT2.2-QA-FINAL · Cierre de custodia · 2026-12-16
+Dirección confirma recuperación independiente desde TGCV-Evidence, commit f1df7d5a2da3284fbfa8fded856021f2b7907243, y resultado literal `PT2.2-QA-FINAL-49621323934.zip: OK` mediante sha256sum -c SHA256SUMS. Custodia PASS y cerrada. Pendientes revisión humana EN restante, autorización de integración y sincronización TRACK. No modificación de main ni cierre formal PT2.2.
