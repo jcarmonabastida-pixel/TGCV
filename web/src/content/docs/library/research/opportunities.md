@@ -42,32 +42,32 @@ Los siguientes escenarios son propuestas ilustrativas de investigación, no nuev
 
 ### Seis ámbitos para imaginar nuevas aplicaciones
 
-#### Agentes de inteligencia artificial
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-15-0 "></span> Agentes de inteligencia artificial
 ¿Cómo evolucionan las capacidades efectivas de un agente cuando cambian sus herramientas, permisos y dependencias?
 
 **Potencial:** arquitecturas agénticas, planificación, autonomía y coordinación multiagente.
 
-#### Gemelos digitales
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-15-1 "></span> Gemelos digitales
 ¿Podemos complementar la representación del estado de un sistema con la representación de sus posibilidades de transformación?
 
 **Potencial:** mantenimiento, simulación de alternativas, evolución y operación adaptativa.
 
-#### Infraestructuras digitales y telecomunicaciones
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-15-2 "></span> Infraestructuras digitales y telecomunicaciones
 ¿Qué alternativas de recuperación y reconfiguración permanecen accesibles cuando cambian las condiciones operativas?
 
 **Potencial:** resiliencia, orquestación, automatización y gestión de redes.
 
-#### Energía y movilidad
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-15-3 cv"></span> Energía y movilidad
 ¿Cómo modifica una transformación en el sistema energético las posibilidades de actuación del sistema de movilidad?
 
 **Potencial:** acoplamiento multidominio, flexibilidad y gestión de recursos.
 
-#### Organizaciones y sistemas sociales
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-15-4 cv"></span> Organizaciones y sistemas sociales
 ¿Cómo pueden las intervenciones estructurales modificar las oportunidades efectivas y las trayectorias de personas y organizaciones?
 
 **Potencial:** políticas públicas, transformación organizacional y acceso a servicios.
 
-#### Fabricación y sistemas productivos
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-15-5 cv"></span> Fabricación y sistemas productivos
 ¿Qué posibilidades de producción se abren o cierran al modificar recursos, utillaje y configuraciones?
 
 **Potencial:** fabricación flexible, planificación y reconfiguración industrial.
