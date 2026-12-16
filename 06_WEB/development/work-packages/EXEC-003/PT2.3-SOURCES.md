@@ -14,3 +14,22 @@ Control obligatorio antes de cada lote editorial: resolver CANONICAL_STATE, RMA,
 
 ## Complemento v0.3 · Activos externos vigentes
 HEAD científico comprobado d717c36831c7a203ec7cdc15c79bc23351f36e63; trazabilidad v3.43 blob 322c1c2535de4ed02f08e6aa16aafa7f9b241fe1 confirma siete activos CURRENT. Sustituir fuentes históricas como base editorial preferente por VP v0.4, RP v0.3, TCP v0.5, ARM v0.3, SIP v0.3, RII v0.2 y MOI v0.2, rutas exactas según trazabilidad. Preservar TR-131 y TR-132: enumeración exhaustiva ex ante no requisito universal; predicado independiente de outcome, condiciones congeladas y transición reconstruible. C09 y C10 niveles distintos. No inferir causalidad de cadena completa. Activos controlados no equivalen a permiso de publicación. Contraste de páginas existentes y producción de seis pares todavía pendientes.
+
+
+## PT2.3-COR-REF-001 · Reconciliación bibliográfica · 2026-12-16
+
+Estado: abierto. Copy v0.20 conserva referencias omitidas en candidato técnico e9457120b3104929e868af037a7da83af1b8ed8d. No eliminar referencias del copy para igualar páginas. QA 49850439059 (906 PASS) no acredita integridad bibliográfica.
+
+### Fuentes primarias recuperadas en corte d717c36831c7a203ec7cdc15c79bc23351f36e63
+
+- TI: 03_EXPERIMENTS/TI-001/TI001_V012_NEXT3_Q1_Q5_FINAL_CLOSURE_AUDIT_001.json. 23040 decisiones, 22649 válidas, 391 excluidas, ocho contrastes Holm. Q5 chi-cuadrado(9)=2902.9464378715948. Exploratorio, no confirmatorio; no mecanismo único, causalidad futura, valor ni generalización. Q1–Q5 cierre técnico, no demostración de TI.
+- KGFS: 03_EXPERIMENTS/C09_KGFS_TRAJECTORY_AUDIT/output/KGFS_D178_DOWNLOAD_MANIFEST.json; Yale ISPS D178, Rural Banks Can Reduce Poverty: Experimental Evidence from 870 Indian Villages. 74/74 archivos verificados; discrepancia histórica D178F70 reconciliada, no borrada. Distinguir dataset original del análisis TGCV y soporte causal empírico delimitado a trayectorias, no valor.
+- Once destinos GitHub del copy recuperados en corte fijado; existencia no equivale a vigencia ni permiso público.
+
+### Referencias externas a reconciliar
+
+Ocho DOI inventariados en copy v0.20. Correcciones candidatas de revisión: Ross, Jirsa y McIntosh (autoría); Maidens et al. (volumen/número/páginas); Smith y Whitehead (datos de actas); Cunha et al. (año de publicación); Dagnino y Mariani (paginación); Gheibi y Weyns (metadatos de artículo). Conservar Teece et al. y Devereaux et al. sujetos a contraste final. No considerar cerrada resolución directa ni identidad bibliográfica hasta disponer de evidencia externa reproducible. Confirmar cita institucional completa de D178 y URL persistente del dataset.
+
+### Puerta editorial
+
+Separar referencias públicas verificadas de trazabilidad interna; no publicar registros de gobernanza sin autorización. Mantener copy histórico, producir revisión bilingüe derivada tras resolver reservas y comprobar correspondencia de las catorce páginas, incluidos enlaces, fórmulas y composiciones. Repetir QA afectada sobre nuevo candidato. No modificar main, TRACK ni estado de aceptación por esta adenda.
