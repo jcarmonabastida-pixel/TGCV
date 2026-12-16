@@ -61,3 +61,8 @@ Dirección confirma favorablemente las dos comprobaciones restantes: tablas sin 
 ### PT2.3-QA-FINAL-001 · PASS verificado
 
 Run 49870116284, job 153677773483, SHA 87f72ce820c13250579e1ffb3c4acbaa9920f1ed. Logs recuperados: 783 E2E y 123 a11y PASS, 906 total. Todos los pasos e informes PASS. Candidato posterior 48a428bbaacacca9c635706823c25e08113796c6 añade citas D178 ES/EN; requiere validación posterior. No cierre ni TRACK.
+
+
+### PT2.3-QA-FINAL-002 · Dictamen favorable para aceptación
+
+Run 49879780901, job 153711967647, candidato 48a428bbaacacca9c635706823c25e08113796c6: 783 E2E + 123 accesibilidad = 906/906 PASS, identidad y pasos verificados mediante API y logs. Auditoría DOI completada con limitaciones de acceso documentadas. Véase PT2.3-QA-FINAL-002.md. Pendiente aceptación formal de Dirección; no cierre TRACK ni publicación. Integración fichas F3 corresponde a PT3.6.
