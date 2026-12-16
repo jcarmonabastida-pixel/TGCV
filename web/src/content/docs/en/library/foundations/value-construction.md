@@ -1,6 +1,6 @@
 ---
 title: Value Construction
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/value-construction.svg)
