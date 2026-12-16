@@ -1,6 +1,6 @@
 ---
 title: Systems Engineering
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/systems-engineering.svg)
