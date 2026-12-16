@@ -1,0 +1,3 @@
+# NUCLEAR-REV-001 — Recepción documental
+
+Base 6374e53f50f63f7ca2ac9888e099e6299988f66c. Recuperados 10 Copy ES/EN, 15 referencias de figura por idioma, sin códigos NEXT/NEXT2/NEXT3/NEXT4 en texto según barrido literal. Inventario de activos canónicos: 52/52 rutas de variantes comprobadas en árbol Git. México universo y efecto permanecen en candidato LOT04, pendientes de reconciliar rutas; TI requiere asociación explícita de tema oscuro y ruta de ILL-01. QA geométrico 64/64 para 32 SVG nuevos, no para totalidad de originales conservados. No inspección de capturas ni contraste; no aceptación final. KGFS magnitudes en reserva. No Astro/main. Dictamen: favorable documental condicionado a revisión visual y contrato de activos antes de integración. 
