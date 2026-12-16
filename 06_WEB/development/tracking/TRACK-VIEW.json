@@ -2,9 +2,9 @@
   "version": 1,
   "generado": "2026-12-16",
   "sha256": {
-    "TGCV-WEB-TRACK-001.xlsx": "df38f531c55fc1d847791c4e897841fa14e689a77e2afaf9a49d636a4f00ae83",
-    "WP-HISTORY.csv": "23ef3dbba002627edc9f57261fdbf72b0890fec31f770cb6dc3897830282115b",
-    "WP-STATUS.csv": "332cadfb3781780f2dcbfdbd94759f104ee23dda7f6e96ada72273a2d70fa10e"
+    "TGCV-WEB-TRACK-001.xlsx": "b200baeee43e95e756ec57bbeafd03098b8e712e4db4ad9f950597f902ff3f79",
+    "WP-HISTORY.csv": "bde5c6fe6551a94aba88ed197c49b45130319a78f1ea8f8ec0a1f82f2e339e52",
+    "WP-STATUS.csv": "97149ffded025347837382c94e0cff276c0dadce627db1929963e31602755869"
   },
   "catalogo": [
     {
@@ -2538,6 +2538,71 @@
     {
       "fecha": "2026-12-16",
       "wp": "PT2.2",
+      "anterior": "En ejecución",
+      "estado": "Aceptado y cerrado",
+      "aceptacion": "Registrada",
+      "cierre": "Sin detalle público",
+      "integracion": "Sin detalle público",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": false,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-16",
+      "wp": "PT1.1",
+      "anterior": "Aceptado y cerrado",
+      "estado": "Aceptado y cerrado",
+      "aceptacion": "Con reservas",
+      "cierre": "Sin detalle público",
+      "integracion": "Sin detalle público",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": true,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-16",
+      "wp": "PT1.2",
+      "anterior": "Pendiente de aceptación",
+      "estado": "Aceptado y cerrado",
+      "aceptacion": "Registrada",
+      "cierre": "Sin detalle público",
+      "integracion": "Sin detalle público",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": false,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-16",
+      "wp": "PT1.3",
+      "anterior": "Pendiente de aceptación",
+      "estado": "Aceptado y cerrado",
+      "aceptacion": "Registrada",
+      "cierre": "Sin detalle público",
+      "integracion": "Sin detalle público",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": false,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-16",
+      "wp": "PT1.4",
+      "anterior": "En ejecución",
+      "estado": "Aceptado y cerrado",
+      "aceptacion": "Registrada",
+      "cierre": "Sin detalle público",
+      "integracion": "Sin detalle público",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": false,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-16",
+      "wp": "PT2.1",
       "anterior": "En ejecución",
       "estado": "Aceptado y cerrado",
       "aceptacion": "Registrada",
