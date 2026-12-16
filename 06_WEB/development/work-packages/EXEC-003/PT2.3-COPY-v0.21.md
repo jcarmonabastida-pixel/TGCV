@@ -502,7 +502,7 @@ El análisis de 516.061 pares de versiones adyacentes distinguió 3.786 contracc
 
 ### Del espacio de posibilidades a la vida de las personas
 
-Observar una modificación estructural no basta para saber si influye en lo que sucede después. Para investigar esa relación se necesita una intervención identificable y una trayectoria posterior que pueda medirse por separado. Para investigar esa relación, desarrollamos un estudio empírico sobre la apertura de sucursales bancarias en entornos rurales, mediante el análisis de un diseño de asignación aleatoria de apertura temprana. El caso permite distinguir la disponibilidad estructural de servicios de las decisiones posteriores de los hogares.
+Observar una modificación estructural no basta para saber si influye en lo que sucede después. Para investigar esa relación se necesita una intervención identificable y una trayectoria posterior que pueda medirse por separado. Desarrollamos un análisis TGCV del estudio de apertura de sucursales bancarias en entornos rurales de [Barboni, Field y Pande (2022)](https://isps.yale.edu/resource/rural-banks-can-reduce-poverty-experimental-evidence-from-870-indian-villages), basado en un diseño de asignación aleatoria de apertura temprana. El caso permite distinguir la disponibilidad estructural de servicios de las decisiones posteriores de los hogares.
 
 La distinción es importante: si definiéramos el acceso a un préstamo por el hecho de haberlo contratado, confundiríamos la posibilidad con su realización. La asignación aleatoria de apertura temprana permite estudiar una modificación de las condiciones de acceso sin definirla a partir de la conducta posterior.
 
@@ -530,7 +530,7 @@ El mecanismo favorable estaba incorporado al generador sintético. Recuperarlo r
 
 La formulación de inteligencia transformacional plantea un desafío experimental: una elección aparentemente sensible al futuro podría explicarse por una preferencia estable por una acción. Para distinguir ambas explicaciones desarrollamos una serie de experimentos de selección en los que se reasignan las estructuras de transformación futura.
 
-En uno de los experimentos, la reasignación produjo una reorganización dependiente de la condición experimental de la correspondencia entre la acción seleccionada y el perfil asociado. El contraste de interacción entre identidad de acción, perfil y condición obtuvo un estadístico chi-cuadrado de 2902,9464 con nueve grados de libertad. El resultado localiza una diferencia en esa correspondencia, pero no identifica un mecanismo único ni demuestra inteligencia transformacional general.
+En uno de los experimentos exploratorios, la reasignación produjo una reorganización dependiente de la condición experimental de la correspondencia entre la acción seleccionada y el perfil asociado. El contraste de interacción entre identidad de acción, perfil y condición obtuvo un estadístico chi-cuadrado de 2902,9464 con nueve grados de libertad. El resultado localiza una diferencia en esa correspondencia, pero no identifica un mecanismo único ni demuestra inteligencia transformacional general.
 
 Un estudio metodológico complementario examinó la capacidad del diseño para detectar efectos mediante simulación Monte Carlo: cuarenta condiciones de diseño y mil réplicas por condición. La calibración bajo la hipótesis nula y el comportamiento creciente de la potencia permiten fundamentar el diseño de futuras pruebas, no afirmar que el constructo esté validado. La pregunta sigue siendo cómo discriminar de manera convincente el seguimiento de posibilidades futuras frente a explicaciones alternativas.
 
@@ -586,7 +586,7 @@ Analysis of 516,061 adjacent version pairs distinguished 3,786 contractions, 8,2
 
 ### From possibility spaces to people's lives
 
-Observing structural change is not enough to establish whether it influences what happens next. Studying that relationship requires an identifiable intervention and a subsequent trajectory that can be measured separately. To investigate that relationship, we conducted an empirical study of rural bank branch opening, analysing a randomized early-opening design. The case distinguishes structural service availability from subsequent household decisions.
+Observing structural change is not enough to establish whether it influences what happens next. Studying that relationship requires an identifiable intervention and a subsequent trajectory that can be measured separately. We conducted a TGCV analysis of the rural bank branch opening study by [Barboni, Field and Pande (2022)](https://isps.yale.edu/resource/rural-banks-can-reduce-poverty-experimental-evidence-from-870-indian-villages), based on a randomized early-opening design. The case distinguishes structural service availability from subsequent household decisions.
 
 The distinction matters: defining access to a loan by whether it was taken up would confuse possibility with realization. Random assignment of early opening allows changes in access conditions to be studied without defining them through later behaviour.
 
@@ -614,7 +614,7 @@ The favorable mechanism was embedded in the synthetic generator. Recovering it s
 
 Transformational intelligence poses an experimental challenge: a choice apparently sensitive to the future could reflect a stable action preference. To distinguish these explanations, we developed a series of selection experiments reassigning future transformation structures.
 
-In one experiment, reassignment produced a condition-dependent reorganization of the correspondence between selected action and associated profile. The interaction test between action identity, profile and condition yielded a chi-square statistic of 2902.9464 with nine degrees of freedom. This locates a difference in that correspondence but does not identify a unique mechanism or establish general transformational intelligence.
+In one exploratory experiment, reassignment produced a condition-dependent reorganization of the correspondence between selected action and associated profile. The interaction test between action identity, profile and condition yielded a chi-square statistic of 2902.9464 with nine degrees of freedom. This locates a difference in that correspondence but does not identify a unique mechanism or establish general transformational intelligence.
 
 A complementary methodological study examined design sensitivity through Monte Carlo simulation: forty design conditions and one thousand replicates per condition. Null calibration and increasing power behavior inform future test design, rather than establish construct validity. The question remains how to convincingly discriminate future-possibility tracking from alternative explanations.
 
@@ -1209,3 +1209,8 @@ TGCV's invitation is precisely this: investigate how transformation possibilitie
 ### PT2.3-COR-MATH-001 — normalización matemática (2026-12-16)
 
 Dirección confirma el centrado visual en Concepto y Core ES (2467c6cdf083594672602dfde36bc4b4dcc83def). Las ecuaciones independientes deben usar delimitadores `$$` en líneas propias, con la expresión entre ellos; las fórmulas en línea conservan `$...$`. Remark-math y rehype-katex generan el bloque nativo KaTeX, sin nuevas sobrescrituras CSS. Este criterio sustituye la tolerancia provisional de alineación izquierda para ecuaciones independientes. Candidato bilingüe e14df024101622c1fbfcbfe78d41487a41b1067a; QA integrada y comprobación EN pendientes. No implica aceptación de PT2.3.
+
+
+### Reconciliación DEC-WEB-SCI-001
+
+No renderizar enlaces a artefactos internos. Distinguir estudio original de banca rural de análisis TGCV; TI exploratorio. Las fichas F3 complementan el relato sin duplicación. Mantener referencias externas y reservas.
