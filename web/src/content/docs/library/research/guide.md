@@ -166,3 +166,9 @@ El registro de investigaciones permite recorrer los estudios por pregunta, méto
 La investigación no tiene un resultado final predeterminado. Puede conducir a una teoría consolidada, a una arquitectura útil en determinados dominios, a una delimitación de aplicabilidad o a resultados negativos. Su valor científico reside en aprender de forma acumulativa y contrastable.
 
 La invitación de TGCV es precisamente esa: investigar cómo cambian las posibilidades de transformación, cómo podemos navegar por ellas y en qué condiciones contribuyen a construir valor.
+
+## Fuentes de investigación y evidencias
+
+- [Prospecto de investigación](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/Research_Prospectus/TGCV-EXT-RP-001_v0.3.md).
+- [Plan de integración científica](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/SIP/TGCV-EXT-SIP-001_v0.3.md).
+- [Mapa de arquitectura de investigación](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/ARM/TGCV-EXT-ARM-001_v0.3.md).
