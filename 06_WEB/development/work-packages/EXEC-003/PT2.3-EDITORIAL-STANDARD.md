@@ -1,0 +1,17 @@
+# PT2.3 · Estándar de desarrollo científico editorial v0.2
+Dirección solicita corpus bien fundamentado, enriquecido, entendible y formulación matemática completa. Sustituye el criterio de síntesis de COPY v0.1, que queda como esqueleto histórico no publicable.
+## Autoridad
+Corte d717c36831c7a203ec7cdc15c79bc23351f36e63; RMA v3.43, matriz v1.51, siete activos vigentes. Regla pública ya obligatoria en 00_GOVERNANCE/PT2_PT4_SCIENTIFIC_PROPAGATION.md: no exponer códigos internos, protocolos, gates, claims ni acrónimos internos; usar nombres descriptivos nativos ES/EN. Trazabilidad separada de contenido renderizado. No confundir control de activo con autorización de publicación.
+## Patrón de capítulo
+Pregunta motivadora; explicación intuitiva; definiciones y notación; desarrollo argumental; ejemplo explícitamente didáctico; evidencia con diseño, resultado y alcance; conexiones y referencias públicas verificadas. No imponer todos los elementos a cada subsección. Seis rutas aprobadas, con TOC y profundidad interna. Ilustraciones científicas originales coherentes con identidad y accesibilidad.
+## Inventario formal
+F01 Core S y distinción analítica T_acc: TCP v0.5 §2, ARM v0.3 §2.
+F02 U_tau, tau, P_tau(S,C,L), T_acc: TCP §2.
+F03 dinámica de membresía y cuatro casos: TCP §3; formal model post EMP11 v0.2 §4 como antecedente no congelado; notación didáctica G=A1\\A0, D=A0\\A1, intersección y clasificación de conjuntos explícitamente derivadas, no nuevos axiomas.
+F04 ejecución/selección y transición: TCP §4, RMA metodología M0–M8, fuentes especializadas TI pendientes de recuperación.
+F05 Reach potencial H=1 y trayectorias: RMA Rust y KGFS, ARM; formalización general especializada pendiente; no promover borrador histórico §5 a teorema.
+F06 Outcome/Value: TCP §10, ARM §3, RII; VSL y contrato causal confirmatorio pendientes de recuperación detallada. No asumir función universal de valor.
+F07 causalidad: C09 empírico delimitado y C10 sintético delimitado V_CONT; estimandos exactos desde expedientes, no inventar.
+F08 transición arquitectónica: Core intacto; derivación gobernada pendiente, no incorporar arquitectura candidata como consolidada.
+## Controles de aceptación
+Cobertura de formulaciones vigentes y de instanciaciones experimentales seleccionadas; cada fórmula clasificada como definición vigente, operacionalización específica, derivación didáctica o hipótesis; no regresión de niveles causales; sin identificadores internos en prosa, captions, alt, títulos ni navegación; referencias públicas verificadas; equivalencia ES/EN; ejemplos diferenciados de resultados; diagramas accesibles y modo oscuro; auditoría de páginas existentes sin modificación unilateral. No declarar corpus completo hasta recuperación especializada y revisión de seis pares.
