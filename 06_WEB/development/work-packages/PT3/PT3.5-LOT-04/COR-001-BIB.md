@@ -1,0 +1,3 @@
+# Reconciliación parcial bibliográfica y gráfica
+
+Zenodo v2 verificado en https://zenodo.org/records/6696776. India artículo y DOI de datos corroborados por https://pureportal.strath.ac.uk/en/publications/does-basic-energy-access-generate-socioeconomic-benefits-a-field-/ y ficha de datos institucional; versión Dataverse no comprobada directamente. Pavimentación DOI corroborado por página del autor https://sites.google.com/site/climentquintanadomeque/replication-materials/data; resolución directa no comprobada. México urbano, Egipto y Marruecos pendientes de corroboración externa. Seis fichas v0.4, otras seis permanecen v0.3. Cuatro SVG causal con unidad de eje. No verificación de originales ni licencias, no admisión. Render y revisión de 56 SVG pendientes.
