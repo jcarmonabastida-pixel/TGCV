@@ -50,3 +50,6 @@ Dirección confirma el centrado visual en Concepto y Core ES (2467c6cdf083594672
 ### Correctivo final de tablas e índice (2026-12-16)
 
 Tablas: text-align:left, hyphens:none, saltos entre palabras y desplazamiento horizontal de tabla cuando proceda. Índice En esta página: etiquetas completas en varias líneas, sin truncamiento, ambos temas e idiomas. Regresión hyphens:auto detectada en revisión humana; candidato 39810aa369ab7517228ca49d9cc8eade2fbd3943. Verificación visual y QA pendientes.
+
+
+Aclaración de Dirección (2026-12-16): índice lateral en oscuro validado; el recorte era de la captura, no de la interfaz. Se retira el correctivo de índice y se conserva exclusivamente el de tablas. Candidato 87f72ce820c13250579e1ffb3c4acbaa9920f1ed. La regla general de legibilidad permanece; no existe incidencia de navegación abierta por esta captura.
