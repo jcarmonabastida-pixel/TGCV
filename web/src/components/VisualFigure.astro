@@ -1,0 +1,23 @@
+---
+interface Props {
+  light: string;
+  dark: string;
+  alt: string;
+  caption?: string;
+}
+const { light, dark, alt, caption } = Astro.props;
+const valid = /^\/(?:images|icons)\/[a-zA-Z0-9_./-]+\.svg$/;
+if (![light, dark].every(p => valid.test(p) && !p.includes('..'))) throw new Error('Invalid visual asset path');
+---
+<figure class="tgcv-visual">
+  <img class="tgcv-visual-light" src={light} alt={alt} decoding="async" />
+  <img class="tgcv-visual-dark" src={dark} alt={alt} decoding="async" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  .tgcv-visual { margin-inline: auto; max-width: 100%; font-family: var(--font-family-base); }
+  .tgcv-visual img { width: 100%; height: auto; }
+  .tgcv-visual-dark { display: none; }
+  :global(:root[data-theme='dark']) .tgcv-visual-light { display: none; }
+  :global(:root[data-theme='dark']) .tgcv-visual-dark { display: block; }
+</style>
