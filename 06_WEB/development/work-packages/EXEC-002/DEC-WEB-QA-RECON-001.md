@@ -88,3 +88,7 @@ Run [49621323934](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/496
 
 ## PT2.2-QA-FINAL · Verificación independiente · 2026-12-16
 Seis ZIP originales recuperados, SHA-256 contrastados con metadatos GitHub y CRC íntegros. Informes Playwright inspeccionados: 906 expected, 48 skipped, 198 Fundamentos expected. Omisiones: 24 secuencia dinámica una vez por motor, 21 control exclusivo tableta/móvil, 3 menú compacto a11y. Expediente PT2.2-QA-FINAL-49621323934.zip, 42373612 bytes, SHA-256 7fe291004765c8295266997f1922cb7b2a96fe53c5a4152603aa54423858ff79, seis ZIP originales y MANIFEST.json, CRC PASS. Preparado para depósito privado TGCV-Evidence en rama aislada custody/pt2-2-qa-final. Depósito y recuperación independiente remota pendientes; no cierre ni integración.
+
+
+## PT2.2-QA-FINAL · Depósito remoto · 2026-12-16
+Depósito confirmado en TGCV-Evidence, commit f1df7d5a2da3284fbfa8fded856021f2b7907243, ruta 06_WEB/PT2/PT2.2-QA-FINAL/. Commit y presencia de ZIP y SHA256SUMS verificados por API; manifiesto recuperado coincide con huella registrada. Pendiente recuperación binaria independiente y cálculo SHA-256 remoto. No cierre formal.
