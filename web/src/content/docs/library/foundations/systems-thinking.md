@@ -1,6 +1,6 @@
 ---
 title: Pensamiento Sistémico
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/systems-thinking.svg)
