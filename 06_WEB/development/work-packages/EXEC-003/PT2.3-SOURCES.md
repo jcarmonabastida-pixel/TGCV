@@ -57,3 +57,8 @@ La ficha institucional ISPS 22-10 enlaza expresamente dos materiales Yale Datave
 ### DEC-WEB-SCI-001 (2026-12-16)
 
 Dirección aprueba comunicación científica mediante contenidos de Investigación y fichas resumen F3 ES/EN, sin enlaces ni exposición de artefactos internos. Mantener referencias externas, fuentes originales de datos, trazabilidad interna y reservas científicas. No se exige acceso público a originales; STOP materiales y permisos siguen vigentes. Cierre administrativo PT3.4 sujeto a contraste de criterios restantes y TRACK; no equivale a verificación material integral.
+
+
+### PT2.3-REF-FINAL-001 · 2026-12-16
+
+Apertura directa de los doce destinos del candidato 87f72ce820c13250579e1ffb3c4acbaa9920f1ed: PASS ISO 81702, INCOSE Handbook, NASA Handbook PDF, DOI 10.1111/ejn.70038 (Ross, Jirsa, McIntosh), Yale ISPS 22-10 (Barboni, Field, Pande). Otros siete DOI no accesibles desde herramienta de consulta: INCONCLUSO, no enlaces rotos acreditados. Yale confirma dos enlaces a datos y código de replicación: 10.60600/YU/M5AO1B y 10.60600/YU/0G5PJG; ambos inaccesibles desde herramienta, correspondencia D178 no acreditada. No atribuir DOI específico. Recuperación del archivo KGFS_D178_RESUMABLE_ACQUISITION_STATUS.json en corte científico fijado devolvió 404. Pendiente comprobación HTTP alternativa y metadatos de dataset. Sin cambios en candidato ni aceptación.
