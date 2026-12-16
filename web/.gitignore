@@ -26,3 +26,6 @@ pnpm-debug.log*
 # Playwright generated artifacts
 playwright-report/
 test-results/
+
+# Derived visual assets
+public/visual-derived/
