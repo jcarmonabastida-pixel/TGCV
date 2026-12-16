@@ -1,6 +1,6 @@
 ---
 title: Inteligencia Transformacional
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/transformational-intelligence.svg)
