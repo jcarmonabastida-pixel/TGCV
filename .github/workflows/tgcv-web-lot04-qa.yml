@@ -7,13 +7,15 @@ permissions:
   contents: read
 jobs:
   qa:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
       run:
         working-directory: web
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -21,12 +23,25 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm run build
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npx playwright test tests/e2e/lot04-qa.spec.ts
+      - run: npx playwright install --with-deps --no-shell chromium
+      - name: Prepare approved Chromium sandbox
+        id: sandbox
+        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
+      - name: Revalidate Chromium only
+        env:
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+        run: |
+          test -x "$TGCV_CHROMIUM_EXECUTABLE"
+          setpriv --no-new-privs npx playwright test tests/e2e/lot04-qa.spec.ts --project=chromium-desktop --project=chromium-tablet --project=chromium-mobile
+      - name: Clean up sandbox
+        if: ${{ always() && steps.sandbox.outputs.directory != '' }}
+        env:
+          TGCV_CHROMIUM_DIRECTORY: ${{ steps.sandbox.outputs.directory }}
+        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lot04-qa
+          name: lot04-qa-chromium
           path: |
             web/test-results
             web/playwright-report
