@@ -67,3 +67,8 @@ Apertura directa de los doce destinos del candidato 87f72ce820c13250579e1ffb3c4a
 ### PT2.3-REF-FINAL-002 · Retorno WSL de Dirección (2026-12-16)
 
 API Yale /api/files/28730 y /metadata: respuesta positiva aportada por Dirección. D178F70, datasetVersionId 928, original EL_section20_health.dta, originalFileSize 5660036, MD5 42b62693db82e8725ef0f40021e0b84e; coincidencia con manifiesto científico. Corrobora metadatos de un archivo, no descarga independiente de bytes ni totalidad D178. DOI M5AO1B devuelve 504; consulta datasetversions/928 devuelve 404; búsqueda D178 no devuelve JSON válido. Identificación DOI padre inconclusa. Se propone conservar referencia institucional Yale y no atribuir DOI específico sin evidencia. Reserva pendiente de aceptación de Dirección; siete DOI restantes sin resolución HTTP confirmada. Sin modificación del candidato ni cierre formal.
+
+
+### PT2.3-REF-FINAL-003 · Identificación DOI D178 (2026-12-16)
+
+Dirección recuperó desde la ficha oficial https://dataverse.yale.edu/file.xhtml?fileId=28730 el enlace HTML dataset.xhtml?persistentId=doi:10.60600/YU/M5AO1B&amp;version=2.0. Corresponde al archivo D178F70 previamente corroborado por API (ID 28730, versión de archivo 928, original 5660036 bytes, MD5 42b62693db82e8725ef0f40021e0b84e). DOI padre identificado por evidencia aportada por Dirección: https://doi.org/10.60600/YU/M5AO1B. La versión 2.0 es la enlazada por la ficha actual, no se afirma identidad con la versión histórica de adquisición. Pendiente recuperar título/cita completa del dataset y comprobar resolución directa; incorporar referencia al copy y Starlight ES/EN antes de QA definitiva del candidato actualizado. Se mantiene la reserva HTTP de otros DOI. Sin aceptación ni publicación.
