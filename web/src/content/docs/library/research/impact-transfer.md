@@ -24,31 +24,31 @@ Imaginemos un equipo responsable de una infraestructura que debe seguir prestand
 
 
 
-#### Monitorizar las posibilidades de transformación
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-13-0 "></span> Monitorizar las posibilidades de transformación
 
 Identificar cómo evolucionan las alternativas disponibles de un sistema, más allá de monitorizar su estado y comportamiento actuales.
 
 **Conexión científica:** el estudio estructural de paquetes Rust muestra cambios de accesibilidad y su distinción respecto al alcance potencial.
 
-#### Comprender los mecanismos de transformación
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-13-1 "></span> Comprender los mecanismos de transformación
 
 Identificar qué cambios en capacidades, recursos, restricciones e interacciones abren o cierran posibilidades.
 
 **Conexión científica:** los estudios de software adaptativo y el demostrador sintético multidominio permiten representar cambios de admisibilidad bajo condiciones explícitas.
 
-#### Diseñar sistemas y arquitecturas
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-13-2 "></span> Diseñar sistemas y arquitecturas
 
 Explorar arquitecturas teniendo en cuenta sus posibilidades de adaptación, recuperación y evolución.
 
 **Conexión científica:** los estudios de reconstrucción de transiciones y recuperación funcional motivan la comparación de alternativas arquitectónicas.
 
-#### Desarrollar sistemas inteligentes de decisión
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-13-3 cv"></span> Desarrollar sistemas inteligentes de decisión
 
 Investigar decisiones que incorporen las consecuencias sobre los espacios de transformación futuros.
 
 **Conexión científica:** los experimentos de inteligencia transformacional estudian cómo distinguir el seguimiento de posibilidades futuras de preferencias estables.
 
-#### Construir valor mediante la transformación
+#### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-13-4 cv"></span> Construir valor mediante la transformación
 
 Diseñar intervenciones y evaluar sus efectos sobre las trayectorias, los resultados y el valor.
 
