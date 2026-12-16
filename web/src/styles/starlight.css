@@ -280,26 +280,3 @@
   word-break: normal;
   hyphens: none;
 }
-.sl-markdown-content .katex-display {
-  display: block;
-  text-align: center;
-}
-.sl-markdown-content .katex-display > .katex {
-  display: block;
-  width: max-content;
-  min-width: 100%;
-  text-align: center;
-}
-
-/* Display math only: override inherited Starlight alignment at the rendered KaTeX base. */
-.sl-markdown-content .katex-display > .katex > .katex-html {
-  display: block;
-  width: max-content;
-  margin-inline: auto;
-  text-align: center;
-}
-.sl-markdown-content .katex-display > .katex {
-  width: max-content;
-  min-width: 100%;
-  margin-inline: auto;
-}
