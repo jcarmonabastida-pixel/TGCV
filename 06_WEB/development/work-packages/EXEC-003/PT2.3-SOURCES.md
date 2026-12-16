@@ -62,3 +62,8 @@ Dirección aprueba comunicación científica mediante contenidos de Investigaci�
 ### PT2.3-REF-FINAL-001 · 2026-12-16
 
 Apertura directa de los doce destinos del candidato 87f72ce820c13250579e1ffb3c4acbaa9920f1ed: PASS ISO 81702, INCOSE Handbook, NASA Handbook PDF, DOI 10.1111/ejn.70038 (Ross, Jirsa, McIntosh), Yale ISPS 22-10 (Barboni, Field, Pande). Otros siete DOI no accesibles desde herramienta de consulta: INCONCLUSO, no enlaces rotos acreditados. Yale confirma dos enlaces a datos y código de replicación: 10.60600/YU/M5AO1B y 10.60600/YU/0G5PJG; ambos inaccesibles desde herramienta, correspondencia D178 no acreditada. No atribuir DOI específico. Recuperación del archivo KGFS_D178_RESUMABLE_ACQUISITION_STATUS.json en corte científico fijado devolvió 404. Pendiente comprobación HTTP alternativa y metadatos de dataset. Sin cambios en candidato ni aceptación.
+
+
+### PT2.3-REF-FINAL-002 · Retorno WSL de Dirección (2026-12-16)
+
+API Yale /api/files/28730 y /metadata: respuesta positiva aportada por Dirección. D178F70, datasetVersionId 928, original EL_section20_health.dta, originalFileSize 5660036, MD5 42b62693db82e8725ef0f40021e0b84e; coincidencia con manifiesto científico. Corrobora metadatos de un archivo, no descarga independiente de bytes ni totalidad D178. DOI M5AO1B devuelve 504; consulta datasetversions/928 devuelve 404; búsqueda D178 no devuelve JSON válido. Identificación DOI padre inconclusa. Se propone conservar referencia institucional Yale y no atribuir DOI específico sin evidencia. Reserva pendiente de aceptación de Dirección; siete DOI restantes sin resolución HTTP confirmada. Sin modificación del candidato ni cierre formal.
