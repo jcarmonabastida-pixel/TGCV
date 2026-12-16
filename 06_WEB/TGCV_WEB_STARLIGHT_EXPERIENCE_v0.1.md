@@ -130,3 +130,7 @@ Dirección aprueba el correctivo integrado tras revisión real ES en cinco resol
 
 ### PT2.2-COR-008-A / QA-002 — 2026-12-15
 Dirección aprobó el complemento AJ-18 (alineación lupa/texto) y AJ-22 (extensión cromática móvil sin desplazar controles). Candidato `c23bdea423d8045439df37242de631ab2f09cf0b`, run 49611215788: SHA confirmado en los tres motores, 66/66 cada uno, 198/198 PASS. Pruebas reforzadas de separación y cobertura superadas. Pendientes aceptación visual real, regresión general, custodia e integración.
+
+
+## PT2.2-ACC-FINAL · Aceptación definitiva · 2026-12-16
+Dirección confirma expresamente las seis comprobaciones humanas EN favorables: identidad y descriptor, composición del buscador, selector de tema, tres niveles de navegación, responsive y equivalencia ES/EN. Aceptación definitiva del diseño Starlight, candidato c23bdea423d8045439df37242de631ab2f09cf0b, incluidos AJ-18 a AJ-22. QA específica 198 PASS; regresión 906 PASS, 48 omisiones justificadas, cero fallos; custodia cerrada en TGCV-Evidence f1df7d5a2da3284fbfa8fded856021f2b7907243. No reabrir diseño salvo defecto acreditado. Pendientes integración técnica autorizada, cierre formal del paquete y sincronización TRACK; no autorización implícita de main.
