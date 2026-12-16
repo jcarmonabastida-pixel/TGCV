@@ -2,8 +2,11 @@
 import { env } from 'node:process';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
+  markdown: { remarkPlugins: [remarkMath], rehypePlugins: [[rehypeKatex, { output: 'htmlAndMathml', trust: false, throwOnError: true }]] },
   vite: {
     preview: { strictPort: env.TGCV_PLAYWRIGHT_PREVIEW === '1' },
   },
@@ -12,7 +15,7 @@ export default defineConfig({
       title: 'TGCV',
       defaultLocale: 'root',
       locales: { root: { label: 'Español', lang: 'es' }, en: { label: 'English', lang: 'en' } },
-      customCss: ['./src/styles/starlight.css'],
+      customCss: ['katex/dist/katex.min.css', './src/styles/starlight.css'],
       components: {
         SiteTitle: './src/components/layout/StarlightTitle.astro',
         Header: './src/components/layout/StarlightHeader.astro',
