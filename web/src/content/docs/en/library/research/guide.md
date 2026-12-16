@@ -12,27 +12,27 @@ TGCV thus offers a research space for different disciplines, from engineering an
 
 ## Questions guiding the programme
 
-### How do transformation possibilities evolve?
+### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-16-0 "></span> How do transformation possibilities evolve?
 
 The software ecosystem study showed that accessible structure can be reconfigured without growing and that accessibility and one-step potential reachability are not equivalent. Research can now examine persistence, loss, novelty, reversibility, historical dependence and branching, as well as longer horizons and other domains. A study may compare information provided by space composition against cardinality and native representations.
 
-### What can we learn by connecting domains?
+### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-16-1 "></span> What can we learn by connecting domains?
 
 Planning, probabilistic verification, model engineering and the synthetic cross-domain demonstrator have provided bounded operationalizations. The next question is whether translation preserves relevant information, enables comparison and reveals relationships not explicit in reference representations. Observed local equivalence is not superiority; it provides a basis for comparison. Tests must preserve native semantics and provide compared models with equivalent information.
 
-### How can transformational intelligence be recognized?
+### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-16-2 "></span> How can transformational intelligence be recognized?
 
 The working construct encompasses reasoning over accessible transformations, navigating among them, adapting to changes in the space and orienting trajectories towards desired outcomes under an independent value model. It is not defined by observed success. Completed experiments provide bounded mechanism and design-power evidence; future research must distinguish future-possibility tracking from stable preferences, learning, search and other alternative mechanisms. A study may reassign future profiles while controlling action preferences and evaluate whether selection follows the reassigned structure.
 
-### When do trajectories change?
+### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-16-3 cv"></span> When do trajectories change?
 
 Analysis of randomized early rural bank branch openings identified a bounded empirical causal contribution to trajectories. The next question is how to replicate it in independent contexts, determine relevant horizons and study when accessibility differences translate into trajectory differences and when they do not. General sufficiency is not assumed, and trajectories are not automatically equated with outcomes.
 
-### When do transformations contribute to value construction?
+### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-16-4 cv"></span> When do transformations contribute to value construction?
 
 The synthetic continuity-of-admission experiment established a bounded causal contribution to that endpoint under explicit conditions. The challenge is to extend this evidence to independently defined empirical value endpoints without automatically transferring the synthetic mechanism to real systems. Separate research must examine predictive ability through prospective or out-of-sample tests. Causality and prediction are different questions. Null and adverse findings are as informative as favorable ones.
 
-### Where are the architecture's limits?
+### <span aria-hidden="true" class="tgcv-research-icon tgcv-icon-16-5 cv"></span> Where are the architecture's limits?
 
 The systematic review identified close antecedents and local redundancy. The possible residual contribution of transversal translation, its explanatory usefulness and originality require further comparisons. Review of the scientific architecture also remains open: evidence must precede any modification of the Core, currently centered on system S. Research may conclude that a construct is redundant, a native representation sufficient or a conceptual extension unjustified.
 
