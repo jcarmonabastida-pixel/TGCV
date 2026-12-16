@@ -36,3 +36,8 @@ Candidato técnico e9457120b3104929e868af037a7da83af1b8ed8d, rama qa/pt2-3-searc
 
 - OBS-01: ecuaciones independientes alineadas a izquierda; centrado deseable, no obligatorio según Dirección. No bloqueante.
 - OBS-02: a 1152 × 900, índice Investigación muestra ruptura de «posicionamiento» con letra final aislada. Correctivo responsive pendiente. Propuesta: adaptar columnas al ancho útil del contenedor, preservar legibilidad, iconos y homogeneidad; validar ES/EN, temas y cinco configuraciones. No se presume aceptación del resto de comprobaciones.
+
+
+### PT2.3-COR-VIS · Disposición final 2026-12-16
+
+Dirección valida responsive de tarjetas a 1152 × 900. Adoptar columnas según ancho útil (mínimo 19rem limitado al 100% del contenedor), sin rupturas arbitrarias de títulos. Centrado de ecuaciones independientes preferente, no obligatorio; alineación izquierda aceptable. Dos intentos de centrado sin efecto visual retirados; preservar estilos matemáticos del candidato base. Candidato limpio 3448659b98ecce76335d16d9a649fc7b10ce3573; recuperación remota verificada. Pendiente QA técnica del nuevo SHA y restantes puertas editoriales y bibliográficas; no implica aceptación global ni actualización TRACK.
