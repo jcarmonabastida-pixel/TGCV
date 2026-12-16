@@ -1,0 +1,17 @@
+---
+interface Props { light: string; dark: string; alt: string; caption: string }
+const { light, dark, alt, caption } = Astro.props;
+---
+<figure class="scientific-figure">
+  <img class="light-figure" src={light} alt={alt} loading="lazy" />
+  <img class="dark-figure" src={dark} alt={alt} loading="lazy" />
+  <figcaption>{caption}</figcaption>
+</figure>
+<style>
+.scientific-figure { margin: 1.5rem 0; }
+.scientific-figure img { width: 100%; height: auto; }
+.dark-figure { display: none; }
+:global(html[data-theme="dark"]) .light-figure { display: none; }
+:global(html[data-theme="dark"]) .dark-figure { display: block; }
+figcaption { font-size: .9rem; margin-top: .5rem; }
+</style>

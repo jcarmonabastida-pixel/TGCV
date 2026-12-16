@@ -1,0 +1,60 @@
+---
+title: "Dynamics of transformation spaces in Rust"
+pagefind: false
+---
+
+import ScientificFigure from '../../../../../../components/ScientificFigure.astro';
+
+**Isolated candidate — not authorized for publication.**
+
+
+Editorial candidate v0.3 — unpublished.
+
+## Question
+
+Do changes in accessible transformations necessarily change reachable futures?
+
+## Context
+
+The Rust package ecosystem enables comparison of consecutive versions. The accessible transformation set (T_acc) is distinguished from the set of potential one-step successors (Reach¹_pot).
+
+A package is a unit of software distributed in versions. Consecutive versions are compared using a frozen structural representation. One step means a potential successor in that representation, not a program execution.
+
+## Main finding
+
+In the frozen population these objects are distinguishable: transformations can change without changing potential successors.
+
+
+<ScientificFigure light="/images/research/lot01/rust-distinction.en.light.svg" dark="/images/research/lot01/rust-distinction.en.dark.svg" alt={"Two different transformation sets lead to the same potential successors. Conceptual example."} caption={"Two different transformation sets lead to the same potential successors. Conceptual example."} />
+
+## Design
+
+The analysis covered 516,061 adjacent version pairs ordered by creation time, at horizon H=1. Cargo was not executed and runtime outcomes were not observed.
+
+
+<ScientificFigure light="/images/research/lot01/rust-changes.en.light.svg" dark="/images/research/lot01/rust-changes.en.dark.svg" alt={"Examples of persistence, expansion, contraction and reconfiguration of sets."} caption={"Examples of persistence, expansion, contraction and reconfiguration of sets."} />
+
+## Results
+
+Persistence: 77,858; expansion: 8,295; contraction: 3,786; reconfiguration: 426,122. In 159,921 pairs T_acc changed without Reach changing; in 278,282 both changed. In 266,201 pairs Reach retained its cardinality but changed membership; this count is not an additional temporal classification category.
+
+
+<ScientificFigure light="/images/research/lot01/rust.en.light.svg" dark="/images/research/lot01/rust.en.dark.svg" alt={"Distribution of 516,061 temporal pairs by change type."} caption={"Distribution of 516,061 temporal pairs by change type."} />
+
+84.91% of pairs exhibit changes. Among the 438,203 nonpersistent pairs, 36.5% retain potential successors and 63.5% change them. These percentages describe that population, not a sample.
+
+## Checks
+
+The primary execution and replay matched field by field according to the closure; byte equality of independent files was not established.
+
+## Limits and open questions
+
+No causality, prediction, value, observed runtime reachability or multi-step trajectory sufficiency is established.
+
+## Relation to TGCV
+
+Provides bounded empirical structural evidence distinguishing accessibility from potential futures.
+
+## Scientific references
+
+TGCV research records; exact correspondence in internal dossier. Public links pending admission.
