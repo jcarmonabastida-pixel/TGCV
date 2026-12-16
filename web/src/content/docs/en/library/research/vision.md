@@ -48,3 +48,14 @@ Research on software package versions has shown that accessible possibilities fr
 The scientific horizon is to establish when the representation adds information, when relationships are identifiable and when translation preserves meaning. Negative findings and identification boundaries are part of that horizon.
 
 The next step is to build the language for studying these questions: Concept and Core.
+
+## Scientific references
+
+- Gheibi, O. & Weyns, D. (2024). Dealing with Drift of Adaptation Spaces in Learning-based Self-Adaptive Systems Using Lifelong Self-Adaptation. ACM Transactions on Autonomous and Adaptive Systems, 19(1), article 5, 57 pp. [DOI](https://doi.org/10.1145/3636428).
+- Cunha, J., Madeira, A. & Barbosa, L. S. (2026). Paraconsistent Reactive Graphs. SEFM 2024 Collocated Workshops, LNCS 15551, 105–111. [DOI](https://doi.org/10.1007/978-3-031-94748-3_9).
+- Dagnino, G. B. & Mariani, M. M. (2007). Dynamic gap bridging and realized gap set development: The strategic role of the firm in the coevolution of capability space and opportunity space. Innovation, Industrial Dynamics and Structural Transformation, 321–341. [DOI](https://doi.org/10.1007/978-3-540-49465-2_17).
+- Teece, D. J., Pisano, G. & Shuen, A. (1997). Dynamic Capabilities and Strategic Management. Strategic Management Journal, 18(7), 509–533. [DOI](https://doi.org/10.1002/%28SICI%291097-0266%28199708%2918%3A7%3C509%3A%3AAID-SMJ882%3E3.0.CO%3B2-Z).
+- Maidens, J. N., Kaynama, S., Mitchell, I. M., Oishi, M. M. K. & Dumont, G. A. (2013). Lagrangian methods for approximating the viability kernel in high-dimensional systems. Automatica, 49(7), 2017–2029. [DOI](https://doi.org/10.1016/j.automatica.2013.03.020).
+- Ross, L. N., Jirsa, V. & McIntosh, A. R. (2025). The Possibility Space Concept in Neuroscience: Possibilities, Constraints, and Explanations. European Journal of Neuroscience, 61(5), e70038. [DOI](https://doi.org/10.1111/ejn.70038).
+- Devereaux, A., Koppl, R. & Kauffman, S. (2024). Creative evolution in economics. Journal of Evolutionary Economics, 34, 489–514. [DOI](https://doi.org/10.1007/s00191-024-00855-9).
+- Smith, G. & Whitehead, J. (2010). Analyzing the Expressive Range of a Level Generator. Proceedings of the 2010 Workshop on Procedural Content Generation in Games, article 4, 1–7. [DOI](https://doi.org/10.1145/1814256.1814260).
