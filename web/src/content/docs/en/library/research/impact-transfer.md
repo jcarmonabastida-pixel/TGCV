@@ -58,6 +58,15 @@ These five directions connect Systems Thinking, Systems Engineering, Transformat
 
 ### From knowledge to impact
 
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-14-0 "></span><div><h4>Scientific research</h4><p>Questions · experiments and evidence · principles and methods</p></div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-14-1 "></span><div><h4>Technological innovation</h4><p>Models and instruments · application hypotheses · demonstrators</p></div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-14-2 cv"></span><div><h4>Transfer</h4><p>Contextual validation · effect measurement · adoption</p></div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-14-3 cv"></span><div><h4>Value construction</h4><p>Scientific · technological · economic and social impact</p></div></div>
+
+
 
 
 Transfer begins with a scientific question and reproducible evidence, proceeds through replication and boundary conditions, and enables formulation of a reusable principle. Technical maturation, a concrete application hypothesis, a controlled demonstrator, measurement against a baseline and ultimately adoption and demonstrated value are then required.
