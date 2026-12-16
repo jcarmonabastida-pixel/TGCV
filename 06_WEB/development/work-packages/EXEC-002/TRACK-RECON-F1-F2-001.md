@@ -1,0 +1,14 @@
+# TRACK-RECON-F1-F2-001 · Reconciliación de aceptación · 2026-12-16
+
+Mandato de Dirección: resolver conjuntamente desfase F1/F2 sin reabrir diseños, modificar producto/main ni consumir Codex. Corte TRACK ef1db67af23e2b6dd572f01292b0680c8799ad3d (18/46 cerrados). Candidato validado c23bdea423d8045439df37242de631ab2f09cf0b, run 49621323934: 906 PASS, 48 omisiones justificadas, cero fallos. Integración aislada 42293a00bb89e0652242d5ea16298ebd542c1c37. Custodia f1df7d5a2da3284fbfa8fded856021f2b7907243 en TGCV-Evidence.
+
+| WP | Contraste | Dictamen |
+|---|---|---|
+| PT1.1 | DEC-WEB-ACC-001, PT1.1-002, revisión visual posterior; suites home, home-bilingual, keyboard, navigation, responsive, footer, a11y | Mantener cerrado; regresión ordinaria multimotor superada en candidato vigente; no declarar lectores de pantalla/dispositivos físicos no acreditados. |
+| PT1.2 | DEC-WEB-DESIGN-003; suites explore E2E/a11y, navegación y footer | QA multimotor satisfecha en alcance ejecutado; aceptación visual existente; confirmar aceptación integral y delimitar destinos de paquetes futuros. |
+| PT1.3 | DEC-WEB-PT1.3-COR-002; expediente PT1.3-QA-FINAL-001; suites investigate, investigate-copy, keyboard, footer, a11y | Reutilizar QA vigente en vez del despacho histórico NOT RUN; no atribuir resultados al SHA antiguo; confirmar aceptación integral y revisión humana; reservas A8/A9/A10/A13 no eliminadas automáticamente. |
+| PT1.4 | DEC-WEB-PT1.4-DESIGN-001, DEC-WEB-NAV-002; navigation.spec.ts prueba enlace Aprende directo ES/EN y menú compacto | No existe suite específica Aprende en candidato; cobertura transversal no acredita literalidad, figuras y composición integral. Revisiones humanas previas a recuperar/confirmar; no afirmar cobertura inexistente. |
+| PT2.1 | Starlight Experience, PT2.2-ACC-FINAL; foundations.spec.ts, búsqueda real, foco, cinco tamaños, temas, tres motores; aceptación humana ES/EN | Identidad y navegación aceptadas en alcance Fundamentos; matriz original de tres tipos documentales no acreditada por esta suite. Proponer diferir validación de Investigación/Libro a sus paquetes mediante decisión explícita, sin simular PASS. |
+| PT2.2 | Acta a1f9c40b y TRACK ef1db67a | Cerrado, sin nueva transición. |
+
+Fuentes: TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md, TGCV_WEB_ACCEPTANCE_CRITERIA.md, TGCV_WEB_STARLIGHT_EXPERIENCE_v0.1.md, work-packages/PT1.3-QA-FINAL-001/README.md y suites exactas del candidato. Pendiente resolución agrupada de Dirección sobre alcance de cierre y reservas; no modificar TRACK hasta contar con hechos acreditados. No confundir aceptación de diseño, cierre de WP, integración global y publicación.
