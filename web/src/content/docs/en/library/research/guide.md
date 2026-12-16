@@ -166,3 +166,9 @@ The research catalogue enables readers to explore studies by question, method, f
 Research has no predetermined final result. It may lead to a consolidated theory, an architecture useful in certain domains, an applicability boundary or negative findings. Its scientific value lies in cumulative, testable learning.
 
 TGCV's invitation is precisely this: investigate how transformation possibilities change, how we can navigate them and under which conditions they contribute to value construction.
+
+## Research sources and evidence
+
+- [Research prospectus](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/Research_Prospectus/TGCV-EXT-RP-001_v0.3.md).
+- [Scientific integration plan](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/SIP/TGCV-EXT-SIP-001_v0.3.md).
+- [Architectural research map](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/ARM/TGCV-EXT-ARM-001_v0.3.md).
