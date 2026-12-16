@@ -58,6 +58,15 @@ Estas cinco líneas conectan Pensamiento Sistémico, Ingeniería de Sistemas, In
 
 ### Del conocimiento al impacto
 
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-14-0 "></span><div><h4>Investigación científica</h4><p>Preguntas · experimentación y evidencias · principios y métodos</p></div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-14-1 "></span><div><h4>Innovación tecnológica</h4><p>Modelos e instrumentos · hipótesis de aplicación · demostradores</p></div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-14-2 cv"></span><div><h4>Transferencia</h4><p>Validación contextual · medición de efectos · adopción</p></div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-14-3 cv"></span><div><h4>Construcción de valor</h4><p>Impacto científico · tecnológico · económico y social</p></div></div>
+
+
 
 
 El recorrido de transferencia comienza con una pregunta científica y evidencia reproducible, continúa con replicación y delimitación de condiciones, y permite formular un principio reutilizable. Después se necesita maduración técnica, una hipótesis de aplicación concreta, un demostrador controlado, medición frente a una referencia y, finalmente, adopción y valor demostrado.
