@@ -1,6 +1,6 @@
 ---
 title: Transformational Intelligence
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/transformational-intelligence.svg)
