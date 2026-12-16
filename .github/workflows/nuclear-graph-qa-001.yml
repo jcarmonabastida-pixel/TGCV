@@ -1,0 +1,28 @@
+name: Nuclear Graphic QA 001
+on:
+  push:
+    branches: [qa/nuclear-graph-001]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          git diff --exit-code 590b37b6d185c998fc08c8239133b8f7b590fa0a -- 06_WEB/development/work-packages/PT3/PT3.5-EDITORIAL-REVIEW-001/NUCLEAR-GRAPHICS-v0.2
+          python qa/nuclear_graph.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nuclear-graph-qa-001
+          path: nuclear-qa/
