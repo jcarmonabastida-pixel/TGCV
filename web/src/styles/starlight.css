@@ -87,3 +87,69 @@
 
 /* COR-007: improve inactive document index legibility in dark mode. */
 :root[data-theme='dark'] starlight-toc a:not([aria-current='true']) { color:#b8c2cc; }
+
+/* DEC-WEB-ILL-003: derived, self-contained font assets; original src preserved. */
+.sl-markdown-content img[src='/images/foundations/PS-01.es.svg'] { content:url('/visual-derived/images/foundations/PS-01.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/PS-01.es.svg'] { content:url('/visual-derived/images/foundations/PS-01.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/PS-01.en.svg'] { content:url('/visual-derived/images/foundations/PS-01.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/PS-01.en.svg'] { content:url('/visual-derived/images/foundations/PS-01.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/PS-02.es.svg'] { content:url('/visual-derived/images/foundations/PS-02.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/PS-02.es.svg'] { content:url('/visual-derived/images/foundations/PS-02.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/PS-02.en.svg'] { content:url('/visual-derived/images/foundations/PS-02.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/PS-02.en.svg'] { content:url('/visual-derived/images/foundations/PS-02.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/PS-03.es.svg'] { content:url('/visual-derived/images/foundations/PS-03.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/PS-03.es.svg'] { content:url('/visual-derived/images/foundations/PS-03.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/PS-03.en.svg'] { content:url('/visual-derived/images/foundations/PS-03.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/PS-03.en.svg'] { content:url('/visual-derived/images/foundations/PS-03.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IS-01.es.svg'] { content:url('/visual-derived/images/foundations/IS-01.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-01.es.svg'] { content:url('/visual-derived/images/foundations/IS-01.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IS-01.en.svg'] { content:url('/visual-derived/images/foundations/IS-01.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-01.en.svg'] { content:url('/visual-derived/images/foundations/IS-01.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IS-02.es.svg'] { content:url('/visual-derived/images/foundations/IS-02.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-02.es.svg'] { content:url('/visual-derived/images/foundations/IS-02.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IS-02.en.svg'] { content:url('/visual-derived/images/foundations/IS-02.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-02.en.svg'] { content:url('/visual-derived/images/foundations/IS-02.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IS-03.es.svg'] { content:url('/visual-derived/images/foundations/IS-03.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-03.es.svg'] { content:url('/visual-derived/images/foundations/IS-03.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IS-03.en.svg'] { content:url('/visual-derived/images/foundations/IS-03.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-03.en.svg'] { content:url('/visual-derived/images/foundations/IS-03.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IT-01.es.svg'] { content:url('/visual-derived/images/foundations/IT-01.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-01.es.svg'] { content:url('/visual-derived/images/foundations/IT-01.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IT-01.en.svg'] { content:url('/visual-derived/images/foundations/IT-01.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-01.en.svg'] { content:url('/visual-derived/images/foundations/IT-01.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IT-02.es.svg'] { content:url('/visual-derived/images/foundations/IT-02.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-02.es.svg'] { content:url('/visual-derived/images/foundations/IT-02.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IT-02.en.svg'] { content:url('/visual-derived/images/foundations/IT-02.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-02.en.svg'] { content:url('/visual-derived/images/foundations/IT-02.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IT-03.es.svg'] { content:url('/visual-derived/images/foundations/IT-03.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-03.es.svg'] { content:url('/visual-derived/images/foundations/IT-03.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IT-03.en.svg'] { content:url('/visual-derived/images/foundations/IT-03.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-03.en.svg'] { content:url('/visual-derived/images/foundations/IT-03.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/CV-01.es.svg'] { content:url('/visual-derived/images/foundations/CV-01.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-01.es.svg'] { content:url('/visual-derived/images/foundations/CV-01.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/CV-01.en.svg'] { content:url('/visual-derived/images/foundations/CV-01.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-01.en.svg'] { content:url('/visual-derived/images/foundations/CV-01.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/CV-02.es.svg'] { content:url('/visual-derived/images/foundations/CV-02.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-02.es.svg'] { content:url('/visual-derived/images/foundations/CV-02.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/CV-02.en.svg'] { content:url('/visual-derived/images/foundations/CV-02.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-02.en.svg'] { content:url('/visual-derived/images/foundations/CV-02.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/CV-03.es.svg'] { content:url('/visual-derived/images/foundations/CV-03.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-03.es.svg'] { content:url('/visual-derived/images/foundations/CV-03.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/CV-03.en.svg'] { content:url('/visual-derived/images/foundations/CV-03.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-03.en.svg'] { content:url('/visual-derived/images/foundations/CV-03.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/INT-01.es.svg'] { content:url('/visual-derived/images/foundations/INT-01.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/INT-01.es.svg'] { content:url('/visual-derived/images/foundations/INT-01.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/INT-01.en.svg'] { content:url('/visual-derived/images/foundations/INT-01.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/INT-01.en.svg'] { content:url('/visual-derived/images/foundations/INT-01.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IS-04.es.svg'] { content:url('/visual-derived/images/foundations/IS-04.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-04.es.svg'] { content:url('/visual-derived/images/foundations/IS-04.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IT-04.es.svg'] { content:url('/visual-derived/images/foundations/IT-04.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-04.es.svg'] { content:url('/visual-derived/images/foundations/IT-04.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IS-04.en.svg'] { content:url('/visual-derived/images/foundations/IS-04.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IS-04.en.svg'] { content:url('/visual-derived/images/foundations/IS-04.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/IT-04.en.svg'] { content:url('/visual-derived/images/foundations/IT-04.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/IT-04.en.svg'] { content:url('/visual-derived/images/foundations/IT-04.en.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/CV-04.es.svg'] { content:url('/visual-derived/images/foundations/CV-04.es.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-04.es.svg'] { content:url('/visual-derived/images/foundations/CV-04.es.dark.svg'); }
+.sl-markdown-content img[src='/images/foundations/CV-04.en.svg'] { content:url('/visual-derived/images/foundations/CV-04.en.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/foundations/CV-04.en.svg'] { content:url('/visual-derived/images/foundations/CV-04.en.dark.svg'); }
