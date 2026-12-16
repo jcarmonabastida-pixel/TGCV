@@ -1,0 +1,56 @@
+---
+title: "Planificación y espacios de transformación"
+pagefind: false
+---
+
+import ScientificFigure from '../../../../../components/ScientificFigure.astro';
+
+**Candidato aislado — no autorizado para publicación.**
+
+## Pregunta
+
+¿Aporta una representación explícita de la accesibilidad información distinta del modelo convencional?
+
+## Contexto
+
+En VisitAll, un agente debe recorrer posiciones conectadas de una cuadrícula. La evaluación no busca resolver toda la tarea, sino examinar exhaustivamente las alternativas de los dos primeros pasos.
+
+Problema de planificación VisitAll, cuadrícula de cinco por cinco, árbol exhaustivo de profundidad dos.
+
+<ScientificFigure light="/images/research/lot02/visitall-tree.es.light.svg" dark="/images/research/lot02/visitall-tree.es.dark.svg" alt={"Árbol exhaustivo: cuatro alternativas iniciales y dieciséis nodos de segundo nivel."} caption={"Árbol exhaustivo: cuatro alternativas iniciales y dieciséis nodos de segundo nivel."} />
+
+## Hallazgo principal
+
+No se demostró ganancia representacional diferenciada.
+
+## Diseño
+
+Comparación de dos registros independientes sobre la misma instancia congelada.
+
+<ScientificFigure light="/images/research/lot02/visitall-change.es.light.svg" dark="/images/research/lot02/visitall-change.es.dark.svg" alt={"Ejemplo conceptual: al pasar de un estado a otro se conservan, desaparecen y aparecen alternativas accesibles. Las 20 transiciones evaluadas presentan cambios."} caption={"Ejemplo conceptual: al pasar de un estado a otro se conservan, desaparecen y aparecen alternativas accesibles. Las 20 transiciones evaluadas presentan cambios."} />
+
+## Resultados
+
+El conjunto de acciones aplicables del modelo convencional permite reconstruir exactamente la accesibilidad. El resultado negativo delimita dónde una representación explícita no añade información independiente.
+
+Cuatro alternativas iniciales, 16 nodos de segundo nivel y 20 transiciones con cambios de accesibilidad. Cero discrepancias respecto a la reconstrucción convencional.
+
+<ScientificFigure light="/images/research/lot02/visitall-baseline.es.light.svg" dark="/images/research/lot02/visitall-baseline.es.dark.svg" alt={"No se demuestra ganancia representacional frente al modelo convencional."} caption={"No se demuestra ganancia representacional frente al modelo convencional."} />
+
+## Comprobaciones
+
+La comparación independiente coincide en número de nodos y accesibilidad inicial.
+
+## Límites y preguntas abiertas
+
+La accesibilidad depende determinísticamente del estado y conectividad; no se puede contrastar el mismo estado con distinta accesibilidad.
+
+## Relación con TGCV
+
+Instrumentación metodológica acotada y resultado negativo para la hipótesis de ganancia representacional; sin inferencia sobre valor.
+
+## Referencias científicas
+
+**TGCV — Evaluación científica de la dinámica del espacio de transformación en VisitAll. Comparación independiente de una instancia de planificación.**
+
+Informe técnico de investigación.

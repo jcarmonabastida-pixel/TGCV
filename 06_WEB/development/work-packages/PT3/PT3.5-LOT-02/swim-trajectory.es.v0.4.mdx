@@ -1,0 +1,56 @@
+---
+title: "Accesibilidad y trayectorias observadas"
+pagefind: false
+---
+
+import ScientificFigure from '../../../../../components/ScientificFigure.astro';
+
+**Candidato aislado — no autorizado para publicación.**
+
+## Pregunta
+
+¿Pueden seguirse trayectorias posteriores a cambios de accesibilidad?
+
+## Contexto
+
+Esta investigación reutiliza la evidencia de Reactive 0 para estudiar la secuencia de acciones efectivamente realizadas, no todas las trayectorias posibles.
+
+Análisis secundario de la ejecución Reactive 0, sin nueva simulación.
+
+<ScientificFigure light="/images/research/lot02/swim-traj-sequence.es.light.svg" dark="/images/research/lot02/swim-traj-sequence.es.dark.svg" alt={"Secuencia analítica reconstruida, sin inferencia causal."} caption={"Secuencia analítica reconstruida, sin inferencia causal."} />
+
+## Hallazgo principal
+
+Se reconstruye una asociación temporal y estructural acotada, no causal.
+
+## Diseño
+
+Ordenación de eventos y transiciones mediante registros existentes y semántica del sistema.
+
+<ScientificFigure light="/images/research/lot02/swim-traj-state.es.light.svg" dark="/images/research/lot02/swim-traj-state.es.dark.svg" alt={"Evolución observada de uno a tres servidores mediante dos incorporaciones."} caption={"Evolución observada de uno a tres servidores mediante dos incorporaciones."} />
+
+## Resultados
+
+Una trayectoria observada es una secuencia concreta de transformaciones y estados. Reconstruirla no permite afirmar qué habría ocurrido bajo una intervención alternativa ni que el cambio de accesibilidad causó la trayectoria.
+
+Las incorporaciones de servidores registradas en 3960 y 4680 corresponden a transiciones de uno a dos y de dos a tres servidores; después se observan ajustes de servicio y retirada de servidores.
+
+<ScientificFigure light="/images/research/lot02/swim-traj-limit.es.light.svg" dark="/images/research/lot02/swim-traj-limit.es.dark.svg" alt={"La asociación observada no identifica un efecto causal."} caption={"La asociación observada no identifica un efecto causal."} />
+
+## Comprobaciones
+
+Los controles de procedencia, separación previa a la decisión y orden de eventos constan como superados.
+
+## Límites y preguntas abiertas
+
+Coincidencias temporales no garantizan equivalencia de estados previos; no hay contraste contrafactual.
+
+## Relación con TGCV
+
+Vinculación metodológica entre cambios de accesibilidad y trayectoria observada, sin atribución causal.
+
+## Referencias científicas
+
+**TGCV — Estudio de la vinculación entre accesibilidad y trayectorias observadas en SWIM.**
+
+Informe técnico de investigación.

@@ -1,0 +1,56 @@
+---
+title: "Planning and transformation spaces"
+pagefind: false
+---
+
+import ScientificFigure from '../../../../../../components/ScientificFigure.astro';
+
+**Isolated candidate — not authorised for publication.**
+
+## Question
+
+Does explicit accessibility representation add information distinct from the conventional model?
+
+## Context
+
+In VisitAll, an agent must visit connected grid locations. The evaluation does not seek to solve the entire task, but exhaustively examines alternatives in the first two steps.
+
+VisitAll planning problem, five-by-five grid, exhaustive depth-two tree.
+
+<ScientificFigure light="/images/research/lot02/visitall-tree.en.light.svg" dark="/images/research/lot02/visitall-tree.en.dark.svg" alt={"Exhaustive tree: four initial alternatives and sixteen second-level nodes."} caption={"Exhaustive tree: four initial alternatives and sixteen second-level nodes."} />
+
+## Main finding
+
+No distinct representational gain was demonstrated.
+
+## Design
+
+Comparison of two independent records on the same frozen instance.
+
+<ScientificFigure light="/images/research/lot02/visitall-change.en.light.svg" dark="/images/research/lot02/visitall-change.en.dark.svg" alt={"Conceptual example: across a state transition, accessible alternatives persist, disappear or appear. All 20 evaluated transitions exhibit changes."} caption={"Conceptual example: across a state transition, accessible alternatives persist, disappear or appear. All 20 evaluated transitions exhibit changes."} />
+
+## Results
+
+The conventional applicable-action set exactly reconstructs accessibility. This negative result identifies where explicit representation adds no independent information.
+
+Four initial alternatives, 16 second-level nodes and 20 transitions with accessibility changes. Zero mismatches against conventional reconstruction.
+
+<ScientificFigure light="/images/research/lot02/visitall-baseline.en.light.svg" dark="/images/research/lot02/visitall-baseline.en.dark.svg" alt={"No representational gain over the conventional model is demonstrated."} caption={"No representational gain over the conventional model is demonstrated."} />
+
+## Checks
+
+Independent comparison agrees on node count and initial accessibility.
+
+## Limits and open questions
+
+Accessibility depends deterministically on state and connectivity; same-state different accessibility cannot be tested.
+
+## Relationship with TGCV
+
+Bounded methodological instrumentation and a negative result for representational gain; no inference about value.
+
+## Scientific references
+
+**TGCV — Scientific evaluation of transformation-space dynamics in VisitAll. Independent comparison of a planning instance.**
+
+Technical research report.
