@@ -1,0 +1,39 @@
+# Financial accessibility and household trajectories
+
+Editorial candidate v0.1 — unpublished.
+
+## Question
+
+Can a structural accessibility intervention causally change subsequent trajectories?
+
+## Context
+
+The KGFS research by Barboni, Field and Pande studies rural banking infrastructure expansion. TGCV reconstructs the intervention as a change in accessible financial capabilities, independently of their use.
+
+## Main finding
+
+Randomized early branch opening identifies a bounded causal contribution of the structural intervention.
+
+## Design
+
+The study covers 101 service areas and 4,184 households; randomization is at service-area level, with baseline measurement and follow-up 18–24 months later. Introduced capabilities include formal loans, savings, insurance and advice.
+
+## Results
+
+The reconstruction distinguishes structural exposure from actual use and economic trajectories: occupation, business activity, income, informal borrowing and wellbeing. The intention-to-treat effect is interpreted as the effect of the assigned structural intervention under this operationalization. Unverified econometric magnitudes are not presented.
+
+## Checks
+
+The record reports an exact variable audit of 74 files with none missing; a catalogue-size discrepancy was reconciled without altering bytes. This is not a new econometric estimation.
+
+## Limits and open questions
+
+No universal causality, exclusive mediation or causality on value is established. Third-party sources require rights review before reproduction or public linking.
+
+## Relation to TGCV
+
+Provides bounded empirical causal evidence on accessibility and trajectories.
+
+## Scientific references
+
+TGCV research records; exact correspondence in internal dossier. Public links pending admission.
