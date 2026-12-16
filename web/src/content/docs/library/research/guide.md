@@ -40,13 +40,48 @@ La revisión sistemática ha identificado antecedentes cercanos y redundancia lo
 
 Imaginemos que queremos estudiar si la modificación de permisos de un agente de IA altera sus posibilidades de resolver una tarea. No sería suficiente observar que el agente ha completado una tarea y deducir retrospectivamente que todas las operaciones utilizadas eran accesibles. Debemos reconstruir las condiciones en las que podía actuar antes de conocer el resultado.
 
-1. **Delimitar la pregunta.** Identificar qué relación se estudia, la unidad de análisis, el sistema, el horizonte temporal y qué observación podría refutar la explicación.
-2. **Conocer los antecedentes.** Consultar literatura, experimentos existentes y sus límites; elegir una representación convencional de referencia.
-3. **Operacionalizar la accesibilidad.** Identificar transformaciones candidatas, estado, contexto, restricciones y una regla de admisibilidad independiente del resultado. No es obligatorio enumerar exhaustivamente todas las posibilidades si la pregunta puede resolverse mediante candidatos concretos.
-4. **Fijar el diseño antes de observar resultados.** Congelar condiciones de decisión, reglas temporales, controles, métricas, criterios de parada y límites de inferencia.
-5. **Ejecutar o reconstruir.** Registrar las transiciones, transformaciones realizadas, condiciones y desviaciones. Preservar datos, versiones, código y configuración cuando proceda.
-6. **Contrastar y reproducir.** Comparar explicaciones, verificar la ejecución, buscar controles negativos y distinguir reproducción exacta de replicación independiente.
-7. **Interpretar e integrar.** Comunicar resultados favorables, negativos e indeterminados, su alcance y qué pregunta queda abierta. Incorporar el aprendizaje sin ampliar injustificadamente las afirmaciones científicas.
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-17-0 "></span><div>
+
+**Delimitar la pregunta.** Identificar qué relación se estudia, la unidad de análisis, el sistema, el horizonte temporal y qué observación podría refutar la explicación.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-17-1 "></span><div>
+
+**Conocer los antecedentes.** Consultar literatura, experimentos existentes y sus límites; elegir una representación convencional de referencia.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-17-2 "></span><div>
+
+**Operacionalizar la accesibilidad.** Identificar transformaciones candidatas, estado, contexto, restricciones y una regla de admisibilidad independiente del resultado. No es obligatorio enumerar exhaustivamente todas las posibilidades si la pregunta puede resolverse mediante candidatos concretos.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-17-3 cv"></span><div>
+
+**Fijar el diseño antes de observar resultados.** Congelar condiciones de decisión, reglas temporales, controles, métricas, criterios de parada y límites de inferencia.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-17-4 cv"></span><div>
+
+**Ejecutar o reconstruir.** Registrar las transiciones, transformaciones realizadas, condiciones y desviaciones. Preservar datos, versiones, código y configuración cuando proceda.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-17-5 cv"></span><div>
+
+**Contrastar y reproducir.** Comparar explicaciones, verificar la ejecución, buscar controles negativos y distinguir reproducción exacta de replicación independiente.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-17-6 cv"></span><div>
+
+**Interpretar e integrar.** Comunicar resultados favorables, negativos e indeterminados, su alcance y qué pregunta queda abierta. Incorporar el aprendizaje sin ampliar injustificadamente las afirmaciones científicas.
+
+</div></div>
+
 
 Este recorrido no constituye autorización de ejecución. Cada nueva operación necesita su propio diseño, comprobaciones previas y autorización aplicable.
 
@@ -67,14 +102,54 @@ En una prueba causal, la asignación o estrategia de identificación, la compara
 
 Las líneas de trabajo del programa pueden organizarse en ocho ámbitos conectados:
 
-- **Consolidación científica:** mantener coherencia entre conceptos, afirmaciones, evidencias y límites.
-- **Dinámica transformacional:** estudiar la evolución de espacios accesibles y sus consecuencias estructurales.
-- **Aplicabilidad transversal:** operacionalizar, comparar y traducir entre dominios heterogéneos.
-- **Inteligencia transformacional:** diferenciar y contrastar el constructo y sus mecanismos.
-- **Trayectorias, resultados y valor:** replicar la evidencia causal empírica, extender la evidencia sintética de valor y evaluar predicción separadamente.
-- **Transferencia:** formular hipótesis de aplicación, madurar instrumentos y diseñar demostradores controlados.
-- **Arquitectura y ontología:** evaluar si las distinciones actuales son suficientes y revisar el Core solo cuando la evidencia lo justifique.
-- **Investigación doctoral:** articular preguntas falsables, antecedentes, diseños y contribuciones acumulativas.
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-0 "></span><div>
+
+**Consolidación científica:** mantener coherencia entre conceptos, afirmaciones, evidencias y límites.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-1 "></span><div>
+
+**Dinámica transformacional:** estudiar la evolución de espacios accesibles y sus consecuencias estructurales.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-2 "></span><div>
+
+**Aplicabilidad transversal:** operacionalizar, comparar y traducir entre dominios heterogéneos.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-3 cv"></span><div>
+
+**Inteligencia transformacional:** diferenciar y contrastar el constructo y sus mecanismos.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-4 cv"></span><div>
+
+**Trayectorias, resultados y valor:** replicar la evidencia causal empírica, extender la evidencia sintética de valor y evaluar predicción separadamente.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-5 cv"></span><div>
+
+**Transferencia:** formular hipótesis de aplicación, madurar instrumentos y diseñar demostradores controlados.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-6 cv"></span><div>
+
+**Arquitectura y ontología:** evaluar si las distinciones actuales son suficientes y revisar el Core solo cuando la evidencia lo justifique.
+
+</div></div>
+
+<div class="tgcv-research-row"><span aria-hidden="true" class="tgcv-research-icon tgcv-icon-18-7 cv"></span><div>
+
+**Investigación doctoral:** articular preguntas falsables, antecedentes, diseños y contribuciones acumulativas.
+
+</div></div>
+
 
 No son ocho proyectos autorizados ni un calendario. Constituyen un mapa de investigación. La prioridad de una propuesta depende de su capacidad de reducir incertidumbre, falsar explicaciones, aportar evidencia independiente y reproducible y preservar el significado de los dominios, considerando también el esfuerzo requerido.
 
