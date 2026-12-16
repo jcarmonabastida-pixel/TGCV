@@ -250,3 +250,8 @@
 .tgcv-icon-18-5{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20aria-hidden%3D%22true%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2034v-5a15%2015%200%201%201%2018%200v5M15%2038h18m-15%206h12%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 .tgcv-icon-18-6{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20aria-hidden%3D%22true%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m24%204%2020%2011-20%2011L4%2015zM4%2024l20%2011%2020-11M4%2033l20%2011%2020-11%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 .tgcv-icon-18-7{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20aria-hidden%3D%22true%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m2%2017%2022-12%2022%2012-22%2012zM10%2022v13q14%2010%2028%200V22m8-5v20%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+
+.sl-markdown-content :is(h3,h4):has(>.tgcv-research-icon){display:flex;align-items:center;gap:1rem}
+.sl-markdown-content :is(h3,h4)>.tgcv-research-icon{flex:0 0 2.5rem;margin:0}
+.sl-markdown-content .tgcv-research-row>div,.sl-markdown-content .tgcv-research-card>div{min-width:0;margin:0}
+.sl-markdown-content .tgcv-research-row>div>:first-child,.sl-markdown-content .tgcv-research-card>div>:first-child{margin-top:0}
