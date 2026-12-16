@@ -77,3 +77,9 @@ These stages distinguish four dimensions: scientific, technical and transfer rea
 Academic research, doctoral work, competitive programmes and industrial research offer complementary channels. Current causal findings enable more precise hypotheses about trajectories and value, including adverse or null effects. They do not automatically transfer effect magnitudes to other domains. Progression from hypothesis to impact requires specific evidence, comparison and stop conditions.
 
 The next chapter places these possibilities in concrete application contexts.
+
+## Research sources and evidence
+
+- [Research and impact interface](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/RII/TGCV-EXT-RII-001_v0.2.md).
+- [Research prospectus](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/05_ASSETS/Research_Prospectus/TGCV-EXT-RP-001_v0.3.md).
+- [Consolidation of synthetic causal evidence on value](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/SIP/TGCV_C10_CLAIM_LEVEL_CONSOLIDATION_RECORD_001.md).
