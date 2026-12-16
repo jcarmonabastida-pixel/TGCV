@@ -22,13 +22,13 @@ El interés no reside únicamente en identificar esas alternativas, sino en comp
 
 ![Diálogo con la literatura científica](/images/research/V02-es.svg)
 
-La investigación sobre sistemas autoadaptativos proporciona un punto de partida especialmente cercano. Gheibi y Weyns estudian espacios de adaptación cuyas opciones pueden desaparecer o emerger con el tiempo. Esta aportación obliga a reconocer que la dinámica de las opciones accesibles no es una novedad por sí misma. Los sistemas de transición reconfigurables y los grafos reactivos ofrecen otra perspectiva: las propias estructuras de transición pueden modificarse durante la ejecución.
+La investigación sobre sistemas autoadaptativos proporciona un punto de partida especialmente cercano. [Gheibi y Weyns](https://doi.org/10.1145/3636428) estudian espacios de adaptación cuyas opciones pueden desaparecer o emerger con el tiempo. Esta aportación obliga a reconocer que la dinámica de las opciones accesibles no es una novedad por sí misma. Los sistemas de transición reconfigurables y los grafos reactivos ofrecen otra perspectiva: las propias estructuras de transición pueden modificarse durante la ejecución.
 
-La misma inquietud aparece en un contexto muy diferente. Dagnino y Mariani estudian la coevolución de capacidades y oportunidades organizacionales, distinguiendo posibilidades potenciales y realizadas. La literatura de capacidades dinámicas sitúa la transformación de capacidades en el problema de la adaptación estratégica. El diálogo entre estas disciplinas permite preguntar si existen distinciones analíticas comunes sin identificar indebidamente una capacidad empresarial con una transición de software.
+La misma inquietud aparece en un contexto muy diferente. [Dagnino y Mariani](https://doi.org/10.1007/978-3-540-49465-2_17) estudian la coevolución de capacidades y oportunidades organizacionales, distinguiendo posibilidades potenciales y realizadas. La literatura de capacidades dinámicas sitúa la transformación de capacidades en el problema de la adaptación estratégica. El diálogo entre estas disciplinas permite preguntar si existen distinciones analíticas comunes sin identificar indebidamente una capacidad empresarial con una transición de software.
 
 ### Las posibilidades no son todas del mismo tipo
 
-La investigación sobre alcanzabilidad y viabilidad estudia qué estados pueden alcanzarse bajo determinadas restricciones. Los trabajos sobre espacios de posibilidades de Ross y colaboradores se centran en resultados disponibles. El adyacente posible, la generatividad y los rangos expresivos examinan cómo aparecen nuevas configuraciones y resultados. La ingeniería dirigida por modelos estudia transformaciones y espacios de diseño.
+La investigación sobre alcanzabilidad y viabilidad estudia qué estados pueden alcanzarse bajo determinadas restricciones. Los trabajos sobre espacios de posibilidades de [Ross](https://doi.org/10.1111/ejn.70038) se centran en resultados disponibles. El adyacente posible, la generatividad y los rangos expresivos examinan cómo aparecen nuevas configuraciones y resultados. La ingeniería dirigida por modelos estudia transformaciones y espacios de diseño.
 
 Estas perspectivas son complementarias, pero no necesariamente equivalentes: una operación accesible, un estado alcanzable y un resultado posible representan objetos distintos. Esta distinción orientó la comparación hacia la identidad de las transformaciones y las condiciones que permiten realizarlas, en lugar de limitarla a contar opciones.
 
@@ -48,3 +48,14 @@ El estudio de versiones de paquetes de software ha mostrado que las posibilidade
 El horizonte científico es establecer cuándo la representación añade información, cuándo las relaciones son identificables y cuándo la traducción conserva significado. Los resultados negativos y las fronteras de identificación forman parte de ese horizonte.
 
 La siguiente etapa es construir el lenguaje que permite estudiar estas preguntas: Concepto y Core.
+
+## Referencias científicas
+
+- Gheibi, O. & Weyns, D. (2024). Dealing with Drift of Adaptation Spaces in Learning-based Self-Adaptive Systems Using Lifelong Self-Adaptation. ACM Transactions on Autonomous and Adaptive Systems, 19(1), 5. [DOI](https://doi.org/10.1145/3636428).
+- Cunha, J., Madeira, A. & Barbosa, L. S. (2024). Paraconsistent Reactive Graphs. SEFM 2024 Collocated Workshops, 105–111. [DOI](https://doi.org/10.1007/978-3-031-94748-3_9).
+- Dagnino, G. B. & Mariani, M. M. (2007). Dynamic gap bridging and realized gap set development: The strategic role of the firm in the coevolution of capability space and opportunity space. Innovation, Industrial Dynamics and Structural Transformation, 321–341. [DOI](https://doi.org/10.1007/978-3-540-49465-2_17).
+- Teece, D. J., Pisano, G. & Shuen, A. (1997). Dynamic Capabilities and Strategic Management. Strategic Management Journal, 18(7), 509–533. [DOI](https://doi.org/10.1002/%28SICI%291097-0266%28199708%2918%3A7%3C509%3A%3AAID-SMJ882%3E3.0.CO%3B2-Z).
+- Maidens, J. N., Kaynama, S., Mitchell, I. M., Oishi, M. M. K. & Dumont, G. A. (2013). Lagrangian methods for approximating the viability kernel in high-dimensional systems. Automatica, 49(9), 2803–2810. [DOI](https://doi.org/10.1016/j.automatica.2013.03.020).
+- Ross, D. (2025). The Possibility Space Concept in Neuroscience: Possibilities, Constraints, and Explanations. European Journal of Neuroscience. [DOI](https://doi.org/10.1111/ejn.70038).
+- Devereaux, A., Koppl, R. & Kauffman, S. (2024). Creative evolution in economics. Journal of Evolutionary Economics, 34, 489–514. [DOI](https://doi.org/10.1007/s00191-024-00855-9).
+- Smith, G. & Whitehead, J. (2010). Analyzing the Expressive Range of a Level Generator. [DOI](https://doi.org/10.1145/1814256.1814260).
