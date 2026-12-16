@@ -1,0 +1,50 @@
+---
+title: "Vision and positioning"
+---
+
+## Beyond what a system does
+
+Imagine two organizations delivering the same service today. One can adapt it to new needs, combine resources and access alternative technologies; the other depends on a rigid configuration. Their present outcomes may be similar, but their possibilities for evolution differ. Understanding that difference requires looking beyond what a system is or does to what it can become capable of doing and how those possibilities change.
+
+This is the question organizing TGCV: how do a system's possibilities for transformation themselves change, and what consequences does that dynamic have for its evolution and value construction?
+
+## From possibilities to transformation
+
+A possibility is not yet a realized action. An AI agent may have a tool whose use is not authorized; infrastructure may be repaired before the external conditions for using it are restored. Studying these situations requires distinguishing candidate transformations from those accessible under current conditions.
+
+The interest lies not only in identifying alternatives but in understanding how they emerge, disappear or are reconfigured and how this changes future trajectories. This perspective connects systems thinking, which situates possibilities in context, with systems engineering, which provides ways to represent and study their changes. It also introduces two complementary questions: how to recognize and navigate those possibilities (transformational intelligence), and how to evaluate their consequences (value construction).
+
+## Dialogue with the scientific literature
+
+How far does this way of looking at systems contribute something we do not already know? To answer, we conducted a systematic literature review comparing analytical architectures and deliberately seeking prior work capable of challenging our proposal. Similar words were not enough: we needed to compare what each approach represents, how it explains change and which consequences it enables us to study.
+
+### Possibilities themselves evolve
+
+![Dialogue with scientific literature](/images/research/V02-en.svg)
+
+Research on self-adaptive systems provides a particularly close starting point. Gheibi and Weyns study adaptation spaces whose options can disappear or emerge over time. This contribution requires acknowledging that changing accessible options are not novel in themselves. Reconfigurable transition systems and reactive graphs offer another perspective: transition structures themselves can change during execution.
+
+The same concern appears in a very different context. Dagnino and Mariani study the coevolution of organizational capabilities and opportunities, distinguishing potential and realized possibilities. Dynamic capabilities literature places capability transformation within strategic adaptation. Dialogue between these disciplines raises the question of shared analytical distinctions without equating a business capability with a software transition.
+
+### Possibilities are not all of the same kind
+
+Reachability and viability research studies which states can be reached under given constraints. Work on possibility spaces by Ross and colleagues focuses on available outcomes. The adjacent possible, generativity and expressive ranges examine how new configurations and outcomes emerge. Model-driven engineering studies transformations and design spaces.
+
+These perspectives are complementary but not necessarily equivalent: an accessible operation, a reachable state and a possible outcome are distinct objects. This distinction directed the comparison towards transformation identity and conditions enabling execution, rather than merely counting options.
+
+### From prior work to a testable contribution
+
+The review compared terminological similarity, construct equivalence, structural equivalence and absorption of the complete architecture. It examined whether prior work explicitly represented the system, accessible transformations, admissibility conditions, temporal change, relationships with reach and trajectory, and explanatory mechanisms.
+
+Within documented coverage, the review did not identify complete architectural absorption. Subsequent comparisons nevertheless recognized substantial local redundancy, particularly in adaptation spaces. The candidate contribution was thus refined: a minimal transversal translation architecture preserving domain semantics and distinguishing accessibility, execution, reachability, trajectory, outcome and value.
+
+The scientific question is not whether we can rename known concepts, but whether translation identifies relevant distinctions that other representations do not make explicit. That question is open to testing and falsification.
+
+## From scientific proposal to testing
+The formulation becomes scientifically interesting when it supports testable questions. Do accessible spaces actually change? Is that change distinct from reachability? Can it causally influence trajectories and value? The programme has addressed these questions through complementary designs.
+
+Research on software package versions has shown that accessible possibilities frequently change and that their change is distinct from potential reachability change. Rural banking research has identified a bounded empirical causal contribution to subsequent trajectories. A synthetic experiment on continuity of admission has established a bounded causal contribution to a value endpoint. These findings are not interchangeable: they address different questions through different designs.
+
+The scientific horizon is to establish when the representation adds information, when relationships are identifiable and when translation preserves meaning. Negative findings and identification boundaries are part of that horizon.
+
+The next step is to build the language for studying these questions: Concept and Core.
