@@ -600,3 +600,7 @@ Dirección autoriza campaña completa hospedada, preparación, custodia, correcc
 
 ## PT2.2-COR-008-A · Aceptación de diseño por Dirección · 2026-12-15
 Dirección acepta AJ-18–22 y congela c23bdea423d8045439df37242de631ab2f09cf0b. Dos filas de cabecera y tercera banda intradocumental en compacto; tres funciones independientes. QA-002 49611215788: 198/198 PASS. Requisitos vigentes detallados en Starlight Experience y Acceptance Criteria, prevalecen sobre antecedentes incompatibles. No reabrir diseño salvo defecto acreditado. Pendientes revisión EN, regresión full, custodia, integración y TRACK; no cierre PT2.2 ni publicación.
+
+
+## PT2.2-ACC-FINAL · Aceptación definitiva · 2026-12-16
+Dirección confirma expresamente las seis comprobaciones humanas EN favorables: identidad y descriptor, composición del buscador, selector de tema, tres niveles de navegación, responsive y equivalencia ES/EN. Aceptación definitiva del diseño Starlight, candidato c23bdea423d8045439df37242de631ab2f09cf0b, incluidos AJ-18 a AJ-22. QA específica 198 PASS; regresión 906 PASS, 48 omisiones justificadas, cero fallos; custodia cerrada en TGCV-Evidence f1df7d5a2da3284fbfa8fded856021f2b7907243. No reabrir diseño salvo defecto acreditado. Pendientes integración técnica autorizada, cierre formal del paquete y sincronización TRACK; no autorización implícita de main.
