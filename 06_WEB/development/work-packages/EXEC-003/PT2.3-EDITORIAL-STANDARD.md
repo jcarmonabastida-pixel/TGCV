@@ -25,3 +25,8 @@ Cada primera mención pública de un estudio debe identificarlo mediante un tít
 ## Correctivo editorial integrado — DEC-WEB-ILL-005
 
 En ES/EN mantener denominación Inteligencia Transformacional sin abreviatura redundante. V01 tarjetas homogéneas y responsive; V08 representa la cadena analítica sin código Mermaid visible. Usar delimitadores matemáticos compatibles con remark-math en texto, tablas y diccionario; ecuaciones independientes centradas. Preservar expresiones y significado científico, no modificar afirmaciones. Tablas con columnas legibles y desplazamiento contenido. Candidato ab067acd9296dd6c5996efa9dba2e39d35b77164; revisión visual pendiente. Incorporar estas reglas a futuras revisiones del copy y comprobar contra el candidato antes de regenerar páginas.
+
+
+### DEC-WEB-ILL-005 — Adenda de legibilidad de tablas (2026-12-16)
+
+Por indicación de Dirección, alinear a la izquierda encabezados y textos de celdas, incluidos párrafos y listas; desactivar la separación silábica automática (`hyphens: none`). Conservar anchuras legibles, desplazamiento horizontal contenido y centrado de ecuaciones independientes. Aplicación transversal Starlight ES/EN, ambos temas y todos los corpus. Implementación: `1f9e7e659ba183664b3fbf1d65ffdb3b14557430`; recuperación documental verificada, revisión visual pendiente. No altera el copy científico.
