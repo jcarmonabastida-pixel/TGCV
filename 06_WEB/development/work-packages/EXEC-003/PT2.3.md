@@ -66,3 +66,8 @@ Run 49870116284, job 153677773483, SHA 87f72ce820c13250579e1ffb3c4acbaa9920f1ed.
 ### PT2.3-QA-FINAL-002 · Dictamen favorable para aceptación
 
 Run 49879780901, job 153711967647, candidato 48a428bbaacacca9c635706823c25e08113796c6: 783 E2E + 123 accesibilidad = 906/906 PASS, identidad y pasos verificados mediante API y logs. Auditoría DOI completada con limitaciones de acceso documentadas. Véase PT2.3-QA-FINAL-002.md. Pendiente aceptación formal de Dirección; no cierre TRACK ni publicación. Integración fichas F3 corresponde a PT3.6.
+
+
+### PT2.3-CLOSE-001 · Aceptado y cerrado
+
+Dirección autoriza proceder con la aceptación y cierre el 2026-12-16. Véase [acta](PT2.3-CLOSE-001.md). Base fijada 48a428bbaacacca9c635706823c25e08113796c6. Integración global pendiente; TRACK por procedimiento canónico. No publicación.
