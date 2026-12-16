@@ -1,0 +1,2 @@
+# Enriquecimiento nuclear 04 — Rust
+Base 8523190d15b0df46ab148a731b45cc36f2115273. Copy v0.4 ES/EN derivado de v0.3. Recuentos preservados; porcentajes derivados del denominador 516061, redondeados a dos decimales. Distinción entre transformación y sucesor, composición y cardinalidad, enlace conceptual México urbano. Tres figuras existentes preservadas. No se reauditó el cierre científico primario ni se resolvieron referencias públicas; no ejecución, no Astro. Pendiente aceptación y revisión visual. Siguiente continuidad de admisión.
