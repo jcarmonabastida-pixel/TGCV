@@ -1,0 +1,39 @@
+# Solar energy access and structural reconstruction
+
+Editorial candidate — not authorised for publication.
+
+## Question
+
+Can an electrification experiment identify transformation possibilities independently of installation?
+
+## Context
+
+The Indian off-grid solar study records offers, installation, adoption and lighting conditions.
+
+## Main finding
+
+State reconstruction is partial and accessibility is not identified.
+
+## Design
+
+Bounded static inspection of the longitudinal package sought a finite universe and an independent prospective rule.
+
+## Results
+
+Electricity, lighting and service hours describe conditions but do not identify initial or subsequent accessible sets.
+
+## Checks
+
+Offers, installation, adoption and outcomes were distinguished; conventional causal methods do not substitute for accessibility identification.
+
+## Limits and open questions
+
+The bounded search does not establish that an operational universe is impossible. Independent constraints and rules are needed.
+
+## Relationship to TGCV
+
+The case clarifies the information needed for non-circular accessibility reconstruction.
+
+## Scientific references
+
+Does basic energy access generate socioeconomic benefits? A field experiment with off-grid solar power in India. Harvard Dataverse, DOI 10.7910/DVN/QXKPHH, version 2. TGCV inspection report.
