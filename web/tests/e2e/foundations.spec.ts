@@ -61,7 +61,12 @@ for (const lang of ['es', 'en']) {
     await page.keyboard.press('Control+k');
     await expect(dialog).toBeVisible();
     const input = dialog.locator('input').first();
-    await input.fill(lang === 'es' ? 'sistema' : 'system');
+    await input.fill(lang === 'es' ? 'Pensamiento Sistémico' : 'Systems Thinking');
+    await expect(dialog.locator('a[href*="/library/foundations/"]').first()).toBeVisible({ timeout: 10000 }).catch(async (error) => {
+      await test.info().attach('search-dialog-diagnostic', { body: await dialog.innerText(), contentType: 'text/plain' });
+      await test.info().attach('search-result-links', { body: JSON.stringify(await dialog.locator('a').evaluateAll(links => links.map(a => ({ href: a.getAttribute('href'), text: a.textContent })))), contentType: 'application/json' });
+      throw error;
+    });
     const result = dialog.locator('a[href*="/library/foundations/"]').first();
     await expect(result).toBeVisible({ timeout: 10000 });
     const href = await result.getAttribute('href');
