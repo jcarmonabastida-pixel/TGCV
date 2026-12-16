@@ -71,3 +71,11 @@ To examine whether the representation can transfer to other domains, we conducte
 Independent replication of the trajectory contribution, empirical causal extension of the synthetic result, separate value prediction, longer-horizon trajectory sufficiency, transversal usefulness and comparison with prior art are distinct questions. Resolving one does not automatically resolve the others.
 
 These findings enable intervention hypotheses and exploration of their transfer potential.
+
+## Research sources and evidence
+
+- [Temporal accessibility reconstruction in Rust](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/03_EXPERIMENTS/EXT-1.1_Rust/AUDIT_TGCV_RUST_FULL_TEMPORAL_TACC_DELTA_TACC_v0.1_RESULT_REVIEW.md).
+- [Potential reachability reconstruction in Rust](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/03_EXPERIMENTS/EXT-1.1_Rust/AUDIT_TGCV_RUST_POTENTIAL_REACH_TEMPORAL_RECONSTRUCTION_v0.1_RESULT_REVIEW.md).
+- [Consolidation of empirical causal evidence on trajectories](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/SIP/TGCV_C09_CLAIM_LEVEL_CONSOLIDATION_RECORD_001.md).
+- [Consolidation of synthetic causal evidence on value](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/SIP/TGCV_C10_CLAIM_LEVEL_CONSOLIDATION_RECORD_001.md).
+- [Audit of synthetic cross-domain experiments](https://github.com/jcarmonabastida-pixel/TGCV/blob/d717c36831c7a203ec7cdc15c79bc23351f36e63/00_GOVERNANCE/SIP/TGCV_APPLICATION_FIT_WP2_TSTC_POST_EXECUTION_AUDIT_002.md).
