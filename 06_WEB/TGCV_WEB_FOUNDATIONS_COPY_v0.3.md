@@ -9,7 +9,7 @@ Revisión editorial PT2.2: PS contextualiza red de agua, límites, regulación y
 
 ---
 title: Pensamiento Sistémico
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/systems-thinking.svg)
@@ -98,7 +98,7 @@ El Pensamiento Sistémico ayuda a comprender el sistema en contexto; la Ingenier
 
 ---
 title: Ingeniería de Sistemas
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/systems-engineering.svg)
@@ -233,7 +233,7 @@ El Pensamiento Sistémico ayuda a comprender el sistema en contexto; la Ingenier
 
 ---
 title: Inteligencia Transformacional
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/transformational-intelligence.svg)
@@ -243,7 +243,7 @@ pagefind: false
 
 ¿Qué cambiaría si un sistema no solo pudiera ejecutar las transformaciones que tiene disponibles, sino también comprender cómo se relacionan sus posibilidades y cómo pueden cambiar?
 
-**Inteligencia Transformacional (TI)** es un concepto de capacidad en desarrollo que explora cómo un sistema puede representar, evaluar y utilizar información sobre las transformaciones que tiene a su alcance y sobre cómo esas posibilidades pueden evolucionar, para orientar sus elecciones y adaptar su comportamiento.
+**Inteligencia Transformacional** es un concepto de capacidad en desarrollo que explora cómo un sistema puede representar, evaluar y utilizar información sobre las transformaciones que tiene a su alcance y sobre cómo esas posibilidades pueden evolucionar, para orientar sus elecciones y adaptar su comportamiento.
 
 No se trata únicamente de hacer más cosas. Se trata de investigar cómo un sistema puede utilizar información sobre su propio espacio de posibilidades para considerar qué puede hacer, qué alternativas tiene y cómo una transformación puede modificar lo que estará a su alcance después.
 
@@ -407,7 +407,7 @@ El Pensamiento Sistémico ayuda a comprender el sistema en contexto; la Ingenier
 
 ---
 title: Construcción de Valor
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/value-construction.svg)
@@ -654,7 +654,7 @@ El Pensamiento Sistémico ayuda a comprender el sistema en contexto; la Ingenier
 
 ---
 title: Systems Thinking
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/systems-thinking.svg)
@@ -743,7 +743,7 @@ Systems Thinking helps us understand the system in context; Systems Engineering 
 
 ---
 title: Systems Engineering
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/systems-engineering.svg)
@@ -878,7 +878,7 @@ Systems Thinking helps us understand the system in context; Systems Engineering 
 
 ---
 title: Transformational Intelligence
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/transformational-intelligence.svg)
@@ -888,7 +888,7 @@ pagefind: false
 
 What would change if a system could do more than execute the transformations currently available to it? What if it could also understand how its possibilities relate to one another and how they may change?
 
-**Transformational Intelligence (TI)** is a developing capability concept that explores how a system may represent, evaluate and use information about the transformations within its reach, and how those possibilities may evolve, in order to orient its choices and adapt its behaviour.
+**Transformational Intelligence** is a developing capability concept that explores how a system may represent, evaluate and use information about the transformations within its reach, and how those possibilities may evolve, in order to orient its choices and adapt its behaviour.
 
 This is not simply about doing more things. It is about investigating how a system may use information about its own space of possibilities to consider what it can do, which alternatives are available and how one transformation may change what becomes accessible next.
 
@@ -1052,7 +1052,7 @@ Systems Thinking helps us understand the system in context; Systems Engineering 
 
 ---
 title: Value Construction
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/value-construction.svg)
@@ -1310,3 +1310,8 @@ En Fundamentos ES/EN, título y separador de Construcción de Valor usan --color
 ### PT2.2-QA-FINAL-001 · Revisión humana y cabecera responsive · 2026-12-15
 
 Dirección confirma las nueve comprobaciones humanas favorables: contenido, ilustraciones, contraste claro/oscuro, identidad/navegación/footer, idioma, teclado/foco, escritorio, tablet y móvil. Candidato web/theme-001 `da0bd825df0569191341c118d7c602ac85b03403`. Cabecera documental: dos filas independientes, marca global única, búsqueda y apariencia nativas, menú documental diferenciado, altura coordinada mediante --sl-nav-height, monograma 32px hasta 1024px, descriptor visualmente oculto hasta 352px conservando acceso semántico. Preservar estos requisitos en regresiones. Candidatos intermedios 2b88df27 y 29894dae no aceptados visualmente. QA estática previa sobre 0903c7ee: 63 archivos sin diagnósticos, 20 pruebas unitarias PASS, 23 páginas compiladas, 8 rutas sin recursos/destinos ausentes; advertencias i18n, 404 y sitemap pendientes de infraestructura. Repetir controles afectados sobre candidato definitivo y completar QA de navegador; la confirmación humana no equivale a aceptación formal ni certificación WCAG.
+
+
+## PT2.3-DOC-FINAL-001 · Reconciliación de Fundamentos · 2026-12-16
+
+Los ocho bloques Fuente se han contrastado íntegramente (ignorando únicamente espacio exterior) con el candidato e9457120b3104929e868af037a7da83af1b8ed8d. Se corrigen ocho metadatos Pagefind y dos abreviaturas redundantes TI; ninguna otra diferencia textual. QA hospedada 49850439059: 783 E2E y 123 accesibilidad PASS. Indexación habilitada para QA, sin autorización de publicación. Se conservan avisos editoriales y reservas.
