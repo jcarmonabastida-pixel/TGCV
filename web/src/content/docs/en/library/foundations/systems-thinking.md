@@ -1,6 +1,6 @@
 ---
 title: Systems Thinking
-pagefind: false
+pagefind: true
 ---
 
 ![](/icons/systems-thinking.svg)
