@@ -5,8 +5,9 @@ import Header from './Header.astro';
 const lang = Astro.locals.starlightRoute.lang.startsWith('es') ? 'es' : 'en';
 const slug = Astro.url.pathname.replace(/^\/en\//, '/').replace(/\/?$/, '/');
 const routes = { es: slug, en: '/en' + slug };
+const researchCv = /^\/library\/research\/(impact-transfer|opportunities|guide)\/$/.test(slug);
 ---
-<div class="tgcv-starlight-header">
+<div class="tgcv-starlight-header" data-research-accent={researchCv ? "cv" : undefined}>
   <div class="tgcv-global"><Header {lang} {routes} themed /></div>
   <div class="tgcv-document-tools">
     <span class="tgcv-library-label">{lang === 'es' ? 'Biblioteca' : 'Library'}</span>

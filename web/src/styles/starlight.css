@@ -426,3 +426,7 @@
 
 /* Explicit research landing destinations: keep the page heading below the fixed header. */
 #_top:target { scroll-margin-block-start: calc(var(--sl-nav-height, 4rem) + 1.5rem); }
+
+/* Research destination title follows the introduction's semantic accent. */
+:root:has(.tgcv-starlight-header[data-research-accent='cv']) #_top { color:#9C542F; }
+:root[data-theme='dark']:has(.tgcv-starlight-header[data-research-accent='cv']) #_top { color:#E6AD89; }
