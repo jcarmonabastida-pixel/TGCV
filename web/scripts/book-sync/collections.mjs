@@ -21,11 +21,14 @@ export function renderGlossary(lang, docs, catalog, originals, dispositions) {
 export function renderContents(lang, docs, catalog, originals) {
   const chapters=docs.filter(d=>d.metadata.language===lang && /^TV-CH-\d+$/.test(d.metadata.content_id)).sort((a,b)=>a.metadata.content_id.localeCompare(b.metadata.content_id,'en'));
   if(chapters.length!==6 || chapters.reduce((n,d)=>n+d.sections.length,0)!==56) throw new Error('Unexpected Part I chapter inventory');
-  const prefix=lang==='en'?'/en':'';
+  const es=lang==='es',prefix=es?'':'/en',base=prefix+'/library/book/';
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const lines=chapters.map(d=>{
     const title=editorialTitle({...d,tree:parseEditorial(originals.get(d.path)).tree});
     const route=catalog.get(d.path).route;
-    return '## ['+escapeLabel(title)+']('+route+')\n\n'+d.sections.map(s=>'- ['+escapeLabel(s.title)+']('+route+'#'+s.anchor+')').join('\n');
+    return '<details class="book-chapter-index"><summary>'+esc(title)+'</summary><p><a href="'+esc(route)+'">'+(es?'Leer capítulo completo':'Read full chapter')+' →</a></p><ul>'+d.sections.map(s=>'<li><a href="'+esc(route+'#'+s.anchor)+'">'+esc(s.title)+'</a></li>').join('')+'</ul></details>';
   });
-  return front(lang==='es'?'Índice general':'Contents')+'## '+(lang==='es'?'Parte I':'Part I')+'\n\n'+lines.map(x=>x.replace(/^## /,'### ')).join('\n\n')+'\n\n- ['+(lang==='es'?'Síntesis y reflexión':'Synthesis and reflection')+']('+prefix+'/library/book/part-01/synthesis/)\n';
+  return front(es?'Índice general':'Contents')+'## '+(es?'Parte I · Comprendiendo las transformaciones':'Part I · Understanding Transformation')+'\n\n'+
+    '['+(es?'Introducción a la Parte I':'Introduction to Part I')+']('+base+'part-01/)\n\n'+
+    '<div class="book-index">'+lines.join('')+'</div>\n\n- ['+(es?'Síntesis y reflexión':'Synthesis and reflection')+']('+base+'part-01/synthesis/)\n\n## '+(es?'Parte II · Diseñando el valor':'Part II · Designing Value')+'\n\n'+(es?'En preparación':'In preparation')+'\n\n## '+(es?'Parte III · Evolucionando el valor':'Part III · Evolving Value')+'\n\n'+(es?'En preparación':'In preparation')+'\n';
 }
