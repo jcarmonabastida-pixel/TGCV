@@ -359,3 +359,95 @@ Dirección solicita persistir los principios discutidos para tenerlos presentes 
 ### Aplicación y puertas
 
 BE-12 concretará contrato de sincronización, manifiesto, transformación reproducible y controles. Reconciliar requisitos aplicables en Master Brief, Information Architecture, Home Experience, Starlight Experience, Book Experience y arquitectura técnica antes de implementación afectada; F5 validará repositorio público, dominio, despliegue y reversibilidad. Mantener WBS, dependencias, TRACK, autorizaciones separadas y presupuesto vigente. No crear servicios ni modificar main por esta anotación.
+
+
+### Diagramas de arquitectura objetivo
+
+Los siguientes diagramas Mermaid son vistas complementarias de los principios anteriores, no acreditan infraestructura desplegada. TGCV-Web es un nombre provisional.
+
+#### D-ARQ-01 · Arquitectura global y distribución
+
+```mermaid
+flowchart TD
+  subgraph DEV["TGCV · Desarrollo"]
+    E["Rama editorial · fuente canónica ES/EN"]
+    W["Ramas web · Astro/Starlight"]
+    S["Sincronización reproducible · GitHub Actions"]
+    I["Candidato integrado · derivados versionados"]
+    Q["QA y aceptación de Dirección"]
+    E --> S
+    S --> I
+    W --> I
+    I --> Q
+  end
+  Q -->|"Transferencia selectiva autorizada"| P
+  subgraph PROD["TGCV-Web · Producción"]
+    P["Código y contenidos publicables + manifiesto"]
+    B["Compilación autónoma y verificación"]
+    P --> B
+  end
+  B -->|"Artefactos de despliegue"| H["Alojamiento web"]
+  H --> D["Dominio propio · DNS / HTTPS"]
+  D -.->|"Icono GitHub del footer"| P
+  classDef tg fill:#EEF4F3,stroke:#176B78,color:#242B31
+  classDef cv fill:#FBF5EE,stroke:#9C542F,color:#242B31
+  class E,W,S,I,Q tg
+  class P,B,H,D cv
+```
+
+La compilación de producción no consulta la rama editorial. El enlace institucional apunta al repositorio público, no al de desarrollo.
+
+#### D-ARQ-02 · Ciclo de actualización editorial y publicación
+
+```mermaid
+flowchart TD
+  A["Cambio en manuscrito canónico"] --> B{"Aprobación editorial"}
+  B -->|No| A
+  B -->|Sí| C["Fijar revisión editorial y técnica"]
+  C --> D["Generar derivados ES/EN en desarrollo"]
+  D --> E["Validar fidelidad, enlaces, recursos y regresiones"]
+  E --> F{"QA favorable y aceptación"}
+  F -->|No| G["Corregir en la fuente responsable"]
+  G --> C
+  F -->|Sí| H["Versión integrada + manifiesto"]
+  H --> I{"Autorización de publicación"}
+  I -->|No| J["Conservar candidato sin publicar"]
+  I -->|Sí| K["Transferencia selectiva a producción"]
+  K --> L["Verificar integridad, compilar y probar"]
+  L --> M{"Controles de producción favorables"}
+  M -->|No| N["Detener promoción; conservar versión pública anterior"]
+  M -->|Sí| O["Desplegar versión autorizada"]
+  O --> P["Verificar dominio y conservar versión recuperable"]
+  P -->|"Incidencia que requiere reversión"| R["Restaurar versión pública anterior autorizada"]
+  classDef tg fill:#EEF4F3,stroke:#176B78,color:#242B31
+  classDef cv fill:#FBF5EE,stroke:#9C542F,color:#242B31
+  class A,B,C,D,E,F,G,H,I,J tg
+  class K,L,M,N,O,P,R cv
+```
+
+Los cambios de presentación se corrigen en web; los conceptuales requieren nueva aprobación editorial. No hay edición manual de manuscritos en producción.
+
+#### D-ARQ-03 · Responsabilidades y portabilidad
+
+```mermaid
+flowchart LR
+  subgraph AUTH["Autoridad y desarrollo"]
+    ED["SP2 · Autoridad editorial"]
+    TEC["SP1/SP2/SP3/SP4 · Integración técnica según alcance"]
+    DIR["Dirección · Aceptación y autorización"]
+    ED --> TEC
+    TEC --> DIR
+  end
+  DIR -->|"Versión autorizada"| REP["Repositorio público autónomo"]
+  REP -->|"Artefactos"| HOST["Proveedor de alojamiento sustituible"]
+  HOST --> DOM["Dominio propio"]
+  OWN["Cuenta personal actual / posible organización TGCV"] -.->|"Titularidad y permisos"| REP
+  OWN -.->|"Titularidad y permisos"| AUTH
+  DOM -.->|"Enlace institucional GitHub"| REP
+  classDef tg fill:#EEF4F3,stroke:#176B78,color:#242B31
+  classDef cv fill:#FBF5EE,stroke:#9C542F,color:#242B31
+  class ED,TEC,DIR tg
+  class REP,HOST,DOM,OWN cv
+```
+
+La titularidad, el alojamiento y el dominio son decisiones separables. La migración futura exige revisar permisos, secretos, workflows e integraciones; no requiere duplicar la autoridad editorial. F5 concreta y verifica el despliegue. Ningún diagrama autoriza creación de servicios, migración o publicación.
