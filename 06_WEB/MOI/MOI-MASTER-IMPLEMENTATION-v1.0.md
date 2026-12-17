@@ -176,3 +176,6 @@ Centro TGCV transparente, texto bicolor TG/CV y descriptor; órbita y conexiones
 
 ## Enmienda MOI-HOME-007 · Legibilidad central
 Dirección detecta solapamiento de líneas con wordmark y descriptor pequeño en MOI-HOME-006. Centro transparente conservado; inicio radial desplazado al 53% de cada radio; descriptor 0.95–1.1rem, peso 600, separación .55rem, ancho central 30%, móvil 1rem y ancho automático. Candidato 5b0735b6b6c548bc395521892c121b664768d936. Pendiente verificar ausencia de solapamiento en todas las disposiciones y ambos idiomas. Sin cambios funcionales ni de copy.
+
+## Enmienda MOI-HOME-008 · Longitud de conexiones
+Dirección solicita prolongar líneas tras MOI-HOME-007. Inicio radial al 39% en lugar de 53%; protección central mediante fondo del entorno (sin bloque cromático), ancho ajustado al contenido y máximo 30%, móvil transparente. Conserva tamaño descriptor. Candidato 26735dddd3b91f5e309fe8f16f460e08ef0f2e13. Pendiente verificar coincidencia del fondo con sección, longitud visible y ausencia de solapamiento en navegador. Sin cambios funcionales.
