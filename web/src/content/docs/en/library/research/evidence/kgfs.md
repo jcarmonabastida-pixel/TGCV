@@ -3,7 +3,6 @@ title: "Financial accessibility and household trajectories"
 ---
 
 
-Editorial candidate v0.5 — unpublished.
 
 ## Question
 
@@ -75,4 +74,4 @@ Barboni, Giorgia; Field, Erica; Pande, Rohini. *Rural Banks Can Reduce Poverty: 
 - [Measurement and traceability](/en/library/research/evidence/measurement-traceability/)
 - [Possibilities and value](/en/library/research/evidence/possibilities-value/)
 
-[Return to evidence index](/en/library/research/evidence/)
+[Return to evidence sheets](/en/library/research/evidence/)

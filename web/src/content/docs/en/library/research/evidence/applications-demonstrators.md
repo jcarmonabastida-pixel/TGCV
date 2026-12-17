@@ -1,11 +1,11 @@
 ---
-title: "Applications and demonstrators: from admissibility to functional recovery"
+title: "Applications and demonstrators: admissibility in synthetic systems"
 pagefind: false
 ---
 
 
 ## Scientific question
-How can the distinction between possibilities, admissibility, execution and outcomes be transferred to concrete applications? A synthetic demonstrator, observed technical recovery and general industrial validation are distinct levels.
+How can the distinction between possibilities, admissibility, execution and outcomes be transferred to concrete applications? A synthetic demonstrator is not equivalent to technical or industrial validation.
 
 ![Distinction between synthetic, bounded technical and industrial evidence.](/images/research/editorial/S07/evidence-levels.en.light.svg)
 
@@ -22,12 +22,8 @@ The conventional comparison reuses the exact admissibility function: it is not a
 
 *Capacity restriction and closure of two options in the synthetic demonstrator.*
 
-## Cloud infrastructure recovery
-
-Section withheld pending documentary admission and permissions.
-
 ## Contribution and limitations
-The electricity demonstrator operationalizes accessibility changes in a synthetic construction; the cloud case distinguishes successful execution from observed functional recovery. Their evidence is not pooled or extrapolated to other domains. Unauthorized industrial designs and instrumental constructions remain in custody. Historical scientific demonstrators are distinct from the interactive web demonstrator.
+The electricity demonstrator operationalizes accessibility changes in a synthetic construction. Its results are not extrapolated to other domains and do not establish industrial validation. Historical scientific demonstrators are distinct from the interactive web demonstrator.
 
 ## Continue investigating
 See software accessibility, cross-domain contrasts and possibilities and value construction. References and traceability in the editorial dossier.
@@ -38,4 +34,4 @@ See software accessibility, cross-domain contrasts and possibilities and value c
 - [Cross-cutting comparisons](/en/library/research/evidence/comparative-evidence/)
 - [Possibilities and value](/en/library/research/evidence/possibilities-value/)
 
-[Return to evidence index](/en/library/research/evidence/)
+[Return to evidence sheets](/en/library/research/evidence/)

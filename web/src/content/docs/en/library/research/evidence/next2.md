@@ -2,7 +2,6 @@
 title: "Decision selection under future correspondences"
 ---
 
-**Isolated review candidate — not authorized for publication.**
 
 **Methodological evidence — non-confirmatory primary result.** Case closed with a secondary traceability limitation. This neither confirms nor falsifies TGCV as a whole.
 
@@ -68,4 +67,4 @@ The specification declares thirty replicates per cell, whereas the generator imp
 
 - [Transformational Intelligence experimental programme](/en/library/research/evidence/transformational-intelligence-programme/)
 
-[Return to evidence index](/en/library/research/evidence/)
+[Return to evidence sheets](/en/library/research/evidence/)

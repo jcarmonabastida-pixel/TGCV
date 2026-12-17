@@ -47,4 +47,4 @@ See the nuclear decision-selection sheet and scientific contribution map. Refere
 
 - [Transformational Intelligence](/en/library/research/evidence/next2/)
 
-[Return to evidence index](/en/library/research/evidence/)
+[Return to evidence sheets](/en/library/research/evidence/)

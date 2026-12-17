@@ -3,7 +3,6 @@ title: "Dynamics of transformation spaces in Rust"
 ---
 
 
-Editorial candidate v0.5 — unpublished.
 
 ## Question
 
@@ -81,4 +80,4 @@ TGCV research records; exact correspondence in internal dossier. Public links pe
 - [Accessibility in software systems](/en/library/research/evidence/software-accessibility/)
 - [Cross-cutting comparisons](/en/library/research/evidence/comparative-evidence/)
 
-[Return to evidence index](/en/library/research/evidence/)
+[Return to evidence sheets](/en/library/research/evidence/)
