@@ -41,3 +41,8 @@ Ajuste editorial aprobado por Dirección (2026-12-17): la inteligencia se refier
 ## DEC-WEB-STARLIGHT-003 · Enlaces editoriales de las introducciones (2026-12-17)
 
 Estándar aprobado: enlaces editoriales de las introducciones de Fundamentos, Investigación y Valor Transformacional, ES/EN, sin subrayado en reposo, con flecha derecha visible y decorativa; en hover o foco se subraya únicamente el texto y el foco de teclado dispone de contorno visible. Colores TG/CV adaptados al tema claro/oscuro. Estilo CSS compartido, sin alterar enlaces ordinarios del corpus ni botones principales. Candidato técnico `254299b32671c89729e2d8e64083a34937ce463a`. Validación visual y compilación pendientes.
+
+
+## DEC-WEB-STARLIGHT-003 · Posicionamiento de navegación (2026-12-17)
+
+Los seis enlaces editoriales de la introducción de Investigación, ES/EN, deben llevar directamente al encabezado del documento de destino, sin desplazamiento manual adicional. Se conserva la ruta y se añade el fragmento `#_top` de Starlight, con margen de desplazamiento que compensa la cabecera fija. No se modifican textos ni composición. Verificar los doce enlaces, en escritorio y móvil, ambos temas, y ausencia de regresiones en Fundamentos y libro. Candidato `ee0d2364b8178c1529d727b49e7d86d60057deff`; compilación y comprobación en navegador pendientes.
