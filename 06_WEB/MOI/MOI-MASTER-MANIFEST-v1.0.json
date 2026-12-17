@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "26735dddd3b91f5e309fe8f16f460e08ef0f2e13",
+    "commit": "868529d590e1e5b15b42b864486062bd2e8c01f2",
     "inventory": [
       {
         "path": "web/src/components/home/OpportunityAreas.astro",
@@ -192,7 +192,7 @@
       },
       {
         "path": "web/src/components/moi/renderOpportunityCards.ts",
-        "sha": "c2ab20289f189fce897f68048dbaaefc887f8523"
+        "sha": "ffb134f755ddec292f9d8df517933a5eda0e919b"
       },
       {
         "path": "web/src/components/home/MoiConstellation.astro",

@@ -340,3 +340,6 @@ Dirección detecta solapamiento de líneas con wordmark y descriptor pequeño en
 
 ## Enmienda MOI-HOME-008 · Longitud de conexiones
 Dirección solicita prolongar líneas tras MOI-HOME-007. Inicio radial al 39% en lugar de 53%; protección central mediante fondo del entorno (sin bloque cromático), ancho ajustado al contenido y máximo 30%, móvil transparente. Conserva tamaño descriptor. Candidato 26735dddd3b91f5e309fe8f16f460e08ef0f2e13. Pendiente verificar coincidencia del fondo con sección, longitud visible y ausencia de solapamiento en navegador. Sin cambios funcionales.
+
+## Enmienda MOI-HOME-009 · Despliegue progresivo
+Por solicitud de Dirección de reducir altura de múltiples tarjetas Home, se modifica MOI-HOME-004: primer nivel general «Oportunidades relacionadas», segundo nivel individual «Problema y perspectiva TGCV» / «Problem and TGCV perspective», cerrado inicialmente. Título y aportación siempre visibles dentro del primer nivel. Una tarjeta ampliada simultáneamente; selección nueva reconstruye tarjetas cerradas. Details/summary nativos. Starlight conserva modalidad completa. Candidato 868529d590e1e5b15b42b864486062bd2e8c01f2. Decisión de diseño delegada: acordeón exclusivo en vez de carrusel o columnas adicionales. Pendiente check/build y QA visual, teclado, cambio de filtros y ambos idiomas.

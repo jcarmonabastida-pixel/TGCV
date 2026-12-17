@@ -329,3 +329,6 @@ Decisión aprobada: «Aprende sus fundamentos» / «Learn their foundations» su
 
 ## Enmienda MOI-HOME-005 · Diferenciación editorial
 El desplegable Home se denomina «Oportunidades relacionadas» / «Related opportunities», sustituyendo «Explora tus oportunidades» / «Explore your opportunities». CTA «Explora el mapa de oportunidades» / «Explore the opportunity map» permanece intacto. Evita redundancia y distingue contenido de navegación. Candidato 4a16b0ed3185a8412a7ba28d5eb41e8e76d1154b. Sin cambios funcionales; revisión visual pendiente.
+
+## Enmienda MOI-HOME-009 · Despliegue progresivo
+Por solicitud de Dirección de reducir altura de múltiples tarjetas Home, se modifica MOI-HOME-004: primer nivel general «Oportunidades relacionadas», segundo nivel individual «Problema y perspectiva TGCV» / «Problem and TGCV perspective», cerrado inicialmente. Título y aportación siempre visibles dentro del primer nivel. Una tarjeta ampliada simultáneamente; selección nueva reconstruye tarjetas cerradas. Details/summary nativos. Starlight conserva modalidad completa. Candidato 868529d590e1e5b15b42b864486062bd2e8c01f2. Decisión de diseño delegada: acordeón exclusivo en vez de carrusel o columnas adicionales. Pendiente check/build y QA visual, teclado, cambio de filtros y ambos idiomas.
