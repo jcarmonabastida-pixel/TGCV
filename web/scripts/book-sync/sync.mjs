@@ -6,6 +6,7 @@ import { applyApprovedReferences, approvedResearchDisposition } from './approved
 import { buildCatalog } from './catalog.mjs';
 import { resolveReference } from './resolver.mjs';
 import { originalAsset } from './assets.mjs';
+import { stageCandidate, assertDeterministic } from './staging.mjs';
 import { generateBook } from './generate.mjs';
 import { provenanceEntries } from './provenance.mjs';
 import { validateManifestSchema } from './schema-validation.mjs';
@@ -37,6 +38,7 @@ for (const ref of references.filter(r => r.status === 'pending_review')) {
   reviewCounts[category] = (reviewCounts[category] ?? 0) + 1;
 }
 const generated = generateBook({docs,assets,catalog,blobs,references,bibliography:load('./bibliography-candidate.json')});
+assertDeterministic(generated,generateBook({docs,assets,catalog,blobs,references,bibliography:load('./bibliography-candidate.json')}));
 const outputs = generated.outputs;
 const relations = provenanceEntries(generated,docs,assets,blobs,load('./bibliography-candidate.json'),(path,blob)=>{
   const actual=execFileSync('git',['rev-parse',spec.editorial_commit+':'+path],{encoding:'utf8'}).trim();
@@ -46,5 +48,6 @@ const relations = provenanceEntries(generated,docs,assets,blobs,load('./bibliogr
 const manifest = makeManifest({editorialCommit:spec.editorial_commit,technicalCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),rulesVersion:'0.1-diagnostic',scope:'Part I in-memory derivatives; no promotion',authorizationRef:spec.authorization,entries:relations});
 validateManifestSchema(manifest);
 const result = validateCandidate(manifest.entries, outputs, references.filter(r=>!['resolved','external','narrative_preserved'].includes(r.status)).map(r=>r.source+': '+r.target));
-console.log(JSON.stringify({status:'STOP',reason:'Diagnostic only; in-memory derivatives only; schema validation, fidelity, build and promotion pending',admitted:entries.length,documents:docs.length,assets:assets.length,generatedOutputs:generated.outputs.size,manifestRelations:manifest.entries.length,outputInventory:generated.relations,reviewCounts,referenceCounts:references.reduce((a,r)=>(a[r.status]=(a[r.status]??0)+1,a),{}),validation:result},null,2));
+const staging = result.status==='PASS' && process.argv.includes('--stage') ? stageCandidate(outputs,manifest) : null;
+console.log(JSON.stringify({staging,determinism:'PASS',status:'STOP',reason:'Diagnostic only; diagnostic or isolated staging only; fidelity, build and promotion pending',admitted:entries.length,documents:docs.length,assets:assets.length,generatedOutputs:generated.outputs.size,manifestRelations:manifest.entries.length,outputInventory:generated.relations,reviewCounts,referenceCounts:references.reduce((a,r)=>(a[r.status]=(a[r.status]??0)+1,a),{}),validation:result},null,2));
 process.exitCode = 1;
