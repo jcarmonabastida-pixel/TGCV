@@ -58,8 +58,8 @@
           "status": "documentary-reference"
         },
         {
-          "es": "Exploración sintética de movilidad eléctrica y red energética",
-          "en": "Synthetic exploration of electric mobility and energy grids",
+          "es": "Análisis de condiciones y restricciones de transformación",
+          "en": "Analysis of transformation conditions and constraints",
           "scope": "bounded-research",
           "status": "documentary-reference"
         }
@@ -88,8 +88,8 @@
           "status": "documentary-reference"
         },
         {
-          "es": "Reconstrucción acotada de trayectorias de transformación",
-          "en": "Bounded reconstruction of transformation trajectories",
+          "es": "Análisis de trayectorias de transformación",
+          "en": "Analysis of transformation trajectories",
           "scope": "bounded-research",
           "status": "documentary-reference"
         }
@@ -111,8 +111,8 @@
           "status": "documentary-reference"
         },
         {
-          "es": "Exploración sintética de movilidad eléctrica y red energética",
-          "en": "Synthetic exploration of electric mobility and energy grids",
+          "es": "Exploración de alternativas de intervención",
+          "en": "Exploration of intervention alternatives",
           "scope": "bounded-research",
           "status": "documentary-reference"
         }
@@ -175,8 +175,8 @@
           "status": "documentary-reference"
         },
         {
-          "es": "Reconstrucción acotada de trayectorias de transformación",
-          "en": "Bounded reconstruction of transformation trajectories",
+          "es": "Análisis de trayectorias de transformación",
+          "en": "Analysis of transformation trajectories",
           "scope": "bounded-research",
           "status": "documentary-reference"
         }
@@ -246,8 +246,8 @@
           "status": "documentary-reference"
         },
         {
-          "es": "Reconstrucción acotada de trayectorias de transformación",
-          "en": "Bounded reconstruction of transformation trajectories",
+          "es": "Análisis de trayectorias de transformación",
+          "en": "Analysis of transformation trajectories",
           "scope": "bounded-research",
           "status": "documentary-reference"
         }
@@ -269,8 +269,8 @@
           "status": "documentary-reference"
         },
         {
-          "es": "Exploración sintética de movilidad eléctrica y red energética",
-          "en": "Synthetic exploration of electric mobility and energy grids",
+          "es": "Análisis de cambios en las posibilidades de actuación",
+          "en": "Analysis of changes in available courses of action",
           "scope": "bounded-research",
           "status": "documentary-reference"
         }
@@ -339,8 +339,8 @@
           "status": "documentary-reference"
         },
         {
-          "es": "Recorrido ficticio de aplicación de VALUE",
-          "en": "Fictional VALUE application walkthrough",
+          "es": "Aplicación ilustrativa de la metodología VALUE",
+          "en": "Illustrative application of the VALUE methodology",
           "scope": "fictional-walkthrough",
           "status": "documentary-reference"
         }
