@@ -153,3 +153,8 @@ Dirección aprueba distinguir Full Chain (antecedente técnico interno, capacida
 
 ## 28. PROTO-06-COR-003 · Abstracción editorial de antecedentes
 Dirección considera que detalles específicos como movilidad eléctrica y red energética confunden. Regla: describir capacidad pertinente a la oportunidad, no escenario experimental; conservar alcance y estado separados, sin generalizar evidencia ni atribuir validación industrial. Candidato d47d02b4df89c6c917e1942ccffa7fb1b8bc586f: siete descripciones bilingües revisadas (EV-grid en OP03/05/12, SWIM en OP04/08/11, CLINIC en OP15); catálogo interno intacto, copia pública actualizada. Pendientes revisión editorial y build/browser. 
+
+## 29. MOI-HOME-001
+
+## Enmienda MOI-HOME-001 · Descubrimiento compacto de oportunidades
+Dirección decide enriquecer Home sin sobrecargarla: bajo la constelación, tras seleccionar necesidad, desplegable inicialmente cerrado con títulos únicos de oportunidades relacionadas, consultados del mismo catálogo/motor. Sin fichas, filtros de ámbito ni caracterización en Home; CTA existente conserva necesidad hacia MOI Starlight. Al cambiar necesidad se actualiza lista y conserva apertura; al limpiar se oculta y cierra. ES/EN, details/summary nativos. Candidato cc1899d038aab4577b35ba762fa130d9d4b6511c. Mantener orden Home y detalle en Starlight. Regla editorial confirmada: capacidades TGCV, no antecedentes experimentales. Pendientes build, navegador y revisión humana.
