@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import catalog from '../../src/lib/moi/moi-public-catalog.json';
+import catalog from '../../src/lib/moi/moi-public-catalog.json' with { type: 'json' };
 import {query} from '../../src/lib/moi/moi-query.mjs';
 
 for (const lang of ['es','en'] as const) {

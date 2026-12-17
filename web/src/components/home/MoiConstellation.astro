@@ -101,6 +101,7 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
 .moi-centre strong{font-size:1.5rem}.moi-centre small{font-size:.75rem}
 .moi-node{left:var(--x);top:var(--y);width:25%;min-height:3.5rem;padding:.5rem;border:2px solid #176B78;background:#176B78;color:white;font:inherit;font-weight:600;cursor:pointer}
 .moi-node[aria-pressed=true]{background:#9C542F;border-color:#9C542F;box-shadow:0 0 0 3px currentColor}
+.moi-constellation [data-clear]{appearance:none;background:#176B78;color:#fff;border:1px solid #176B78;border-radius:.5rem;padding:.45rem .8rem;min-height:44px;font:inherit;cursor:pointer}
 .moi-constellation :is(button,a):focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .moi-response{min-height:2rem}.moi-constellation a{color:var(--color-cv,#9C542F);font-weight:600;text-decoration:none}.moi-constellation a:hover{text-decoration:underline}
 @media(max-width:600px){.moi-orbit{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.moi-orbit svg{display:none}.moi-centre,.moi-node{position:static;transform:none;width:auto}.moi-centre{grid-column:1/-1}.moi-node{min-height:4rem}}

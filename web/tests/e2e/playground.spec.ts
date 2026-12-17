@@ -10,6 +10,7 @@ for (const path of ['/', '/en/'])
       await expect(pg.locator('.pair b').last()).toHaveText(
         es ? 'Pendiente de intervención' : 'Awaiting intervention',
       );
+      await expect(pg.locator('[data-pg-process]')).not.toHaveAttribute('open', '');
       await expect(pg.locator('.process li')).toHaveCount(6);
       await expect(pg.locator('.process button')).toHaveCount(0);
     };
@@ -21,7 +22,7 @@ for (const path of ['/', '/en/'])
       await expect(pg.locator('.axis')).toHaveCount(0);
     }
     await control('m1').click();
-    await pg.locator('summary').click();
+    await pg.locator('[data-pg-method] > summary').click();
     for (const [j, row] of catalog.rows.entries()) {
       await control(j < 9 ? 'profile' : 'contrast').selectOption(String(j % 9));
       await expect(pg).not.toContainText(/P1-L|C10-S|Z_T|K7|V_CONT|PT4\.1/);
@@ -78,8 +79,8 @@ for (const [path, label] of [
     await pg.locator('#pg-m1').click();
     const profile = pg.locator('#pg-profile');
     await expect(profile.locator('option:checked')).toHaveText(label);
-    await pg.locator('summary').click();
-    await expect(pg.locator('details')).toContainText(label);
+    await pg.locator('[data-pg-method] > summary').click();
+    await expect(pg.locator('[data-pg-method]')).toContainText(label);
     await profile.evaluate((el) => {
       const s = el as HTMLSelectElement;
       s.selectedIndex = -1;

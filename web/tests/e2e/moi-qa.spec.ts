@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import catalog from '../../src/lib/moi/moi-public-catalog.json';
+import catalog from '../../src/lib/moi/moi-public-catalog.json' with { type: 'json' };
 import { query } from '../../src/lib/moi/moi-query.mjs';
 
 for (const lang of ['es', 'en'] as const) {
@@ -49,6 +49,9 @@ for (const lang of ['es', 'en'] as const) {
         await expect(map.locator('[data-summary]')).toHaveText(
           (lang === 'en' ? 'Proposed opportunities: ' : 'Oportunidades propuestas: ') + expected.length,
         );
+        const familyCounts = catalog.families.map((family) => expected.filter((o) => o.opportunity.family === family.id).length);
+        await expect(map.locator('[data-family-count]')).toHaveText(familyCounts.map((count) => count === 0 ? '–' : String(count)));
+        await expect(map.locator('[data-family-count-accessible]')).toHaveText(familyCounts.map(String));
         await expect(map.locator('[data-need][aria-pressed=true]')).toHaveCount(1);
         await expect(map.locator('[data-area][aria-pressed=true]')).toHaveCount(1);
       }
