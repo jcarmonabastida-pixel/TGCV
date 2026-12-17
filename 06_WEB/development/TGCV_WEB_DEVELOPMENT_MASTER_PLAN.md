@@ -451,3 +451,103 @@ flowchart LR
 ```
 
 La titularidad, el alojamiento y el dominio son decisiones separables. La migración futura exige revisar permisos, secretos, workflows e integraciones; no requiere duplicar la autoridad editorial. F5 concreta y verifica el despliegue. Ningún diagrama autoriza creación de servicios, migración o publicación.
+
+
+## BE-12 · Modelo detallado de sincronización editorial y mantenimiento · 2026-12-17
+
+Dirección solicita incorporar al Plan Maestro el modelo y arquitectura de sincronización presentados en BE-12. Referencia de diseño para PT2.4 y SP2-IE.1–IE.5, pendiente de aceptación integral de BE-12 y de implementación/QA. Complementa D-ARQ-01–03 sin sustituir sus principios.
+
+### Modelo operativo
+
+Alternativa B: persistir derivados versionados en ramas de integración web, generados de forma determinista desde revisiones editoriales exactas y autorizadas. Una única autoridad editorial, sincronización unidireccional, sin escritura en origen ni edición manual de derivados. No recuperar manuscritos durante la compilación de producción. Separar componentes de presentación y contenidos generados. No utilizar IA para reescribir, traducir, completar o corregir automáticamente el manuscrito; elevar discrepancias a la autoridad responsable.
+
+Base inicial PT2.4-SOURCE-001: rama strategy/transformational-value-learning, commit 5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f; Parte I completa ES/EN, seis capítulos, 56 apartados por idioma, síntesis, 89 parejas de ilustraciones, 43 parejas de términos, 38 registros bibliográficos centrales sujetos a reconciliación BE-10, 572 referencias Markdown inventariadas (incluidas 178 imágenes). No utilizar PoC como fuente editorial. Revalidar admisión, permisos y revisiones exactas al iniciar implementación; no admitir borradores ni partes II/III por inferencia.
+
+### D-ARQ-04 · Arquitectura del motor de sincronización
+
+```mermaid
+flowchart TD
+  subgraph L1["1 · Fuente editorial canónica"]
+    M["Manuscritos ES/EN y síntesis"]
+    R["Registro editorial y actas de aprobación"]
+    A["Ilustraciones, glosario y bibliografía"]
+  end
+  M --> S
+  R --> S
+  A --> S
+  subgraph L2["2 · Motor de sincronización en desarrollo"]
+    S["Admisión y recuperación de revisión Git exacta"]
+    S --> T["Inventario e identidad bilingüe"]
+    T --> U["Transformación determinista Markdown/MDX"]
+    U --> V["Resolver rutas, anclajes y referencias"]
+    V --> W["Adaptar activos y generar índices"]
+    W --> X["Manifiesto y grafo de dependencias"]
+  end
+  subgraph L3["3 · Integración Astro/Starlight"]
+    G["Derivados versionados ES/EN"]
+    C["Componentes Book Experience BE-01–11"]
+    I["Candidato web integrado"]
+    G --> I
+    C --> I
+  end
+  X --> G
+  X --> Q
+  I --> Q
+  subgraph L4["4 · Validación y aceptación"]
+    Q["Fidelidad, integridad, build, accesibilidad y regresiones"]
+    Q --> D{"QA y aceptación favorables"}
+    D -->|No| STOP["STOP · Corregir en origen responsable"]
+    D -->|Sí| P["Versión integrada aceptada"]
+  end
+  P --> F["F5 · Autorización separada y transferencia a producción"]
+  classDef tg fill:#EEF4F3,stroke:#176B78,color:#242B31
+  classDef cv fill:#FBF5EE,stroke:#9C542F,color:#242B31
+  class M,R,A,S,T,U,V,W,X tg
+  class G,C,I,Q,D,STOP,P,F cv
+```
+
+### Contrato de transformación y estructura
+
+Preservar texto, numeración, énfasis, fórmulas, datos tabulares, ejercicios, soluciones, pies, significado gráfico y reservas científicas. Adaptar frontmatter, jerarquía técnica, enlaces y anclajes, componentes didácticos, KaTeX, derivados SVG temáticos, índices y navegación conforme BE-01–11. Agregar glosario aprobado y bibliografía reconciliada sin inventar entradas ni enlaces; conexiones a exploradores únicamente tras aceptación y disponibilidad. Registrar cada transformación y discrepancia.
+
+Estructura orientativa a contrastar con candidato Astro: web/src/content/docs/library/book/ y equivalente EN según configuración i18n efectiva; portada, índice, part-01/index, ch-01–06, synthesis, glossary, references; web/src/components/book/ para componentes; web/public/assets/book/ para activos publicables; web/scripts/book-sync/ para motor; web/manifests/book/ para procedencia y correspondencias. No fijar estructura física incompatible con Starlight; preservar rutas públicas BE-02 y anclajes estables. Derivar partes, capítulos, apartados y activos del registro, sin codificar límite de seis capítulos.
+
+### Manifiesto y actualización
+
+Manifiesto de sincronización: repositorio/rama/commit editorial exacto; commit técnico y versión de reglas; ámbito y autorización; ID editorial/language_pair_id; rutas y anclajes; huellas de originales y derivados; transformaciones; dependencias; permisos/licencias; QA y referencia de aceptación. Separar metadatos variables de ejecución de derivados deterministas. El manifiesto de publicación referencia el de sincronización y no expone datos internos no autorizados.
+
+Sincronización completa siempre disponible; incremental basada en dependencias reales, incluyendo referencias entrantes, índices, glosario, bibliografía, activos, navegación y búsqueda. Detectar altas, modificaciones, renombrados y bajas autorizadas; no dejar derivados obsoletos. Mismas entradas y reglas producen mismos derivados; segunda ejecución sin cambios espurios; incremental equivalente a regeneración completa. No presuponer que cambios de glosario, figuras o bibliografía carecen de efectos sobre capítulos.
+
+### D-ARQ-05 · Ciclo operativo y mantenimiento
+
+```mermaid
+flowchart TD
+  A["Revisión editorial autorizada"] --> B["Book Sync · Rama aislada"]
+  B --> C["Inventario y comparación con manifiesto anterior"]
+  C --> D{"Modo de generación"}
+  D -->|Completa| E["Regenerar corpus admitido"]
+  D -->|Incremental| F["Calcular cierre de dependencias afectadas"]
+  E --> G["Derivados y manifiesto"]
+  F --> G
+  G --> H["Book Validation · Fidelidad y QA integrado"]
+  H --> I{"Controles favorables"}
+  I -->|No| J["STOP · Informe de diferencias"]
+  I -->|Sí| K["Aceptación de Dirección"]
+  K --> L["Versión integrada"]
+  L --> M{"Autorización de publicación"}
+  M -->|No| N["Custodia sin publicar"]
+  M -->|Sí| O["Web Release · F5"]
+  O --> P["Producción autónoma y dominio"]
+  classDef tg fill:#EEF4F3,stroke:#176B78,color:#242B31
+  classDef cv fill:#FBF5EE,stroke:#9C542F,color:#242B31
+  class A,B,C,D,E,F,G,H,I,J,K,L,M,N tg
+  class O,P cv
+```
+
+Book Sync, Book Validation y Web Release son responsabilidades lógicas; nombres y separación física de workflows orientativos, reutilizar infraestructura existente cuando sea compatible. GitHub Actions preferente, ejecución local auxiliar. Ningún cambio editorial desencadena publicación automática. F5 controla transferencia selectiva, compilación autónoma, pruebas de producción y restauración.
+
+### Puertas de aceptación y trazabilidad BE-12
+
+Exigir preservación íntegra del corpus autorizado, correspondencia ES/EN completa, inventario trazable de ilustraciones, cero enlaces internos rotos, numeración conservada, reproducibilidad, idempotencia, equivalencia incremental/completa, compilación autónoma, no regresión, accesibilidad según QA vigente, restauración verificable, ausencia de escrituras editoriales y exclusión de contenidos no autorizados. Validar también búsqueda real, temas y navegadores conforme Book Experience/Starlight.
+
+BE-12.1–20: fuente única; alternativa B; unidireccionalidad; revisiones exactas; determinismo sin reescritura IA; separación contenido/componentes; fidelidad íntegra; manifiesto; dependencias; modos completo/incremental; reproducibilidad/idempotencia; extensibilidad; Actions preferente; QA y revisión editorial; aceptación separada de publicación; producción autónoma; restauración; reutilización SP2-IE.1–IE.5; conservación arquitectura objetivo; prohibición de edición manual de derivados. Contrato técnico, esquema de manifiesto, diagramas y matriz de validación se consolidarán en Book Experience al aprobar BE-12. No nuevos WP, cambios TRACK, implementación, publicación, modificación de main ni gasto adicional por esta anotación.
