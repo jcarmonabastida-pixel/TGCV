@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BE-12 Book Sync Manifest v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "editorial_commit",
+    "technical_commit",
+    "rules_version",
+    "scope",
+    "authorization_ref",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "editorial_commit": {
+      "$ref": "#/$defs/git"
+    },
+    "technical_commit": {
+      "$ref": "#/$defs/git"
+    },
+    "rules_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorization_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "content_id",
+          "language",
+          "source_path",
+          "source_sha256",
+          "output_path",
+          "output_sha256",
+          "dependencies",
+          "transformations",
+          "permission_ref"
+        ],
+        "properties": {
+          "content_id": {
+            "type": "string"
+          },
+          "language_pair_id": {
+            "type": "string"
+          },
+          "language": {
+            "enum": [
+              "es",
+              "en",
+              "shared"
+            ]
+          },
+          "source_path": {
+            "type": "string"
+          },
+          "source_sha256": {
+            "$ref": "#/$defs/hash"
+          },
+          "output_path": {
+            "type": "string"
+          },
+          "output_sha256": {
+            "$ref": "#/$defs/hash"
+          },
+          "route": {
+            "type": "string"
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "transformations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "permission_ref": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "qa_ref": {
+      "type": "string"
+    },
+    "acceptance_ref": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "git": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

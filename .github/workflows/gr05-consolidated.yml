@@ -20,7 +20,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Verify frozen candidate
-        run: git diff --exit-code 75beb9febc37a1f1202d00a397572a00e15bdf80 HEAD -- '06_WEB/development/work-packages/PT3/PT3.5-EDITORIAL-REVIEW-001/GRAPHIC-CANDIDATE-v0.2'
+        run: git diff --exit-code 19882e96ba1bcdc2da3ca95857ccadf8f4a1d62f HEAD -- '06_WEB/development/work-packages/PT3/PT3.5-EDITORIAL-REVIEW-001/GRAPHIC-CANDIDATE-v0.3'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

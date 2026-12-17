@@ -1,6 +1,6 @@
-import csv, hashlib, json, os, pathlib, subprocess, xml.etree.ElementTree as ET
+import re, csv, hashlib, json, os, pathlib, subprocess, xml.etree.ElementTree as ET
 from playwright.sync_api import sync_playwright
-root=pathlib.Path('06_WEB/development/work-packages/PT3/PT3.5-EDITORIAL-REVIEW-001/GRAPHIC-CANDIDATE-v0.2')
+root=pathlib.Path('06_WEB/development/work-packages/PT3/PT3.5-EDITORIAL-REVIEW-001/GRAPHIC-CANDIDATE-v0.3')
 engine=os.environ['ENGINE']
 out=pathlib.Path('gr05-output'); out.mkdir(exist_ok=True)
 rows=list(csv.DictReader((root/'MANIFEST.csv').open()))
@@ -16,7 +16,10 @@ with sync_playwright() as p:
  for r in rows:
   path=pathlib.Path(r['destino']); data=path.read_bytes()
   assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==r['git_blob']
-  ET.fromstring(data)
+  node=ET.fromstring(data)
+  labels=' '.join(''.join(e.itertext()) for e in node.iter() if e.tag.split('}')[-1] in ('text','title','desc'))
+  hits=re.findall(r'\b(?:NEXT\d*|U2-NULL|PASS|FAIL|STOP|B\d{3,4}|MC0\d|HS-AC01|V00\d|PT3|LOT0\d|R00\d)\b',labels)
+  if hits: print('EDITORIAL_CODE',r['destino'],hits)
   svg=data.decode()
   for width in [320,390,768,1024,1440]:
    page.set_viewport_size({'width':width,'height':1000})
