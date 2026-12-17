@@ -1,0 +1,2 @@
+# PT3.6-COR-004 — validado
+Candidato 363ff0955c817628d66ab756dc0a85412ea18673. Dirección confirma visualmente el ajuste el 2026-12-17. Runs 49970249758 y 49970249705: success verificado remotamente. Denominación y jerarquía aceptadas; no equivale a aceptación de todas las comprobaciones humanas PT3.6. Pendiente PT3.7, reservas de admisión y aceptación formal. Sin publicación ni modificación de main.
