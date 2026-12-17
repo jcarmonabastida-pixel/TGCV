@@ -1,7 +1,7 @@
 import catalog from '../../lib/moi/moi-catalog.json';
 import publicAssets from '../../lib/moi/moi-public-assets.json';
 import {query} from '../../lib/moi/moi-query.mjs';
-export function renderOpportunityCards(list:Element,lang:'es'|'en',selection:{need?:string;area?:string}){
+export function renderOpportunityCards(list:Element,lang:'es'|'en',selection:{need?:string;area?:string},mode:'compact'|'full'='full'){
  const results=query(catalog,{...selection,locale:lang});
     const en=lang==='en';
     const make=(tag:string,value?:string,cls?:string)=>{const e=document.createElement(tag);if(value)e.textContent=value;if(cls)e.className=cls;return e};
@@ -11,6 +11,13 @@ export function renderOpportunityCards(list:Element,lang:'es'|'en',selection:{ne
     list.replaceChildren(...results.map(o=>{
      const card=make('article',undefined,'moi-result');
      card.append(make('h4',o.title),make('p',o.opportunity.contribution[lang]));
+     if(mode==='compact'){
+      for(const [label,value] of [[en?'Problem':'Problema',o.opportunity.problem[lang]],[en?'TGCV perspective':'Perspectiva TGCV',o.opportunity.perspective[lang]]]){
+       const block=make('section',undefined,'moi-detail');
+       block.append(make('h5',label),make('p',value));card.append(block);
+      }
+      return card;
+     }
      const details=document.createElement('details');details.open=Boolean(selection.need&&selection.area);
      details.append(make('summary',(en?'Contexts':'Contextos')+' ('+o.contexts.length+')'));
      for(const c of o.contexts){

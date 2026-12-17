@@ -71,7 +71,7 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
    clear!.hidden=!need&&!areaId;
    preview!.hidden=!complete;
    if(!complete)preview!.open=false;
-   if(complete)renderOpportunityCards(cards!,en?'en':'es',{need,area:areaId});
+   if(complete)renderOpportunityCards(cards!,en?'en':'es',{need,area:areaId},'compact');
    else cards!.replaceChildren();
   }
   buttons.forEach(b=>{
