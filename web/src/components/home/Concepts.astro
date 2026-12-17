@@ -28,7 +28,7 @@ const t = homeContent[lang].concepts;
 
   <p class="concepts__action">
     <a {...destination('learn', lang, homeContent[lang].pending)}>
-      {t.action}
+      <span class="concepts__action-label">{t.action}</span>
       <EditorialArrow />
     </a>
   </p>
@@ -37,4 +37,7 @@ const t = homeContent[lang].concepts;
 <style>
   .concepts__title > .concept-title-link:any-link { color: var(--accent) !important; text-decoration: none !important; font-weight: 600; }
   .concepts__title > .concept-title-link:is(:hover, :focus-visible) { text-decoration: underline !important; text-underline-offset: .2em; }
+  .concepts__action a:any-link { color:var(--color-tg); text-decoration:none !important; font-weight:600; }
+  .concepts__action a:is(:hover,:focus-visible) .concepts__action-label { text-decoration:underline; text-underline-offset:.18em; }
+  .concepts__action a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
 </style>

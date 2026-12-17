@@ -24,7 +24,7 @@ export const homeContent = {
       intro:
         'Comprender el potencial de los sistemas, ampliar sus posibilidades de transformación y orientarlas hacia la construcción de valor requiere integrar diferentes perspectivas y capacidades.',
       heading: 'Cuatro conceptos que se complementan',
-      action: 'Conoce los fundamentos en Aprende.',
+      action: 'Aprende sus fundamentos',
       items: [
         {
           title: 'Pensamiento sistémico',
@@ -58,7 +58,7 @@ export const homeContent = {
     },
     areas: {
       heading: 'De la exploración a la práctica',
-      cta: 'Descubre el mapa de oportunidades',
+      cta: 'Explora el mapa de oportunidades',
       lead: 'Las nuevas posibilidades de transformación pueden abrir oportunidades para construir valor en diferentes ámbitos de actividad.',
       note: 'Estos ámbitos son orientativos y no excluyentes. Las oportunidades de transformación pueden conectar varios de ellos.',
       items: [
@@ -156,7 +156,7 @@ export const homeContent = {
       intro:
         'Understanding the potential of systems, expanding their transformation possibilities and directing them towards value construction requires integrating different perspectives and capabilities.',
       heading: 'Four complementary concepts',
-      action: 'Explore the foundations in Learn.',
+      action: 'Learn their foundations',
       items: [
         {
           title: 'Systems Thinking',
