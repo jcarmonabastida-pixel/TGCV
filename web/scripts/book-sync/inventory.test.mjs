@@ -14,3 +14,10 @@ test('unmapped and unsafe references do not resolve', () => {
   assert.equal(resolveReference(path, 'missing.md', new Map()).status, 'pending_review');
   assert.equal(resolveReference(path, 'javascript:alert(1)', new Map()).status, 'unauthorized');
 });
+
+import { editorialTitle, parseEditorial } from './parser.mjs';
+test('approved synthesis uses its unique original H1', () => {
+  const doc = parseEditorial('---\ncontent_id: TV-P1-SYN\ncontent_type: synthesis\nlanguage: en\n---\n# Original title\n');
+  assert.equal(editorialTitle(doc), 'Original title');
+  assert.throws(() => editorialTitle({...doc, metadata:{...doc.metadata,content_id:'TV-CH-01'}}), /Missing approved title/);
+});
