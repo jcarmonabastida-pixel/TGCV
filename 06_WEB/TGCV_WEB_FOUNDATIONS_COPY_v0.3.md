@@ -1326,3 +1326,7 @@ Dirección confirma el centrado visual en Concepto y Core ES (2467c6cdf083594672
 Portada adicional, sin alterar los ocho documentos: «Cuatro conceptos para comprender los sistemas, sus posibilidades de transformación y la construcción de valor.» / «Four concepts for understanding systems, their transformation possibilities and value construction.» CTA «Descubre los fundamentos» / «Explore the foundations»; cuatro títulos originales enlazados, continuación Investigación.
 
 Decisión de Dirección: [DEC-WEB-STARLIGHT-003](DEC-WEB-STARLIGHT-003.md). Candidato técnico `web/pt2-4-f2-f3-integrated` SHA `1cd4f6991a4ffb4a08beac62b10b116ff4b9e592`. Enmienda limitada a estas materias; preservar el historial y demás requisitos. Implementación candidata, textos nuevos y composición sujetos a revisión; QA y aceptación pendientes. Sin autorización de publicación.
+
+## DEC-WEB-STARLIGHT-003 · 2026-12-17
+
+Portada adicional sin alterar los ocho documentos: «Cuatro conceptos para comprender los sistemas, sus posibilidades de transformación y la construcción de valor.» / «Four concepts for understanding systems, their transformation possibilities and value construction.» CTA «Descubre los fundamentos» / «Explore the foundations»; cuatro títulos originales enlazados, continuación Investigación. Decisión [DEC-WEB-STARLIGHT-003](DEC-WEB-STARLIGHT-003.md). Candidato `1cd4f6991a4ffb4a08beac62b10b116ff4b9e592`. Textos nuevos y composición sujetos a revisión; QA y aceptación pendientes. Sin publicación.
