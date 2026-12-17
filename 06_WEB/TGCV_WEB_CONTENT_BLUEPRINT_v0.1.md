@@ -1477,7 +1477,7 @@ Candidato temático `web/theme-001` en `0903c7ee020c4d89bb9d79cbf65ed7d9465a7747
 Enmienda vigente que prevalece sobre instrucciones anteriores incompatibles, preservando su historial. Candidato acumulado `2d6bf4a6c277f9b55e26fdc24b5f3acc0029bb6c` (`web/starlight-003-visual-corrective`). Requisitos aprobados; QA visual y aceptación integrada pendientes. No autoriza publicación.
 
 Home conserva su sección conceptual y orden. Títulos de los cuatro conceptos enlazan directamente a Starlight; tres TG y cuarto CV, peso 600 en candidato, sin subrayado en reposo y subrayado hover/foco. Aprende se diferencia por capacidades del lector; Starlight desarrolla el conocimiento. No duplicar la función editorial de Home en Aprende.
-Aprende/Learn: sección «Desarrolla tus capacidades» / «Develop your capabilities». Introducción ES: «Aprende a comprender los sistemas, diseñar sus transformaciones, explorar nuevas posibilidades y construir valor.» EN: «Learn to understand systems, design their transformations, explore new possibilities and build value.»
+Aprende/Learn: sección «Fundamentos» / «Foundations». Introducción ES: «Aprende a comprender los sistemas, diseñar sus transformaciones, explorar nuevas posibilidades y construir valor.» EN: «Learn to understand systems, design their transformations, explore new possibilities and build value.»
 
 | Título ES / EN | Descripción ES | Descripción EN | Concepto |
 |---|---|---|---|

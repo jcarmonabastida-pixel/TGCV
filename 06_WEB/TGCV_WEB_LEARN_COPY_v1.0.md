@@ -100,7 +100,7 @@ Decisión de Dirección: [DEC-WEB-STARLIGHT-003](DEC-WEB-STARLIGHT-003.md). Cand
 
 Enmienda vigente que prevalece sobre instrucciones anteriores incompatibles, preservando su historial. Candidato acumulado `2d6bf4a6c277f9b55e26fdc24b5f3acc0029bb6c` (`web/starlight-003-visual-corrective`). Requisitos aprobados; QA visual y aceptación integrada pendientes. No autoriza publicación.
 
-Aprende/Learn: sección «Desarrolla tus capacidades» / «Develop your capabilities». Introducción ES: «Aprende a comprender los sistemas, diseñar sus transformaciones, explorar nuevas posibilidades y construir valor.» EN: «Learn to understand systems, design their transformations, explore new possibilities and build value.»
+Aprende/Learn: sección «Fundamentos» / «Foundations». Introducción ES: «Aprende a comprender los sistemas, diseñar sus transformaciones, explorar nuevas posibilidades y construir valor.» EN: «Learn to understand systems, design their transformations, explore new possibilities and build value.»
 
 | Título ES / EN | Descripción ES | Descripción EN | Concepto |
 |---|---|---|---|
