@@ -153,5 +153,18 @@
     ],
     "status": "PROTO-02 candidate; Vitest and Astro pending"
   },
-  "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991"
+  "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
+  "schemaCustody": {
+    "sourceTechnicalCommit": "4e4387c9125e8278ce7a1cb6dad29f036c676f9b",
+    "assets": [
+      {
+        "path": "06_WEB/MOI/diagrams/MOI-CATALOG-SCHEMA-v0.2.svg",
+        "sha": "032b2bd21033e7a461dfd66fe960f8c9e1f5af62"
+      },
+      {
+        "path": "06_WEB/MOI/MOI-CATALOG-SCHEMA-v0.2.json",
+        "sha": "c733172781d9bbd6bc4b3e84e59f8b1582a8be6e"
+      }
+    ]
+  }
 }
