@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "79bde7857b21d81bb229ada50076200f7e596438",
+  "checks": {
+    "schemaSubset": true,
+    "unique": true,
+    "refs": true,
+    "characterizations": true
+  },
+  "errors": [],
+  "limitations": [
+    "Executed schema keyword subset in JS tool, not full standards validator",
+    "Vitest and Astro not executed",
+    "FC33 classification requires correction before display"
+  ]
+}
