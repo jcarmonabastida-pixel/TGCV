@@ -3,7 +3,6 @@ title: "Dinámica de los espacios de transformación en Rust"
 ---
 
 
-Candidato editorial v0.5 — no publicado.
 
 ## Pregunta
 
@@ -81,4 +80,4 @@ Registros de investigación TGCV; correspondencia exacta en expediente interno. 
 - [Accesibilidad en sistemas software](/library/research/evidence/software-accessibility/)
 - [Contrastes transversales](/library/research/evidence/comparative-evidence/)
 
-[Volver al índice de evidencias](/library/research/evidence/)
+[Volver a las fichas de evidencias](/library/research/evidence/)

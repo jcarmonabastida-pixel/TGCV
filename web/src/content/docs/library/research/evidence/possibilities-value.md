@@ -40,4 +40,4 @@ Consultar continuidad de admisión, accesibilidad financiera y la síntesis de c
 - [Medición y trazabilidad](/library/research/evidence/measurement-traceability/)
 - [Aplicaciones y demostradores](/library/research/evidence/applications-demonstrators/)
 
-[Volver al índice de evidencias](/library/research/evidence/)
+[Volver a las fichas de evidencias](/library/research/evidence/)

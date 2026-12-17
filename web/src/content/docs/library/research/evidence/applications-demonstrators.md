@@ -1,11 +1,11 @@
 ---
-title: "Aplicaciones y demostradores: de la admisibilidad a la recuperación funcional"
+title: "Aplicaciones y demostradores: admisibilidad en sistemas sintéticos"
 pagefind: false
 ---
 
 
 ## Pregunta científica
-¿Cómo trasladar la distinción entre posibilidades, admisibilidad, ejecución y resultados a aplicaciones concretas? Un demostrador sintético, una recuperación técnica observada y una validación industrial general son niveles distintos.
+¿Cómo trasladar la distinción entre posibilidades, admisibilidad, ejecución y resultados a aplicaciones concretas? Un demostrador sintético no equivale a una validación técnica o industrial.
 
 ![Distinción entre evidencia sintética, técnica acotada e industrial.](/images/research/editorial/S07/evidence-levels.es.light.svg)
 
@@ -22,12 +22,8 @@ La comparación convencional reutiliza exactamente la función de admisibilidad:
 
 *Restricción de capacidad y cierre de dos opciones en el demostrador sintético.*
 
-## Recuperación funcional de infraestructura cloud — candidato condicionado
-
-Apartado reservado hasta completar la admisión documental y los permisos.
-
 ## Contribución y límites
-El demostrador eléctrico operacionaliza cambios de accesibilidad en una construcción sintética; el caso cloud distingue ejecución satisfactoria de recuperación funcional observada. No se combinan sus evidencias ni se extrapolan a otros dominios. Los diseños industriales sin autorización y las construcciones instrumentales permanecen en custodia. Los demostradores científicos históricos no son el demostrador interactivo de la web.
+El demostrador eléctrico operacionaliza cambios de accesibilidad en una construcción sintética. Sus resultados no se extrapolan a otros dominios ni acreditan validación industrial. Los demostradores científicos históricos no son el demostrador interactivo de la web.
 
 ## Continuar investigando
 Consultar accesibilidad en sistemas software, contrastes transversales y posibilidades y construcción de valor. Referencias y trazabilidad en expediente editorial.
@@ -38,4 +34,4 @@ Consultar accesibilidad en sistemas software, contrastes transversales y posibil
 - [Contrastes transversales](/library/research/evidence/comparative-evidence/)
 - [Posibilidades y valor](/library/research/evidence/possibilities-value/)
 
-[Volver al índice de evidencias](/library/research/evidence/)
+[Volver a las fichas de evidencias](/library/research/evidence/)

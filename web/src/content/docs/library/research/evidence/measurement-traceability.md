@@ -69,4 +69,4 @@ Consultar posibilidades y construcción de valor e identificación empírica. Re
 - [Identificación empírica](/library/research/evidence/empirical-identification/)
 - [Posibilidades y valor](/library/research/evidence/possibilities-value/)
 
-[Volver al índice de evidencias](/library/research/evidence/)
+[Volver a las fichas de evidencias](/library/research/evidence/)

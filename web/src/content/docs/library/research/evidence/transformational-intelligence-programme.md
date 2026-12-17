@@ -47,4 +47,4 @@ Consultar la ficha nuclear de selección de decisiones y el mapa de contribucion
 
 - [Inteligencia Transformacional](/library/research/evidence/next2/)
 
-[Volver al índice de evidencias](/library/research/evidence/)
+[Volver a las fichas de evidencias](/library/research/evidence/)

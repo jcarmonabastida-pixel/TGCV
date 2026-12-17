@@ -2,7 +2,6 @@
 title: "Selección de decisiones ante correspondencias futuras"
 ---
 
-**Candidato aislado de revisión — no autorizado para publicación.**
 
 **Evidencia metodológica — resultado primario no confirmatorio.** Expediente cerrado con limitación de trazabilidad secundaria. No implica confirmación ni refutación general de TGCV.
 
@@ -68,4 +67,4 @@ La especificación declara treinta repeticiones por celda, mientras que el gener
 
 - [Programa experimental de Inteligencia Transformacional](/library/research/evidence/transformational-intelligence-programme/)
 
-[Volver al índice de evidencias](/library/research/evidence/)
+[Volver a las fichas de evidencias](/library/research/evidence/)

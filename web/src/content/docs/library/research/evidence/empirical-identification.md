@@ -43,4 +43,4 @@ Consultar las fichas nucleares de México urbano y accesibilidad financiera, y l
 - [Accesibilidad en sistemas software](/library/research/evidence/software-accessibility/)
 - [Medición y trazabilidad](/library/research/evidence/measurement-traceability/)
 
-[Volver al índice de evidencias](/library/research/evidence/)
+[Volver a las fichas de evidencias](/library/research/evidence/)

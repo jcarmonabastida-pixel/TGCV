@@ -50,4 +50,4 @@ Consultar la ficha nuclear de dinámica estructural en Rust y la síntesis de co
 - [Identificación empírica](/library/research/evidence/empirical-identification/)
 - [Aplicaciones y demostradores](/library/research/evidence/applications-demonstrators/)
 
-[Volver al índice de evidencias](/library/research/evidence/)
+[Volver a las fichas de evidencias](/library/research/evidence/)
