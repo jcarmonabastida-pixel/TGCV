@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "Authorize isolated MOI-only mode in existing workflow, revalidate COR-002; reconcile 99 out-of-scope failures separately; integrated QA remains open",
+  "next": "Dispatch authorized MOI-only mode on exact candidate f81c125c1268813c1bddc37675ff15a5fb209042; verify run and web tree; global QA remains open",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "125b58335c14b41d2be82bb9042cda9c5b7eb090",
+    "commit": "f81c125c1268813c1bddc37675ff15a5fb209042",
     "inventory": [
       {
         "path": "web/src/components/home/OpportunityAreas.astro",
@@ -245,9 +245,14 @@
       {
         "path": "web/tests/a11y/playground.spec.ts",
         "sha": "e1364fcf069df6f4de1894ccd319dd840f6abb45"
+      },
+      {
+        "path": ".github/workflows/tgcv-web-browser-validation.yml",
+        "sha": "9ee1e15525abc9a7cd685e108f10775b654f59f5"
       }
     ],
-    "status": "PROTO-08 COR-002 prepared, MOI-only browser revalidation pending authorization"
+    "status": "COR-002 unchanged application, authorized focused workflow preflight PASS, dispatch pending",
+    "webTree": "153c94647a244b281339738edfa9b68818d83c0f"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
@@ -298,8 +303,8 @@
     }
   },
   "proto08": {
-    "status": "second-full-run-failed-corrective-002-prepared",
-    "candidate": "125b58335c14b41d2be82bb9042cda9c5b7eb090",
+    "status": "focused-revalidation-authorized-preflight-pass-dispatch-pending",
+    "candidate": "f81c125c1268813c1bddc37675ff15a5fb209042",
     "base": "fee92bc637d95d59d90ff78dfb130ba0d87ae865",
     "authorization": {
       "date": "2026-12-17",
@@ -600,11 +605,168 @@
     },
     "correction002": {
       "path": "06_WEB/MOI/MOI-PROTO-08-COR-002.md",
-      "sha": "203aaef9fe24c2bc38956506e0e6b1ede5aee065",
+      "sha": "7989e78ddf077c1cfd9113767c514b8938ccc344",
       "base": "96a270a817156c8bd2ce9ddaf16f54d50cbb8ec2",
       "candidate": "125b58335c14b41d2be82bb9042cda9c5b7eb090",
-      "status": "prepared-verified-remote-browser-pending",
-      "actionModeProposal": "moi (pending explicit authorization; no workflow alteration or dispatch performed)"
+      "status": "focused-revalidation-authorized-preflight-pass-dispatch-pending",
+      "actionModeProposal": "approved; workflow modified only on candidate branch, dispatch pending"
+    },
+    "focusedRevalidation": {
+      "authorization": {
+        "date": "2026-12-18",
+        "confirmation": "Hay que asegurar que las pruebas se realizan sobre las páginas últimas con todos los correctivos aplicados. Dicho esto, autorizo",
+        "scope": "moi mode in existing workflow, isolated exact candidate, no publication/main/extra Codex credits"
+      },
+      "candidate": "f81c125c1268813c1bddc37675ff15a5fb209042",
+      "applicationCommit": "125b58335c14b41d2be82bb9042cda9c5b7eb090",
+      "webTree": "153c94647a244b281339738edfa9b68818d83c0f",
+      "workflow": {
+        "id": 445678261,
+        "blob": "9ee1e15525abc9a7cd685e108f10775b654f59f5",
+        "mode": "moi",
+        "ref": "web/moi-prototype-001",
+        "state": "active",
+        "sameWorkflowAndCandidateShaRequired": true
+      },
+      "preflight": {
+        "path": "06_WEB/MOI/MOI-PROTO-08-PREFLIGHT-002.md",
+        "sha": "854564d25c1a06ea62ff7748cc2cc9da72380df7",
+        "status": "PASS source ancestry and web tree identity, YAML and shell checks, exact suite routing; final browser NOT RUN",
+        "sources": [
+          {
+            "branch": "web/starlight-003-visual-corrective",
+            "sha": "33298f5fb3429af48699f4ab27467a8cac171de4",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "33298f5fb3429af48699f4ab27467a8cac171de4"
+          },
+          {
+            "branch": "web/pt2-4-f2-f3-integrated",
+            "sha": "1cd4f6991a4ffb4a08beac62b10b116ff4b9e592",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "1cd4f6991a4ffb4a08beac62b10b116ff4b9e592"
+          },
+          {
+            "branch": "web/pt3-6-integration",
+            "sha": "11dc2104de137a3dfe1b372f34c4f799add5b995",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "11dc2104de137a3dfe1b372f34c4f799add5b995"
+          },
+          {
+            "branch": "web/pt2-4-book",
+            "sha": "87a54e3652ecdef4aceb24a80c3e72edf83162cb",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "87a54e3652ecdef4aceb24a80c3e72edf83162cb"
+          },
+          {
+            "branch": "web/pt1-3-investiga",
+            "sha": "87b2344cd91603eb011cb85e8181f5ad68eb703a",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "87b2344cd91603eb011cb85e8181f5ad68eb703a"
+          },
+          {
+            "branch": "web/pt1-4-aprende",
+            "sha": "6e1415bf8b15c0d2350535919d4540b1593486d3",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "6e1415bf8b15c0d2350535919d4540b1593486d3"
+          },
+          {
+            "branch": "integration/home-pt4-3-001",
+            "sha": "412b1810be43c91d1d34dab1d7b900c5414b9862",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "412b1810be43c91d1d34dab1d7b900c5414b9862"
+          },
+          {
+            "branch": "web/responsive-001",
+            "sha": "64f932dfd83bcc77f3e29baa7bb9088f0f3a4469",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "64f932dfd83bcc77f3e29baa7bb9088f0f3a4469"
+          },
+          {
+            "branch": "web/theme-001",
+            "sha": "cf7b69b042217b769de3c5749df952591246ac80",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "cf7b69b042217b769de3c5749df952591246ac80"
+          },
+          {
+            "branch": "qa/pt2-3-final-001",
+            "sha": "ab067acd9296dd6c5996efa9dba2e39d35b77164",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "ab067acd9296dd6c5996efa9dba2e39d35b77164"
+          },
+          {
+            "branch": "qa/pt2-3-references-001",
+            "sha": "48a428bbaacacca9c635706823c25e08113796c6",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "48a428bbaacacca9c635706823c25e08113796c6"
+          },
+          {
+            "branch": "qa/pt2-3-search-001",
+            "sha": "e9457120b3104929e868af037a7da83af1b8ed8d",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "e9457120b3104929e868af037a7da83af1b8ed8d"
+          },
+          {
+            "branch": "qa/pt3-5-next2-final-002",
+            "sha": "3f02a286f81a4a7e82115bc9ee882bda72b3f643",
+            "status": "diverged",
+            "behind": 7,
+            "mergeBase": "cf7b69b042217b769de3c5749df952591246ac80"
+          },
+          {
+            "branch": "qa/pt3-5-lot-04-qa-004",
+            "sha": "a2ea6ea6a51c1018088e875cd4a4aa0c5085d844",
+            "status": "diverged",
+            "behind": 16,
+            "mergeBase": "cf7b69b042217b769de3c5749df952591246ac80"
+          },
+          {
+            "branch": "web/typography-001",
+            "sha": "accae751cb364b0d2c511054516da76ba09c2469",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "accae751cb364b0d2c511054516da76ba09c2469"
+          },
+          {
+            "branch": "web/ill-003-transversal",
+            "sha": "1f9e7e659ba183664b3fbf1d65ffdb3b14557430",
+            "status": "diverged",
+            "behind": 13,
+            "mergeBase": "ab067acd9296dd6c5996efa9dba2e39d35b77164"
+          },
+          {
+            "branch": "web/pt2-2-cor-008",
+            "sha": "c23bdea423d8045439df37242de631ab2f09cf0b",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "c23bdea423d8045439df37242de631ab2f09cf0b"
+          },
+          {
+            "branch": "integration/pt2-2-close-001",
+            "sha": "42293a00bb89e0652242d5ea16298ebd542c1c37",
+            "status": "ahead",
+            "behind": 0,
+            "mergeBase": "42293a00bb89e0652242d5ea16298ebd542c1c37"
+          }
+        ]
+      },
+      "expected": {
+        "e2e": 90,
+        "a11y": 36
+      },
+      "status": "dispatch-pending",
+      "fullRunStatus": "FAIL retained, 99 out-of-scope failures unresolved"
     }
   }
 }
