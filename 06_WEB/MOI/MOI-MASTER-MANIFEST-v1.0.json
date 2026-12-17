@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "PROTO-04 Starlight connection map and consumption of need URL parameter",
+  "next": "Validate PROTO-04 check/build/preview and URL navigation ES/EN",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "c98ddee41817c31a953bbcd64041071094dc9bb0",
+    "commit": "fac772e24ed70bddf5e0e4500e2b38e95b379a26",
     "inventory": [
       {
         "path": "web/src/components/home/MoiConstellation.astro",
@@ -125,6 +125,22 @@
       {
         "path": "web/src/components/home/OpportunityAreas.astro",
         "sha": "3e6d1b9c91910df7ff352f2545ad553d0e5c355b"
+      },
+      {
+        "path": "web/src/components/layout/StarlightFooter.astro",
+        "sha": "00b41f6c50055460ea4e9da76fbc5bf8650a8c0e"
+      },
+      {
+        "path": "web/src/components/moi/MoiConnectionMap.astro",
+        "sha": "d76f02272477c519f043e4775cc396d5f0b99532"
+      },
+      {
+        "path": "web/src/content/docs/en/library/research/opportunities.md",
+        "sha": "20d59b5bdbee5300dfdfd76dd96e9a80e69a8a5e"
+      },
+      {
+        "path": "web/src/content/docs/library/research/opportunities.md",
+        "sha": "d4877891a03d64e82c35748ea7f3db97d3c0555b"
       },
       {
         "path": "web/src/lib/moi/PROTO-02-RETEST.json",
@@ -167,7 +183,7 @@
         "sha": "8c97bdc3cfd85ad9981db8e126f25af79e04320d"
       }
     ],
-    "status": "PROTO-03 favorable preliminary human review; integrated QA pending"
+    "status": "PROTO-04 candidate; validation pending"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
