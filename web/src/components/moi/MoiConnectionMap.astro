@@ -66,7 +66,38 @@ const families=catalog.families.map(f=>({...f,count:query(catalog).filter(o=>o.o
       const ctx=make('div',undefined,'moi-context'),ch=c.characterization;
       ctx.append(make('strong',(catalog.needs.find(n=>n.id===c.need)?.label[lang]??c.need)+' · '+(catalog.areas.find(a=>a.id===c.area)?.label[lang]??c.area)),make('small',(c.kind==='direct'?(en?'Direct':'Directa'):(en?'Complementary':'Complementaria'))+' · '+(ch?(en?'Proposed':'Propuesto'):pending)),make('div',(en?'Potential: ':'Potencial: ')+(ch?potential[ch.potential]:pending)),make('div',(en?'Minimum specific maturity: ':'Madurez específica mínima: ')+(ch?maturity[ch.maturity]+(ch.partial?(en?' · partial scope':' · alcance parcial'):''):pending)));details.append(ctx);
      }
-     card.append(details);return card;
+     card.append(details);
+     const full=document.createElement('details');
+     full.append(make('summary',en?'Explore opportunity in depth':'Profundiza en la oportunidad'));
+     const section=(title:string,value:string)=>{const block=make('section',undefined,'moi-detail');block.append(make('h5',title),make('p',value));full.append(block)};
+     section(en?'Problem':'Problema',o.opportunity.problem[lang]);
+     section(en?'TGCV perspective':'Perspectiva TGCV',o.opportunity.perspective[lang]);
+     section(en?'Specific development (provisional)':'Desarrollo específico (provisional)',maturity[o.opportunity.development.minimum]+(o.opportunity.development.partial?(en?' · partial scope':' · alcance parcial'):''));
+     section(en?'Scientific perspective (candidate)':'Perspectiva científica (candidata)',o.opportunity.science[lang]);
+     const scope:Record<string,string>=en?{'method-defined':'Defined method','historical-synthetic':'Historical synthetic materialisation','fictional-walkthrough':'Fictional walkthrough','bounded-research':'Bounded research','proposed-new':'Proposed new asset'}:{'method-defined':'Método definido','historical-synthetic':'Materialización sintética histórica','fictional-walkthrough':'Recorrido ficticio','bounded-research':'Investigación acotada','proposed-new':'Nuevo activo propuesto'};
+     for(const kind of ['methodology','technology'] as const){
+      const block=make('section',undefined,'moi-detail');
+      block.append(make('h5',kind==='methodology'?(en?'Methodological assets':'Activos metodológicos'):(en?'Technological assets':'Activos tecnológicos')));
+      const assets=o.opportunity.assets[kind];
+      if(!assets.length)block.append(make('p',en?'No asset identified':'Sin activo identificado'));
+      for(const a of assets){
+       const p=make('p',a.label+' · '+(scope[a.scope]??a.scope)+' · '+(a.status==='not-available'?(en?'Not available':'No disponible'):(en?'Documentary reference':'Referencia documental')));
+       const source=catalog.sources[a.source as keyof typeof catalog.sources];
+       if(source){const link=document.createElement('a');link.href='https://github.com/jcarmonabastida-pixel/TGCV/blob/'+source.commit+'/'+source.path;link.textContent=en?'Source':'Fuente';p.append(' · ',link);}
+       block.append(p);
+      }
+      full.append(block);
+     }
+     section(en?'Asset scope and limitations':'Alcance y límites de los activos',o.opportunity.assetSummary[lang]);
+     section(en?'What remains to be developed?':'¿Qué queda por desarrollar?',o.opportunity.gap[lang]);
+     for(const c of o.contexts){
+      const block=make('section',undefined,'moi-detail');
+      block.append(make('h5',(catalog.needs.find(n=>n.id===c.need)?.label[lang]??c.need)+' · '+(catalog.areas.find(a=>a.id===c.area)?.label[lang]??c.area)),make('p',c.justification[lang]));
+      if(c.characterization){const d=c.characterization.dimensions;for(const [label,value] of [[en?'Relevance':'Relevancia',d.relevance[lang]],[en?'Differential capability':'Capacidad diferencial',d.differentialCapability[lang]],[en?'Scope':'Alcance',d.scope[lang]],[en?'Possible value':'Posible valor',d.possibleValue[lang]]])block.append(make('p',label+': '+value));}
+      else block.append(make('p',pending));
+      full.append(block);
+     }
+     card.append(full);return card;
     }));
     if(!results.length)list.append(make('p',en?'No matching opportunities.':'No hay oportunidades relacionadas.'));
    }
@@ -106,4 +137,9 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .moi-results :global(p){font-size:.9rem}
 .moi-results :global(summary){cursor:pointer;font-weight:600}
 .moi-results :global(.moi-context){border-top:1px solid var(--sl-color-gray-5);padding:.6rem 0;font-size:.85rem;display:grid;gap:.2rem}
+
+.moi-results :global(.moi-detail){border-top:1px solid var(--sl-color-gray-5);padding:.6rem 0}
+.moi-results :global(.moi-detail h5){font-size:.95rem;margin:.2rem 0;color:var(--sl-color-text)}
+.moi-results :global(.moi-detail p){margin:.3rem 0;overflow-wrap:anywhere}
+.moi-results :global(details+details){margin-top:.7rem}
 </style>
