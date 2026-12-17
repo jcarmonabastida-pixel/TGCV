@@ -108,10 +108,50 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.json",
   "status": "consolidated-with-open-reservations",
-  "next": "PROTO-02",
+  "next": "Execute PROTO-02 tests; resolve FC33 classification and editorial reservations before display",
   "counts": {
     "opportunities": 16,
     "matches": 83,
     "characterizations": 16
-  }
+  },
+  "technical": {
+    "branch": "web/moi-prototype-001",
+    "commit": "4e4387c9125e8278ce7a1cb6dad29f036c676f9b",
+    "inventory": [
+      {
+        "path": "web/src/lib/moi/PROTO-02-VALIDATION.json",
+        "sha": "658b8cc0e756f84cd079d66815b2d0a803c4e0c1"
+      },
+      {
+        "path": "web/src/lib/moi/README.md",
+        "sha": "570e08698d00c7202dfdbc1be5fe1d6de665f58e"
+      },
+      {
+        "path": "web/src/lib/moi/moi-catalog.json",
+        "sha": "498293fd814efa1be8c855dce56e660cdd9d6560"
+      },
+      {
+        "path": "web/src/lib/moi/moi-query.mjs",
+        "sha": "6237cba7213bf60b8a26cf258bc408b7fca6f653"
+      },
+      {
+        "path": "web/src/lib/moi/moi-query.test.ts",
+        "sha": "0d68edf936a9904a686c2ef7934cef730d33a9c9"
+      },
+      {
+        "path": "web/src/lib/moi/moi-schema.json",
+        "sha": "c733172781d9bbd6bc4b3e84e59f8b1582a8be6e"
+      },
+      {
+        "path": "web/src/lib/moi/moi-schema.mjs",
+        "sha": "7cbbb4f404ff50990ed53ebc87ba7f76ccf242a1"
+      },
+      {
+        "path": "web/src/lib/moi/moi-schema.test.ts",
+        "sha": "8c97bdc3cfd85ad9981db8e126f25af79e04320d"
+      }
+    ],
+    "status": "PROTO-02 candidate; Vitest and Astro pending"
+  },
+  "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991"
 }

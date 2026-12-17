@@ -98,3 +98,6 @@ flowchart TD
  P --> V[Validación y aceptación de Dirección]
 ```
 Reproducción vectorial del diagrama presentado, no captura exacta. La revisión de custodia añade este SVG sin alterar las decisiones ni los activos originales.
+
+## 11. PROTO-02 · Estado técnico vigente
+Rama web/moi-prototype-001, commit 4e4387c9125e8278ce7a1cb6dad29f036c676f9b. Motor, selección URL, catálogo, esquema JSON 2020-12 y validador del subconjunto utilizado, pruebas Vitest escritas. Validación ejecutada en JS: estructura sin errores, 83 claves únicas, referencias válidas y caracterizaciones vinculadas. No se ha ejecutado Vitest/Astro ni un validador general del estándar. Detectada clasificación FC33 nuevo como histórico-sintético: corregir antes de mostrar; no afirmar disponibilidad. Reservas editoriales anteriores abiertas. Inventario técnico exacto en manifiesto. Siguiente: ejecutar pruebas sobre candidato fijado, revisar tipado y corregir fallos; no avanzar a PROTO-03 como bloque cerrado sin evidencia. Cada paso debe actualizar expediente y manifiesto con revisión técnica exacta, pruebas, decisiones y reservas; no depender del chat.
