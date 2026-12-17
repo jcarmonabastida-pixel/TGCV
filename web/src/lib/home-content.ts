@@ -58,6 +58,7 @@ export const homeContent = {
     },
     areas: {
       heading: 'De la exploración a la práctica',
+      cta: 'Descubre el mapa de oportunidades',
       lead: 'Las nuevas posibilidades de transformación pueden abrir oportunidades para construir valor en diferentes ámbitos de actividad.',
       note: 'Estos ámbitos son orientativos y no excluyentes. Las oportunidades de transformación pueden conectar varios de ellos.',
       items: [
@@ -189,6 +190,7 @@ export const homeContent = {
     },
     areas: {
       heading: 'From exploration to practice',
+      cta: 'Explore the opportunity map',
       lead: 'New transformation possibilities can open up opportunities to build value across different fields of activity.',
       note: 'These areas are indicative and non-exclusive. Transformation opportunities may connect several of them.',
       items: [

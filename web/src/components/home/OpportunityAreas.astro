@@ -27,4 +27,12 @@ const t = homeContent[lang].areas;
   </div>
 
   <p class="opportunities__note">{t.note}</p>
+  <p class="opportunities__action"><a href={`${lang === "en" ? "/en" : ""}/library/research/opportunities/#_top`}><span>{t.cta}</span> <span aria-hidden="true">→</span></a></p>
 </div>
+
+<style>
+.opportunities__action { text-align:center; margin-block:1.5rem 0; }
+.opportunities__action a:any-link { color:var(--color-cv); font-weight:600; text-decoration:none; }
+.opportunities__action a:is(:hover,:focus-visible) span:first-child { text-decoration:underline; text-underline-offset:.18em; }
+.opportunities__action a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+</style>
