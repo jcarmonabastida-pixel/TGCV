@@ -1,0 +1,2 @@
+# PT3.7-COR-001
+Snapshot 24 Copy ES/EN from af5799258a1347160aadac3ca9ec16ebc10341a0. Normalize return links, remove provisional candidate labels, withhold cloud section and generic claim in S07; preserve routes and pagefind exclusion. No scientific result changes intended. Supersedes corresponding implementation Copy subject to QA and acceptance. References/rights pending. No publication authorization.

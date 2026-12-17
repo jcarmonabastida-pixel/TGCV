@@ -1,0 +1,37 @@
+---
+title: "Aplicaciones y demostradores: admisibilidad en sistemas sintéticos"
+pagefind: false
+---
+
+
+## Pregunta científica
+¿Cómo trasladar la distinción entre posibilidades, admisibilidad, ejecución y resultados a aplicaciones concretas? Un demostrador sintético no equivale a una validación técnica o industrial.
+
+![Distinción entre evidencia sintética, técnica acotada e industrial.](/images/research/editorial/S07/evidence-levels.es.light.svg)
+
+*Distinción entre evidencia sintética, técnica acotada e industrial.*
+
+## Vehículos eléctricos y red: demostrador sintético
+Dos emplazamientos de carga de 11 kW cada uno comparten una capacidad inicial de red de 22 kW. Dos vehículos parten de 20 kWh y requieren 24 kWh a la salida. El universo congelado contiene doce transformaciones candidatas, entre ellas aceptar carga, aplazarla, reducir potencia, redirigir, reservar capacidad y descargar bajo condiciones explícitas. Los predicados utilizan estado y contexto previos, no resultados futuros.
+
+Se ejecutaron seis transiciones controladas y dos controles negativos. Solo la indisponibilidad del emplazamiento B (11 a 0 kW) modifica el conjunto accesible: pasa de ocho a seis alternativas; se cierran la aceptación en B y la redirección de A hacia B. Las otras cinco transiciones y ambos controles conservan el conjunto en esta construcción. No se interpreta esta ausencia de cambio como invariancia general.
+
+La comparación convencional reutiliza exactamente la función de admisibilidad: no es un comparador independiente. El control de desempate no modifica la política efectiva porque esta no consume el campo correspondiente; no acredita sensibilidad ni robustez de trayectorias. La auditoría de ejecución es favorable con limitaciones. No se demuestra rendimiento real, causalidad, valor ni preparación para despliegue.
+
+![Restricción de capacidad y cierre de dos opciones en el demostrador sintético.](/images/research/editorial/S07/ev-grid.es.light.svg)
+
+*Restricción de capacidad y cierre de dos opciones en el demostrador sintético.*
+
+## Contribución y límites
+El demostrador eléctrico operacionaliza cambios de accesibilidad en una construcción sintética. Sus resultados no se extrapolan a otros dominios ni acreditan validación industrial. Los demostradores científicos históricos no son el demostrador interactivo de la web.
+
+## Continuar investigando
+Consultar accesibilidad en sistemas software, contrastes transversales y posibilidades y construcción de valor. Referencias y trazabilidad en expediente editorial.
+
+## Lecturas relacionadas
+
+- [Accesibilidad en sistemas software](/library/research/evidence/software-accessibility/)
+- [Contrastes transversales](/library/research/evidence/comparative-evidence/)
+- [Posibilidades y valor](/library/research/evidence/possibilities-value/)
+
+[Volver a las fichas de evidencias](/library/research/evidence/)
