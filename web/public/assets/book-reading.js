@@ -6,16 +6,16 @@ if (/^\/(en\/)?library\/book(?:\/|$)/.test(location.pathname)) {
   const headings=[...main.querySelectorAll('h2,h3,h4,h5,h6')];
   for(const h of headings){
    const label=h.textContent.trim();
-   const kind=/^(Objetivos de aprendizaje|Learning objectives)$/i.test(label)?'objectives':/^(Idea clave|Key idea)$/i.test(label)?'idea':/^(Pregunta de reflexión|Reflection)$/i.test(label)?'reflection':/^(Una definición operativa|A working definition)$/i.test(label)?'definition':null;
+   const kind=/^(Objetivos de aprendizaje|Learning objectives)$/i.test(label)?'objectives':/^(Idea clave|Key idea)$/i.test(label)?'idea':/^(Preguntas? (?:de|para la) reflexión|Reflection(?: questions)?)$/i.test(label)?'reflection':/^(Una definición operativa|A working definition)$/i.test(label)?'definition':/^(Ejemplo|Example):/i.test(label)?'example':/^(Ejercicio (?:de aplicación|integrador)|Application exercise|Integrative exercise)/i.test(label)?'exercise':null;
    if(kind) h.classList.add('book-didactic','book-'+kind);
   }
   for(const h of headings){
-   if(!/^(Solución(?: del ejercicio)?|Solution(?: to the exercise)?)$/i.test(h.textContent.trim()))continue;
+   if(!/^(Solución razonada del ejercicio|Resolución razonada del ejercicio|Guía razonada de resolución|Worked solution)$/i.test(h.textContent.trim()))continue;
    const details=document.createElement('details'),summary=document.createElement('summary');
    details.className='book-solution';summary.textContent=h.textContent.trim();
    h.before(details);details.append(summary,h);
    h.classList.add('book-solution-heading');
-   while(details.nextElementSibling&&!/^H[1-6]$/.test(details.nextElementSibling.tagName))details.append(details.nextElementSibling);
+   while(details.nextElementSibling){const n=details.nextElementSibling;if(/^H[1-6]$/.test(n.tagName)&&Number(n.tagName[1])<=Number(h.tagName[1]))break;details.append(n);}
   }
   const index=main.querySelector('.book-index');
   if(index){
