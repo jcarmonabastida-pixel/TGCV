@@ -38,7 +38,7 @@ const paths = {
       <div class="hero-copy">
         <strong>{label}</strong>
         <h1>{hero.title}</h1>
-        <p>{hero.intro[0]}</p>
+        <p>{hero.intro[0]}</p><p><a class="invitation" href={`${es ? '' : '/en'}/library/research/`}>{es ? 'Descubre la investigación →' : 'Explore the research →'}</a></p>
       </div>
     </div>
     <img
@@ -68,7 +68,7 @@ const paths = {
             {section.intro.map((text) => (
               <p>{text}</p>
             ))}
-            {section === methods && <p class="invitation">{methods.invitation}</p>}
+            {section === methods && <p><a class="invitation" href={`${es ? '' : '/en'}/library/research/concept-core/`}>{methods.invitation}</a></p>}
           </div>
           {group ? (
             <div class={'items count' + group.icons.length}>
@@ -106,7 +106,7 @@ const paths = {
           ) : (
             <ResearchDiagram es={es} method={section === methods} />
           )}
-          {section === evidence && <p class="invitation">{evidence.invitation}</p>}
+          {section === evidence && <p><a class="invitation" href={`${es ? '' : '/en'}/library/research/evidence/`}>{evidence.invitation}</a></p>}
         </div>
       </section>
     );
