@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "Validate PROTO-06 before PROTO-07",
+  "next": "Validate public asset wording and links; audit public bundle before publication",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "cce3f2e15abefa92223d983b534424bc9445da11",
+    "commit": "dac70d19a976a2632c429d5d2b06daba6421bdaa",
     "inventory": [
       {
         "path": "web/src/components/home/MoiConstellation.astro",
@@ -132,7 +132,7 @@
       },
       {
         "path": "web/src/components/moi/MoiConnectionMap.astro",
-        "sha": "fbc708331faa766ddc848810f6a0b26b4d9f7975"
+        "sha": "92b78fa3622f1521826f4bf70f4edf38bad5cf99"
       },
       {
         "path": "web/src/content/docs/en/library/research/opportunities.md",
@@ -181,9 +181,13 @@
       {
         "path": "web/src/lib/moi/moi-schema.test.ts",
         "sha": "8c97bdc3cfd85ad9981db8e126f25af79e04320d"
+      },
+      {
+        "path": "web/src/lib/moi/moi-public-assets.json",
+        "sha": "f70bb7239d23eab0f288f057409de7b5222f9ea3"
       }
     ],
-    "status": "PROTO-06 enriched cards candidate; build and browser pending"
+    "status": "PROTO-06 functional review favorable with editorial corrective candidate"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
