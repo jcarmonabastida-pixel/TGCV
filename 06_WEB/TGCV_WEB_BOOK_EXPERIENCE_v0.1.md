@@ -100,3 +100,20 @@ Revisión editorial 5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f. Recuento aproximad
 | Total | 66609 | 63048 | 56 | 89 |
 ### Activo y puerta
 [BE-04-chapter-granularity-v0.1.html](book-experience/BE-04-chapter-granularity-v0.1.html), commit a7767b98f750efff19d634336edff0b6ded67e65, recuperación remota idéntica. Referencia reconstruida ES/EN con encabezados y extractos reales de capítulo 3, anclajes, navegación interna, copia de enlace y resaltado contextual. No es capítulo íntegro ni candidato Astro. No se ha comprobado renderizado, interacción, Pagefind, accesibilidad ni rendimiento en navegador; copia de enlace incluye alternativa manual si clipboard no disponible. BE-04 cerrado en diseño, implementación y QA pendientes. Siguiente BE-05 tipografía, jerarquía y numeración. No cambios en main, fuentes editoriales ni TRACK.
+
+## BE-05 · Tipografía, jerarquía y numeración v0.1 — aprobado · 2026-12-17
+Dirección: «Aprobado». BE-05.1–13: IBM Plex Sans; escala H1–H4; cuerpo 16 px/1.65; mantener tamaño móvil; alineación izquierda sin separación silábica automática; H1/H2 TG y niveles inferiores neutros; CV reservado a semántica de valor (no colorear automáticamente capítulo 6); numeración editorial original; ritmo vertical homogéneo; preservar énfasis y convenciones; KaTeX; equivalencia ES/EN y temas; comprobar fuente efectiva, contraste, zoom y reflujo.
+| Nivel | Escritorio px | Móvil px | Peso |
+|---|---:|---:|---:|
+| Identificador capítulo | 13 | 13 | 500 |
+| H1 | 36–40 | 28–32 | 600 |
+| H2 | 24 | 22 | 600 |
+| H3 | 20 | 19 | 600 |
+| H4 | 17 | 17 | 600 |
+| Cuerpo | 16 | 16 | 400 |
+| Negrita | 16 | 16 | 600 |
+| Pie figura/tabla | 14 | 14 | 400 |
+| Navegación lateral | 14 | 14 | 400–500 |
+| Migas | 13 | 13 | 400 |
+Referencias adaptativas, usar rem y preservar preferencias del usuario; longitud 65–85 caracteres BE-03. Espaciado: párrafos 16 px, antes H3 24, antes H2 32–40, después encabezado 12–16, alrededor figuras/tablas 24, entre elementos lista 8. Separadores principalmente entre apartados principales, no cada subapartado. Texto/listas/tablas izquierda, hyphens:none; ecuaciones independientes y pies de figura pueden centrarse. Mantener jerarquía semántica sin saltos artificiales. Partes romanas, capítulos arábigos, apartados N.M., subapartados sin numeración añadida, figuras/tablas/ecuaciones/ejercicios con identificación original, objetivos numerados, introducción y referencias sin numeración añadida. No generar segunda numeración. Conservar negritas/cursivas originales; enlaces TG subrayados, citas diferenciadas. KaTeX según Starlight Experience (tipografía matemática propia, MathML). 
+Activo [BE-05-typography-v0.1.html](book-experience/BE-05-typography-v0.1.html), commit dbb6db3d2e4945e435a385d57bf58acfaff16a51, recuperación remota idéntica. Muestrario reconstruido ES/EN, claro/oscuro/auto, CSS responsive; ejemplos EN y textos didácticos ilustrativos no constituyen nuevo copy editorial. IBM Plex Sans depende de instalación local en este HTML, no se ha verificado fuente efectiva ni renderizado. KaTeX no ejecutado en el muestrario; referencia de notación únicamente. Verificar en candidato Astro con fuente canónica, temas, cinco viewports, tres motores, zoom, reflujo y contraste. BE-05 cerrado en diseño; implementación y QA pendientes. Siguiente BE-06 recursos didácticos y ejercicios. No cambios en main, fuentes editoriales ni TRACK.
