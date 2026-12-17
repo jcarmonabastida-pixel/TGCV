@@ -1,0 +1,2 @@
+# ER-09-COR-001 — QA
+PASS técnico verificado en logs: run 49964669647, job 154008041776, candidato bd2703f56eef731f6259af50137cf8b320cf0239. Astro 0 errores; 22/22 unitarias; 77 páginas compiladas; 26 rutas y referencias locales; 104/104 Chromium. Pendiente revisión humana de flechas, MathML y ausencia de enlaces manuales de tema. No constituye aceptación editorial ni autorización PT3.6. Snapshot canónico 18312f3bc468ea162f54af822767fc10af4a19f4.
