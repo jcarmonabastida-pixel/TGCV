@@ -1,0 +1,43 @@
+# MOI-PROTO-08-QA-001 · QA integrada — preflight
+
+Fecha: 2026-12-17. Dirección autoriza expresamente PROTO-08 y ejecución de GitHub Actions, sin créditos adicionales Codex («Sí» a la propuesta explícita). Una ejecución autorizada; reintentos según contrato. Sin main, publicación, ciencia ni TRACK.
+
+## Identidad y admisión
+- Base funcional comprobada: `fee92bc637d95d59d90ff78dfb130ba0d87ae865` (PROTO-07, cinco comprobaciones humanas confirmadas).
+- Candidato QA: `497e94cd3a955779a79e0b3f94f143bb42c9b9a6`, rama `web/moi-prototype-001`. [Diff exacto](https://github.com/jcarmonabastida-pixel/TGCV/compare/fee92bc637d95d59d90ff78dfb130ba0d87ae865...497e94cd3a955779a79e0b3f94f143bb42c9b9a6): dos archivos de pruebas nuevos, cero archivos de aplicación o workflows modificados. Los once correctivos Home y el contrato funcional PROTO-07 permanecen intactos.
+- Workflow activo: ID 445678261, `tgcv-web-browser-validation.yml`, referencia a ejecutar `web/moi-prototype-001`, blob `dfcd00febf5dd22a91b7c7c57257f9bb425e8a9d` (diferente del blob histórico en main, incluye modo foundations adicional; se usa full). Checkout del candidato con SHA obligatorio, permisos contents: read, npm ci con lock, Node 22.23.5/npm 10.9.9, tres motores y tres viewports. Sin nueva configuración ni reducción del sandbox. Los scripts de sandbox y sonda conservan sus blobs `8f8e443048db008cd23f3f713d5598bd865b119c` y `034e47aa115237ab3eb31c104209bb08d44ab9cf`.
+- Preflight de disparadores: no se modifican workflows, rutas científicas ni ramas con push automático. Verificación post-push: 0 runs por push observados.
+
+## Cobertura
+| Suite | Cobertura prevista (no ejecutada aún) |
+|---|---|
+| `web/tests/e2e/moi.spec.ts` (PROTO-07, preservada) | 4 pruebas por proyecto; navegación bilingüe, historial, acceso directo, inválidos |
+| `web/tests/e2e/moi-qa.spec.ts` | 6 pruebas por proyecto; 30 combinaciones por idioma en Home y Starlight, filtros parciales, reset, no contadores Home, selección, geometría central y exclusión SVG, ausencia de solapamiento/overflow, claro/oscuro, capturas, foco y errores JS |
+| `web/tests/a11y/moi.spec.ts` | 4 pruebas por proyecto; axe WCAG 2.2 AA en estados inicial, seleccionado, contextual y ficha directa, idioma/tema, nombres, aria-live y teclado |
+| Regresiones existentes | E2E y axe del candidato fijado, sin modificación ni reapertura de versiones aceptadas en otras ramas |
+
+Matriz: Chromium, Firefox, WebKit × escritorio, tableta y móvil. 14 pruebas MOI por proyecto (126 ejecuciones previstas, no resultado). Capturas y JSON axe se adjuntan a los informes. La geometría programática no reemplaza revisión visual de capturas; axe no es certificación WCAG.
+
+## Evidencia y estado inicial
+| Comprobación | Resultado |
+|---|---|
+| Recuperación remota de nuevo commit, dos blobs, diff y head | PASS |
+| Sintaxis de las dos nuevas suites `node --check` | PASS (no sustituye tipado ni Playwright) |
+| `npm run moi:check` | PASS |
+| `npm run test:moi` | PASS 121/121 en Node 24.24.0 auxiliar, lógica de aplicación idéntica a PROTO-07 |
+| Astro check, Vitest completo, build y auditoría postbuild real | NOT RUN por el agente; entorno auxiliar sin checkout completo ni dependencias. El workflow browser ejecuta build; check/Vitest requieren evidencia separada. |
+| Lint y formato del candidato | NOT RUN; registrar la salida y separar deuda preexistente de regresiones MOI, sin modificaciones ajenas. |
+| Browser E2E/axe | PREPARED; pendiente dispatch por propietario y recuperación del run. |
+
+El conector GitHub permite consulta y escritura de archivos, pero no workflow dispatch. CLI del agente sin sesión y GitHub HTTPS no accesible por certificado en la ejecución auxiliar; navegador cloud muestra GitHub sin iniciar sesión. No se relajan controles. Dirección dispone de su CLI autenticada; se solicita únicamente disparar el workflow aprobado y devolver el ID.
+
+```bash
+gh workflow run tgcv-web-browser-validation.yml \
+  --repo jcarmonabastida-pixel/TGCV \
+  --ref web/moi-prototype-001 \
+  -f candidate_branch=web/moi-prototype-001 \
+  -f candidate_sha=497e94cd3a955779a79e0b3f94f143bb42c9b9a6 \
+  -f mode=full
+```
+
+Antes de cerrar: recuperar run/attempt, referencia exacta, jobs, logs y artefactos; verificar resultados por motor y dispositivo, incidencias y exclusiones; obtener check/test/build reales; revisión de capturas, contraste y límites, enlaces públicos y reservas editoriales. Cualquier fallo ajeno al MOI se informa con su base, sin corregir páginas desarrolladas en otras ramas. No se afirma aceptación ni integración final. Sin ejecución autónoma del circuito de corrección, ni gasto adicional Codex.

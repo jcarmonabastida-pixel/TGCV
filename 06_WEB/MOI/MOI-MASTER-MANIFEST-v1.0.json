@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "PROTO-08: integrated QA; obtain check/Vitest/build/bundle evidence and authorize browser validation",
+  "next": "PROTO-08 QA-001: run authorized browser validation on candidate and retrieve run evidence; obtain remaining check/test/build evidence",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "fee92bc637d95d59d90ff78dfb130ba0d87ae865",
+    "commit": "497e94cd3a955779a79e0b3f94f143bb42c9b9a6",
     "inventory": [
       {
         "path": "web/src/components/home/OpportunityAreas.astro",
@@ -229,9 +229,17 @@
       {
         "path": "web/tests/e2e/moi.spec.ts",
         "sha": "0acb745a3977f010e0538f1a918060b599cb928b"
+      },
+      {
+        "path": "web/tests/e2e/moi-qa.spec.ts",
+        "sha": "24384d9acf0328d1efeb0568c772270b327fbe7e"
+      },
+      {
+        "path": "web/tests/a11y/moi.spec.ts",
+        "sha": "f620f76bb07481f1bd85ee347aee91ad30993b6f"
       }
     ],
-    "status": "PROTO-07 functional human review favourable (5 checks confirmed); Node tests PASS; full build/browser QA pending"
+    "status": "PROTO-08 QA candidate, runtime unchanged from PROTO-07, local Node tests PASS, hosted dispatch pending"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
@@ -279,6 +287,39 @@
         "Cambio de idioma o recarga de vista individual: se mantiene oportunidad y contexto.",
         "Retorno al espacio: se recuperan las oportunidades de la necesidad y ámbito anteriores."
       ]
+    }
+  },
+  "proto08": {
+    "status": "authorized-preflight-ready-dispatch-pending",
+    "candidate": "497e94cd3a955779a79e0b3f94f143bb42c9b9a6",
+    "base": "fee92bc637d95d59d90ff78dfb130ba0d87ae865",
+    "authorization": {
+      "date": "2026-12-17",
+      "scope": "PROTO-08 integrated QA including GitHub Actions, zero additional Codex credits",
+      "confirmation": "Sí"
+    },
+    "report": {
+      "path": "06_WEB/MOI/MOI-PROTO-08-QA-001.md",
+      "sha": "e05be0823025351928a91d594b4af4e3fcf6e528"
+    },
+    "workflow": {
+      "id": 445678261,
+      "ref": "web/moi-prototype-001",
+      "blob": "dfcd00febf5dd22a91b7c7c57257f9bb425e8a9d",
+      "mode": "full",
+      "run": null
+    },
+    "tests": {
+      "node": {
+        "passed": 121,
+        "failed": 0
+      },
+      "projection": "PASS",
+      "syntax": "PASS",
+      "astroCheck": "NOT RUN",
+      "vitest": "NOT RUN",
+      "build": "NOT RUN",
+      "browser": "PREPARED"
     }
   }
 }
