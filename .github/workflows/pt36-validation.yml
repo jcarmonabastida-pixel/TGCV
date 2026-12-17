@@ -1,0 +1,31 @@
+name: PT3.6 integrated validation
+on:
+  push:
+    branches: [web/pt3-6-integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test
+      - run: npm run build
+      - run: node ../qa/er09-static.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/er09-preview.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:4321/ >/dev/null && break; sleep 1; done
+          node ../qa/er09-browser.mjs
