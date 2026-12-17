@@ -1,0 +1,4 @@
+# F3-CLOSE-001 — Aceptación y cierre de F3
+Fecha: 2026-12-17.
+Dirección confirma las cinco comprobaciones humanas (KGFS, aplicaciones, navegación, retorno y versión inglesa), acepta PT3.6 y PT3.7 y autoriza cierre F3 con reservas delimitadas y sincronización TRACK.
+Candidato aceptado: 11dc2104de137a3dfe1b372f34c4f799add5b995, web/pt3-6-integration. QA 49973357754 y 49973357738 success. Dictamen FINAL-REVIEW-001, commit f9ae7345904b740db05e6642b8d8485a05a249d2. Copy COR-001 b4f3929fb6ac67566bef1c04b57c3dbae0fb1eab y COR-002 ca16bf83f14de4d7726b1a4ac577041008e3a691. PT3.6 y PT3.7 aceptados y cerrados en alcance de desarrollo; F3 cerrado. Reservas ADMISSION-001 y FINAL-REVIEW-001 íntegramente vigentes: identidad histórica KGFS, discrepancias México/TSTC, B668, B614, B1253, FOS, B530/B551, derechos de terceros; S07 excluido de Pagefind. Sin autorización de publicación, merge main ni promoción de claims. TRACK pendiente de ejecución canónica y verificación remota.
