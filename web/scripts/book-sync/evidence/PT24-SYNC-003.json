@@ -1,0 +1,30 @@
+{
+  "candidate": "7c82e0129e5b0163f16b56f308da32017fb83fbf",
+  "editorial": "5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f",
+  "evidence_origin": "User supplied WSL execution transcript; not independently rerun",
+  "unit_tests": {
+    "pass": 12,
+    "fail": 0,
+    "duration_ms": 338.104863
+  },
+  "admitted": 278,
+  "documents": 100,
+  "assets": 178,
+  "previews": 100,
+  "references": {
+    "resolved": 526,
+    "pending_review": 98,
+    "external": 36
+  },
+  "review": {
+    "bibliography_known_draft": 78,
+    "research_public_mapping_required": 20
+  },
+  "status": "STOP",
+  "promotion": false,
+  "limitations": [
+    "Diagnostic only; no generated page or rendered anchor validation",
+    "Bibliography and research mappings pending",
+    "Not acceptance of BE-12"
+  ]
+}
