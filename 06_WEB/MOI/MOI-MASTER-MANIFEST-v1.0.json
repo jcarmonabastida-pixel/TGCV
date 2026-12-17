@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "Authorize revalidation PROTO-08-COR-001 on corrected SHA; retain failed run 50175208254 evidence",
+  "next": "PROTO-08-COR-001: retrieve revalidation run 50176786046, jobs, reports and remaining technical evidence",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -247,7 +247,7 @@
         "sha": "e1364fcf069df6f4de1894ccd319dd840f6abb45"
       }
     ],
-    "status": "PROTO-08 first hosted QA FAIL; corrective candidate prepared; revalidation pending"
+    "status": "PROTO-08 corrective candidate, revalidation hosted in progress"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
@@ -298,7 +298,7 @@
     }
   },
   "proto08": {
-    "status": "first-run-failed-corrective-candidate-pending-revalidation",
+    "status": "first-run-failed-corrective-revalidation-in-progress",
     "candidate": "96a270a817156c8bd2ce9ddaf16f54d50cbb8ec2",
     "base": "fee92bc637d95d59d90ff78dfb130ba0d87ae865",
     "authorization": {
@@ -425,14 +425,46 @@
       "astroCheck": "NOT RUN",
       "vitest": "NOT RUN",
       "build": "NOT RUN corrected candidate; indirect successful original candidate",
-      "browser": "FAIL original run; NOT RUN corrected candidate"
+      "browser": "FAIL original run; corrected candidate RUNNING"
     },
     "correction": {
       "path": "06_WEB/MOI/MOI-PROTO-08-COR-001.md",
-      "sha": "b0daab819b585bd957949bca2d7c8ff3a25981c9",
+      "sha": "3f6dd064e1449bb30267235374c2b5abd0633bc3",
       "base": "497e94cd3a955779a79e0b3f94f143bb42c9b9a6",
       "candidate": "96a270a817156c8bd2ce9ddaf16f54d50cbb8ec2",
-      "status": "prepared-awaiting-new-dispatch-authorization"
+      "status": "authorized-revalidation-in-progress"
+    },
+    "revalidation": {
+      "id": 50176786046,
+      "number": 38,
+      "attempt": 1,
+      "status": "in_progress",
+      "head_sha": "96a270a817156c8bd2ce9ddaf16f54d50cbb8ec2",
+      "run_started_at": "2026-12-17T22:49:17Z",
+      "mode": "full",
+      "jobs": [
+        {
+          "id": 154738904373,
+          "name": "browser (chromium)",
+          "verification": "PASS",
+          "dependencies": "PASS",
+          "status": "in_progress"
+        },
+        {
+          "id": 154738904852,
+          "name": "browser (firefox)",
+          "verification": "PASS",
+          "dependencies": "PASS",
+          "status": "in_progress"
+        },
+        {
+          "id": 154738904891,
+          "name": "browser (webkit)",
+          "verification": "PASS",
+          "dependencies": "PASS",
+          "status": "in_progress"
+        }
+      ]
     }
   }
 }

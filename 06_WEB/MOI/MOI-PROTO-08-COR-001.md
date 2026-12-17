@@ -17,4 +17,12 @@ Fecha: 2026-12-17. Base `497e94cd3a955779a79e0b3f94f143bb42c9b9a6`, candidato `9
 - Integridad/recuperación del commit remoto y seis blobs: PASS. No Actions automáticas por push observadas.
 - Astro check, Vitest completo, build y browser del candidato corregido: NOT RUN. No se considera superada ninguna incidencia por una corrección sin revalidación.
 
-Siguiente: nuevo despacho full del mismo workflow con este SHA; requiere autorización específica conforme al contrato. No reintentar el run anterior porque ejecutaría código no corregido. No corregir otros paquetes sin su mandato.
+## Revalidación — despacho confirmado
+
+Dirección ejecuta el comando propuesto para el nuevo SHA (autorización específica mediante ejecución manual). [Run 50176786046](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50176786046), número 38, intento 1, rama `web/moi-prototype-001`, SHA `96a270a817156c8bd2ce9ddaf16f54d50cbb8ec2`, inicio 2026-12-17T22:49:17Z. En la primera consulta, los tres jobs han superado validación de entradas, checkout, verificación SHA y npm ci; instalación de navegadores en curso.
+
+- [browser (chromium) — 154738904373](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50176786046/job/154738904373): verificación SHA y dependencias PASS; resultados E2E/axe pendientes.
+- [browser (firefox) — 154738904852](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50176786046/job/154738904852): verificación SHA y dependencias PASS; resultados E2E/axe pendientes.
+- [browser (webkit) — 154738904891](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50176786046/job/154738904891): verificación SHA y dependencias PASS; resultados E2E/axe pendientes.
+
+No se reintenta el run anterior ni se modifica el candidato en ejecución. No corregir otros paquetes sin su mandato. Pendiente resultado y recuperación de evidencia.
