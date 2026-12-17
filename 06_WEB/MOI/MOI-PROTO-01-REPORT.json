@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "all": true,
+    "relations": true,
+    "exact": true,
+    "contexts": true,
+    "singleNeed": true,
+    "singleArea": true,
+    "assets": true,
+    "invalid": true
+  },
+  "sourceCommit": "47247a5141d35b569e6145648f4a287f8c544f3d",
+  "verifiedSourcePaths": {
+    "fullchain": "06_WEB/development/work-packages/EXEC-003/PT4.4/README.md",
+    "value": "05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md",
+    "clinic": "06_WEB/development/work-packages/EXEC-003/PT4.5/README.md",
+    "research": "06_WEB/development/work-packages/EXEC-002/PT3.7/COR-001/es/software-accessibility.md",
+    "demonstrators": "06_WEB/development/work-packages/EXEC-002/PT3.7/COR-001/es/applications-demonstrators.md"
+  },
+  "limitations": [
+    "Source documents retrieved, not individual capability anchors verified",
+    "Context notes generated from existing grouped rationale, not independent granular review",
+    "Human bilingual review and formal schema validation pending",
+    "No Astro execution"
+  ]
+}

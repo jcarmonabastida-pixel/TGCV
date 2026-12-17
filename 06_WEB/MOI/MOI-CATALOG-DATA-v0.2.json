@@ -1,0 +1,3143 @@
+{
+  "version": "0.2",
+  "status": "editorial-candidate",
+  "sourceCommit": "47247a5141d35b569e6145648f4a287f8c544f3d",
+  "needs": [
+    {
+      "id": "N1",
+      "label": {
+        "es": "Adaptarse a condiciones cambiantes",
+        "en": "Adapt to changing conditions"
+      }
+    },
+    {
+      "id": "N2",
+      "label": {
+        "es": "Mejorar la resiliencia",
+        "en": "Improve resilience"
+      }
+    },
+    {
+      "id": "N3",
+      "label": {
+        "es": "Aprovechar mejor los recursos",
+        "en": "Make better use of resources"
+      }
+    },
+    {
+      "id": "N4",
+      "label": {
+        "es": "Mejorar la toma de decisiones",
+        "en": "Improve decision-making"
+      }
+    },
+    {
+      "id": "N5",
+      "label": {
+        "es": "Innovar y transformar",
+        "en": "Innovate and transform"
+      }
+    },
+    {
+      "id": "N6",
+      "label": {
+        "es": "Construir valor",
+        "en": "Construct value"
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "A1",
+      "label": {
+        "es": "Transformación organizativa",
+        "en": "Organisational transformation"
+      }
+    },
+    {
+      "id": "A2",
+      "label": {
+        "es": "Innovación de productos y servicios",
+        "en": "Product and service innovation"
+      }
+    },
+    {
+      "id": "A3",
+      "label": {
+        "es": "Operaciones y procesos",
+        "en": "Operations and processes"
+      }
+    },
+    {
+      "id": "A4",
+      "label": {
+        "es": "IA y sistemas tecnológicos",
+        "en": "AI and technological systems"
+      }
+    },
+    {
+      "id": "A5",
+      "label": {
+        "es": "Alternativas de transformación e inversión",
+        "en": "Transformation and investment alternatives"
+      }
+    }
+  ],
+  "families": [
+    {
+      "id": "AP-01",
+      "label": {
+        "es": "Descubrir posibilidades",
+        "en": "Discover possibilities"
+      },
+      "description": {
+        "es": "Identificar alternativas de transformación que podrían pasar inadvertidas al analizar únicamente el funcionamiento actual.",
+        "en": "Identify transformation alternatives that may be overlooked when analysing current functioning alone."
+      }
+    },
+    {
+      "id": "AP-02",
+      "label": {
+        "es": "Comprender las condiciones de transformación",
+        "en": "Understand transformation conditions"
+      },
+      "description": {
+        "es": "Identificar qué capacidades, recursos, relaciones y restricciones hacen posible o impiden una transformación.",
+        "en": "Identify capabilities, resources, relationships and constraints that enable or prevent transformation."
+      }
+    },
+    {
+      "id": "AP-03",
+      "label": {
+        "es": "Ampliar el espacio de posibilidades",
+        "en": "Expand the possibility space"
+      },
+      "description": {
+        "es": "Diseñar intervenciones orientadas a hacer accesibles nuevas alternativas de actuación.",
+        "en": "Design interventions aimed at making new alternatives for action accessible."
+      }
+    },
+    {
+      "id": "AP-04",
+      "label": {
+        "es": "Anticipar trayectorias de transformación",
+        "en": "Anticipate transformation pathways"
+      },
+      "description": {
+        "es": "Explorar cómo las decisiones presentes pueden abrir o cerrar posibilidades futuras.",
+        "en": "Explore how present decisions could open or close future possibilities."
+      }
+    },
+    {
+      "id": "AP-05",
+      "label": {
+        "es": "Coordinar transformaciones interdependientes",
+        "en": "Coordinate interdependent transformations"
+      },
+      "description": {
+        "es": "Comprender cómo las transformaciones de una parte del sistema afectan a las posibilidades de otras.",
+        "en": "Understand how transformations in one part affect possibilities elsewhere."
+      }
+    },
+    {
+      "id": "AP-06",
+      "label": {
+        "es": "Adaptar la actuación",
+        "en": "Adapt action"
+      },
+      "description": {
+        "es": "Revisar alternativas y decisiones cuando cambian las condiciones del sistema.",
+        "en": "Review alternatives and decisions as system conditions change."
+      }
+    },
+    {
+      "id": "AP-07",
+      "label": {
+        "es": "Orientar decisiones hacia el valor",
+        "en": "Guide decisions towards value"
+      },
+      "description": {
+        "es": "Comparar alternativas atendiendo a resultados, propósitos, criterios y contextos.",
+        "en": "Compare alternatives by outcomes, purposes, criteria and contexts."
+      }
+    },
+    {
+      "id": "AP-08",
+      "label": {
+        "es": "Desarrollar la capacidad de construir valor",
+        "en": "Develop value construction capability"
+      },
+      "description": {
+        "es": "Integrar conocimiento, capacidades, decisiones y aprendizaje en procesos de transformación.",
+        "en": "Integrate knowledge, capabilities, decisions and learning in transformation processes."
+      }
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "OP-01",
+      "family": "AP-01",
+      "title": {
+        "es": "Descubrir capacidades latentes",
+        "en": "Discover latent capabilities"
+      },
+      "problem": {
+        "es": "Se desconoce qué nuevas actuaciones permitirían las capacidades existentes.",
+        "en": "Existing capabilities may enable actions not yet considered."
+      },
+      "perspective": {
+        "es": "Examinar combinaciones de capacidades y condiciones de accesibilidad.",
+        "en": "Examine combinations of capabilities and accessibility conditions."
+      },
+      "contribution": {
+        "es": "Identificar alternativas que merezcan estudio sin presuponer su viabilidad.",
+        "en": "Identify alternatives worth investigating without assuming feasibility."
+      },
+      "science": {
+        "es": "Examinar combinaciones de capacidades y condiciones de accesibilidad.",
+        "en": "Examine combinations of capabilities and accessibility conditions."
+      },
+      "assetRefs": [
+        {
+          "label": "FC06–09,13",
+          "kind": "technology"
+        },
+        {
+          "label": "VSM",
+          "kind": "methodology"
+        }
+      ],
+      "assetSummary": {
+        "es": "FC06–09,13; VSM. Representación y exploración sintética de alternativas; no descubrimiento de capacidades reales.",
+        "en": "FC06–09,13; VSM. Synthetic representation and exploration; no discovery of real capabilities."
+      },
+      "gap": {
+        "es": "Representación candidata TI; falta procedimiento específico.",
+        "en": "Candidate TI representation; specific procedure missing."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [
+          {
+            "label": "VSM",
+            "kind": "methodology",
+            "source": "value",
+            "scope": "method-defined",
+            "status": "documentary-reference"
+          }
+        ],
+        "technology": [
+          {
+            "label": "FC06–09,13",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "conceptual",
+        "partial": false,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-02",
+      "family": "AP-01",
+      "title": {
+        "es": "Identificar oportunidades entre sistemas",
+        "en": "Identify opportunities across systems"
+      },
+      "problem": {
+        "es": "Las posibilidades se analizan dentro de límites organizativos o técnicos aislados.",
+        "en": "Possibilities are analysed within isolated organisational or technical boundaries."
+      },
+      "perspective": {
+        "es": "Examinar relaciones entre sistemas y posibilidades que dependen de su interacción.",
+        "en": "Examine relationships and possibilities dependent on interaction."
+      },
+      "contribution": {
+        "es": "Formular oportunidades de integración y cooperación.",
+        "en": "Formulate integration and cooperation opportunities."
+      },
+      "science": {
+        "es": "Examinar relaciones entre sistemas y posibilidades que dependen de su interacción.",
+        "en": "Examine relationships and possibilities dependent on interaction."
+      },
+      "assetRefs": [
+        {
+          "label": "VSM relaciones",
+          "kind": "methodology"
+        },
+        {
+          "label": "FC07–09",
+          "kind": "technology"
+        }
+      ],
+      "assetSummary": {
+        "es": "VSM relaciones; FC07–09. Correspondencias y relaciones; no integración intersistemas validada.",
+        "en": "VSM relationships; FC07–09. Correspondences and relationships; no validated cross-system integration."
+      },
+      "gap": {
+        "es": "Relaciones sistémicas y accesibilidad; falta método específico.",
+        "en": "System relationships and accessibility; specific method missing."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [
+          {
+            "label": "VSM relaciones",
+            "kind": "methodology",
+            "source": "value",
+            "scope": "method-defined",
+            "status": "documentary-reference"
+          }
+        ],
+        "technology": [
+          {
+            "label": "FC07–09",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "conceptual",
+        "partial": false,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-03",
+      "family": "AP-02",
+      "title": {
+        "es": "Identificar restricciones críticas de transformación",
+        "en": "Identify critical transformation constraints"
+      },
+      "problem": {
+        "es": "Se invierte en cambios sin conocer qué condiciones impiden realizarlos.",
+        "en": "Changes may be funded without knowing what prevents their realisation."
+      },
+      "perspective": {
+        "es": "Distinguir condiciones habilitantes y restrictivas de cada alternativa.",
+        "en": "Distinguish enabling and restricting conditions for each alternative."
+      },
+      "contribution": {
+        "es": "Orientar el análisis hacia restricciones cuya modificación podría abrir opciones.",
+        "en": "Focus on constraints whose modification could open options."
+      },
+      "science": {
+        "es": "Distinguir condiciones habilitantes y restrictivas de cada alternativa.",
+        "en": "Distinguish enabling and restricting conditions for each alternative."
+      },
+      "assetRefs": [
+        {
+          "label": "FC05,19,27",
+          "kind": "technology"
+        },
+        {
+          "label": "EV-grid sintético",
+          "kind": "technology"
+        }
+      ],
+      "assetSummary": {
+        "es": "FC05,19,27; EV-grid sintético. Condiciones y diagnóstico de bloqueo operacionalizados; no diagnóstico industrial.",
+        "en": "FC05,19,27; EV-grid synthetic. Conditions and blockage diagnosis operationalised; no industrial diagnosis."
+      },
+      "gap": {
+        "es": "Condiciones de accesibilidad definidas conceptualmente; falta método aplicado revisado.",
+        "en": "Conceptual accessibility conditions; applied method not reviewed."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [],
+        "technology": [
+          {
+            "label": "FC05,19,27",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          },
+          {
+            "label": "EV-grid sintético",
+            "kind": "technology",
+            "source": "demonstrators",
+            "scope": "bounded-research",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "conceptual",
+        "partial": false,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-04",
+      "family": "AP-02",
+      "title": {
+        "es": "Comprender la dependencia de recursos y capacidades",
+        "en": "Understand resource and capability dependencies"
+      },
+      "problem": {
+        "es": "La disponibilidad de recursos no explica por sí sola qué actuaciones son realizables.",
+        "en": "Resource availability alone does not explain feasible actions."
+      },
+      "perspective": {
+        "es": "Relacionar recursos, permisos, capacidades y contexto con transformaciones concretas.",
+        "en": "Relate resources, permissions, capabilities and context to transformations."
+      },
+      "contribution": {
+        "es": "Identificar requisitos y dependencias relevantes para decidir.",
+        "en": "Identify requirements and dependencies relevant to decisions."
+      },
+      "science": {
+        "es": "Relacionar recursos, permisos, capacidades y contexto con transformaciones concretas.",
+        "en": "Relate resources, permissions, capabilities and context to transformations."
+      },
+      "assetRefs": [
+        {
+          "label": "VSM capacidades/recursos",
+          "kind": "methodology"
+        },
+        {
+          "label": "FC05",
+          "kind": "technology"
+        },
+        {
+          "label": "SWIM",
+          "kind": "technology"
+        }
+      ],
+      "assetSummary": {
+        "es": "VSM capacidades/recursos; FC05; SWIM. Método de representación y reconstrucción acotada; no asignación óptima.",
+        "en": "VSM capabilities/resources; FC05; SWIM. Bounded representation and reconstruction; no optimal allocation."
+      },
+      "gap": {
+        "es": "Fundamentos de accesibilidad; no método específico verificado.",
+        "en": "Accessibility foundations; no verified specific method."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [
+          {
+            "label": "VSM capacidades/recursos",
+            "kind": "methodology",
+            "source": "value",
+            "scope": "method-defined",
+            "status": "documentary-reference"
+          }
+        ],
+        "technology": [
+          {
+            "label": "FC05",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          },
+          {
+            "label": "SWIM",
+            "kind": "technology",
+            "source": "research",
+            "scope": "bounded-research",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "conceptual",
+        "partial": false,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-05",
+      "family": "AP-03",
+      "title": {
+        "es": "Diseñar intervenciones que abran nuevas posibilidades",
+        "en": "Design interventions that open new possibilities"
+      },
+      "problem": {
+        "es": "Las mejoras se centran en resultados inmediatos.",
+        "en": "Improvements focus on immediate outcomes."
+      },
+      "perspective": {
+        "es": "Examinar intervenciones por su efecto potencial sobre alternativas accesibles.",
+        "en": "Examine interventions for their potential effect on accessible alternatives."
+      },
+      "contribution": {
+        "es": "Diseñar cambios que habiliten actuaciones antes inaccesibles.",
+        "en": "Design changes that could enable previously inaccessible actions."
+      },
+      "science": {
+        "es": "Examinar intervenciones por su efecto potencial sobre alternativas accesibles.",
+        "en": "Examine interventions for their potential effect on accessible alternatives."
+      },
+      "assetRefs": [
+        {
+          "label": "FC11–15",
+          "kind": "technology"
+        },
+        {
+          "label": "EV-grid sintético",
+          "kind": "technology"
+        }
+      ],
+      "assetSummary": {
+        "es": "FC11–15; EV-grid sintético. Comparación de intervenciones y accesibilidad; no efecto causal o valor.",
+        "en": "FC11–15; EV-grid synthetic. Compare interventions and accessibility; no causal effect or value established."
+      },
+      "gap": {
+        "es": "Dinámica del espacio definida; falta diseño aplicado específico.",
+        "en": "Space dynamics defined; specific applied design missing."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [],
+        "technology": [
+          {
+            "label": "FC11–15",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          },
+          {
+            "label": "EV-grid sintético",
+            "kind": "technology",
+            "source": "demonstrators",
+            "scope": "bounded-research",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "conceptual",
+        "partial": false,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-06",
+      "family": "AP-03",
+      "title": {
+        "es": "Diseñar productos y servicios evolutivos",
+        "en": "Design products and services that can evolve"
+      },
+      "problem": {
+        "es": "Las decisiones de diseño pueden limitar futuras funcionalidades.",
+        "en": "Design decisions may restrict future functionality."
+      },
+      "perspective": {
+        "es": "Considerar arquitectura y condiciones de evolución desde el diseño.",
+        "en": "Consider architecture and conditions for evolution from the design stage."
+      },
+      "contribution": {
+        "es": "Explorar configuraciones que faciliten futuras ampliaciones.",
+        "en": "Explore configurations that facilitate future extensions."
+      },
+      "science": {
+        "es": "Considerar arquitectura y condiciones de evolución desde el diseño.",
+        "en": "Consider architecture and conditions for evolution from the design stage."
+      },
+      "assetRefs": [
+        {
+          "label": "FC01,05,14,16",
+          "kind": "technology"
+        }
+      ],
+      "assetSummary": {
+        "es": "FC01,05,14,16. Exploración de evolución formal; no método específico de diseño de producto.",
+        "en": "FC01,05,14,16. Formal evolution exploration; no specific product design method."
+      },
+      "gap": {
+        "es": "Anticipación candidata TI; falta método de diseño específico.",
+        "en": "Candidate TI anticipation; specific design method missing."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [],
+        "technology": [
+          {
+            "label": "FC01,05,14,16",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "conceptual",
+        "partial": false,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-07",
+      "family": "AP-04",
+      "title": {
+        "es": "Preservar las opciones estratégicas de transformación",
+        "en": "Preserve strategic transformation options"
+      },
+      "problem": {
+        "es": "Las decisiones de transformación e inversión pueden condicionar posibilidades futuras.",
+        "en": "Transformation and investment decisions may constrain future possibilities."
+      },
+      "perspective": {
+        "es": "Considerar resultados inmediatos y opciones que una transformación podría abrir o cerrar.",
+        "en": "Consider immediate outcomes and options a transformation could open or close."
+      },
+      "contribution": {
+        "es": "Incorporar la evolución del espacio accesible a la evaluación estratégica.",
+        "en": "Incorporate the evolution of accessible possibilities into strategic assessment."
+      },
+      "science": {
+        "es": "Considerar resultados inmediatos y opciones que una transformación podría abrir o cerrar.",
+        "en": "Consider immediate outcomes and options a transformation could open or close."
+      },
+      "assetRefs": [
+        {
+          "label": "FC15–23",
+          "kind": "technology"
+        },
+        {
+          "label": "VALUE A4/A6",
+          "kind": "methodology"
+        }
+      ],
+      "assetSummary": {
+        "es": "FC15–23; VALUE A4/A6. Comparación de escenarios y trayectorias, decisión documentada; no método estratégico específico.",
+        "en": "FC15–23; VALUE A4/A6. Scenario and trajectory comparison, documented decisions; no specific strategic method."
+      },
+      "gap": {
+        "es": "Anticipación candidata TI; no procedimiento estratégico verificado.",
+        "en": "Candidate TI anticipation; no verified strategic procedure."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [
+          {
+            "label": "VALUE A4/A6",
+            "kind": "methodology",
+            "source": "value",
+            "scope": "method-defined",
+            "status": "documentary-reference"
+          }
+        ],
+        "technology": [
+          {
+            "label": "FC15–23",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "conceptual",
+        "partial": false,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-08",
+      "family": "AP-04",
+      "title": {
+        "es": "Explorar trayectorias alternativas de evolución",
+        "en": "Explore alternative evolutionary pathways"
+      },
+      "problem": {
+        "es": "Los planes suelen asumir una trayectoria fija.",
+        "en": "Plans often assume a fixed pathway."
+      },
+      "perspective": {
+        "es": "Examinar secuencias de transformaciones y condiciones posteriores.",
+        "en": "Examine transformation sequences and subsequent conditions."
+      },
+      "contribution": {
+        "es": "Comparar rutas alternativas y puntos de revisión.",
+        "en": "Compare alternative routes and review points."
+      },
+      "science": {
+        "es": "Examinar secuencias de transformaciones y condiciones posteriores.",
+        "en": "Examine transformation sequences and subsequent conditions."
+      },
+      "assetRefs": [
+        {
+          "label": "FC14–18",
+          "kind": "technology"
+        },
+        {
+          "label": "SWIM",
+          "kind": "technology"
+        }
+      ],
+      "assetSummary": {
+        "es": "FC14–18; SWIM. Trayectorias computables y reconstruidas; no predicción ni óptimo global.",
+        "en": "FC14–18; SWIM. Computable and reconstructed trajectories; no prediction or global optimum."
+      },
+      "gap": {
+        "es": "Anticipación candidata TI; falta método aplicado.",
+        "en": "Candidate TI anticipation; applied method missing."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [],
+        "technology": [
+          {
+            "label": "FC14–18",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          },
+          {
+            "label": "SWIM",
+            "kind": "technology",
+            "source": "research",
+            "scope": "bounded-research",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "conceptual",
+        "partial": false,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-09",
+      "family": "AP-05",
+      "title": {
+        "es": "Coordinar transformaciones entre áreas y sistemas",
+        "en": "Coordinate transformations across areas and systems"
+      },
+      "problem": {
+        "es": "Cambios locales pueden bloquear actuaciones en otras partes.",
+        "en": "Local changes may block actions elsewhere."
+      },
+      "perspective": {
+        "es": "Examinar dependencias entre transformaciones de distintos subsistemas.",
+        "en": "Examine dependencies between transformations in subsystems."
+      },
+      "contribution": {
+        "es": "Diseñar coordinación que considere efectos cruzados.",
+        "en": "Design coordination that considers cross-system effects."
+      },
+      "science": {
+        "es": "Examinar dependencias entre transformaciones de distintos subsistemas.",
+        "en": "Examine dependencies between transformations in subsystems."
+      },
+      "assetRefs": [
+        {
+          "label": "FC05–09,27",
+          "kind": "technology"
+        },
+        {
+          "label": "VSM",
+          "kind": "methodology"
+        }
+      ],
+      "assetSummary": {
+        "es": "FC05–09,27; VSM. Dependencias y bloqueos representables; no coordinación real validada.",
+        "en": "FC05–09,27; VSM. Representable dependencies and blockers; no validated real coordination."
+      },
+      "gap": {
+        "es": "Relaciones y condiciones de accesibilidad; falta método específico.",
+        "en": "Relationships and accessibility conditions; specific method missing."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [
+          {
+            "label": "VSM",
+            "kind": "methodology",
+            "source": "value",
+            "scope": "method-defined",
+            "status": "documentary-reference"
+          }
+        ],
+        "technology": [
+          {
+            "label": "FC05–09,27",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "conceptual",
+        "partial": false,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-10",
+      "family": "AP-05",
+      "title": {
+        "es": "Diseñar ecosistemas de capacidades complementarias",
+        "en": "Design ecosystems of complementary capabilities"
+      },
+      "problem": {
+        "es": "Capacidades distribuidas no siempre pueden combinarse eficazmente.",
+        "en": "Distributed capabilities cannot always be combined effectively."
+      },
+      "perspective": {
+        "es": "Examinar condiciones de interoperabilidad y complementariedad.",
+        "en": "Examine interoperability and complementarity conditions."
+      },
+      "contribution": {
+        "es": "Explorar configuraciones colaborativas que habiliten nuevas actuaciones.",
+        "en": "Explore collaborative configurations enabling new actions."
+      },
+      "science": {
+        "es": "Examinar condiciones de interoperabilidad y complementariedad.",
+        "en": "Examine interoperability and complementarity conditions."
+      },
+      "assetRefs": [
+        {
+          "label": "VSM",
+          "kind": "methodology"
+        },
+        {
+          "label": "FC06–09",
+          "kind": "technology"
+        }
+      ],
+      "assetSummary": {
+        "es": "VSM; FC06–09. Modelado de relaciones; no diseño de ecosistemas validado.",
+        "en": "VSM; FC06–09. Relationship modelling; no validated ecosystem design."
+      },
+      "gap": {
+        "es": "Fundamentos sistémicos; falta método específico.",
+        "en": "Systems foundations; specific method missing."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [
+          {
+            "label": "VSM",
+            "kind": "methodology",
+            "source": "value",
+            "scope": "method-defined",
+            "status": "documentary-reference"
+          }
+        ],
+        "technology": [
+          {
+            "label": "FC06–09",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "conceptual",
+        "partial": false,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-11",
+      "family": "AP-06",
+      "title": {
+        "es": "Reconfigurar operaciones ante cambios del contexto",
+        "en": "Reconfigure operations as context changes"
+      },
+      "problem": {
+        "es": "Planes operativos pierden pertinencia cuando cambian condiciones.",
+        "en": "Operational plans lose relevance when conditions change."
+      },
+      "perspective": {
+        "es": "Revisar alternativas accesibles según estado y contexto.",
+        "en": "Review accessible alternatives according to state and context."
+      },
+      "contribution": {
+        "es": "Diseñar mecanismos de revisión y adaptación de decisiones.",
+        "en": "Design mechanisms for reviewing and adapting decisions."
+      },
+      "science": {
+        "es": "Revisar alternativas accesibles según estado y contexto.",
+        "en": "Review accessible alternatives according to state and context."
+      },
+      "assetRefs": [
+        {
+          "label": "FC11–16,26–30",
+          "kind": "technology"
+        },
+        {
+          "label": "SWIM",
+          "kind": "technology"
+        }
+      ],
+      "assetSummary": {
+        "es": "FC11–16,26–30; SWIM. Revisión de escenarios y ejecución sintética; no adaptación operativa real.",
+        "en": "FC11–16,26–30; SWIM. Scenario review and synthetic execution; no real operational adaptation."
+      },
+      "gap": {
+        "es": "Adaptación candidata TI; falta método operativo verificado.",
+        "en": "Candidate TI adaptation; no verified operational method."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [],
+        "technology": [
+          {
+            "label": "FC11–16,26–30",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          },
+          {
+            "label": "SWIM",
+            "kind": "technology",
+            "source": "research",
+            "scope": "bounded-research",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "conceptual",
+        "partial": false,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-12",
+      "family": "AP-06",
+      "title": {
+        "es": "Preservar y recuperar posibilidades de actuación",
+        "en": "Preserve and recover possibilities for action"
+      },
+      "problem": {
+        "es": "Una perturbación puede eliminar alternativas aunque subsistan funciones.",
+        "en": "Disruption may eliminate alternatives even when functions remain."
+      },
+      "perspective": {
+        "es": "Examinar qué posibilidades se pierden, conservan o recuperan.",
+        "en": "Examine possibilities lost, retained or recovered."
+      },
+      "contribution": {
+        "es": "Explorar estrategias de resiliencia basadas en alternativas accesibles.",
+        "en": "Explore resilience strategies based on accessible alternatives."
+      },
+      "science": {
+        "es": "Examinar qué posibilidades se pierden, conservan o recuperan.",
+        "en": "Examine possibilities lost, retained or recovered."
+      },
+      "assetRefs": [
+        {
+          "label": "FC11–16",
+          "kind": "technology"
+        },
+        {
+          "label": "EV-grid sintético",
+          "kind": "technology"
+        }
+      ],
+      "assetSummary": {
+        "es": "FC11–16; EV-grid sintético. Cambios de accesibilidad examinables; recuperación específica no acreditada.",
+        "en": "FC11–16; EV-grid synthetic. Accessibility changes examinable; specific recovery not established."
+      },
+      "gap": {
+        "es": "Dinámica de accesibilidad; falta método específico.",
+        "en": "Accessibility dynamics; specific method missing."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [],
+        "technology": [
+          {
+            "label": "FC11–16",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          },
+          {
+            "label": "EV-grid sintético",
+            "kind": "technology",
+            "source": "demonstrators",
+            "scope": "bounded-research",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "conceptual",
+        "partial": false,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-13",
+      "family": "AP-07",
+      "title": {
+        "es": "Comparar alternativas por su contribución contextual al valor",
+        "en": "Compare alternatives by their contextual contribution to value"
+      },
+      "problem": {
+        "es": "Las decisiones pueden privilegiar indicadores aislados.",
+        "en": "Decisions may favour isolated indicators."
+      },
+      "perspective": {
+        "es": "Distinguir accesibilidad, resultados y valoración contextual.",
+        "en": "Distinguish accessibility, outcomes and contextual valuation."
+      },
+      "contribution": {
+        "es": "Estructurar comparaciones que expliciten criterios, actores y compensaciones.",
+        "en": "Structure comparisons making criteria, stakeholders and trade-offs explicit."
+      },
+      "science": {
+        "es": "Distinguir accesibilidad, resultados y valoración contextual.",
+        "en": "Distinguish accessibility, outcomes and contextual valuation."
+      },
+      "assetRefs": [
+        {
+          "label": "VALUE A4/A5/A6",
+          "kind": "methodology"
+        },
+        {
+          "label": "FC19–23,31",
+          "kind": "technology"
+        }
+      ],
+      "assetSummary": {
+        "es": "VALUE A4/A5/A6; FC19–23,31. Método definido y valoración contextual heredada; comparabilidad requiere extensión.",
+        "en": "VALUE A4/A5/A6; FC19–23,31. Defined method and inherited contextual valuation; comparability requires extension."
+      },
+      "gap": {
+        "es": "VALUE DESIGN/DECIDE definidos; integración específica TGCV no validada.",
+        "en": "VALUE DESIGN/DECIDE defined; specific TGCV integration not validated."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [
+          {
+            "label": "VALUE A4/A5/A6",
+            "kind": "methodology",
+            "source": "value",
+            "scope": "method-defined",
+            "status": "documentary-reference"
+          }
+        ],
+        "technology": [
+          {
+            "label": "FC19–23,31",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "methodological",
+        "partial": true,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-14",
+      "family": "AP-07",
+      "title": {
+        "es": "Orientar inversiones hacia capacidades habilitantes",
+        "en": "Direct investment towards enabling capabilities"
+      },
+      "problem": {
+        "es": "Las inversiones se evalúan sin considerar opciones que podrían habilitar.",
+        "en": "Investment may be assessed without considering options it could enable."
+      },
+      "perspective": {
+        "es": "Relacionar inversión, condiciones de transformación y resultados potenciales.",
+        "en": "Relate investment, transformation conditions and potential outcomes."
+      },
+      "contribution": {
+        "es": "Explorar decisiones de inversión que consideren opciones futuras y costes.",
+        "en": "Explore investment decisions considering future options and costs."
+      },
+      "science": {
+        "es": "Relacionar inversión, condiciones de transformación y resultados potenciales.",
+        "en": "Relate investment, transformation conditions and potential outcomes."
+      },
+      "assetRefs": [
+        {
+          "label": "VALUE A3/A4/A6",
+          "kind": "methodology"
+        },
+        {
+          "label": "FC12–15",
+          "kind": "technology"
+        }
+      ],
+      "assetSummary": {
+        "es": "VALUE A3/A4/A6; FC12–15. Instrumentos de apoyo; no método de inversión específico.",
+        "en": "VALUE A3/A4/A6; FC12–15. Supporting instruments; no specific investment method."
+      },
+      "gap": {
+        "es": "Fundamentos de accesibilidad y valor; falta método de inversión específico.",
+        "en": "Accessibility and value foundations; specific investment method missing."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [
+          {
+            "label": "VALUE A3/A4/A6",
+            "kind": "methodology",
+            "source": "value",
+            "scope": "method-defined",
+            "status": "documentary-reference"
+          }
+        ],
+        "technology": [
+          {
+            "label": "FC12–15",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "conceptual",
+        "partial": false,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-15",
+      "family": "AP-08",
+      "title": {
+        "es": "Construir una comprensión compartida de las oportunidades",
+        "en": "Build a shared understanding of opportunities"
+      },
+      "problem": {
+        "es": "Los actores pueden discrepar sobre problemas, criterios y alternativas.",
+        "en": "Stakeholders may disagree about problems, criteria and alternatives."
+      },
+      "perspective": {
+        "es": "Integrar perspectivas del sistema mediante VALUE y VSM en desarrollo.",
+        "en": "Integrate system perspectives through VALUE and the developing VSM."
+      },
+      "contribution": {
+        "es": "Estructurar una comprensión compartida y decisiones trazables.",
+        "en": "Structure shared understanding and traceable decisions."
+      },
+      "science": {
+        "es": "Integrar perspectivas del sistema mediante VALUE y VSM en desarrollo.",
+        "en": "Integrate system perspectives through VALUE and the developing VSM."
+      },
+      "assetRefs": [
+        {
+          "label": "VALUE A1–A3",
+          "kind": "methodology"
+        },
+        {
+          "label": "CLINIC ficticio",
+          "kind": "methodology"
+        }
+      ],
+      "assetSummary": {
+        "es": "VALUE A1–A3; CLINIC ficticio. Método definido y recorrido documental; evaluación externa diferida.",
+        "en": "VALUE A1–A3; CLINIC fictional. Defined method and documented walkthrough; external evaluation deferred."
+      },
+      "gap": {
+        "es": "VALUE ALIGN/SENSE/CONNECT y VSM descritos; no eficacia validada.",
+        "en": "VALUE ALIGN/SENSE/CONNECT and VSM described; effectiveness not validated."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [
+          {
+            "label": "VALUE A1–A3",
+            "kind": "methodology",
+            "source": "value",
+            "scope": "method-defined",
+            "status": "documentary-reference"
+          },
+          {
+            "label": "CLINIC ficticio",
+            "kind": "methodology",
+            "source": "clinic",
+            "scope": "fictional-walkthrough",
+            "status": "documentary-reference"
+          }
+        ],
+        "technology": []
+      },
+      "development": {
+        "minimum": "methodological",
+        "partial": true,
+        "status": "provisional"
+      }
+    },
+    {
+      "id": "OP-16",
+      "family": "AP-08",
+      "title": {
+        "es": "Renovar la capacidad de construir valor",
+        "en": "Renew value construction capability"
+      },
+      "problem": {
+        "es": "El aprendizaje de intervenciones puede quedar desconectado de decisiones posteriores.",
+        "en": "Learning from interventions may remain disconnected from later decisions."
+      },
+      "perspective": {
+        "es": "Relacionar intención, alternativas, acción autorizada, resultados y aprendizaje.",
+        "en": "Relate intent, alternatives, authorised action, outcomes and learning."
+      },
+      "contribution": {
+        "es": "Diseñar ciclos de aprendizaje que renueven capacidades sin presuponer eficacia.",
+        "en": "Design learning cycles renewing capabilities without assuming effectiveness."
+      },
+      "science": {
+        "es": "Relacionar intención, alternativas, acción autorizada, resultados y aprendizaje.",
+        "en": "Relate intent, alternatives, authorised action, outcomes and learning."
+      },
+      "assetRefs": [
+        {
+          "label": "VALUE A7/A8",
+          "kind": "methodology"
+        },
+        {
+          "label": "FC33 nuevo",
+          "kind": "technology"
+        }
+      ],
+      "assetSummary": {
+        "es": "VALUE A7/A8; FC33 nuevo. Método de aprendizaje definido; capacidad renovada no medida, integración pendiente.",
+        "en": "VALUE A7/A8; FC33 new. Learning method defined; renewed capability not measured, integration pending."
+      },
+      "gap": {
+        "es": "VALUE LEARN y ciclo definidos; CCV no medida validada.",
+        "en": "VALUE LEARN and cycle defined; CCV not a validated measure."
+      },
+      "status": "proposed",
+      "assets": {
+        "methodology": [
+          {
+            "label": "VALUE A7/A8",
+            "kind": "methodology",
+            "source": "value",
+            "scope": "method-defined",
+            "status": "documentary-reference"
+          }
+        ],
+        "technology": [
+          {
+            "label": "FC33 nuevo",
+            "kind": "technology",
+            "source": "fullchain",
+            "scope": "historical-synthetic",
+            "status": "documentary-reference"
+          }
+        ]
+      },
+      "development": {
+        "minimum": "methodological",
+        "partial": true,
+        "status": "provisional"
+      }
+    }
+  ],
+  "matches": [
+    {
+      "op": "OP-01",
+      "need": "N5",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Identificar combinaciones de capacidades existentes para innovar; en operaciones, examinar aprovechamiento de recursos.",
+        "en": "Identify combinations for innovation; examine resource use in operations."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Descubrir capacidades latentes» en relación con la necesidad «Innovar y transformar». Identificar combinaciones de capacidades existentes para innovar; en operaciones, examinar aprovechamiento de recursos.",
+        "en": "In Organisational transformation, explore “Discover latent capabilities” in relation to the need “Innovate and transform”. Identify combinations for innovation; examine resource use in operations."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-01",
+      "need": "N5",
+      "area": "A2",
+      "kind": "direct",
+      "justification": {
+        "es": "Identificar combinaciones de capacidades existentes para innovar; en operaciones, examinar aprovechamiento de recursos.",
+        "en": "Identify combinations for innovation; examine resource use in operations."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Innovación de productos y servicios, explorar «Descubrir capacidades latentes» en relación con la necesidad «Innovar y transformar». Identificar combinaciones de capacidades existentes para innovar; en operaciones, examinar aprovechamiento de recursos.",
+        "en": "In Product and service innovation, explore “Discover latent capabilities” in relation to the need “Innovate and transform”. Identify combinations for innovation; examine resource use in operations."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-01",
+      "need": "N5",
+      "area": "A4",
+      "kind": "direct",
+      "justification": {
+        "es": "Identificar combinaciones de capacidades existentes para innovar; en operaciones, examinar aprovechamiento de recursos.",
+        "en": "Identify combinations for innovation; examine resource use in operations."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Descubrir capacidades latentes» en relación con la necesidad «Innovar y transformar». Identificar combinaciones de capacidades existentes para innovar; en operaciones, examinar aprovechamiento de recursos.",
+        "en": "In AI and technological systems, explore “Discover latent capabilities” in relation to the need “Innovate and transform”. Identify combinations for innovation; examine resource use in operations."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-01",
+      "need": "N3",
+      "area": "A3",
+      "kind": "complementary",
+      "justification": {
+        "es": "Identificar combinaciones de capacidades existentes para innovar; en operaciones, examinar aprovechamiento de recursos.",
+        "en": "Identify combinations for innovation; examine resource use in operations."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Operaciones y procesos, explorar «Descubrir capacidades latentes» en relación con la necesidad «Aprovechar mejor los recursos». Identificar combinaciones de capacidades existentes para innovar; en operaciones, examinar aprovechamiento de recursos.",
+        "en": "In Operations and processes, explore “Discover latent capabilities” in relation to the need “Make better use of resources”. Identify combinations for innovation; examine resource use in operations."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-02",
+      "need": "N5",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Explorar integración entre organizaciones o tecnologías; en productos, complementar capacidades de servicio.",
+        "en": "Explore organisational or technological integration; complement service capabilities in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Identificar oportunidades entre sistemas» en relación con la necesidad «Innovar y transformar». Explorar integración entre organizaciones o tecnologías; en productos, complementar capacidades de servicio.",
+        "en": "In Organisational transformation, explore “Identify opportunities across systems” in relation to the need “Innovate and transform”. Explore organisational or technological integration; complement service capabilities in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-02",
+      "need": "N5",
+      "area": "A4",
+      "kind": "direct",
+      "justification": {
+        "es": "Explorar integración entre organizaciones o tecnologías; en productos, complementar capacidades de servicio.",
+        "en": "Explore organisational or technological integration; complement service capabilities in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Identificar oportunidades entre sistemas» en relación con la necesidad «Innovar y transformar». Explorar integración entre organizaciones o tecnologías; en productos, complementar capacidades de servicio.",
+        "en": "In AI and technological systems, explore “Identify opportunities across systems” in relation to the need “Innovate and transform”. Explore organisational or technological integration; complement service capabilities in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-02",
+      "need": "N3",
+      "area": "A2",
+      "kind": "complementary",
+      "justification": {
+        "es": "Explorar integración entre organizaciones o tecnologías; en productos, complementar capacidades de servicio.",
+        "en": "Explore organisational or technological integration; complement service capabilities in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Innovación de productos y servicios, explorar «Identificar oportunidades entre sistemas» en relación con la necesidad «Aprovechar mejor los recursos». Explorar integración entre organizaciones o tecnologías; en productos, complementar capacidades de servicio.",
+        "en": "In Product and service innovation, explore “Identify opportunities across systems” in relation to the need “Make better use of resources”. Explore organisational or technological integration; complement service capabilities in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-03",
+      "need": "N3",
+      "area": "A3",
+      "kind": "direct",
+      "justification": {
+        "es": "Identificar restricciones de procesos o inversiones; en tecnología, revisar condiciones cambiantes.",
+        "en": "Identify process or investment constraints; review changing technological conditions."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Operaciones y procesos, explorar «Identificar restricciones críticas de transformación» en relación con la necesidad «Aprovechar mejor los recursos». Identificar restricciones de procesos o inversiones; en tecnología, revisar condiciones cambiantes.",
+        "en": "In Operations and processes, explore “Identify critical transformation constraints” in relation to the need “Make better use of resources”. Identify process or investment constraints; review changing technological conditions."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-03",
+      "need": "N3",
+      "area": "A5",
+      "kind": "direct",
+      "justification": {
+        "es": "Identificar restricciones de procesos o inversiones; en tecnología, revisar condiciones cambiantes.",
+        "en": "Identify process or investment constraints; review changing technological conditions."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Alternativas de transformación e inversión, explorar «Identificar restricciones críticas de transformación» en relación con la necesidad «Aprovechar mejor los recursos». Identificar restricciones de procesos o inversiones; en tecnología, revisar condiciones cambiantes.",
+        "en": "In Transformation and investment alternatives, explore “Identify critical transformation constraints” in relation to the need “Make better use of resources”. Identify process or investment constraints; review changing technological conditions."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-03",
+      "need": "N4",
+      "area": "A3",
+      "kind": "direct",
+      "justification": {
+        "es": "Identificar restricciones de procesos o inversiones; en tecnología, revisar condiciones cambiantes.",
+        "en": "Identify process or investment constraints; review changing technological conditions."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Operaciones y procesos, explorar «Identificar restricciones críticas de transformación» en relación con la necesidad «Mejorar la toma de decisiones». Identificar restricciones de procesos o inversiones; en tecnología, revisar condiciones cambiantes.",
+        "en": "In Operations and processes, explore “Identify critical transformation constraints” in relation to the need “Improve decision-making”. Identify process or investment constraints; review changing technological conditions."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-03",
+      "need": "N4",
+      "area": "A5",
+      "kind": "direct",
+      "justification": {
+        "es": "Identificar restricciones de procesos o inversiones; en tecnología, revisar condiciones cambiantes.",
+        "en": "Identify process or investment constraints; review changing technological conditions."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Alternativas de transformación e inversión, explorar «Identificar restricciones críticas de transformación» en relación con la necesidad «Mejorar la toma de decisiones». Identificar restricciones de procesos o inversiones; en tecnología, revisar condiciones cambiantes.",
+        "en": "In Transformation and investment alternatives, explore “Identify critical transformation constraints” in relation to the need “Improve decision-making”. Identify process or investment constraints; review changing technological conditions."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-03",
+      "need": "N1",
+      "area": "A4",
+      "kind": "complementary",
+      "justification": {
+        "es": "Identificar restricciones de procesos o inversiones; en tecnología, revisar condiciones cambiantes.",
+        "en": "Identify process or investment constraints; review changing technological conditions."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Identificar restricciones críticas de transformación» en relación con la necesidad «Adaptarse a condiciones cambiantes». Identificar restricciones de procesos o inversiones; en tecnología, revisar condiciones cambiantes.",
+        "en": "In AI and technological systems, explore “Identify critical transformation constraints” in relation to the need “Adapt to changing conditions”. Identify process or investment constraints; review changing technological conditions."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-04",
+      "need": "N3",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Relacionar recursos y capacidades con actuaciones concretas; en inversión, explicitar requisitos.",
+        "en": "Relate resources and capabilities to actions; clarify investment requirements."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Comprender la dependencia de recursos y capacidades» en relación con la necesidad «Aprovechar mejor los recursos». Relacionar recursos y capacidades con actuaciones concretas; en inversión, explicitar requisitos.",
+        "en": "In Organisational transformation, explore “Understand resource and capability dependencies” in relation to the need “Make better use of resources”. Relate resources and capabilities to actions; clarify investment requirements."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-04",
+      "need": "N3",
+      "area": "A3",
+      "kind": "direct",
+      "justification": {
+        "es": "Relacionar recursos y capacidades con actuaciones concretas; en inversión, explicitar requisitos.",
+        "en": "Relate resources and capabilities to actions; clarify investment requirements."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Operaciones y procesos, explorar «Comprender la dependencia de recursos y capacidades» en relación con la necesidad «Aprovechar mejor los recursos». Relacionar recursos y capacidades con actuaciones concretas; en inversión, explicitar requisitos.",
+        "en": "In Operations and processes, explore “Understand resource and capability dependencies” in relation to the need “Make better use of resources”. Relate resources and capabilities to actions; clarify investment requirements."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-04",
+      "need": "N3",
+      "area": "A4",
+      "kind": "direct",
+      "justification": {
+        "es": "Relacionar recursos y capacidades con actuaciones concretas; en inversión, explicitar requisitos.",
+        "en": "Relate resources and capabilities to actions; clarify investment requirements."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Comprender la dependencia de recursos y capacidades» en relación con la necesidad «Aprovechar mejor los recursos». Relacionar recursos y capacidades con actuaciones concretas; en inversión, explicitar requisitos.",
+        "en": "In AI and technological systems, explore “Understand resource and capability dependencies” in relation to the need “Make better use of resources”. Relate resources and capabilities to actions; clarify investment requirements."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-04",
+      "need": "N4",
+      "area": "A5",
+      "kind": "complementary",
+      "justification": {
+        "es": "Relacionar recursos y capacidades con actuaciones concretas; en inversión, explicitar requisitos.",
+        "en": "Relate resources and capabilities to actions; clarify investment requirements."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Alternativas de transformación e inversión, explorar «Comprender la dependencia de recursos y capacidades» en relación con la necesidad «Mejorar la toma de decisiones». Relacionar recursos y capacidades con actuaciones concretas; en inversión, explicitar requisitos.",
+        "en": "In Transformation and investment alternatives, explore “Understand resource and capability dependencies” in relation to the need “Improve decision-making”. Relate resources and capabilities to actions; clarify investment requirements."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-05",
+      "need": "N5",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Diseñar cambios habilitantes en estructuras, procesos o tecnología; en inversión, explorar contribución contextual.",
+        "en": "Design enabling structural, process or technology changes; explore contextual contribution in investment."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Diseñar intervenciones que abran nuevas posibilidades» en relación con la necesidad «Innovar y transformar». Diseñar cambios habilitantes en estructuras, procesos o tecnología; en inversión, explorar contribución contextual.",
+        "en": "In Organisational transformation, explore “Design interventions that open new possibilities” in relation to the need “Innovate and transform”. Design enabling structural, process or technology changes; explore contextual contribution in investment."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-05",
+      "need": "N5",
+      "area": "A3",
+      "kind": "direct",
+      "justification": {
+        "es": "Diseñar cambios habilitantes en estructuras, procesos o tecnología; en inversión, explorar contribución contextual.",
+        "en": "Design enabling structural, process or technology changes; explore contextual contribution in investment."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Operaciones y procesos, explorar «Diseñar intervenciones que abran nuevas posibilidades» en relación con la necesidad «Innovar y transformar». Diseñar cambios habilitantes en estructuras, procesos o tecnología; en inversión, explorar contribución contextual.",
+        "en": "In Operations and processes, explore “Design interventions that open new possibilities” in relation to the need “Innovate and transform”. Design enabling structural, process or technology changes; explore contextual contribution in investment."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-05",
+      "need": "N5",
+      "area": "A4",
+      "kind": "direct",
+      "justification": {
+        "es": "Diseñar cambios habilitantes en estructuras, procesos o tecnología; en inversión, explorar contribución contextual.",
+        "en": "Design enabling structural, process or technology changes; explore contextual contribution in investment."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Diseñar intervenciones que abran nuevas posibilidades» en relación con la necesidad «Innovar y transformar». Diseñar cambios habilitantes en estructuras, procesos o tecnología; en inversión, explorar contribución contextual.",
+        "en": "In AI and technological systems, explore “Design interventions that open new possibilities” in relation to the need “Innovate and transform”. Design enabling structural, process or technology changes; explore contextual contribution in investment."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-05",
+      "need": "N6",
+      "area": "A5",
+      "kind": "complementary",
+      "justification": {
+        "es": "Diseñar cambios habilitantes en estructuras, procesos o tecnología; en inversión, explorar contribución contextual.",
+        "en": "Design enabling structural, process or technology changes; explore contextual contribution in investment."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Alternativas de transformación e inversión, explorar «Diseñar intervenciones que abran nuevas posibilidades» en relación con la necesidad «Construir valor». Diseñar cambios habilitantes en estructuras, procesos o tecnología; en inversión, explorar contribución contextual.",
+        "en": "In Transformation and investment alternatives, explore “Design interventions that open new possibilities” in relation to the need “Construct value”. Design enabling structural, process or technology changes; explore contextual contribution in investment."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-06",
+      "need": "N5",
+      "area": "A2",
+      "kind": "direct",
+      "justification": {
+        "es": "Diseñar productos que admitan evolución; en tecnología, comparar arquitecturas y dependencias.",
+        "en": "Design evolvable products; compare architectures and dependencies in technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Innovación de productos y servicios, explorar «Diseñar productos y servicios evolutivos» en relación con la necesidad «Innovar y transformar». Diseñar productos que admitan evolución; en tecnología, comparar arquitecturas y dependencias.",
+        "en": "In Product and service innovation, explore “Design products and services that can evolve” in relation to the need “Innovate and transform”. Design evolvable products; compare architectures and dependencies in technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-06",
+      "need": "N1",
+      "area": "A2",
+      "kind": "direct",
+      "justification": {
+        "es": "Diseñar productos que admitan evolución; en tecnología, comparar arquitecturas y dependencias.",
+        "en": "Design evolvable products; compare architectures and dependencies in technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Innovación de productos y servicios, explorar «Diseñar productos y servicios evolutivos» en relación con la necesidad «Adaptarse a condiciones cambiantes». Diseñar productos que admitan evolución; en tecnología, comparar arquitecturas y dependencias.",
+        "en": "In Product and service innovation, explore “Design products and services that can evolve” in relation to the need “Adapt to changing conditions”. Design evolvable products; compare architectures and dependencies in technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-06",
+      "need": "N4",
+      "area": "A4",
+      "kind": "complementary",
+      "justification": {
+        "es": "Diseñar productos que admitan evolución; en tecnología, comparar arquitecturas y dependencias.",
+        "en": "Design evolvable products; compare architectures and dependencies in technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Diseñar productos y servicios evolutivos» en relación con la necesidad «Mejorar la toma de decisiones». Diseñar productos que admitan evolución; en tecnología, comparar arquitecturas y dependencias.",
+        "en": "In AI and technological systems, explore “Design products and services that can evolve” in relation to the need “Improve decision-making”. Design evolvable products; compare architectures and dependencies in technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-07",
+      "need": "N1",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Preservar opciones ante cambios y decisiones estratégicas; en productos, considerar valor futuro de flexibilidad.",
+        "en": "Preserve options under change and strategic decisions; consider future flexibility value in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Preservar las opciones estratégicas de transformación» en relación con la necesidad «Adaptarse a condiciones cambiantes». Preservar opciones ante cambios y decisiones estratégicas; en productos, considerar valor futuro de flexibilidad.",
+        "en": "In Organisational transformation, explore “Preserve strategic transformation options” in relation to the need “Adapt to changing conditions”. Preserve options under change and strategic decisions; consider future flexibility value in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-07",
+      "need": "N1",
+      "area": "A5",
+      "kind": "direct",
+      "justification": {
+        "es": "Preservar opciones ante cambios y decisiones estratégicas; en productos, considerar valor futuro de flexibilidad.",
+        "en": "Preserve options under change and strategic decisions; consider future flexibility value in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Alternativas de transformación e inversión, explorar «Preservar las opciones estratégicas de transformación» en relación con la necesidad «Adaptarse a condiciones cambiantes». Preservar opciones ante cambios y decisiones estratégicas; en productos, considerar valor futuro de flexibilidad.",
+        "en": "In Transformation and investment alternatives, explore “Preserve strategic transformation options” in relation to the need “Adapt to changing conditions”. Preserve options under change and strategic decisions; consider future flexibility value in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-07",
+      "need": "N4",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Preservar opciones ante cambios y decisiones estratégicas; en productos, considerar valor futuro de flexibilidad.",
+        "en": "Preserve options under change and strategic decisions; consider future flexibility value in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Preservar las opciones estratégicas de transformación» en relación con la necesidad «Mejorar la toma de decisiones». Preservar opciones ante cambios y decisiones estratégicas; en productos, considerar valor futuro de flexibilidad.",
+        "en": "In Organisational transformation, explore “Preserve strategic transformation options” in relation to the need “Improve decision-making”. Preserve options under change and strategic decisions; consider future flexibility value in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-07",
+      "need": "N4",
+      "area": "A5",
+      "kind": "direct",
+      "justification": {
+        "es": "Preservar opciones ante cambios y decisiones estratégicas; en productos, considerar valor futuro de flexibilidad.",
+        "en": "Preserve options under change and strategic decisions; consider future flexibility value in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Alternativas de transformación e inversión, explorar «Preservar las opciones estratégicas de transformación» en relación con la necesidad «Mejorar la toma de decisiones». Preservar opciones ante cambios y decisiones estratégicas; en productos, considerar valor futuro de flexibilidad.",
+        "en": "In Transformation and investment alternatives, explore “Preserve strategic transformation options” in relation to the need “Improve decision-making”. Preserve options under change and strategic decisions; consider future flexibility value in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-07",
+      "need": "N6",
+      "area": "A2",
+      "kind": "complementary",
+      "justification": {
+        "es": "Preservar opciones ante cambios y decisiones estratégicas; en productos, considerar valor futuro de flexibilidad.",
+        "en": "Preserve options under change and strategic decisions; consider future flexibility value in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Innovación de productos y servicios, explorar «Preservar las opciones estratégicas de transformación» en relación con la necesidad «Construir valor». Preservar opciones ante cambios y decisiones estratégicas; en productos, considerar valor futuro de flexibilidad.",
+        "en": "In Product and service innovation, explore “Preserve strategic transformation options” in relation to the need “Construct value”. Preserve options under change and strategic decisions; consider future flexibility value in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-08",
+      "need": "N1",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Comparar secuencias de evolución organizativa o estratégica; en productos y tecnología, explorar rutas de innovación.",
+        "en": "Compare organisational or strategic sequences; explore innovation routes in products and technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Explorar trayectorias alternativas de evolución» en relación con la necesidad «Adaptarse a condiciones cambiantes». Comparar secuencias de evolución organizativa o estratégica; en productos y tecnología, explorar rutas de innovación.",
+        "en": "In Organisational transformation, explore “Explore alternative evolutionary pathways” in relation to the need “Adapt to changing conditions”. Compare organisational or strategic sequences; explore innovation routes in products and technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-08",
+      "need": "N1",
+      "area": "A5",
+      "kind": "direct",
+      "justification": {
+        "es": "Comparar secuencias de evolución organizativa o estratégica; en productos y tecnología, explorar rutas de innovación.",
+        "en": "Compare organisational or strategic sequences; explore innovation routes in products and technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Alternativas de transformación e inversión, explorar «Explorar trayectorias alternativas de evolución» en relación con la necesidad «Adaptarse a condiciones cambiantes». Comparar secuencias de evolución organizativa o estratégica; en productos y tecnología, explorar rutas de innovación.",
+        "en": "In Transformation and investment alternatives, explore “Explore alternative evolutionary pathways” in relation to the need “Adapt to changing conditions”. Compare organisational or strategic sequences; explore innovation routes in products and technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-08",
+      "need": "N4",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Comparar secuencias de evolución organizativa o estratégica; en productos y tecnología, explorar rutas de innovación.",
+        "en": "Compare organisational or strategic sequences; explore innovation routes in products and technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Explorar trayectorias alternativas de evolución» en relación con la necesidad «Mejorar la toma de decisiones». Comparar secuencias de evolución organizativa o estratégica; en productos y tecnología, explorar rutas de innovación.",
+        "en": "In Organisational transformation, explore “Explore alternative evolutionary pathways” in relation to the need “Improve decision-making”. Compare organisational or strategic sequences; explore innovation routes in products and technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-08",
+      "need": "N4",
+      "area": "A5",
+      "kind": "direct",
+      "justification": {
+        "es": "Comparar secuencias de evolución organizativa o estratégica; en productos y tecnología, explorar rutas de innovación.",
+        "en": "Compare organisational or strategic sequences; explore innovation routes in products and technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Alternativas de transformación e inversión, explorar «Explorar trayectorias alternativas de evolución» en relación con la necesidad «Mejorar la toma de decisiones». Comparar secuencias de evolución organizativa o estratégica; en productos y tecnología, explorar rutas de innovación.",
+        "en": "In Transformation and investment alternatives, explore “Explore alternative evolutionary pathways” in relation to the need “Improve decision-making”. Compare organisational or strategic sequences; explore innovation routes in products and technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-08",
+      "need": "N5",
+      "area": "A2",
+      "kind": "complementary",
+      "justification": {
+        "es": "Comparar secuencias de evolución organizativa o estratégica; en productos y tecnología, explorar rutas de innovación.",
+        "en": "Compare organisational or strategic sequences; explore innovation routes in products and technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Innovación de productos y servicios, explorar «Explorar trayectorias alternativas de evolución» en relación con la necesidad «Innovar y transformar». Comparar secuencias de evolución organizativa o estratégica; en productos y tecnología, explorar rutas de innovación.",
+        "en": "In Product and service innovation, explore “Explore alternative evolutionary pathways” in relation to the need “Innovate and transform”. Compare organisational or strategic sequences; explore innovation routes in products and technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-08",
+      "need": "N5",
+      "area": "A4",
+      "kind": "complementary",
+      "justification": {
+        "es": "Comparar secuencias de evolución organizativa o estratégica; en productos y tecnología, explorar rutas de innovación.",
+        "en": "Compare organisational or strategic sequences; explore innovation routes in products and technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Explorar trayectorias alternativas de evolución» en relación con la necesidad «Innovar y transformar». Comparar secuencias de evolución organizativa o estratégica; en productos y tecnología, explorar rutas de innovación.",
+        "en": "In AI and technological systems, explore “Explore alternative evolutionary pathways” in relation to the need “Innovate and transform”. Compare organisational or strategic sequences; explore innovation routes in products and technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-09",
+      "need": "N1",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos.",
+        "en": "Coordinate dependent changes for adaptation and continuity; examine shared resources in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Coordinar transformaciones entre áreas y sistemas» en relación con la necesidad «Adaptarse a condiciones cambiantes». Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos.",
+        "en": "In Organisational transformation, explore “Coordinate transformations across areas and systems” in relation to the need “Adapt to changing conditions”. Coordinate dependent changes for adaptation and continuity; examine shared resources in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-09",
+      "need": "N1",
+      "area": "A3",
+      "kind": "direct",
+      "justification": {
+        "es": "Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos.",
+        "en": "Coordinate dependent changes for adaptation and continuity; examine shared resources in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Operaciones y procesos, explorar «Coordinar transformaciones entre áreas y sistemas» en relación con la necesidad «Adaptarse a condiciones cambiantes». Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos.",
+        "en": "In Operations and processes, explore “Coordinate transformations across areas and systems” in relation to the need “Adapt to changing conditions”. Coordinate dependent changes for adaptation and continuity; examine shared resources in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-09",
+      "need": "N1",
+      "area": "A4",
+      "kind": "direct",
+      "justification": {
+        "es": "Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos.",
+        "en": "Coordinate dependent changes for adaptation and continuity; examine shared resources in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Coordinar transformaciones entre áreas y sistemas» en relación con la necesidad «Adaptarse a condiciones cambiantes». Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos.",
+        "en": "In AI and technological systems, explore “Coordinate transformations across areas and systems” in relation to the need “Adapt to changing conditions”. Coordinate dependent changes for adaptation and continuity; examine shared resources in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-09",
+      "need": "N2",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos.",
+        "en": "Coordinate dependent changes for adaptation and continuity; examine shared resources in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Coordinar transformaciones entre áreas y sistemas» en relación con la necesidad «Mejorar la resiliencia». Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos.",
+        "en": "In Organisational transformation, explore “Coordinate transformations across areas and systems” in relation to the need “Improve resilience”. Coordinate dependent changes for adaptation and continuity; examine shared resources in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-09",
+      "need": "N2",
+      "area": "A3",
+      "kind": "direct",
+      "justification": {
+        "es": "Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos.",
+        "en": "Coordinate dependent changes for adaptation and continuity; examine shared resources in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Operaciones y procesos, explorar «Coordinar transformaciones entre áreas y sistemas» en relación con la necesidad «Mejorar la resiliencia». Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos.",
+        "en": "In Operations and processes, explore “Coordinate transformations across areas and systems” in relation to the need “Improve resilience”. Coordinate dependent changes for adaptation and continuity; examine shared resources in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-09",
+      "need": "N2",
+      "area": "A4",
+      "kind": "direct",
+      "justification": {
+        "es": "Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos.",
+        "en": "Coordinate dependent changes for adaptation and continuity; examine shared resources in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Coordinar transformaciones entre áreas y sistemas» en relación con la necesidad «Mejorar la resiliencia». Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos.",
+        "en": "In AI and technological systems, explore “Coordinate transformations across areas and systems” in relation to the need “Improve resilience”. Coordinate dependent changes for adaptation and continuity; examine shared resources in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-09",
+      "need": "N3",
+      "area": "A2",
+      "kind": "complementary",
+      "justification": {
+        "es": "Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos.",
+        "en": "Coordinate dependent changes for adaptation and continuity; examine shared resources in products."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Innovación de productos y servicios, explorar «Coordinar transformaciones entre áreas y sistemas» en relación con la necesidad «Aprovechar mejor los recursos». Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos.",
+        "en": "In Product and service innovation, explore “Coordinate transformations across areas and systems” in relation to the need “Make better use of resources”. Coordinate dependent changes for adaptation and continuity; examine shared resources in products."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-10",
+      "need": "N5",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Combinar capacidades distribuidas; en productos y servicios, explorar valor de cooperación.",
+        "en": "Combine distributed capabilities; explore cooperation value in products and services."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Diseñar ecosistemas de capacidades complementarias» en relación con la necesidad «Innovar y transformar». Combinar capacidades distribuidas; en productos y servicios, explorar valor de cooperación.",
+        "en": "In Organisational transformation, explore “Design ecosystems of complementary capabilities” in relation to the need “Innovate and transform”. Combine distributed capabilities; explore cooperation value in products and services."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-10",
+      "need": "N5",
+      "area": "A4",
+      "kind": "direct",
+      "justification": {
+        "es": "Combinar capacidades distribuidas; en productos y servicios, explorar valor de cooperación.",
+        "en": "Combine distributed capabilities; explore cooperation value in products and services."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Diseñar ecosistemas de capacidades complementarias» en relación con la necesidad «Innovar y transformar». Combinar capacidades distribuidas; en productos y servicios, explorar valor de cooperación.",
+        "en": "In AI and technological systems, explore “Design ecosystems of complementary capabilities” in relation to the need “Innovate and transform”. Combine distributed capabilities; explore cooperation value in products and services."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-10",
+      "need": "N3",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Combinar capacidades distribuidas; en productos y servicios, explorar valor de cooperación.",
+        "en": "Combine distributed capabilities; explore cooperation value in products and services."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Diseñar ecosistemas de capacidades complementarias» en relación con la necesidad «Aprovechar mejor los recursos». Combinar capacidades distribuidas; en productos y servicios, explorar valor de cooperación.",
+        "en": "In Organisational transformation, explore “Design ecosystems of complementary capabilities” in relation to the need “Make better use of resources”. Combine distributed capabilities; explore cooperation value in products and services."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-10",
+      "need": "N3",
+      "area": "A4",
+      "kind": "direct",
+      "justification": {
+        "es": "Combinar capacidades distribuidas; en productos y servicios, explorar valor de cooperación.",
+        "en": "Combine distributed capabilities; explore cooperation value in products and services."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Diseñar ecosistemas de capacidades complementarias» en relación con la necesidad «Aprovechar mejor los recursos». Combinar capacidades distribuidas; en productos y servicios, explorar valor de cooperación.",
+        "en": "In AI and technological systems, explore “Design ecosystems of complementary capabilities” in relation to the need “Make better use of resources”. Combine distributed capabilities; explore cooperation value in products and services."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-10",
+      "need": "N6",
+      "area": "A2",
+      "kind": "complementary",
+      "justification": {
+        "es": "Combinar capacidades distribuidas; en productos y servicios, explorar valor de cooperación.",
+        "en": "Combine distributed capabilities; explore cooperation value in products and services."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Innovación de productos y servicios, explorar «Diseñar ecosistemas de capacidades complementarias» en relación con la necesidad «Construir valor». Combinar capacidades distribuidas; en productos y servicios, explorar valor de cooperación.",
+        "en": "In Product and service innovation, explore “Design ecosystems of complementary capabilities” in relation to the need “Construct value”. Combine distributed capabilities; explore cooperation value in products and services."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-11",
+      "need": "N1",
+      "area": "A3",
+      "kind": "direct",
+      "justification": {
+        "es": "Revisar alternativas operativas y tecnológicas ante cambios; en organización, reconsiderar asignación de recursos.",
+        "en": "Review operational and technological alternatives; reconsider organisational resource allocation."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Operaciones y procesos, explorar «Reconfigurar operaciones ante cambios del contexto» en relación con la necesidad «Adaptarse a condiciones cambiantes». Revisar alternativas operativas y tecnológicas ante cambios; en organización, reconsiderar asignación de recursos.",
+        "en": "In Operations and processes, explore “Reconfigure operations as context changes” in relation to the need “Adapt to changing conditions”. Review operational and technological alternatives; reconsider organisational resource allocation."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-11",
+      "need": "N1",
+      "area": "A4",
+      "kind": "direct",
+      "justification": {
+        "es": "Revisar alternativas operativas y tecnológicas ante cambios; en organización, reconsiderar asignación de recursos.",
+        "en": "Review operational and technological alternatives; reconsider organisational resource allocation."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Reconfigurar operaciones ante cambios del contexto» en relación con la necesidad «Adaptarse a condiciones cambiantes». Revisar alternativas operativas y tecnológicas ante cambios; en organización, reconsiderar asignación de recursos.",
+        "en": "In AI and technological systems, explore “Reconfigure operations as context changes” in relation to the need “Adapt to changing conditions”. Review operational and technological alternatives; reconsider organisational resource allocation."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-11",
+      "need": "N2",
+      "area": "A3",
+      "kind": "direct",
+      "justification": {
+        "es": "Revisar alternativas operativas y tecnológicas ante cambios; en organización, reconsiderar asignación de recursos.",
+        "en": "Review operational and technological alternatives; reconsider organisational resource allocation."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Operaciones y procesos, explorar «Reconfigurar operaciones ante cambios del contexto» en relación con la necesidad «Mejorar la resiliencia». Revisar alternativas operativas y tecnológicas ante cambios; en organización, reconsiderar asignación de recursos.",
+        "en": "In Operations and processes, explore “Reconfigure operations as context changes” in relation to the need “Improve resilience”. Review operational and technological alternatives; reconsider organisational resource allocation."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-11",
+      "need": "N2",
+      "area": "A4",
+      "kind": "direct",
+      "justification": {
+        "es": "Revisar alternativas operativas y tecnológicas ante cambios; en organización, reconsiderar asignación de recursos.",
+        "en": "Review operational and technological alternatives; reconsider organisational resource allocation."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Reconfigurar operaciones ante cambios del contexto» en relación con la necesidad «Mejorar la resiliencia». Revisar alternativas operativas y tecnológicas ante cambios; en organización, reconsiderar asignación de recursos.",
+        "en": "In AI and technological systems, explore “Reconfigure operations as context changes” in relation to the need “Improve resilience”. Review operational and technological alternatives; reconsider organisational resource allocation."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-11",
+      "need": "N3",
+      "area": "A1",
+      "kind": "complementary",
+      "justification": {
+        "es": "Revisar alternativas operativas y tecnológicas ante cambios; en organización, reconsiderar asignación de recursos.",
+        "en": "Review operational and technological alternatives; reconsider organisational resource allocation."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Reconfigurar operaciones ante cambios del contexto» en relación con la necesidad «Aprovechar mejor los recursos». Revisar alternativas operativas y tecnológicas ante cambios; en organización, reconsiderar asignación de recursos.",
+        "en": "In Organisational transformation, explore “Reconfigure operations as context changes” in relation to the need “Make better use of resources”. Review operational and technological alternatives; reconsider organisational resource allocation."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-12",
+      "need": "N2",
+      "area": "A3",
+      "kind": "direct",
+      "justification": {
+        "es": "Explorar conservación y recuperación de alternativas operativas o técnicas; en organización, adaptar capacidades.",
+        "en": "Explore preservation and recovery of operational or technical alternatives; adapt organisational capabilities."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Operaciones y procesos, explorar «Preservar y recuperar posibilidades de actuación» en relación con la necesidad «Mejorar la resiliencia». Explorar conservación y recuperación de alternativas operativas o técnicas; en organización, adaptar capacidades.",
+        "en": "In Operations and processes, explore “Preserve and recover possibilities for action” in relation to the need “Improve resilience”. Explore preservation and recovery of operational or technical alternatives; adapt organisational capabilities."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-12",
+      "need": "N2",
+      "area": "A4",
+      "kind": "direct",
+      "justification": {
+        "es": "Explorar conservación y recuperación de alternativas operativas o técnicas; en organización, adaptar capacidades.",
+        "en": "Explore preservation and recovery of operational or technical alternatives; adapt organisational capabilities."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Preservar y recuperar posibilidades de actuación» en relación con la necesidad «Mejorar la resiliencia». Explorar conservación y recuperación de alternativas operativas o técnicas; en organización, adaptar capacidades.",
+        "en": "In AI and technological systems, explore “Preserve and recover possibilities for action” in relation to the need “Improve resilience”. Explore preservation and recovery of operational or technical alternatives; adapt organisational capabilities."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-12",
+      "need": "N1",
+      "area": "A1",
+      "kind": "complementary",
+      "justification": {
+        "es": "Explorar conservación y recuperación de alternativas operativas o técnicas; en organización, adaptar capacidades.",
+        "en": "Explore preservation and recovery of operational or technical alternatives; adapt organisational capabilities."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Preservar y recuperar posibilidades de actuación» en relación con la necesidad «Adaptarse a condiciones cambiantes». Explorar conservación y recuperación de alternativas operativas o técnicas; en organización, adaptar capacidades.",
+        "en": "In Organisational transformation, explore “Preserve and recover possibilities for action” in relation to the need “Adapt to changing conditions”. Explore preservation and recovery of operational or technical alternatives; adapt organisational capabilities."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-13",
+      "need": "N4",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Comparar alternativas por su contribución contextual al valor» en relación con la necesidad «Mejorar la toma de decisiones». Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "In Organisational transformation, explore “Compare alternatives by their contextual contribution to value” in relation to the need “Improve decision-making”. Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-13",
+      "need": "N4",
+      "area": "A2",
+      "kind": "direct",
+      "justification": {
+        "es": "Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Innovación de productos y servicios, explorar «Comparar alternativas por su contribución contextual al valor» en relación con la necesidad «Mejorar la toma de decisiones». Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "In Product and service innovation, explore “Compare alternatives by their contextual contribution to value” in relation to the need “Improve decision-making”. Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-13",
+      "need": "N4",
+      "area": "A3",
+      "kind": "direct",
+      "justification": {
+        "es": "Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Operaciones y procesos, explorar «Comparar alternativas por su contribución contextual al valor» en relación con la necesidad «Mejorar la toma de decisiones». Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "In Operations and processes, explore “Compare alternatives by their contextual contribution to value” in relation to the need “Improve decision-making”. Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-13",
+      "need": "N4",
+      "area": "A4",
+      "kind": "direct",
+      "justification": {
+        "es": "Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Comparar alternativas por su contribución contextual al valor» en relación con la necesidad «Mejorar la toma de decisiones». Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "In AI and technological systems, explore “Compare alternatives by their contextual contribution to value” in relation to the need “Improve decision-making”. Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-13",
+      "need": "N4",
+      "area": "A5",
+      "kind": "direct",
+      "justification": {
+        "es": "Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Alternativas de transformación e inversión, explorar «Comparar alternativas por su contribución contextual al valor» en relación con la necesidad «Mejorar la toma de decisiones». Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "In Transformation and investment alternatives, explore “Compare alternatives by their contextual contribution to value” in relation to the need “Improve decision-making”. Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-13",
+      "need": "N6",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Comparar alternativas por su contribución contextual al valor» en relación con la necesidad «Construir valor». Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "In Organisational transformation, explore “Compare alternatives by their contextual contribution to value” in relation to the need “Construct value”. Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-13",
+      "need": "N6",
+      "area": "A2",
+      "kind": "direct",
+      "justification": {
+        "es": "Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Innovación de productos y servicios, explorar «Comparar alternativas por su contribución contextual al valor» en relación con la necesidad «Construir valor». Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "In Product and service innovation, explore “Compare alternatives by their contextual contribution to value” in relation to the need “Construct value”. Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-13",
+      "need": "N6",
+      "area": "A3",
+      "kind": "direct",
+      "justification": {
+        "es": "Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Operaciones y procesos, explorar «Comparar alternativas por su contribución contextual al valor» en relación con la necesidad «Construir valor». Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "In Operations and processes, explore “Compare alternatives by their contextual contribution to value” in relation to the need “Construct value”. Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-13",
+      "need": "N6",
+      "area": "A4",
+      "kind": "direct",
+      "justification": {
+        "es": "Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Comparar alternativas por su contribución contextual al valor» en relación con la necesidad «Construir valor». Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "In AI and technological systems, explore “Compare alternatives by their contextual contribution to value” in relation to the need “Construct value”. Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-13",
+      "need": "N6",
+      "area": "A5",
+      "kind": "direct",
+      "justification": {
+        "es": "Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Alternativas de transformación e inversión, explorar «Comparar alternativas por su contribución contextual al valor» en relación con la necesidad «Construir valor». Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales.",
+        "en": "In Transformation and investment alternatives, explore “Compare alternatives by their contextual contribution to value” in relation to the need “Construct value”. Compare alternatives in each domain by outcomes, stakeholders and contextual criteria."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-14",
+      "need": "N3",
+      "area": "A5",
+      "kind": "direct",
+      "justification": {
+        "es": "Examinar inversiones habilitantes; en organización y tecnología, explorar valor contextual de capacidades.",
+        "en": "Examine enabling investments; explore contextual capability value in organisation and technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Alternativas de transformación e inversión, explorar «Orientar inversiones hacia capacidades habilitantes» en relación con la necesidad «Aprovechar mejor los recursos». Examinar inversiones habilitantes; en organización y tecnología, explorar valor contextual de capacidades.",
+        "en": "In Transformation and investment alternatives, explore “Direct investment towards enabling capabilities” in relation to the need “Make better use of resources”. Examine enabling investments; explore contextual capability value in organisation and technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-14",
+      "need": "N4",
+      "area": "A5",
+      "kind": "direct",
+      "justification": {
+        "es": "Examinar inversiones habilitantes; en organización y tecnología, explorar valor contextual de capacidades.",
+        "en": "Examine enabling investments; explore contextual capability value in organisation and technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Alternativas de transformación e inversión, explorar «Orientar inversiones hacia capacidades habilitantes» en relación con la necesidad «Mejorar la toma de decisiones». Examinar inversiones habilitantes; en organización y tecnología, explorar valor contextual de capacidades.",
+        "en": "In Transformation and investment alternatives, explore “Direct investment towards enabling capabilities” in relation to the need “Improve decision-making”. Examine enabling investments; explore contextual capability value in organisation and technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-14",
+      "need": "N6",
+      "area": "A1",
+      "kind": "complementary",
+      "justification": {
+        "es": "Examinar inversiones habilitantes; en organización y tecnología, explorar valor contextual de capacidades.",
+        "en": "Examine enabling investments; explore contextual capability value in organisation and technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Orientar inversiones hacia capacidades habilitantes» en relación con la necesidad «Construir valor». Examinar inversiones habilitantes; en organización y tecnología, explorar valor contextual de capacidades.",
+        "en": "In Organisational transformation, explore “Direct investment towards enabling capabilities” in relation to the need “Construct value”. Examine enabling investments; explore contextual capability value in organisation and technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-14",
+      "need": "N6",
+      "area": "A4",
+      "kind": "complementary",
+      "justification": {
+        "es": "Examinar inversiones habilitantes; en organización y tecnología, explorar valor contextual de capacidades.",
+        "en": "Examine enabling investments; explore contextual capability value in organisation and technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Orientar inversiones hacia capacidades habilitantes» en relación con la necesidad «Construir valor». Examinar inversiones habilitantes; en organización y tecnología, explorar valor contextual de capacidades.",
+        "en": "In AI and technological systems, explore “Direct investment towards enabling capabilities” in relation to the need “Construct value”. Examine enabling investments; explore contextual capability value in organisation and technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-15",
+      "need": "N4",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Integrar perspectivas para decisiones organizativas y estratégicas; en productos y procesos, formular oportunidades compartidas.",
+        "en": "Integrate perspectives for organisational and strategic decisions; formulate shared opportunities in products and processes."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Construir una comprensión compartida de las oportunidades» en relación con la necesidad «Mejorar la toma de decisiones». Integrar perspectivas para decisiones organizativas y estratégicas; en productos y procesos, formular oportunidades compartidas.",
+        "en": "In Organisational transformation, explore “Build a shared understanding of opportunities” in relation to the need “Improve decision-making”. Integrate perspectives for organisational and strategic decisions; formulate shared opportunities in products and processes."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-15",
+      "need": "N4",
+      "area": "A5",
+      "kind": "direct",
+      "justification": {
+        "es": "Integrar perspectivas para decisiones organizativas y estratégicas; en productos y procesos, formular oportunidades compartidas.",
+        "en": "Integrate perspectives for organisational and strategic decisions; formulate shared opportunities in products and processes."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Alternativas de transformación e inversión, explorar «Construir una comprensión compartida de las oportunidades» en relación con la necesidad «Mejorar la toma de decisiones». Integrar perspectivas para decisiones organizativas y estratégicas; en productos y procesos, formular oportunidades compartidas.",
+        "en": "In Transformation and investment alternatives, explore “Build a shared understanding of opportunities” in relation to the need “Improve decision-making”. Integrate perspectives for organisational and strategic decisions; formulate shared opportunities in products and processes."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-15",
+      "need": "N6",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Integrar perspectivas para decisiones organizativas y estratégicas; en productos y procesos, formular oportunidades compartidas.",
+        "en": "Integrate perspectives for organisational and strategic decisions; formulate shared opportunities in products and processes."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Construir una comprensión compartida de las oportunidades» en relación con la necesidad «Construir valor». Integrar perspectivas para decisiones organizativas y estratégicas; en productos y procesos, formular oportunidades compartidas.",
+        "en": "In Organisational transformation, explore “Build a shared understanding of opportunities” in relation to the need “Construct value”. Integrate perspectives for organisational and strategic decisions; formulate shared opportunities in products and processes."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-15",
+      "need": "N6",
+      "area": "A5",
+      "kind": "direct",
+      "justification": {
+        "es": "Integrar perspectivas para decisiones organizativas y estratégicas; en productos y procesos, formular oportunidades compartidas.",
+        "en": "Integrate perspectives for organisational and strategic decisions; formulate shared opportunities in products and processes."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Alternativas de transformación e inversión, explorar «Construir una comprensión compartida de las oportunidades» en relación con la necesidad «Construir valor». Integrar perspectivas para decisiones organizativas y estratégicas; en productos y procesos, formular oportunidades compartidas.",
+        "en": "In Transformation and investment alternatives, explore “Build a shared understanding of opportunities” in relation to the need “Construct value”. Integrate perspectives for organisational and strategic decisions; formulate shared opportunities in products and processes."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-15",
+      "need": "N5",
+      "area": "A2",
+      "kind": "complementary",
+      "justification": {
+        "es": "Integrar perspectivas para decisiones organizativas y estratégicas; en productos y procesos, formular oportunidades compartidas.",
+        "en": "Integrate perspectives for organisational and strategic decisions; formulate shared opportunities in products and processes."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Innovación de productos y servicios, explorar «Construir una comprensión compartida de las oportunidades» en relación con la necesidad «Innovar y transformar». Integrar perspectivas para decisiones organizativas y estratégicas; en productos y procesos, formular oportunidades compartidas.",
+        "en": "In Product and service innovation, explore “Build a shared understanding of opportunities” in relation to the need “Innovate and transform”. Integrate perspectives for organisational and strategic decisions; formulate shared opportunities in products and processes."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-15",
+      "need": "N5",
+      "area": "A3",
+      "kind": "complementary",
+      "justification": {
+        "es": "Integrar perspectivas para decisiones organizativas y estratégicas; en productos y procesos, formular oportunidades compartidas.",
+        "en": "Integrate perspectives for organisational and strategic decisions; formulate shared opportunities in products and processes."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Operaciones y procesos, explorar «Construir una comprensión compartida de las oportunidades» en relación con la necesidad «Innovar y transformar». Integrar perspectivas para decisiones organizativas y estratégicas; en productos y procesos, formular oportunidades compartidas.",
+        "en": "In Operations and processes, explore “Build a shared understanding of opportunities” in relation to the need “Innovate and transform”. Integrate perspectives for organisational and strategic decisions; formulate shared opportunities in products and processes."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-16",
+      "need": "N6",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Conectar aprendizaje y renovación de capacidades; en productos y tecnología, adaptar decisiones posteriores.",
+        "en": "Connect learning and capability renewal; adapt later decisions in products and technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Transformación organizativa, explorar «Renovar la capacidad de construir valor» en relación con la necesidad «Construir valor». Conectar aprendizaje y renovación de capacidades; en productos y tecnología, adaptar decisiones posteriores.",
+        "en": "In Organisational transformation, explore “Renew value construction capability” in relation to the need “Construct value”. Connect learning and capability renewal; adapt later decisions in products and technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-16",
+      "need": "N6",
+      "area": "A3",
+      "kind": "direct",
+      "justification": {
+        "es": "Conectar aprendizaje y renovación de capacidades; en productos y tecnología, adaptar decisiones posteriores.",
+        "en": "Connect learning and capability renewal; adapt later decisions in products and technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Operaciones y procesos, explorar «Renovar la capacidad de construir valor» en relación con la necesidad «Construir valor». Conectar aprendizaje y renovación de capacidades; en productos y tecnología, adaptar decisiones posteriores.",
+        "en": "In Operations and processes, explore “Renew value construction capability” in relation to the need “Construct value”. Connect learning and capability renewal; adapt later decisions in products and technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-16",
+      "need": "N1",
+      "area": "A2",
+      "kind": "complementary",
+      "justification": {
+        "es": "Conectar aprendizaje y renovación de capacidades; en productos y tecnología, adaptar decisiones posteriores.",
+        "en": "Connect learning and capability renewal; adapt later decisions in products and technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En Innovación de productos y servicios, explorar «Renovar la capacidad de construir valor» en relación con la necesidad «Adaptarse a condiciones cambiantes». Conectar aprendizaje y renovación de capacidades; en productos y tecnología, adaptar decisiones posteriores.",
+        "en": "In Product and service innovation, explore “Renew value construction capability” in relation to the need “Adapt to changing conditions”. Connect learning and capability renewal; adapt later decisions in products and technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-16",
+      "need": "N1",
+      "area": "A4",
+      "kind": "complementary",
+      "justification": {
+        "es": "Conectar aprendizaje y renovación de capacidades; en productos y tecnología, adaptar decisiones posteriores.",
+        "en": "Connect learning and capability renewal; adapt later decisions in products and technology."
+      },
+      "scope": "grouped",
+      "status": "proposed",
+      "contextNote": {
+        "es": "En IA y sistemas tecnológicos, explorar «Renovar la capacidad de construir valor» en relación con la necesidad «Adaptarse a condiciones cambiantes». Conectar aprendizaje y renovación de capacidades; en productos y tecnología, adaptar decisiones posteriores.",
+        "en": "In AI and technological systems, explore “Renew value construction capability” in relation to the need “Adapt to changing conditions”. Connect learning and capability renewal; adapt later decisions in products and technology."
+      },
+      "review": "contextual-editorial-review-pending"
+    },
+    {
+      "op": "OP-07",
+      "need": "N6",
+      "area": "A1",
+      "kind": "complementary",
+      "justification": {
+        "es": "Evaluar valor contextual de conservar opciones estratégicas.",
+        "en": "Assess contextual value of preserving strategic options."
+      },
+      "scope": "specific",
+      "status": "proposed"
+    },
+    {
+      "op": "OP-07",
+      "need": "N6",
+      "area": "A5",
+      "kind": "complementary",
+      "justification": {
+        "es": "Evaluar valor contextual de conservar opciones estratégicas.",
+        "en": "Assess contextual value of preserving strategic options."
+      },
+      "scope": "specific",
+      "status": "proposed"
+    },
+    {
+      "op": "OP-06",
+      "need": "N2",
+      "area": "A2",
+      "kind": "complementary",
+      "justification": {
+        "es": "Diseñar configuraciones que permitan conservar o recuperar alternativas funcionales ante cambios o perturbaciones.",
+        "en": "Design configurations that could preserve or recover functional alternatives under change or disruption."
+      },
+      "scope": "specific",
+      "status": "proposed"
+    },
+    {
+      "op": "OP-07",
+      "need": "N2",
+      "area": "A5",
+      "kind": "complementary",
+      "justification": {
+        "es": "Mantener alternativas estratégicas disponibles ante escenarios adversos o cambios inesperados.",
+        "en": "Keep strategic alternatives available under adverse scenarios or unexpected changes."
+      },
+      "scope": "specific",
+      "status": "proposed"
+    },
+    {
+      "op": "OP-14",
+      "need": "N5",
+      "area": "A5",
+      "kind": "complementary",
+      "justification": {
+        "es": "Explorar inversiones que permitan acceder a nuevas posibilidades de innovación y transformación.",
+        "en": "Explore investments that could enable new innovation and transformation possibilities."
+      },
+      "scope": "specific",
+      "status": "proposed"
+    }
+  ],
+  "characterizations": [
+    {
+      "op": "OP-01",
+      "need": "N5",
+      "area": "A1",
+      "potential": "differential",
+      "maturity": "conceptual",
+      "partial": false,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Detectar combinaciones no consideradas",
+          "en": "Detect overlooked combinations"
+        },
+        "differentialCapability": {
+          "es": "Capacidades y accesibilidad, no solo inventario",
+          "en": "Capabilities and accessibility beyond inventory"
+        },
+        "scope": {
+          "es": "Organizaciones, productos, tecnología",
+          "en": "Organisations, products and technology"
+        },
+        "possibleValue": {
+          "es": "Nuevas actuaciones potenciales",
+          "en": "Potential new actions"
+        }
+      }
+    },
+    {
+      "op": "OP-02",
+      "need": "N5",
+      "area": "A4",
+      "potential": "exploratory",
+      "maturity": "conceptual",
+      "partial": false,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Identificar posibilidades entre sistemas",
+          "en": "Identify cross-system possibilities"
+        },
+        "differentialCapability": {
+          "es": "Accesibilidad dependiente de interacción",
+          "en": "Accessibility dependent on interaction"
+        },
+        "scope": {
+          "es": "Integración y cooperación",
+          "en": "Integration and cooperation"
+        },
+        "possibleValue": {
+          "es": "Nuevas prestaciones conjuntas",
+          "en": "New joint services or functions"
+        }
+      }
+    },
+    {
+      "op": "OP-03",
+      "need": "N4",
+      "area": "A3",
+      "potential": "differential",
+      "maturity": "conceptual",
+      "partial": false,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Identificar bloqueos relevantes",
+          "en": "Identify relevant blockers"
+        },
+        "differentialCapability": {
+          "es": "Condiciones de realización de alternativas concretas",
+          "en": "Realisation conditions of specific alternatives"
+        },
+        "scope": {
+          "es": "Procesos e inversión",
+          "en": "Processes and investment"
+        },
+        "possibleValue": {
+          "es": "Evitar intervenciones mal orientadas",
+          "en": "Avoid misdirected interventions"
+        }
+      }
+    },
+    {
+      "op": "OP-04",
+      "need": "N3",
+      "area": "A3",
+      "potential": "complementary",
+      "maturity": "conceptual",
+      "partial": false,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Comprender uso de recursos",
+          "en": "Understand resource use"
+        },
+        "differentialCapability": {
+          "es": "Relacionar recursos con actuaciones realizables",
+          "en": "Relate resources to feasible actions"
+        },
+        "scope": {
+          "es": "Organización, procesos, tecnología",
+          "en": "Organisation, processes and technology"
+        },
+        "possibleValue": {
+          "es": "Mejor fundamentación de requisitos",
+          "en": "Better grounded requirements"
+        }
+      }
+    },
+    {
+      "op": "OP-05",
+      "need": "N5",
+      "area": "A1",
+      "potential": "transformative",
+      "maturity": "conceptual",
+      "partial": false,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Abrir actuaciones antes inaccesibles",
+          "en": "Open previously inaccessible actions"
+        },
+        "differentialCapability": {
+          "es": "Intervenir sobre espacio de posibilidades, no solo resultados",
+          "en": "Intervene on possibility space, not only outcomes"
+        },
+        "scope": {
+          "es": "Organización, procesos, tecnología",
+          "en": "Organisation, processes and technology"
+        },
+        "possibleValue": {
+          "es": "Nuevas vías de creación de valor",
+          "en": "New avenues for value creation"
+        }
+      }
+    },
+    {
+      "op": "OP-06",
+      "need": "N5",
+      "area": "A2",
+      "potential": "complementary",
+      "maturity": "conceptual",
+      "partial": false,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Facilitar evolución de productos",
+          "en": "Facilitate product evolution"
+        },
+        "differentialCapability": {
+          "es": "Añadir análisis de accesibilidad futura a ingeniería",
+          "en": "Add future accessibility analysis to engineering"
+        },
+        "scope": {
+          "es": "Productos y servicios",
+          "en": "Products and services"
+        },
+        "possibleValue": {
+          "es": "Flexibilidad y ampliación potencial",
+          "en": "Potential flexibility and extension"
+        }
+      }
+    },
+    {
+      "op": "OP-07",
+      "need": "N4",
+      "area": "A5",
+      "potential": "differential",
+      "maturity": "conceptual",
+      "partial": false,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Preservar opciones estratégicas",
+          "en": "Preserve strategic options"
+        },
+        "differentialCapability": {
+          "es": "Evaluar cambios en opciones posteriores",
+          "en": "Assess changes in subsequent options"
+        },
+        "scope": {
+          "es": "Estrategia e inversión",
+          "en": "Strategy and investment"
+        },
+        "possibleValue": {
+          "es": "Flexibilidad futura contextual",
+          "en": "Contextual future flexibility"
+        }
+      }
+    },
+    {
+      "op": "OP-08",
+      "need": "N1",
+      "area": "A5",
+      "potential": "differential",
+      "maturity": "conceptual",
+      "partial": false,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Comparar rutas de evolución",
+          "en": "Compare evolutionary routes"
+        },
+        "differentialCapability": {
+          "es": "Secuencias y accesibilidad posterior",
+          "en": "Sequences and subsequent accessibility"
+        },
+        "scope": {
+          "es": "Estrategia y organización",
+          "en": "Strategy and organisation"
+        },
+        "possibleValue": {
+          "es": "Evitar cierres prematuros de opciones",
+          "en": "Avoid premature closure of options"
+        }
+      }
+    },
+    {
+      "op": "OP-09",
+      "need": "N2",
+      "area": "A3",
+      "potential": "differential",
+      "maturity": "conceptual",
+      "partial": false,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Evitar bloqueos cruzados",
+          "en": "Avoid cross-system blockers"
+        },
+        "differentialCapability": {
+          "es": "Dependencia entre transformaciones",
+          "en": "Interdependence of transformations"
+        },
+        "scope": {
+          "es": "Organización, procesos, tecnología",
+          "en": "Organisation, processes and technology"
+        },
+        "possibleValue": {
+          "es": "Continuidad y coordinación potencial",
+          "en": "Potential continuity and coordination"
+        }
+      }
+    },
+    {
+      "op": "OP-10",
+      "need": "N5",
+      "area": "A1",
+      "potential": "exploratory",
+      "maturity": "conceptual",
+      "partial": false,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Combinar capacidades distribuidas",
+          "en": "Combine distributed capabilities"
+        },
+        "differentialCapability": {
+          "es": "Condiciones de accesibilidad conjunta",
+          "en": "Joint accessibility conditions"
+        },
+        "scope": {
+          "es": "Organización y tecnología",
+          "en": "Organisation and technology"
+        },
+        "possibleValue": {
+          "es": "Nuevas actuaciones colaborativas",
+          "en": "Potential collaborative actions"
+        }
+      }
+    },
+    {
+      "op": "OP-11",
+      "need": "N1",
+      "area": "A3",
+      "potential": "differential",
+      "maturity": "conceptual",
+      "partial": false,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Revisar alternativas ante cambios",
+          "en": "Review alternatives under change"
+        },
+        "differentialCapability": {
+          "es": "Adaptación según espacio accesible",
+          "en": "Adaptation according to accessible space"
+        },
+        "scope": {
+          "es": "Operaciones y tecnología",
+          "en": "Operations and technology"
+        },
+        "possibleValue": {
+          "es": "Continuidad y flexibilidad potencial",
+          "en": "Potential continuity and flexibility"
+        }
+      }
+    },
+    {
+      "op": "OP-12",
+      "need": "N2",
+      "area": "A3",
+      "potential": "differential",
+      "maturity": "conceptual",
+      "partial": false,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Recuperar alternativas perdidas",
+          "en": "Recover lost alternatives"
+        },
+        "differentialCapability": {
+          "es": "Resiliencia del espacio accesible, no solo función",
+          "en": "Resilience of accessible space, not only function"
+        },
+        "scope": {
+          "es": "Operaciones y tecnología",
+          "en": "Operations and technology"
+        },
+        "possibleValue": {
+          "es": "Capacidad potencial de recuperación",
+          "en": "Potential recovery capability"
+        }
+      }
+    },
+    {
+      "op": "OP-13",
+      "need": "N6",
+      "area": "A5",
+      "potential": "differential",
+      "maturity": "methodological",
+      "partial": true,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Comparar alternativas contextualizadas",
+          "en": "Compare contextualised alternatives"
+        },
+        "differentialCapability": {
+          "es": "Separar accesibilidad, resultado y valor",
+          "en": "Separate accessibility, outcome and value"
+        },
+        "scope": {
+          "es": "Cinco ámbitos",
+          "en": "All five domains"
+        },
+        "possibleValue": {
+          "es": "Decisiones trazables según criterios",
+          "en": "Traceable decisions according to criteria"
+        }
+      }
+    },
+    {
+      "op": "OP-14",
+      "need": "N3",
+      "area": "A5",
+      "potential": "differential",
+      "maturity": "conceptual",
+      "partial": false,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Orientar recursos a habilitadores",
+          "en": "Direct resources to enablers"
+        },
+        "differentialCapability": {
+          "es": "Valorar opciones que podría abrir inversión",
+          "en": "Assess options investment could open"
+        },
+        "scope": {
+          "es": "Inversión, organización, tecnología",
+          "en": "Investment, organisation and technology"
+        },
+        "possibleValue": {
+          "es": "Mejor fundamentación de asignación",
+          "en": "Better grounded allocation"
+        }
+      }
+    },
+    {
+      "op": "OP-15",
+      "need": "N4",
+      "area": "A1",
+      "potential": "complementary",
+      "maturity": "methodological",
+      "partial": true,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Alinear comprensión y criterios",
+          "en": "Align understanding and criteria"
+        },
+        "differentialCapability": {
+          "es": "VSM y VALUE integran perspectivas",
+          "en": "VSM and VALUE integrate perspectives"
+        },
+        "scope": {
+          "es": "Organización y estrategia",
+          "en": "Organisation and strategy"
+        },
+        "possibleValue": {
+          "es": "Decisiones compartidas y trazables",
+          "en": "Shared and traceable decisions"
+        }
+      }
+    },
+    {
+      "op": "OP-16",
+      "need": "N6",
+      "area": "A1",
+      "potential": "complementary",
+      "maturity": "methodological",
+      "partial": true,
+      "status": "provisional",
+      "dimensions": {
+        "relevance": {
+          "es": "Conectar aprendizaje y capacidades",
+          "en": "Connect learning and capabilities"
+        },
+        "differentialCapability": {
+          "es": "Ciclo VALUE y objetivo CCV",
+          "en": "VALUE cycle and CCV objective"
+        },
+        "scope": {
+          "es": "Organización y procesos",
+          "en": "Organisation and processes"
+        },
+        "possibleValue": {
+          "es": "Renovación de capacidades potencial",
+          "en": "Potential capability renewal"
+        }
+      }
+    }
+  ],
+  "relatedPairs": [
+    [
+      "OP-01",
+      "OP-05"
+    ],
+    [
+      "OP-02",
+      "OP-10"
+    ],
+    [
+      "OP-03",
+      "OP-04"
+    ],
+    [
+      "OP-05",
+      "OP-06"
+    ],
+    [
+      "OP-07",
+      "OP-08"
+    ],
+    [
+      "OP-07",
+      "OP-14"
+    ],
+    [
+      "OP-11",
+      "OP-12"
+    ],
+    [
+      "OP-15",
+      "OP-16"
+    ]
+  ],
+  "rules": {
+    "uncharacterizedContext": "undetermined",
+    "inheritMaturity": false,
+    "groupedJustificationRequiresReview": true,
+    "assetClassificationProvisional": true
+  },
+  "sources": {
+    "fullchain": {
+      "path": "06_WEB/development/work-packages/EXEC-003/PT4.4/README.md",
+      "commit": "47247a5141d35b569e6145648f4a287f8c544f3d"
+    },
+    "value": {
+      "path": "05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md",
+      "commit": "47247a5141d35b569e6145648f4a287f8c544f3d"
+    },
+    "clinic": {
+      "path": "06_WEB/development/work-packages/EXEC-003/PT4.5/README.md",
+      "commit": "47247a5141d35b569e6145648f4a287f8c544f3d"
+    },
+    "research": {
+      "path": "06_WEB/development/work-packages/EXEC-002/PT3.7/COR-001/es/software-accessibility.md",
+      "commit": "47247a5141d35b569e6145648f4a287f8c544f3d"
+    },
+    "demonstrators": {
+      "path": "06_WEB/development/work-packages/EXEC-002/PT3.7/COR-001/es/applications-demonstrators.md",
+      "commit": "47247a5141d35b569e6145648f4a287f8c544f3d"
+    }
+  }
+}
