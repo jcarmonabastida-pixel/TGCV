@@ -166,3 +166,26 @@ Propuesta editorial pendiente de aceptación. Añadir tres correspondencias comp
 | OP-07 | N2 | A5 | Mantener alternativas estratégicas disponibles ante escenarios adversos o cambios inesperados. | Keep strategic alternatives available under adverse scenarios or unexpected changes. |
 | OP-14 | N5 | A5 | Explorar inversiones que permitan acceder a nuevas posibilidades de innovación y transformación. | Explore investments that could enable new innovation and transformation possibilities. |
 Candidato resultante: 83 correspondencias (59 directas, 24 complementarias), 30/30 combinaciones. No implica cobertura industrial ni validación. No extrapolar potencial o madurez de otros contextos. El SVG v0.1 permanece como instantánea de 80 relaciones. Pendientes auditoría de madurez, traducción íntegra, revisión granular y contrato de datos ejecutable. No implementación ni cambios científicos.
+
+## CAT-05-COR-02 · Contraste documental de madurez
+Revisión acotada de activos en corte 88d58c5c5a8139dbc333bfa172adb941f08b6a19, no auditoría exhaustiva ni ejecución nueva. Fuentes inspeccionadas: 06_WEB/development/work-packages/EXEC-003/PT4.4/README.md (40 capacidades Full Chain, inspección estática y PASS históricos no repetidos), PT4.5/README.md (VALUE, CLINIC ficticio, cobertura parcial), PT4.6/README.md (arquitectura propuesta), PT4.8/CONSOLIDACION.md y PREP-001-DICTAMEN-v01.md (preparación condicionada, pruebas integradas pendientes); 05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md v0.4 y VALUE_COHERENCE_REVIEW_v0.1.md; 06_WEB/development/work-packages/EXEC-002/PT3.7/COR-001/es/software-accessibility.md y applications-demonstrators.md; 00_GOVERNANCE/architecture/TGCV_ARCHITECTURAL_CANDIDATE_EVIDENCE_INVENTORY_AUDIT_v0.1.md (sin objeto B cualificado, no negar TSDI). No usar experimentos industriales incipientes Cloud/5G/Fabricación.
+Distinguir madurez de oportunidad específica y madurez de activos habilitantes. Full Chain histórico materializado en ámbito sintético según auditoría PT4.4; no equivale a demostrador integrado implementado ni a F(S,C,L) científica. VALUE estándar metodológico en evolución, separado del Core; CLINIC ficticio no valida eficacia. SWIM reconstrucción secundaria y EV-grid sintético con límites; no generalidad, causalidad ni valor. Mantener CAT-04 como mínimo documental de oportunidad hasta contraste específico; añadir trazabilidad de activos, no ascenso automático. Para OP13/15/16 usar categoría metodológico con alcance parcial explícito, pendiente aceptación; no nueva categoría. 
+| OP | Activos habilitantes | Alcance y brecha |
+|---|---|---|
+| OP-01 | FC06–09,13; VSM | Representación y exploración sintética de alternativas; no descubrimiento de capacidades reales. |
+| OP-02 | VSM relaciones; FC07–09 | Correspondencias y relaciones; no integración intersistemas validada. |
+| OP-03 | FC05,19,27; EV-grid sintético | Condiciones y diagnóstico de bloqueo operacionalizados; no diagnóstico industrial. |
+| OP-04 | VSM capacidades/recursos; FC05; SWIM | Método de representación y reconstrucción acotada; no asignación óptima. |
+| OP-05 | FC11–15; EV-grid sintético | Comparación de intervenciones y accesibilidad; no efecto causal o valor. |
+| OP-06 | FC01,05,14,16 | Exploración de evolución formal; no método específico de diseño de producto. |
+| OP-07 | FC15–23; VALUE A4/A6 | Comparación de escenarios y trayectorias, decisión documentada; no método estratégico específico. |
+| OP-08 | FC14–18; SWIM | Trayectorias computables y reconstruidas; no predicción ni óptimo global. |
+| OP-09 | FC05–09,27; VSM | Dependencias y bloqueos representables; no coordinación real validada. |
+| OP-10 | VSM; FC06–09 | Modelado de relaciones; no diseño de ecosistemas validado. |
+| OP-11 | FC11–16,26–30; SWIM | Revisión de escenarios y ejecución sintética; no adaptación operativa real. |
+| OP-12 | FC11–16; EV-grid sintético | Cambios de accesibilidad examinables; recuperación específica no acreditada. |
+| OP-13 | VALUE A4/A5/A6; FC19–23,31 | Método definido y valoración contextual heredada; comparabilidad requiere extensión. |
+| OP-14 | VALUE A3/A4/A6; FC12–15 | Instrumentos de apoyo; no método de inversión específico. |
+| OP-15 | VALUE A1–A3; CLINIC ficticio | Método definido y recorrido documental; evaluación externa diferida. |
+| OP-16 | VALUE A7/A8; FC33 nuevo | Método de aprendizaje definido; capacidad renovada no medida, integración pendiente. |
+Pendiente revisión de código/artefactos históricos exactos, pruebas actuales, inventario científico completo y evaluación de correspondencia específica; no declarar auditoría exhaustiva. Propuesta interfaz: grado de desarrollo de oportunidad + activos disponibles y límites; no confundir con potencial. Siguiente COR-03 traducción íntegra. No cambios científicos, main, código ni TRACK.
