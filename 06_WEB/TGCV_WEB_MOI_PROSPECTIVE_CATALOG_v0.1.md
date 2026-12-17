@@ -157,3 +157,12 @@ flowchart TD
  class O cv
 ```
 Custodia gráfica y documental, no implementación del explorador ni aceptación definitiva del catálogo.
+
+## CAT-05-COR · Revisión de cobertura contextual
+Propuesta editorial pendiente de aceptación. Añadir tres correspondencias complementarias explícitas, sin alterar las 80 anteriores:
+| OP | Necesidad | Ámbito | Justificación ES | Justification EN |
+|---|---|---|---|---|
+| OP-06 | N2 | A2 | Diseñar configuraciones que permitan conservar o recuperar alternativas funcionales ante cambios o perturbaciones. | Design configurations that could preserve or recover functional alternatives under change or disruption. |
+| OP-07 | N2 | A5 | Mantener alternativas estratégicas disponibles ante escenarios adversos o cambios inesperados. | Keep strategic alternatives available under adverse scenarios or unexpected changes. |
+| OP-14 | N5 | A5 | Explorar inversiones que permitan acceder a nuevas posibilidades de innovación y transformación. | Explore investments that could enable new innovation and transformation possibilities. |
+Candidato resultante: 83 correspondencias (59 directas, 24 complementarias), 30/30 combinaciones. No implica cobertura industrial ni validación. No extrapolar potencial o madurez de otros contextos. El SVG v0.1 permanece como instantánea de 80 relaciones. Pendientes auditoría de madurez, traducción íntegra, revisión granular y contrato de datos ejecutable. No implementación ni cambios científicos.
