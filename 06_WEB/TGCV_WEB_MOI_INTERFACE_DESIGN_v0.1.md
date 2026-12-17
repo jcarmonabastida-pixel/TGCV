@@ -334,3 +334,6 @@ El desplegable Home se denomina «Oportunidades relacionadas» / «Related oppor
 
 ## Enmienda MOI-HOME-006 · Refinamiento visual
 Centro TGCV transparente, texto bicolor TG/CV y descriptor; órbita y conexiones discretas, nodos con fondo tintado y contorno verde petróleo, selección/hover terracota con texto blanco. «Oportunidades relacionadas» / «Related opportunities» en negrita 700 y terracota, con variante clara para fondo oscuro. Conserva geometría, filtros, tarjetas y CTA. Candidato 7cea8bbbaf086902e8814b5f9c8cc3e33a1a4c47. Decisiones visuales delegadas, pendientes comprobación de contraste, solapamiento de líneas con centro transparente, responsive y navegador. No modifica copy ni modelo de datos.
+
+## Enmienda MOI-HOME-007 · Legibilidad central
+Dirección detecta solapamiento de líneas con wordmark y descriptor pequeño en MOI-HOME-006. Centro transparente conservado; inicio radial desplazado al 53% de cada radio; descriptor 0.95–1.1rem, peso 600, separación .55rem, ancho central 30%, móvil 1rem y ancho automático. Candidato 5b0735b6b6c548bc395521892c121b664768d936. Pendiente verificar ausencia de solapamiento en todas las disposiciones y ambos idiomas. Sin cambios funcionales ni de copy.
