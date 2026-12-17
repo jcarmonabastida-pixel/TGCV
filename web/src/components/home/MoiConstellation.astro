@@ -31,6 +31,10 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
   <p data-count-text></p>
  </div>
  <button type="button" data-clear hidden>{en?'Clear selection':'Limpiar selección'}</button>
+ <details data-moi-preview hidden class="moi-preview">
+  <summary>{en?'View related opportunities':'Ver oportunidades relacionadas'}</summary>
+  {nodes.map(n=><ul data-preview-need={n.id} hidden>{query(catalog,{need:n.id,locale:lang}).map(o=><li>{o.title}</li>)}</ul>)}
+ </details>
  <p><a data-moi-link href={route+'#_top'}>{en?'Explore the opportunity map':'Explora el mapa de oportunidades'} <span aria-hidden="true">→</span></a></p>
 </section>
 <script>
@@ -40,7 +44,9 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
   const count=root.querySelector<HTMLElement>('[data-count-text]');
   const link=root.querySelector<HTMLAnchorElement>('[data-moi-link]');
   const clear=root.querySelector<HTMLButtonElement>('[data-clear]');
-  if(!perspective||!count||!link||!clear)return;
+  const preview=root.querySelector<HTMLDetailsElement>('[data-moi-preview]');
+  const lists=Array.from(root.querySelectorAll<HTMLUListElement>('[data-preview-need]'));
+  if(!perspective||!count||!link||!clear||!preview)return;
   const initial=perspective.textContent;
   const initialHref=link.href;
   function select(button?:HTMLButtonElement){
@@ -50,6 +56,9 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
    count!.textContent=button?(document.documentElement.lang.startsWith('en')?'Proposed opportunities: ':'Oportunidades propuestas: ')+button.dataset.count:'';
    link!.href=button?.dataset.href??initialHref;
    clear!.hidden=!button;
+   preview!.hidden=!button;
+   if(!button)preview!.open=false;
+   lists.forEach(list=>{list.hidden=list.dataset.previewNeed!==button?.dataset.need});
   }
   buttons.forEach(b=>{
    const highlight=(active:boolean)=>root.querySelectorAll<SVGLineElement>('[data-connection]').forEach(line=>{if(line.dataset.connection===b.dataset.need)line.classList.toggle('is-preview',active)});
@@ -82,4 +91,11 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
 @media(hover:hover) and (pointer:fine){.moi-node:hover{background:#9C542F;border-color:#9C542F;scale:1.04;box-shadow:0 4px 12px #0002;z-index:2}}
 .moi-node[aria-pressed=true]{box-shadow:0 0 0 3px currentColor,0 0 0 5px #9C542F}
 @media(prefers-reduced-motion:reduce){.moi-node,.moi-orbit line{transition:none}.moi-node:is(:hover,:focus-visible){scale:1}}
+
+.moi-preview{max-width:38rem;margin:.75rem auto 1rem;text-align:start;border:1px solid currentColor;border-radius:.65rem;padding:.65rem 1rem}
+.moi-preview summary{cursor:pointer;font-weight:600;min-height:44px;align-content:center;color:inherit}
+.moi-preview summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.moi-preview ul{margin:.4rem 0 .6rem;padding-inline-start:1.3rem}
+.moi-preview li{margin:.35rem 0;line-height:1.5}
+.moi-preview[hidden],.moi-preview ul[hidden]{display:none!important}
 </style>
