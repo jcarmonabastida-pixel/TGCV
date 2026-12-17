@@ -49,3 +49,7 @@ html[data-tgcv-book] .book-reflection{border-color:var(--book-cv);color:var(--bo
 .book-viewer>div:first-child{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
 .book-viewport{overflow:auto;max-height:72vh}
 .book-viewport img{display:block;height:auto}
+
+.book-resource-icon{width:1.6rem;height:1.6rem;vertical-align:middle;margin-inline-end:.65rem;flex-shrink:0;color:var(--book-tg,var(--tg,#176B78))}
+.book-reflection .book-resource-icon{color:inherit}
+.book-tile>.book-resource-icon{width:2.5rem;height:2.5rem;margin-bottom:.75rem}
