@@ -237,3 +237,28 @@ Composición vertical: Home centrado; flecha verde hacia explorador en marco ver
 | Experimenta | Experimentar con mecanismos TGCV cuando exista correspondencia. |
 | Conecta | Facilitar el diálogo y la exploración de posibles colaboraciones. |
 Se preserva como propuesta la versión sintética en Home y explorador completo al comienzo de MOI Starlight, trasladando selección inicial. Niveles de profundidad: Descubrir, Explorar, Comprender, Profundizar, Conectar; recorrido no obligatorio. Custodia no equivale a aprobación definitiva de ubicación, controles, catálogo ni implementación. Sin cambios científicos, técnicos ni TRACK.
+
+
+## Bloque 04 · Diseño visual y prototipos
+Propuestas pendientes de selección por Dirección. Tres representaciones complementarias; no catálogo evaluado ni implementación.
+### A · Constelación de oportunidades
+TGCV central, seis necesidades radiales en orden Adaptación, Resiliencia, Recursos, Decisiones, Innovación, Valor. Círculos concéntricos discretos, conexiones verdes TG #176B78, selección terracota CV #9C542F; selección accesible mediante controles externos, muestra matching textual preservado. Candidata a Home, compacta, sin duplicar contenidos. Limitación: densidad al añadir ámbitos y oportunidades.
+### B · Mapa de conexiones
+Tres columnas: seis necesidades, TGCV central (matching), aportaciones ilustrativas Explorar alternativas, Comprender restricciones, Orientar transformaciones, Construir valor. Conexiones curvas verdes hacia TGCV y terracota hacia aportaciones; ámbito contextualiza relaciones. No afirmar correspondencias específicas hasta justificar catálogo. Candidata al explorador Starlight; alternativa lineal accesible en móvil.
+### C · Espacio de oportunidades
+Vista de resultados tras matching, potencial y madurez como dimensiones independientes; matriz opcional del bloque 02.1 o fichas con etiquetas y justificación. No posicionar oportunidades sin caracterización, admitir no determinada, no usar gradientes como puntuación. Categorías de madurez y matriz pendientes de aceptación.
+### Bocetos reproducibles
+```mermaid
+flowchart LR
+ A["Adaptación"] --- T["TGCV"]
+ R["Resiliencia"] --- T
+ U["Recursos"] --- T
+ D["Decisiones"] --- T
+ I["Innovación"] --- T
+ V["Valor"] --- T
+ T --> X["Explorar alternativas"]
+ T --> Y["Comprender restricciones"]
+ T --> Z["Orientar transformaciones"]
+ T --> W["Construir valor"]
+```
+Recomendación de diseño: A en Home como invitación; B en Starlight como explicación del matching; C como resultados y vista opcional, no tres interfaces independientes. Compartir estado y catálogo. Mantener identidad IBM Plex Sans, verde/terracota, enlaces editoriales con flecha, claro/oscuro, ES/EN, teclado y responsive. No usar experimentos incipientes como referencia. Pendiente reconciliar ámbitos reales de Home, catálogo prospectivo, criterios de madurez y validación visual. No modificar código ni activos científicos. Los bocetos se conservan como especificaciones y Mermaid, no como copia ejecutable de los prototipos de conversación.
