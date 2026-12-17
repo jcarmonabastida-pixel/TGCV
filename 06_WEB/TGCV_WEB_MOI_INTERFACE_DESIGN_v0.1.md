@@ -96,3 +96,55 @@ Las tres perspectivas son accesos al mismo modelo. El recorrido prioritario comb
 | Construir valor | Relacionar las transformaciones con resultados, propósitos y contextos. |
 ### Criterio rector para los bloques siguientes
 Entrada: necesidades × ámbitos. Proceso: matching explicable mediante mecanismos y perspectivas TGCV. Salida: oportunidades pertinentes, caracterizadas al menos cualitativamente por potencial y madurez. Evidencia: información complementaria y límite de afirmaciones, no eje principal de navegación ni sustituto de madurez. No inventar puntuaciones, categorías definitivas, beneficios demostrados o estados de madurez. Diseñar y someter a revisión criterios cualitativos de potencial y madurez, distinguiendo madurez conceptual/metodológica de preparación industrial y preservando la taxonomía formal del MOI controlado sin trasladarla automáticamente a nuevas oportunidades prospectivas. El universo prospectivo de la interfaz no queda limitado a las cuatro entradas históricas controladas; distinguir explícitamente propuestas de aplicación de entradas formalmente admitidas. No usar cloud, 5G o fabricación experimental como ejemplos de referencia ni calibración. No se autoriza expansión del registro científico, pilotos ni implementación. Siguiente: revisar modelo del bloque 02 bajo este mandato y desarrollar arquitectura de interacción.
+
+
+## Custodia de segundo diagrama, dimensiones y visión MOI · 2026-12-17
+Dirección solicita preservar las siguientes propuestas de diseño. Complementan el diagrama original de tres perspectivas; no sustituyen la taxonomía científica ni constituyen aprobación de categorías definitivas.
+### Diagrama 2 · Recorrido prioritario desde el destinatario
+```mermaid
+flowchart TD
+ subgraph U["PERSPECTIVA DEL DESTINATARIO"]
+ N["Necesidades · ¿Qué quiero resolver?"]
+ A["Ámbitos · ¿Dónde desarrollo mi actividad?"]
+ end
+ N --> T
+ A --> T
+ T["TGCV · Perspectiva transformacional<br/>Interpretación de necesidades y ámbitos en clave de posibilidades de transformación y construcción de valor"] --> O
+ subgraph S["Exploración visual, interactiva y progresiva"]
+ O["Oportunidades · ¿Qué puede aportarme TGCV?"]
+ O --> P["Potencial · Posibilidades de aplicación"]
+ O --> M["Madurez · Grado de desarrollo alcanzado"]
+ end
+ classDef tg fill:#176B78,color:#fff,stroke:#176B78
+ classDef cv fill:#9C542F,color:#fff,stroke:#9C542F
+ class T tg
+ class O cv
+```
+Composición original: dos tarjetas superiores con iconos objetivo y fábrica, convergencia hacia tarjeta TGCV verde, flecha descendente hacia oportunidades terracota con dos columnas potencial/madurez. Acceso directo por oportunidades permanece como tercera perspectiva complementaria.
+### Diagrama 3 · Potencial y madurez
+```mermaid
+flowchart LR
+ subgraph P["Potencial · ¿Qué podría aportar TGCV?"]
+ P1["Relevancia para la necesidad"]
+ P2["Capacidad diferencial"]
+ P3["Alcance de aplicación"]
+ P4["Posibilidades de construcción de valor"]
+ end
+ subgraph M["Madurez · ¿Hasta dónde hemos llegado?"]
+ M1["Desarrollo conceptual"]
+ M2["Desarrollo metodológico"]
+ M3["Capacidad de materialización"]
+ M4["Preparación para la aplicación"]
+ end
+```
+Composición: dos tarjetas paralelas, icono bombilla verde TG #176B78 y gráfico terracota CV #9C542F. Dimensiones cualitativas propuestas, no categorías definitivas, sin puntuaciones ni atribución de beneficios demostrados. Evidencia complementaria y garantía de rigor, no eje principal.
+### Visión del MOI
+| MOI prospectivo | MOI industrial controlado |
+|---|---|
+| Descubrimiento de oportunidades. | Registro formal de oportunidades investigadas. |
+| Orientado al destinatario. | Orientado al control científico e industrial. |
+| Explora el potencial de TGCV. | Documenta el desarrollo efectivamente alcanzado. |
+| Abierto a nuevas posibilidades. | Sujeto a procedimientos de admisión y progresión. |
+| Constituye el foco de la interfaz visual. | Proporciona trazabilidad cuando existe correspondencia. |
+
+No limitar artificialmente el potencial de TGCV a las oportunidades industriales investigadas hasta el momento. Mantener distinción entre propuesta prospectiva y registro controlado; no usar experimentos incipientes Cloud, Redes 5G y Fabricación como referencia o calibración. Próximo trabajo: caracterización cualitativa de potencial y madurez antes de bloque 03. Sin modificación de implementación ni activos científicos.
