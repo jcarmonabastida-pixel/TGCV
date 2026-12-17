@@ -1,0 +1,3 @@
+# PT3.7.2.5 — disposición de relaciones restantes
+{"CONFORME ES/EN":33,"EXCLUIDA":20,"RETENIDA":11,"CUSTODIA":14,"CONFORME ES/EN para líneas 992–994; reserva de atribución 988/990 permanece":3}
+226 registros con disposición editorial, no 226 verificaciones de originales. Matriz v1.51 líneas 1084–1092,889–894,1740,992–994,691,666,1332–1342 contrastadas; Copy S07/S02 ES/EN leído. Menciones BT no habilitadas permanecen excluidas; no se verifica identidad original. B614 retenido: retirar mención genérica cloud y sección reservada antes de publicación, no basta pagefind:false. B668 retenido por integridad. B1253 STOP; B647 no reportable; B530 custodia. Reserva TSTC 988/990 y México pendiente. No cierre de admisión ni de PT3.7. TRACK pendiente.
