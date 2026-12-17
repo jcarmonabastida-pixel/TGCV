@@ -1,0 +1,28 @@
+{
+  "result": "PASS · static checks only",
+  "heroGitSHA": "ebff6c25a1148169f1ddb810a9ee37027f4c4ec8",
+  "heroSHA256": "00db7e1a7a5ab0627fa14c9c45f6dc67257f3302e582ee476080053ce660f480",
+  "checks": [
+    {
+      "lang": "es",
+      "one-demo-mount": true,
+      "one-guide-cta": true,
+      "hero-wrapper": true,
+      "remote-fallback": true,
+      "hero-remote-byte-match": true,
+      "three-entry-options": true,
+      "no-operational-demo": true
+    },
+    {
+      "lang": "en",
+      "one-demo-mount": true,
+      "one-guide-cta": true,
+      "hero-wrapper": true,
+      "remote-fallback": true,
+      "hero-remote-byte-match": true,
+      "three-entry-options": true,
+      "no-operational-demo": true
+    }
+  ],
+  "renderedQA": "NOT RUN · prior Chromium launch blocked; review required"
+}
