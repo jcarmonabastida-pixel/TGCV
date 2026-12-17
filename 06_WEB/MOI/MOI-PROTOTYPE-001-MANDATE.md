@@ -1,0 +1,8 @@
+# MOI-PROTOTYPE-001 · Mandato candidato
+Estado: preparado para revisión, no autorización de implementación. Base documental 465fd67c85f56579c96c1049c372e6a357f5c8aa; decisión de caracterización a dos niveles incorporada en el mismo commit que este mandato.
+## Alcance
+Prototipo aislado sobre candidato técnico 33298f5fb3429af48699f4ab27467a8cac171de4, previa comprobación de vigencia. Una fuente JSON, consulta compartida, constelación Home, mapa de conexiones Starlight, filtros por necesidad/ámbito, fichas enriquecidas ES/EN, navegación reversible y enlaces reales. Sin nueva página principal ni menú. No main, publicación, ciencia ni TRACK. Cero créditos adicionales.
+## Precondiciones
+Resolver esquema formal y validación reproducible, deduplicación sin filtros conservando contextos, justificaciones granulares, separación editorial de activos, enlaces verificables, revisión bilingüe. Conservar 83 relaciones propuestas y 16 caracterizaciones; no rellenar las 67 restantes artificialmente. Aceptación de categorías y clasificaciones individuales pendiente. No declarar catálogo cerrado.
+## Criterios de aceptación
+30 combinaciones en ambos idiomas; selección individual y sin filtros; 16 fichas únicas sin filtros; coincidencias directas y complementarias diferenciadas; no inferencia transitiva; contexto no caracterizado explícito; madurez específica separada de activos; teclado, foco, anuncios, contraste, móvil/tablet/escritorio, claro/oscuro; URL estable y retorno; check/test/build y QA navegador con evidencia. No presentar demostrador integrado como implementado sin prueba. Reconciliar documentos web tras aceptación. Entregar candidato y evidencias para Dirección.
