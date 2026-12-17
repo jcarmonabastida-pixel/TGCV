@@ -1470,3 +1470,21 @@ Aprobado por Dirección. Extender claro, oscuro y automático a toda la platafor
 Preservar contenido y semántica de diagramas y Playground al adaptar temas; remitir a Home, Explore, Investigate y Learn Experience para requisitos visuales específicos.
 
 Candidato temático `web/theme-001` en `0903c7ee020c4d89bb9d79cbf65ed7d9465a7747`. Mantener modo claro aprobado. Validación final pendiente; no implica integración ni publicación.
+
+
+## DEC-WEB-STARLIGHT-003 · Revisión de Dirección 2026-12-17
+
+Enmienda vigente que prevalece sobre instrucciones anteriores incompatibles, preservando su historial. Candidato acumulado `2d6bf4a6c277f9b55e26fdc24b5f3acc0029bb6c` (`web/starlight-003-visual-corrective`). Requisitos aprobados; QA visual y aceptación integrada pendientes. No autoriza publicación.
+
+Home conserva su sección conceptual y orden. Títulos de los cuatro conceptos enlazan directamente a Starlight; tres TG y cuarto CV, peso 600 en candidato, sin subrayado en reposo y subrayado hover/foco. Aprende se diferencia por capacidades del lector; Starlight desarrolla el conocimiento. No duplicar la función editorial de Home en Aprende.
+Aprende/Learn: sección «Desarrolla tus capacidades» / «Develop your capabilities». Introducción ES: «Aprende a comprender los sistemas, diseñar sus transformaciones, explorar nuevas posibilidades y construir valor.» EN: «Learn to understand systems, design their transformations, explore new possibilities and build value.»
+
+| Título ES / EN | Descripción ES | Descripción EN | Concepto |
+|---|---|---|---|
+| Comprender sistemas / Understand systems | Identifica relaciones, interdependencias y dinámicas para comprender situaciones complejas. | Identify relationships, interdependencies and dynamics to understand complex situations. | Pensamiento Sistémico / Systems Thinking |
+| Diseñar transformaciones / Design transformations | Aprende a estructurar problemas, definir requisitos y diseñar intervenciones sobre sistemas. | Learn to structure problems, define requirements and design interventions in systems. | Ingeniería de Sistemas / Systems Engineering |
+| Explorar posibilidades / Explore possibilities | Comprende cómo identificar, evaluar y ampliar las posibilidades de transformación. | Understand how to identify, evaluate and expand transformation possibilities. | Inteligencia Transformacional / Transformational Intelligence |
+| Construir valor / Build value | Aprende a conectar oportunidades, conocimientos y decisiones con resultados valiosos. | Learn to connect opportunities, knowledge and decisions with valuable outcomes. | Construcción de Valor / Value Construction |
+
+Títulos enlazados a documentos individuales; denominación conceptual secundaria; iconos originales, tres TG y cuarto CV, sin subrayado permanente, hover/foco visible. Eliminar Aprende más/Learn more; conservar único CTA general Descubre los fundamentos/Explore the foundations. Resto de Aprende intacto.
+Introducción/Introduction sustituye Portada/Overview en los tres grupos Starlight. Fundamentos e Investigación comparten patrón splash del libro, adaptado a su función; Investigación utiliza seis iconos originales en Hero en lugar de V01. Iconos de Fundamentos sin fondo opaco en introducción y documentos, ambos temas. Suprimir CTA internos de salto Descubre los fundamentos/Explore the foundations y Descubre la investigación/Explore the research; conservar cuatro y seis accesos directos respectivamente. Fundamentos elimina también bloque Continúa explorando. Conservar CTA de entrada desde páginas principales. Retirar aviso editorial visible de los ocho documentos de Fundamentos, sin alterar reservas científicas ni estado administrativo. Compilación integrada debe generar staging del libro para el SHA técnico exacto, crear preview, build y comprobar Pagefind, rutas, temas, responsive y ausencia de CTA redundantes.

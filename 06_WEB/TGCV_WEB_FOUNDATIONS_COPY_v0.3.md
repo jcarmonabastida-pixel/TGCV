@@ -1330,3 +1330,10 @@ Decisión de Dirección: [DEC-WEB-STARLIGHT-003](DEC-WEB-STARLIGHT-003.md). Cand
 ## DEC-WEB-STARLIGHT-003 · 2026-12-17
 
 Portada adicional sin alterar los ocho documentos: «Cuatro conceptos para comprender los sistemas, sus posibilidades de transformación y la construcción de valor.» / «Four concepts for understanding systems, their transformation possibilities and value construction.» CTA «Descubre los fundamentos» / «Explore the foundations»; cuatro títulos originales enlazados, continuación Investigación. Decisión [DEC-WEB-STARLIGHT-003](DEC-WEB-STARLIGHT-003.md). Candidato `1cd4f6991a4ffb4a08beac62b10b116ff4b9e592`. Textos nuevos y composición sujetos a revisión; QA y aceptación pendientes. Sin publicación.
+
+
+## DEC-WEB-STARLIGHT-003 · Revisión de Dirección 2026-12-17
+
+Enmienda vigente que prevalece sobre instrucciones anteriores incompatibles, preservando su historial. Candidato acumulado `2d6bf4a6c277f9b55e26fdc24b5f3acc0029bb6c` (`web/starlight-003-visual-corrective`). Requisitos aprobados; QA visual y aceptación integrada pendientes. No autoriza publicación.
+
+Introducción/Introduction sustituye Portada/Overview en los tres grupos Starlight. Fundamentos e Investigación comparten patrón splash del libro, adaptado a su función; Investigación utiliza seis iconos originales en Hero en lugar de V01. Iconos de Fundamentos sin fondo opaco en introducción y documentos, ambos temas. Suprimir CTA internos de salto Descubre los fundamentos/Explore the foundations y Descubre la investigación/Explore the research; conservar cuatro y seis accesos directos respectivamente. Fundamentos elimina también bloque Continúa explorando. Conservar CTA de entrada desde páginas principales. Retirar aviso editorial visible de los ocho documentos de Fundamentos, sin alterar reservas científicas ni estado administrativo. Compilación integrada debe generar staging del libro para el SHA técnico exacto, crear preview, build y comprobar Pagefind, rutas, temas, responsive y ausencia de CTA redundantes.

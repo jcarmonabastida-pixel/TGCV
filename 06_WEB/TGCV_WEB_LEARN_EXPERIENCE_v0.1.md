@@ -60,3 +60,19 @@ Estado: requisitos solicitados por Dirección y persistidos para prevenir regres
 Aprende: superficies y textos mediante tokens temáticos; portada original del libro preservada, contorno oscuro #53636b con separación de 2px. Hero original y máscara conservados. Verificar ES/EN y responsive.
 
 Candidato temático `web/theme-001` en `0903c7ee020c4d89bb9d79cbf65ed7d9465a7747`. Mantener modo claro aprobado. Validación final pendiente; no implica integración ni publicación.
+
+
+## DEC-WEB-STARLIGHT-003 · Revisión de Dirección 2026-12-17
+
+Enmienda vigente que prevalece sobre instrucciones anteriores incompatibles, preservando su historial. Candidato acumulado `2d6bf4a6c277f9b55e26fdc24b5f3acc0029bb6c` (`web/starlight-003-visual-corrective`). Requisitos aprobados; QA visual y aceptación integrada pendientes. No autoriza publicación.
+
+Aprende/Learn: sección «Desarrolla tus capacidades» / «Develop your capabilities». Introducción ES: «Aprende a comprender los sistemas, diseñar sus transformaciones, explorar nuevas posibilidades y construir valor.» EN: «Learn to understand systems, design their transformations, explore new possibilities and build value.»
+
+| Título ES / EN | Descripción ES | Descripción EN | Concepto |
+|---|---|---|---|
+| Comprender sistemas / Understand systems | Identifica relaciones, interdependencias y dinámicas para comprender situaciones complejas. | Identify relationships, interdependencies and dynamics to understand complex situations. | Pensamiento Sistémico / Systems Thinking |
+| Diseñar transformaciones / Design transformations | Aprende a estructurar problemas, definir requisitos y diseñar intervenciones sobre sistemas. | Learn to structure problems, define requirements and design interventions in systems. | Ingeniería de Sistemas / Systems Engineering |
+| Explorar posibilidades / Explore possibilities | Comprende cómo identificar, evaluar y ampliar las posibilidades de transformación. | Understand how to identify, evaluate and expand transformation possibilities. | Inteligencia Transformacional / Transformational Intelligence |
+| Construir valor / Build value | Aprende a conectar oportunidades, conocimientos y decisiones con resultados valiosos. | Learn to connect opportunities, knowledge and decisions with valuable outcomes. | Construcción de Valor / Value Construction |
+
+Títulos enlazados a documentos individuales; denominación conceptual secundaria; iconos originales, tres TG y cuarto CV, sin subrayado permanente, hover/foco visible. Eliminar Aprende más/Learn more; conservar único CTA general Descubre los fundamentos/Explore the foundations. Resto de Aprende intacto.
