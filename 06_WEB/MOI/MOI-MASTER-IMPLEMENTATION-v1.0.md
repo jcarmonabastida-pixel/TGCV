@@ -135,3 +135,6 @@ Dirección solicita efecto al posicionarse sobre cada elemento. Candidato 466819
 
 ## 22. PROTO-04-COR-001 · Contadores de familias
 Dirección solicita representar ceros mediante guion. Candidato 8f52ffb6f21962d7b066a3f38065fab4f199026e: contador de familia muestra en dash (–) cuando count=0, número en otros casos, tanto SSR como actualización dinámica; aria-label conserva valor numérico. Total general permanece numérico. Sin cambio de datos, consulta o filtros. Pendiente check/build y revisión visual. Incluye correctivo PROTO-03 previo.
+
+## 23. PROTO-05 · Espacio de oportunidades
+Candidato fb2551bd2927d607ebced8729b3d6f503a96788c: tarjetas únicas por oportunidad, título y aportación general, contextos desplegables con necesidad/ámbito, matching directo/complementario, potencial y madurez mínima específica propuestos o sin caracterizar, alcance parcial explícito. Apertura automática con ambos filtros. Sin agregación, ranking, matriz ni cambio de catálogo. SSR básico con título/aportación/recuento; detalle contextual depende de JS. Pendientes check/build, revisión visual, regresión correctivos anteriores y fichas enriquecidas PROTO-06. Etiquetas locales limitadas a categorías presentes en catálogo actual. No aceptación implícita de correctivos anteriores.
