@@ -133,3 +133,27 @@ Conservar 16 oportunidades; distinguir OP01/05 descubrimiento/intervención, OP0
 16 IDs coincidentes en CAT-02/03/04; 80 relaciones explícitas (incluidas excepciones OP-07), 59 directas y 21 complementarias; 27/30 combinaciones cubiertas. Sin duplicados de OP/need/area; 16 contextos CAT-04 presentes en matching. Combinaciones sin relación: N2/A2, N2/A5, N5/A5. No rellenar huecos artificialmente.
 ### Contrato de datos propuesto
 IDs estables; fichas ES/EN; relaciones explícitas need+area+op+tipo+justificación; potencial contextual con cuatro dimensiones; madurez documental y brecha; enlaces a fuentes, oportunidades relacionadas, estado editorial. No inferencia transitiva. Pendiente traducción completa de fichas, justificaciones y caracterizaciones, auditoría de activos científicos/metodológicos/demostradores, revisión granular y aceptación de categorías. No afirmar catálogo bilingüe completo. No implementación ni publicación. 5/5 bloques abordados, CAT-05 pendiente de completar reservas. Próximo: completar reservas y prototipo ejecutable, reconciliar documentación web tras aceptación.
+
+### CAT-05 · Custodia del diagrama del núcleo del explorador
+Persistido por solicitud expresa de Dirección. Reproducción vectorial del diagrama presentado en CAT-05, con cifras de la revisión b56ac225297863202cfe5236bc52040e906083f7. Las cifras son una instantánea editorial, no constantes del modelo.
+
+![Modelo de información MOI](MOI/diagrams/MOI-EXPLORER-CORE-v0.1.svg)
+
+```mermaid
+flowchart TD
+ N["Necesidades · 6"] --> M["Matching contextual · 80 correspondencias"]
+ A["Ámbitos · 5"] --> M
+ F["Aportaciones · 8"] --> M
+ M --> O["16 oportunidades · Fichas prospectivas"]
+ O --> P["Potencial · Contextual"]
+ O --> D["Madurez · Desarrollo"]
+ O --> C["Conocimiento · Trazabilidad"]
+ P --> V["Representaciones visuales · ES / EN"]
+ D --> V
+ C --> V
+ classDef tg fill:#176B78,color:#fff,stroke:#176B78
+ classDef cv fill:#9C542F,color:#fff,stroke:#9C542F
+ class M tg
+ class O cv
+```
+Custodia gráfica y documental, no implementación del explorador ni aceptación definitiva del catálogo.
