@@ -46,7 +46,8 @@ try {
  const old="{ label: 'Libro', translations: { en: 'Book' }, items: [{ slug: 'library/preview/book' }] }";
  const replacement="{ label: 'Valor Transformacional', translations: { en: 'Transformational Value' }, items: [{ slug: 'library/book' }, { slug: 'library/book/contents' }, { label: 'Parte I', translations: { en: 'Part I' }, items: [{ slug: 'library/book/part-01' }, "+Array.from({length:6},(_,i)=>"{ slug: 'library/book/part-01/ch-0"+(i+1)+"' }").join(', ')+", { slug: 'library/book/part-01/synthesis' }] }, { slug: 'library/book/glossary' }, { slug: 'library/book/references' }] }";
  if(original.split(old).length!==2) throw new Error('Unexpected sidebar configuration');
- writeFileSync(config,original.replace(old,replacement).replace("'./src/styles/starlight.css'","'./src/styles/starlight.css', './src/styles/book.css'"));
+ const marker={tag:'script',content:"if (/^\\/(en\\/)?library\\/book(?:\\/|$)/.test(location.pathname)) document.documentElement.setAttribute('data-tgcv-book','');"};
+ writeFileSync(config,original.replace(old,replacement).replace('head: [','head: ['+JSON.stringify(marker)+',').replace("'./src/styles/starlight.css'","'./src/styles/starlight.css', './src/styles/book.css'"));
  console.log(JSON.stringify({status:'PREVIEW_ONLY',root,head,source:manifest.technical_commit,outputs:outputs.size},null,2));
 } catch(error) {
  execFileSync('git',['worktree','remove','--force',root],{cwd:repo});
