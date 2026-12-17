@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "PROTO-08 QA-001: run 50175208254 in progress; retrieve jobs, reports and remaining technical evidence",
+  "next": "Authorize revalidation PROTO-08-COR-001 on corrected SHA; retain failed run 50175208254 evidence",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "497e94cd3a955779a79e0b3f94f143bb42c9b9a6",
+    "commit": "96a270a817156c8bd2ce9ddaf16f54d50cbb8ec2",
     "inventory": [
       {
         "path": "web/src/components/home/OpportunityAreas.astro",
@@ -184,7 +184,7 @@
       },
       {
         "path": "web/src/components/moi/MoiConnectionMap.astro",
-        "sha": "41197c7e630b6cb2e867ba17e5978d3e0a4aea83"
+        "sha": "9120b655fa2b7d3b1a45df09c9ab2df2f99ceeaf"
       },
       {
         "path": "web/src/components/moi/opportunity-cards.css",
@@ -196,7 +196,7 @@
       },
       {
         "path": "web/src/components/home/MoiConstellation.astro",
-        "sha": "5a72d4d40667e49f2476deaa8ddb284bb3033441"
+        "sha": "b68e203f3a8ebf45cc323621ad83dba853bb9dc8"
       },
       {
         "path": "web/src/lib/moi/moi-public-projection.mjs",
@@ -228,18 +228,26 @@
       },
       {
         "path": "web/tests/e2e/moi.spec.ts",
-        "sha": "0acb745a3977f010e0538f1a918060b599cb928b"
+        "sha": "31f5cb8da5a6bc0cc7d6f5383c45d4bdb90dcb3d"
       },
       {
         "path": "web/tests/e2e/moi-qa.spec.ts",
-        "sha": "24384d9acf0328d1efeb0568c772270b327fbe7e"
+        "sha": "00d7c84186a55a892cb1bef676c746d0befe1f13"
       },
       {
         "path": "web/tests/a11y/moi.spec.ts",
         "sha": "f620f76bb07481f1bd85ee347aee91ad30993b6f"
+      },
+      {
+        "path": "web/tests/e2e/playground.spec.ts",
+        "sha": "e0ed90dd778724c6d9a7dba776834a4b3d937ead"
+      },
+      {
+        "path": "web/tests/a11y/playground.spec.ts",
+        "sha": "e1364fcf069df6f4de1894ccd319dd840f6abb45"
       }
     ],
-    "status": "PROTO-08 QA candidate, runtime unchanged from PROTO-07, Node tests PASS, hosted run in progress"
+    "status": "PROTO-08 first hosted QA FAIL; corrective candidate prepared; revalidation pending"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
@@ -290,8 +298,8 @@
     }
   },
   "proto08": {
-    "status": "hosted-qa-in-progress",
-    "candidate": "497e94cd3a955779a79e0b3f94f143bb42c9b9a6",
+    "status": "first-run-failed-corrective-candidate-pending-revalidation",
+    "candidate": "96a270a817156c8bd2ce9ddaf16f54d50cbb8ec2",
     "base": "fee92bc637d95d59d90ff78dfb130ba0d87ae865",
     "authorization": {
       "date": "2026-12-17",
@@ -300,7 +308,7 @@
     },
     "report": {
       "path": "06_WEB/MOI/MOI-PROTO-08-QA-001.md",
-      "sha": "9f006860c7bde8009c5e37b8a64c62c29174d4a6"
+      "sha": "6c560ebb1f96d8a2655986841da9ed15e345f14d"
     },
     "workflow": {
       "id": 445678261,
@@ -311,7 +319,7 @@
         "id": 50175208254,
         "number": 37,
         "attempt": 1,
-        "status": "in_progress",
+        "status": "completed",
         "head_sha": "497e94cd3a955779a79e0b3f94f143bb42c9b9a6",
         "run_started_at": "2026-12-17T22:40:16Z",
         "jobs": [
@@ -319,19 +327,89 @@
             "id": 154733429062,
             "name": "browser (firefox)",
             "verification": "PASS",
-            "status": "in_progress"
+            "status": "completed",
+            "conclusion": "failure",
+            "e2e": {
+              "status": "FAIL-discovery",
+              "executed": 0
+            },
+            "a11y": {
+              "passed": 35,
+              "failed": 18,
+              "skipped": 1
+            }
           },
           {
             "id": 154733429588,
             "name": "browser (chromium)",
             "verification": "PASS",
-            "status": "in_progress"
+            "status": "completed",
+            "conclusion": "failure",
+            "e2e": {
+              "status": "FAIL-discovery",
+              "executed": 0
+            },
+            "a11y": {
+              "passed": 35,
+              "failed": 18,
+              "skipped": 1
+            }
           },
           {
             "id": 154733429741,
             "name": "browser (webkit)",
             "verification": "PASS",
-            "status": "in_progress"
+            "status": "completed",
+            "conclusion": "failure",
+            "e2e": {
+              "status": "FAIL-discovery",
+              "executed": 0
+            },
+            "a11y": {
+              "passed": 35,
+              "failed": 18,
+              "skipped": 1
+            }
+          }
+        ],
+        "conclusion": "failure",
+        "completedAt": "2026-12-17T22:44:28Z",
+        "artifacts": [
+          {
+            "id": 17173220793,
+            "name": "playwright-a11y-firefox-50175208254-1",
+            "size": 203776687,
+            "expired": false
+          },
+          {
+            "id": 17172442301,
+            "name": "playwright-a11y-chromium-50175208254-1",
+            "size": 128012717,
+            "expired": false
+          },
+          {
+            "id": 17172117413,
+            "name": "playwright-e2e-chromium-50175208254-1",
+            "size": 192900,
+            "expired": false
+          },
+          {
+            "id": 17170584314,
+            "name": "playwright-e2e-webkit-50175208254-1",
+            "size": 192912,
+            "expired": false
+          },
+          {
+            "id": 17170584275,
+            "name": "playwright-e2e-firefox-50175208254-1",
+            "size": 192904,
+            "expired": false
+          },
+          {
+            "id": 17170144960,
+            "name": "playwright-a11y-webkit-50175208254-1",
+            "size": 124140922,
+            "expired": false
           }
         ]
       }
@@ -343,10 +421,18 @@
       },
       "projection": "PASS",
       "syntax": "PASS",
+      "esmJson": "PASS",
       "astroCheck": "NOT RUN",
       "vitest": "NOT RUN",
-      "build": "NOT RUN",
-      "browser": "RUNNING"
+      "build": "NOT RUN corrected candidate; indirect successful original candidate",
+      "browser": "FAIL original run; NOT RUN corrected candidate"
+    },
+    "correction": {
+      "path": "06_WEB/MOI/MOI-PROTO-08-COR-001.md",
+      "sha": "b0daab819b585bd957949bca2d7c8ff3a25981c9",
+      "base": "497e94cd3a955779a79e0b3f94f143bb42c9b9a6",
+      "candidate": "96a270a817156c8bd2ce9ddaf16f54d50cbb8ec2",
+      "status": "prepared-awaiting-new-dispatch-authorization"
     }
   }
 }
