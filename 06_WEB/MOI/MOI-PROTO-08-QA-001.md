@@ -27,7 +27,7 @@ Matriz: Chromium, Firefox, WebKit × escritorio, tableta y móvil. 14 pruebas MO
 | `npm run test:moi` | PASS 121/121 en Node 24.24.0 auxiliar, lógica de aplicación idéntica a PROTO-07 |
 | Astro check, Vitest completo, build y auditoría postbuild real | NOT RUN por el agente; entorno auxiliar sin checkout completo ni dependencias. El workflow browser ejecuta build; check/Vitest requieren evidencia separada. |
 | Lint y formato del candidato | NOT RUN; registrar la salida y separar deuda preexistente de regresiones MOI, sin modificaciones ajenas. |
-| Browser E2E/axe | PREPARED; pendiente dispatch por propietario y recuperación del run. |
+| Browser E2E/axe | RUNNING; despacho confirmado por Dirección y ejecución identificada en GitHub. |
 
 El conector GitHub permite consulta y escritura de archivos, pero no workflow dispatch. CLI del agente sin sesión y GitHub HTTPS no accesible por certificado en la ejecución auxiliar; navegador cloud muestra GitHub sin iniciar sesión. No se relajan controles. Dirección dispone de su CLI autenticada; se solicita únicamente disparar el workflow aprobado y devolver el ID.
 
@@ -39,5 +39,17 @@ gh workflow run tgcv-web-browser-validation.yml \
   -f candidate_sha=497e94cd3a955779a79e0b3f94f143bb42c9b9a6 \
   -f mode=full
 ```
+
+## Despacho verificado
+
+Dirección ejecutó el comando autorizado mediante CLI. GitHub devuelve [run 50175208254, número 37, intento 1](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50175208254), evento workflow_dispatch, rama `web/moi-prototype-001`, SHA `497e94cd3a955779a79e0b3f94f143bb42c9b9a6`. Inicio 2026-12-17 22:40:16 UTC (23:40:16 CET).
+
+Primera consulta: `in_progress`. Los tres jobs han superado validación de entradas, checkout, verificación SHA y npm ci en el runner; instalación Playwright en curso.
+
+- [browser (firefox) — 154733429062](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50175208254/job/154733429062): verificación SHA e instalación lockfile PASS; E2E/axe pendientes.
+- [browser (chromium) — 154733429588](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50175208254/job/154733429588): verificación SHA e instalación lockfile PASS; E2E/axe pendientes.
+- [browser (webkit) — 154733429741](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50175208254/job/154733429741): verificación SHA e instalación lockfile PASS; E2E/axe pendientes.
+
+El directorio local desde el cual Dirección invocó el CLI no altera el repositorio ni la rama seleccionada; el workflow recibió los parámetros y verificó SHA. No procede un segundo despacho. 
 
 Antes de cerrar: recuperar run/attempt, referencia exacta, jobs, logs y artefactos; verificar resultados por motor y dispositivo, incidencias y exclusiones; obtener check/test/build reales; revisión de capturas, contraste y límites, enlaces públicos y reservas editoriales. Cualquier fallo ajeno al MOI se informa con su base, sin corregir páginas desarrolladas en otras ramas. No se afirma aceptación ni integración final. Sin ejecución autónoma del circuito de corrección, ni gasto adicional Codex.

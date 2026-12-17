@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "PROTO-08 QA-001: run authorized browser validation on candidate and retrieve run evidence; obtain remaining check/test/build evidence",
+  "next": "PROTO-08 QA-001: run 50175208254 in progress; retrieve jobs, reports and remaining technical evidence",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -239,7 +239,7 @@
         "sha": "f620f76bb07481f1bd85ee347aee91ad30993b6f"
       }
     ],
-    "status": "PROTO-08 QA candidate, runtime unchanged from PROTO-07, local Node tests PASS, hosted dispatch pending"
+    "status": "PROTO-08 QA candidate, runtime unchanged from PROTO-07, Node tests PASS, hosted run in progress"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
@@ -290,7 +290,7 @@
     }
   },
   "proto08": {
-    "status": "authorized-preflight-ready-dispatch-pending",
+    "status": "hosted-qa-in-progress",
     "candidate": "497e94cd3a955779a79e0b3f94f143bb42c9b9a6",
     "base": "fee92bc637d95d59d90ff78dfb130ba0d87ae865",
     "authorization": {
@@ -300,14 +300,41 @@
     },
     "report": {
       "path": "06_WEB/MOI/MOI-PROTO-08-QA-001.md",
-      "sha": "e05be0823025351928a91d594b4af4e3fcf6e528"
+      "sha": "9f006860c7bde8009c5e37b8a64c62c29174d4a6"
     },
     "workflow": {
       "id": 445678261,
       "ref": "web/moi-prototype-001",
       "blob": "dfcd00febf5dd22a91b7c7c57257f9bb425e8a9d",
       "mode": "full",
-      "run": null
+      "run": {
+        "id": 50175208254,
+        "number": 37,
+        "attempt": 1,
+        "status": "in_progress",
+        "head_sha": "497e94cd3a955779a79e0b3f94f143bb42c9b9a6",
+        "run_started_at": "2026-12-17T22:40:16Z",
+        "jobs": [
+          {
+            "id": 154733429062,
+            "name": "browser (firefox)",
+            "verification": "PASS",
+            "status": "in_progress"
+          },
+          {
+            "id": 154733429588,
+            "name": "browser (chromium)",
+            "verification": "PASS",
+            "status": "in_progress"
+          },
+          {
+            "id": 154733429741,
+            "name": "browser (webkit)",
+            "verification": "PASS",
+            "status": "in_progress"
+          }
+        ]
+      }
     },
     "tests": {
       "node": {
@@ -319,7 +346,7 @@
       "astroCheck": "NOT RUN",
       "vitest": "NOT RUN",
       "build": "NOT RUN",
-      "browser": "PREPARED"
+      "browser": "RUNNING"
     }
   }
 }
