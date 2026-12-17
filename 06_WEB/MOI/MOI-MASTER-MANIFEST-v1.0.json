@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "PROTO-08-COR-001: retrieve revalidation run 50176786046, jobs, reports and remaining technical evidence",
+  "next": "Authorize isolated MOI-only mode in existing workflow, revalidate COR-002; reconcile 99 out-of-scope failures separately; integrated QA remains open",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "96a270a817156c8bd2ce9ddaf16f54d50cbb8ec2",
+    "commit": "125b58335c14b41d2be82bb9042cda9c5b7eb090",
     "inventory": [
       {
         "path": "web/src/components/home/OpportunityAreas.astro",
@@ -184,7 +184,7 @@
       },
       {
         "path": "web/src/components/moi/MoiConnectionMap.astro",
-        "sha": "9120b655fa2b7d3b1a45df09c9ab2df2f99ceeaf"
+        "sha": "ee1de0b59aecfab7a4e207072e4e00f8d4643ae7"
       },
       {
         "path": "web/src/components/moi/opportunity-cards.css",
@@ -232,7 +232,7 @@
       },
       {
         "path": "web/tests/e2e/moi-qa.spec.ts",
-        "sha": "00d7c84186a55a892cb1bef676c746d0befe1f13"
+        "sha": "96a1005f2b0ef7e16fad023af37a40300fd08d69"
       },
       {
         "path": "web/tests/a11y/moi.spec.ts",
@@ -247,7 +247,7 @@
         "sha": "e1364fcf069df6f4de1894ccd319dd840f6abb45"
       }
     ],
-    "status": "PROTO-08 corrective candidate, revalidation hosted in progress"
+    "status": "PROTO-08 COR-002 prepared, MOI-only browser revalidation pending authorization"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
@@ -298,8 +298,8 @@
     }
   },
   "proto08": {
-    "status": "first-run-failed-corrective-revalidation-in-progress",
-    "candidate": "96a270a817156c8bd2ce9ddaf16f54d50cbb8ec2",
+    "status": "second-full-run-failed-corrective-002-prepared",
+    "candidate": "125b58335c14b41d2be82bb9042cda9c5b7eb090",
     "base": "fee92bc637d95d59d90ff78dfb130ba0d87ae865",
     "authorization": {
       "date": "2026-12-17",
@@ -421,24 +421,24 @@
       },
       "projection": "PASS",
       "syntax": "PASS",
-      "esmJson": "PASS",
-      "astroCheck": "NOT RUN",
-      "vitest": "NOT RUN",
-      "build": "NOT RUN corrected candidate; indirect successful original candidate",
-      "browser": "FAIL original run; corrected candidate RUNNING"
+      "esmJson": "PASS COR-001",
+      "astroCheck": "NOT RUN COR-002",
+      "vitest": "NOT RUN COR-002",
+      "build": "NOT RUN COR-002; prior candidate indirect PASS via Playwright build+preview",
+      "browser": "FAIL run 50176786046; COR-002 NOT RUN"
     },
     "correction": {
       "path": "06_WEB/MOI/MOI-PROTO-08-COR-001.md",
-      "sha": "3f6dd064e1449bb30267235374c2b5abd0633bc3",
+      "sha": "9eb5e7aaa8eb2d6a9d1d9f4ae7446eca2d219fa7",
       "base": "497e94cd3a955779a79e0b3f94f143bb42c9b9a6",
       "candidate": "96a270a817156c8bd2ce9ddaf16f54d50cbb8ec2",
-      "status": "authorized-revalidation-in-progress"
+      "status": "original-findings-revalidated-mapped-new-failure"
     },
     "revalidation": {
       "id": 50176786046,
       "number": 38,
       "attempt": 1,
-      "status": "in_progress",
+      "status": "completed",
       "head_sha": "96a270a817156c8bd2ce9ddaf16f54d50cbb8ec2",
       "run_started_at": "2026-12-17T22:49:17Z",
       "mode": "full",
@@ -448,23 +448,163 @@
           "name": "browser (chromium)",
           "verification": "PASS",
           "dependencies": "PASS",
-          "status": "in_progress"
+          "status": "completed",
+          "conclusion": "failure",
+          "e2e": {
+            "passed": 254,
+            "failed": 37,
+            "skipped": 15,
+            "moi": {
+              "passed": 26,
+              "failed": 4,
+              "skipped": 0
+            },
+            "outOfScopeFailed": 33
+          },
+          "a11y": {
+            "passed": 53,
+            "failed": 0,
+            "skipped": 1,
+            "moi": {
+              "passed": 12,
+              "failed": 0,
+              "skipped": 0
+            }
+          }
         },
         {
           "id": 154738904852,
           "name": "browser (firefox)",
           "verification": "PASS",
           "dependencies": "PASS",
-          "status": "in_progress"
+          "status": "completed",
+          "conclusion": "failure",
+          "e2e": {
+            "passed": 254,
+            "failed": 37,
+            "skipped": 15,
+            "moi": {
+              "passed": 26,
+              "failed": 4,
+              "skipped": 0
+            },
+            "outOfScopeFailed": 33
+          },
+          "a11y": {
+            "passed": 53,
+            "failed": 0,
+            "skipped": 1,
+            "moi": {
+              "passed": 12,
+              "failed": 0,
+              "skipped": 0
+            }
+          }
         },
         {
           "id": 154738904891,
           "name": "browser (webkit)",
           "verification": "PASS",
           "dependencies": "PASS",
-          "status": "in_progress"
+          "status": "completed",
+          "conclusion": "failure",
+          "e2e": {
+            "passed": 254,
+            "failed": 37,
+            "skipped": 15,
+            "moi": {
+              "passed": 26,
+              "failed": 4,
+              "skipped": 0
+            },
+            "outOfScopeFailed": 33
+          },
+          "a11y": {
+            "passed": 53,
+            "failed": 0,
+            "skipped": 1,
+            "moi": {
+              "passed": 12,
+              "failed": 0,
+              "skipped": 0
+            }
+          }
         }
-      ]
+      ],
+      "conclusion": "failure",
+      "completedAt": "2026-12-17T23:16:00Z",
+      "artifacts": [
+        {
+          "id": 17175330954,
+          "name": "playwright-a11y-webkit-50176786046-1",
+          "size": 3049667,
+          "expired": false
+        },
+        {
+          "id": 17174948006,
+          "name": "playwright-e2e-webkit-50176786046-1",
+          "size": 333284589,
+          "expired": false
+        },
+        {
+          "id": 17174197976,
+          "name": "playwright-e2e-chromium-50176786046-1",
+          "size": 371014797,
+          "expired": false
+        },
+        {
+          "id": 17173773556,
+          "name": "playwright-e2e-firefox-50176786046-1",
+          "size": 1738254637,
+          "expired": false
+        },
+        {
+          "id": 17173644236,
+          "name": "playwright-a11y-chromium-50176786046-1",
+          "size": 2706383,
+          "expired": false
+        },
+        {
+          "id": 17173604525,
+          "name": "playwright-a11y-firefox-50176786046-1",
+          "size": 3047778,
+          "expired": false
+        }
+      ],
+      "summary": {
+        "e2e": {
+          "passed": 762,
+          "failed": 111,
+          "skipped": 45
+        },
+        "moiE2e": {
+          "passed": 78,
+          "failed": 12,
+          "skipped": 0
+        },
+        "outOfScopeE2eFailed": 99,
+        "a11y": {
+          "passed": 159,
+          "failed": 0,
+          "skipped": 3
+        },
+        "moiA11y": {
+          "passed": 36,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "rootCause": "Rotated stretched decorative span in .moi-hub intercepts pointer events at tablet/mobile, both locales, all browsers",
+      "outOfScopeStatus": "unreconciled; no equivalent baseline result to establish all failures pre-existing",
+      "artifactMetadata": "retrieved; archives not downloaded in full"
+    },
+    "correction002": {
+      "path": "06_WEB/MOI/MOI-PROTO-08-COR-002.md",
+      "sha": "203aaef9fe24c2bc38956506e0e6b1ede5aee065",
+      "base": "96a270a817156c8bd2ce9ddaf16f54d50cbb8ec2",
+      "candidate": "125b58335c14b41d2be82bb9042cda9c5b7eb090",
+      "status": "prepared-verified-remote-browser-pending",
+      "actionModeProposal": "moi (pending explicit authorization; no workflow alteration or dispatch performed)"
     }
   }
 }
