@@ -423,3 +423,6 @@
 .sl-markdown-content :is(.tgcv-intro,.book-cover) a.tgcv-editorial-link:is(:hover,:focus-visible) .tgcv-link-label {text-decoration:underline;text-underline-offset:.18em;}
 .sl-markdown-content :is(.tgcv-intro,.book-cover) a.tgcv-editorial-link:focus-visible {outline:2px solid currentColor;outline-offset:4px;}
 .sl-markdown-content :is(.tgcv-intro,.book-cover) .tgcv-link-arrow {display:inline-block;text-decoration:none;}
+
+/* Explicit research landing destinations: keep the page heading below the fixed header. */
+#_top:target { scroll-margin-block-start: calc(var(--sl-nav-height, 4rem) + 1.5rem); }
