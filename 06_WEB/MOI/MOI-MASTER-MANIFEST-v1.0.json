@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "PROTO-03 Home constellation",
+  "next": "Validate PROTO-03 check/build/preview and human ES/EN visual review",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,8 +116,16 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "11097b6dc17d32e0cc64a3f7f2426964ba211e5a",
+    "commit": "c98ddee41817c31a953bbcd64041071094dc9bb0",
     "inventory": [
+      {
+        "path": "web/src/components/home/MoiConstellation.astro",
+        "sha": "605f35cc3b7bb0545284d217de66d690cb5251d0"
+      },
+      {
+        "path": "web/src/components/home/OpportunityAreas.astro",
+        "sha": "3e6d1b9c91910df7ff352f2545ad553d0e5c355b"
+      },
       {
         "path": "web/src/lib/moi/PROTO-02-RETEST.json",
         "sha": "5f7b0d5a17fcb2c285b377ed46153c5fb2782650"
@@ -159,7 +167,7 @@
         "sha": "8c97bdc3cfd85ad9981db8e126f25af79e04320d"
       }
     ],
-    "status": "PROTO-02 validated by operator; editorial reservations open"
+    "status": "PROTO-03 candidate; validation pending"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
