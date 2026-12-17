@@ -129,3 +129,6 @@ Dirección confirma cinco comprobaciones PASS en candidato fac772e24ed70bddf5e0e
 
 ## 20. PROTO-04 · Cierre de revisión humana
 Dirección confirma cinco comprobaciones restantes del candidato fac772e24ed70bddf5e0e4500e2b38e95b379a26: Home–Starlight, historial, inglés, claro/oscuro, responsive. Junto a REV-001: 10/10 PASS declarativos. Cierre del bloque de prototipo, no aceptación final ni QA automatizada. Persisten reservas de montaje cliente, cambio de idioma conservando selección, clasificación editorial y QA integrada. Siguiente PROTO-05 espacio de oportunidades; no cambios técnicos en esta revisión.
+
+## 21. PROTO-03-COR-001 · Affordance interactiva
+Dirección solicita efecto al posicionarse sobre cada elemento. Candidato 466819990cfa663531905634584551d261dda20b: transición 200 ms, escala 1.04, sombra y terracota en hover/focus-visible; conexión resaltada temporalmente y persistente para selección; anillo de selección distinto; reduced-motion sin transición ni escala. Sin cambio de composición, datos, rutas ni motor. Pendiente check/build y revisión humana; comprobar hover, salida, selección persistente, teclado y móvil. PROTO-04 conserva revisión previa, regresión integrada pendiente. Siguiente PROTO-05 tras revisión.
