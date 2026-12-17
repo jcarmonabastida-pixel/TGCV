@@ -27,7 +27,7 @@ for(const e of manifest.entries) {
 const check=validateCandidate(manifest.entries,outputs);
 if(check.status!=='PASS') throw new Error(JSON.stringify(check));
 const root=mkdtempSync(join(tmpdir(),'tgcv-book-preview-'));
-execFileSync('git',['worktree','add','--detach',root,head],{cwd:repo,stdio:'inherit'});
+execFileSync('git',['worktree','add','--detach',root,head],{cwd:repo,stdio:['ignore',2,2]});
 try {
  for(const [p,bytes] of outputs) {
   const target=join(root,p);
