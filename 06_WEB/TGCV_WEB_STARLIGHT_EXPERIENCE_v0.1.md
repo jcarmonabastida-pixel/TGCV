@@ -199,3 +199,8 @@ Estándar aprobado: enlaces editoriales de las introducciones de Fundamentos, In
 ## DEC-WEB-STARLIGHT-003 · Posicionamiento de navegación (2026-12-17)
 
 Los seis enlaces editoriales de la introducción de Investigación, ES/EN, deben llevar directamente al encabezado del documento de destino, sin desplazamiento manual adicional. Se conserva la ruta y se añade el fragmento `#_top` de Starlight, con margen de desplazamiento que compensa la cabecera fija. No se modifican textos ni composición. Verificar los doce enlaces, en escritorio y móvil, ambos temas, y ausencia de regresiones en Fundamentos y libro. Candidato `ee0d2364b8178c1529d727b49e7d86d60057deff`; compilación y comprobación en navegador pendientes.
+
+
+## DEC-WEB-STARLIGHT-003 · Continuidad cromática (2026-12-17)
+
+El título principal y su línea decorativa mantienen el acento semántico de la introducción de Investigación: Visión y posicionamiento, Concepto y Core, Evidencias y preguntas abiertas conservan verde TG; Impacto y transferencia, Mapa de oportunidades y Guía de investigación utilizan terracota CV (#9C542F en claro, #E6AD89 en oscuro), ES/EN. La selección se realiza por ruta exacta normalizada, sin modificar los documentos ni su jerarquía tipográfica. Candidato `1be7c97343a73fe93b4c1e7fbe27b72aac23ce4b`; compilación y QA visual pendientes.
