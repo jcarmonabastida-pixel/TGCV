@@ -215,3 +215,26 @@ Preservar las opciones estratégicas de transformación. Incorporar a la evaluac
 
 ## CAT-05-COR-04 · Modelo de datos estructurado
 [JSON candidato](MOI/MOI-CATALOG-DATA-v0.1.json) y [control estructural](MOI/MOI-CATALOG-DATA-VALIDATION-v0.1.json). Fuente editorial fijada en 7ea947ebd7d4c48f2d3161ff6fb49af46f6e365e. 6 necesidades, 5 ámbitos, 8 familias, 16 oportunidades, 83 relaciones, 16 caracterizaciones. Traducciones de taxonomía propuestas. Clasificación de referencias de activos por tipo provisional; resumen y límites originales preservados, sin inventar instrumentos. No equivale a separación editorial completa ni inventario de activos verificado. Justificaciones agrupadas conservadas; revisión granular pendiente. A1–A5 alias de A01–A05. JSON candidato, no integración Astro. COR-05 pendiente: esquema formal, pruebas de consulta, equivalencia humana, enlaces y aceptación.
+
+### CAT-05-COR-04 · Custodia de arquitectura de datos
+Por solicitud de Dirección, se conserva el diagrama presentado en COR-04 como SVG independiente y representación Mermaid. Cifras de la revisión 57707d68badbead1b82f870f55f99bd64c71a7e5, no constantes del modelo. Una fuente de información, múltiples experiencias de exploración.
+
+![Arquitectura del núcleo de datos](MOI/diagrams/MOI-DATA-ARCHITECTURE-v0.1.svg)
+
+```mermaid
+flowchart TD
+ N["Necesidades · 6"] --> M["Matching contextual · 83 relaciones explícitas"]
+ A["Ámbitos · 5"] --> M
+ F["Aportaciones · 8"] --> M
+ M --> J["Catálogo JSON · 16 oportunidades · ES / EN"]
+ J --> P["Potencial · 4 dimensiones"]
+ J --> D["Madurez · Específica"]
+ J --> R["Activos · Referencias"]
+ P --> Q["Consulta y filtrado compartidos"]
+ D --> Q
+ R --> Q
+ Q --> H["Home"]
+ Q --> S["Starlight"]
+ Q --> E["Ficha enriquecida"]
+```
+Reproducción vectorial del boceto, no captura exacta. No implica implementación ni aceptación definitiva.
