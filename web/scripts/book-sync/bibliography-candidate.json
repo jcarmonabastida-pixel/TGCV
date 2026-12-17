@@ -1,0 +1,297 @@
+{
+  "status": "pending_editorial_acceptance",
+  "editorial_commit": "5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f",
+  "registry_blob": "db06a8f24ffcb89d3cb36d347e9c8492eb789f0e",
+  "sources": [
+    {
+      "lang": "es",
+      "appendix": {
+        "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md",
+        "blob": "b174f6057cafd8de99be68a4268ac2d812c6154e",
+        "body": "# Referencias y lecturas adicionales\n\nEste apéndice reúne las referencias citadas o recomendadas en los capítulos del manuscrito disponibles en esta fase. Las referencias se presentan mediante citas autor–año y se recopilan aquí para su consulta. Sus datos bibliográficos se mantienen también en el registro central del proyecto. La calidad de las fuentes no se reduce a una puntuación uniforme: se indica su tipo, procedencia, pertinencia y las limitaciones conocidas, sin atribuirles una calificación no documentada.\n\n## Pensamiento sistémico e ingeniería de sistemas\n\n<a id=\"tv-ref-007\"></a>\n- Meadows, D. H. (2008). *Thinking in Systems: A Primer* (D. Wright, Ed.). Chelsea Green Publishing. ISBN 978-1-60358-055-7. https://www.chelseagreen.com/product/thinking-in-systems/\n\n  Introducción al pensamiento sistémico, especialmente pertinente para comprender relaciones, realimentación y comportamiento de los sistemas. Se recomienda como lectura complementaria; no se presenta como autoridad normativa de todas las definiciones de trabajo del capítulo.\n\n<a id=\"tv-ref-008\"></a>\n- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5.ª ed.; D. D. Walden, T. M. Shortell, G. J. Roedler, B. A. Delicado, O. Mornas, Y. Yew-Seng y D. Endler, Eds.). John Wiley & Sons. INCOSE-TP-2003-002-05. ISBN 978-1-119-81429-0. https://www.wiley.com/en-us/INCOSE%2BSystems%2BEngineering%2BHandbook%2C%2B5th%2BEdition-p-9781119814290\n\n  Referencia central de ingeniería de sistemas para conceptos de sistema, frontera y sistema de interés, emergencia, interfaces, estados y modos, y pensamiento sistémico. Las definiciones de trabajo del capítulo siguen siendo formulaciones editoriales propias.\n\n<a id=\"tv-ref-009\"></a>\n- Hirshorn, S. R., Voss, L. D. y Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev. 2). National Aeronautics and Space Administration. https://ntrs.nasa.gov/citations/20170001761\n\n  Manual de ingeniería de sistemas pertinente para fundamentos, expectativas de las partes interesadas, gestión de interfaces y análisis de decisiones. El catálogo del NASA Technical Reports Server registra la fecha de publicación 17-02-2017; el identificador del informe conserva el año 2016.\n\n## Evaluaciones empíricas e infraestructura\n\n<a id=\"tv-ref-001\"></a>\n- Field, E. y Pande, R. (s. f.). *Evaluating the economic impacts of rural banking: experimental evidence from southern India*. 3ie Impact Evaluation Report 85. https://doi.org/10.23846/OW3IE85\n\n  Evaluación primaria de la intervención de banca rural KGFS. Cualquier interpretación secundaria de TGCV debe distinguirse de los resultados originales del estudio.\n\n<a id=\"tv-ref-002\"></a>\n- McIntosh, C., Alegría, T., Ordóñez, G. y Zenteno, R. (2018). “The Neighborhood Impacts of Local Infrastructure Investment: Evidence from Urban Mexico”. *American Economic Journal: Applied Economics, 10*(3), 263–286. https://doi.org/10.1257/app.20160429\n\n  Estudio publicado sobre inversión en infraestructura local. La reconstrucción estructural secundaria y el estimando causal desarrollados en TGCV son análisis separados y no deben atribuirse a las estimaciones originales del artículo.\n\n<a id=\"tv-ref-003\"></a>\n- Gonzalez-Navarro, M. y Quintana-Domeque, C. (2016). “Paving Streets for the Poor: Experimental Analysis of Infrastructure Effects”. *The Review of Economics and Statistics, 98*(2), 254–267. https://doi.org/10.1162/REST_a_00553. Datos de replicación: https://doi.org/10.7910/DVN/6TC8RO\n\n  Estudio primario sobre pavimentación de calles en Acayucan. La evaluación de identificación parcial realizada por TGCV es una reconstrucción metodológica separada.\n\n\n## Organizaciones, relaciones interorganizativas e instituciones\n\n<a id=\"tv-ref-010\"></a>\n- International Organization for Standardization & International Electrotechnical Commission. (2008). *Software engineering — Software product Quality Requirements and Evaluation (SQuaRE) — Data quality model*. ISO/IEC 25012:2008. https://www.iso.org/standard/35736.html\n\n  Modelo de características de calidad para datos estructurados mantenidos en sistemas informáticos. Se cita en el capítulo 4 por su utilidad acotada para formular requisitos de calidad de datos; no se extiende a todo tipo de información o conocimiento.\n\n<a id=\"tv-ref-011\"></a>\n- Hillman, A. J., Withers, M. C. y Collins, B. J. (2009). “Resource Dependence Theory: A Review”. *Journal of Management, 35*(6), 1404–1427. https://doi.org/10.1177/0149206309343469\n\n  Revisión de la teoría de dependencia de recursos y sus aplicaciones empíricas. Se utiliza como antecedente disciplinar para analizar interdependencias organizativas e incertidumbre, no como ontología TGCV.\n\n<a id=\"tv-ref-012\"></a>\n- Ennen, E. y Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”. *Journal of Management, 36*(1), 207–233. https://doi.org/10.1177/0149206309350083\n\n  Revisión de estudios empíricos sobre complementariedades en organizaciones. Identifica resultados dependientes del contexto y advierte que no existe una teoría general capaz de predecir qué elementos serán complementarios ni bajo qué condiciones. Se utiliza en el apartado 4.7 como antecedente disciplinar acotado, no como ley universal de TGCV.\n\n<a id=\"tv-ref-013\"></a>\n- Barringer, B. R. y Harrison, J. S. (2000). “Walking a Tightrope: Creating Value Through Interorganizational Relationships”. *Journal of Management, 26*(3), 367–403. https://doi.org/10.1177/014920630002600302\n\n  Revisión de seis perspectivas teóricas sobre la formación de relaciones interorganizativas. Se utiliza para mostrar la pluralidad de enfoques, no como explicación única de todas las relaciones.\n\n<a id=\"tv-ref-014\"></a>\n- Scott, W. R. (2014). *Institutions and Organizations: Ideas, Interests, and Identities* (4.ª ed.). SAGE Publications. ISBN 978-1-4522-4222-4. https://us.sagepub.com/en-us/nam/institutions-and-organizations/book237665\n\n  Síntesis de perspectivas institucionales y de dimensiones regulativas, normativas y cultural-cognitivas. Se utiliza como marco disciplinar para distinguir instituciones y organizaciones, no como clasificación universal adoptada por TGCV.\n\n<a id=\"tv-ref-015\"></a>\n- Ostrom, E. (2005). *Understanding Institutional Diversity*. Princeton University Press. https://doi.org/10.1515/9781400831739\n\n  Presenta el marco de Análisis Institucional y Desarrollo (IAD) para examinar situaciones de acción, reglas y atributos comunitarios. Se utiliza como recurso analítico acotado, no como plantilla universal para cualquier sistema.\n\n<a id=\"tv-ref-016\"></a>\n- Fox, M. y Long, D. (2003). “PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains”. *Journal of Artificial Intelligence Research, 20*, 61–124. https://doi.org/10.1613/jair.1129\n\n  Describe la extensión PDDL2.1 del lenguaje de descripción de dominios de planificación y sus esquemas de acciones parametrizadas, precondiciones y efectos. Se cita en el capítulo 4.6 únicamente como ilustración formal acotada; no es un modelo TGCV ni evidencia empírica sobre sistemas reales.\n\n<a id=\"tv-ref-017\"></a>\n- LaValle, S. M. (2006). *Planning Algorithms*. Cambridge University Press. https://lavalle.pl/planning/node37.html\n\n  La sección 2.1.1 presenta un modelo discreto de planificación con acciones aplicables según el estado y reglas de transición. Se utiliza como fundamento formal acotado en el capítulo 5.2, no como validación de TGCV.\n\n<a id=\"tv-ref-018\"></a>\n- Arthur, W. B. (1989). “Competing Technologies, Increasing Returns, and Lock-In by Historical Events”. *The Economic Journal, 99*(394), 116–131. https://doi.org/10.2307/2234208\n\n  Modelo de adopción tecnológica con mecanismos de rendimientos crecientes y efectos históricos persistentes. Se utiliza como ejemplo disciplinar acotado.\n\n<a id=\"tv-ref-019\"></a>\n- Pierson, P. (2000). “Increasing Returns, Path Dependence, and the Study of Politics”. *American Political Science Review, 94*(2), 251–267. https://doi.org/10.2307/2586011\n\n  Examina la dependencia de la trayectoria y los mecanismos de rendimientos crecientes en el análisis político. No establece una definición universal para TGCV.\n\n## Conjuntos de datos\n\n<a id=\"tv-ref-006\"></a>\n- Figshare. (s. f.). *Full dataset* [conjunto de datos histórico del ecosistema de paquetes de Rust]. https://springernature.figshare.com/articles/dataset/Full_dataset/21345990\n\n  Archivo publicado utilizado para el análisis temporal acotado del ecosistema de paquetes de software. El registro de la fuente declara licencia CC0 para el conjunto de datos; esa declaración no se extiende automáticamente a artefactos derivados ni a productos de software.\n\n---\n\nLos identificadores y los datos bibliográficos se mantienen en [references/references.yml](../../../references/references.yml). La inclusión de una fuente en este apéndice no constituye por sí misma evidencia de una afirmación ni implica que respalde todas las formulaciones del libro. La recopilación se ampliará cuando se incorporen y revisen nuevos capítulos; los recursos registrados que todavía no estén citados en el manuscrito no se añaden por ese solo hecho.\n"
+      },
+      "chapter": {
+        "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md",
+        "blob": "23b097460ee0ec11dcc247e27fe164e9b3e11e97",
+        "entries": [
+          {
+            "anchor": "ref-iso-56000",
+            "citation": "- ISO (2025). [Innovation management — Fundamentals and vocabulary (ISO 56000:2025)](https://www.iso.org/standard/84436.html).",
+            "registry_ids": [
+              "TV-REF-021"
+            ]
+          },
+          {
+            "anchor": "ref-iso-55000",
+            "citation": "- ISO (2024). [Asset management — Vocabulary, overview and principles (ISO 55000:2024)](https://www.iso.org/standard/83053.html).",
+            "registry_ids": [
+              "TV-REF-022"
+            ]
+          },
+          {
+            "anchor": "ref-oecd",
+            "citation": "- OECD (2021). [Applying Evaluation Criteria Thoughtfully](https://doi.org/10.1787/543e84ed-en).",
+            "registry_ids": [
+              "TV-REF-023"
+            ]
+          },
+          {
+            "anchor": "ref-sen",
+            "citation": "- Sen, A. (1993). [Capability and Well-Being](https://academic.oup.com/book/9949/chapter/157296473). In M. C. Nussbaum & A. Sen (eds.), The Quality of Life, pp. 30–53. Oxford University Press.",
+            "registry_ids": [
+              "TV-REF-024"
+            ]
+          },
+          {
+            "anchor": "ref-hanemann",
+            "citation": "- Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](https://escholarship.org/uc/item/81w7290x). Giannini Foundation Working Paper 295.",
+            "registry_ids": [
+              "TV-REF-025"
+            ]
+          },
+          {
+            "anchor": "ref-mitchell",
+            "citation": "- Mitchell, R. K., Agle, B. R., & Wood, D. J. (1997). [Toward a Theory of Stakeholder Identification and Salience: Defining the Principle of Who and What Really Counts](https://doi.org/10.5465/amr.1997.9711022105). Academy of Management Review, 22(4), 853–886.",
+            "registry_ids": [
+              "TV-REF-026"
+            ]
+          },
+          {
+            "anchor": "ref-iso-26000",
+            "citation": "- ISO (2010). [Guidance on social responsibility (ISO 26000:2010)](https://www.iso.org/standard/42546.html).",
+            "registry_ids": [
+              "TV-REF-027"
+            ]
+          },
+          {
+            "anchor": "ref-green-book",
+            "citation": "- HM Treasury (2026). [The Green Book (2026)](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026).",
+            "registry_ids": [
+              "TV-REF-028"
+            ]
+          },
+          {
+            "anchor": "ref-benefits-guidance",
+            "citation": "- Australian Government (s. f.). [Benefits Management Policy guidance](https://www.digital.gov.au/policy/benefits-management-policy/guidance).",
+            "registry_ids": [
+              "TV-REF-029"
+            ]
+          },
+          {
+            "anchor": "ref-magenta-book",
+            "citation": "- HM Treasury & Evaluation Task Force (2026). [The Magenta Book: Central Government Guidance on Evaluation](https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html).",
+            "registry_ids": [
+              "TV-REF-030"
+            ]
+          },
+          {
+            "anchor": "ref-hernan-robins",
+            "citation": "- Hernán, M. A., & Robins, J. M. (2020). [Causal Inference: What If](https://miguelhernan.org/whatifbook). Chapman & Hall/CRC. Revisión en línea consultada: enero de 2024.",
+            "registry_ids": [
+              "TV-REF-031"
+            ],
+            "match_basis": "Registry note explicitly identifies author landing page and consulted January 2024 PDF."
+          },
+          {
+            "anchor": "ref-pearl",
+            "citation": "- Pearl, J. (2009). [Causal inference in statistics: An overview](https://doi.org/10.1214/09-SS057). Statistics Surveys, 3, 96–146.",
+            "registry_ids": [
+              "TV-REF-032"
+            ]
+          },
+          {
+            "anchor": "ref-mayne",
+            "citation": "- Mayne, J. (2012). [Contribution Analysis: Coming of Age?](https://doi.org/10.1177/1356389012451663). Evaluation, 18(3), 270–280.",
+            "registry_ids": [
+              "TV-REF-033"
+            ]
+          },
+          {
+            "anchor": "ref-sna",
+            "citation": "- European Commission, IMF, OECD, United Nations & World Bank (2009). [System of National Accounts 2008](https://doi.org/10.5089/9789211615227.071), §29.42.",
+            "registry_ids": [
+              "TV-REF-034"
+            ],
+            "match_basis": "Registry note explicitly identifies IMF DOI and UN PDF, publication year 2009."
+          },
+          {
+            "anchor": "ref-merton",
+            "citation": "- Merton, R. K. (1936). [The Unanticipated Consequences of Purposive Social Action](https://doi.org/10.2307/2084615). American Sociological Review, 1(6), 894–904.",
+            "registry_ids": [
+              "TV-REF-035"
+            ]
+          },
+          {
+            "anchor": "ref-brandenburger-stuart",
+            "citation": "- Brandenburger, A. M., & Stuart, H. W., Jr. (1996). [Value-Based Business Strategy](https://doi.org/10.1111/j.1430-9134.1996.00005.x). Journal of Economics & Management Strategy, 5(1), 5–24.",
+            "registry_ids": [
+              "TV-REF-036"
+            ]
+          },
+          {
+            "anchor": "ref-fleurbaey",
+            "citation": "- Fleurbaey, M. (2026). [Normative Economics and Economic Justice](https://plato.stanford.edu/archives/sum2026/entries/economic-justice/). Stanford Encyclopedia of Philosophy, Summer 2026.",
+            "registry_ids": [
+              "TV-REF-037"
+            ]
+          },
+          {
+            "anchor": "ref-kornhauser",
+            "citation": "- Kornhauser, L. (2024). [Economic Analysis of Law](https://plato.stanford.edu/archives/spr2024/entries/legal-econanalysis/). Stanford Encyclopedia of Philosophy, Spring 2024, §6.2.",
+            "registry_ids": [
+              "TV-REF-038"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "lang": "en",
+      "appendix": {
+        "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/back-matter/bm-06-references-and-further-reading.md",
+        "blob": "4e3d28a186fb9be629d0b054e1a91c141fbf5ca2",
+        "body": "# References and further reading\n\nThis appendix consolidates the references cited or recommended in the chapter manuscripts available at this stage. References are presented using author–date citations and collected here for consultation. Their bibliographic records are also maintained in the project's central reference registry. Source quality is not reduced to a single uniform score: source type, provenance, relevance and known limitations are described without assigning an undocumented rating.\n\n## Systems thinking and systems engineering\n\n<a id=\"tv-ref-007\"></a>\n- Meadows, D. H. (2008). *Thinking in Systems: A Primer* (D. Wright, Ed.). Chelsea Green Publishing. ISBN 978-1-60358-055-7. https://www.chelseagreen.com/product/thinking-in-systems/\n\n  An introduction to systems thinking, particularly relevant to relationships, feedback and system behaviour. Recommended as complementary reading; it is not presented as the normative authority for every working definition in the chapter.\n\n<a id=\"tv-ref-008\"></a>\n- International Council on Systems Engineering (INCOSE). (2023). *Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities* (5th ed.; D. D. Walden, T. M. Shortell, G. J. Roedler, B. A. Delicado, O. Mornas, Y. Yew-Seng, & D. Endler, Eds.). John Wiley & Sons. INCOSE-TP-2003-002-05. ISBN 978-1-119-81429-0. https://www.wiley.com/en-us/INCOSE%2BSystems%2BEngineering%2BHandbook%2C%2B5th%2BEdition-p-9781119814290\n\n  Core systems-engineering reference for system concepts, system boundary and system of interest, emergence, interfaces, states and modes, and systems thinking. The chapter's working definitions remain editorial formulations.\n\n<a id=\"tv-ref-009\"></a>\n- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). *NASA Systems Engineering Handbook* (NASA/SP-2016-6105 Rev. 2). National Aeronautics and Space Administration. https://ntrs.nasa.gov/citations/20170001761\n\n  Systems-engineering handbook relevant to fundamentals, stakeholder expectations, interface management and decision analysis. The NASA Technical Reports Server catalogue records a publication date of 17 February 2017; the report identifier retains the year 2016.\n\n## Empirical evaluations and infrastructure\n\n<a id=\"tv-ref-001\"></a>\n- Field, E., & Pande, R. (n.d.). *Evaluating the economic impacts of rural banking: experimental evidence from southern India*. 3ie Impact Evaluation Report 85. https://doi.org/10.23846/OW3IE85\n\n  Primary evaluation of the KGFS rural-banking intervention. Any TGCV secondary interpretation must be distinguished from the study's original results.\n\n<a id=\"tv-ref-002\"></a>\n- McIntosh, C., Alegría, T., Ordóñez, G., & Zenteno, R. (2018). “The Neighborhood Impacts of Local Infrastructure Investment: Evidence from Urban Mexico”. *American Economic Journal: Applied Economics, 10*(3), 263–286. https://doi.org/10.1257/app.20160429\n\n  Published study of local infrastructure investment. TGCV's secondary structural reconstruction and causal estimand are separate analyses and must not be attributed to the article's original estimates.\n\n<a id=\"tv-ref-003\"></a>\n- Gonzalez-Navarro, M., & Quintana-Domeque, C. (2016). “Paving Streets for the Poor: Experimental Analysis of Infrastructure Effects”. *The Review of Economics and Statistics, 98*(2), 254–267. https://doi.org/10.1162/REST_a_00553. Replication data: https://doi.org/10.7910/DVN/6TC8RO\n\n  Primary study for the Acayucan street-paving case. TGCV's partial-identification assessment is a separate methodological reconstruction.\n\n\n## Organisations, inter-organisational relations and institutions\n\n<a id=\"tv-ref-010\"></a>\n- International Organization for Standardization & International Electrotechnical Commission. (2008). *Software engineering — Software product Quality Requirements and Evaluation (SQuaRE) — Data quality model*. ISO/IEC 25012:2008. https://www.iso.org/standard/35736.html\n\n  A data-quality characteristics model for structured data maintained in computer systems. Cited in Chapter 4 for its bounded usefulness in formulating data-quality requirements; it is not extended to every form of information or knowledge.\n\n<a id=\"tv-ref-011\"></a>\n- Hillman, A. J., Withers, M. C., & Collins, B. J. (2009). “Resource Dependence Theory: A Review”. *Journal of Management, 35*(6), 1404–1427. https://doi.org/10.1177/0149206309343469\n\n  Review of resource-dependence theory and its empirical applications. Used as disciplinary background for analysing organisational interdependencies and uncertainty, not as a TGCV ontology.\n\n<a id=\"tv-ref-012\"></a>\n- Ennen, E., & Richter, A. (2010). “The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations”. *Journal of Management, 36*(1), 207–233. https://doi.org/10.1177/0149206309350083\n\n  Review of empirical studies of complementarities in organisations. It identifies context-dependent findings and cautions that no general theory can predict which elements will be complementary or the conditions under which they will be. Used in Section 4.7 as bounded disciplinary background, not as a universal TGCV law.\n\n<a id=\"tv-ref-013\"></a>\n- Barringer, B. R., & Harrison, J. S. (2000). “Walking a Tightrope: Creating Value Through Interorganizational Relationships”. *Journal of Management, 26*(3), 367–403. https://doi.org/10.1177/014920630002600302\n\n  Review of six theoretical perspectives on the formation of inter-organisational relationships. Used to show the plurality of approaches, not as a single explanation of all relationships.\n\n<a id=\"tv-ref-014\"></a>\n- Scott, W. R. (2014). *Institutions and Organizations: Ideas, Interests, and Identities* (4th ed.). SAGE Publications. ISBN 978-1-4522-4222-4. https://us.sagepub.com/en-us/nam/institutions-and-organizations/book237665\n\n  Synthesis of institutional perspectives and regulative, normative and cultural-cognitive dimensions. Used as disciplinary background for distinguishing institutions from organisations, not as a universal classification adopted by TGCV.\n\n<a id=\"tv-ref-015\"></a>\n- Ostrom, E. (2005). *Understanding Institutional Diversity*. Princeton University Press. https://doi.org/10.1515/9781400831739\n\n  Presents the Institutional Analysis and Development (IAD) framework for examining action situations, rules and community attributes. Used as a bounded analytical resource, not as a universal template for every system.\n\n<a id=\"tv-ref-016\"></a>\n- Fox, M., & Long, D. (2003). “PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains”. *Journal of Artificial Intelligence Research, 20*, 61–124. https://doi.org/10.1613/jair.1129\n\n  Describes the PDDL2.1 extension to the Planning Domain Description Language and its parameterised action schemas, preconditions and effects. Cited in Chapter 4.6 only as a bounded formal illustration; it is not a TGCV model or empirical evidence about real systems.\n\n<a id=\"tv-ref-017\"></a>\n- LaValle, S. M. (2006). *Planning Algorithms*. Cambridge University Press. https://lavalle.pl/planning/node37.html\n\n  Section 2.1.1 presents a discrete planning model with state-dependent applicable actions and transition rules. Used as bounded formal background in Chapter 5.2, not as validation of TGCV.\n\n<a id=\"tv-ref-018\"></a>\n- Arthur, W. B. (1989). “Competing Technologies, Increasing Returns, and Lock-In by Historical Events”. *The Economic Journal, 99*(394), 116–131. https://doi.org/10.2307/2234208\n\n  Model of technology adoption with increasing returns and persistent historical effects. Used as a bounded disciplinary example.\n\n<a id=\"tv-ref-019\"></a>\n- Pierson, P. (2000). “Increasing Returns, Path Dependence, and the Study of Politics”. *American Political Science Review, 94*(2), 251–267. https://doi.org/10.2307/2586011\n\n  Examines path dependence and increasing-returns mechanisms in political analysis. Does not establish a universal definition for TGCV.\n\n## Datasets\n\n<a id=\"tv-ref-006\"></a>\n- Figshare. (n.d.). *Full dataset* [historical Rust software-package ecosystem dataset]. https://springernature.figshare.com/articles/dataset/Full_dataset/21345990\n\n  Published source archive used for the bounded temporal analysis of the software-package ecosystem. The source record declares a CC0 licence for the dataset; that statement does not automatically extend to derived artefacts or software products.\n\n---\n\nStable identifiers and bibliographic facts are maintained in [references/references.yml](../../../references/references.yml). Inclusion in this appendix does not itself constitute evidence for a claim or imply that a source supports every formulation in the book. The collection will expand as additional chapters are incorporated and reviewed; registered resources that are not yet cited in the manuscript are not included solely because they exist in the central registry.\n"
+      },
+      "chapter": {
+        "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md",
+        "blob": "2cabc8aa5bff69096aba3813ddb2ef7918850832",
+        "entries": [
+          {
+            "anchor": "ref-iso-56000",
+            "citation": "- ISO (2025). [Innovation management — Fundamentals and vocabulary (ISO 56000:2025)](https://www.iso.org/standard/84436.html).",
+            "registry_ids": [
+              "TV-REF-021"
+            ]
+          },
+          {
+            "anchor": "ref-iso-55000",
+            "citation": "- ISO (2024). [Asset management — Vocabulary, overview and principles (ISO 55000:2024)](https://www.iso.org/standard/83053.html).",
+            "registry_ids": [
+              "TV-REF-022"
+            ]
+          },
+          {
+            "anchor": "ref-oecd",
+            "citation": "- OECD (2021). [Applying Evaluation Criteria Thoughtfully](https://doi.org/10.1787/543e84ed-en).",
+            "registry_ids": [
+              "TV-REF-023"
+            ]
+          },
+          {
+            "anchor": "ref-sen",
+            "citation": "- Sen, A. (1993). [Capability and Well-Being](https://academic.oup.com/book/9949/chapter/157296473). In M. C. Nussbaum & A. Sen (eds.), The Quality of Life, pp. 30–53. Oxford University Press.",
+            "registry_ids": [
+              "TV-REF-024"
+            ]
+          },
+          {
+            "anchor": "ref-hanemann",
+            "citation": "- Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](https://escholarship.org/uc/item/81w7290x). Giannini Foundation Working Paper 295.",
+            "registry_ids": [
+              "TV-REF-025"
+            ]
+          },
+          {
+            "anchor": "ref-mitchell",
+            "citation": "- Mitchell, R. K., Agle, B. R., & Wood, D. J. (1997). [Toward a Theory of Stakeholder Identification and Salience: Defining the Principle of Who and What Really Counts](https://doi.org/10.5465/amr.1997.9711022105). Academy of Management Review, 22(4), 853–886.",
+            "registry_ids": [
+              "TV-REF-026"
+            ]
+          },
+          {
+            "anchor": "ref-iso-26000",
+            "citation": "- ISO (2010). [Guidance on social responsibility (ISO 26000:2010)](https://www.iso.org/standard/42546.html).",
+            "registry_ids": [
+              "TV-REF-027"
+            ]
+          },
+          {
+            "anchor": "ref-green-book",
+            "citation": "- HM Treasury (2026). [The Green Book (2026)](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026).",
+            "registry_ids": [
+              "TV-REF-028"
+            ]
+          },
+          {
+            "anchor": "ref-benefits-guidance",
+            "citation": "- Australian Government (n.d.). [Benefits Management Policy guidance](https://www.digital.gov.au/policy/benefits-management-policy/guidance).",
+            "registry_ids": [
+              "TV-REF-029"
+            ]
+          },
+          {
+            "anchor": "ref-magenta-book",
+            "citation": "- HM Treasury & Evaluation Task Force (2026). [The Magenta Book: Central Government Guidance on Evaluation](https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html).",
+            "registry_ids": [
+              "TV-REF-030"
+            ]
+          },
+          {
+            "anchor": "ref-hernan-robins",
+            "citation": "- Hernán, M. A., & Robins, J. M. (2020). [Causal Inference: What If](https://miguelhernan.org/whatifbook). Chapman & Hall/CRC. Online revision consulted: January 2024.",
+            "registry_ids": [
+              "TV-REF-031"
+            ],
+            "match_basis": "Registry note explicitly identifies author landing page and consulted January 2024 PDF."
+          },
+          {
+            "anchor": "ref-pearl",
+            "citation": "- Pearl, J. (2009). [Causal inference in statistics: An overview](https://doi.org/10.1214/09-SS057). Statistics Surveys, 3, 96–146.",
+            "registry_ids": [
+              "TV-REF-032"
+            ]
+          },
+          {
+            "anchor": "ref-mayne",
+            "citation": "- Mayne, J. (2012). [Contribution Analysis: Coming of Age?](https://doi.org/10.1177/1356389012451663). Evaluation, 18(3), 270–280.",
+            "registry_ids": [
+              "TV-REF-033"
+            ]
+          },
+          {
+            "anchor": "ref-sna",
+            "citation": "- European Commission, IMF, OECD, United Nations & World Bank (2009). [System of National Accounts 2008](https://doi.org/10.5089/9789211615227.071), §29.42.",
+            "registry_ids": [
+              "TV-REF-034"
+            ],
+            "match_basis": "Registry note explicitly identifies IMF DOI and UN PDF, publication year 2009."
+          },
+          {
+            "anchor": "ref-merton",
+            "citation": "- Merton, R. K. (1936). [The Unanticipated Consequences of Purposive Social Action](https://doi.org/10.2307/2084615). American Sociological Review, 1(6), 894–904.",
+            "registry_ids": [
+              "TV-REF-035"
+            ]
+          },
+          {
+            "anchor": "ref-brandenburger-stuart",
+            "citation": "- Brandenburger, A. M., & Stuart, H. W., Jr. (1996). [Value-Based Business Strategy](https://doi.org/10.1111/j.1430-9134.1996.00005.x). Journal of Economics & Management Strategy, 5(1), 5–24.",
+            "registry_ids": [
+              "TV-REF-036"
+            ]
+          },
+          {
+            "anchor": "ref-fleurbaey",
+            "citation": "- Fleurbaey, M. (2026). [Normative Economics and Economic Justice](https://plato.stanford.edu/archives/sum2026/entries/economic-justice/). Stanford Encyclopedia of Philosophy, Summer 2026.",
+            "registry_ids": [
+              "TV-REF-037"
+            ]
+          },
+          {
+            "anchor": "ref-kornhauser",
+            "citation": "- Kornhauser, L. (2024). [Economic Analysis of Law](https://plato.stanford.edu/archives/spr2024/entries/legal-econanalysis/). Stanford Encyclopedia of Philosophy, Spring 2024, §6.2.",
+            "registry_ids": [
+              "TV-REF-038"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "excluded_from_candidate": [
+    "TV-REF-004",
+    "TV-REF-005",
+    "TV-REF-020"
+  ],
+  "note": "Proposed 17 appendix entries plus 18 chapter-local references per language; exact source text retained. No internal research records. URL matching is diagnostic, not external verification."
+}
