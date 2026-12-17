@@ -10,14 +10,29 @@ if (/^\/(en\/)?library\/book(?:\/|$)/.test(location.pathname)) {
    const kind=/^(Objetivos de aprendizaje|Learning objectives)$/i.test(label)?'objectives':/^(Idea clave|Key idea)$/i.test(label)?'idea':/^(Preguntas? (?:de|para la) reflexión|Reflection(?: questions)?)$/i.test(label)?'reflection':/^(Una definición operativa|A working definition)$/i.test(label)?'definition':/^(Ejemplo|Example):/i.test(label)?'example':/^(Ejercicio (?:de aplicación|integrador)|Application exercise|Integrative exercise)/i.test(label)?'exercise':null;
    if(kind){h.classList.add('book-didactic','book-'+kind);h.insertAdjacentHTML('afterbegin',resourceIcons[kind]);}
   }
+  // Move complete Starlight heading wrappers, not headings inside them.
   for(const h of headings){
    if(!/^(Solución razonada del ejercicio|Resolución razonada del ejercicio|Guía razonada de resolución|Worked solution)$/i.test(h.textContent.trim()))continue;
-   const details=document.createElement('details'),summary=document.createElement('summary');
-   details.className='book-solution';summary.textContent=h.textContent.trim();summary.insertAdjacentHTML('afterbegin',resourceIcons.exercise);
-   h.before(details);details.append(summary,h);
-   h.classList.add('book-solution-heading');
-   while(details.nextElementSibling){const n=details.nextElementSibling;if(/^H[1-6]$/.test(n.tagName)&&Number(n.tagName[1])<=Number(h.tagName[1]))break;details.append(n);}
+   const unit=h.closest('.sl-heading-wrapper')||h;
+   if(unit.parentElement!==main)continue;
+   const level=Number(h.tagName[1]),nodes=[];
+   for(let n=unit.nextElementSibling;n;n=n.nextElementSibling){
+    const next=n.matches('h1,h2,h3,h4,h5,h6')?n:n.matches('.sl-heading-wrapper')?n.querySelector('h1,h2,h3,h4,h5,h6'):null;
+    if(next&&Number(next.tagName[1])<=level)break;
+    // Leave an explicit anchor for the next peer section outside the disclosure.
+    if(n.matches('a[id]')){const following=n.nextElementSibling;const nh=following?.matches('.sl-heading-wrapper')?following.querySelector('h1,h2,h3,h4,h5,h6'):following;if(nh&&/^H[1-6]$/.test(nh.tagName)&&Number(nh.tagName[1])<=level)break;}
+    nodes.push(n);
+   }
+   if(!nodes.length)continue;
+   const details=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('div'),label=document.createElement('span');
+   details.className='book-solution';body.className='book-solution-body';label.textContent=h.textContent.trim();
+   summary.insertAdjacentHTML('afterbegin',resourceIcons.exercise);summary.append(label);
+   unit.before(details);details.append(summary,body);body.append(unit,...nodes);
+   // Preserve the original heading and anchor for TOC and deep links.
+   unit.classList.add('book-solution-original-heading');
   }
+  const revealSolution=()=>{let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}if(!id)return;const target=document.getElementById(id);const d=target?.closest('details.book-solution');if(d){d.open=true;target.scrollIntoView();}};
+  window.addEventListener('hashchange',revealSolution);revealSolution();
   // Search only existing editorial entries, without rewriting or inventing synonyms.
   const collection=location.pathname.match(/\/(glossary|references)\/?$/)?.[1];
   if(collection){
