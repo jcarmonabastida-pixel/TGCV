@@ -90,7 +90,10 @@ Dirección aprueba sustituir el enfoque de adquisición de capacidades de la sec
 |---|---|---|---|
 | La naturaleza de los sistemas | Relaciones, interdependencias, dinámicas y propiedades emergentes. | The nature of systems | Relationships, interdependencies, dynamics and emergent properties. |
 | La transformación de los sistemas | Principios, procesos y enfoques de ingeniería para intervenir sobre los sistemas. | The transformation of systems | Engineering principles, processes and approaches to intervening in systems. |
-| Las posibilidades de transformación | La Inteligencia Transformacional como hipótesis de capacidad para razonar sobre las posibilidades de transformación y su evolución. | Transformation possibilities | Transformational Intelligence as a hypothesized capability to reason about transformation possibilities and their evolution. |
+| La inteligencia para transformar | La capacidad de comprender las posibilidades de transformación, explorar alternativas y orientar la evolución de los sistemas. | Intelligence for transformation | The ability to understand transformation possibilities, explore alternatives and guide the evolution of systems. |
 | La naturaleza del valor | El significado del valor y su relación con las transformaciones, los propósitos y los contextos. | The nature of value | The meaning of value and its relationship to transformations, purposes and contexts. |
 
 Candidato técnico `010bf574c757daba7e9c34a95846bdc53a91fbdf`. QA visual y aceptación integrada pendientes; sin publicación.
+
+
+Ajuste editorial aprobado por Dirección (2026-12-17): la inteligencia se refiere a quienes comprenden y orientan las transformaciones, no necesariamente al sistema objeto de intervención. Se omite la calificación de hipótesis en la presentación divulgativa de Aprende, sin modificar las reservas científicas del corpus de destino. Resto de bloques intacto. Candidato acumulado `6626eaf2c24643574f79273f03684653ed32e460`; QA visual pendiente.
