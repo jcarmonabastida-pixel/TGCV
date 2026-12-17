@@ -105,3 +105,6 @@ Rama web/moi-prototype-001, commit 4e4387c9125e8278ce7a1cb6dad29f036c676f9b. Mot
 ## 12. Custodia del esquema formal
 ![Contrato de datos](diagrams/MOI-CATALOG-SCHEMA-v0.2.svg)
 Esquema exacto: [JSON Schema](MOI-CATALOG-SCHEMA-v0.2.json), recuperado de 4e4387c9125e8278ce7a1cb6dad29f036c676f9b. SVG reproducción vectorial. Validación general del estándar y Vitest pendientes.
+
+## 13. PROTO-02-COR-001
+Dirección aporta Astro check de 107 archivos: 15 errores, 0 warnings, 0 hints; TS2353 y TS7006 en moi-query.test.ts. Candidato correctivo 775e40f6fd76562f4dad9c9633d1286de108e0b8: declaración moi-query.d.mts con tipos derivados del JSON, filtros opcionales, resultados y contextos tipados; sin cambios de runtime ni relajación de strict. Aviso deprecación Markdown fuera de alcance. Reejecutar Vitest, check y build; no declarar PASS antes de evidencia. FC33 sigue pendiente.

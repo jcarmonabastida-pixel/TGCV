@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.json",
   "status": "consolidated-with-open-reservations",
-  "next": "Execute PROTO-02 tests; resolve FC33 classification and editorial reservations before display",
+  "next": "Retest Vitest, Astro check and build; resolve FC33",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "4e4387c9125e8278ce7a1cb6dad29f036c676f9b",
+    "commit": "775e40f6fd76562f4dad9c9633d1286de108e0b8",
     "inventory": [
       {
         "path": "web/src/lib/moi/PROTO-02-VALIDATION.json",
@@ -129,6 +129,10 @@
       {
         "path": "web/src/lib/moi/moi-catalog.json",
         "sha": "498293fd814efa1be8c855dce56e660cdd9d6560"
+      },
+      {
+        "path": "web/src/lib/moi/moi-query.d.mts",
+        "sha": "3fe84e57b83edcb7f4649cff9dec6309a6a8cb7b"
       },
       {
         "path": "web/src/lib/moi/moi-query.mjs",
@@ -151,7 +155,7 @@
         "sha": "8c97bdc3cfd85ad9981db8e126f25af79e04320d"
       }
     ],
-    "status": "PROTO-02 candidate; Vitest and Astro pending"
+    "status": "COR-001 candidate; retest pending"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {

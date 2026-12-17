@@ -1,0 +1,20 @@
+{
+  "id": "PROTO-02-COR-001",
+  "testedCommit": "4e4387c9125e8278ce7a1cb6dad29f036c676f9b",
+  "reported": {
+    "files": 107,
+    "errors": 15,
+    "warnings": 0,
+    "hints": 0,
+    "codes": {
+      "TS2353": 6,
+      "TS7006": 9
+    },
+    "build": "not evidenced",
+    "vitest": "output not supplied"
+  },
+  "correctiveCommit": "775e40f6fd76562f4dad9c9633d1286de108e0b8",
+  "change": "moi-query.d.mts explicit declarations, runtime unchanged",
+  "status": "retest-pending",
+  "outOfScope": "Astro markdown deprecation notice"
+}
