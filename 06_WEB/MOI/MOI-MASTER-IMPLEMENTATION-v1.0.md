@@ -126,3 +126,6 @@ Commit fac772e24ed70bddf5e0e4500e2b38e95b379a26. Componente MoiConnectionMap.ast
 
 ## 19. PROTO-04 · Validación humana de URL
 Dirección confirma cinco comprobaciones PASS en candidato fac772e24ed70bddf5e0e4500e2b38e95b379a26: need, area, recuperación en otra pestaña, cuatro oportunidades N5/A1, limpieza de parámetros. Evidencia declarativa del operador, no logs independientes. No implica cierre global; pendientes navegación Home, historial, bilingüe, responsive, claro/oscuro y QA integrada. Sin cambios técnicos.
+
+## 20. PROTO-04 · Cierre de revisión humana
+Dirección confirma cinco comprobaciones restantes del candidato fac772e24ed70bddf5e0e4500e2b38e95b379a26: Home–Starlight, historial, inglés, claro/oscuro, responsive. Junto a REV-001: 10/10 PASS declarativos. Cierre del bloque de prototipo, no aceptación final ni QA automatizada. Persisten reservas de montaje cliente, cambio de idioma conservando selección, clasificación editorial y QA integrada. Siguiente PROTO-05 espacio de oportunidades; no cambios técnicos en esta revisión.

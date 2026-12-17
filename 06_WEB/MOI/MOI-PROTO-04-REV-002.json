@@ -1,0 +1,36 @@
+{
+  "id": "MOI-PROTO-04-REV-002",
+  "candidate": "fac772e24ed70bddf5e0e4500e2b38e95b379a26",
+  "operatorStatement": "Confirmo las cinco comprobaciones restantes de PROTO-04.",
+  "checks": [
+    {
+      "check": "Home handoff",
+      "result": "PASS reported by operator"
+    },
+    {
+      "check": "back/forward",
+      "result": "PASS reported by operator"
+    },
+    {
+      "check": "English",
+      "result": "PASS reported by operator"
+    },
+    {
+      "check": "light/dark",
+      "result": "PASS reported by operator"
+    },
+    {
+      "check": "responsive",
+      "result": "PASS reported by operator"
+    }
+  ],
+  "previous": "MOI-PROTO-04-URL-REV-001.json",
+  "totalHumanChecks": 10,
+  "rawLogsAvailable": false,
+  "reservations": [
+    "integrated browser QA",
+    "language switch preserves selection pending",
+    "client mounting architecture review",
+    "editorial classification pending"
+  ]
+}
