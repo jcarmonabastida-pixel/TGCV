@@ -12,7 +12,7 @@ const manifest=JSON.parse(readFileSync(join(stage,'manifest.json'),'utf8'));
 validateManifestSchema(manifest);
 const repo=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim();
 const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-execFileSync('git',['merge-base','--is-ancestor',manifest.technical_commit,head],{cwd:repo});
+if(manifest.technical_commit!==head) throw new Error('Regenerate staging at exact preview revision');
 const outputs=new Map();
 for(const e of manifest.entries) {
  const p=e.output_path;
