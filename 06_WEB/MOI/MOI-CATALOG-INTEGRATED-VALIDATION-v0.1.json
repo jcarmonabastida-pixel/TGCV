@@ -1,0 +1,237 @@
+{
+  "sourceCommit": "8f3c0f83b303be62d4800794d5ab60833dc45bcb",
+  "checks": {
+    "allContexts": true,
+    "total": true,
+    "exactCharacterizations": true,
+    "allBilingual": true,
+    "invalidFilter": true,
+    "unfiltered": true,
+    "uniqueMatches": true
+  },
+  "cases": [
+    {
+      "need": "N1",
+      "area": "A1",
+      "count": 4,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N1",
+      "area": "A2",
+      "count": 2,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N1",
+      "area": "A3",
+      "count": 2,
+      "characterized": 1,
+      "pass": true
+    },
+    {
+      "need": "N1",
+      "area": "A4",
+      "count": 4,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N1",
+      "area": "A5",
+      "count": 2,
+      "characterized": 1,
+      "pass": true
+    },
+    {
+      "need": "N2",
+      "area": "A1",
+      "count": 1,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N2",
+      "area": "A2",
+      "count": 1,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N2",
+      "area": "A3",
+      "count": 3,
+      "characterized": 2,
+      "pass": true
+    },
+    {
+      "need": "N2",
+      "area": "A4",
+      "count": 3,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N2",
+      "area": "A5",
+      "count": 1,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N3",
+      "area": "A1",
+      "count": 3,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N3",
+      "area": "A2",
+      "count": 2,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N3",
+      "area": "A3",
+      "count": 3,
+      "characterized": 1,
+      "pass": true
+    },
+    {
+      "need": "N3",
+      "area": "A4",
+      "count": 2,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N3",
+      "area": "A5",
+      "count": 2,
+      "characterized": 1,
+      "pass": true
+    },
+    {
+      "need": "N4",
+      "area": "A1",
+      "count": 4,
+      "characterized": 1,
+      "pass": true
+    },
+    {
+      "need": "N4",
+      "area": "A2",
+      "count": 1,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N4",
+      "area": "A3",
+      "count": 2,
+      "characterized": 1,
+      "pass": true
+    },
+    {
+      "need": "N4",
+      "area": "A4",
+      "count": 2,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N4",
+      "area": "A5",
+      "count": 7,
+      "characterized": 1,
+      "pass": true
+    },
+    {
+      "need": "N5",
+      "area": "A1",
+      "count": 4,
+      "characterized": 3,
+      "pass": true
+    },
+    {
+      "need": "N5",
+      "area": "A2",
+      "count": 4,
+      "characterized": 1,
+      "pass": true
+    },
+    {
+      "need": "N5",
+      "area": "A3",
+      "count": 2,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N5",
+      "area": "A4",
+      "count": 5,
+      "characterized": 1,
+      "pass": true
+    },
+    {
+      "need": "N5",
+      "area": "A5",
+      "count": 1,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N6",
+      "area": "A1",
+      "count": 5,
+      "characterized": 1,
+      "pass": true
+    },
+    {
+      "need": "N6",
+      "area": "A2",
+      "count": 3,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N6",
+      "area": "A3",
+      "count": 2,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N6",
+      "area": "A4",
+      "count": 2,
+      "characterized": 0,
+      "pass": true
+    },
+    {
+      "need": "N6",
+      "area": "A5",
+      "count": 4,
+      "characterized": 1,
+      "pass": true
+    }
+  ],
+  "counts": {
+    "matches": 83,
+    "characterized": 16,
+    "uncharacterized": 67,
+    "uniqueOpportunities": 16
+  },
+  "limitations": [
+    "Unfiltered query returns relations, not deduplicated opportunity cards.",
+    "No human bilingual review.",
+    "Grouped justifications require contextual review.",
+    "Asset references lack individually verified links and complete editorial separation.",
+    "No formal JSON Schema validation or Astro/browser execution."
+  ]
+}

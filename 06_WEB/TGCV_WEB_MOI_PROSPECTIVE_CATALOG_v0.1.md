@@ -238,3 +238,6 @@ flowchart TD
  Q --> E["Ficha enriquecida"]
 ```
 Reproducción vectorial del boceto, no captura exacta. No implica implementación ni aceptación definitiva.
+
+## CAT-05-COR-05 · Validación integrada inicial
+Consulta ejecutada sobre JSON remoto fijado en 8f3c0f83b303be62d4800794d5ab60833dc45bcb. 30 combinaciones ES/EN, 83 relaciones, 16 caracterizaciones exactas y 67 relaciones sin caracterización específica. Controles: {"allContexts":true,"total":true,"exactCharacterizations":true,"allBilingual":true,"invalidFilter":true,"unfiltered":true,"uniqueMatches":true}. [Informe](MOI/MOI-CATALOG-INTEGRATED-VALIDATION-v0.1.json). No extrapolar caracterizaciones. Consulta sin filtros devuelve relaciones; presentación debe agrupar por oportunidad y conservar contextos. Pendientes: esquema formal, separación editorial de activos, enlaces individuales verificados, revisión humana bilingüe y granular, pruebas Astro/navegador. No cierre definitivo ni autorización de implementación. 
