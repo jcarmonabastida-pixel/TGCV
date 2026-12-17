@@ -75,15 +75,15 @@ const families=catalog.families.map(f=>({...f,count:query(catalog).filter(o=>o.o
      section(en?'TGCV perspective':'Perspectiva TGCV',o.opportunity.perspective[lang]);
      section(en?'Specific development (provisional)':'Desarrollo específico (provisional)',maturity[o.opportunity.development.minimum]+(o.opportunity.development.partial?(en?' · partial scope':' · alcance parcial'):''));
      section(en?'Scientific perspective (candidate)':'Perspectiva científica (candidata)',o.opportunity.science[lang]);
-     const scope:Record<string,string>=en?{'method-defined':'Defined method','historical-synthetic':'Historical synthetic materialisation','fictional-walkthrough':'Fictional walkthrough','bounded-research':'Bounded research','proposed-new':'Proposed new asset'}:{'method-defined':'Método definido','historical-synthetic':'Materialización sintética histórica','fictional-walkthrough':'Recorrido ficticio','bounded-research':'Investigación acotada','proposed-new':'Nuevo activo propuesto'};
+     const scope:Record<string,string>=en?{'method-defined':'Method defined, application not established','historical-synthetic':'Explored in synthetic scenarios','fictional-walkthrough':'Illustrated through a fictional scenario','bounded-research':'Explored in a bounded research setting','proposed-new':'Capability proposed for development'}:{'method-defined':'Método definido, aplicación no acreditada','historical-synthetic':'Explorada mediante escenarios sintéticos','fictional-walkthrough':'Ilustrada mediante un escenario ficticio','bounded-research':'Explorada en un contexto de investigación acotado','proposed-new':'Capacidad propuesta para desarrollo'};
      for(const kind of ['methodology','technology'] as const){
       const block=make('section',undefined,'moi-detail');
-      block.append(make('h5',kind==='methodology'?(en?'Methodological assets':'Activos metodológicos'):(en?'Technological assets':'Activos tecnológicos')));
+      block.append(make('h5',kind==='methodology'?(en?'Methodological assets':'Activos metodológicos'):(en?'TGCV computational capabilities':'Capacidades computacionales de TGCV')));
       const editorial=publicAssets[o.id as keyof typeof publicAssets];
       const assets=editorial.assets[kind];
       if(!assets.length)block.append(make('p',en?'No asset identified':'Sin activo identificado'));
       for(const a of assets){
-       const p=make('p',a[lang]+' · '+(scope[a.scope]??a.scope)+' · '+(a.status==='not-available'?(en?'Not available':'No disponible'):(en?'Development reference':'Referencia de desarrollo')));
+       const p=make('p',a[lang]+' · '+(scope[a.scope]??a.scope)+(a.status==='not-available'?' · '+(en?'Not available':'No disponible'):''));
        block.append(p);
       }
       full.append(block);
