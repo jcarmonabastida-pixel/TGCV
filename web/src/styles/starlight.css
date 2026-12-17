@@ -174,3 +174,8 @@
 :root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/TI/ti-design.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/TI/ti-design.es.dark.svg'); }
 .sl-markdown-content img[src^='/images/research/editorial/'] { max-width:100%; height:auto; }
 .sl-markdown-content:has(img[src^='/images/research/editorial/']) :is(td,th) { text-align:left; }
+
+/* ER-09 visual review: isolate native MathML from prose layout rules. */
+.sl-markdown-content .editorial-equation { text-align:center; overflow-x:auto; margin:1.5rem 0; }
+.sl-markdown-content math { font-family: math, 'Cambria Math', serif; overflow-wrap:normal; white-space:nowrap; }
+.sl-markdown-content math * { margin:0; padding:0; }
