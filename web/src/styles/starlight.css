@@ -368,3 +368,21 @@
 .sl-markdown-content .editorial-equation { text-align:center; overflow-x:auto; margin:1.5rem 0; }
 .sl-markdown-content:has(img[src^='/images/research/editorial/']) math { font-family: math, 'Cambria Math', serif; overflow-wrap:normal; white-space:nowrap; }
 .sl-markdown-content:has(img[src^='/images/research/editorial/']) math * { margin:0; padding:0; }
+
+/* DEC-WEB-STARLIGHT-003: shared library landing pattern. */
+.tgcv-library-cover{--tg:#176b78;--cv:#9c542f;--mist:#eef4f3}
+:root[data-theme=dark] .tgcv-library-cover{--tg:#83c9d0;--cv:#e6ad89;--mist:#20363b}
+.tgcv-library-cover section{padding:clamp(1rem,3vw,2rem);border-bottom:1px solid var(--tg);margin:0}
+.tgcv-library-cover .tgcv-library-hero{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:1.5rem;align-items:center}
+.tgcv-library-lead{font-size:1.25rem;font-weight:500}
+.tgcv-library-cover .tgcv-library-cta{display:inline-block;background:var(--tg);color:var(--sl-color-bg);padding:.65rem 1rem;border-radius:4px;font-weight:600}
+.tgcv-library-mist{background:var(--mist)}
+.tgcv-library-symbols,.tgcv-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.tgcv-library-symbols img{margin:auto}
+.tgcv-library-grid article{border:1px solid var(--sl-color-gray-5);border-radius:8px;padding:1rem;margin:0}
+.tgcv-library-grid h3{font-size:1.125rem;margin-block:.75rem 0}
+.tgcv-library-grid .cv a{color:var(--cv)}
+.tgcv-library-cover .tgcv-research-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.tgcv-library-cover .tgcv-research-card{height:100%;box-sizing:border-box;min-width:0}
+.tgcv-library-research-visual{width:100%;height:auto}
+@media(max-width:760px){.tgcv-library-cover .tgcv-library-hero,.tgcv-library-cover .tgcv-library-grid,.tgcv-library-cover .tgcv-research-grid{grid-template-columns:1fr}}
