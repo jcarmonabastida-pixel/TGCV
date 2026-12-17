@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "PROTO-06 enriched cards",
+  "next": "Validate PROTO-06 before PROTO-07",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "fb2551bd2927d607ebced8729b3d6f503a96788c",
+    "commit": "cce3f2e15abefa92223d983b534424bc9445da11",
     "inventory": [
       {
         "path": "web/src/components/home/MoiConstellation.astro",
@@ -132,7 +132,7 @@
       },
       {
         "path": "web/src/components/moi/MoiConnectionMap.astro",
-        "sha": "4a1e2db3bf1a9844183d2d2095f21dd088f13fc0"
+        "sha": "fbc708331faa766ddc848810f6a0b26b4d9f7975"
       },
       {
         "path": "web/src/content/docs/en/library/research/opportunities.md",
@@ -183,7 +183,7 @@
         "sha": "8c97bdc3cfd85ad9981db8e126f25af79e04320d"
       }
     ],
-    "status": "PROTO-05 human review PASS 5/5; integrated QA pending"
+    "status": "PROTO-06 enriched cards candidate; build and browser pending"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
