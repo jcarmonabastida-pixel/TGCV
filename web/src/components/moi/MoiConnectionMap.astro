@@ -31,6 +31,7 @@ const families=catalog.families.map(f=>({...f,count:query(catalog).filter(o=>o.o
 </section>
 <script>
  import catalog from '../../lib/moi/moi-catalog.json';
+ import publicAssets from '../../lib/moi/moi-public-assets.json';
  import {query,readSelection,writeSelection} from '../../lib/moi/moi-query.mjs';
  const root=document.querySelector<HTMLElement>('[data-moi-map]');
  const mount=document.getElementById('moi-explorer-mount');
@@ -78,17 +79,16 @@ const families=catalog.families.map(f=>({...f,count:query(catalog).filter(o=>o.o
      for(const kind of ['methodology','technology'] as const){
       const block=make('section',undefined,'moi-detail');
       block.append(make('h5',kind==='methodology'?(en?'Methodological assets':'Activos metodológicos'):(en?'Technological assets':'Activos tecnológicos')));
-      const assets=o.opportunity.assets[kind];
+      const editorial=publicAssets[o.id as keyof typeof publicAssets];
+      const assets=editorial.assets[kind];
       if(!assets.length)block.append(make('p',en?'No asset identified':'Sin activo identificado'));
       for(const a of assets){
-       const p=make('p',a.label+' · '+(scope[a.scope]??a.scope)+' · '+(a.status==='not-available'?(en?'Not available':'No disponible'):(en?'Documentary reference':'Referencia documental')));
-       const source=catalog.sources[a.source as keyof typeof catalog.sources];
-       if(source){const link=document.createElement('a');link.href='https://github.com/jcarmonabastida-pixel/TGCV/blob/'+source.commit+'/'+source.path;link.textContent=en?'Source':'Fuente';p.append(' · ',link);}
+       const p=make('p',a[lang]+' · '+(scope[a.scope]??a.scope)+' · '+(a.status==='not-available'?(en?'Not available':'No disponible'):(en?'Development reference':'Referencia de desarrollo')));
        block.append(p);
       }
       full.append(block);
      }
-     section(en?'Asset scope and limitations':'Alcance y límites de los activos',o.opportunity.assetSummary[lang]);
+     section(en?'Asset scope and limitations':'Alcance y límites de los activos',publicAssets[o.id as keyof typeof publicAssets].summary[lang]);
      section(en?'What remains to be developed?':'¿Qué queda por desarrollar?',o.opportunity.gap[lang]);
      for(const c of o.contexts){
       const block=make('section',undefined,'moi-detail');

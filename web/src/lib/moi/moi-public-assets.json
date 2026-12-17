@@ -1,0 +1,379 @@
+{
+  "OP-01": {
+    "assets": {
+      "methodology": [
+        {
+          "es": "VALUE: representación de sistemas de valor",
+          "en": "VALUE: value system representation",
+          "scope": "method-defined",
+          "status": "documentary-reference"
+        }
+      ],
+      "technology": [
+        {
+          "es": "Representación y exploración de alternativas",
+          "en": "Representation and exploration of alternatives",
+          "scope": "historical-synthetic",
+          "status": "documentary-reference"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Representación y exploración sintética de alternativas; no descubrimiento de capacidades reales.",
+      "en": "Synthetic representation and exploration; no discovery of real capabilities."
+    }
+  },
+  "OP-02": {
+    "assets": {
+      "methodology": [
+        {
+          "es": "VALUE: representación de relaciones",
+          "en": "VALUE: relationship representation",
+          "scope": "method-defined",
+          "status": "documentary-reference"
+        }
+      ],
+      "technology": [
+        {
+          "es": "Representación de correspondencias y relaciones",
+          "en": "Representation of correspondences and relationships",
+          "scope": "historical-synthetic",
+          "status": "documentary-reference"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Correspondencias y relaciones; no integración intersistemas validada.",
+      "en": "Correspondences and relationships; no validated cross-system integration."
+    }
+  },
+  "OP-03": {
+    "assets": {
+      "methodology": [],
+      "technology": [
+        {
+          "es": "Representación de condiciones y diagnóstico de bloqueos",
+          "en": "Representation of conditions and blockage diagnosis",
+          "scope": "historical-synthetic",
+          "status": "documentary-reference"
+        },
+        {
+          "es": "Exploración sintética de movilidad eléctrica y red energética",
+          "en": "Synthetic exploration of electric mobility and energy grids",
+          "scope": "bounded-research",
+          "status": "documentary-reference"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Condiciones y diagnóstico de bloqueo operacionalizados; no diagnóstico industrial.",
+      "en": "Conditions and blockage diagnosis operationalised; no industrial diagnosis."
+    }
+  },
+  "OP-04": {
+    "assets": {
+      "methodology": [
+        {
+          "es": "VALUE: representación de capacidades y recursos",
+          "en": "VALUE: capability and resource representation",
+          "scope": "method-defined",
+          "status": "documentary-reference"
+        }
+      ],
+      "technology": [
+        {
+          "es": "Representación de condiciones de transformación",
+          "en": "Representation of transformation conditions",
+          "scope": "historical-synthetic",
+          "status": "documentary-reference"
+        },
+        {
+          "es": "Reconstrucción acotada de trayectorias de transformación",
+          "en": "Bounded reconstruction of transformation trajectories",
+          "scope": "bounded-research",
+          "status": "documentary-reference"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Método de representación y reconstrucción acotada; no asignación óptima.",
+      "en": "Bounded representation and reconstruction; no optimal allocation."
+    }
+  },
+  "OP-05": {
+    "assets": {
+      "methodology": [],
+      "technology": [
+        {
+          "es": "Comparación de intervenciones y accesibilidad",
+          "en": "Comparison of interventions and accessibility",
+          "scope": "historical-synthetic",
+          "status": "documentary-reference"
+        },
+        {
+          "es": "Exploración sintética de movilidad eléctrica y red energética",
+          "en": "Synthetic exploration of electric mobility and energy grids",
+          "scope": "bounded-research",
+          "status": "documentary-reference"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Comparación de intervenciones y accesibilidad; no efecto causal o valor.",
+      "en": "Compare interventions and accessibility; no causal effect or value established."
+    }
+  },
+  "OP-06": {
+    "assets": {
+      "methodology": [],
+      "technology": [
+        {
+          "es": "Exploración formal de la evolución de sistemas",
+          "en": "Formal exploration of system evolution",
+          "scope": "historical-synthetic",
+          "status": "documentary-reference"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Exploración de evolución formal; no método específico de diseño de producto.",
+      "en": "Formal evolution exploration; no specific product design method."
+    }
+  },
+  "OP-07": {
+    "assets": {
+      "methodology": [
+        {
+          "es": "VALUE: evaluación de alternativas y decisiones",
+          "en": "VALUE: assessment of alternatives and decisions",
+          "scope": "method-defined",
+          "status": "documentary-reference"
+        }
+      ],
+      "technology": [
+        {
+          "es": "Comparación de escenarios y trayectorias",
+          "en": "Scenario and trajectory comparison",
+          "scope": "historical-synthetic",
+          "status": "documentary-reference"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Comparación de escenarios y trayectorias, decisión documentada; no método estratégico específico.",
+      "en": "Scenario and trajectory comparison, documented decisions; no specific strategic method."
+    }
+  },
+  "OP-08": {
+    "assets": {
+      "methodology": [],
+      "technology": [
+        {
+          "es": "Exploración computacional de trayectorias",
+          "en": "Computational exploration of trajectories",
+          "scope": "historical-synthetic",
+          "status": "documentary-reference"
+        },
+        {
+          "es": "Reconstrucción acotada de trayectorias de transformación",
+          "en": "Bounded reconstruction of transformation trajectories",
+          "scope": "bounded-research",
+          "status": "documentary-reference"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Trayectorias computables y reconstruidas; no predicción ni óptimo global.",
+      "en": "Computable and reconstructed trajectories; no prediction or global optimum."
+    }
+  },
+  "OP-09": {
+    "assets": {
+      "methodology": [
+        {
+          "es": "VALUE: representación de sistemas de valor",
+          "en": "VALUE: value system representation",
+          "scope": "method-defined",
+          "status": "documentary-reference"
+        }
+      ],
+      "technology": [
+        {
+          "es": "Representación de dependencias y bloqueos",
+          "en": "Representation of dependencies and blockers",
+          "scope": "historical-synthetic",
+          "status": "documentary-reference"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Dependencias y bloqueos representables; no coordinación real validada.",
+      "en": "Representable dependencies and blockers; no validated real coordination."
+    }
+  },
+  "OP-10": {
+    "assets": {
+      "methodology": [
+        {
+          "es": "VALUE: representación de sistemas de valor",
+          "en": "VALUE: value system representation",
+          "scope": "method-defined",
+          "status": "documentary-reference"
+        }
+      ],
+      "technology": [
+        {
+          "es": "Modelado de relaciones",
+          "en": "Relationship modelling",
+          "scope": "historical-synthetic",
+          "status": "documentary-reference"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Modelado de relaciones; no diseño de ecosistemas validado.",
+      "en": "Relationship modelling; no validated ecosystem design."
+    }
+  },
+  "OP-11": {
+    "assets": {
+      "methodology": [],
+      "technology": [
+        {
+          "es": "Revisión de escenarios y ejecución sintética",
+          "en": "Scenario review and synthetic execution",
+          "scope": "historical-synthetic",
+          "status": "documentary-reference"
+        },
+        {
+          "es": "Reconstrucción acotada de trayectorias de transformación",
+          "en": "Bounded reconstruction of transformation trajectories",
+          "scope": "bounded-research",
+          "status": "documentary-reference"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Revisión de escenarios y ejecución sintética; no adaptación operativa real.",
+      "en": "Scenario review and synthetic execution; no real operational adaptation."
+    }
+  },
+  "OP-12": {
+    "assets": {
+      "methodology": [],
+      "technology": [
+        {
+          "es": "Exploración de cambios de accesibilidad",
+          "en": "Exploration of accessibility changes",
+          "scope": "historical-synthetic",
+          "status": "documentary-reference"
+        },
+        {
+          "es": "Exploración sintética de movilidad eléctrica y red energética",
+          "en": "Synthetic exploration of electric mobility and energy grids",
+          "scope": "bounded-research",
+          "status": "documentary-reference"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Cambios de accesibilidad examinables; recuperación específica no acreditada.",
+      "en": "Accessibility changes examinable; specific recovery not established."
+    }
+  },
+  "OP-13": {
+    "assets": {
+      "methodology": [
+        {
+          "es": "VALUE: evaluación y valoración contextual de alternativas",
+          "en": "VALUE: contextual evaluation of alternatives",
+          "scope": "method-defined",
+          "status": "documentary-reference"
+        }
+      ],
+      "technology": [
+        {
+          "es": "Valoración contextual de alternativas",
+          "en": "Contextual assessment of alternatives",
+          "scope": "historical-synthetic",
+          "status": "documentary-reference"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Método definido y valoración contextual heredada; comparabilidad requiere extensión.",
+      "en": "Defined method and inherited contextual valuation; comparability requires extension."
+    }
+  },
+  "OP-14": {
+    "assets": {
+      "methodology": [
+        {
+          "es": "VALUE: diseño y evaluación de alternativas",
+          "en": "VALUE: design and assessment of alternatives",
+          "scope": "method-defined",
+          "status": "documentary-reference"
+        }
+      ],
+      "technology": [
+        {
+          "es": "Exploración de alternativas de intervención",
+          "en": "Exploration of intervention alternatives",
+          "scope": "historical-synthetic",
+          "status": "documentary-reference"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Instrumentos de apoyo; no método de inversión específico.",
+      "en": "Supporting instruments; no specific investment method."
+    }
+  },
+  "OP-15": {
+    "assets": {
+      "methodology": [
+        {
+          "es": "VALUE: comprensión y estructuración de situaciones",
+          "en": "VALUE: understanding and structuring situations",
+          "scope": "method-defined",
+          "status": "documentary-reference"
+        },
+        {
+          "es": "Recorrido ficticio de aplicación de VALUE",
+          "en": "Fictional VALUE application walkthrough",
+          "scope": "fictional-walkthrough",
+          "status": "documentary-reference"
+        }
+      ],
+      "technology": []
+    },
+    "summary": {
+      "es": "Método definido y recorrido documental; evaluación externa diferida.",
+      "en": "Defined method and documented walkthrough; external evaluation deferred."
+    }
+  },
+  "OP-16": {
+    "assets": {
+      "methodology": [
+        {
+          "es": "VALUE: aprendizaje y revisión",
+          "en": "VALUE: learning and review",
+          "scope": "method-defined",
+          "status": "documentary-reference"
+        }
+      ],
+      "technology": [
+        {
+          "es": "Capacidad de aprendizaje e integración por desarrollar",
+          "en": "Learning and integration capability to be developed",
+          "scope": "proposed-new",
+          "status": "not-available"
+        }
+      ]
+    },
+    "summary": {
+      "es": "Método de aprendizaje definido; capacidad renovada no medida, integración pendiente.",
+      "en": "Learning method defined; renewed capability not measured, integration pending."
+    }
+  }
+}
