@@ -30,7 +30,7 @@ async function walk(dir) {
       await mkdir(dirname(dest),{recursive:true});
       const derived = svg.replace(/<svg\b[^>]*>/,m=>m+style);
       await writeFile(dest,derived);
-      if (relative(root,path).startsWith('images/research/') && !e.name.endsWith('.dark.svg')) {
+      if (relative(root,path).startsWith('images/research/') && !relative(root,path).startsWith('images/research/editorial/') && !e.name.endsWith('.dark.svg')) {
         const palette = {'#f8faf9':'#171b20','#24343b':'#e6e9ec','#176b78':'#83c9d0','#9c542f':'#e6ad89','#62747b':'#c4cbd1'};
         const dark = svg.replace(/#[0-9a-f]{6}\b/gi, color => {
           const replacement = palette[color.toLowerCase()];
