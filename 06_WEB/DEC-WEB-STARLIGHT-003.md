@@ -51,3 +51,8 @@ Los seis enlaces editoriales de la introducción de Investigación, ES/EN, deben
 ## DEC-WEB-STARLIGHT-003 · Continuidad cromática (2026-12-17)
 
 El título principal y su línea decorativa mantienen el acento semántico de la introducción de Investigación: Visión y posicionamiento, Concepto y Core, Evidencias y preguntas abiertas conservan verde TG; Impacto y transferencia, Mapa de oportunidades y Guía de investigación utilizan terracota CV (#9C542F en claro, #E6AD89 en oscuro), ES/EN. La selección se realiza por ruta exacta normalizada, sin modificar los documentos ni su jerarquía tipográfica. Candidato `1be7c97343a73fe93b4c1e7fbe27b72aac23ce4b`; compilación y QA visual pendientes.
+
+
+## DEC-WEB-STARLIGHT-003 · CTA Home a Mapa de oportunidades (2026-12-17)
+
+En la sección «De la exploración a la práctica» / «From exploration to practice», después de las cinco áreas y su nota, incorporar CTA editorial centrado en terracota CV, sin subrayado en reposo, flecha derecha y foco visible. Copy ES: «Descubre el mapa de oportunidades»; EN: «Explore the opportunity map». Destinos `/library/research/opportunities/#_top` y `/en/library/research/opportunities/#_top`. Mantener composición y contenidos restantes. Candidato `3cb4ced47b991a4148bd8b08d6773f39978dae81`; compilación y QA visual pendientes.

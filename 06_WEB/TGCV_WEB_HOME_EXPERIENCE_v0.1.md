@@ -902,3 +902,8 @@ Candidato temático `web/theme-001` en `0903c7ee020c4d89bb9d79cbf65ed7d9465a7747
 Enmienda vigente que prevalece sobre instrucciones anteriores incompatibles, preservando su historial. Candidato acumulado `2d6bf4a6c277f9b55e26fdc24b5f3acc0029bb6c` (`web/starlight-003-visual-corrective`). Requisitos aprobados; QA visual y aceptación integrada pendientes. No autoriza publicación.
 
 Home conserva su sección conceptual y orden. Títulos de los cuatro conceptos enlazan directamente a Starlight; tres TG y cuarto CV, peso 600 en candidato, sin subrayado en reposo y subrayado hover/foco. Aprende se diferencia por capacidades del lector; Starlight desarrolla el conocimiento. No duplicar la función editorial de Home en Aprende.
+
+
+## DEC-WEB-STARLIGHT-003 · CTA Home a Mapa de oportunidades (2026-12-17)
+
+En la sección «De la exploración a la práctica» / «From exploration to practice», después de las cinco áreas y su nota, incorporar CTA editorial centrado en terracota CV, sin subrayado en reposo, flecha derecha y foco visible. Copy ES: «Descubre el mapa de oportunidades»; EN: «Explore the opportunity map». Destinos `/library/research/opportunities/#_top` y `/en/library/research/opportunities/#_top`. Mantener composición y contenidos restantes. Candidato `3cb4ced47b991a4148bd8b08d6773f39978dae81`; compilación y QA visual pendientes.
