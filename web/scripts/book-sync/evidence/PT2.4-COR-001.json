@@ -1,0 +1,25 @@
+{
+  "id": "PT2.4-COR-001",
+  "status": "implemented_pending_visual_validation",
+  "observations": [
+    "Number chapters 1–6 in generated titles and contents",
+    "Adapt white SVG paint aliases for dark theme",
+    "Add cover usage icons",
+    "Add didactic icons"
+  ],
+  "editorial_changes": false,
+  "commits": [
+    "c4be5788235d59f75e78eb90ef112d621a331fd8",
+    "fec603892a11558add50ee9510ebac0437841163",
+    "2b3bffc4710884e0ccfa1838f5719b014b5cd8ce",
+    "d650ca736810420c880f544ec91882b9706522ff",
+    "9bbdaa6dbc901f89d03a021b1ffa5dd32062f35d",
+    "ee6e9db6716b16eb1c547a0055dfa3bc20f2ba37"
+  ],
+  "reservations": [
+    "Verify rendered sidebar and duplicate H1",
+    "Audit remaining SVG paint colors and contrast",
+    "Icon shapes are proposed web derivatives, not verified identical to canonical assets",
+    "Run build and human visual review"
+  ]
+}
