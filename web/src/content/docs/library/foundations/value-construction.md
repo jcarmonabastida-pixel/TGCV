@@ -5,8 +5,6 @@ pagefind: true
 
 ![](/icons/value-construction.svg)
 
-**Candidato de revisión editorial — no aprobado para publicación.**
-
 
 ## ¿Cómo puede un sistema convertir una oportunidad en valor?
 

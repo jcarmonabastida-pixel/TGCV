@@ -5,8 +5,6 @@ pagefind: true
 
 ![](/icons/value-construction.svg)
 
-**Editorial review candidate — not approved for publication.**
-
 
 ## How can a system turn an opportunity into value?
 

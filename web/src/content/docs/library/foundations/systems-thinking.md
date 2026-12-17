@@ -5,8 +5,6 @@ pagefind: true
 
 ![](/icons/systems-thinking.svg)
 
-**Candidato de revisión editorial — no aprobado para publicación.**
-
 
 Comprender un sistema exige mirar más allá de sus componentes. Importa cómo se organizan, qué relaciones mantienen y bajo qué condiciones funcionan.
 

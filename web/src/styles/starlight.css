@@ -30,7 +30,7 @@
 :root[data-theme='dark'] .tgcv-global .header__item { color:var(--sl-color-gray-2); }
 
 /* PT2.2: preserve original concept SVGs and their contrast in both themes. */
-.sl-markdown-content img[src^='/icons/'] { display:block; width:6.25rem; height:5rem; object-fit:contain; padding:.35rem; background:#f7f7f4; border-radius:.5rem; }
+.sl-markdown-content img[src^='/icons/'] { display:block; width:6.25rem; height:5rem; object-fit:contain; padding:0; background:transparent; border-radius:0; }
 .sl-markdown-content img[src^='/images/foundations/'] { display:block; max-width:100%; height:auto; margin-inline:auto; background:#fff; }
 
 /* PT2.2-COR-001: brand foreground follows its actual surface. */
@@ -414,3 +414,5 @@
 .tgcv-intro h1{color:var(--tg)}
 .tgcv-intro section:last-child{text-align:center}
 @media(max-width:760px){.tgcv-intro .tgcv-library-grid,.tgcv-intro .tgcv-research-grid{grid-template-columns:1fr}}
+
+.sl-markdown-content img:is([src="/icons/systems-thinking.svg"],[src="/icons/systems-engineering.svg"],[src="/icons/transformational-intelligence.svg"],[src="/icons/value-construction.svg"]) { background:transparent; padding:0; border-radius:0; }

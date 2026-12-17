@@ -5,8 +5,6 @@ pagefind: true
 
 ![](/icons/systems-engineering.svg)
 
-**Candidato de revisión editorial — no aprobado para publicación.**
-
 
 Los sistemas diseñados y construidos reúnen componentes, relaciones, interfaces y condiciones de operación. Para desarrollarlos o intervenir en ellos no basta con estudiar cada elemento por separado: es necesario comprender cómo funciona el conjunto y qué necesita para responder a su propósito.
 

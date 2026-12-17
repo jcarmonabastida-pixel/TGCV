@@ -5,8 +5,6 @@ pagefind: true
 
 ![](/icons/systems-engineering.svg)
 
-**Editorial review candidate — not approved for publication.**
-
 
 Designed and built systems bring together components, relationships, interfaces and operating conditions. Developing or intervening in them requires more than studying each element separately: we need to understand how the whole system works and what it needs to fulfil its purpose.
 

@@ -5,8 +5,6 @@ pagefind: true
 
 ![](/icons/systems-thinking.svg)
 
-**Editorial review candidate — not approved for publication.**
-
 
 Understanding a system requires looking beyond its components. How they are organised, how they relate and the conditions under which they operate matter.
 

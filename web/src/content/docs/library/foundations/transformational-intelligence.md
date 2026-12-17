@@ -5,8 +5,6 @@ pagefind: true
 
 ![](/icons/transformational-intelligence.svg)
 
-**Candidato de revisión editorial — no aprobado para publicación.**
-
 
 ¿Qué cambiaría si un sistema no solo pudiera ejecutar las transformaciones que tiene disponibles, sino también comprender cómo se relacionan sus posibilidades y cómo pueden cambiar?
 

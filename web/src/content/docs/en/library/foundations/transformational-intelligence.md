@@ -5,8 +5,6 @@ pagefind: true
 
 ![](/icons/transformational-intelligence.svg)
 
-**Editorial review candidate — not approved for publication.**
-
 
 What would change if a system could do more than execute the transformations currently available to it? What if it could also understand how its possibilities relate to one another and how they may change?
 
