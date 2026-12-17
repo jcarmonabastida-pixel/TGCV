@@ -155,3 +155,40 @@ Activos recuperados idénticos: [contrato](book-experience/BE-12-sync-contract.m
 ## BE-12 · Aceptación integral y cierre de diseño Book Experience · 2026-12-17
 
 Dirección: «Aprobado», en respuesta al expediente integral BE-12. Quedan aprobadas BE-12.1–20, alternativa B y los cuatro activos técnicos identificados en el apartado anterior, con sus reservas de implementación explícitas. Se cierra BE-12 en diseño y se declara completado el diseño Book Experience BE-01–12 (12/12). Los activos de referencia no son candidatos implementados ni evidencia de QA. Prevalecen las decisiones aprobadas y las fuentes editoriales autorizadas. Mantener reconciliación BE-10, validación del esquema y cardinalidades, contraste de estructura Astro, renderizado, fidelidad, accesibilidad, pruebas y controles de sincronización pendientes. Preparar mandato consolidado PT2.4 con revisiones exactas, doce bloques, activos, SP2-IE.1–5, dependencias y puertas de aceptación; preservar separación SP4 y F5. Este cierre no autoriza implementación, integración protegida, publicación, modificación editorial ni cambios de estado TRACK; no declara PT2.4 aceptado. Presupuesto adicional Codex cero.
+
+### BE-07 · Correctivo cromático PT2.4-COR-003 — aceptación visual 2026-12-17
+
+Dirección confirma que las 89 ilustraciones ES y las 89 EN se ven correctamente en la galería comparativa claro/oscuro del candidato `e10350db6984dbaa254e96a639ac2740afdc8002`. Fuente editorial `5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f`. Auditoría v2: 178 SVG, 156 sin alertas y 22 con relleno de primer plano #E6E9EC (TV-DIA-046–056 ES/EN), aceptados visualmente; no eliminar avisos indiscriminadamente. La aceptación se limita a la galería, no acredita contraste WCAG medido ni QA integrado.
+
+Paleta normativa de derivados SVG para este corpus (atributos fill/stroke explícitos, sin inversión, preservar geometría y texto; none intacto):
+
+| Original | Oscuro |
+|---|---|
+| WHITE | #171B20 |
+| #FFF | #171B20 |
+| #FFFFFF | #171B20 |
+| #242B31 | #E6E9EC |
+| #52616B | #AAB8C0 |
+| #667078 | #B8C0C6 |
+| #176B78 | #83C9D0 |
+| #9C542F | #E6AD89 |
+| #EDF6F7 | #20363B |
+| #EAF4F5 | #22383D |
+| #E4F0EF | #263D40 |
+| #E1EFEF | #294044 |
+| #BBD5D8 | #36565C |
+| #BDDDE0 | #3A5D63 |
+| #FAF1EA | #3D2C24 |
+| #FAF1EB | #3E2D25 |
+| #F3E5DC | #49362C |
+| #F5E9E1 | #453229 |
+| #F4F6F7 | #252B31 |
+| #F5F7F8 | #23292F |
+| #F7F7F4 | #242827 |
+| #E9ECE9 | #343C39 |
+| #EEEEEE | #34383D |
+| #C8CECE | #79898B |
+| #CCD9DC | #718A90 |
+| #D0D5D5 | #829092 |
+
+Para nuevos SVG, inventariar colores, revisar superficies y primer plano, validar ambas lenguas y temas antes de admitir cambios de paleta. Conservar originales y trazabilidad BE12. Regeneración, pruebas de regresión y QA integrado pendientes; no autoriza publicación.
