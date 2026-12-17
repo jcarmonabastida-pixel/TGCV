@@ -1,0 +1,2 @@
+# PT3.7.2.2 — límites y calificaciones
+Fuente matriz v1.51 en d717c36831c7a203ec7cdc15c79bc23351f36e63, líneas 478–484,511–517,801–808,1621–1629,1166–1170,1228–1238,141–143. Copy ES candidato 363ff0955c817628d66ab756dc0a85412ea18673: S04, S05, S06, S01. 67 relaciones contrastadas en español, inglés pendiente. B1182 reserva identidad exacta de revisión no resuelta. No nueva comprobación de originales. No se contabilizan menciones SWIM/O3 como revisadas por este control. 9 relaciones anteriores bilingües; restantes pendientes. Sin cambio de claims.
