@@ -6,11 +6,12 @@ import { learn } from '../../lib/learn-content';
 const { lang = 'es' } = Astro.props as { lang?: Locale };
 const t = learn[lang];
 const icons = ['layers','gear','brain','target'] as const;
+const conceptLabels = lang === 'es' ? ['Pensamiento Sistémico','Ingeniería de Sistemas','Inteligencia Transformacional','Construcción de Valor'] : ['Systems Thinking','Systems Engineering','Transformational Intelligence','Value Construction'];
 const foundations = ['systems-thinking','systems-engineering','transformational-intelligence','value-construction'] as const;
 ---
 <SiteLayout lang={lang} routes={learnRoutes} title={t.label + ' · TGCV'} description={t.intro}>
 <section class="hero"><div class="wrap"><div class="hero-copy"><strong>{t.label}</strong><h1>{t.title}</h1><p>{t.intro}</p></div></div><img class="hero-visual" src="/images/hero-aprende.jpg" alt="" width="801" height="264" /></section>
-<section class="surface"><div class="wrap"><h2>{t.foundations}</h2><p>{t.foundationIntro}</p><div class="items four">{t.items.map(([title,body],i)=><article class:list={{cv:i===3}}><Icon name={icons[i]}/><h3><a class="foundation-title-link" href={`${lang === 'en' ? '/en' : ''}/library/foundations/${foundations[i]}/`}>{title}</a></h3><p>{body}</p></article>)}</div><a class="cta" href={`${lang === 'en' ? '/en' : ''}/library/foundations/`}>{lang==='es'?'Descubre los fundamentos →':'Explore the foundations →'}</a></div></section>
+<section class="surface"><div class="wrap"><h2>{t.foundations}</h2><p>{t.foundationIntro}</p><div class="items four">{t.items.map(([title,body],i)=><article class:list={{cv:i===3}}><Icon name={icons[i]}/><h3><a class="foundation-title-link" href={`${lang === 'en' ? '/en' : ''}/library/foundations/${foundations[i]}/`}>{title}</a></h3><p>{body}</p><p class="foundation-concept">{conceptLabels[i]}</p></article>)}</div><a class="cta" href={`${lang === 'en' ? '/en' : ''}/library/foundations/`}>{lang==='es'?'Descubre los fundamentos →':'Explore the foundations →'}</a></div></section>
 <section class="sand"><div class="wrap"><h2>{t.courses}</h2><div class="split"><img class="book-cover" src={lang === "es" ? "/images/TGCV-book-cover-ES.svg" : "/images/TGCV-book-cover-EN.svg"} alt="" /><div><h3>{t.book}</h3><p>{t.subtitle}</p><p>{t.bookIntro}</p><a class="cta" href={`${lang === 'en' ? '/en' : ''}/library/book/`}>{t.bookCta}</a></div></div></div></section>
 <section><div class="wrap"><h2>{t.readings}</h2><p>{t.readingIntro}</p><span class="cta">{t.readingCta}</span></div></section>
 <section class="end"><div class="wrap"><div class="surface closing"><h2>{t.closing}</h2><div class="items three">{t.links.map(([title,body,cta],i)=><article><h3>{title}</h3><p>{body}</p>{i===0?<a class="cta" href={`${lang === 'en' ? '/en' : ''}/library/research/`}>{cta}</a>:<span class="cta">{cta}</span>}</article>)}</div></div></div></section>
@@ -33,4 +34,5 @@ article{min-width:0;flex:0 0 calc((100% + 1.5rem)/var(--columns) - 1.5rem);color
   :global([data-theme='dark']) .book-cover { outline:1px solid #53636b; outline-offset:2px; }
 .four .foundation-title-link:any-link{color:inherit;text-decoration:none;font-weight:inherit}
 .four .foundation-title-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}
+.four .foundation-concept{font-size:.875rem;color:inherit;margin-top:.75rem}
 </style>

@@ -3,24 +3,24 @@ export const learn = {
     "label": "Aprende",
     "title": "Comprender mejor. Transformar con propósito.",
     "intro": "Desarrolla conocimientos y capacidades para comprender los sistemas, explorar sus posibilidades de transformación y orientar sus cambios hacia la construcción de valor.",
-    "foundations": "Fundamentos",
-    "foundationIntro": "Cuatro perspectivas complementarias para comprender los sistemas, sus posibilidades y el valor que podemos construir mediante su transformación.",
+    "foundations": "Desarrolla tus capacidades",
+    "foundationIntro": "Aprende a comprender los sistemas, diseñar sus transformaciones, explorar nuevas posibilidades y construir valor.",
     "items": [
       [
-        "Pensamiento sistémico",
-        "Comprender los sistemas a través de sus relaciones, interdependencias y dinámicas."
+        "Comprender sistemas",
+        "Identifica relaciones, interdependencias y dinámicas para comprender situaciones complejas."
       ],
       [
-        "Ingeniería de sistemas",
-        "Diseñar, integrar y transformar sistemas para responder a necesidades y propósitos."
+        "Diseñar transformaciones",
+        "Aprende a estructurar problemas, definir requisitos y diseñar intervenciones sobre sistemas."
       ],
       [
-        "Inteligencia transformacional",
-        "Explorar y desarrollar capacidades para comprender, anticipar y orientar las posibilidades de transformación."
+        "Explorar posibilidades",
+        "Comprende cómo identificar, evaluar y ampliar las posibilidades de transformación."
       ],
       [
-        "Construcción de valor",
-        "Orientar las decisiones y las transformaciones hacia la generación de valor en su contexto."
+        "Construir valor",
+        "Aprende a conectar oportunidades, conocimientos y decisiones con resultados valiosos."
       ]
     ],
     "courses": "Cursos y guías",
@@ -54,24 +54,24 @@ export const learn = {
     "label": "Learn",
     "title": "Understand better. Transform with purpose.",
     "intro": "Develop the knowledge and capabilities to understand systems, explore their possibilities for transformation and guide their evolution towards value construction.",
-    "foundations": "Foundations",
-    "foundationIntro": "Four complementary perspectives for understanding systems, their possibilities and the value we can create through their transformation.",
+    "foundations": "Develop your capabilities",
+    "foundationIntro": "Learn to understand systems, design their transformations, explore new possibilities and build value.",
     "items": [
       [
-        "Systems Thinking",
-        "Understand systems through their relationships, interdependencies and dynamics."
+        "Understand systems",
+        "Identify relationships, interdependencies and dynamics to understand complex situations."
       ],
       [
-        "Systems Engineering",
-        "Design, integrate and transform systems to address needs and purposes."
+        "Design transformations",
+        "Learn to structure problems, define requirements and design interventions in systems."
       ],
       [
-        "Transformational Intelligence",
-        "Explore and develop capabilities to understand, anticipate and guide possibilities for transformation."
+        "Explore possibilities",
+        "Understand how to identify, evaluate and expand transformation possibilities."
       ],
       [
-        "Value Construction",
-        "Guide decisions and transformations towards value creation in their context."
+        "Build value",
+        "Learn to connect opportunities, knowledge and decisions with valuable outcomes."
       ]
     ],
     "courses": "Courses & Guides",
