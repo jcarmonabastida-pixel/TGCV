@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "Validate Home correctives and PROTO-06 before PROTO-07",
+  "next": "Validate integrated Home and Starlight cards, then PROTO-07 public bundle separation",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "cae358c103ece3a8314054fb3c3706310f5fa912",
+    "commit": "bd8e5bfac012c547941ed28f2e35ccb3a9af939b",
     "inventory": [
       {
         "path": "web/src/components/home/OpportunityAreas.astro",
@@ -125,10 +125,6 @@
       {
         "path": "web/src/components/layout/StarlightFooter.astro",
         "sha": "00b41f6c50055460ea4e9da76fbc5bf8650a8c0e"
-      },
-      {
-        "path": "web/src/components/moi/MoiConnectionMap.astro",
-        "sha": "f6377baa950bd0bb936cc9c3fd202171ed76ca48"
       },
       {
         "path": "web/src/content/docs/en/library/research/opportunities.md",
@@ -183,15 +179,27 @@
         "sha": "f565ffb00ecf755793c2583b5fb1da5f512ee12a"
       },
       {
-        "path": "web/src/components/home/MoiConstellation.astro",
-        "sha": "d9365cf77bb461690dffbf490db3fcd5334adc56"
-      },
-      {
         "path": "web/src/components/playground/view.ts",
         "sha": "cf1d31748983ce484dd19e4ae237c3093f0b33b1"
+      },
+      {
+        "path": "web/src/components/moi/MoiConnectionMap.astro",
+        "sha": "4b07c7d6927e290927874123294b0bd00c721fba"
+      },
+      {
+        "path": "web/src/components/home/MoiConstellation.astro",
+        "sha": "54be53abffe92388b1d335aa5bb99251627403dd"
+      },
+      {
+        "path": "web/src/components/moi/renderOpportunityCards.ts",
+        "sha": "f443389a5040a4b29dee940a74a1ac336bc0f8b9"
+      },
+      {
+        "path": "web/src/components/moi/opportunity-cards.css",
+        "sha": "109bebe942fb4f698f35fba7d80ee7b1888fc02e"
       }
     ],
-    "status": "Home dual-filter preview and collapsible playground candidate"
+    "status": "MOI-HOME-003 shared enriched cards candidate"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
