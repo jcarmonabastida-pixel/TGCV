@@ -19,7 +19,7 @@ const t = homeContent[lang].concepts;
     {t.items.map((concept, i) => (
       <div class="concepts__item">
         <Icon name={(['layers', 'gear', 'brain', 'target'] as const)[i]} />
-        <h3 class="concepts__title"><a href={`${lang === 'en' ? '/en' : ''}/library/foundations/${['systems-thinking','systems-engineering','transformational-intelligence','value-construction'][i]}/`} style="color:inherit">{concept.title}</a></h3>
+        <h3 class="concepts__title"><a href={`${lang === 'en' ? '/en' : ''}/library/foundations/${['systems-thinking','systems-engineering','transformational-intelligence','value-construction'][i]}/`}>{concept.title}</a></h3>
         <p class="concepts__category">{concept.category}</p>
         <p class="concepts__description">{concept.description}</p>
       </div>

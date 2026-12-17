@@ -320,3 +320,14 @@ body:has(.home-hero-section) main h2 {
 :root[data-theme='dark'] .opportunities__item { border-color:var(--color-cv); }
 :root[data-theme='dark'] .discover__item { border-color:#53636b; }
 :root[data-theme='dark'] .home-hero-section ~ .section .possibilities__preview { background:var(--color-paper); border-color:#53636b; }
+
+/* Concept titles retain their semantic accent when linked to Starlight. */
+.concepts__title > a:any-link {
+  color: var(--accent);
+  font-weight: inherit;
+  text-decoration: none;
+}
+.concepts__title > a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
