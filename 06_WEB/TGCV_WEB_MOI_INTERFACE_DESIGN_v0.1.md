@@ -207,3 +207,33 @@ Composición vertical: Home, explorador en marco verde, dos tarjetas de entrada,
 Cabecera ¿Qué oportunidades te ofrece TGCV? Dos selectores visuales de necesidad y ámbito; resultados con título, explicación de correspondencia, potencial y madurez (sin asignar si no evaluados), CTA Explora esta oportunidad. Vista de mapa bidimensional opcional, pendiente de aceptación, no obligatoria. Ejemplo conceptual sin dictamen: adaptación + sistemas productivos → explorar cómo cambian alternativas ante condiciones habilitantes y restrictivas. No es caso industrial ni resultado validado. No asignar categoría real sin revisión.
 ### Siguiente
 Bloque 04: alternativas visuales y prototipos; antes de implementación reconciliar taxonomía de ámbitos, catálogo prospectivo y matching, madurez y criterios de aceptación. No cambios de código, científicos ni TRACK.
+
+
+## Custodia específica · Arquitectura de experiencia y diagrama
+Dirección solicita preservar la arquitectura del bloque 03 y su diagrama. Se conserva el diagrama Mermaid anterior y se añade la especificación fiel de la composición visual presentada:
+```mermaid
+flowchart TD
+ H["HOME · De la exploración a la práctica<br/>Despertar el interés por las posibilidades de aplicación de TGCV"]
+ subgraph E["Explorador de oportunidades"]
+ N["Mis necesidades"] --> T["TGCV · Perspectiva transformacional"]
+ A["Mis ámbitos"] --> T
+ T --> O["Mis oportunidades<br/>Potencial · Madurez · Aportación TGCV"]
+ end
+ H --> N
+ H --> A
+ O --> S["STARLIGHT · Profundización<br/>Fundamentos, mecanismos, investigación y posibilidades de aplicación"]
+ S --> C["CONECTA · Explorar posibilidades de colaboración"]
+ classDef tg fill:#176B78,color:#fff,stroke:#176B78
+ classDef cv fill:#9C542F,color:#fff,stroke:#9C542F
+ class T tg
+ class O cv
+```
+Composición vertical: Home centrado; flecha verde hacia explorador en marco verde, dos tarjetas paralelas con iconos objetivo y fábrica, convergencia hacia TGCV, flecha terracota hacia Mis oportunidades, salida hacia Starlight y Conecta. El explorador es la pieza intermedia entre Home y corpus, no una ilustración meramente decorativa ni nueva página principal del menú.
+| Espacio | Función |
+|---|---|
+| Home | Suscitar interés y presentar visualmente el potencial de TGCV. |
+| Explorador MOI | Identificar oportunidades relacionadas con las necesidades y ámbitos del visitante. |
+| Starlight | Comprender y profundizar en las oportunidades. |
+| Experimenta | Experimentar con mecanismos TGCV cuando exista correspondencia. |
+| Conecta | Facilitar el diálogo y la exploración de posibles colaboraciones. |
+Se preserva como propuesta la versión sintética en Home y explorador completo al comienzo de MOI Starlight, trasladando selección inicial. Niveles de profundidad: Descubrir, Explorar, Comprender, Profundizar, Conectar; recorrido no obligatorio. Custodia no equivale a aprobación definitiva de ubicación, controles, catálogo ni implementación. Sin cambios científicos, técnicos ni TRACK.
