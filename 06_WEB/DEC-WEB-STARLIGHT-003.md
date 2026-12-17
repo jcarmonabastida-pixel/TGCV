@@ -61,3 +61,8 @@ En la sección «De la exploración a la práctica» / «From exploration to pra
 ## DEC-WEB-STARLIGHT-003 · Armonización de CTA Home (2026-12-17)
 
 Decisión aprobada: «Aprende sus fundamentos» / «Learn their foundations» sustituye el CTA anterior de Cuatro conceptos que se complementan, conservando destino Aprende y acento TG. «Explora el mapa de oportunidades» / «Explore the opportunity map» sustituye el CTA anterior de De la exploración a la práctica, conservando destino Starlight y acento CV. Ambos sin subrayado en reposo, flecha derecha, subrayado del texto en hover/foco y foco visible. Esta decisión prevalece sobre formulaciones anteriores. Candidato `8e92c7bd297fbffb5a611a6b5d91d0eb5c05333a`; QA renderizada pendiente.
+
+
+## DEC-WEB-STARLIGHT-003 · Progresión narrativa Home–Aprende–Fundamentos (2026-12-17)
+
+Decisión aprobada: mantener en Home «Aprende sus fundamentos» / «Learn their foundations» y sustituir el CTA general de Aprende por «Profundiza en los fundamentos» / «Explore the foundations in depth», con flecha derecha y destino existente `/library/foundations/` o `/en/library/foundations/`. Se conserva composición y estilo. Esta decisión prevalece sobre copy anterior del CTA general. Candidato `668ac7ae511cb667ac9fafad845cd5396e9fb8c1`; QA renderizada pendiente.

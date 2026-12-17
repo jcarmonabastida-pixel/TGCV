@@ -97,3 +97,8 @@ Candidato técnico `010bf574c757daba7e9c34a95846bdc53a91fbdf`. QA visual y acept
 
 
 Ajuste editorial aprobado por Dirección (2026-12-17): la inteligencia se refiere a quienes comprenden y orientan las transformaciones, no necesariamente al sistema objeto de intervención. Se omite la calificación de hipótesis en la presentación divulgativa de Aprende, sin modificar las reservas científicas del corpus de destino. Resto de bloques intacto. Candidato acumulado `6626eaf2c24643574f79273f03684653ed32e460`; QA visual pendiente.
+
+
+## DEC-WEB-STARLIGHT-003 · Progresión narrativa Home–Aprende–Fundamentos (2026-12-17)
+
+Decisión aprobada: mantener en Home «Aprende sus fundamentos» / «Learn their foundations» y sustituir el CTA general de Aprende por «Profundiza en los fundamentos» / «Explore the foundations in depth», con flecha derecha y destino existente `/library/foundations/` o `/en/library/foundations/`. Se conserva composición y estilo. Esta decisión prevalece sobre copy anterior del CTA general. Candidato `668ac7ae511cb667ac9fafad845cd5396e9fb8c1`; QA renderizada pendiente.
