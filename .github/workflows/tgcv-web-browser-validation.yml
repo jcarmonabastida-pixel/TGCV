@@ -20,6 +20,7 @@ on:
           - a11y
           - full
           - foundations
+          - moi
 
 permissions:
   contents: read
@@ -47,7 +48,7 @@ jobs:
           git check-ref-format "refs/heads/$CANDIDATE_BRANCH"
           [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
           case "$MODE" in
-            e2e|a11y|full|foundations) ;;
+            e2e|a11y|full|foundations|moi) ;;
             *) exit 1 ;;
           esac
 
@@ -64,10 +65,15 @@ jobs:
           MODE: ${{ inputs.mode }}
         run: |
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          if [[ "$MODE" == moi ]]; then
+            test "$CANDIDATE_BRANCH" = "web/moi-prototype-001"
+            test "$GITHUB_WORKFLOW_SHA" = "$CANDIDATE_SHA"
+          fi
           {
             printf 'Rama candidata: `%s`\n\n' "$CANDIDATE_BRANCH"
             printf 'SHA candidato: `%s`\n\n' "$CANDIDATE_SHA"
             printf 'Modalidad: %s\n\n' "$MODE"
+            printf 'Árbol web: `%s`\n\n' "$(git rev-parse HEAD:web)"
             printf 'Referencia del workflow: `%s`\n\n' "$GITHUB_WORKFLOW_REF"
             printf 'SHA del workflow: `%s`\n\n' "$GITHUB_WORKFLOW_SHA"
             printf 'Ejecución: %s (intento %s)\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
@@ -97,7 +103,7 @@ jobs:
       - name: Ejecutar E2E
         id: e2e
         timeout-minutes: 25
-        if: inputs.mode == 'e2e' || inputs.mode == 'full' || inputs.mode == 'foundations'
+        if: inputs.mode == 'e2e' || inputs.mode == 'full' || inputs.mode == 'foundations' || inputs.mode == 'moi'
         working-directory: web
         env:
           MODE: ${{ inputs.mode }}
@@ -109,6 +115,8 @@ jobs:
           projects=(--project="$BROWSER-desktop" --project="$BROWSER-tablet" --project="$BROWSER-mobile")
           if [[ "$MODE" == foundations ]]; then
             setpriv --no-new-privs npm exec -- playwright test tests/e2e/foundations.spec.ts "${projects[@]}" --output=test-results/e2e --timeout=15000
+          elif [[ "$MODE" == moi ]]; then
+            setpriv --no-new-privs npm exec -- playwright test tests/e2e/moi.spec.ts tests/e2e/moi-qa.spec.ts "${projects[@]}" --output=test-results/e2e
           else
             setpriv --no-new-privs npm run test:e2e -- "${projects[@]}" --output=test-results/e2e
           fi
@@ -127,15 +135,20 @@ jobs:
       - name: Ejecutar accesibilidad
         id: a11y
         timeout-minutes: 6
-        if: ${{ !cancelled() && steps.sandbox.outcome == 'success' && (inputs.mode == 'a11y' || inputs.mode == 'full') }}
+        if: ${{ !cancelled() && steps.sandbox.outcome == 'success' && (inputs.mode == 'a11y' || inputs.mode == 'full' || inputs.mode == 'moi') }}
         working-directory: web
         env:
+          MODE: ${{ inputs.mode }}
           BROWSER: ${{ matrix.browser }}
           PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/a11y
           TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
         run: |
           test -x "$TGCV_CHROMIUM_EXECUTABLE"
-          setpriv --no-new-privs npm run test:a11y -- --project="$BROWSER-desktop" --project="$BROWSER-tablet" --project="$BROWSER-mobile" --output=test-results/a11y
+          if [[ "$MODE" == moi ]]; then
+            setpriv --no-new-privs npm exec -- playwright test tests/a11y/moi.spec.ts --project="$BROWSER-desktop" --project="$BROWSER-tablet" --project="$BROWSER-mobile" --output=test-results/a11y
+          else
+            setpriv --no-new-privs npm run test:a11y -- --project="$BROWSER-desktop" --project="$BROWSER-tablet" --project="$BROWSER-mobile" --output=test-results/a11y
+          fi
 
       - name: Retirar perfil y ejecutable temporales
         if: ${{ always() && steps.sandbox.outputs.directory != '' }}
