@@ -14,3 +14,7 @@ Esta decisión prevalece sobre IA §29.7, Content Blueprint §20.5, los mapas y 
 
 ## Próxima revisión
 El borrador v0.2 deberá materializar esta arquitectura sin duplicar la pantalla de entrada ni simular funcionalidades; Hero y área de demostración se coordinarán con el diseño F4. La reflexión sobre ValueLabOS no es una autorización de lanzamiento, una nueva línea prioritaria de ejecución ni una decisión de exclusión definitiva. No se altera el estatuto de ninguno de los 46 WP.
+
+## Enmienda de Dirección · CTA de la guía de uso · 2026-12-18
+
+Experimenta incluirá un acceso editorial inequívoco a la guía de uso específica del Demostrador Integrado TGCV, que se construirá en PT4.11 (Guía de uso técnico y acta funcional). Rotulación propuesta ES «Guía de uso del Demostrador →» / EN «Demonstrator user guide →», junto al título del demostrador, sin restar espacio al instrumento. Destinos Starlight ES/EN pendientes de definir y verificar en el WP correspondiente. Mostrar en el boceto estático como referencia de composición, sin destino simulado; habilitar el enlace real únicamente cuando la guía esté disponible. No se autoriza PT4.11 ni se modifica TRACK. El acceso a la guía se incorpora a los requisitos de diseño y aceptación de PT1.5/PT4.10, preservando la responsabilidad de PT4.11.
