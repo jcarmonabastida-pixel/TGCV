@@ -12,10 +12,15 @@ export function renderOpportunityCards(list:Element,lang:'es'|'en',selection:{ne
      const card=make('article',undefined,'moi-result');
      card.append(make('h4',o.title),make('p',o.opportunity.contribution[lang]));
      if(mode==='compact'){
+      const compact=document.createElement('details');
+      compact.className='moi-compact-detail';
+      compact.append(make('summary',en?'Problem and TGCV perspective':'Problema y perspectiva TGCV'));
+      compact.addEventListener('toggle',()=>{if(compact.open)for(const other of list.querySelectorAll<HTMLDetailsElement>('details.moi-compact-detail[open]'))if(other!==compact)other.open=false;});
       for(const [label,value] of [[en?'Problem':'Problema',o.opportunity.problem[lang]],[en?'TGCV perspective':'Perspectiva TGCV',o.opportunity.perspective[lang]]]){
        const block=make('section',undefined,'moi-detail');
-       block.append(make('h5',label),make('p',value));card.append(block);
+       block.append(make('h5',label),make('p',value));compact.append(block);
       }
+      card.append(compact);
       return card;
      }
      const details=document.createElement('details');details.open=Boolean(selection.need&&selection.area);
