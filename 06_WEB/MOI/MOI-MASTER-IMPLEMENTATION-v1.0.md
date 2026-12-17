@@ -111,3 +111,6 @@ Dirección aporta Astro check de 107 archivos: 15 errores, 0 warnings, 0 hints; 
 
 ## 14. Retest COR-001 y corrección FC33
 Dirección confirma marcador VALIDACIÓN COMPLETADA del bloque set -e sobre 775e40f6fd76562f4dad9c9633d1286de108e0b8: Vitest, check y build finalizaron satisfactoriamente según operador; logs completos no aportados. Candidato posterior 11097b6dc17d32e0cc64a3f7f2426964ba211e5a corrige OP-16 FC33 nuevo: scope proposed-new, status not-available. No modifica matching ni caracterizaciones. Catálogo documental v0.2.1 es copia exacta del técnico, conserva campo version 0.2 por compatibilidad de esquema. Revisión anterior histórica. Repetir pruebas sobre nuevo commit antes de cerrar PROTO-02; reservas editoriales siguen abiertas.
+
+## 15. Cierre técnico PROTO-02
+Dirección confirma marcador PROTO-02 VALIDADO para 11097b6dc17d32e0cc64a3f7f2426964ba211e5a; bloque set -e con Vitest, Astro check y build finalizado según operador. Sin logs completos independientes. Cierre técnico, no aceptación editorial ni publicación. Siguiente PROTO-03: constelación Home, seis necesidades, estado compartido, CTA a MOI, ES/EN, accesibilidad y responsive. Mantener código existente y rama aislada.

@@ -1,0 +1,18 @@
+{
+  "id": "MOI-PROTO-02-FINAL",
+  "testedCommit": "11097b6dc17d32e0cc64a3f7f2426964ba211e5a",
+  "operatorSentinel": "===== PROTO-02 VALIDADO =====",
+  "commands": [
+    "npx vitest run src/lib/moi/",
+    "npm run check",
+    "npm run build"
+  ],
+  "result": "PASS reported by operator",
+  "rawLogsAvailable": false,
+  "closure": "technical only",
+  "reservations": [
+    "editorial review",
+    "general JSON Schema validator not executed",
+    "browser QA pending"
+  ]
+}

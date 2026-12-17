@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "Retest FC33 corrected candidate then PROTO-03",
+  "next": "PROTO-03 Home constellation",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -159,7 +159,7 @@
         "sha": "8c97bdc3cfd85ad9981db8e126f25af79e04320d"
       }
     ],
-    "status": "COR-001 PASS operator; FC33 correction retest pending"
+    "status": "PROTO-02 validated by operator; editorial reservations open"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
