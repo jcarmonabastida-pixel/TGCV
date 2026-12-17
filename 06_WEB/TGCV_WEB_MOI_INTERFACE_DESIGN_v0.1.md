@@ -185,3 +185,25 @@ Especificación del boceto original: tarjeta vertical con título Potencial de a
 | Transformador | TGCV podría contribuir a replantear la forma de abordar la problemática o las posibilidades del sistema. |
 
 Describen naturaleza y alcance de aportación potencial, no impacto demostrado ni escala cuantitativa. Caracterizar en relación con necesidad y ámbito seleccionados, no como propiedad absoluta. No recurrir a estimaciones económicas, porcentajes de mejora o puntuaciones sin fundamento. Admitir solapamiento e indeterminación. Se conserva el resto del bloque 02.1 como propuesta pendiente de revisión; sin cambios de implementación ni científicos.
+
+
+## Bloque 03 · Arquitectura de experiencia e interacción
+Propuesta pendiente de aceptación. Mantener tres perspectivas, priorizar necesidades × ámbitos, no usar experimentos incipientes como referencia. Categorías de potencial preservadas; madurez y matriz pendientes de revisión.
+```mermaid
+flowchart TD
+ H["Home · De la exploración a la práctica"] --> N["Mis necesidades"]
+ H --> A["Mis ámbitos"]
+ N --> T["TGCV · Perspectiva transformacional"]
+ A --> T
+ T --> O["Mis oportunidades · Potencial, madurez, aportación TGCV"]
+ O --> S["Starlight · Profundización"]
+ S --> C["Conecta · Explorar posibilidades de colaboración"]
+ O -. correspondencia efectiva .-> X["Experimenta"]
+```
+Composición vertical: Home, explorador en marco verde, dos tarjetas de entrada, convergencia TGCV, resultados terracota, profundización y colaboración opcional. Home versión sintética visual; explorador completo al inicio de MOI Starlight, conservar selección al navegar mediante parámetros de URL con identificadores estables, sin datos personales. No nueva página principal ni menú. Alternativa pendiente de revisión: acceso directo a oportunidades sin selección previa. Experimenta solo cuando correspondencia efectiva, Conecta opcional sin prometer servicios.
+### Interacción propuesta
+1. Reconocer necesidad (seis categorías preservadas); 2. seleccionar ámbito (taxonomía a reconciliar con Home y escenarios); permitir invertir orden, cambiar, limpiar o explorar sin filtros; 3. mostrar matching explicable y oportunidades prospectivas pertinentes; 4. seleccionar oportunidad y ver aportación, potencial contextual justificado, madurez justificada o no determinada, límites y enlaces; 5. profundizar en corpus y opcionalmente Conecta. No resultados inventados, no inferir por coincidencia léxica, no presentar ausencia de coincidencias como ausencia de potencial. Selección de una necesidad y un ámbito inicialmente, multiselección pendiente de diseño. Mantener estado al volver; enlace compartible; teclado, foco, anuncios de actualización, no depender de color, ES/EN, claro/oscuro, móvil.
+### Boceto de interfaz
+Cabecera ¿Qué oportunidades te ofrece TGCV? Dos selectores visuales de necesidad y ámbito; resultados con título, explicación de correspondencia, potencial y madurez (sin asignar si no evaluados), CTA Explora esta oportunidad. Vista de mapa bidimensional opcional, pendiente de aceptación, no obligatoria. Ejemplo conceptual sin dictamen: adaptación + sistemas productivos → explorar cómo cambian alternativas ante condiciones habilitantes y restrictivas. No es caso industrial ni resultado validado. No asignar categoría real sin revisión.
+### Siguiente
+Bloque 04: alternativas visuales y prototipos; antes de implementación reconciliar taxonomía de ámbitos, catálogo prospectivo y matching, madurez y criterios de aceptación. No cambios de código, científicos ni TRACK.
