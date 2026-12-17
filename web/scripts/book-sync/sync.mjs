@@ -8,6 +8,7 @@ import { resolveReference } from './resolver.mjs';
 import { originalAsset } from './assets.mjs';
 import { generateBook } from './generate.mjs';
 import { provenanceEntries } from './provenance.mjs';
+import { validateManifestSchema } from './schema-validation.mjs';
 import { makeManifest } from './manifest.mjs';
 import { validateCandidate } from './validator.mjs';
 
@@ -43,6 +44,7 @@ const relations = provenanceEntries(generated,docs,assets,blobs,load('./bibliogr
   return execFileSync('git',['cat-file','blob',blob]);
 });
 const manifest = makeManifest({editorialCommit:spec.editorial_commit,technicalCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),rulesVersion:'0.1-diagnostic',scope:'Part I in-memory derivatives; no promotion',authorizationRef:spec.authorization,entries:relations});
+validateManifestSchema(manifest);
 const result = validateCandidate(manifest.entries, outputs, references.filter(r=>!['resolved','external','narrative_preserved'].includes(r.status)).map(r=>r.source+': '+r.target));
 console.log(JSON.stringify({status:'STOP',reason:'Diagnostic only; in-memory derivatives only; schema validation, fidelity, build and promotion pending',admitted:entries.length,documents:docs.length,assets:assets.length,generatedOutputs:generated.outputs.size,manifestRelations:manifest.entries.length,outputInventory:generated.relations,reviewCounts,referenceCounts:references.reduce((a,r)=>(a[r.status]=(a[r.status]??0)+1,a),{}),validation:result},null,2));
 process.exitCode = 1;
