@@ -53,3 +53,9 @@ html[data-tgcv-book] .book-reflection{border-color:var(--book-cv);color:var(--bo
 .book-resource-icon{width:1.6rem;height:1.6rem;vertical-align:middle;margin-inline-end:.65rem;flex-shrink:0;color:var(--book-tg,var(--tg,#176B78))}
 .book-reflection .book-resource-icon{color:inherit}
 .book-tile>.book-resource-icon{width:2.5rem;height:2.5rem;margin-bottom:.75rem}
+
+/* PT2.4-COR-002: override Starlight heading anchor wrapper layout. */
+html[data-tgcv-book] .sl-markdown-content .book-didactic{display:flex;align-items:center;gap:.65rem;flex-wrap:nowrap;position:relative;box-sizing:border-box;width:100%;margin-inline:0;padding:.75rem 1rem;border-inline-start:4px solid var(--book-tg,var(--tg));background:var(--sl-color-gray-6)}
+html[data-tgcv-book] .sl-markdown-content .book-didactic .book-resource-icon{display:inline-block;flex:0 0 1.6rem;width:1.6rem;height:1.6rem;margin:0;position:static;align-self:center}
+html[data-tgcv-book] .sl-markdown-content .book-didactic.book-reflection{border-inline-start-color:var(--book-cv,var(--cv))}
+.book-part-context{font-weight:600;color:var(--book-tg,var(--tg))}
