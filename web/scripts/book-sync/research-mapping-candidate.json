@@ -1,0 +1,173 @@
+{
+  "status": "proposed_for_editorial_acceptance",
+  "editorial_commit": "5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f",
+  "public_baseline": "48a428bbaacacca9c635706823c25e08113796c6",
+  "policy": "DEC-WEB-SCI-001",
+  "entries": [
+    {
+      "language": "es",
+      "source": "chapter-03",
+      "target": "../../../learning-resources/research-notes/es/observar-la-reconfiguracion-del-espacio-de-transformaciones-en-dos-dominios.md",
+      "heading": "Evidencia metodológica y límites",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "es",
+      "source": "chapter-03",
+      "target": "../../../learning-resources/research-notes/es/analisis-temporal-de-un-ecosistema-de-paquetes-de-software.md",
+      "heading": "Dinámica en ecosistemas de software",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "es",
+      "source": "chapter-03",
+      "target": "../../../learning-resources/research-notes/es/contribucion-causal-de-la-accesibilidad-a-la-construccion-de-valor.md",
+      "heading": "De la accesibilidad al valor",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "es",
+      "source": "chapter-06",
+      "target": "../research-records-ch06.md#structural",
+      "heading": "Dinámica en ecosistemas de software",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "es",
+      "source": "chapter-06",
+      "target": "../research-records-ch06.md#trajectory",
+      "heading": "De la accesibilidad a las trayectorias",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "es",
+      "source": "chapter-06",
+      "target": "../research-records-ch06.md#qualifying",
+      "heading": "De la accesibilidad al valor",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "es",
+      "source": "chapter-06",
+      "target": "../research-records-ch06.md#qualifying-2",
+      "heading": "De la accesibilidad al valor",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "es",
+      "source": "chapter-06",
+      "target": "../research-records-ch06.md#synthetic",
+      "heading": "De la accesibilidad al valor",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "es",
+      "source": "chapter-06",
+      "target": "../research-records-ch06.md#matrix",
+      "heading": "Preguntas que continúan",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "es",
+      "source": "synthesis",
+      "target": "../research-records-ch06.md",
+      "heading": "Preguntas que continúan",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "en",
+      "source": "chapter-03",
+      "target": "../../../learning-resources/research-notes/en/observing-the-reconfiguration-of-the-transformation-space-in-two-domains.md",
+      "heading": "Methodological evidence and boundaries",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "en",
+      "source": "chapter-03",
+      "target": "../../../learning-resources/research-notes/en/temporal-analysis-of-a-software-package-ecosystem.md",
+      "heading": "Dynamics in software ecosystems",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "en",
+      "source": "chapter-03",
+      "target": "../../../learning-resources/research-notes/en/causal-contribution-of-accessibility-to-value-construction.md",
+      "heading": "From accessibility to value",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "en",
+      "source": "chapter-06",
+      "target": "../research-records-ch06.md#structural",
+      "heading": "Dynamics in software ecosystems",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "en",
+      "source": "chapter-06",
+      "target": "../research-records-ch06.md#trajectory",
+      "heading": "From accessibility to trajectories",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "en",
+      "source": "chapter-06",
+      "target": "../research-records-ch06.md#qualifying",
+      "heading": "From accessibility to value",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "en",
+      "source": "chapter-06",
+      "target": "../research-records-ch06.md#qualifying-2",
+      "heading": "From accessibility to value",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "en",
+      "source": "chapter-06",
+      "target": "../research-records-ch06.md#synthetic",
+      "heading": "From accessibility to value",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "en",
+      "source": "chapter-06",
+      "target": "../research-records-ch06.md#matrix",
+      "heading": "Continuing questions",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    },
+    {
+      "language": "en",
+      "source": "synthesis",
+      "target": "../research-records-ch06.md",
+      "heading": "Continuing questions",
+      "treatment": "narrative_preserved",
+      "complementary_link": "pending_integrated_route_validation"
+    }
+  ],
+  "limitations": [
+    "No exact document equivalence asserted",
+    "PT3.6 integration pending according to canonical TRACK; do not activate links until integrated routes and fragments validated",
+    "No original scientific record links admitted"
+  ]
+}
