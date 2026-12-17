@@ -1,0 +1,87 @@
+# MOI · Expediente maestro de diseño e implementación v1.0
+Fecha 2026-12-17. Corte documental 312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6. Estado: consolidado para continuidad; prototipo autorizado por Dirección («vamos con el prototipo, siguiente paso: PROTO-01»); PROTO-01 avanzado con reservas; PROTO-02 definido, no implementado. No aceptación definitiva del catálogo ni autorización de publicación.
+## 1. Precedencia y decisiones
+Este índice operativo prevalece sobre propuestas históricas contradictorias de interfaz, sin alterar ciencia ni registros controlados. Conservar originales íntegros.
+| ID | Decisión | Estado |
+|---|---|---|
+| D01 | MOI prospectivo orientado a necesidades y ámbitos del destinatario; tres perspectivas de un mismo modelo, matching explicable | Confirmado por Dirección |
+| D02 | No usar experimentos incipientes Cloud, Redes 5G, Fabricación como referencia ni calibración; evidencia complementaria, registro industrial intacto | Confirmado |
+| D03 | Cuatro dimensiones y categorías cualitativas de potencial; diagramas y arquitectura de experiencia | Custodia expresamente solicitada; no aprobación automática de clasificaciones |
+| D04 | Ficha enriquecida OP-07 como patrón para 16 oportunidades | Valoración favorable expresa |
+| D05 | Caracterización a dos niveles: oportunidad y contexto | Aprobado expresamente |
+| D06 | Avanzar al prototipo PROTO-01 y PROTO-02 | Autorizado; no publicación |
+| D07 | GitHub fuente de verdad, expediente recuperable sin chat, verificación remota | Requisito de Dirección |
+| D08 | JSON compartido, 16 oportunidades, 83 relaciones propuestas, 16 caracterizaciones | Candidato técnico/editorial, no aceptación definitiva |
+| D09 | Constelación Home, conexiones Starlight, espacio de oportunidades y ficha; nombre Explorador de Oportunidades TGCV | Dirección de diseño para prototipo; aceptación visual final pendiente |
+| D10 | Seis estados de madurez, matriz opcional, 3 nuevas relaciones y clasificaciones individuales | Propuestas pendientes de aceptación específica |
+## 2. Alcance y límites
+Puente Home–corpus Starlight, sin nueva página principal ni menú. No confundir MOI prospectivo con registro formal SIGNAL/R1–R5/HOLD; discrepancia histórica de ocho/cuatro entradas queda fuera del prototipo. No prometer impacto, eficacia, transferencia, servicios ni madurez industrial. No inferencia transitiva, puntuaciones, rankings ni herencia automática de madurez/potencial. No main, publicación, cambios científicos ni TRACK sin mandato. Cero créditos adicionales; ramas aisladas, Actions preferentes, local auxiliar. Base técnica propuesta 33298f5fb3429af48699f4ab27467a8cac171de4, verificar vigencia antes de crear rama.
+## 3. Modelo y datos
+Fuente candidata vigente MOI-CATALOG-DATA-v0.2.json; v0.1 histórico. IDs invariantes ES/EN; A1–A5 alias de A01–A05. 6 necesidades, 5 ámbitos, 8 familias, 16 oportunidades, 83 relaciones (59 directas, 24 complementarias), 16 caracterizaciones exactas, 67 pendientes. No rellenar artificialmente. 
+### Taxonomías
+#### Necesidades
+- N1 · Adaptarse a condiciones cambiantes / Adapt to changing conditions
+- N2 · Mejorar la resiliencia / Improve resilience
+- N3 · Aprovechar mejor los recursos / Make better use of resources
+- N4 · Mejorar la toma de decisiones / Improve decision-making
+- N5 · Innovar y transformar / Innovate and transform
+- N6 · Construir valor / Construct value
+#### Ámbitos
+- A1 · Transformación organizativa / Organisational transformation
+- A2 · Innovación de productos y servicios / Product and service innovation
+- A3 · Operaciones y procesos / Operations and processes
+- A4 · IA y sistemas tecnológicos / AI and technological systems
+- A5 · Alternativas de transformación e inversión / Transformation and investment alternatives
+#### Familias
+- AP-01 · Descubrir posibilidades / Discover possibilities
+- AP-02 · Comprender las condiciones de transformación / Understand transformation conditions
+- AP-03 · Ampliar el espacio de posibilidades / Expand the possibility space
+- AP-04 · Anticipar trayectorias de transformación / Anticipate transformation pathways
+- AP-05 · Coordinar transformaciones interdependientes / Coordinate interdependent transformations
+- AP-06 · Adaptar la actuación / Adapt action
+- AP-07 · Orientar decisiones hacia el valor / Guide decisions towards value
+- AP-08 · Desarrollar la capacidad de construir valor / Develop value construction capability
+#### Oportunidades
+- OP-01 · Descubrir capacidades latentes / Discover latent capabilities
+- OP-02 · Identificar oportunidades entre sistemas / Identify opportunities across systems
+- OP-03 · Identificar restricciones críticas de transformación / Identify critical transformation constraints
+- OP-04 · Comprender la dependencia de recursos y capacidades / Understand resource and capability dependencies
+- OP-05 · Diseñar intervenciones que abran nuevas posibilidades / Design interventions that open new possibilities
+- OP-06 · Diseñar productos y servicios evolutivos / Design products and services that can evolve
+- OP-07 · Preservar las opciones estratégicas de transformación / Preserve strategic transformation options
+- OP-08 · Explorar trayectorias alternativas de evolución / Explore alternative evolutionary pathways
+- OP-09 · Coordinar transformaciones entre áreas y sistemas / Coordinate transformations across areas and systems
+- OP-10 · Diseñar ecosistemas de capacidades complementarias / Design ecosystems of complementary capabilities
+- OP-11 · Reconfigurar operaciones ante cambios del contexto / Reconfigure operations as context changes
+- OP-12 · Preservar y recuperar posibilidades de actuación / Preserve and recover possibilities for action
+- OP-13 · Comparar alternativas por su contribución contextual al valor / Compare alternatives by their contextual contribution to value
+- OP-14 · Orientar inversiones hacia capacidades habilitantes / Direct investment towards enabling capabilities
+- OP-15 · Construir una comprensión compartida de las oportunidades / Build a shared understanding of opportunities
+- OP-16 · Renovar la capacidad de construir valor / Renew value construction capability
+### Caracterización
+Nivel oportunidad: aportación, desarrollo específico mínimo provisional, ciencia, metodología, tecnología, brecha. Nivel contexto: necesidad+ámbito, relevancia, capacidad diferencial, alcance, construcción de valor. Potencial exploratorio/complementario/diferencial/transformador, no ordinal; indeterminado permitido. Madurez conceptual/metodológica/experimental/demostrativa/aplicativa/transferible, propuesta no TRL; parcial es alcance, no categoría. Mostrar activos habilitantes separados y límites. Full Chain histórico sintético, VALUE metodología en evolución, SWIM reconstrucción secundaria, EV-grid sintético, CLINIC ficticio; no atribuir demostrador integrado implementado.
+## 4. Experiencia y diseño reproducible
+A Home «De la exploración a la práctica»: constelación TGCV central, seis nodos radiales Adaptación, Resiliencia, Recursos, Decisiones, Innovación, Valor, anillos discretos, selección terracota, controles accesibles externos, matching textual, CTA con flecha hacia MOI conservando necesidad. B Starlight al inicio de oportunidades: necesidades izquierda, TGCV centro, aportaciones derecha, curvas verdes/terracota, ámbito contextualiza; cuatro rótulos ilustrativos históricos no sustituyen ocho familias reales. En móvil alternativa lineal. C resultados: tarjetas y matriz opcional 4×6, ejes independientes, no colocar contextos indeterminados en celdas clasificadas. D ficha enriquecida: ID, título, aportación contextual, potencial y madurez, «¿Con qué contamos en TGCV?» ciencia (libro), metodología (portapapeles), tecnología (monitor), «¿Qué queda por desarrollar?», límites, enlaces reales. OP-07 referencia editorial en diseño. IBM Plex Sans, TG #176B78, CV #9C542F, claro/oscuro, móvil/tablet/escritorio, no color como único indicador, teclado/foco/anuncios. Conecta opcional, Experimenta solo correspondencia efectiva. Sin promesa de servicios. Acceso directo por oportunidad, selección en cualquier orden, limpiar, cambiar idioma, volver, URL compartible sin datos personales. No multiselección inicial.
+## 5. Contrato PROTO-02
+Módulos propuestos moi-catalog.json, moi-schema, moi-query, moi-navigation, moi-query.test; nombres ajustables a convenciones Astro. Entrada filtros opcionales need/area y locale ES/EN; validar IDs, inválidos no generan resultados; sin filtros 16 oportunidades únicas, preservar 83 contextos; filtros individuales y combinados aplican coincidencia exacta; distinguir directas/complementarias sin ranking de potencial. Agrupar por ID, conservar justificación y tipo por contexto; no inferir por texto. Caracterización contextual solo por triple exacta; null/indeterminado si falta. Desarrollo general no se pierde al cambiar contexto. Cambio idioma conserva IDs y selección; acceso directo por ID y retorno. Esquema formal y pruebas reproducibles obligatorios. 
+## 6. Plan y puertas
+PROTO-01 avanzado con reservas (datos v0.2 y 8 controles PASS); PROTO-02 motor, esquema y pruebas (definido, no código); PROTO-03 constelación; PROTO-04 conexiones; PROTO-05 espacio; PROTO-06 fichas; PROTO-07 integración ES/EN; PROTO-08 QA. Antes de declarar aptitud final: 30 combinaciones ×2 idiomas, filtros individuales/ninguno/inválidos, 16 IDs únicos, 83 contextos, 16 caracterizaciones exactas, 67 indeterminadas, equivalencia semántica, enlaces reales, accesibilidad, claro/oscuro, responsive, check/test/build y navegador, no regresiones. Reconciliar Home Experience/Copy, IA, Blueprint, Starlight Experience tras aceptación. Cada bloque: commit remoto, integridad, trazabilidad, recuperación. 
+## 7. Reservas abiertas
+Esquema formal no ejecutado; justificaciones agrupadas y notas generadas no son revisión granular independiente; separación estructural de activos no equivale a redacción editorial completa; fuentes recuperadas pero anclas individuales sin verificar; revisión humana ES/EN pendiente; madurez y categorías individuales pendientes; 67 contextos no caracterizados; prototipos visuales de conversación no custodiados como componentes ejecutables; no Astro/browser QA; reconciliación histórica registro industrial separada. No declarar cierre ni PASS global.
+## 8. Inventario fijado
+- [06_WEB/MOI/MOI-CATALOG-DATA-VALIDATION-v0.1.json](https://github.com/jcarmonabastida-pixel/TGCV/blob/312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6/06_WEB/MOI/MOI-CATALOG-DATA-VALIDATION-v0.1.json) · blob de840a61d5cebf16a35ecd55c5b5e7532f54066f
+- [06_WEB/MOI/MOI-CATALOG-DATA-v0.1.json](https://github.com/jcarmonabastida-pixel/TGCV/blob/312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6/06_WEB/MOI/MOI-CATALOG-DATA-v0.1.json) · blob b89a9039906a3cc6cbfb69f201da9b64d506d59c
+- [06_WEB/MOI/MOI-CATALOG-DATA-v0.2.json](https://github.com/jcarmonabastida-pixel/TGCV/blob/312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6/06_WEB/MOI/MOI-CATALOG-DATA-v0.2.json) · blob 498293fd814efa1be8c855dce56e660cdd9d6560
+- [06_WEB/MOI/MOI-CATALOG-INTEGRATED-VALIDATION-v0.1.json](https://github.com/jcarmonabastida-pixel/TGCV/blob/312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6/06_WEB/MOI/MOI-CATALOG-INTEGRATED-VALIDATION-v0.1.json) · blob 90d492ad5fc8122e5f5c2c4e540b9033cc13e34b
+- [06_WEB/MOI/MOI-ENRICHED-CARDS-v0.1.md](https://github.com/jcarmonabastida-pixel/TGCV/blob/312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6/06_WEB/MOI/MOI-ENRICHED-CARDS-v0.1.md) · blob 27c33c3356c2af3198215334ffb8403975eb324e
+- [06_WEB/MOI/MOI-PROTO-01-REPORT.json](https://github.com/jcarmonabastida-pixel/TGCV/blob/312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6/06_WEB/MOI/MOI-PROTO-01-REPORT.json) · blob edd24401fc09d236bd5dc1d7a6ef1d7091e91031
+- [06_WEB/MOI/MOI-PROTOTYPE-001-MANDATE.md](https://github.com/jcarmonabastida-pixel/TGCV/blob/312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6/06_WEB/MOI/MOI-PROTOTYPE-001-MANDATE.md) · blob 04868e013e6ed929eb470b50ba8350b6d65f2fa0
+- [06_WEB/MOI/diagrams/MOI-CHARACTERIZATION-REFINEMENT-v0.1.svg](https://github.com/jcarmonabastida-pixel/TGCV/blob/312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6/06_WEB/MOI/diagrams/MOI-CHARACTERIZATION-REFINEMENT-v0.1.svg) · blob 74536b2960f0e7d87b4d327178809096fc23b398
+- [06_WEB/MOI/diagrams/MOI-DATA-ARCHITECTURE-v0.1.svg](https://github.com/jcarmonabastida-pixel/TGCV/blob/312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6/06_WEB/MOI/diagrams/MOI-DATA-ARCHITECTURE-v0.1.svg) · blob d12e769a67a8a650c68b265285d1ff7d3b211f29
+- [06_WEB/MOI/diagrams/MOI-EXPLORER-CORE-v0.1.svg](https://github.com/jcarmonabastida-pixel/TGCV/blob/312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6/06_WEB/MOI/diagrams/MOI-EXPLORER-CORE-v0.1.svg) · blob ddcbecde5694d1af99412153f118c0abe63e5dfa
+- [06_WEB/MOI/diagrams/MOI-PROTOTYPE-BEHAVIOR-v0.1.svg](https://github.com/jcarmonabastida-pixel/TGCV/blob/312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6/06_WEB/MOI/diagrams/MOI-PROTOTYPE-BEHAVIOR-v0.1.svg) · blob 770510b6f50b58580d886792b0253c5f4129f9ca
+- [06_WEB/TGCV_WEB_MOI_INTERFACE_DESIGN_v0.1.md](https://github.com/jcarmonabastida-pixel/TGCV/blob/312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6/06_WEB/TGCV_WEB_MOI_INTERFACE_DESIGN_v0.1.md) · blob 9288f8ccd0eedeea1e178efd0a6a716be661e057
+- [06_WEB/TGCV_WEB_MOI_PROSPECTIVE_CATALOG_v0.1.md](https://github.com/jcarmonabastida-pixel/TGCV/blob/312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6/06_WEB/TGCV_WEB_MOI_PROSPECTIVE_CATALOG_v0.1.md) · blob 02362bb098f2dcd26b824183b8d65a7f5b48975f
+## 9. Recuperación
+Leer este expediente, inventario JSON y anexo de fuentes íntegro. Recuperar archivos por commit y verificar blobs. Aplicar decisiones vigentes sobre textos históricos. Usar v0.2 para motor; no copiar v0.1 como vigente. Comprobar base técnica y rama antes de cambios. Siguiente acción: implementar PROTO-02 en rama aislada y ejecutar pruebas, sin esperar memoria de chat.
+

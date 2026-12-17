@@ -1,0 +1,117 @@
+{
+  "sourceCommit": "312bad808dcf4ae81c1fdeafbbba2e8dc67b93a6",
+  "inventory": [
+    {
+      "path": "06_WEB/MOI/MOI-CATALOG-DATA-VALIDATION-v0.1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de840a61d5cebf16a35ecd55c5b5e7532f54066f",
+      "size": 369,
+      "url": "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/blobs/de840a61d5cebf16a35ecd55c5b5e7532f54066f"
+    },
+    {
+      "path": "06_WEB/MOI/MOI-CATALOG-DATA-v0.1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b89a9039906a3cc6cbfb69f201da9b64d506d59c",
+      "size": 80435,
+      "url": "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/blobs/b89a9039906a3cc6cbfb69f201da9b64d506d59c"
+    },
+    {
+      "path": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "498293fd814efa1be8c855dce56e660cdd9d6560",
+      "size": 141386,
+      "url": "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/blobs/498293fd814efa1be8c855dce56e660cdd9d6560"
+    },
+    {
+      "path": "06_WEB/MOI/MOI-CATALOG-INTEGRATED-VALIDATION-v0.1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90d492ad5fc8122e5f5c2c4e540b9033cc13e34b",
+      "size": 4237,
+      "url": "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/blobs/90d492ad5fc8122e5f5c2c4e540b9033cc13e34b"
+    },
+    {
+      "path": "06_WEB/MOI/MOI-ENRICHED-CARDS-v0.1.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27c33c3356c2af3198215334ffb8403975eb324e",
+      "size": 34524,
+      "url": "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/blobs/27c33c3356c2af3198215334ffb8403975eb324e"
+    },
+    {
+      "path": "06_WEB/MOI/MOI-PROTO-01-REPORT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "edd24401fc09d236bd5dc1d7a6ef1d7091e91031",
+      "size": 1026,
+      "url": "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/blobs/edd24401fc09d236bd5dc1d7a6ef1d7091e91031"
+    },
+    {
+      "path": "06_WEB/MOI/MOI-PROTOTYPE-001-MANDATE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04868e013e6ed929eb470b50ba8350b6d65f2fa0",
+      "size": 1714,
+      "url": "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/blobs/04868e013e6ed929eb470b50ba8350b6d65f2fa0"
+    },
+    {
+      "path": "06_WEB/MOI/diagrams/MOI-CHARACTERIZATION-REFINEMENT-v0.1.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74536b2960f0e7d87b4d327178809096fc23b398",
+      "size": 2568,
+      "url": "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/blobs/74536b2960f0e7d87b4d327178809096fc23b398"
+    },
+    {
+      "path": "06_WEB/MOI/diagrams/MOI-DATA-ARCHITECTURE-v0.1.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d12e769a67a8a650c68b265285d1ff7d3b211f29",
+      "size": 4144,
+      "url": "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/blobs/d12e769a67a8a650c68b265285d1ff7d3b211f29"
+    },
+    {
+      "path": "06_WEB/MOI/diagrams/MOI-EXPLORER-CORE-v0.1.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddcbecde5694d1af99412153f118c0abe63e5dfa",
+      "size": 3361,
+      "url": "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/blobs/ddcbecde5694d1af99412153f118c0abe63e5dfa"
+    },
+    {
+      "path": "06_WEB/MOI/diagrams/MOI-PROTOTYPE-BEHAVIOR-v0.1.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "770510b6f50b58580d886792b0253c5f4129f9ca",
+      "size": 1886,
+      "url": "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/blobs/770510b6f50b58580d886792b0253c5f4129f9ca"
+    },
+    {
+      "path": "06_WEB/TGCV_WEB_MOI_INTERFACE_DESIGN_v0.1.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9288f8ccd0eedeea1e178efd0a6a716be661e057",
+      "size": 36913,
+      "url": "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/blobs/9288f8ccd0eedeea1e178efd0a6a716be661e057"
+    },
+    {
+      "path": "06_WEB/TGCV_WEB_MOI_PROSPECTIVE_CATALOG_v0.1.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02362bb098f2dcd26b824183b8d65a7f5b48975f",
+      "size": 35120,
+      "url": "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/blobs/02362bb098f2dcd26b824183b8d65a7f5b48975f"
+    }
+  ],
+  "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.json",
+  "status": "consolidated-with-open-reservations",
+  "next": "PROTO-02",
+  "counts": {
+    "opportunities": 16,
+    "matches": 83,
+    "characterizations": 16
+  }
+}
