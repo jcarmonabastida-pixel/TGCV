@@ -1,173 +1,253 @@
 {
   "status": "proposed_for_editorial_acceptance",
   "editorial_commit": "5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f",
-  "public_baseline": "48a428bbaacacca9c635706823c25e08113796c6",
+  "public_baseline": "11dc2104de137a3dfe1b372f34c4f799add5b995",
   "policy": "DEC-WEB-SCI-001",
   "entries": [
     {
       "language": "es",
       "source": "chapter-03",
       "target": "../../../learning-resources/research-notes/es/observar-la-reconfiguracion-del-espacio-de-transformaciones-en-dos-dominios.md",
-      "heading": "Evidencia metodológica y límites",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/library/research/evidence/comparative-evidence.md",
+      "public_blob": "a2bb98036e060b4438041f036a0d486ee09e6a17",
+      "public_title": "Contrastes transversales: transferencia, equivalencia y utilidad",
+      "public_route": "/library/research/evidence/comparative-evidence/",
+      "correspondence": "partial_methodological"
     },
     {
       "language": "es",
       "source": "chapter-03",
       "target": "../../../learning-resources/research-notes/es/analisis-temporal-de-un-ecosistema-de-paquetes-de-software.md",
-      "heading": "Dinámica en ecosistemas de software",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/library/research/evidence/rust-dynamics.md",
+      "public_blob": "b4b64801f26b75a505727803a77e2027363ae351",
+      "public_title": "Dinámica de los espacios de transformación en Rust",
+      "public_route": "/library/research/evidence/rust-dynamics/",
+      "correspondence": "specific_study_summary"
     },
     {
       "language": "es",
       "source": "chapter-03",
       "target": "../../../learning-resources/research-notes/es/contribucion-causal-de-la-accesibilidad-a-la-construccion-de-valor.md",
-      "heading": "De la accesibilidad al valor",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/library/research/evidence/c10-s.md",
+      "public_blob": "61491321caf58138ce3cf30f444d6c87b2f76818",
+      "public_title": "Accesibilidad y continuidad de admisión",
+      "public_route": "/library/research/evidence/c10-s/",
+      "correspondence": "specific_study_summary"
     },
     {
       "language": "es",
       "source": "chapter-06",
       "target": "../research-records-ch06.md#structural",
-      "heading": "Dinámica en ecosistemas de software",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/library/research/evidence/rust-dynamics.md",
+      "public_blob": "b4b64801f26b75a505727803a77e2027363ae351",
+      "public_title": "Dinámica de los espacios de transformación en Rust",
+      "public_route": "/library/research/evidence/rust-dynamics/",
+      "correspondence": "specific_study_summary"
     },
     {
       "language": "es",
       "source": "chapter-06",
       "target": "../research-records-ch06.md#trajectory",
-      "heading": "De la accesibilidad a las trayectorias",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/library/research/evidence/kgfs.md",
+      "public_blob": "8e02c32a8c25a08fff2b3e56f3ecd2e57d372071",
+      "public_title": "Accesibilidad financiera y trayectorias de los hogares",
+      "public_route": "/library/research/evidence/kgfs/",
+      "correspondence": "specific_study_summary"
     },
     {
       "language": "es",
       "source": "chapter-06",
       "target": "../research-records-ch06.md#qualifying",
-      "heading": "De la accesibilidad al valor",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/library/research/evidence/possibilities-value.md",
+      "public_blob": "24f8725d5bce6dcc6a4d188e00b1e70a0288f3eb",
+      "public_title": "Posibilidades y construcción de valor",
+      "public_route": "/library/research/evidence/possibilities-value/",
+      "correspondence": "paired_series_combined"
     },
     {
       "language": "es",
       "source": "chapter-06",
       "target": "../research-records-ch06.md#qualifying-2",
-      "heading": "De la accesibilidad al valor",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/library/research/evidence/possibilities-value.md",
+      "public_blob": "24f8725d5bce6dcc6a4d188e00b1e70a0288f3eb",
+      "public_title": "Posibilidades y construcción de valor",
+      "public_route": "/library/research/evidence/possibilities-value/",
+      "correspondence": "paired_series_combined"
     },
     {
       "language": "es",
       "source": "chapter-06",
       "target": "../research-records-ch06.md#synthetic",
-      "heading": "De la accesibilidad al valor",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/library/research/evidence/c10-s.md",
+      "public_blob": "61491321caf58138ce3cf30f444d6c87b2f76818",
+      "public_title": "Accesibilidad y continuidad de admisión",
+      "public_route": "/library/research/evidence/c10-s/",
+      "correspondence": "specific_study_summary"
     },
     {
       "language": "es",
       "source": "chapter-06",
       "target": "../research-records-ch06.md#matrix",
-      "heading": "Preguntas que continúan",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/library/research/evidence/index.md",
+      "public_blob": "ea91b17ad5a6cf53c907bdcd536c85f83fd2d82b",
+      "public_title": "Fichas de evidencias",
+      "public_route": "/library/research/evidence/",
+      "correspondence": "general_index_not_matrix"
     },
     {
       "language": "es",
       "source": "synthesis",
       "target": "../research-records-ch06.md",
-      "heading": "Preguntas que continúan",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/library/research/evidence/index.md",
+      "public_blob": "ea91b17ad5a6cf53c907bdcd536c85f83fd2d82b",
+      "public_title": "Fichas de evidencias",
+      "public_route": "/library/research/evidence/",
+      "correspondence": "general_index_not_matrix"
     },
     {
       "language": "en",
       "source": "chapter-03",
       "target": "../../../learning-resources/research-notes/en/observing-the-reconfiguration-of-the-transformation-space-in-two-domains.md",
-      "heading": "Methodological evidence and boundaries",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/en/library/research/evidence/comparative-evidence.md",
+      "public_blob": "53962e7807122d65bf4b6158b213fcdcd6d7ce46",
+      "public_title": "Cross-domain contrasts: transfer, equivalence and utility",
+      "public_route": "/en/library/research/evidence/comparative-evidence/",
+      "correspondence": "partial_methodological"
     },
     {
       "language": "en",
       "source": "chapter-03",
       "target": "../../../learning-resources/research-notes/en/temporal-analysis-of-a-software-package-ecosystem.md",
-      "heading": "Dynamics in software ecosystems",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/en/library/research/evidence/rust-dynamics.md",
+      "public_blob": "199ad82ddd7e6c18c879a881063c4869be449439",
+      "public_title": "Dynamics of transformation spaces in Rust",
+      "public_route": "/en/library/research/evidence/rust-dynamics/",
+      "correspondence": "specific_study_summary"
     },
     {
       "language": "en",
       "source": "chapter-03",
       "target": "../../../learning-resources/research-notes/en/causal-contribution-of-accessibility-to-value-construction.md",
-      "heading": "From accessibility to value",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/en/library/research/evidence/c10-s.md",
+      "public_blob": "3c9e4b568d92837b2cec2731dfd772a163c181c2",
+      "public_title": "Accessibility and continuity of admission",
+      "public_route": "/en/library/research/evidence/c10-s/",
+      "correspondence": "specific_study_summary"
     },
     {
       "language": "en",
       "source": "chapter-06",
       "target": "../research-records-ch06.md#structural",
-      "heading": "Dynamics in software ecosystems",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/en/library/research/evidence/rust-dynamics.md",
+      "public_blob": "199ad82ddd7e6c18c879a881063c4869be449439",
+      "public_title": "Dynamics of transformation spaces in Rust",
+      "public_route": "/en/library/research/evidence/rust-dynamics/",
+      "correspondence": "specific_study_summary"
     },
     {
       "language": "en",
       "source": "chapter-06",
       "target": "../research-records-ch06.md#trajectory",
-      "heading": "From accessibility to trajectories",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/en/library/research/evidence/kgfs.md",
+      "public_blob": "1aca3adeab312088e29fe6502deaa7070c19f0b2",
+      "public_title": "Financial accessibility and household trajectories",
+      "public_route": "/en/library/research/evidence/kgfs/",
+      "correspondence": "specific_study_summary"
     },
     {
       "language": "en",
       "source": "chapter-06",
       "target": "../research-records-ch06.md#qualifying",
-      "heading": "From accessibility to value",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/en/library/research/evidence/possibilities-value.md",
+      "public_blob": "02b59e63a296d227c6dd6ae09f8b4bae1f24b68f",
+      "public_title": "Possibilities and value construction",
+      "public_route": "/en/library/research/evidence/possibilities-value/",
+      "correspondence": "paired_series_combined"
     },
     {
       "language": "en",
       "source": "chapter-06",
       "target": "../research-records-ch06.md#qualifying-2",
-      "heading": "From accessibility to value",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/en/library/research/evidence/possibilities-value.md",
+      "public_blob": "02b59e63a296d227c6dd6ae09f8b4bae1f24b68f",
+      "public_title": "Possibilities and value construction",
+      "public_route": "/en/library/research/evidence/possibilities-value/",
+      "correspondence": "paired_series_combined"
     },
     {
       "language": "en",
       "source": "chapter-06",
       "target": "../research-records-ch06.md#synthetic",
-      "heading": "From accessibility to value",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/en/library/research/evidence/c10-s.md",
+      "public_blob": "3c9e4b568d92837b2cec2731dfd772a163c181c2",
+      "public_title": "Accessibility and continuity of admission",
+      "public_route": "/en/library/research/evidence/c10-s/",
+      "correspondence": "specific_study_summary"
     },
     {
       "language": "en",
       "source": "chapter-06",
       "target": "../research-records-ch06.md#matrix",
-      "heading": "Continuing questions",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/en/library/research/evidence/index.md",
+      "public_blob": "36e7b2a69239eaf3869d2dfc6250b0155b57e542",
+      "public_title": "Evidence sheets",
+      "public_route": "/en/library/research/evidence/",
+      "correspondence": "general_index_not_matrix"
     },
     {
       "language": "en",
       "source": "synthesis",
       "target": "../research-records-ch06.md",
-      "heading": "Continuing questions",
       "treatment": "narrative_preserved",
-      "complementary_link": "pending_integrated_route_validation"
+      "complementary_link": "pending_editorial_acceptance_and_integrated_build",
+      "public_source": "web/src/content/docs/en/library/research/evidence/index.md",
+      "public_blob": "36e7b2a69239eaf3869d2dfc6250b0155b57e542",
+      "public_title": "Evidence sheets",
+      "public_route": "/en/library/research/evidence/",
+      "correspondence": "general_index_not_matrix"
     }
   ],
   "limitations": [
-    "No exact document equivalence asserted",
-    "PT3.6 integration pending according to canonical TRACK; do not activate links until integrated routes and fragments validated",
-    "No original scientific record links admitted"
+    "Public sheets are complementary, not original record equivalents.",
+    "Integrated route build and editorial acceptance still required.",
+    "No original scientific record links admitted."
   ]
 }
