@@ -1,0 +1,2 @@
+# PT3.7.2.3 — equivalencia bilingüe
+Candidato 363ff0955c817628d66ab756dc0a85412ea18673. Leídas completas S01/S04/S05/S06 EN y contrastadas con ES previamente revisado. Se conservan límites de identificación, cifras y anomalía histórica Marruecos, controles sintéticos y ausencia de inferencia causal, distinción ejecución/replay/identificación VIATRA. 67 relaciones pasan de contraste ES a ES/EN. B1182 identidad de revisión sigue pendiente. 76/226 contraste editorial bilingüe; 150 pendientes. Sin verificación nueva de originales ni modificación del candidato.
