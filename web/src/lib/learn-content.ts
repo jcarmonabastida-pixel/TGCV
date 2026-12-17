@@ -3,7 +3,7 @@ export const learn = {
     "label": "Aprende",
     "title": "Comprender mejor. Transformar con propósito.",
     "intro": "Desarrolla conocimientos y capacidades para comprender los sistemas, explorar sus posibilidades de transformación y orientar sus cambios hacia la construcción de valor.",
-    "foundations": "Desarrolla tus capacidades",
+    "foundations": "Fundamentos",
     "foundationIntro": "Aprende a comprender los sistemas, diseñar sus transformaciones, explorar nuevas posibilidades y construir valor.",
     "items": [
       [
@@ -54,7 +54,7 @@ export const learn = {
     "label": "Learn",
     "title": "Understand better. Transform with purpose.",
     "intro": "Develop the knowledge and capabilities to understand systems, explore their possibilities for transformation and guide their evolution towards value construction.",
-    "foundations": "Develop your capabilities",
+    "foundations": "Foundations",
     "foundationIntro": "Learn to understand systems, design their transformations, explore new possibilities and build value.",
     "items": [
       [
