@@ -1,0 +1,2 @@
+# PT3.6 — Autorización y ejecución
+Dirección autoriza integración selectiva, TRACK y QA, sin main ni publicación. Rama web/pt3-6-integration desde F2 48a428bbaacacca9c635706823c25e08113796c6. Primer candidato ffd2dc2b4f36f084b67a7b2e5978705908e419ff; QA inicial 01b93b95c2550d34906f544c7bfc6d467ec5f68e. TRACK registrar En ejecución conforme procedimiento canónico; no cierre. Pagefind y regresión F2 completa pendientes.
