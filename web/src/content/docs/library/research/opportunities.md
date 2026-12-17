@@ -4,6 +4,8 @@ title: "Mapa de oportunidades"
 
 ¿Dónde resulta especialmente interesante esta perspectiva? En sistemas donde las posibilidades dependen de capacidades, recursos, permisos y condiciones que cambian, y especialmente cuando una transición en un dominio altera las alternativas de otro. Los contextos siguientes permiten explorar ese fenómeno desde diferentes disciplinas.
 
+<div id="moi-explorer-mount"></div>
+
 ## Acoplamiento transformacional entre dominios
 
 La exploración de adecuación a aplicaciones identificó ocho contextos: orquestación 5G/cloud-edge/seguridad; redes autodefensivas con operaciones agénticas; agentes IA conectados a herramientas de ingeniería; gemelos digitales para mantenimiento predictivo; coordinación vehículo eléctrico-red; servicios sociales municipales integrados; integración sanitaria y social; y justicia digital entre organismos.

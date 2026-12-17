@@ -1,0 +1,81 @@
+---
+import catalog from '../../lib/moi/moi-catalog.json';
+import { query } from '../../lib/moi/moi-query.mjs';
+interface Props { lang: 'es' | 'en' }
+const {lang}=Astro.props;
+const en=lang==='en';
+const families=catalog.families.map(f=>({...f,count:query(catalog).filter(o=>o.opportunity.family===f.id).length}));
+---
+<section data-moi-map data-lang={lang} aria-labelledby="moi-map-heading" class="moi-map">
+ <h2 id="moi-map-heading">{en?'Explore your opportunities':'Explora tus oportunidades'}</h2>
+ <p>{en?'Select a need, an area or both. These are prospective opportunities, not validated industrial applications.':'Selecciona una necesidad, un ámbito o ambos. Son oportunidades prospectivas, no aplicaciones industriales validadas.'}</p>
+ <div class="moi-connections">
+  <fieldset><legend>{en?'My needs':'Mis necesidades'}</legend>
+   <button type="button" data-need="" aria-pressed="true">{en?'All needs':'Todas las necesidades'}</button>
+   {catalog.needs.map(n=><button type="button" data-need={n.id} aria-pressed="false">{n.label[lang]}</button>)}
+  </fieldset>
+  <div class="moi-hub"><span aria-hidden="true">→</span><strong>TGCV</strong><small>{en?'Transformational perspective':'Perspectiva transformacional'}</small><span aria-hidden="true">→</span></div>
+  <div class="moi-families"><h3>{en?'TGCV contributions':'Aportaciones TGCV'}</h3>
+   {families.map(f=><div data-family={f.id} class="moi-family"><span>{f.label[lang]}</span> <strong data-family-count>{f.count}</strong></div>)}
+  </div>
+ </div>
+ <fieldset class="moi-areas"><legend>{en?'My areas':'Mis ámbitos'}</legend>
+  <button type="button" data-area="" aria-pressed="true">{en?'All areas':'Todos los ámbitos'}</button>
+  {catalog.areas.map(a=><button type="button" data-area={a.id} aria-pressed="false">{a.label[lang]}</button>)}
+ </fieldset>
+ <button type="button" data-reset>{en?'Clear selection':'Limpiar selección'}</button>
+ <p role="status" data-summary>{en?'Proposed opportunities:':'Oportunidades propuestas:'} {catalog.opportunities.length}</p>
+ <ul data-results>{query(catalog,{locale:lang}).map(o=><li>{o.title}</li>)}</ul>
+</section>
+<script>
+ import catalog from '../../lib/moi/moi-catalog.json';
+ import {query,readSelection,writeSelection} from '../../lib/moi/moi-query.mjs';
+ const root=document.querySelector<HTMLElement>('[data-moi-map]');
+ const mount=document.getElementById('moi-explorer-mount');
+ if(root&&mount){
+  mount.replaceWith(root);
+  const lang=root.dataset.lang==='en'?'en':'es';
+  const needButtons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-need]'));
+  const areaButtons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-area]'));
+  let selection=readSelection(new URLSearchParams(location.search));
+  function render(){
+   const results=query(catalog,{need:selection.need,area:selection.area,locale:lang});
+   needButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.need===(selection.need??''))));
+   areaButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.area===(selection.area??''))));
+   root!.querySelectorAll<HTMLElement>('[data-family]').forEach(f=>{
+    const count=results.filter(o=>o.opportunity.family===f.dataset.family).length;
+    f.classList.toggle('inactive',count===0);
+    const label=f.querySelector('[data-family-count]');if(label)label.textContent=String(count);
+   });
+   const summary=root!.querySelector('[data-summary]');if(summary)summary.textContent=(lang==='en'?'Proposed opportunities: ':'Oportunidades propuestas: ')+results.length;
+   const list=root!.querySelector('[data-results]');if(list)list.replaceChildren(...results.map(o=>{const li=document.createElement('li');li.textContent=o.title;return li}));
+  }
+  function update(){
+   const url=new URL(location.href);
+   for(const k of ['need','area','op'])url.searchParams.delete(k);
+   new URLSearchParams(writeSelection(selection)).forEach((v,k)=>url.searchParams.set(k,v));
+   history.pushState(null,'',url);
+   render();
+  }
+  needButtons.forEach(b=>b.addEventListener('click',()=>{selection={need:b.dataset.need||undefined,area:selection.area};update()}));
+  areaButtons.forEach(b=>b.addEventListener('click',()=>{selection={need:selection.need,area:b.dataset.area||undefined};update()}));
+  root.querySelector('[data-reset]')?.addEventListener('click',()=>{selection={};update()});
+  window.addEventListener('popstate',()=>{selection=readSelection(new URLSearchParams(location.search));render()});
+  render();
+ }
+</script>
+<style>
+.moi-map{border:1px solid var(--sl-color-gray-5);border-radius:1rem;padding:1rem;margin-block:1.5rem;color:var(--sl-color-text)}
+.moi-connections{display:grid;grid-template-columns:minmax(0,1fr) minmax(5rem,.6fr) minmax(0,1fr);gap:.6rem;align-items:center}
+fieldset{border:0;padding:0;min-width:0;margin:0}legend{font-weight:600;margin-bottom:.5rem}
+button{font:inherit;font-size:.85rem;border:1px solid var(--sl-color-gray-4);border-radius:.5rem;background:var(--sl-color-bg);color:var(--sl-color-text);padding:.5rem;cursor:pointer;min-height:44px}
+fieldset button{display:block;width:100%;margin:.3rem 0;text-align:start}
+button[aria-pressed=true]{background:#9C542F;color:white;border-color:#9C542F}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.moi-hub{display:grid;gap:.3rem;text-align:center;background:#176B78;color:white;border-radius:.8rem;padding:.7rem .3rem;overflow-wrap:anywhere}
+.moi-hub small{font-size:.7rem}.moi-families h3{font-size:1rem;margin:0 0 .5rem}
+.moi-family{display:flex;justify-content:space-between;gap:.3rem;border:1px solid var(--sl-color-gray-5);border-inline-start:3px solid #176B78;border-radius:.4rem;padding:.4rem;margin:.3rem 0;font-size:.85rem}
+.moi-family.inactive{border-inline-start-color:var(--sl-color-gray-4)}
+.moi-areas{display:flex;flex-wrap:wrap;gap:.4rem;margin-block:1rem}.moi-areas button{width:auto;margin:0}
+@media(max-width:50rem){.moi-connections{grid-template-columns:1fr}.moi-hub span{transform:rotate(90deg)}}
+</style>

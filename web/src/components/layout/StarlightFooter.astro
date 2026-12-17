@@ -1,7 +1,9 @@
 ---
 import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+import MoiConnectionMap from '../moi/MoiConnectionMap.astro';
 import Footer from './Footer.astro';
 const lang = Astro.locals.starlightRoute.lang.startsWith('es') ? 'es' : 'en';
 ---
+{ /^\/(en\/)?library\/research\/opportunities\/?$/.test(Astro.url.pathname) && <MoiConnectionMap {lang} /> }
 <DefaultFooter />
 <Footer {lang} />

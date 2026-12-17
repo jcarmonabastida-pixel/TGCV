@@ -4,6 +4,8 @@ title: "Opportunity map"
 
 Where is this perspective particularly interesting? In systems where possibilities depend on changing capabilities, resources, permissions and conditions, especially when a transition in one domain alters alternatives in another. The following contexts explore this phenomenon across disciplines.
 
+<div id="moi-explorer-mount"></div>
+
 ## Cross-domain transformational coupling
 
 Application-fit exploration identified eight contexts: 5G/cloud-edge/security orchestration; self-defending networks with agentic operations; AI agents connected to engineering tools; digital twins for predictive maintenance; electric vehicle-grid coordination; integrated municipal social services; integrated health and social care; and cross-agency digital justice.
