@@ -53,3 +53,22 @@ Portada editorial horizontal en escritorio (texto izquierda, gráfica C derecha)
 - Start reading / Explore the table of contents
 ### Puerta y pendientes
 BE-01 cerrado en diseño, no aceptación de implementación. Boceto interactivo v0.3 de conversación es referencia visual; no captura de candidato. Arte SVG definitivo y comprobaciones responsive, contraste, teclado, enlaces y equivalencia ES/EN pendientes de implementación y QA. No modificación de originales editoriales, main, TRACK, ni autorización de publicación. Siguiente BE-02 índice general y arquitectura de navegación.
+
+## BE-02 · Índice general y arquitectura de navegación v0.1 — aprobado · 2026-12-17
+Dirección: «Me gusta, aprobado». Diez decisiones aprobadas como referencia de implementación:
+- BE-02.1 Índice general independiente de portada.
+- BE-02.2 Capítulos expandibles con apartados numerados reales, inicialmente contraídos, expansión individual y expandir/contraer todos; acceso a capítulo completo y a cada apartado.
+- BE-02.3 Página introductoria por parte, sin duplicar manuscritos.
+- BE-02.4 Árbol documental izquierdo limitado a capítulos: Biblioteca, Fundamentos, Investigación, Valor Transformacional (Portada, Índice general, Parte I, seis capítulos, Síntesis y reflexión, Glosario, Referencias); resaltar capítulo activo.
+- BE-02.5 Índice contextual derecho con apartados y otros encabezados del capítulo; conservar patrón responsive Starlight aprobado.
+- BE-02.6 Rutas comunes y estables ES/EN.
+- BE-02.7 Anclajes estables equivalentes por idioma, conservar apartado al cambiar idioma cuando exista.
+- BE-02.8 Anterior/siguiente con títulos completos al final de capítulo, acceso al índice; secuencia termina provisionalmente en Síntesis y reflexión, sin enlace ficticio a Parte II.
+- BE-02.9 Glosario y referencias accesibles transversalmente.
+- BE-02.10 Ampliación progresiva sin reorganizar Parte I; II/III visibles en índice como en preparación, sin enlaces inexistentes.
+### Contrato de rutas
+ES: /library/book/ (portada), /library/book/contents/ (índice), /library/book/part-01/ (introducción Parte I), /library/book/part-01/ch-01/ a /library/book/part-01/ch-06/, /library/book/part-01/synthesis/, /library/book/glossary/, /library/book/references/. EN: mismas rutas con prefijo /en. Anclaje numerado #section-3-2 (patrón #section-N-M). Identificadores técnicos no visibles como títulos. Preservar enlaces editoriales existentes mediante adaptación verificable, sin modificar originales.
+### Índice y presentación
+Fuente de encabezados: manuscritos aprobados en 5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f, 05_ASSETS/TRANSFORMATIONAL_VALUE/book/{es,en}/part-01-understanding-transformation/. Generar desde fuente, no desde TOC histórico ni PoC. Seis capítulos con 9,9,10,9,9,10 apartados numerados (56 total), síntesis y reflexión, 43 conceptos de glosario por idioma. Objetivos, introducciones, ejercicios adicionales y referencias particulares permanecen dentro del capítulo. Títulos españoles: Pensar en sistemas; La transformación como capacidad del sistema; El espacio de transformaciones accesibles; Condiciones, relaciones y restricciones; De las posibilidades accesibles a las trayectorias; Transformación y valor: las distinciones necesarias. Usar títulos EN de manuscritos equivalentes, no retraducir. Índice con encabezado, breve orientación, bloque Parte I verde TG/fondo mist, numeración de capítulos 01–06, separadores, síntesis, bloques II/III terracota, recursos de consulta. Copy ES del boceto: «Índice general», «Explora la estructura del libro, selecciona un capítulo o accede directamente a sus apartados.», «Los fundamentos para comprender los sistemas, sus posibilidades de transformación y su relación con el valor.», «Expandir todos», «Contraer todos», «Leer capítulo completo», «Recursos de consulta», «Referencias y lecturas adicionales», «Volver al índice general». Equivalencia EN de estos rótulos pendiente de producción y revisión, no se presentó boceto EN en BE-02.
+### Puerta y pendientes
+BE-02 cerrado en diseño. Boceto interactivo ES claro/oscuro es referencia, no candidato implementado. Pendientes: generación de rutas/anclajes, equivalencia EN, teclado/foco/semántica expandible, enlaces y pruebas responsive y temáticas. No autorización de implementación, publicación, modificación editorial, main ni TRACK. Siguiente BE-03 composición y experiencia de lectura.
