@@ -1,0 +1,38 @@
+{
+  "id": "PT24-SYNC-004",
+  "date": "2026-12-17",
+  "candidate": "d18b2696c474f0f64f54cca40daa04d76ec9225f",
+  "evidence": "Direction supplied WSL transcript; not independently rerun",
+  "tests": {
+    "passed": 17,
+    "failed": 0
+  },
+  "admitted": 278,
+  "documents": 100,
+  "assets": 178,
+  "outputs": 198,
+  "relations": 294,
+  "references": {
+    "resolved": 604,
+    "narrative_preserved": 20,
+    "external": 36,
+    "pending": 0
+  },
+  "determinism": "PASS",
+  "validation": "PASS",
+  "errors": [],
+  "staging": "/tmp/tgcv-book-dlrxvv",
+  "overall": "STOP",
+  "pending": [
+    "fidelity",
+    "build",
+    "promotion",
+    "visual QA",
+    "incremental synchronization"
+  ],
+  "npmAudit": {
+    "low": 4,
+    "moderate": 6
+  },
+  "publication_authorized": false
+}
