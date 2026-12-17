@@ -65,7 +65,7 @@ Aporta evidencia causal empírica acotada sobre accesibilidad y trayectorias.
 
 Registros de investigación TGCV; correspondencia exacta en expediente interno. Enlaces públicos pendientes de admisión.
 
-Barboni, Giorgia; Field, Erica; Pande, Rohini. *Rural Banks Can Reduce Poverty: Experimental Evidence from 870 Indian Villages*. Documento de trabajo; registro Yale ISPS de 27 de febrero de 2022 (ISPS 22-10). Resumen público Yale Economic Growth Center: https://egc.yale.edu/research/rural-banks-can-reduce-poverty-experimental-evidence-870-indian-villages . Registro ISPS: https://isps.yale.edu/resource/rural-banks-can-reduce-poverty-experimental-evidence-from-870-indian-villages . Datos Yale ISPS D178; DOI/versión y admisión pública pendientes. URLs como referencias documentales, no enlaces públicos autorizados.
+Barboni, Giorgia; Field, Erica; Pande, Rohini. *Rural Banks Can Reduce Poverty: Experimental Evidence from 870 Indian Villages*. Documento de trabajo; registro Yale ISPS de 27 de febrero de 2022 (ISPS 22-10). Resumen público Yale Economic Growth Center: https://egc.yale.edu/research/rural-banks-can-reduce-poverty-experimental-evidence-870-indian-villages . Registro ISPS: https://isps.yale.edu/resource/rural-banks-can-reduce-poverty-experimental-evidence-from-870-indian-villages . Referencia de catálogo del conjunto de datos: Pande, R., Barboni, G. y Field, E. (2022), *Rural Banks Can Reduce Poverty: Experimental Evidence from 870 Indian Villages – Household Data*, Yale Dataverse, V2, [DOI 10.60600/YU/M5AO1B](https://doi.org/10.60600/YU/M5AO1B). Esta referencia de catálogo no acredita identidad con los archivos históricos utilizados en el análisis TGCV. No se autoriza la redistribución de materiales originales.
 
 ## Lecturas relacionadas
 
