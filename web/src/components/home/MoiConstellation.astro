@@ -1,0 +1,69 @@
+---
+import type { Locale } from '../../lib/site-navigation';
+import catalog from '../../lib/moi/moi-catalog.json';
+import { query, writeSelection } from '../../lib/moi/moi-query.mjs';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const route = (en ? '/en' : '') + '/library/research/opportunities/';
+const perspectives = [
+ ['Comprender cómo evolucionan las posibilidades de transformación.','Understand how transformation possibilities evolve.'],
+ ['Identificar alternativas accesibles de recuperación y reconfiguración.','Identify accessible recovery and reconfiguration alternatives.'],
+ ['Analizar las condiciones que habilitan o restringen alternativas.','Analyse conditions enabling or restricting alternatives.'],
+ ['Comprender y comparar posibilidades de actuación.','Understand and compare possible courses of action.'],
+ ['Explorar nuevas configuraciones y trayectorias de evolución.','Explore new configurations and evolution pathways.'],
+ ['Relacionar las transformaciones con resultados, propósitos y contextos.','Relate transformations to outcomes, purposes and contexts.']
+];
+const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective:perspectives[i][en?1:0],count:query(catalog,{need:n.id,locale:lang}).length,href:route+'?'+writeSelection({need:n.id})+'#_top',x:50+36*Math.sin(i*Math.PI/3),y:50-35*Math.cos(i*Math.PI/3)}));
+---
+<section class="moi-constellation" data-moi-constellation data-route={route} aria-labelledby="moi-home-title">
+ <h3 id="moi-home-title">{en?'What would you like to address?':'¿Qué quieres resolver?'}</h3>
+ <div class="moi-orbit" role="group" aria-label={en?'Select a need':'Selecciona una necesidad'}>
+  <svg viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none">
+   <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-dasharray="1 2" opacity=".3"/>
+   {nodes.map(n=><line x1="50" y1="50" x2={n.x} y2={n.y} stroke="currentColor" opacity=".4" stroke-width=".4"/>)}
+  </svg>
+  <div class="moi-centre"><strong>TGCV</strong><small>{en?'Transformational perspective':'Perspectiva transformacional'}</small></div>
+  {nodes.map(n=><button type="button" class="moi-node" style={`--x:${n.x}%;--y:${n.y}%`} data-need={n.id} data-perspective={n.perspective} data-count={n.count} data-href={n.href} aria-pressed="false">{n.label}</button>)}
+ </div>
+ <div class="moi-response" aria-live="polite" aria-atomic="true">
+  <p data-perspective-text>{en?'Select a need to explore the TGCV perspective.':'Selecciona una necesidad para explorar la perspectiva TGCV.'}</p>
+  <p data-count-text></p>
+ </div>
+ <button type="button" data-clear hidden>{en?'Clear selection':'Limpiar selección'}</button>
+ <p><a data-moi-link href={route+'#_top'}>{en?'Explore the opportunity map':'Explora el mapa de oportunidades'} <span aria-hidden="true">→</span></a></p>
+</section>
+<script>
+ document.querySelectorAll<HTMLElement>('[data-moi-constellation]').forEach(root=>{
+  const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-need]'));
+  const perspective=root.querySelector<HTMLElement>('[data-perspective-text]');
+  const count=root.querySelector<HTMLElement>('[data-count-text]');
+  const link=root.querySelector<HTMLAnchorElement>('[data-moi-link]');
+  const clear=root.querySelector<HTMLButtonElement>('[data-clear]');
+  if(!perspective||!count||!link||!clear)return;
+  const initial=perspective.textContent;
+  const initialHref=link.href;
+  function select(button?:HTMLButtonElement){
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   perspective!.textContent=button?.dataset.perspective??initial;
+   count!.textContent=button?(document.documentElement.lang.startsWith('en')?'Proposed opportunities: ':'Oportunidades propuestas: ')+button.dataset.count:'';
+   link!.href=button?.dataset.href??initialHref;
+   clear!.hidden=!button;
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>select(b)));
+  clear.addEventListener('click',()=>{select();buttons[0]?.focus()});
+ });
+</script>
+<style>
+.moi-constellation{max-width:48rem;margin:2rem auto 0;text-align:center;color:inherit}
+.moi-orbit{position:relative;aspect-ratio:1.45;max-width:44rem;margin:1.5rem auto;color:var(--color-tg,#176B78)}
+.moi-orbit svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.moi-centre,.moi-node{position:absolute;transform:translate(-50%,-50%);border-radius:1rem}
+.moi-centre{left:50%;top:50%;background:#176B78;color:white;padding:1rem;width:25%;display:grid;gap:.3rem}
+.moi-centre strong{font-size:1.5rem}.moi-centre small{font-size:.75rem}
+.moi-node{left:var(--x);top:var(--y);width:25%;min-height:3.5rem;padding:.5rem;border:2px solid #176B78;background:#176B78;color:white;font:inherit;font-weight:600;cursor:pointer}
+.moi-node[aria-pressed=true]{background:#9C542F;border-color:#9C542F;box-shadow:0 0 0 3px currentColor}
+.moi-constellation :is(button,a):focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.moi-response{min-height:4rem}.moi-constellation a{color:var(--color-cv,#9C542F);font-weight:600;text-decoration:none}.moi-constellation a:hover{text-decoration:underline}
+@media(max-width:600px){.moi-orbit{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.moi-orbit svg{display:none}.moi-centre,.moi-node{position:static;transform:none;width:auto}.moi-centre{grid-column:1/-1}.moi-node{min-height:4rem}}
+</style>

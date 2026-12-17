@@ -1,4 +1,5 @@
 ---
+import MoiConstellation from './MoiConstellation.astro';
 import type { Locale } from '../../lib/site-navigation';
 import { homeContent } from '../../lib/home-content';
 interface Props {
@@ -27,7 +28,7 @@ const t = homeContent[lang].areas;
   </div>
 
   <p class="opportunities__note">{t.note}</p>
-  <p class="opportunities__action"><a href={`${lang === "en" ? "/en" : ""}/library/research/opportunities/#_top`}><span>{t.cta}</span> <span aria-hidden="true">→</span></a></p>
+  <MoiConstellation lang={lang} />
 </div>
 
 <style>
