@@ -43,6 +43,9 @@ if (/^\/(en\/)?library\/book(?:\/|$)/.test(location.pathname)) {
   }
   for(const img of main.querySelectorAll('img[src*="/assets/book/"]')){
    img.loading='lazy';
+   const original=img.getAttribute('src');
+   const theme=()=>{img.src=document.documentElement.dataset.theme==='dark'?original.replace(/\.svg$/,'.dark.svg'):original;};
+   new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});theme();
    const button=document.createElement('button');button.type='button';button.className='book-control book-zoom';button.textContent=es?'Ampliar ilustración':'Enlarge illustration';
    img.after(button);
    button.onclick=()=>{
