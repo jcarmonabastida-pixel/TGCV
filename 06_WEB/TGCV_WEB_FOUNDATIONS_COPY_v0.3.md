@@ -1320,3 +1320,9 @@ Los ocho bloques Fuente se han contrastado íntegramente (ignorando únicamente 
 ### PT2.3-COR-MATH-001 — normalización matemática (2026-12-16)
 
 Dirección confirma el centrado visual en Concepto y Core ES (2467c6cdf083594672602dfde36bc4b4dcc83def). Las ecuaciones independientes deben usar delimitadores `$$` en líneas propias, con la expresión entre ellos; las fórmulas en línea conservan `$...$`. Remark-math y rehype-katex generan el bloque nativo KaTeX, sin nuevas sobrescrituras CSS. Este criterio sustituye la tolerancia provisional de alineación izquierda para ecuaciones independientes. Candidato bilingüe e14df024101622c1fbfcbfe78d41487a41b1067a; QA integrada y comprobación EN pendientes. No implica aceptación de PT2.3.
+
+## DEC-WEB-STARLIGHT-003 · 2026-12-17
+
+Portada adicional, sin alterar los ocho documentos: «Cuatro conceptos para comprender los sistemas, sus posibilidades de transformación y la construcción de valor.» / «Four concepts for understanding systems, their transformation possibilities and value construction.» CTA «Descubre los fundamentos» / «Explore the foundations»; cuatro títulos originales enlazados, continuación Investigación.
+
+Decisión de Dirección: [DEC-WEB-STARLIGHT-003](DEC-WEB-STARLIGHT-003.md). Candidato técnico `web/pt2-4-f2-f3-integrated` SHA `1cd4f6991a4ffb4a08beac62b10b116ff4b9e592`. Enmienda limitada a estas materias; preservar el historial y demás requisitos. Implementación candidata, textos nuevos y composición sujetos a revisión; QA y aceptación pendientes. Sin autorización de publicación.
