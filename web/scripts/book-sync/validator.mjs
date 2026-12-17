@@ -1,9 +1,11 @@
 import { sha256 } from './assets.mjs';
 export function validateCandidate(entries, outputs, unresolved = []) {
   const errors = [];
-  const paths = new Set();
+  const paths = new Set(), relations = new Set();
   for (const entry of entries) {
-    if (paths.has(entry.output_path)) errors.push('Duplicate: ' + entry.output_path);
+    const key = JSON.stringify([entry.source_path,entry.output_path]);
+    if (relations.has(key)) errors.push('Duplicate: ' + entry.output_path);
+    relations.add(key);
     paths.add(entry.output_path);
     const bytes = outputs.get(entry.output_path);
     if (!bytes || sha256(bytes) !== entry.output_sha256) errors.push('Integrity: ' + entry.output_path);
