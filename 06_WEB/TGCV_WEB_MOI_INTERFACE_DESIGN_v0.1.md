@@ -262,3 +262,34 @@ flowchart LR
  T --> W["Construir valor"]
 ```
 Recomendación de diseño: A en Home como invitación; B en Starlight como explicación del matching; C como resultados y vista opcional, no tres interfaces independientes. Compartir estado y catálogo. Mantener identidad IBM Plex Sans, verde/terracota, enlaces editoriales con flecha, claro/oscuro, ES/EN, teclado y responsive. No usar experimentos incipientes como referencia. Pendiente reconciliar ámbitos reales de Home, catálogo prospectivo, criterios de madurez y validación visual. No modificar código ni activos científicos. Los bocetos se conservan como especificaciones y Mermaid, no como copia ejecutable de los prototipos de conversación.
+
+
+## Bloque 05 · Consolidación y propuesta de cierre de diseño
+Estado: expediente de diseño elaborado, pendiente de aceptación de Dirección; no autorización de implementación. Denominación funcional propuesta: Explorador de Oportunidades TGCV.
+```mermaid
+flowchart TD
+ N["Necesidades"] --> T["TGCV · Perspectiva transformacional"]
+ A["Ámbitos"] --> T
+ O["Oportunidades"] --> T
+ T --> P["Potencial · Naturaleza de aportación"]
+ T --> M["Madurez · Desarrollo alcanzado"]
+ P --> V["Representaciones complementarias"]
+ M --> V
+ V --> C["Constelación · Descubrir"]
+ V --> R["Conexiones · Comprender"]
+ V --> E["Espacio · Explorar"]
+ C --> S["Profundizar · Experimentar · Conectar"]
+ R --> S
+ E --> S
+```
+Un modelo, tres perspectivas y tres representaciones. Composición visual: tres entradas superiores, TGCV central verde, dos tarjetas potencial verde y madurez terracota, tres miniaturas radiales/conexiones/matriz y continuidad web. Prioridad necesidades × ámbitos, matching explicable y oportunidades prospectivas. Evidencia complementaria, límites explícitos. Excluir experimentos incipientes Cloud, Redes 5G y Fabricación como referencias de diseño/calibración; preservar registro histórico.
+### Integración propuesta
+Home: constelación sintética; MOI Starlight: conexiones y espacio de oportunidades; corpus: profundización; Experimenta: solo correspondencia efectiva; Conecta: colaboración opcional. Sin nueva página principal ni menú. Mantener selección, enlaces compartibles, navegación reversible, ES/EN, claro/oscuro, responsive y accesibilidad.
+### Estado de decisiones
+Preservados por petición expresa: tres perspectivas, matching de seis necesidades, visión prospectiva/controlada, diagramas de potencial/madurez, arquitectura de experiencia, cuatro dimensiones y categorías de potencial. Pendientes de aceptación: seis estados de madurez, matriz bidimensional, selección definitiva A/B/C, ubicación y denominación funcional. Persistir no equivale a aprobar. No asignar madurez o potencial a oportunidades reales sin justificación.
+### Condiciones previas a implementación
+Reconciliar etiquetas reales de ámbitos Home y escenarios Starlight; elaborar catálogo prospectivo bilingüe con identificadores, necesidades/ámbitos, mecanismo, aportación, potencial contextual, madurez o no determinada, justificación, límites y enlaces; revisar criterios de caracterización; producir prototipo ejecutable y revisar visualmente; reconciliar Experience/Copy/IA/Blueprint tras aceptación; preparar mandato separado. Resolver discrepancia histórica de registro MOI por vía documental independiente, sin reabrir ciencia. No convertir ausencia de evidencia en validación. No usar categorías como puntuación ni prometer impacto.
+### Criterios de aceptación propuestos
+Matching pertinente y explicable; no resultados ficticios; filtros reversibles y estado conservado; categorías comprensibles con límites; ausencia de coincidencias no equivale a ausencia de potencial; navegación y enlaces correctos; teclado/foco/lectores, contraste, móvil/tablet/escritorio, ES/EN, claro/oscuro; sin regresiones ni nueva navegación principal. Verificación técnica posterior, no realizada en diseño.
+### Dictamen
+6/6 bloques elaborados documentalmente; cierre de diseño pendiente de Dirección y reservas anteriores. Los bocetos son especificaciones y Mermaid, no prototipos ejecutables custodiados. No cambios de código, activos científicos, main, TRACK ni publicación.
