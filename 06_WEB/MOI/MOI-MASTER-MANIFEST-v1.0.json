@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "7334a5fc5afd0db5a870f5833e618d0de5562aa6",
+    "commit": "8d602e780b22f2bcb64bacee577d063158a2576b",
     "inventory": [
       {
         "path": "web/src/components/home/OpportunityAreas.astro",
@@ -196,7 +196,7 @@
       },
       {
         "path": "web/src/components/home/MoiConstellation.astro",
-        "sha": "633f5db7797231e55a21738c3722b6ffa8a438d4"
+        "sha": "0a38098dfd5ff05781674fe3336026a8b2f323c8"
       }
     ],
     "status": "MOI-HOME-004 compact cards candidate"

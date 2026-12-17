@@ -185,3 +185,6 @@ Por solicitud de Dirección de reducir altura de múltiples tarjetas Home, se mo
 
 ## Enmienda MOI-HOME-010 · Supresión de contadores Home
 Dirección aprueba eliminar contadores de oportunidades en Home: constelación, respuesta, desplegable y tarjetas sin cantidades ni numeración. Se elimina «Oportunidades propuestas» / «Proposed opportunities» y precálculo de 30 combinaciones para conteo, así como atributos redundantes. El número de coincidencias no mide valor, relevancia ni madurez. Starlight conserva contadores funcionales sin interpretación de valor. Filtros, tarjetas, estados vacíos y CTA permanecen. Candidato 7334a5fc5afd0db5a870f5833e618d0de5562aa6. Se reduce espacio reservado a respuesta de 4 a 2rem; pendiente check/build y revisión visual ES/EN.
+
+## Enmienda MOI-HOME-011 · Transparencia central en ambos temas
+Dirección detecta fondo negro central en modo oscuro. Se sustituye fondo del centro por transparencia real en ambos temas y se protege el texto mediante máscara SVG de exclusión central (32×28 unidades sobre viewBox 100×100), conservando inicio radial al 39%. Sustituye la protección por fondo de MOI-HOME-008. Candidato 8d602e780b22f2bcb64bacee577d063158a2576b. Pendiente verificar longitud visible, legibilidad y ausencia de solapamiento ES/EN en navegador. Sin cambios funcionales ni de copy.
