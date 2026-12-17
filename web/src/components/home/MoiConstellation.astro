@@ -21,7 +21,7 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
  <div class="moi-orbit" role="group" aria-label={en?'Select a need':'Selecciona una necesidad'}>
   <svg viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none">
    <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-dasharray="1 2" opacity=".3"/>
-   {nodes.map(n=><line x1="50" y1="50" x2={n.x} y2={n.y} stroke="currentColor" opacity=".4" stroke-width=".4"/>)}
+   {nodes.map(n=><line data-connection={n.id} x1="50" y1="50" x2={n.x} y2={n.y} stroke="currentColor" opacity=".4" stroke-width=".4"/>)}
   </svg>
   <div class="moi-centre"><strong>TGCV</strong><small>{en?'Transformational perspective':'Perspectiva transformacional'}</small></div>
   {nodes.map(n=><button type="button" class="moi-node" style={`--x:${n.x}%;--y:${n.y}%`} data-need={n.id} data-perspective={n.perspective} data-count={n.count} data-href={n.href} aria-pressed="false">{n.label}</button>)}
@@ -45,12 +45,20 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
   const initialHref=link.href;
   function select(button?:HTMLButtonElement){
    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   root.querySelectorAll<SVGLineElement>('[data-connection]').forEach(line=>line.classList.toggle('is-selected',line.dataset.connection===button?.dataset.need));
    perspective!.textContent=button?.dataset.perspective??initial;
    count!.textContent=button?(document.documentElement.lang.startsWith('en')?'Proposed opportunities: ':'Oportunidades propuestas: ')+button.dataset.count:'';
    link!.href=button?.dataset.href??initialHref;
    clear!.hidden=!button;
   }
-  buttons.forEach(b=>b.addEventListener('click',()=>select(b)));
+  buttons.forEach(b=>{
+   const highlight=(active:boolean)=>root.querySelectorAll<SVGLineElement>('[data-connection]').forEach(line=>{if(line.dataset.connection===b.dataset.need)line.classList.toggle('is-preview',active)});
+   b.addEventListener('pointerenter',()=>highlight(true));
+   b.addEventListener('pointerleave',()=>highlight(false));
+   b.addEventListener('focus',()=>highlight(true));
+   b.addEventListener('blur',()=>highlight(false));
+   b.addEventListener('click',()=>select(b));
+  });
   clear.addEventListener('click',()=>{select();buttons[0]?.focus()});
  });
 </script>
@@ -66,4 +74,12 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
 .moi-constellation :is(button,a):focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .moi-response{min-height:4rem}.moi-constellation a{color:var(--color-cv,#9C542F);font-weight:600;text-decoration:none}.moi-constellation a:hover{text-decoration:underline}
 @media(max-width:600px){.moi-orbit{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.moi-orbit svg{display:none}.moi-centre,.moi-node{position:static;transform:none;width:auto}.moi-centre{grid-column:1/-1}.moi-node{min-height:4rem}}
+
+.moi-node{transition:background-color .2s ease,border-color .2s ease,scale .2s ease,box-shadow .2s ease;transform-origin:center}
+.moi-orbit line{transition:stroke .2s ease,stroke-width .2s ease,opacity .2s ease}
+.moi-orbit line:is(.is-preview,.is-selected){stroke:#9C542F;stroke-width:.85;opacity:1}
+.moi-node:focus-visible{background:#9C542F;border-color:#9C542F;scale:1.04;box-shadow:0 4px 12px #0002;z-index:2}
+@media(hover:hover) and (pointer:fine){.moi-node:hover{background:#9C542F;border-color:#9C542F;scale:1.04;box-shadow:0 4px 12px #0002;z-index:2}}
+.moi-node[aria-pressed=true]{box-shadow:0 0 0 3px currentColor,0 0 0 5px #9C542F}
+@media(prefers-reduced-motion:reduce){.moi-node,.moi-orbit line{transition:none}.moi-node:is(:hover,:focus-visible){scale:1}}
 </style>
