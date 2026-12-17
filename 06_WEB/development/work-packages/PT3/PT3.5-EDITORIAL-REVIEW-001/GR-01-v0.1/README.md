@@ -1,0 +1,2 @@
+# GR-01 v0.1
+52 variantes: 28 nuevas o rediseñadas y 24 conservadas por blob desde 04f14de554ba375c7782974e406df8c1c020a5a6. Bocetos vectoriales iniciales: los nuevos emplean cajas textuales; requieren refinamiento visual (especialmente comparación de utilidad y dominios paralelos), comprobación científica, tipografía efectiva, contraste y render. No aceptación ni Astro. Los originales conservan nombres de origen; contrato de rutas pendiente.
