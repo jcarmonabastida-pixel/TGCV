@@ -3,16 +3,17 @@ if (/^\/(en\/)?library\/book(?:\/|$)/.test(location.pathname)) {
  const es=!location.pathname.startsWith('/en/');
  const main=document.querySelector('.sl-markdown-content');
  if(main){
+  const resourceIcons={"objectives":"<svg class=\"book-resource-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>","definition":"<svg class=\"book-resource-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v15M3 4h5l4 2 4-2h5v15h-5l-4 2-4-2H3z\"/></svg>","idea":"<svg class=\"book-resource-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18h6m-5 3h4M8 15a7 7 0 1 1 8 0l-1 3H9z\"/></svg>","reflection":"<svg class=\"book-resource-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16v12H9l-5 5z\"/><path d=\"M9 8a3 3 0 0 1 6 0c0 2-3 2-3 4m0 2h.01\"/></svg>","example":"<svg class=\"book-resource-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M8 9h8m-8 4h8m-8 4h4\"/></svg>","exercise":"<svg class=\"book-resource-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19l4-1L20 7l-4-4L5 14zM13 6l4 4M4 21h16\"/></svg>","search":"<svg class=\"book-resource-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"m15 15 6 6\"/></svg>"};
   const headings=[...main.querySelectorAll('h2,h3,h4,h5,h6')];
   for(const h of headings){
    const label=h.textContent.trim();
    const kind=/^(Objetivos de aprendizaje|Learning objectives)$/i.test(label)?'objectives':/^(Idea clave|Key idea)$/i.test(label)?'idea':/^(Preguntas? (?:de|para la) reflexión|Reflection(?: questions)?)$/i.test(label)?'reflection':/^(Una definición operativa|A working definition)$/i.test(label)?'definition':/^(Ejemplo|Example):/i.test(label)?'example':/^(Ejercicio (?:de aplicación|integrador)|Application exercise|Integrative exercise)/i.test(label)?'exercise':null;
-   if(kind) h.classList.add('book-didactic','book-'+kind);
+   if(kind){h.classList.add('book-didactic','book-'+kind);h.insertAdjacentHTML('afterbegin',resourceIcons[kind]);}
   }
   for(const h of headings){
    if(!/^(Solución razonada del ejercicio|Resolución razonada del ejercicio|Guía razonada de resolución|Worked solution)$/i.test(h.textContent.trim()))continue;
    const details=document.createElement('details'),summary=document.createElement('summary');
-   details.className='book-solution';summary.textContent=h.textContent.trim();
+   details.className='book-solution';summary.textContent=h.textContent.trim();summary.insertAdjacentHTML('afterbegin',resourceIcons.exercise);
    h.before(details);details.append(summary,h);
    h.classList.add('book-solution-heading');
    while(details.nextElementSibling){const n=details.nextElementSibling;if(/^H[1-6]$/.test(n.tagName)&&Number(n.tagName[1])<=Number(h.tagName[1]))break;details.append(n);}
