@@ -20,10 +20,10 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
  <h3 id="moi-home-title">{en?'What would you like to address?':'¿Qué quieres resolver?'}</h3>
  <div class="moi-orbit" role="group" aria-label={en?'Select a need':'Selecciona una necesidad'}>
   <svg viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none">
-   <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-dasharray="1 2" opacity=".3"/>
-   {nodes.map(n=><line data-connection={n.id} x1="50" y1="50" x2={n.x} y2={n.y} stroke="currentColor" opacity=".4" stroke-width=".4"/>)}
+   <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-dasharray="1 2" opacity=".16"/>
+   {nodes.map(n=><line data-connection={n.id} x1="50" y1="50" x2={n.x} y2={n.y} stroke="currentColor" opacity=".28" stroke-width=".3"/>)}
   </svg>
-  <div class="moi-centre"><strong>TGCV</strong><small>{en?'Transformational perspective':'Perspectiva transformacional'}</small></div>
+  <div class="moi-centre"><strong><span class="moi-tg">TG</span><span class="moi-cv">CV</span></strong><small>{en?'Transformational perspective':'Perspectiva transformacional'}</small></div>
   {nodes.map(n=><button type="button" class="moi-node" style={`--x:${n.x}%;--y:${n.y}%`} data-need={n.id} data-perspective={n.perspective} data-count={n.count} data-href={n.href} aria-pressed="false">{n.label}</button>)}
  </div>
  <div class="moi-response" aria-live="polite" aria-atomic="true">
@@ -114,4 +114,18 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
 .moi-preview li{margin:.35rem 0;line-height:1.5}
 .moi-preview[hidden],.moi-preview ul[hidden]{display:none!important}
 .moi-area-picker{display:grid;gap:.4rem;max-width:38rem;margin:.75rem auto;text-align:start;font-weight:600}.moi-area-picker select{font:inherit;font-weight:400;color:inherit;background:var(--color-bg,Canvas);border:1px solid currentColor;border-radius:.5rem;padding:.6rem;min-height:44px;width:100%}.moi-area-picker select:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* MOI-HOME-006: lighter constellation, semantic value accent */
+.moi-centre{background:transparent;color:inherit;padding:.65rem .25rem;isolation:isolate}
+.moi-centre strong{font-size:clamp(1.65rem,3vw,2.2rem);letter-spacing:-.045em;line-height:1}
+.moi-centre .moi-tg{color:var(--color-tg,#176B78)}
+.moi-centre .moi-cv{color:var(--color-cv,#9C542F)}
+.moi-centre small{font-weight:500;line-height:1.35}
+.moi-node{background:color-mix(in srgb,#176B78 7%,var(--color-bg,Canvas));color:inherit;border:1.5px solid #176B78;border-radius:.75rem}
+.moi-node[aria-pressed=true],.moi-node:focus-visible{background:#9C542F;color:white;border-color:#9C542F}
+@media(hover:hover) and (pointer:fine){.moi-node:hover{background:#9C542F;color:white}}
+.moi-preview summary{font-weight:700;color:var(--color-cv,#9C542F)}
+@media(prefers-color-scheme:dark){.moi-centre .moi-tg{color:#70bdc7}.moi-centre .moi-cv,.moi-preview summary{color:#e1a17f}}
+:global([data-theme="dark"]) .moi-centre .moi-tg{color:#70bdc7}
+:global([data-theme="dark"]) .moi-centre .moi-cv,:global([data-theme="dark"]) .moi-preview summary{color:#e1a17f}
 </style>
