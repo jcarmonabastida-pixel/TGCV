@@ -26,7 +26,7 @@ export function renderContents(lang, docs, catalog, originals) {
   const lines=chapters.map(d=>{
     const title=editorialTitle({...d,tree:parseEditorial(originals.get(d.path)).tree});
     const route=catalog.get(d.path).route;
-    return '<details class="book-chapter-index"><summary>'+esc(title)+'</summary><p><a href="'+esc(route)+'">'+(es?'Leer capítulo completo':'Read full chapter')+' →</a></p><ul>'+d.sections.map(s=>'<li><a href="'+esc(route+'#'+s.anchor)+'">'+esc(s.title)+'</a></li>').join('')+'</ul></details>';
+    return '<details class="book-chapter-index"><summary>'+esc(Number(d.metadata.content_id.slice(-2))+'. '+title)+'</summary><p><a href="'+esc(route)+'">'+(es?'Leer capítulo completo':'Read full chapter')+' →</a></p><ul>'+d.sections.map(s=>'<li><a href="'+esc(route+'#'+s.anchor)+'">'+esc(s.title)+'</a></li>').join('')+'</ul></details>';
   });
   return front(es?'Índice general':'Contents')+'## '+(es?'Parte I · Comprendiendo las transformaciones':'Part I · Understanding Transformation')+'\n\n'+
     '['+(es?'Introducción a la Parte I':'Introduction to Part I')+']('+base+'part-01/)\n\n'+
