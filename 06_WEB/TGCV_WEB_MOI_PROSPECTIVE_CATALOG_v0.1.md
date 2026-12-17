@@ -106,3 +106,30 @@ Propuesta editorial contextual, no evaluación científica ni comercial. Fuentes
 | OP-16 | Complementario | N6/A1 | Conectar aprendizaje y capacidades | Ciclo VALUE y objetivo CCV | Organización y procesos | Renovación de capacidades potencial | Metodológico parcial | VALUE LEARN y ciclo definidos; CCV no medida validada |
 
 No convertir potencial en impacto ni madurez documental en preparación industrial. En interfaz mostrar justificación y contexto, y madurez por determinar cuando no se haya revisado la aportación específica. CAT-05 revisar solapamientos, equivalencia bilingüe, trazabilidad y criterios; no publicar todavía. No cambios científicos, código, main ni TRACK.
+
+## CAT-05 · Reconciliación editorial y revisión
+Conservar 16 oportunidades; distinguir OP01/05 descubrimiento/intervención, OP02/10 identificación/diseño colaborativo, OP03/04 restricciones/requisitos, OP05/06 intervención general/diseño evolutivo, OP07/08 opciones/secuencias, OP07/14 estrategia/asignación, OP11/12 adaptación/recuperación, OP15/16 comprensión/aprendizaje. Relaciones editoriales no implican dependencia causal.
+### Denominaciones inglesas propuestas
+| ID | EN |
+|---|---|
+| OP-01 | Discover latent capabilities |
+| OP-02 | Identify opportunities across systems |
+| OP-03 | Identify critical transformation constraints |
+| OP-04 | Understand resource and capability dependencies |
+| OP-05 | Design interventions that open new possibilities |
+| OP-06 | Design products and services that can evolve |
+| OP-07 | Preserve strategic transformation options |
+| OP-08 | Explore alternative evolutionary pathways |
+| OP-09 | Coordinate transformations across areas and systems |
+| OP-10 | Design ecosystems of complementary capabilities |
+| OP-11 | Reconfigure operations as context changes |
+| OP-12 | Preserve and recover possibilities for action |
+| OP-13 | Compare alternatives by their contextual contribution to value |
+| OP-14 | Direct investment towards enabling capabilities |
+| OP-15 | Build a shared understanding of opportunities |
+| OP-16 | Renew value construction capability |
+
+### Control estructural
+16 IDs coincidentes en CAT-02/03/04; 80 relaciones explícitas (incluidas excepciones OP-07), 59 directas y 21 complementarias; 27/30 combinaciones cubiertas. Sin duplicados de OP/need/area; 16 contextos CAT-04 presentes en matching. Combinaciones sin relación: N2/A2, N2/A5, N5/A5. No rellenar huecos artificialmente.
+### Contrato de datos propuesto
+IDs estables; fichas ES/EN; relaciones explícitas need+area+op+tipo+justificación; potencial contextual con cuatro dimensiones; madurez documental y brecha; enlaces a fuentes, oportunidades relacionadas, estado editorial. No inferencia transitiva. Pendiente traducción completa de fichas, justificaciones y caracterizaciones, auditoría de activos científicos/metodológicos/demostradores, revisión granular y aceptación de categorías. No afirmar catálogo bilingüe completo. No implementación ni publicación. 5/5 bloques abordados, CAT-05 pendiente de completar reservas. Próximo: completar reservas y prototipo ejecutable, reconciliar documentación web tras aceptación.
