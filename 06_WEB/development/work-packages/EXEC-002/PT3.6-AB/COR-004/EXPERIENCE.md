@@ -1,0 +1,2 @@
+# PT3.6-COR-004
+Dirección solicita Fichas de evidencias (Evidence sheets) dentro de Evidencias y preguntas abiertas. Candidato 363ff0955c817628d66ab756dc0a85412ea18673. Grupos anidados, enlaces de entrada Visión general / Overview, cinco fichas nucleares y siete síntesis. Rutas conservadas. Copy adjunto sustituye títulos y enlaces correspondientes para integración. QA y revisión visual pendientes.
