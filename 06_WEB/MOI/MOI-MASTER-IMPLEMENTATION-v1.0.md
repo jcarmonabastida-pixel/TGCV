@@ -132,3 +132,6 @@ Dirección confirma cinco comprobaciones restantes del candidato fac772e24ed70bd
 
 ## 21. PROTO-03-COR-001 · Affordance interactiva
 Dirección solicita efecto al posicionarse sobre cada elemento. Candidato 466819990cfa663531905634584551d261dda20b: transición 200 ms, escala 1.04, sombra y terracota en hover/focus-visible; conexión resaltada temporalmente y persistente para selección; anillo de selección distinto; reduced-motion sin transición ni escala. Sin cambio de composición, datos, rutas ni motor. Pendiente check/build y revisión humana; comprobar hover, salida, selección persistente, teclado y móvil. PROTO-04 conserva revisión previa, regresión integrada pendiente. Siguiente PROTO-05 tras revisión.
+
+## 22. PROTO-04-COR-001 · Contadores de familias
+Dirección solicita representar ceros mediante guion. Candidato 8f52ffb6f21962d7b066a3f38065fab4f199026e: contador de familia muestra en dash (–) cuando count=0, número en otros casos, tanto SSR como actualización dinámica; aria-label conserva valor numérico. Total general permanece numérico. Sin cambio de datos, consulta o filtros. Pendiente check/build y revisión visual. Incluye correctivo PROTO-03 previo.

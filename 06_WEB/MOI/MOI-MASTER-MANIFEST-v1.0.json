@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "Validate PROTO-03 hover corrective before PROTO-05",
+  "next": "Validate hover and zero-count presentation before PROTO-05",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "466819990cfa663531905634584551d261dda20b",
+    "commit": "8f52ffb6f21962d7b066a3f38065fab4f199026e",
     "inventory": [
       {
         "path": "web/src/components/home/MoiConstellation.astro",
@@ -132,7 +132,7 @@
       },
       {
         "path": "web/src/components/moi/MoiConnectionMap.astro",
-        "sha": "d76f02272477c519f043e4775cc396d5f0b99532"
+        "sha": "a152f5e9d4eeb02a837a0c52741be91f21d43cdf"
       },
       {
         "path": "web/src/content/docs/en/library/research/opportunities.md",
@@ -183,7 +183,7 @@
         "sha": "8c97bdc3cfd85ad9981db8e126f25af79e04320d"
       }
     ],
-    "status": "PROTO-03 hover corrective candidate; PROTO-04 prior human review retained"
+    "status": "PROTO-03/04 visual correctives candidate"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
