@@ -176,3 +176,9 @@ Tablas: text-align:left, hyphens:none, saltos entre palabras y desplazamiento ho
 
 
 Aclaración de Dirección (2026-12-16): índice lateral en oscuro validado; el recorte era de la captura, no de la interfaz. Se retira el correctivo de índice y se conserva exclusivamente el de tablas. Candidato 87f72ce820c13250579e1ffb3c4acbaa9920f1ed. La regla general de legibilidad permanece; no existe incidencia de navegación abierta por esta captura.
+
+## DEC-WEB-STARLIGHT-003 · 2026-12-17
+
+Patrón de portada común inspirado en Valor Transformacional: composición 58/42, recursos gráficos originales, secciones separadas, tarjetas homogéneas, IBM Plex Sans, tokens temáticos y una columna móvil. Fundamentos cuatro accesos; Investigación seis accesos existentes. Portada/Overview en árbol común. Validar visualmente gráficos, tema activo, navegación, Pagefind en build + preview, accesibilidad y regresiones. No implica reapertura administrativa de paquetes cerrados.
+
+Decisión de Dirección: [DEC-WEB-STARLIGHT-003](DEC-WEB-STARLIGHT-003.md). Candidato técnico `web/pt2-4-f2-f3-integrated` SHA `1cd4f6991a4ffb4a08beac62b10b116ff4b9e592`. Enmienda limitada a estas materias; preservar el historial y demás requisitos. Implementación candidata, textos nuevos y composición sujetos a revisión; QA y aceptación pendientes. Sin autorización de publicación.
