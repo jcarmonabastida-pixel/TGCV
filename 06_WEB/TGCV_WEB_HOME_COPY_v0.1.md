@@ -326,3 +326,6 @@ En la sección «De la exploración a la práctica» / «From exploration to pra
 ## DEC-WEB-STARLIGHT-003 · Armonización de CTA Home (2026-12-17)
 
 Decisión aprobada: «Aprende sus fundamentos» / «Learn their foundations» sustituye el CTA anterior de Cuatro conceptos que se complementan, conservando destino Aprende y acento TG. «Explora el mapa de oportunidades» / «Explore the opportunity map» sustituye el CTA anterior de De la exploración a la práctica, conservando destino Starlight y acento CV. Ambos sin subrayado en reposo, flecha derecha, subrayado del texto en hover/foco y foco visible. Esta decisión prevalece sobre formulaciones anteriores. Candidato `8e92c7bd297fbffb5a611a6b5d91d0eb5c05333a`; QA renderizada pendiente.
+
+## Enmienda MOI-HOME-005 · Diferenciación editorial
+El desplegable Home se denomina «Oportunidades relacionadas» / «Related opportunities», sustituyendo «Explora tus oportunidades» / «Explore your opportunities». CTA «Explora el mapa de oportunidades» / «Explore the opportunity map» permanece intacto. Evita redundancia y distingue contenido de navegación. Candidato 4a16b0ed3185a8412a7ba28d5eb41e8e76d1154b. Sin cambios funcionales; revisión visual pendiente.

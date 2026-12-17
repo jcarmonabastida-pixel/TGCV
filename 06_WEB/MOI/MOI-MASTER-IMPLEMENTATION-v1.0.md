@@ -167,3 +167,6 @@ Dirección aprueba alternativa B: Home presenta fichas enriquecidas compartidas 
 
 ## Enmienda MOI-HOME-004 · Tarjetas compactas
 Dirección simplifica MOI-HOME-003: en Home, exclusivamente título, aportación, problema y perspectiva TGCV, sin desplegables individuales ni caracterización, activos o brechas. Starlight conserva ficha completa. Renderizador compartido con modalidad compact/full; mismo catálogo, matching, idiomas y estilos. Se mantiene desplegable general condicionado a necesidad y ámbito y CTA con filtros. Candidato bae2b11df3eab8147705d2db27e9ed398493fa5c. Pendientes compilación, navegador y separación de datos internos del bundle público. 
+
+## Enmienda MOI-HOME-005 · Diferenciación editorial
+El desplegable Home se denomina «Oportunidades relacionadas» / «Related opportunities», sustituyendo «Explora tus oportunidades» / «Explore your opportunities». CTA «Explora el mapa de oportunidades» / «Explore the opportunity map» permanece intacto. Evita redundancia y distingue contenido de navegación. Candidato 4a16b0ed3185a8412a7ba28d5eb41e8e76d1154b. Sin cambios funcionales; revisión visual pendiente.
