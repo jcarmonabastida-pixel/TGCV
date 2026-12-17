@@ -1,6 +1,5 @@
 ---
 title: "Medición y trazabilidad: del cuestionario al indicador"
-pagefind: false
 ---
 
 

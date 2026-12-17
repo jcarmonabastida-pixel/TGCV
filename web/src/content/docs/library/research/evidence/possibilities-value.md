@@ -1,6 +1,5 @@
 ---
 title: "Posibilidades y construcción de valor"
-pagefind: false
 ---
 
 

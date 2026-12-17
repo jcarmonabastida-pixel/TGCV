@@ -1,6 +1,5 @@
 ---
 title: "Selección de decisiones ante correspondencias futuras"
-pagefind: false
 ---
 
 **Candidato aislado de revisión — no autorizado para publicación.**

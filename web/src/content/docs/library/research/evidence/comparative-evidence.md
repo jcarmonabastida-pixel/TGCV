@@ -1,6 +1,5 @@
 ---
 title: "Contrastes transversales: transferencia, equivalencia y utilidad"
-pagefind: false
 ---
 
 

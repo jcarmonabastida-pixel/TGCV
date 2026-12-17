@@ -1,6 +1,5 @@
 ---
 title: "Inteligencia Transformacional: de la operacionalización a la discriminación experimental"
-pagefind: false
 ---
 
 

@@ -1,6 +1,5 @@
 ---
 title: "Identificación empírica: de los cambios observados a las posibilidades accesibles"
-pagefind: false
 ---
 
 

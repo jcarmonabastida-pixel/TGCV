@@ -1,6 +1,5 @@
 ---
 title: "Accesibilidad en sistemas software"
-pagefind: false
 ---
 
 

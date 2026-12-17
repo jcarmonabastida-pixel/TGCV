@@ -1,6 +1,5 @@
 ---
 title: "Accesibilidad financiera y trayectorias de los hogares"
-pagefind: false
 ---
 
 
