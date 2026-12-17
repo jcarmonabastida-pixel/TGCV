@@ -1,0 +1,1396 @@
+{
+  "editorial_commit": "5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f",
+  "authorization": "PT2.4-SOURCE-001; PT2.4-IMPL-001",
+  "entries": [
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.en.svg",
+      "blob": "6c09fb37864a7bc35f8136f28c29785106a138f2",
+      "bytes": 5324
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-001/source/accessible-transformation-space-sequence.es.svg",
+      "blob": "4c1129a72e32fddc0e3ac1f208414f8b11caad46",
+      "bytes": 5376
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-003/source/admissible-sequences-reachability.en.svg",
+      "blob": "0da35fd4bd7e0f82fad1e4ad43d67dae9f195340",
+      "bytes": 2232
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-003/source/admissible-sequences-reachability.es.svg",
+      "blob": "880f773c2301db5a78636845d26b310cca171b0c",
+      "bytes": 2244
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-004/source/alternatives-same-reachable-states.en.svg",
+      "blob": "58e6cf28e602c4dea2bb560986098bd974f78abe",
+      "bytes": 1638
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-004/source/alternatives-same-reachable-states.es.svg",
+      "blob": "54f64591d5c86857f7e3774b2634fa7efba2c22a",
+      "bytes": 1645
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-005/source/branching-convergence.en.svg",
+      "blob": "8fcfa51cde209eb66b45ff2ce09d8601a16c59a2",
+      "bytes": 1593
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-005/source/branching-convergence.es.svg",
+      "blob": "80456cbf228bac7c79358c0a5970a94c05591a14",
+      "bytes": 1606
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-006/source/path-dependence.en.svg",
+      "blob": "de3a378dde7dde26eed171fabf97a59e9dd44efc",
+      "bytes": 1964
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-006/source/path-dependence.es.svg",
+      "blob": "b4e1d92508e9eeac34925edd736f8c32405719f9",
+      "bytes": 1995
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-007/source/sequences-time-windows.en.svg",
+      "blob": "5efb55437c28367f80e51b796f2af8445cd96b6d",
+      "bytes": 2788
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-007/source/sequences-time-windows.es.svg",
+      "blob": "49b973c8be142c0a5cc0fc8b31f2b0eceb591be9",
+      "bytes": 2830
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-008/source/disruption-substitution-reachability.en.svg",
+      "blob": "e295608dc331d951859c56bd8ed0a060150fae19",
+      "bytes": 4733
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-008/source/disruption-substitution-reachability.es.svg",
+      "blob": "74cdecfdd50bc5b93eca143ea6efe2c25be7c1ab",
+      "bytes": 4766
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-009/source/accessible-space-reconfiguration.en.svg",
+      "blob": "6ec9540e6fbf2fd1a39de81d091f576f612a7800",
+      "bytes": 2873
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-009/source/accessible-space-reconfiguration.es.svg",
+      "blob": "75d8a77bad1876b66c138dcc29252ab7ef6e23ec",
+      "bytes": 2895
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-010/source/trajectory-perspectives.en.svg",
+      "blob": "a992631e8908dc8ac6776ec0293ec2ef10f1b755",
+      "bytes": 5812
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-010/source/trajectory-perspectives.es.svg",
+      "blob": "78ca0d717f999f058251a094b522e8fe00abdef8",
+      "bytes": 5847
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-011/source/observational-inference-limits.en.svg",
+      "blob": "554eca4daffcbe09be00f0144878fce2db2de0d3",
+      "bytes": 3455
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-011/source/observational-inference-limits.es.svg",
+      "blob": "9efaed7f2047485131ba700590b47a6eeb658729",
+      "bytes": 3479
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-012/source/inspection-alternative-sequences.en.svg",
+      "blob": "fda912898482568c1470f6f05f15db3019905b25",
+      "bytes": 2352
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-012/source/inspection-alternative-sequences.es.svg",
+      "blob": "3c5382bb33b2d018e3905d74dee8ccb13e9a0d5c",
+      "bytes": 2403
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-013/source/objects-dimensions-evaluation.en.svg",
+      "blob": "a35dd0f1f6aa0e7bd8148cc9155fce7c7f5f8c06",
+      "bytes": 3197
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-013/source/objects-dimensions-evaluation.es.svg",
+      "blob": "f388045af6bfb418422bce6faf6ac985a73d947c",
+      "bytes": 3263
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-014/source/value-different-perspectives.en.svg",
+      "blob": "60d0d7e83b225ae6a0086c5536b9d860586bd367",
+      "bytes": 2934
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-014/source/value-different-perspectives.es.svg",
+      "blob": "b7005dcb6e4ffc539c9102b8739c4d4c3586fa50",
+      "bytes": 3012
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-015/source/same-possibilities-contexts.en.svg",
+      "blob": "dd08db66a8af8772f1224b1705f4027ed8f6e0c5",
+      "bytes": 2518
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-015/source/same-possibilities-contexts.es.svg",
+      "blob": "2b8f4576901f414aabb35872b7847789c53b3c93",
+      "bytes": 2551
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-016/source/stakeholder-roles.en.svg",
+      "blob": "21ace1ae8cf8ff31e90d1b84998604cd7bf1d129",
+      "bytes": 1240
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-016/source/stakeholder-roles.es.svg",
+      "blob": "9648adee546c89b1d430b50a5ec7e43e750d1b4e",
+      "bytes": 1270
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-017/source/comparison-reference.en.svg",
+      "blob": "146c400ad4d285e1bcc932ff6b5f87c34e4b1b93",
+      "bytes": 1504
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-017/source/comparison-reference.es.svg",
+      "blob": "5fd7cc545f17934b095a980fc80294c22338977b",
+      "bytes": 1516
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-018/source/time-horizons.en.svg",
+      "blob": "99e5c8dc4d90d318b399cfdb9d8932d7d458badc",
+      "bytes": 1989
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-018/source/time-horizons.es.svg",
+      "blob": "5bd198689957777276bcb7baa207898f428737ce",
+      "bytes": 2031
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-019/source/three-value-perspectives.en.svg",
+      "blob": "64ea85075e3f4f67b9e07570227d320853e7f969",
+      "bytes": 2099
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-019/source/three-value-perspectives.es.svg",
+      "blob": "23ce18559707498c729d7d6bf44e64bdc2e1bef1",
+      "bytes": 2111
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-020/source/economic-value-perspectives.en.svg",
+      "blob": "ea3e6f2188fc3ac3b967a38a1964ff4954577d48",
+      "bytes": 1647
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-020/source/economic-value-perspectives.es.svg",
+      "blob": "dbd788c06fa81e9f13bf29bddd6faa4a3961af14",
+      "bytes": 1695
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-021/source/availability-value.en.svg",
+      "blob": "413c4b2b607440b89d3b059b6753caf34fdada32",
+      "bytes": 2186
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-021/source/availability-value.es.svg",
+      "blob": "daa55703545563d4adf2ba615f908d4aaff545e9",
+      "bytes": 2213
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-022/source/revising-value-estimates.en.svg",
+      "blob": "f6ec20603c249b611bb5104c3f4303b026ad2ed0",
+      "bytes": 2745
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-022/source/revising-value-estimates.es.svg",
+      "blob": "9c534a2e8f2d96b91abb90f3cf7e2a57059d4748",
+      "bytes": 2778
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-023/source/inspection-information-consequences.en.svg",
+      "blob": "a3340a186b39bf538d403c12ee157547cd08bf1f",
+      "bytes": 3008
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-023/source/inspection-information-consequences.es.svg",
+      "blob": "0430f0a2f21f79d9f42fbd114d77d5aa1a31c91e",
+      "bytes": 3067
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-024/source/structural-dynamic-evaluative-perspectives.en.svg",
+      "blob": "64de59eb246f62f8a08a325048bd029c3e1e1dac",
+      "bytes": 4154
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-024/source/structural-dynamic-evaluative-perspectives.es.svg",
+      "blob": "188e9dc80c45bfd9abc6460639257c3580b44e9e",
+      "bytes": 4183
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-025/source/alternative-explanations.en.svg",
+      "blob": "d12c861c9aea6fb93ce093b907b9179474c8e4a8",
+      "bytes": 1819
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-025/source/alternative-explanations.es.svg",
+      "blob": "c83114be3a13c699cbd5842cef1659359b8b179e",
+      "bytes": 1858
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-026/source/observed-change-counterfactual.en.svg",
+      "blob": "8592e3910fbb0f12aae7f287409cb049e274041d",
+      "bytes": 1943
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-026/source/observed-change-counterfactual.es.svg",
+      "blob": "a0a9497ecc5a2244e64dfcd789505d8c522bc6b9",
+      "bytes": 1932
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-027/source/structural-change.en.svg",
+      "blob": "0b6a7f6ec17974e1ad33702bb46aca0b437079e9",
+      "bytes": 4373
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-027/source/structural-change.es.svg",
+      "blob": "bf403048fdd06167aaed2fad99467222c60fc2d5",
+      "bytes": 4396
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-028/source/unchanged-evaluated-value.en.svg",
+      "blob": "c2450429f91f561f32718ef60b4cec9699b31a4f",
+      "bytes": 3255
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-028/source/unchanged-evaluated-value.es.svg",
+      "blob": "318a0aa02fc5b643eca47320e5b152878f613a28",
+      "bytes": 3274
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-029/source/incremental-benefits-costs.en.svg",
+      "blob": "ed2c896a9e09bb8a73fb6678c9e0a01cec698318",
+      "bytes": 1415
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-029/source/incremental-benefits-costs.es.svg",
+      "blob": "2dc56c267fc5887012797acb2d23f4f63618149c",
+      "bytes": 1418
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-030/source/structural-change-value-matrix.en.svg",
+      "blob": "77f0ea500109a8a992c20fc9f2adaaaf6e66846c",
+      "bytes": 3137
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-030/source/structural-change-value-matrix.es.svg",
+      "blob": "777004f29c43f59233c8e2f24c4caff9f2f67231",
+      "bytes": 3174
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-031/source/trade-offs.en.svg",
+      "blob": "8cd49016d8b5fa47f43581da02d2b1dae3663cb3",
+      "bytes": 3407
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-031/source/trade-offs.es.svg",
+      "blob": "9a576e9e1eb19c0692b4a85930ecc4db6e5fe315",
+      "bytes": 3446
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-032/source/externalities.en.svg",
+      "blob": "785c083d40dd9cbe07007aa6a283fdde57a28a52",
+      "bytes": 1801
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-032/source/externalities.es.svg",
+      "blob": "a90fbe0b5f63ff41bb96106a0f89a3d60ce0d2ec",
+      "bytes": 1810
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-033/source/intention-anticipation.en.svg",
+      "blob": "65f94287a84b8729cec804ed1923988823724a53",
+      "bytes": 1912
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-033/source/intention-anticipation.es.svg",
+      "blob": "4ba67436cd890194867480245e4ce4e2808fde4e",
+      "bytes": 1967
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-034/source/stakeholder-distribution.en.svg",
+      "blob": "10ae0b533df7477948e0977ebb798fc599eaab96",
+      "bytes": 2596
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-034/source/stakeholder-distribution.es.svg",
+      "blob": "c7dcea8e35e313e709d432bd1d032be5e7754fdb",
+      "bytes": 2637
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-035/source/pareto-improvement.en.svg",
+      "blob": "80a5d0976173221cbceb495e8b445a891bbeb762",
+      "bytes": 3544
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-035/source/pareto-improvement.es.svg",
+      "blob": "c507baf69309588279bb30630e118bccfe8e370a",
+      "bytes": 3521
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-036/source/resource-equity.en.svg",
+      "blob": "e22a3bf7d720673503297f98b36cbed562f968e8",
+      "bytes": 2138
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-036/source/resource-equity.es.svg",
+      "blob": "b9877e2e58e6c6563610c466a500becfa5bf3eb7",
+      "bytes": 2152
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-037/source/accessibility-reachability.en.svg",
+      "blob": "96ab2ae3ee37aa78c5fc3ffa2791650dc6b12594",
+      "bytes": 1756
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-037/source/accessibility-reachability.es.svg",
+      "blob": "48186b3034e8f32be074cc20f2dc826bbf7c86a4",
+      "bytes": 1784
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-038/source/accessibility-value-question.en.svg",
+      "blob": "93a09d3e47308367ab8c4721f6182ca6694a9e3e",
+      "bytes": 2913
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-038/source/accessibility-value-question.es.svg",
+      "blob": "69a35886f6f23cd57dc2e03c3574173a2bb3c9c8",
+      "bytes": 2931
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-039/source/synthetic-causal-results.en.svg",
+      "blob": "9255f8387542c0a2f7c895c2a5b9a0d61653dc3e",
+      "bytes": 3179
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-039/source/synthetic-causal-results.es.svg",
+      "blob": "94945e4ecf9e14d9c0f7b1af074a4e870cecac3e",
+      "bytes": 3230
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-040/source/scientific-status.en.svg",
+      "blob": "a9d503901c28548a300bd96382c64f45d3c18dbf",
+      "bytes": 2647
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-040/source/scientific-status.es.svg",
+      "blob": "e188b05647ddd2eba81ff6dd1e30fd1762d52aa9",
+      "bytes": 2718
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-041/source/guiding-value.en.svg",
+      "blob": "d690d627985cca89f1c9e21aa65a0b377a1066b0",
+      "bytes": 2583
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-041/source/guiding-value.es.svg",
+      "blob": "07d9449648ac12d1b714253def02dea95a72db1d",
+      "bytes": 2659
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-042/source/required-knowledge.en.svg",
+      "blob": "4b3f3e7fe5e37840957179467a7a3f31f0dcc592",
+      "bytes": 2967
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-042/source/required-knowledge.es.svg",
+      "blob": "e0cbcfd7a6be619c67fbbcdcae5282658746e965",
+      "bytes": 3103
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-043/source/part-one-progression.en.svg",
+      "blob": "3f85601a32668f32f381b7015615d9f1180ce6bd",
+      "bytes": 2557
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-043/source/part-one-progression.es.svg",
+      "blob": "922e60372c00a4cb73f18a575306381f86f339d7",
+      "bytes": 2579
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-044/source/integrated-pipe-inspection.en.svg",
+      "blob": "837623937c99ab7f45720c5875928a3a91667838",
+      "bytes": 2687
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-044/source/integrated-pipe-inspection.es.svg",
+      "blob": "bc745f7183966f57ef48d2dc5f4d9143c7a6809b",
+      "bytes": 2751
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-045/source/part-two-transition.en.svg",
+      "blob": "dbe50b6a075a1ac4cc95cf3530c6a374fa565550",
+      "bytes": 2011
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-045/source/part-two-transition.es.svg",
+      "blob": "b2f560b9c5115a3fb9bbb6ed1f5c9c6c6210de46",
+      "bytes": 2061
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-046/source/components-organised-system.en.svg",
+      "blob": "c31a87040c7e042c26f2ceb2a78df1ecb88d1a6c",
+      "bytes": 6047
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-046/source/components-organised-system.es.svg",
+      "blob": "aeffee42e3c4772c9d83b34b8435862c6d5397ce",
+      "bytes": 6054
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-047/source/purpose-boundary-environment-context.en.svg",
+      "blob": "09ddc5f204786ba00a81e5119963edc93b570308",
+      "bytes": 3411
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-047/source/purpose-boundary-environment-context.es.svg",
+      "blob": "eaf841beb8a027e302303ca7fca97dda22e7a8ee",
+      "bytes": 3439
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-048/source/elements-properties-states-behaviours.en.svg",
+      "blob": "760c9b07bb10226c7292ab0877c7daa148543935",
+      "bytes": 4613
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-048/source/elements-properties-states-behaviours.es.svg",
+      "blob": "dbd70a61fbe30a359daff725ce334da778ce6fdc",
+      "bytes": 4671
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-049/source/capability-conditions.en.svg",
+      "blob": "b338270579380818e0fd93ae341e0ef33f5152ed",
+      "bytes": 4689
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-049/source/capability-conditions.es.svg",
+      "blob": "1d6cdd90f3a894d5afe3be08148643d2a21e107f",
+      "bytes": 4794
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-050/source/water-network-relationships.en.svg",
+      "blob": "873b54cb4ef750ea78fb39f7d1077202f2f25f3b",
+      "bytes": 7470
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-050/source/water-network-relationships.es.svg",
+      "blob": "f8597d02eb1d6104c52f87a3f3493fcf93a7fc57",
+      "bytes": 7491
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-051/source/pressure-feedback-loop.en.svg",
+      "blob": "dfb10c7f9eee801b818180c140a9148c5d0a5cd3",
+      "bytes": 4397
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-051/source/pressure-feedback-loop.es.svg",
+      "blob": "78722219b109541c80c8debc72cdd9b62d124368",
+      "bytes": 4420
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-052/source/open-system-exchanges.en.svg",
+      "blob": "5d2b5bf32245295ae50dc81397b881d7f8c24a92",
+      "bytes": 3558
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-052/source/open-system-exchanges.es.svg",
+      "blob": "c033422563346630372cc5c39cd5dc7032b48e9c",
+      "bytes": 3612
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-053/source/snapshot-trajectory.en.svg",
+      "blob": "6f4a64d4f633cbdb63e0616f1f89e89d9dd02daa",
+      "bytes": 4387
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-053/source/snapshot-trajectory.es.svg",
+      "blob": "0a1bc25ccd9982144e9b617e685790f28601f772",
+      "bytes": 4448
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-054/source/one-system-different-models.en.svg",
+      "blob": "39ea37fbf54172446a8a33f6479130620d1df78f",
+      "bytes": 4818
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-054/source/one-system-different-models.es.svg",
+      "blob": "a3187007c6b6a22e98f732e8eb925a9a16897073",
+      "bytes": 4831
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-055/source/local-system-optimisation.en.svg",
+      "blob": "e2e0f53eacd9127d3cf541f296a76e64a4e6d960",
+      "bytes": 4137
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-055/source/local-system-optimisation.es.svg",
+      "blob": "95b4f0cd96165c26a5ea792eee2e79ebc4b33afa",
+      "bytes": 4175
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-056/source/integrated-systems-thinking.en.svg",
+      "blob": "cae11fa612ddc80c063c8a54fb5472a14aef5241",
+      "bytes": 5433
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-056/source/integrated-systems-thinking.es.svg",
+      "blob": "18b4676f12f0b8412fd250bd01d1186ad18486c8",
+      "bytes": 5511
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-057/source/change-action-operation-transformation.en.svg",
+      "blob": "420ef319cec5c0d72be84d202cf00d40f8f28373",
+      "bytes": 4557
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-057/source/change-action-operation-transformation.es.svg",
+      "blob": "7d5ec5fba9e27765b1eb4f00e2bd6dd34e7a20ba",
+      "bytes": 4581
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-058/source/comparable-states-transition.en.svg",
+      "blob": "6d5820cacb01d34c6601ab4683b0fe88ea7d3327",
+      "bytes": 5512
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-058/source/comparable-states-transition.es.svg",
+      "blob": "92a21a50c308f574cd6e38aa6eb5d28ef0322f7c",
+      "bytes": 5511
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-059/source/transformation-description.en.svg",
+      "blob": "aae727ecb8bf50270499636746b943bfbd6a97f0",
+      "bytes": 3794
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-059/source/transformation-description.es.svg",
+      "blob": "7e7815999d4dfe63156a9c155dd639870ac215ef",
+      "bytes": 3859
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-060/source/capability-availability-performance-execution.en.svg",
+      "blob": "2439511e10239c915d884a834b3dcee57886055f",
+      "bytes": 3146
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-060/source/capability-availability-performance-execution.es.svg",
+      "blob": "94d14a8be5ee010e6908f4a1a464c33d9953f1ef",
+      "bytes": 3195
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-061/source/transformation-mechanisms-dependencies.en.svg",
+      "blob": "53c9881906f228c1d1d17f744bd3d0dbfa330a13",
+      "bytes": 3809
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-061/source/transformation-mechanisms-dependencies.es.svg",
+      "blob": "81aa119103a096e7a91d82790e9eaf6509f5b080",
+      "bytes": 3827
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-062/source/transformation-analysis-dimensions.en.svg",
+      "blob": "2cc197f0a6fbd60b4605c3f81c9ffd7dc07b54ef",
+      "bytes": 4010
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-062/source/transformation-analysis-dimensions.es.svg",
+      "blob": "f488e9cb04a5ab7cdb760afba589fce90458bff3",
+      "bytes": 4066
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-063/source/transformation-system-levels.en.svg",
+      "blob": "8a391e1a857d67d444c2cbc117e16a4f0b3c4756",
+      "bytes": 3091
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-063/source/transformation-system-levels.es.svg",
+      "blob": "c1b166ecbbdf2bd4a92a021aa8c4124ffeda6a6c",
+      "bytes": 3151
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-064/source/time-scales-delayed-effects.en.svg",
+      "blob": "7b360ab98e993fcae88f844d21eb3bc2c9859429",
+      "bytes": 2529
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-064/source/time-scales-delayed-effects.es.svg",
+      "blob": "2b827b6a897a423a3a4d06e7f28de227354a5057",
+      "bytes": 2587
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-065/source/possibility-confirmed-outcome.en.svg",
+      "blob": "f73fc64ad727a4943c080b2820502bdb1df44051",
+      "bytes": 3235
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-065/source/possibility-confirmed-outcome.es.svg",
+      "blob": "d965828b025a93f670bf488493172cd1cb49086a",
+      "bytes": 3317
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-066/source/partial-execution-interruption-reversal.en.svg",
+      "blob": "92e8eb12225517f314e6ced05597ed91165a885f",
+      "bytes": 4949
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-066/source/partial-execution-interruption-reversal.es.svg",
+      "blob": "1856b2e47dfdfcbdcacd634d54dd5b0a22a15765",
+      "bytes": 5000
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-067/source/water-network-reconfiguration-exercise.en.svg",
+      "blob": "2525ac115c57a02be8884e88c5037cf630deef8c",
+      "bytes": 4510
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-067/source/water-network-reconfiguration-exercise.es.svg",
+      "blob": "a3e04ea21496a506ded8e1b952e0b05573361d1a",
+      "bytes": 4569
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-068/source/action-catalogue-candidate-universe.en.svg",
+      "blob": "852134614dce521b83c233e64b10125e7b34ab9a",
+      "bytes": 3406
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-068/source/action-catalogue-candidate-universe.es.svg",
+      "blob": "ff5e88bd20b0fbfec9f9aa9f33b1ef5d7a3d6f85",
+      "bytes": 3465
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-069/source/candidate-accessible-space.en.svg",
+      "blob": "0a070990993f20bfe67f8469014a743c8a2ecc0a",
+      "bytes": 3123
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-069/source/candidate-accessible-space.es.svg",
+      "blob": "a801423eb9dd2892e973ed1ba456ee25bb5dd7ac",
+      "bytes": 3138
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-070/source/accessibility-predicate-evidence.en.svg",
+      "blob": "d0ce917c136cec0a0d47f6a8b1a630f854235894",
+      "bytes": 3078
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-070/source/accessibility-predicate-evidence.es.svg",
+      "blob": "8f75c8b05080de1a963f100f3ad8aa9c1eb047ff",
+      "bytes": 3093
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-071/source/operational-accessibility-conditions.en.svg",
+      "blob": "beb708ce23a2f0ef28a877b4c73cede2fc5d0918",
+      "bytes": 4149
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-071/source/operational-accessibility-conditions.es.svg",
+      "blob": "f793f00f01531ba64af7503feb1aaeaf3200b5b4",
+      "bytes": 4197
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-072/source/institutional-accessibility-conditions.en.svg",
+      "blob": "304b6580831be93b26bac723a73bf6de1209196b",
+      "bytes": 3013
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-072/source/institutional-accessibility-conditions.es.svg",
+      "blob": "710943c8b0267141f8f43cecfd89069cc1eba406",
+      "bytes": 3022
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-073/source/technical-feasibility-practical-accessibility.en.svg",
+      "blob": "6b950535b574dd95aa5d1b25cd0d13578952f7ae",
+      "bytes": 3142
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-073/source/technical-feasibility-practical-accessibility.es.svg",
+      "blob": "bf7ca0de68a6d840e30379df6ec23723cacdc092",
+      "bytes": 3150
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-074/source/accessible-space-dynamics.en.svg",
+      "blob": "56403218b74a9114f9e0b2f1d24bf3c85f4b4f9a",
+      "bytes": 3322
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-074/source/accessible-space-dynamics.es.svg",
+      "blob": "cefb19a36b5426a6639a67dfec1a37af06937d1e",
+      "bytes": 3357
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-075/source/composition-cardinality-comparison.en.svg",
+      "blob": "b0a32b8d60552094271734cd16eefcc361225226",
+      "bytes": 3575
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-075/source/composition-cardinality-comparison.es.svg",
+      "blob": "429902b7f3bcf65fd89139e2171841a6d5ebbda9",
+      "bytes": 3606
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-076/source/accessible-space-potential-reach.en.svg",
+      "blob": "8bcef25da6456812a7a6e2945254b169f61a9af7",
+      "bytes": 4406
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-076/source/accessible-space-potential-reach.es.svg",
+      "blob": "382a69c5b03d0fad11394cfbd95b9a9ce311979d",
+      "bytes": 4413
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-077/source/accessibility-realisation-trajectory-outcome-value.en.svg",
+      "blob": "8afa6a25aadda20705ac049b69f6c66a5e1a2bc5",
+      "bytes": 3000
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-077/source/accessibility-realisation-trajectory-outcome-value.es.svg",
+      "blob": "db0f7848fb0450d874d33c721993c51ada2a954c",
+      "bytes": 3046
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-078/source/water-network-accessibility-exercise.en.svg",
+      "blob": "c7681e03d8231a235327c2f8d5be5602371dc842",
+      "bytes": 4056
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-078/source/water-network-accessibility-exercise.es.svg",
+      "blob": "6e75d390a0a790424a65a187a1a48e91214d5f30",
+      "bytes": 4099
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-079/source/architecture-accessibility-conditions.en.svg",
+      "blob": "d7b67c0e4594011b69c721c71a77f77c45f3b60e",
+      "bytes": 5300
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-079/source/architecture-accessibility-conditions.es.svg",
+      "blob": "0d50f3a92c1817a64c2f555002f53ed9ef9a8344",
+      "bytes": 5289
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-080/source/roles-of-conditions.en.svg",
+      "blob": "4e834ed54d815c4c8d362ebf3ad3a4cee69192cd",
+      "bytes": 2920
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-080/source/roles-of-conditions.es.svg",
+      "blob": "70ca5e08c52ec5e28bcfc51f7fd7f2c7ac491ea8",
+      "bytes": 2963
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-081/source/effective-contribution.en.svg",
+      "blob": "b31651bd768232bcccd470015523f6b380fba3ea",
+      "bytes": 4111
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-081/source/effective-contribution.es.svg",
+      "blob": "0d83d39470298f6365ae33ff533fdb8640b3d098",
+      "bytes": 4158
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-082/source/capabilities-and-dependencies.en.svg",
+      "blob": "e8dc563d38a1d57df2342614a2830d30c220d947",
+      "bytes": 4497
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-082/source/capabilities-and-dependencies.es.svg",
+      "blob": "a945fe9b3990bb6a487388fb5b304a6b18ae68b8",
+      "bytes": 4519
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-083/source/usable-information-and-knowledge.en.svg",
+      "blob": "0d1516b3bee1a816e4a511a9d9fbd2d180560df3",
+      "bytes": 4733
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-083/source/usable-information-and-knowledge.es.svg",
+      "blob": "e0897d1451e3f79218cae54ebe8903c02dd22f9b",
+      "bytes": 4768
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-084/source/actors-authority-and-relations.en.svg",
+      "blob": "4a7bc902b76dbaf6ffe29fdb6dafcdd2d376e428",
+      "bytes": 3791
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-084/source/actors-authority-and-relations.es.svg",
+      "blob": "dfcccbb447d5bca49004058e7de022aec0553c87",
+      "bytes": 3835
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-085/source/interfaces-coordination-interdependence.en.svg",
+      "blob": "0104444275a3701675ae51ff53b0bf5ac24d0298",
+      "bytes": 5781
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-085/source/interfaces-coordination-interdependence.es.svg",
+      "blob": "d971656ea4119af98e8dff9745ae69d2fbc887b7",
+      "bytes": 5838
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-086/source/constraints-and-competing-requirements.en.svg",
+      "blob": "02a9ce8962c2760217c2a514b497de6a53ecfc6c",
+      "bytes": 3800
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-086/source/constraints-and-competing-requirements.es.svg",
+      "blob": "fbe8572e7da2f504715415e8cf1dd7052debc72c",
+      "bytes": 3856
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-087/source/capability-combinations.en.svg",
+      "blob": "a5dadb508b33629f6acf5a5d759ab168d80e2364",
+      "bytes": 7079
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-087/source/capability-combinations.es.svg",
+      "blob": "7507ad6b556ebc04a82832b0820a34c9f1b4c2f8",
+      "bytes": 7087
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-088/source/changing-conditions-and-reassessment.en.svg",
+      "blob": "681a45270833d04e89a7a0a400e3023d9ae2898b",
+      "bytes": 3770
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-088/source/changing-conditions-and-reassessment.es.svg",
+      "blob": "d195f5d1c61c823b5f79dff5b4e6feee913b3c32",
+      "bytes": 3817
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-089/source/integrated-analytical-sequence.en.svg",
+      "blob": "75e6ecd8529a885273aec1557d16288fabb216ec",
+      "bytes": 7413
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-089/source/integrated-analytical-sequence.es.svg",
+      "blob": "84d7924405313846e13c7b949bfb369d5792f839",
+      "bytes": 7431
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-090/source/remote-inspection-scenario.en.svg",
+      "blob": "bb7cd36a385017d83827a57c2206958228681e1d",
+      "bytes": 5455
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-090/source/remote-inspection-scenario.es.svg",
+      "blob": "06b50978eb5d70a8b2603321fbfa6dc19fbfdfd0",
+      "bytes": 5510
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-01-thinking-in-systems.md",
+      "blob": "c32f3d7c5e9ab2ea73f40a9387226f388cbcf53a",
+      "bytes": 98944
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-02-transformation-as-a-system-capability.md",
+      "blob": "4d8ff692b9f27646f310770041e8ff791ade7149",
+      "bytes": 82429
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-03-space-of-accessible-transformations.md",
+      "blob": "bb2d189a3ea66cb7d058d7c4ebbf7cdfd48531b6",
+      "bytes": 57719
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md",
+      "blob": "3f313edca8831b1535fcce7a4a8a1a37990d11a1",
+      "bytes": 98256
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-05-from-accessible-possibilities-to-trajectories.md",
+      "blob": "437ca5e7874dc4a77576e083a16983780f35347d",
+      "bytes": 51963
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md",
+      "blob": "2cabc8aa5bff69096aba3813ddb2ef7918850832",
+      "bytes": 87718
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/en/part-01-understanding-transformation/synthesis-and-reflection.md",
+      "blob": "0fcd7c309dbb0f9bb298ea191af06ce61e27d5ed",
+      "bytes": 7806
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-01-pensar-en-sistemas.md",
+      "blob": "61a3f1c2f38d85336e269e96b446f7a1ff04abc5",
+      "bytes": 106401
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-02-transformacion-como-capacidad-del-sistema.md",
+      "blob": "f708600dc06dcfc1f95d61015b662c4c3ba0c610",
+      "bytes": 87585
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-03-espacio-de-transformaciones-accesibles.md",
+      "blob": "3275022f860aedf0049ae90756660f1e7bae6841",
+      "bytes": 62098
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-04-condiciones-relaciones-y-restricciones.md",
+      "blob": "9586b9159275bd4fd13b8956761c73b60369803f",
+      "bytes": 103625
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-05-de-las-posibilidades-accesibles-a-las-trayectorias.md",
+      "blob": "b701275c25f936dc4f42783fee5afb0295656d89",
+      "bytes": 57945
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md",
+      "blob": "23b097460ee0ec11dcc247e27fe164e9b3e11e97",
+      "bytes": 95904
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/book/es/part-01-understanding-transformation/synthesis-and-reflection.md",
+      "blob": "786edb9ee74167881e74de7d46528f22754e8e7f",
+      "bytes": 8442
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/accessible-transformation-space.md",
+      "blob": "4ff4c237b40368edf6dc18c235c1d4d640b86cfa",
+      "bytes": 1640
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/accessible-transformation.md",
+      "blob": "d54a17cffcb6f486d7247361ba70d64410eba00a",
+      "bytes": 976
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/action.md",
+      "blob": "7c16ab073455caa29f0b7c8c86fe33a44c229011",
+      "bytes": 911
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/anticipated-value.md",
+      "blob": "5839d19066e4dfc972a90662d7052f2eb69ec463",
+      "bytes": 610
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/assumption.md",
+      "blob": "26930645cb2750cac4f6f03758fd38522ebf8267",
+      "bytes": 1754
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/bottleneck.md",
+      "blob": "028e40d02f6dd92b6bd24bc093693933fb73d3b5",
+      "bytes": 1949
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/candidate-transformation.md",
+      "blob": "effd10441fde9859ade4d67cdd3f77fce8886d87",
+      "bytes": 836
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/causal-attribution.md",
+      "blob": "1f3e05c4b3bf7e0d55a9c1ca5500e8f5bbdc7892",
+      "bytes": 694
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/causal-contribution.md",
+      "blob": "7c2f4fac1157e3ef83ffd9eb2dec710a1f3928b4",
+      "bytes": 663
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/causal-identification.md",
+      "blob": "0f7b0cd9d30153e6cff9136f4d59918cafbbd628",
+      "bytes": 663
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/change.md",
+      "blob": "ac4a155596950aafc477bec949a81007643e2a4c",
+      "bytes": 824
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/constraint.md",
+      "blob": "c7d669ad3a58d0a8042591a28b6720181af3092c",
+      "bytes": 1896
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/context.md",
+      "blob": "8331037ffe572be0450b3832bedd2756cd797ccb",
+      "bytes": 1282
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/counterfactual.md",
+      "blob": "64d9ee179cc53ab43aeac6dcd7dce54d6c08e4ad",
+      "bytes": 645
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/deliberate-omission.md",
+      "blob": "067adc49b1d083a8946440e3eafc68f2bfbb40b1",
+      "bytes": 2190
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/dependency.md",
+      "blob": "d486862b8593f96c5e90df72e386655338917ead",
+      "bytes": 1622
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/emergent-behaviour.md",
+      "blob": "8276a0d23236161d6aba7f243deac422dd1b330e",
+      "bytes": 1670
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/environment.md",
+      "blob": "8b879a9ec9c61088764a21611de61a577c852d6a",
+      "bytes": 1190
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/equity.md",
+      "blob": "c4d2df278d088c02f72c49705083651195831e6b",
+      "bytes": 616
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/externality.md",
+      "blob": "6474c5e37fde76c443ab7bc40741bfd8ac5cb14c",
+      "bytes": 669
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/feedback-loop.md",
+      "blob": "217eab946d087842c05c0e28acba30bd3162b45c",
+      "bytes": 1763
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/operation.md",
+      "blob": "d4cada8668546d79fcffd12dca2d2f9573019555",
+      "bytes": 909
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/Pareto-improvement.md",
+      "blob": "3211c3a2c6e9552175407b47150a787d3e7a3dc9",
+      "bytes": 664
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/path-dependence.md",
+      "blob": "079987fc430f6ca0816060ddd706f8889664a6eb",
+      "bytes": 632
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/performance-objective.md",
+      "blob": "6d6abc38ebb2df9aceb4b6ddf03f685bed2b5ea5",
+      "bytes": 1925
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/potential-value.md",
+      "blob": "a20d911dd9cbe1b95d9cee0c0a69ed486128bd29",
+      "bytes": 603
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/preference.md",
+      "blob": "a6a1aa35fb9602e9ffe75920734480b63403a02a",
+      "bytes": 2155
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/reachability.md",
+      "blob": "a2015c3696b19cf62512d6d7b559c5c0e98e96f2",
+      "bytes": 643
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/realised-value.md",
+      "blob": "6530a5e0f233ea3d4a4ad6b34b864b0d2c0e5430",
+      "bytes": 574
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/requirement.md",
+      "blob": "99f124bcfdc6da4814b3e766a99713971265b135",
+      "bytes": 2017
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/stakeholder.md",
+      "blob": "9b3b69470c5b32e7e0dff0e39b5d9e43cc4e0dc9",
+      "bytes": 694
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/system-boundary.md",
+      "blob": "40b5f97c6b218d829768672ff3754729f852f9fd",
+      "bytes": 1395
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/system-capability.md",
+      "blob": "1b955462680de58e0f05ae707f66ad9cde2ee9c5",
+      "bytes": 1886
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/system-of-interest.md",
+      "blob": "7ac1f76507b9a73a97a71ba16aa11776972c8529",
+      "bytes": 1847
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/system-state.md",
+      "blob": "404e9ae16c324c6b0879a7d487010bc79b21a687",
+      "bytes": 1031
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/trade-off.md",
+      "blob": "3addb694b2ed462f1a5a84563f5f5617f72a3434",
+      "bytes": 704
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/trajectory.md",
+      "blob": "794c3bcf34a360605c28b1caa430858a3ade55df",
+      "bytes": 606
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/transformation.md",
+      "blob": "808cc33950096e1e8b25be6a7e7f9fa97a0cfd9d",
+      "bytes": 920
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/transition.md",
+      "blob": "5549726e571b52cfa03789fb4c0d51a92e209b4e",
+      "bytes": 869
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/unanticipated-effect.md",
+      "blob": "5e2b439588b795322d1408177cf531213440d2e4",
+      "bytes": 671
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/unintended-effect.md",
+      "blob": "d838ed4edc9e09153a3132c97ac720e163c0058f",
+      "bytes": 656
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/value-capture.md",
+      "blob": "c3f94eac1a07746470fed2d7fa43b4dd6bf8f5de",
+      "bytes": 606
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/en/value-distribution.md",
+      "blob": "6aede4a42feee68d9f8fd942606c6e61496836e8",
+      "bytes": 676
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/accion.md",
+      "blob": "f57cdb195ec20fe02f17a804c1d5ffa8e0f151c6",
+      "bytes": 911
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/alcanzabilidad.md",
+      "blob": "9cf03397c2d3bb39bc9e6c6cd734a1b5db1e4e4c",
+      "bytes": 675
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/apropiacion-de-valor.md",
+      "blob": "65ce68843d3f68cdffa03741005c45e80c8f5beb",
+      "bytes": 641
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/atribucion-causal.md",
+      "blob": "de3dc43c3d3206e1fb780971d26bad8596988ac5",
+      "bytes": 704
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/bucle-de-realimentacion.md",
+      "blob": "199dc444ac04c491cb2c30214c630fa6f9673d4e",
+      "bytes": 1896
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/cambio.md",
+      "blob": "da2b3b0da4d1bbaf6cc41528fe126486ff65c4a1",
+      "bytes": 828
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/capacidad-del-sistema.md",
+      "blob": "a2f770f5bfe86b7181f4a30b5cf4a435f9c9f080",
+      "bytes": 1968
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/comportamiento-emergente.md",
+      "blob": "f4040381748ca4696248daea9fb790f7346345bf",
+      "bytes": 1777
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/compromiso-entre-objetivos.md",
+      "blob": "bb6d4ef6768a9f598bc732add91e9cf5ab68b5cf",
+      "bytes": 766
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/contexto.md",
+      "blob": "e1c1cc9653e27aab0ab2f13cffcd9cb85785e226",
+      "bytes": 1316
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/contrafactual.md",
+      "blob": "a8b38b3c558fb601bdea0ec3970a168d934515fe",
+      "bytes": 633
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/contribucion-causal.md",
+      "blob": "5b02dbe5389963ba1171fd84c56cc025e2ed1006",
+      "bytes": 688
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/cuello-de-botella.md",
+      "blob": "033c10af4292c03cbef6ec276678c9770f0a405a",
+      "bytes": 2128
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/dependencia-de-la-trayectoria.md",
+      "blob": "4c080da52973edb6cc2e79b119afcf9be2264a7e",
+      "bytes": 723
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/dependencia.md",
+      "blob": "635a3645c3061b1a658dffc49d2d4a56845444e3",
+      "bytes": 1730
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/distribucion-del-valor.md",
+      "blob": "3e2ed9f9c0cabd0b8854fcc0cdaac1e94b6c9dbb",
+      "bytes": 727
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/efecto-no-anticipado.md",
+      "blob": "552242f19e979438baf05b41beefb8ff207b763c",
+      "bytes": 666
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/efecto-no-intencionado.md",
+      "blob": "dcf5b47357264440c5700aa472739ab769feb484",
+      "bytes": 685
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/entorno.md",
+      "blob": "9cdd759cb17776e82b1868237e46b69359b91d26",
+      "bytes": 1250
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/equidad.md",
+      "blob": "b5669f27a2fe3de3b40f24c00bc95716630f0098",
+      "bytes": 640
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/espacio-de-transformaciones-accesibles.md",
+      "blob": "e70752b9330e88e8025bd3d5b6f7291e0f475523",
+      "bytes": 1741
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/estado-del-sistema.md",
+      "blob": "f4f9dc60a5b625dfcb3161f00246ed7d4a956260",
+      "bytes": 1040
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/externalidad.md",
+      "blob": "59222b29029a01811418b1c74ff08c44d2f2da8d",
+      "bytes": 683
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/frontera-del-sistema.md",
+      "blob": "71f91cc331e1b5f76a6d541b0c60348124a7e302",
+      "bytes": 1426
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/identificacion-causal.md",
+      "blob": "1816a946a485ae3d128b44745fcded58d34e06a6",
+      "bytes": 702
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/mejora-de-Pareto.md",
+      "blob": "6a35f1311f61593fc79848d94636c4df0c67aa99",
+      "bytes": 656
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/objetivo-de-rendimiento.md",
+      "blob": "f296ddaf803aa59ef8521d6818908a25309b7b3f",
+      "bytes": 1956
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/omision-deliberada.md",
+      "blob": "11d850cf63fada2e029223fa271464ce98129701",
+      "bytes": 2246
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/operacion.md",
+      "blob": "05c29f6bd58f7957d84c0d924921cddf51e535a2",
+      "bytes": 940
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/parte-interesada.md",
+      "blob": "d93d2a363d61f54d9424174dc542cb9a83b274f6",
+      "bytes": 730
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/preferencia.md",
+      "blob": "e98e3b52a0b6f85ff23c04a8be4735837d39055d",
+      "bytes": 2265
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/requisito.md",
+      "blob": "aab48315a26bd48ae1d1586f0ef4dd9b82731ab4",
+      "bytes": 2123
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/restriccion.md",
+      "blob": "1b6c23a4ab5c4fdbbc0191d5b99c56d6ab935476",
+      "bytes": 2005
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/sistema-de-interes.md",
+      "blob": "7dbc8556841ff7d0e17998e8621380b13238d6a1",
+      "bytes": 1923
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/supuesto.md",
+      "blob": "44355b0a835211cec6bfd33710d4faf9a1b17176",
+      "bytes": 1839
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/transformacion-accesible.md",
+      "blob": "48a405c42198455cced7f096124583de4a8862c0",
+      "bytes": 1006
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/transformacion-candidata.md",
+      "blob": "0a30fb0114754b2bf0e5ff1d094586273cf37e25",
+      "bytes": 851
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/transformacion.md",
+      "blob": "061c0690a8d004b268817dcc87909046b4d57de9",
+      "bytes": 954
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/transicion.md",
+      "blob": "18e5174f31acd0b239933c032f11e1c6aeb3f6fd",
+      "bytes": 848
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/trayectoria.md",
+      "blob": "8ef7644ceb73c2105fd95f3b257d333a32e59631",
+      "bytes": 632
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/valor-esperado.md",
+      "blob": "ac9c5b12fa7bf80c17bef4db2b6cfa0f71cf8619",
+      "bytes": 610
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/valor-potencial.md",
+      "blob": "3a9f780d0db02559e233c88446758757fa2151ed",
+      "bytes": 617
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/glossary/es/valor-realizado.md",
+      "blob": "3e586d35cffd64738036ca5651813184d0d9c381",
+      "bytes": 602
+    }
+  ]
+}
