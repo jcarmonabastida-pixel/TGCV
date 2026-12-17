@@ -331,3 +331,6 @@ Dirección simplifica MOI-HOME-003: en Home, exclusivamente título, aportación
 
 ## Enmienda MOI-HOME-005 · Diferenciación editorial
 El desplegable Home se denomina «Oportunidades relacionadas» / «Related opportunities», sustituyendo «Explora tus oportunidades» / «Explore your opportunities». CTA «Explora el mapa de oportunidades» / «Explore the opportunity map» permanece intacto. Evita redundancia y distingue contenido de navegación. Candidato 4a16b0ed3185a8412a7ba28d5eb41e8e76d1154b. Sin cambios funcionales; revisión visual pendiente.
+
+## Enmienda MOI-HOME-006 · Refinamiento visual
+Centro TGCV transparente, texto bicolor TG/CV y descriptor; órbita y conexiones discretas, nodos con fondo tintado y contorno verde petróleo, selección/hover terracota con texto blanco. «Oportunidades relacionadas» / «Related opportunities» en negrita 700 y terracota, con variante clara para fondo oscuro. Conserva geometría, filtros, tarjetas y CTA. Candidato 7cea8bbbaf086902e8814b5f9c8cc3e33a1a4c47. Decisiones visuales delegadas, pendientes comprobación de contraste, solapamiento de líneas con centro transparente, responsive y navegador. No modifica copy ni modelo de datos.
