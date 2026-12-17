@@ -17,6 +17,22 @@ if (/^\/(en\/)?library\/book(?:\/|$)/.test(location.pathname)) {
    h.classList.add('book-solution-heading');
    while(details.nextElementSibling){const n=details.nextElementSibling;if(/^H[1-6]$/.test(n.tagName)&&Number(n.tagName[1])<=Number(h.tagName[1]))break;details.append(n);}
   }
+  // Search only existing editorial entries, without rewriting or inventing synonyms.
+  const collection=location.pathname.match(/\/(glossary|references)\/?$/)?.[1];
+  if(collection){
+   const anchors=[...main.querySelectorAll('a[id]')].filter(a=>collection==='references'?/^tv-ref-\d+$/.test(a.id):!!a.nextElementSibling?.matches('h2'));
+   const groups=anchors.map((a,i)=>{const nodes=[a];let n=a.nextElementSibling;while(n&&n!==anchors[i+1]){nodes.push(n);n=n.nextElementSibling;}return {anchor:a,nodes,text:nodes.map(n=>n.textContent).join(' ')};});
+   const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase(es?'es':'en');
+   if(groups.length){
+    const label=document.createElement('label'),input=document.createElement('input'),status=document.createElement('p');
+    label.className='book-search';label.textContent=collection==='glossary'?(es?'Buscar conceptos':'Search concepts'):(es?'Buscar referencias':'Search references');
+    input.type='search';label.append(input);status.setAttribute('role','status');main.prepend(label,status);
+    const apply=()=>{const q=normalize(input.value.trim());let count=0;for(const g of groups){const show=normalize(g.text).includes(q);g.nodes.forEach(n=>n.hidden=!show);if(show)count++;}status.textContent=count+' / '+groups.length;};
+    input.addEventListener('input',apply);apply();
+    const reveal=()=>{if(!location.hash)return;let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}if(groups.some(g=>g.anchor.id===id)){input.value='';apply();document.getElementById(id)?.scrollIntoView();}};
+    window.addEventListener('hashchange',reveal);
+   }
+  }
   const index=main.querySelector('.book-index');
   if(index){
    const button=document.createElement('button');button.type='button';button.className='book-control';
