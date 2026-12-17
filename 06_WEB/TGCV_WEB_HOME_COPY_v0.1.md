@@ -310,3 +310,9 @@ Historical references at CD1.5: Master Brief v5.25, Information Architecture v8.
 AJ-14 (identificador asignado para trazabilidad): título de sección Home «De las posibilidades al valor» / «From possibilities to value», sin punto final, misma jerarquía h2, tamaño responsive, peso 700 e interlineado que las demás secciones Home. No modificar descripción ni Playground.
 
 Estado: requisitos solicitados por Dirección y persistidos para prevenir regresiones; aceptación visual final pendiente. Candidatos técnicos sucesivos 5a55d60fef0d2c23d8d04dbb66419380410eaec3, 838ef4b159e77a3c014ac5bd8ddcbde15c41bc5a y 6e1415bf8b15c0d2350535919d4540b1593486d3 (rama web/pt1-4-aprende). No acreditan QA, cierre de WP, integración protegida ni publicación. Esta enmienda prevalece sobre especificaciones anteriores incompatibles; conservar las referencias históricas.
+
+## DEC-WEB-STARLIGHT-003 · 2026-12-17
+
+Los títulos de los cuatro conceptos enlazan al fundamento homólogo ES/EN. Conservar textos y CTA general Aprende.
+
+Decisión de Dirección: [DEC-WEB-STARLIGHT-003](DEC-WEB-STARLIGHT-003.md). Candidato técnico `web/pt2-4-f2-f3-integrated` SHA `1cd4f6991a4ffb4a08beac62b10b116ff4b9e592`. Enmienda limitada a estas materias; preservar el historial y demás requisitos. Implementación candidata, textos nuevos y composición sujetos a revisión; QA y aceptación pendientes. Sin autorización de publicación.
