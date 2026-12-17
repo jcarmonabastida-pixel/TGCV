@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "Validate compact Home and full Starlight cards before PROTO-07",
+  "next": "Review PROTO-07 candidate; run check/test/build and authorized PROTO-08 browser QA",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "8d602e780b22f2bcb64bacee577d063158a2576b",
+    "commit": "fee92bc637d95d59d90ff78dfb130ba0d87ae865",
     "inventory": [
       {
         "path": "web/src/components/home/OpportunityAreas.astro",
@@ -152,11 +152,11 @@
       },
       {
         "path": "web/src/lib/moi/moi-query.d.mts",
-        "sha": "3fe84e57b83edcb7f4649cff9dec6309a6a8cb7b"
+        "sha": "f99686e25d24be7c73a355bf8b57073f46bf8dce"
       },
       {
         "path": "web/src/lib/moi/moi-query.mjs",
-        "sha": "6237cba7213bf60b8a26cf258bc408b7fca6f653"
+        "sha": "53d78164fff91d100f26a755b37282b42fe05022"
       },
       {
         "path": "web/src/lib/moi/moi-query.test.ts",
@@ -184,7 +184,7 @@
       },
       {
         "path": "web/src/components/moi/MoiConnectionMap.astro",
-        "sha": "4b07c7d6927e290927874123294b0bd00c721fba"
+        "sha": "41197c7e630b6cb2e867ba17e5978d3e0a4aea83"
       },
       {
         "path": "web/src/components/moi/opportunity-cards.css",
@@ -192,14 +192,46 @@
       },
       {
         "path": "web/src/components/moi/renderOpportunityCards.ts",
-        "sha": "ffb134f755ddec292f9d8df517933a5eda0e919b"
+        "sha": "37fdb0cbb651920fa3495d8e0a6b171b0963cfac"
       },
       {
         "path": "web/src/components/home/MoiConstellation.astro",
-        "sha": "0a38098dfd5ff05781674fe3336026a8b2f323c8"
+        "sha": "5a72d4d40667e49f2476deaa8ddb284bb3033441"
+      },
+      {
+        "path": "web/src/lib/moi/moi-public-projection.mjs",
+        "sha": "aa1ff6b8fe03459969b00a18707e8c4bb7be8a5d"
+      },
+      {
+        "path": "web/src/lib/moi/moi-public-catalog.json",
+        "sha": "a46b023a47d30042ce8adfb74d76599eff001db7"
+      },
+      {
+        "path": "web/scripts/prepare-moi-public.mjs",
+        "sha": "fac1d3bab716f579320902953cac9b7778b542f8"
+      },
+      {
+        "path": "web/src/lib/moi/moi-navigation.ts",
+        "sha": "6d8e0eff6912eb7e3baa56ae902c448e0490d0a6"
+      },
+      {
+        "path": "web/package.json",
+        "sha": "6554e2c2c6f4f14de763ed6fcd8d5b17f0175356"
+      },
+      {
+        "path": "web/scripts/moi-proto-07.test.mjs",
+        "sha": "93bb76462da967f0d68cad32814862cdfcb9bb56"
+      },
+      {
+        "path": "web/scripts/check-moi-bundle.mjs",
+        "sha": "f3980d31f69f1b43951b2ec897d8b623558e8f6e"
+      },
+      {
+        "path": "web/tests/e2e/moi.spec.ts",
+        "sha": "0acb745a3977f010e0538f1a918060b599cb928b"
       }
     ],
-    "status": "MOI-HOME-004 compact cards candidate"
+    "status": "PROTO-07 implemented candidate; local Node tests PASS; full build/browser QA pending"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
@@ -214,5 +246,26 @@
         "sha": "c733172781d9bbd6bc4b3e84e59f8b1582a8be6e"
       }
     ]
+  },
+  "proto07": {
+    "status": "implemented-awaiting-validation",
+    "report": {
+      "path": "06_WEB/MOI/MOI-PROTO-07-RESULT.md",
+      "sha": "b9650029978262b854876c799e47afaff8532200"
+    },
+    "tests": {
+      "node": {
+        "passed": 121,
+        "failed": 0
+      },
+      "projection": "PASS",
+      "postbuildFixture": "PASS",
+      "astroCheck": "NOT RUN",
+      "vitest": "NOT RUN",
+      "build": "NOT RUN",
+      "browser": "NOT RUN"
+    },
+    "candidate": "fee92bc637d95d59d90ff78dfb130ba0d87ae865",
+    "base": "8d602e780b22f2bcb64bacee577d063158a2576b"
   }
 }
