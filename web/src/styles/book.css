@@ -59,3 +59,16 @@ html[data-tgcv-book] .sl-markdown-content .book-didactic{display:flex;align-item
 html[data-tgcv-book] .sl-markdown-content .book-didactic .book-resource-icon{display:inline-block;flex:0 0 1.6rem;width:1.6rem;height:1.6rem;margin:0;position:static;align-self:center}
 html[data-tgcv-book] .sl-markdown-content .book-didactic.book-reflection{border-inline-start-color:var(--book-cv,var(--cv))}
 .book-part-context{font-weight:600;color:var(--book-tg,var(--tg))}
+
+/* PT2.4-COR-004: native disclosure occupies the full reading column. */
+html[data-tgcv-book] .sl-markdown-content details.book-solution{display:block;width:100%;box-sizing:border-box;margin-block:1.5rem;padding:0;border:1px solid var(--sl-color-gray-5);border-radius:8px}
+html[data-tgcv-book] .sl-markdown-content .book-solution>summary{display:flex;align-items:center;gap:.65rem;list-style:none;padding:1rem;color:var(--book-tg);font-size:1.125rem;line-height:1.4;cursor:pointer;margin:0}
+html[data-tgcv-book] .book-solution>summary::-webkit-details-marker{display:none}
+html[data-tgcv-book] .book-solution>summary::marker{content:""}
+html[data-tgcv-book] .book-solution>summary::after{content:"";width:.55rem;height:.55rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-inline-start:auto;flex:none}
+html[data-tgcv-book] .book-solution[open]>summary::after{transform:rotate(45deg)}
+html[data-tgcv-book] .book-solution>summary:focus-visible{outline:2px solid var(--book-tg);outline-offset:3px}
+html[data-tgcv-book] .book-solution>summary .book-resource-icon{display:block;flex:0 0 1.6rem;margin:0}
+html[data-tgcv-book] .book-solution-body{padding:0 1rem 1rem;border-top:1px solid var(--sl-color-gray-5)}
+html[data-tgcv-book] .book-solution-original-heading{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;margin:0!important;padding:0!important}
+html[data-tgcv-book] .book-solution-original-heading:focus-within{position:static!important;width:auto!important;height:auto!important;clip-path:none;white-space:normal}
