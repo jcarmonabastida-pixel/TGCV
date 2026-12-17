@@ -15,8 +15,8 @@ export const learn = {
         "Principios, procesos y enfoques de ingeniería para intervenir sobre los sistemas."
       ],
       [
-        "Las posibilidades de transformación",
-        "La Inteligencia Transformacional como hipótesis de capacidad para razonar sobre las posibilidades de transformación y su evolución."
+        "La inteligencia para transformar",
+        "La capacidad de comprender las posibilidades de transformación, explorar alternativas y orientar la evolución de los sistemas."
       ],
       [
         "La naturaleza del valor",
@@ -66,8 +66,8 @@ export const learn = {
         "Engineering principles, processes and approaches to intervening in systems."
       ],
       [
-        "Transformation possibilities",
-        "Transformational Intelligence as a hypothesized capability to reason about transformation possibilities and their evolution."
+        "Intelligence for transformation",
+        "The ability to understand transformation possibilities, explore alternatives and guide the evolution of systems."
       ],
       [
         "The nature of value",
