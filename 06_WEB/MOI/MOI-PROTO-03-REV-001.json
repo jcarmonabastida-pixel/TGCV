@@ -1,0 +1,12 @@
+{
+  "id": "MOI-PROTO-03-REV-001",
+  "candidate": "c98ddee41817c31a953bbcd64041071094dc9bb0",
+  "operatorStatement": "Parece que funciona en los aspectos indicados",
+  "status": "favorable-preliminary",
+  "limitations": [
+    "No individual test logs or viewport evidence supplied",
+    "Language switch state and destination URL consumption pending",
+    "Integrated browser QA pending"
+  ],
+  "next": "PROTO-04 Starlight connection map and consumption of need URL parameter"
+}

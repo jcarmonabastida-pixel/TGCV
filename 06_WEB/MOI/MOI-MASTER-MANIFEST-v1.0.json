@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "Validate PROTO-03 check/build/preview and human ES/EN visual review",
+  "next": "PROTO-04 Starlight connection map and consumption of need URL parameter",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -167,7 +167,7 @@
         "sha": "8c97bdc3cfd85ad9981db8e126f25af79e04320d"
       }
     ],
-    "status": "PROTO-03 candidate; validation pending"
+    "status": "PROTO-03 favorable preliminary human review; integrated QA pending"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
