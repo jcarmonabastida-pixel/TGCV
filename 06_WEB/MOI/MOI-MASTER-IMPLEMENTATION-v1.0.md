@@ -85,3 +85,16 @@ Esquema formal no ejecutado; justificaciones agrupadas y notas generadas no son 
 ## 9. Recuperación
 Leer este expediente, inventario JSON y anexo de fuentes íntegro. Recuperar archivos por commit y verificar blobs. Aplicar decisiones vigentes sobre textos históricos. Usar v0.2 para motor; no copiar v0.1 como vigente. Comprobar base técnica y rama antes de cambios. Siguiente acción: implementar PROTO-02 en rama aislada y ejecutar pruebas, sin esperar memoria de chat.
 
+
+## 10. Arquitectura del expediente · custodia visual
+![Arquitectura del expediente maestro](diagrams/MOI-MASTER-ARCHITECTURE-v1.0.svg)
+```mermaid
+flowchart TD
+ M[Expediente maestro] --> E[Especificación maestra]
+ M --> F[Manifiesto y fuentes]
+ E --> A[Activos: diseño, catálogo, datos, diagramas, validaciones, mandato]
+ F --> A
+ A --> P[Implementación del prototipo integrado]
+ P --> V[Validación y aceptación de Dirección]
+```
+Reproducción vectorial del diagrama presentado, no captura exacta. La revisión de custodia añade este SVG sin alterar las decisiones ni los activos originales.
