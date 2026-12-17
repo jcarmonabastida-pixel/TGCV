@@ -1,0 +1,73 @@
+origen,idioma,destino,ruta,etiqueta
+Rust,es,Mexico,/library/research/evidence/urban-mexico/,Infraestructura urbana en México
+Rust,en,Mexico,/en/library/research/evidence/urban-mexico/,Urban infrastructure in Mexico
+Mexico,es,Rust,/library/research/evidence/rust-dynamics/,Dinámica de transformaciones en Rust
+Mexico,en,Rust,/en/library/research/evidence/rust-dynamics/,Transformation dynamics in Rust
+Rust,es,S01,/library/research/evidence/software-accessibility/,Accesibilidad en sistemas software
+Rust,en,S01,/en/library/research/evidence/software-accessibility/,Accessibility in software systems
+S01,es,Rust,/library/research/evidence/rust-dynamics/,Dinámica de transformaciones en Rust
+S01,en,Rust,/en/library/research/evidence/rust-dynamics/,Transformation dynamics in Rust
+Rust,es,S02,/library/research/evidence/comparative-evidence/,Contrastes transversales
+Rust,en,S02,/en/library/research/evidence/comparative-evidence/,Cross-cutting comparisons
+S02,es,Rust,/library/research/evidence/rust-dynamics/,Dinámica de transformaciones en Rust
+S02,en,Rust,/en/library/research/evidence/rust-dynamics/,Transformation dynamics in Rust
+Mexico,es,KGFS,/library/research/evidence/kgfs/,Acceso a servicios financieros
+Mexico,en,KGFS,/en/library/research/evidence/kgfs/,Access to financial services
+KGFS,es,Mexico,/library/research/evidence/urban-mexico/,Infraestructura urbana en México
+KGFS,en,Mexico,/en/library/research/evidence/urban-mexico/,Urban infrastructure in Mexico
+Mexico,es,S04,/library/research/evidence/empirical-identification/,Identificación empírica
+Mexico,en,S04,/en/library/research/evidence/empirical-identification/,Empirical identification
+S04,es,Mexico,/library/research/evidence/urban-mexico/,Infraestructura urbana en México
+S04,en,Mexico,/en/library/research/evidence/urban-mexico/,Urban infrastructure in Mexico
+TI,es,S03,/library/research/evidence/transformational-intelligence-programme/,Programa experimental de Inteligencia Transformacional
+TI,en,S03,/en/library/research/evidence/transformational-intelligence-programme/,Transformational Intelligence experimental programme
+S03,es,TI,/library/research/evidence/next2/,Inteligencia Transformacional
+S03,en,TI,/en/library/research/evidence/next2/,Transformational Intelligence
+KGFS,es,S04,/library/research/evidence/empirical-identification/,Identificación empírica
+KGFS,en,S04,/en/library/research/evidence/empirical-identification/,Empirical identification
+S04,es,KGFS,/library/research/evidence/kgfs/,Acceso a servicios financieros
+S04,en,KGFS,/en/library/research/evidence/kgfs/,Access to financial services
+KGFS,es,S05,/library/research/evidence/measurement-traceability/,Medición y trazabilidad
+KGFS,en,S05,/en/library/research/evidence/measurement-traceability/,Measurement and traceability
+S05,es,KGFS,/library/research/evidence/kgfs/,Acceso a servicios financieros
+S05,en,KGFS,/en/library/research/evidence/kgfs/,Access to financial services
+KGFS,es,S06,/library/research/evidence/possibilities-value/,Posibilidades y valor
+KGFS,en,S06,/en/library/research/evidence/possibilities-value/,Possibilities and value
+S06,es,KGFS,/library/research/evidence/kgfs/,Acceso a servicios financieros
+S06,en,KGFS,/en/library/research/evidence/kgfs/,Access to financial services
+Continuidad,es,S06,/library/research/evidence/possibilities-value/,Posibilidades y valor
+Continuidad,en,S06,/en/library/research/evidence/possibilities-value/,Possibilities and value
+S06,es,Continuidad,/library/research/evidence/c10-s/,Continuidad de admisión
+S06,en,Continuidad,/en/library/research/evidence/c10-s/,Admission continuity
+S01,es,S02,/library/research/evidence/comparative-evidence/,Contrastes transversales
+S01,en,S02,/en/library/research/evidence/comparative-evidence/,Cross-cutting comparisons
+S02,es,S01,/library/research/evidence/software-accessibility/,Accesibilidad en sistemas software
+S02,en,S01,/en/library/research/evidence/software-accessibility/,Accessibility in software systems
+S01,es,S04,/library/research/evidence/empirical-identification/,Identificación empírica
+S01,en,S04,/en/library/research/evidence/empirical-identification/,Empirical identification
+S04,es,S01,/library/research/evidence/software-accessibility/,Accesibilidad en sistemas software
+S04,en,S01,/en/library/research/evidence/software-accessibility/,Accessibility in software systems
+S01,es,S07,/library/research/evidence/applications-demonstrators/,Aplicaciones y demostradores
+S01,en,S07,/en/library/research/evidence/applications-demonstrators/,Applications and demonstrators
+S07,es,S01,/library/research/evidence/software-accessibility/,Accesibilidad en sistemas software
+S07,en,S01,/en/library/research/evidence/software-accessibility/,Accessibility in software systems
+S02,es,S06,/library/research/evidence/possibilities-value/,Posibilidades y valor
+S02,en,S06,/en/library/research/evidence/possibilities-value/,Possibilities and value
+S06,es,S02,/library/research/evidence/comparative-evidence/,Contrastes transversales
+S06,en,S02,/en/library/research/evidence/comparative-evidence/,Cross-cutting comparisons
+S02,es,S07,/library/research/evidence/applications-demonstrators/,Aplicaciones y demostradores
+S02,en,S07,/en/library/research/evidence/applications-demonstrators/,Applications and demonstrators
+S07,es,S02,/library/research/evidence/comparative-evidence/,Contrastes transversales
+S07,en,S02,/en/library/research/evidence/comparative-evidence/,Cross-cutting comparisons
+S04,es,S05,/library/research/evidence/measurement-traceability/,Medición y trazabilidad
+S04,en,S05,/en/library/research/evidence/measurement-traceability/,Measurement and traceability
+S05,es,S04,/library/research/evidence/empirical-identification/,Identificación empírica
+S05,en,S04,/en/library/research/evidence/empirical-identification/,Empirical identification
+S05,es,S06,/library/research/evidence/possibilities-value/,Posibilidades y valor
+S05,en,S06,/en/library/research/evidence/possibilities-value/,Possibilities and value
+S06,es,S05,/library/research/evidence/measurement-traceability/,Medición y trazabilidad
+S06,en,S05,/en/library/research/evidence/measurement-traceability/,Measurement and traceability
+S06,es,S07,/library/research/evidence/applications-demonstrators/,Aplicaciones y demostradores
+S06,en,S07,/en/library/research/evidence/applications-demonstrators/,Applications and demonstrators
+S07,es,S06,/library/research/evidence/possibilities-value/,Posibilidades y valor
+S07,en,S06,/en/library/research/evidence/possibilities-value/,Possibilities and value
