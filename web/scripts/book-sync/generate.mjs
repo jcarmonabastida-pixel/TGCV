@@ -1,5 +1,6 @@
 import { renderManuscript, renderBibliography } from './render.mjs';
 import { renderGlossary, renderContents } from './collections.mjs';
+import { darkAsset } from './dark-assets.mjs';
 import { sha256 } from './assets.mjs';
 
 export function generateBook({docs,assets,catalog,blobs,references,bibliography}) {
@@ -17,7 +18,10 @@ export function generateBook({docs,assets,catalog,blobs,references,bibliography}
     relations.push({output_path:path,output_sha256:sha256(bytes),source_paths:[...new Set(sources)].sort()});
   }
   const docPath=route=>'web/src/content/docs'+route.slice(0,-1)+'.md';
-  for(const a of assets) put(a.output_path,a.bytes,[a.source_path]);
+  for(const a of assets) {
+    put(a.output_path,a.bytes,[a.source_path]);
+    put(a.output_path.replace(/\.svg$/,'.dark.svg'),darkAsset(a.bytes),[a.source_path]);
+  }
   for(const d of docs.filter(d=>!d.metadata.content_id.startsWith('TV-TERM-'))) {
     put(docPath(catalog.get(d.path).route),renderManuscript(d,originals.get(d.path),dispositions.get(d.path)),[d.path]);
   }
