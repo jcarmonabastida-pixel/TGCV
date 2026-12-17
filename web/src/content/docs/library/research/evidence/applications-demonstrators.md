@@ -9,7 +9,7 @@ pagefind: false
 
 ![Distinción entre evidencia sintética, técnica acotada e industrial.](/images/research/editorial/S07/evidence-levels.es.light.svg)
 
-*Distinción entre evidencia sintética, técnica acotada e industrial.* ([versión oscura](/images/research/editorial/S07/evidence-levels.es.dark.svg))
+*Distinción entre evidencia sintética, técnica acotada e industrial.*
 
 ## Vehículos eléctricos y red: demostrador sintético
 Dos emplazamientos de carga de 11 kW cada uno comparten una capacidad inicial de red de 22 kW. Dos vehículos parten de 20 kWh y requieren 24 kWh a la salida. El universo congelado contiene doce transformaciones candidatas, entre ellas aceptar carga, aplazarla, reducir potencia, redirigir, reservar capacidad y descargar bajo condiciones explícitas. Los predicados utilizan estado y contexto previos, no resultados futuros.
@@ -20,7 +20,7 @@ La comparación convencional reutiliza exactamente la función de admisibilidad:
 
 ![Restricción de capacidad y cierre de dos opciones en el demostrador sintético.](/images/research/editorial/S07/ev-grid.es.light.svg)
 
-*Restricción de capacidad y cierre de dos opciones en el demostrador sintético.* ([versión oscura](/images/research/editorial/S07/ev-grid.es.dark.svg))
+*Restricción de capacidad y cierre de dos opciones en el demostrador sintético.*
 
 ## Recuperación funcional de infraestructura cloud — candidato condicionado
 

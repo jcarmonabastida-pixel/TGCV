@@ -34,18 +34,26 @@ Las últimas cinco etiquetas se mantienen como referencias al cuestionario hasta
 
 ![Trazabilidad desde la pregunta hasta la medida reconstruida.](/images/research/editorial/S05/measurement-trace.es.light.svg)
 
-*Trazabilidad desde la pregunta hasta la medida reconstruida.* ([versión oscura](/images/research/editorial/S05/measurement-trace.es.dark.svg))
+*Trazabilidad desde la pregunta hasta la medida reconstruida.*
 
 ![Recuentos afirmativos por indicador en 5.551 hogares.](/images/research/editorial/S05/indicator-counts.es.light.svg)
 
-*Recuentos afirmativos por indicador en 5.551 hogares.* ([versión oscura](/images/research/editorial/S05/indicator-counts.es.dark.svg))
+*Recuentos afirmativos por indicador en 5.551 hogares.*
 
 ## Estandarización y agregación
-Cada indicador x_i se estandariza como z_i = (x_i − media(x_i))/s_i, donde s_i es la desviación típica muestral. La expresión histórica suma z1 + 2z2 + z4 + ... + z14: duplica la segunda dimensión y omite la tercera. La reconstrucción conserva esta anomalía explícitamente; corregirla sería una especificación diferente, no una reproducción fiel.
+Cada indicador <math><msub><mi>x</mi><mi>i</mi></msub></math> se estandariza utilizando su media y desviación típica muestral <math><msub><mi>s</mi><mi>i</mi></msub></math>.
+
+<div class="editorial-equation"><math display="block"><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><msub><mi>x</mi><mi>i</mi></msub><mo>¯</mo></mover></mrow><msub><mi>s</mi><mi>i</mi></msub></mfrac></mrow></math></div>
+
+La expresión histórica es:
+
+<div class="editorial-equation"><math display="block"><mrow><mi>I</mi><mo>=</mo><msub><mi>z</mi><mn>1</mn></msub><mo>+</mo><mn>2</mn><msub><mi>z</mi><mn>2</mn></msub><mo>+</mo><msub><mi>z</mi><mn>4</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>z</mi><mn>14</mn></msub></mrow></math></div>
+
+Esta regla duplica la segunda dimensión y omite la tercera. La reconstrucción conserva esta anomalía explícitamente; corregirla sería una especificación diferente, no una reproducción fiel.
 
 ![Pesos de la regla histórica, incluida la duplicación y omisión.](/images/research/editorial/S05/historical-weights.es.light.svg)
 
-*Pesos de la regla histórica, incluida la duplicación y omisión.* ([versión oscura](/images/research/editorial/S05/historical-weights.es.dark.svg))
+*Pesos de la regla histórica, incluida la duplicación y omisión.*
 
 ## Resultado de la reconstrucción
 N = 5551; media aproximadamente cero; desviación típica muestral 8,218129454; mínimo −5,965017097; máximo 53,466739700; cero valores faltantes en el índice construido. El expediente verifica la cadena operacional completa dentro del alcance fijado. Los datos no contenían el índice ni sus indicadores precomputados. La media cero es consecuencia de la estandarización, no ausencia de autonomía; el índice agregado no está estandarizado a varianza unitaria. Cero faltantes en el índice no implica ausencia de no respuesta en el cuestionario.

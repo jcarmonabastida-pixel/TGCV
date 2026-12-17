@@ -8,7 +8,6 @@ Las investigaciones examinan aspectos complementarios de TGCV. El mapa organiza 
 
 ![Mapa de contribuciones científicas](/images/research/editorial/Mapa/scientific-chain-expanded.es.light.svg)
 
-[Versión oscura](/images/research/editorial/Mapa/scientific-chain-expanded.es.dark.svg)
 
 ## Fichas nucleares
 

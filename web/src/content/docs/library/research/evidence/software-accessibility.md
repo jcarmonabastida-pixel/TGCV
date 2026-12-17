@@ -9,7 +9,7 @@ pagefind: false
 
 ![Distinción entre estructura, accesibilidad y ejecución.](/images/research/editorial/S01/software-chain.es.light.svg)
 
-*Distinción entre estructura, accesibilidad y ejecución.* ([versión oscura](/images/research/editorial/S01/software-chain.es.dark.svg))
+*Distinción entre estructura, accesibilidad y ejecución.*
 
 ## Adaptación de recursos y servicio
 SWIM ofrece un caso de adaptación de servidores y nivel de servicio. Una acción definida puede no ser admisible: retirar un servidor cuando solo queda uno. La reconstrucción de la variante Reactive 0 separa admisibilidad previa y selección posterior. Cambia la accesibilidad de añadir servidores en los intervalos 600–660 y 4680–4740, y de retirarlos en 660–3960 y 3960–4680. Los límites de capacidad condicionan ambas familias; los ajustes de servicio son otra familia.
@@ -19,7 +19,7 @@ Un análisis secundario de la misma ejecución, sin nueva simulación, reconstru
 
 ![Trayectoria observada de recursos en SWIM.](/images/research/editorial/S01/swim-traj-state.es.light.svg)
 
-*Trayectoria observada de recursos en SWIM.* ([versión oscura](/images/research/editorial/S01/swim-traj-state.es.dark.svg))
+*Trayectoria observada de recursos en SWIM.*
 
 ## Accesibilidad y política
 La segunda variante de adaptación conserva la separación analítica entre candidatos, accesibilidad previa, selección y ejecución en los puntos inspeccionados. Coincidencias temporales y parciales de variables no acreditan equivalencia completa de estados y contextos; las historias y el orden de eventos pueden diferir. No se demuestra invariancia general ante cambios de política.
@@ -29,14 +29,14 @@ VIATRA aporta una ejecución serial de una instancia congelada de transformació
 
 ![Observación de ejecuciones de reglas de modelos.](/images/research/editorial/S01/viatra-observation.es.light.svg)
 
-*Observación de ejecuciones de reglas de modelos.* ([versión oscura](/images/research/editorial/S01/viatra-observation.es.dark.svg))
+*Observación de ejecuciones de reglas de modelos.*
 
 ## Cuando la accesibilidad no puede determinarse
 Una reevaluación de una opción de transformación distingue definición nativa del candidato y condiciones materiales de admisibilidad. De tres condiciones materiales, una quedó resuelta mediante evidencia nativa y dos sin resolver. La reparación del ejecutor corrigió una incoherencia interna sin modificar las entradas congeladas ni la conclusión científica: accesibilidad indeterminada. Se activó la parada prevista; no se completó el contraste comparativo. No se usaron resultados posteriores ni se introdujo una estimación causal o de valor. La ausencia de evidencia suficiente no equivale a inaccesibilidad.
 
 ![Una cuestión resuelta y dos abiertas: abstención de identificación.](/images/research/editorial/S01/o3-abstention.es.light.svg)
 
-*Una cuestión resuelta y dos abiertas: abstención de identificación.* ([versión oscura](/images/research/editorial/S01/o3-abstention.es.dark.svg))
+*Una cuestión resuelta y dos abiertas: abstención de identificación.*
 
 ## Contribución y límites
 SWIM aporta reconstrucción de accesibilidad y trayectorias; VIATRA, observabilidad de ejecución controlada; la reevaluación, disciplina de abstención cuando faltan condiciones. Son contribuciones metodológicas distintas, no una demostración de generalidad, superioridad, causalidad o utilidad industrial. Una ejecución reproducible y una identificación científica válida son requisitos diferentes.

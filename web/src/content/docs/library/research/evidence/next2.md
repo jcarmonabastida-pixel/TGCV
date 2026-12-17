@@ -15,7 +15,6 @@ Antes de decidir, el agente recibe el estado actual, cuatro acciones posibles y 
 
 ![Información disponible antes de decidir y realización posterior](/images/research/editorial/TI/ILL-01.es.light.svg)
 
-[Versión oscura](/images/research/editorial/TI/ILL-01.es.dark.svg)
 
 ## Hallazgo principal
 El contraste global no aportó evidencia suficiente de la diferencia prevista entre las condiciones. Esto no demuestra que sean equivalentes ni que el mecanismo sea imposible.
@@ -25,7 +24,6 @@ El diseño cruza cuatro dominios, cinco operacionalizaciones del espacio futuro,
 
 ![Diseño y contraste primario](/images/research/editorial/TI/ti-design.es.light.svg)
 
-[Versión oscura](/images/research/editorial/TI/ti-design.es.dark.svg)
 
 El contraste directo preespecificado compara la condición informativa y la nula no informativa. Se registraron 22.435 decisiones válidas en total, 11.182 en la comparación primaria. Se empleó regresión logística de efectos mixtos, con intercepto aleatorio por unidad de decisión y ajustes por presentación, operacionalización y dominio. El modelo completo incorpora la interacción triple identidad de acción × asignación futura × condición de mapeo; el reducido omite esa interacción triple.
 

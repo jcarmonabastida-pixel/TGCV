@@ -23,7 +23,7 @@ En la población congelada ambos objetos son distinguibles: pueden cambiar las t
 
 ![Dos conjuntos de transformaciones diferentes conducen a los mismos sucesores potenciales. Ejemplo conceptual.](/images/research/editorial/Rust/rust-distinction.es.light.svg)
 
-*Dos conjuntos de transformaciones diferentes conducen a los mismos sucesores potenciales. Ejemplo conceptual.* ([versión oscura](/images/research/editorial/Rust/rust-distinction.es.dark.svg))
+*Dos conjuntos de transformaciones diferentes conducen a los mismos sucesores potenciales. Ejemplo conceptual.*
 
 ## Diseño
 
@@ -32,7 +32,7 @@ Se analizaron 516.061 pares de versiones adyacentes ordenadas por fecha de creac
 
 ![Ejemplos de persistencia, expansión, contracción y reconfiguración de conjuntos.](/images/research/editorial/Rust/rust-changes.es.light.svg)
 
-*Ejemplos de persistencia, expansión, contracción y reconfiguración de conjuntos.* ([versión oscura](/images/research/editorial/Rust/rust-changes.es.dark.svg))
+*Ejemplos de persistencia, expansión, contracción y reconfiguración de conjuntos.*
 
 ## Resultados
 
@@ -41,7 +41,7 @@ Persistencia: 77.858; expansión: 8.295; contracción: 3.786; reconfiguración: 
 
 ![Distribución de los 516.061 pares temporales por tipo de cambio.](/images/research/editorial/Rust/rust-results.es.light.svg)
 
-*Distribución de los 516.061 pares temporales por tipo de cambio.* ([versión oscura](/images/research/editorial/Rust/rust-results.es.dark.svg))
+*Distribución de los 516.061 pares temporales por tipo de cambio.*
 
 El 84,91 % de los pares presenta cambios. Entre los 438.203 pares no persistentes, el 36,5 % conserva los sucesores potenciales y el 63,5 % los modifica. Los porcentajes se calculan sobre esa población, no sobre una muestra.
 

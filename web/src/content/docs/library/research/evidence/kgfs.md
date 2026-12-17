@@ -21,7 +21,7 @@ La asignación aleatoria de apertura temprana permite identificar una contribuci
 
 ![Esquema de intervención asignada, capacidades accesibles y trayectorias; no demuestra mediación exclusiva.](/images/research/editorial/KGFS/kgfs-chain.es.light.svg)
 
-*Esquema de intervención asignada, capacidades accesibles y trayectorias; no demuestra mediación exclusiva.* ([versión oscura](/images/research/editorial/KGFS/kgfs-chain.es.dark.svg))
+*Esquema de intervención asignada, capacidades accesibles y trayectorias; no demuestra mediación exclusiva.*
 
 ## Diseño
 
@@ -30,7 +30,7 @@ El estudio comprende 101 áreas de servicio (50 agrupaciones emparejadas, una de
 
 ![Préstamos, ahorro, seguros y asesoramiento: disponibilidad, no utilización efectiva.](/images/research/editorial/KGFS/kgfs-capabilities.es.light.svg)
 
-*Préstamos, ahorro, seguros y asesoramiento: disponibilidad, no utilización efectiva.* ([versión oscura](/images/research/editorial/KGFS/kgfs-capabilities.es.dark.svg))
+*Préstamos, ahorro, seguros y asesoramiento: disponibilidad, no utilización efectiva.*
 
 ## Resultados
 
@@ -39,7 +39,7 @@ La reconstrucción distingue exposición estructural de utilización efectiva y 
 
 ![Asignación por área de servicio y seguimiento; esquema conceptual.](/images/research/editorial/KGFS/kgfs-design.es.light.svg)
 
-*Asignación por área de servicio y seguimiento; esquema conceptual.* ([versión oscura](/images/research/editorial/KGFS/kgfs-design.es.dark.svg))
+*Asignación por área de servicio y seguimiento; esquema conceptual.*
 
 La identificación causal procede de la asignación aleatoria del estudio original. La aportación TGCV consiste en representar esa intervención como expansión estructural de accesibilidad sin utilizar las respuestas posteriores para definirla. La utilización de productos no es un requisito para identificar el efecto de la intervención asignada; esto no identifica por separado todas las vías mediadoras.
 

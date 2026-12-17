@@ -9,7 +9,7 @@ pagefind: false
 
 ![De estados observados a accesibilidad: requisitos de identificación.](/images/research/editorial/S04/identification-chain.es.light.svg)
 
-*De estados observados a accesibilidad: requisitos de identificación.* ([versión oscura](/images/research/editorial/S04/identification-chain.es.dark.svg))
+*De estados observados a accesibilidad: requisitos de identificación.*
 
 ## Egipto: reconstruir estados no basta
 El archivo de replicación del experimento sobre exportación y desempeño empresarial permite reconstruir el estado inicial de la muestra identificada, el estado posterior del subconjunto longitudinal y sus cambios descriptivos. Se inspeccionaron documentación, programas Stata y datos sin ejecutar los programas ni estimar efectos. Asignación, participación, categorías de producto, pedidos, producción, calidad y formación no proporcionan un predicado explícito de accesibilidad previo a la selección. No se identifica el universo mediante la unión retrospectiva de configuraciones ni se reconstruyen los conjuntos accesibles inicial y final. Resultado parcial, no refutación de los resultados causales convencionales.
@@ -22,14 +22,14 @@ En Acayucan, México (2006–2009), el estudio de Gonzalez-Navarro y Quintana-Do
 
 ![Cinco funciones candidatas definidas previamente.](/images/research/editorial/S04/paving-functions.es.light.svg)
 
-*Cinco funciones candidatas definidas previamente.* ([versión oscura](/images/research/editorial/S04/paving-functions.es.dark.svg))
+*Cinco funciones candidatas definidas previamente.*
 
 ## Comparar sin confundir los casos
 Egipto reconstruye estados y cambios; India ofrece estados parciales y distingue oferta de realización; Acayucan añade un universo funcional definido ex ante y conectividad observable. Ninguno identifica por completo el predicado de admisibilidad requerido. Son casos distintos, no etapas de un mismo experimento ni muestras combinables. La ficha nuclear de infraestructura urbana mexicana estudia otro conjunto de datos y un contraste acotado de factibilidad mínima; no debe confundirse con Acayucan. La ficha financiera KGFS aporta un contraste de intervención asignada, no identificación exclusiva de mediación por accesibilidad.
 
 ![Comparación de lo identificado y lo no identificado.](/images/research/editorial/S04/identification-matrix.es.light.svg)
 
-*Comparación de lo identificado y lo no identificado.* ([versión oscura](/images/research/editorial/S04/identification-matrix.es.dark.svg))
+*Comparación de lo identificado y lo no identificado.*
 
 ## Contribución y límites
 La evidencia delimita los requisitos de identificación empírica: universo prospectivo, reglas de admisibilidad justificadas, observaciones anteriores a la decisión y separación de ejecución y resultados. La falta de identificación no equivale a ausencia de posibilidades. No se establece causalidad general, Inteligencia Transformacional ni construcción de valor. No se repiten análisis de resultados para rescatar la identificación.

@@ -12,14 +12,14 @@ El experimento sintético mínimo implementa una capa externa S' → O → V*. S
 
 ![Separación entre posibilidades, ejecución, resultado y valoración.](/images/research/editorial/S06/value-chain.es.light.svg)
 
-*Separación entre posibilidades, ejecución, resultado y valoración.* ([versión oscura](/images/research/editorial/S06/value-chain.es.dark.svg))
+*Separación entre posibilidades, ejecución, resultado y valoración.*
 
 ## Más posibilidades, mismo resultado
 Dos construcciones sintéticas emparejadas, A y B, contienen 100 instancias cada una. En todas aumenta en una unidad la cardinalidad del conjunto accesible y la variación de valor es cero. Bajo la política determinista especificada no cambia la trayectoria realizada. Dos ejecuciones/reconstrucciones independientes reproducen el mismo hash canónico dentro de cada construcción. Son 200 instancias sintéticas, no 400 observaciones independientes ni evidencia industrial. El resultado demuestra la posibilidad de separación, no que aumentar accesibilidad deje generalmente inalterado el valor.
 
 ![Controles sintéticos de cambios en accesibilidad y valor.](/images/research/editorial/S06/value-controls.es.light.svg)
 
-*Controles sintéticos de cambios en accesibilidad y valor.* ([versión oscura](/images/research/editorial/S06/value-controls.es.dark.svg))
+*Controles sintéticos de cambios en accesibilidad y valor.*
 
 ## De la trayectoria al valor
 La ficha nuclear de continuidad de admisión examina contribuciones causales condicionadas en un banco sintético: tres condiciones positivas, dos adversas y cuatro de dirección incierta. No contradice los ejemplos anteriores: diferentes mecanismos, condiciones y criterios pueden producir resultados distintos. No se combinan muestras ni se interpreta la distribución como probabilidad en sistemas reales.
