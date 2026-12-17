@@ -33,7 +33,7 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
  <label class="moi-area-picker">{en?'Your area':'Tu ámbito'} <select data-moi-area><option value="">{en?'Select an area':'Selecciona un ámbito'}</option>{catalog.areas.map(a=><option value={a.id}>{a.label[lang]}</option>)}</select></label>
  <button type="button" data-clear hidden>{en?'Clear selection':'Limpiar selección'}</button>
  <details data-moi-preview hidden class="moi-preview">
-  <summary>{en?'Explore your opportunities':'Explora tus oportunidades'}</summary>
+  <summary>{en?'Related opportunities':'Oportunidades relacionadas'}</summary>
   <div data-home-cards class="moi-results"></div>
   {nodes.flatMap(n=>catalog.areas.map(a=><span data-preview-need={n.id} data-preview-area={a.id} data-result-count={query(catalog,{need:n.id,area:a.id,locale:lang}).length} hidden/>))}
  </details>
