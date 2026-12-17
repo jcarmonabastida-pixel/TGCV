@@ -321,3 +321,8 @@ Decisión de Dirección: [DEC-WEB-STARLIGHT-003](DEC-WEB-STARLIGHT-003.md). Cand
 ## DEC-WEB-STARLIGHT-003 · CTA Home a Mapa de oportunidades (2026-12-17)
 
 En la sección «De la exploración a la práctica» / «From exploration to practice», después de las cinco áreas y su nota, incorporar CTA editorial centrado en terracota CV, sin subrayado en reposo, flecha derecha y foco visible. Copy ES: «Descubre el mapa de oportunidades»; EN: «Explore the opportunity map». Destinos `/library/research/opportunities/#_top` y `/en/library/research/opportunities/#_top`. Mantener composición y contenidos restantes. Candidato `3cb4ced47b991a4148bd8b08d6773f39978dae81`; compilación y QA visual pendientes.
+
+
+## DEC-WEB-STARLIGHT-003 · Armonización de CTA Home (2026-12-17)
+
+Decisión aprobada: «Aprende sus fundamentos» / «Learn their foundations» sustituye el CTA anterior de Cuatro conceptos que se complementan, conservando destino Aprende y acento TG. «Explora el mapa de oportunidades» / «Explore the opportunity map» sustituye el CTA anterior de De la exploración a la práctica, conservando destino Starlight y acento CV. Ambos sin subrayado en reposo, flecha derecha, subrayado del texto en hover/foco y foco visible. Esta decisión prevalece sobre formulaciones anteriores. Candidato `8e92c7bd297fbffb5a611a6b5d91d0eb5c05333a`; QA renderizada pendiente.
