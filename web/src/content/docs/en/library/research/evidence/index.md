@@ -1,6 +1,5 @@
 ---
 title: "Evidence index"
-pagefind: false
 ---
 
 

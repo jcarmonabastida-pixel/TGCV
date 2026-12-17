@@ -1,6 +1,5 @@
 ---
 title: "Transformational Intelligence: from operationalization to experimental discrimination"
-pagefind: false
 ---
 
 

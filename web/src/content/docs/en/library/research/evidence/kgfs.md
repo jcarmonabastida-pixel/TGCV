@@ -1,6 +1,5 @@
 ---
 title: "Financial accessibility and household trajectories"
-pagefind: false
 ---
 
 

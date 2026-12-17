@@ -1,6 +1,5 @@
 ---
 title: "Empirical identification: from observed changes to accessible possibilities"
-pagefind: false
 ---
 
 

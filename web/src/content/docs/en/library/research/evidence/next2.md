@@ -1,6 +1,5 @@
 ---
 title: "Decision selection under future correspondences"
-pagefind: false
 ---
 
 **Isolated review candidate — not authorized for publication.**

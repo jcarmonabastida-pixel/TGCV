@@ -1,6 +1,5 @@
 ---
 title: "Dynamics of transformation spaces in Rust"
-pagefind: false
 ---
 
 

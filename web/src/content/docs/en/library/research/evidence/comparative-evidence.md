@@ -1,6 +1,5 @@
 ---
 title: "Cross-domain contrasts: transfer, equivalence and utility"
-pagefind: false
 ---
 
 

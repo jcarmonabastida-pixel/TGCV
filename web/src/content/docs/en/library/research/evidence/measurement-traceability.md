@@ -1,6 +1,5 @@
 ---
 title: "Measurement and traceability: from questionnaire to indicator"
-pagefind: false
 ---
 
 
