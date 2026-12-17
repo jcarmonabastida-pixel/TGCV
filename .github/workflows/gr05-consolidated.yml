@@ -1,0 +1,39 @@
+name: GR-05 consolidated graphic QA
+on:
+  push:
+    branches: [qa/gr-05-consolidated-001]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify frozen candidate
+        run: git diff --exit-code a885519ffd5c669603622f44309a7fd250a1f4f8 HEAD -- '06_WEB/development/work-packages/PT3/PT3.5-EDITORIAL-REVIEW-001/GRAPHIC-CANDIDATE-v0.1'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps "$ENGINE"
+      - name: Install IBM Plex Sans
+        run: |
+          mkdir -p qa-font
+          curl --fail --location --retry 3 https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.2.6/files/ibm-plex-sans-latin-400-normal.woff2 -o qa-font/IBM-Plex-Sans.woff2
+          sha256sum qa-font/IBM-Plex-Sans.woff2
+      - run: python qa/gr05.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gr05-${{ matrix.engine }}
+          path: gr05-output/
