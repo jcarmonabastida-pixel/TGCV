@@ -1,0 +1,2 @@
+# GR-04 v0.1 — primera intervención
+12 variantes de tres figuras: decision-utility (sustituye GR-01), value-controls (sustituye GR-03), scientific-chain-expanded (candidato alternativo al mapa nuclear, no figura adicional obligatoria). Originales preservados. Barras con escalas separadas, matriz 2×2 y mapa con conexiones discontinuas. Pendiente cotejo semántico de matriz S04, etiquetas y reglas S05, gráficos paralelos S02, resto de activos nucleares, render y QA. No declarar GR-04 completo. No Astro/main.
