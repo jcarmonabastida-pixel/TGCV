@@ -59,3 +59,27 @@ Dirección valora favorablemente el ejemplo OP-07 y autoriza avanzar con el plan
 Necesidades: adaptación, decisiones, valor. Ámbitos: transformación organizativa, alternativas de transformación e inversión. Potencial diferencial ilustrativo, madurez por determinar. Familias AP-03, AP-04, AP-07. Las organizaciones pueden evaluar resultados esperados sin considerar suficientemente opciones futuras; incorporar la evolución del espacio accesible como dimensión adicional de evaluación. No dictamen validado.
 ### Próximo bloque
 CAT-03: matching justificado por necesidad y ámbito, relaciones primarias/secundarias, sin producto cartesiano ni inferencia automática. CAT-04: caracterización contextual y revisión de madurez; CAT-05: equivalencia bilingüe y revisión. Revisar solapamientos OP-07/14 y OP-05/06, sin fusionar automáticamente. No cambios científicos ni implementación.
+
+## CAT-03 · Matching contextual
+Propuesta editorial, no recomendación validada. N1 Adaptarse a condiciones cambiantes; N2 Mejorar la resiliencia; N3 Aprovechar mejor los recursos; N4 Mejorar la toma de decisiones; N5 Innovar y transformar; N6 Construir valor. A1–A5 equivalen a A01–A05 de CAT-01.
+Relaciones directas, complementarias y no establecidas. No establecida no implica inaplicabilidad. Cada fila contiene dos grupos de correspondencias explícitamente propuestos: necesidades directas × ámbitos directos y necesidades complementarias × ámbitos complementarios, con justificación contextual de ambos. No cruzar grupos ni inferir otras combinaciones. Dentro de cada grupo se propone la misma justificación para las combinaciones indicadas, pendiente de revisión granular. Sin puntuaciones, sin inferir potencial/madurez.
+| OP | Necesidades directas | Ámbitos directos | Necesidades complementarias | Ámbitos complementarios | Justificación contextual |
+|---|---|---|---|---|---|
+| OP-01 | N5 | A1,A2,A4 | N3 | A3 | Identificar combinaciones de capacidades existentes para innovar; en operaciones, examinar aprovechamiento de recursos. |
+| OP-02 | N5 | A1,A4 | N3 | A2 | Explorar integración entre organizaciones o tecnologías; en productos, complementar capacidades de servicio. |
+| OP-03 | N3,N4 | A3,A5 | N1 | A4 | Identificar restricciones de procesos o inversiones; en tecnología, revisar condiciones cambiantes. |
+| OP-04 | N3 | A1,A3,A4 | N4 | A5 | Relacionar recursos y capacidades con actuaciones concretas; en inversión, explicitar requisitos. |
+| OP-05 | N5 | A1,A3,A4 | N6 | A5 | Diseñar cambios habilitantes en estructuras, procesos o tecnología; en inversión, explorar contribución contextual. |
+| OP-06 | N5,N1 | A2 | N4 | A4 | Diseñar productos que admitan evolución; en tecnología, comparar arquitecturas y dependencias. |
+| OP-07 | N1,N4 | A1,A5 | N6 | A2 | Preservar opciones ante cambios y decisiones estratégicas; en productos, considerar valor futuro de flexibilidad. |
+| OP-08 | N1,N4 | A1,A5 | N5 | A2,A4 | Comparar secuencias de evolución organizativa o estratégica; en productos y tecnología, explorar rutas de innovación. |
+| OP-09 | N1,N2 | A1,A3,A4 | N3 | A2 | Coordinar cambios dependientes para adaptación y continuidad; en productos, examinar recursos compartidos. |
+| OP-10 | N5,N3 | A1,A4 | N6 | A2 | Combinar capacidades distribuidas; en productos y servicios, explorar valor de cooperación. |
+| OP-11 | N1,N2 | A3,A4 | N3 | A1 | Revisar alternativas operativas y tecnológicas ante cambios; en organización, reconsiderar asignación de recursos. |
+| OP-12 | N2 | A3,A4 | N1 | A1 | Explorar conservación y recuperación de alternativas operativas o técnicas; en organización, adaptar capacidades. |
+| OP-13 | N4,N6 | A1,A2,A3,A4,A5 | — | — | Comparar alternativas de cada ámbito según resultados, actores y criterios contextuales. |
+| OP-14 | N3,N4 | A5 | N6 | A1,A4 | Examinar inversiones habilitantes; en organización y tecnología, explorar valor contextual de capacidades. |
+| OP-15 | N4,N6 | A1,A5 | N5 | A2,A3 | Integrar perspectivas para decisiones organizativas y estratégicas; en productos y procesos, formular oportunidades compartidas. |
+| OP-16 | N6 | A1,A3 | N1 | A2,A4 | Conectar aprendizaje y renovación de capacidades; en productos y tecnología, adaptar decisiones posteriores. |
+
+Interfaz: selección de necesidad y ámbito, mostrar coincidencias directas y complementarias separadas, explicar motivo; sin coincidencias ofrecer cambiar filtros o explorar catálogo completo. Selección de una sola dimensión muestra relaciones de esa dimensión sin afirmar pertinencia conjunta. OP-07 preserva N6 como relación complementaria propuesta en A2, y requiere revisar N6 en A1/A5 (patrón CAT-02); no eliminarla del patrón. Añadir explícitamente N6×A1 y N6×A5 como complementarias: evaluar valor contextual de conservar opciones estratégicas. CAT-04 caracterizar potencial y madurez sin derivarlos del matching. No cambios de código ni ciencia.
