@@ -416,3 +416,10 @@
 @media(max-width:760px){.tgcv-intro .tgcv-library-grid,.tgcv-intro .tgcv-research-grid{grid-template-columns:1fr}}
 
 .sl-markdown-content img:is([src="/icons/systems-thinking.svg"],[src="/icons/systems-engineering.svg"],[src="/icons/transformational-intelligence.svg"],[src="/icons/value-construction.svg"]) { background:transparent; padding:0; border-radius:0; }
+
+/* Shared editorial links in library introductions. */
+.sl-markdown-content :is(.tgcv-intro,.book-cover) a.tgcv-editorial-link:any-link {color:var(--tg);text-decoration:none;}
+.sl-markdown-content :is(.tgcv-intro,.book-cover) :is(.cv,.tgcv-research-card:has(> .cv)) a.tgcv-editorial-link:any-link {color:var(--cv);}
+.sl-markdown-content :is(.tgcv-intro,.book-cover) a.tgcv-editorial-link:is(:hover,:focus-visible) .tgcv-link-label {text-decoration:underline;text-underline-offset:.18em;}
+.sl-markdown-content :is(.tgcv-intro,.book-cover) a.tgcv-editorial-link:focus-visible {outline:2px solid currentColor;outline-offset:4px;}
+.sl-markdown-content :is(.tgcv-intro,.book-cover) .tgcv-link-arrow {display:inline-block;text-decoration:none;}
