@@ -23,9 +23,26 @@ No se detectó un efecto estadísticamente significativo en el resultado acotado
 
 Se definieron aperturas y cierres de seis dimensiones: agua, saneamiento, electricidad, bordillos y medianas, aceras y pavimentación. Una apertura es factible si la cobertura es inferior a uno; un cierre si es superior a cero. La asignación no forma parte de estas reglas.
 
-<ScientificFigure light="/images/research/lot04/urban-universe.es.light.svg" dark="/images/research/lot04/urban-universe.es.dark.svg" alt={"Doce transformaciones candidatas"} caption={"Doce transformaciones candidatas"} />
+<ScientificFigure light="/images/research/editorial/Mexico/urban-universe.es.light.svg" dark="/images/research/editorial/Mexico/urban-universe.es.dark.svg" alt={"Doce transformaciones candidatas"} caption={"Doce transformaciones candidatas"} />
 
 ## Resultados
+
+### Evolución estructural observada
+
+La muestra longitudinal comprende 342 polígonos (166 tratados y 176 controles), observados en ambas rondas. Cada componente del estado es una proporción ponderada de hogares de la muestra con la infraestructura correspondiente.
+
+| Dimensión | Inicial | Posterior |
+|---|---:|---:|
+| Agua | 89,21 % | 91,07 % |
+| Drenaje | 75,51 % | 79,41 % |
+| Electricidad | 98,64 % | 99,15 % |
+| Guarniciones | 47,96 % | 53,16 % |
+| Aceras | 46,26 % | 53,80 % |
+| Pavimentación | 57,09 % | 64,68 % |
+
+Son cambios descriptivos conjuntos, no efectos del tratamiento. Las seis dimensiones presentan cambios positivos y negativos entre polígonos. Las reglas de factibilidad representan un límite estructural mínimo, no mecanismos, recursos o permisos verificados para realizar transformaciones.
+
+### Cambio en las posibilidades de transformación
 
 El indicador es la diferencia entre cardinalidades posterior e inicial:
 
@@ -35,9 +52,17 @@ Ejemplo conceptual: si el conjunto pasa de A, B, C, D a A, B, C, E, su composici
 
 En 342 polígonos longitudinales, 238 presentan cambios en el conjunto accesible y 217 un cambio neto de cardinalidad distinto de cero. El efecto por intención de tratar fue −0,0314; intervalo del 95 % [−0,309; 0,246], p = 0,8354 mediante bootstrap por conglomerados con 9.999 extracciones.
 
-<ScientificFigure light="/images/research/lot04/urban-changes.es.light.svg" dark="/images/research/lot04/urban-changes.es.dark.svg" alt={"Cambios en 342 polígonos"} caption={"Cambios en 342 polígonos"} />
+<ScientificFigure light="/images/research/editorial/Mexico/urban-coverage.es.light.svg" dark="/images/research/editorial/Mexico/urban-coverage.es.dark.svg" alt={"Cobertura inicial y posterior"} caption={"Cobertura descriptiva; no estimación causal"} />
 
-<ScientificFigure light="/images/research/lot04/urban-effect.es.light.svg" dark="/images/research/lot04/urban-effect.es.dark.svg" alt={"Estimación e intervalo del 95 %"} caption={"Estimación e intervalo del 95 %"} />
+<ScientificFigure light="/images/research/editorial/Mexico/urban-changes.es.light.svg" dark="/images/research/editorial/Mexico/urban-changes.es.dark.svg" alt={"Cambios en 342 polígonos"} caption={"Cambios en 342 polígonos"} />
+
+<ScientificFigure light="/images/research/editorial/Mexico/urban-effect.es.light.svg" dark="/images/research/editorial/Mexico/urban-effect.es.dark.svg" alt={"Estimación e intervalo del 95 %"} caption={"Estimación e intervalo del 95 %"} />
+
+### Interpretación del contraste causal
+
+La comparación preespecificada por intención de tratar, sin ajuste por covariables, estima la diferencia entre grupos asignados en el cambio medio neto de cardinalidad, expresado en familias de transformaciones elementales por polígono. La estimación es −0,0314 familias, con error estándar agrupado por municipio de 0,1646 (60 municipios). El intervalo bootstrap incluye efectos negativos y positivos. De los 342 polígonos, 125 tienen cambio neto cero; 21 de ellos cambian, no obstante, la composición del conjunto (238 menos 217). Esto ilustra por qué la cardinalidad no basta para caracterizar la composición.
+
+El resultado no establece equivalencia ni ausencia de efecto. Se refiere exclusivamente al indicador escalar congelado y a los predicados mínimos de factibilidad, no a la mejora de infraestructura en sí ni a la accesibilidad mecanística. A diferencia de KGFS, que estudia trayectorias posteriores a una expansión estructural asignada, este contraste pregunta si la asignación modifica la propia medida reconstruida de accesibilidad. Los resultados no son contradictorios ni establecen conjuntamente una cadena causal completa.
 
 ## Comprobaciones
 
@@ -45,7 +70,7 @@ El resultado se fijó antes del contraste como diferencia entre cardinalidades p
 
 ## Límites y preguntas abiertas
 
-La interferencia municipal sigue sin resolverse. No se ejecutó la vía hacia el valor. La ausencia de significación no demuestra efecto cero.
+Los 60 municipios contienen ambos grupos asignados; la saturación municipal y la interferencia siguen sin resolverse. Los resultados de valor inmobiliario se observan solo en 138 de 342 polígonos (204 ausentes), y el mecanismo previo de selección del resultado no se recupera de los scripts depositados. No se ejecutó ninguna regresión de valor. Esta carencia es independiente del indicador estructural. La ausencia de significación no demuestra efecto cero.
 
 ## Relación con TGCV
 
@@ -54,3 +79,11 @@ Demuestra la viabilidad metodológica de un contraste falsable acotado, no una c
 ## Referencias científicas
 
 McIntosh, Alegría, Ordóñez y Zenteno (2018), The Neighborhood Impacts of Local Infrastructure Investment: Evidence from Urban Mexico. [DOI 10.1257/app.20160429](https://doi.org/10.1257/app.20160429). OpenICPSR 113705, versión 1. Informe TGCV de cierre causal.
+
+## Lecturas relacionadas
+
+- [Dinámica de transformaciones en Rust](/library/research/evidence/rust-dynamics/)
+- [Acceso a servicios financieros](/library/research/evidence/kgfs/)
+- [Identificación empírica](/library/research/evidence/empirical-identification/)
+
+[Volver al índice de evidencias](/library/research/evidence/)
