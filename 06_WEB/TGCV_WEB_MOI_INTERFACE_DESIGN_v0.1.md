@@ -48,3 +48,25 @@ Home cinco ámbitos: transformación organizativa, innovación de productos y se
 Necesidad del visitante → mecanismo TGCV (alternativas, condiciones de accesibilidad, cambios de contexto) → potencial → evidencia y estado de oportunidad concreta → siguiente paso permitido. Presentar límites sin convertirlos en el titular de cada tarjeta. Sin rankings ni porcentajes de madurez, sin prometer utilidad. Industrial Track PROPOSED, sin autorización permanente. No confundir demostradores web con R3 industrial.
 ### Siguiente bloque
 Modelo de información: relaciones muchos-a-muchos, ficha de oportunidad, separación de estados de evidencia y progresión, trazabilidad y textos ES/EN. No implementación autorizada.
+
+
+## Bloque 02 · Modelo de información y madurez (2026-12-17)
+Propuesta de diseño pendiente de aceptación. Base: bloque 01 y MOI CURRENT/CONTROLLED fijado allí. Tres entradas al mismo modelo: necesidades, ámbitos, oportunidades. No crear tres mapas ni nueva página principal.
+### Clasificación editorial de necesidades (provisional)
+- Adaptarse a condiciones cambiantes / Adapt to changing conditions: evolución de posibilidades.
+- Mejorar la resiliencia / Improve resilience: alternativas de recuperación y reconfiguración.
+- Aprovechar mejor los recursos / Make better use of resources: condiciones habilitantes y restrictivas.
+- Mejorar la toma de decisiones / Improve decision-making: comprender y comparar alternativas.
+- Innovar y transformar / Innovate and transform: configuraciones y trayectorias.
+- Construir valor / Build value: transformaciones, resultados, propósitos y contextos.
+No son capacidades demostradas ni taxonomía científica. Iconos originales TGCV a diseñar/reutilizar tras auditoría.
+### Modelo lógico
+Entidades: Need (id, label ES/EN, description ES/EN); Area (cinco ámbitos Home); Scenario (seis escenarios Starlight); Opportunity (ID canónico, hipótesis, mecanismo, potencial, evidencia, estado, límite, siguiente operación permitida, fuentes); Relation (origen, destino, tipo, justificación, fuente, estado editorial propuesto/verificado). Relaciones muchos-a-muchos, sin inferencia transitiva automática. Ausencia de oportunidad vinculada significa no incorporada al MOI controlado, no ausencia de potencial. Boceto red tres filas: necesidades, ámbitos, oportunidades; conexiones ilustrativas no verificadas.
+### Ficha de oportunidad
+Vista breve: nombre, necesidad, perspectiva TGCV, potencial, estado y enlace. Vista ampliada: hipótesis, mecanismo, evidencia y procedencia, brecha, límites de afirmación, siguiente paso permitido, referencia exacta. Campos bilingües; identificadores y estados canónicos invariantes. No publicar datos no verificados.
+### Madurez y potencial
+Potencial cualitativo: qué podría investigarse/aplicarse, sin puntuación, ranking, tamaño de mercado ni impacto estimado. Madurez: SIGNAL, R1, R2, R3, R4, R5 según taxonomía canónica; HOLD separado como estado de bloqueo, conservar descripción original y evidencia subyacente (MOI-03 R1 boundary evidence, MOI-04 closed-inconclusive). No equiparar HOLD a cero ni asignar R1 a MOI-04. No usar porcentaje ni barra de progreso cuantitativa; preferir etiqueta y recorrido discreto de estados, sin insinuar avance inevitable. Los dos R1 y dos HOLD vigentes se mantienen. No confundir demostradores web con R3 industrial.
+### Correspondencias iniciales
+Infraestructuras digitales: MOI-01 y MOI-02; fabricación: MOI-03; decisiones reguladas: MOI-04 transversal sin escenario explícito. Necesidades sugeridas para revisión editorial: MOI-01 resiliencia/adaptación/decisiones; MOI-02 adaptación/decisiones; MOI-03 recursos/adaptación; MOI-04 decisiones. No afirmar utilidad ni asignar otros vínculos sin justificación.
+### Reglas de interacción
+Selección por necesidad o ámbito muestra escenarios y oportunidades vinculados diferenciados; ficha de oportunidad conserva estado y límites; sin coincidencias controladas mostrar mensaje explícito y escenarios potenciales separados. Acceso a evidencia y detalle Starlight; siguiente paso permitido no equivale a autorización. Accesibilidad teclado, no depender del color, ES/EN, claro/oscuro y responsive. Siguiente bloque: arquitectura de experiencia e interacción.
