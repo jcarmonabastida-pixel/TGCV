@@ -1,8 +1,10 @@
-type Catalog = typeof import('./moi-catalog.json');
+type Catalog = typeof import('./moi-public-catalog.json');
 export type Selection = { need?: string; area?: string; op?: string };
-export type QueryOptions = Pick<Selection, 'need' | 'area'> & { locale?: 'es' | 'en' };
+export type QueryOptions = Selection & { locale?: 'es' | 'en' };
 export type Context = Catalog['matches'][number] & { characterization: Catalog['characterizations'][number] | null };
 export type QueryResult = { id: string; title: string; opportunity: Catalog['opportunities'][number]; contexts: Context[] };
 export function query(catalog: Catalog, options?: QueryOptions): QueryResult[];
 export function readSelection(params: URLSearchParams): Selection;
 export function writeSelection(selection: Selection): string;
+export function selectionUrl(base: string | URL, selection: Selection): URL;
+export function validSelection(catalog: Catalog, selection: Selection): Selection;

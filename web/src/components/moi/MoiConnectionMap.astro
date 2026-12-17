@@ -1,5 +1,5 @@
 ---
-import catalog from '../../lib/moi/moi-catalog.json';
+import catalog from '../../lib/moi/moi-public-catalog.json';
 import { query } from '../../lib/moi/moi-query.mjs';
 interface Props { lang: 'es' | 'en' }
 const {lang}=Astro.props;
@@ -24,16 +24,18 @@ const families=catalog.families.map(f=>({...f,count:query(catalog).filter(o=>o.o
   {catalog.areas.map(a=><button type="button" data-area={a.id} aria-pressed="false">{a.label[lang]}</button>)}
  </fieldset>
  <button type="button" data-reset>{en?'Clear selection':'Limpiar selección'}</button>
+ <button type="button" data-return hidden>{en?'Return to the opportunity space':'Volver al espacio de oportunidades'}</button>
  <p role="status" data-summary>{en?'Proposed opportunities:':'Oportunidades propuestas:'} {catalog.opportunities.length}</p>
  <h3>{en?'Opportunity space':'Espacio de oportunidades'}</h3>
  <p>{en?'Contextual proposals, not rankings or evidence of impact.':'Propuestas contextuales, no rankings ni evidencia de impacto.'}</p>
  <div data-results class="moi-results">{query(catalog,{locale:lang}).map(o=><article class="moi-result"><h4>{o.title}</h4><p>{o.opportunity.contribution[lang]}</p><small>{en?'Contexts':'Contextos'}: {o.contexts.length}</small></article>)}</div>
 </section>
 <script>
- import catalog from '../../lib/moi/moi-catalog.json';
+ import catalog from '../../lib/moi/moi-public-catalog.json';
  import {renderOpportunityCards} from './renderOpportunityCards';
  import './opportunity-cards.css';
- import {query,readSelection,writeSelection} from '../../lib/moi/moi-query.mjs';
+ import {query,readSelection} from '../../lib/moi/moi-query.mjs';
+ import {syncMoiLanguageLinks,pushMoiSelection} from '../../lib/moi/moi-navigation';
  const root=document.querySelector<HTMLElement>('[data-moi-map]');
  const mount=document.getElementById('moi-explorer-mount');
  if(root&&mount){
@@ -43,7 +45,9 @@ const families=catalog.families.map(f=>({...f,count:query(catalog).filter(o=>o.o
   const areaButtons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-area]'));
   let selection=readSelection(new URLSearchParams(location.search));
   function render(){
-   const results=query(catalog,{need:selection.need,area:selection.area,locale:lang});
+   const results=query(catalog,{...selection,locale:lang});
+   syncMoiLanguageLinks(selection);
+   const back=root!.querySelector<HTMLButtonElement>('[data-return]');if(back)back.hidden=selection.op==null;
    needButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.need===(selection.need??''))));
    areaButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.area===(selection.area??''))));
    root!.querySelectorAll<HTMLElement>('[data-family]').forEach(f=>{
@@ -58,14 +62,12 @@ const families=catalog.families.map(f=>({...f,count:query(catalog).filter(o=>o.o
    }
   }
   function update(){
-   const url=new URL(location.href);
-   for(const k of ['need','area','op'])url.searchParams.delete(k);
-   new URLSearchParams(writeSelection(selection)).forEach((v,k)=>url.searchParams.set(k,v));
-   history.pushState(null,'',url);
+   pushMoiSelection(selection);
    render();
   }
   needButtons.forEach(b=>b.addEventListener('click',()=>{selection={need:b.dataset.need||undefined,area:selection.area};update()}));
   areaButtons.forEach(b=>b.addEventListener('click',()=>{selection={need:selection.need,area:b.dataset.area||undefined};update()}));
+  root.querySelector('[data-return]')?.addEventListener('click',()=>{selection={need:selection.need,area:selection.area};update();root!.querySelector<HTMLButtonElement>('[data-reset]')?.focus()});
   root.querySelector('[data-reset]')?.addEventListener('click',()=>{selection={};update()});
   window.addEventListener('popstate',()=>{selection=readSelection(new URLSearchParams(location.search));render()});
   render();

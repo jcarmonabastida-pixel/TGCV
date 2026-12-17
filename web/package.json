@@ -18,10 +18,15 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test tests/e2e/",
     "test:a11y": "playwright test tests/a11y/",
-    "validate": "npm run check && npm run lint && npm run format:check && npm run test && npm run build",
+    "validate": "npm run check && npm run lint && npm run format:check && npm run test && npm run test:moi && npm run build",
     "visual:prepare": "node scripts/prepare-visual-fonts.mjs",
-    "prebuild": "npm run visual:prepare",
-    "predev": "npm run visual:prepare"
+    "prebuild": "npm run moi:check && npm run visual:prepare",
+    "predev": "npm run moi:check && npm run visual:prepare",
+    "moi:prepare": "node scripts/prepare-moi-public.mjs",
+    "moi:check": "node scripts/prepare-moi-public.mjs --check",
+    "test:moi": "node --test scripts/moi-proto-07.test.mjs",
+    "moi:bundle-check": "node scripts/check-moi-bundle.mjs",
+    "postbuild": "npm run moi:bundle-check"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.0",

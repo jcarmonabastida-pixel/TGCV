@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '../../lib/site-navigation';
-import catalog from '../../lib/moi/moi-catalog.json';
+import catalog from '../../lib/moi/moi-public-catalog.json';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const en = lang === 'en';
@@ -38,6 +38,8 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
  <p><a data-moi-link href={route+'#_top'}>{en?'Explore the opportunity map':'Explora el mapa de oportunidades'} <span aria-hidden="true">→</span></a></p>
 </section>
 <script>
+ import {readSelection,selectionUrl} from '../../lib/moi/moi-query.mjs';
+ import {syncMoiLanguageLinks,pushMoiSelection} from '../../lib/moi/moi-navigation';
  import {renderOpportunityCards} from '../moi/renderOpportunityCards';
  import '../moi/opportunity-cards.css';
  document.querySelectorAll<HTMLElement>('[data-moi-constellation]').forEach(root=>{
@@ -52,7 +54,7 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
   let selected:HTMLButtonElement|undefined;
   const initial=perspective.textContent;
   const initialHref=link.href;
-  function select(button?:HTMLButtonElement){
+  function select(button?:HTMLButtonElement,updateUrl=true){
    selected=button;
    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
    root.querySelectorAll<SVGLineElement>('[data-connection]').forEach(line=>line.classList.toggle('is-selected',line.dataset.connection===button?.dataset.need));
@@ -60,13 +62,21 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
    const need=button?.dataset.need, areaId=area!.value;
    const complete=Boolean(need&&areaId);
    const en=document.documentElement.lang.startsWith('en');
-   const url=new URL(initialHref);if(need)url.searchParams.set('need',need);if(areaId)url.searchParams.set('area',areaId);
-   link!.href=url.href;
+   const state={need,area:areaId||undefined};
+   const destination=selectionUrl(initialHref,state);
+   link!.setAttribute('href',destination.pathname+destination.search+destination.hash);
+   if(updateUrl)pushMoiSelection(state);
+   syncMoiLanguageLinks(state);
    clear!.hidden=!need&&!areaId;
    preview!.hidden=!complete;
    if(!complete)preview!.open=false;
    if(complete)renderOpportunityCards(cards!,en?'en':'es',{need,area:areaId},'compact');
    else cards!.replaceChildren();
+  }
+  function restore(){
+   const state=readSelection(new URLSearchParams(location.search));
+   area!.value=state.area??'';
+   select(buttons.find(b=>b.dataset.need===state.need),false);
   }
   buttons.forEach(b=>{
    const highlight=(active:boolean)=>root.querySelectorAll<SVGLineElement>('[data-connection]').forEach(line=>{if(line.dataset.connection===b.dataset.need)line.classList.toggle('is-preview',active)});
@@ -78,6 +88,8 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
   });
   area.addEventListener('change',()=>select(selected));
   clear.addEventListener('click',()=>{area.value='';select();buttons[0]?.focus()});
+  window.addEventListener('popstate',restore);
+  restore();
  });
 </script>
 <style>

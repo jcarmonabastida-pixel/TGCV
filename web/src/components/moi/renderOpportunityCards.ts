@@ -1,7 +1,7 @@
-import catalog from '../../lib/moi/moi-catalog.json';
+import catalog from '../../lib/moi/moi-public-catalog.json';
 import publicAssets from '../../lib/moi/moi-public-assets.json';
-import {query} from '../../lib/moi/moi-query.mjs';
-export function renderOpportunityCards(list:Element,lang:'es'|'en',selection:{need?:string;area?:string},mode:'compact'|'full'='full'){
+import {query,selectionUrl,type Selection} from '../../lib/moi/moi-query.mjs';
+export function renderOpportunityCards(list:Element,lang:'es'|'en',selection:Selection,mode:'compact'|'full'='full'){
  const results=query(catalog,{...selection,locale:lang});
     const en=lang==='en';
     const make=(tag:string,value?:string,cls?:string)=>{const e=document.createElement(tag);if(value)e.textContent=value;if(cls)e.className=cls;return e};
@@ -10,7 +10,13 @@ export function renderOpportunityCards(list:Element,lang:'es'|'en',selection:{ne
     const pending=en?'Not characterised':'Sin caracterizar';
     list.replaceChildren(...results.map(o=>{
      const card=make('article',undefined,'moi-result');
-     card.append(make('h4',o.title),make('p',o.opportunity.contribution[lang]));
+     const title=make('h4',o.title);
+     if(mode==='full'&&!selection.op){
+      const direct=make('a',o.title) as HTMLAnchorElement;
+      direct.href=selectionUrl(new URL(location.pathname+'#_top',location.origin),{...selection,op:o.id}).href;
+      title.replaceChildren(direct);
+     }
+     card.append(title,make('p',o.opportunity.contribution[lang]));
      if(mode==='compact'){
       const compact=document.createElement('details');
       compact.className='moi-compact-detail';
@@ -30,7 +36,7 @@ export function renderOpportunityCards(list:Element,lang:'es'|'en',selection:{ne
       ctx.append(make('strong',(catalog.needs.find(n=>n.id===c.need)?.label[lang]??c.need)+' · '+(catalog.areas.find(a=>a.id===c.area)?.label[lang]??c.area)),make('small',(c.kind==='direct'?(en?'Direct':'Directa'):(en?'Complementary':'Complementaria'))+' · '+(ch?(en?'Proposed':'Propuesto'):pending)),make('div',(en?'Potential: ':'Potencial: ')+(ch?potential[ch.potential]:pending)),make('div',(en?'Minimum specific maturity: ':'Madurez específica mínima: ')+(ch?maturity[ch.maturity]+(ch.partial?(en?' · partial scope':' · alcance parcial'):''):pending)));details.append(ctx);
      }
      card.append(details);
-     const full=document.createElement('details');
+     const full=document.createElement('details');full.open=selection.op===o.id;
      full.append(make('summary',en?'Explore opportunity in depth':'Profundiza en la oportunidad'));
      const section=(title:string,value:string)=>{const block=make('section',undefined,'moi-detail');block.append(make('h5',title),make('p',value));full.append(block)};
      section(en?'Problem':'Problema',o.opportunity.problem[lang]);
