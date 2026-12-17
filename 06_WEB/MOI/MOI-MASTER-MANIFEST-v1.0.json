@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "Validate Home preview and PROTO-06 before PROTO-07",
+  "next": "Validate Home correctives and PROTO-06 before PROTO-07",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,12 +116,8 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "cc1899d038aab4577b35ba762fa130d9d4b6511c",
+    "commit": "cae358c103ece3a8314054fb3c3706310f5fa912",
     "inventory": [
-      {
-        "path": "web/src/components/home/MoiConstellation.astro",
-        "sha": "315176e5b917db17e7d35fec4651f15b19e646f0"
-      },
       {
         "path": "web/src/components/home/OpportunityAreas.astro",
         "sha": "3e6d1b9c91910df7ff352f2545ad553d0e5c355b"
@@ -185,9 +181,17 @@
       {
         "path": "web/src/lib/moi/moi-public-assets.json",
         "sha": "f565ffb00ecf755793c2583b5fb1da5f512ee12a"
+      },
+      {
+        "path": "web/src/components/home/MoiConstellation.astro",
+        "sha": "d9365cf77bb461690dffbf490db3fcd5334adc56"
+      },
+      {
+        "path": "web/src/components/playground/view.ts",
+        "sha": "cf1d31748983ce484dd19e4ae237c3093f0b33b1"
       }
     ],
-    "status": "Home compact opportunity preview candidate; PROTO-06 editorial review pending"
+    "status": "Home dual-filter preview and collapsible playground candidate"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
