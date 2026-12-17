@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { verifyAdmission } from './admission.mjs';
+import { editorialTitle, parseEditorial } from './parser.mjs';
 import { inventoryDocument } from './inventory.mjs';
 import { resolveReference } from './resolver.mjs';
 import { originalAsset } from './assets.mjs';
@@ -26,7 +27,7 @@ for (const doc of docs) {
   if (chapter) catalog.set(doc.path, {route: prefix + '/library/book/part-01/ch-' + chapter[1] + '/', anchors: doc.anchors});
 }
 const references = docs.flatMap(doc => doc.references.map(ref => ({source:doc.path, ...resolveReference(doc.path, ref.target, catalog)})));
-const previews = docs.map(doc => transformDocument(doc, {title:doc.metadata.title}));
+const previews = docs.map(doc => transformDocument(doc, {title:editorialTitle({...doc, tree: parseEditorial(doc.bodyWithMetadata ?? blobs.get(doc.path).toString('utf8')).tree})}));
 const outputs = new Map(assets.map(a => [a.output_path, a.bytes]));
 const manifest = makeManifest({editorialCommit:spec.editorial_commit,technicalCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),rulesVersion:'0.1-diagnostic',scope:'SVG originals only; no promotion',authorizationRef:spec.authorization,entries:assets.map(a=>({...a,permission_ref:spec.authorization}))});
 const result = validateCandidate(manifest.entries, outputs, references.filter(r=>!['resolved','external'].includes(r.status)).map(r=>r.source+': '+r.target));
