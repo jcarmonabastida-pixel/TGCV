@@ -1,0 +1,2 @@
+# PT3.7-COR-001 — QA y TRACK
+2026-12-17. Candidato af5799258a1347160aadac3ca9ec16ebc10341a0. Runs 49972556894 y 49972557007 completed/success, verificados por API. S07 ES/EN recuperados: sin sección ni contribución cloud; gráfico de niveles genérico. Copy 24/24 identidad previamente comprobada. TRACK remoto 5571c79676e291d2412fb26a321c764635f21917: PT3.7 En ejecución, dos eventos confirmados, manifiesto hashes presente. No recálculo independiente XLSX ni comprobación visual del visor. Pendiente referencias, derechos, dictamen y aceptación humana. Sin main ni publicación.
