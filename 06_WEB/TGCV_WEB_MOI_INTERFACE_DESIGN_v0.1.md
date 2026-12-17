@@ -293,3 +293,23 @@ Reconciliar etiquetas reales de ámbitos Home y escenarios Starlight; elaborar c
 Matching pertinente y explicable; no resultados ficticios; filtros reversibles y estado conservado; categorías comprensibles con límites; ausencia de coincidencias no equivale a ausencia de potencial; navegación y enlaces correctos; teclado/foco/lectores, contraste, móvil/tablet/escritorio, ES/EN, claro/oscuro; sin regresiones ni nueva navegación principal. Verificación técnica posterior, no realizada en diseño.
 ### Dictamen
 6/6 bloques elaborados documentalmente; cierre de diseño pendiente de Dirección y reservas anteriores. Los bocetos son especificaciones y Mermaid, no prototipos ejecutables custodiados. No cambios de código, activos científicos, main, TRACK ni publicación.
+
+## Refinamiento de caracterización y ficha enriquecida — 2026-12-17
+Dirección solicita persistir el diagrama y expresa valoración favorable del tipo de ficha enriquecida OP-07. Adoptar como referencia de diseño para las 16 fichas, sin inferir aceptación definitiva de sus contenidos, categorías o madurez. 
+
+![Refinamiento del modelo de caracterización](MOI/diagrams/MOI-CHARACTERIZATION-REFINEMENT-v0.1.svg)
+
+```mermaid
+flowchart TD
+ O["Oportunidad TGCV"] --> P["Potencial · ¿Qué podría aportar?"]
+ O --> M["Madurez · ¿Qué desarrollo ha alcanzado?"]
+ M --> D["Desarrollo específico de la oportunidad"]
+ M --> A["Activos habilitantes disponibles en TGCV"]
+ A --> C["Conocimiento científico"]
+ A --> I["Metodología · Instrumentos"]
+ A --> T["Tecnología · Demostradores"]
+```
+### Patrón de ficha enriquecida
+ID y título; aportación contextual; potencial propuesto y madurez específica mínima (indeterminada cuando corresponda); ¿Con qué contamos en TGCV? con conocimiento científico, instrumentos metodológicos y capacidades computacionales/demostradores, cada uno con alcance y referencia; ¿Qué queda por desarrollar? con brechas específicas. Mantener justificación contextual, límites y enlaces de profundización. ES/EN, accesibilidad, claro/oscuro y responsive. No heredar madurez automáticamente.
+### Ejemplo de referencia OP-07
+Preservar las opciones estratégicas de transformación. Incorporar a la evaluación de decisiones estratégicas las posibilidades futuras que una transformación puede abrir o cerrar. Potencial propuesto: Diferencial. Madurez específica mínima: Conceptual. Conocimiento: dinámica de las posibilidades de transformación y anticipación como dimensión candidata de la Inteligencia Transformacional. Metodología: VALUE, formulación de alternativas, hipótesis de valor y decisiones justificadas. Computación: Full Chain, comparación de escenarios, exploración de trayectorias y evaluación de alternativas en modelos sintéticos. Brecha: metodología específica que integre estas capacidades en la evaluación de decisiones estratégicas y su contraste en contextos de aplicación. Ejemplo editorial, no acreditación de eficacia. SVG reproducción vectorial del boceto, no captura exacta; sin implementación.
