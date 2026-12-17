@@ -1,5 +1,9 @@
 # TGCV — Plan de trabajo y paquetes
 
+## Enmienda de alcance PT1.5 · 2026-12-18
+
+Conforme a [DEC-WEB-EXPERIMENTA-001](../DEC-WEB-EXPERIMENTA-001.md), PT1.5 se centra en la página contenedora ES/EN del Demostrador Integrado TGCV y su preparación de integración. No desarrollar catálogo de laboratorios ni ámbitos de aplicación adicionales: Home y MOI conservan sus responsabilidades. Esta enmienda prevalece sobre el alcance histórico de PT1.5 sin modificar la WBS, los estados de TRACK ni PT4.10/PT4.11.
+
 ## DEC-WEB-PT1.3-COR-002 · Aceptación del correctivo y preparación de QA
 
 PT1.3-QA-FINAL-001 es una actuación de PT1.3, sin ampliar la WBS. El correctivo está aceptado. La preparación habilita la solicitud de un despacho completo, sin autorizarlo. No se reabren otros paquetes por verificar sus regresiones. [Expediente único](work-packages/PT1.3-QA-FINAL-001/README.md).
