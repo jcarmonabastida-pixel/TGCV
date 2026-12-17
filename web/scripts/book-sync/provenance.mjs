@@ -10,6 +10,6 @@ export function provenanceEntries(generated, docs, assets, blobs, bibliography, 
   return generated.relations.flatMap(r=>r.source_paths.map(path=>{
     const source=sources.get(path);
     if(!source) throw new Error('Unregistered provenance source '+path);
-    return {...source,source_path:path,output_path:r.output_path,output_sha256:r.output_sha256,bytes:generated.outputs.get(r.output_path),dependencies:r.source_paths.filter(p=>p!==path),transformations:[r.output_path.endsWith('.svg')?'identity':'approved_web_derivation'],permission_ref:path.includes('/back-matter/')?'DEC-WEB-PT2.4-REF-001':'PT2.4-SOURCE-001; PT2.4-IMPL-001; DEC-WEB-PT2.4-REF-001'};
+    return {...source,source_path:path,output_path:r.output_path,output_sha256:r.output_sha256,bytes:generated.outputs.get(r.output_path),dependencies:r.source_paths.filter(p=>p!==path),transformations:[r.output_path.endsWith('.dark.svg')?'BE07_explicit_paint_mapping':r.output_path.endsWith('.svg')?'identity':'approved_web_derivation'],permission_ref:path.includes('/back-matter/')?'DEC-WEB-PT2.4-REF-001':'PT2.4-SOURCE-001; PT2.4-IMPL-001; DEC-WEB-PT2.4-REF-001'};
   }));
 }
