@@ -14,7 +14,7 @@ export function resolveReference(source, target, catalog) {
   if (rawPath.startsWith('/') || !path.startsWith('05_ASSETS/TRANSFORMATIONAL_VALUE/')) return { status: 'unauthorized', target };
   const entry = catalog.get(path);
   if (!entry?.route) return { status: 'pending_review', target, path };
-  const mapped = anchor ? entry.anchorMap?.[anchor] ?? (entry.anchors?.includes(anchor) ? anchor : null) : '';
+  const mapped = anchor ? entry.anchorMap?.[anchor] ?? (entry.anchors?.includes(anchor) ? anchor : null) : (entry.defaultAnchor ?? '');
   if (anchor && !mapped) return { status: 'pending_review', target, path };
   return { status: 'resolved', target, path, href: entry.route + (mapped ? '#' + mapped : '') };
 }
