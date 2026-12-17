@@ -110,3 +110,21 @@ Aprende/Learn: sección «Fundamentos» / «Foundations». Introducción ES: «A
 | Construir valor / Build value | Aprende a conectar oportunidades, conocimientos y decisiones con resultados valiosos. | Learn to connect opportunities, knowledge and decisions with valuable outcomes. | Construcción de Valor / Value Construction |
 
 Títulos enlazados a documentos individuales; denominación conceptual secundaria; iconos originales, tres TG y cuarto CV, sin subrayado permanente, hover/foco visible. Eliminar Aprende más/Learn more; conservar único CTA general Descubre los fundamentos/Explore the foundations. Resto de Aprende intacto.
+
+
+## DEC-WEB-STARLIGHT-003 · Reconciliación narrativa Aprende · 2026-12-17
+
+Dirección aprueba sustituir el enfoque de adquisición de capacidades de la sección Fundamentos por profundización conceptual. Home presenta los pilares y su complementariedad; Aprende orienta hacia el conocimiento; Starlight describe y explica los conceptos; cursos y guías asumirán finalidad didáctica cuando estén disponibles. No prometer competencias prácticas que el destino no desarrolla. Esta enmienda sustituye expresamente el copy y enfoque formativo de la revisión anterior. Mantener título Fundamentos/Foundations, iconos originales, colores, composición, denominaciones conceptuales secundarias, enlaces en títulos y CTA general; sin cambios en Home ni corpus Starlight.
+
+**ES:** Profundiza en las cuatro bases conceptuales de TGCV y descubre cómo contribuyen a comprender los sistemas, sus posibilidades de transformación y la construcción de valor.
+
+**EN:** Explore the four conceptual foundations of TGCV in greater depth and discover how they contribute to understanding systems, their transformation possibilities and value construction.
+
+| Título ES | Descripción ES | Título EN | Descripción EN |
+|---|---|---|---|
+| La naturaleza de los sistemas | Relaciones, interdependencias, dinámicas y propiedades emergentes. | The nature of systems | Relationships, interdependencies, dynamics and emergent properties. |
+| La transformación de los sistemas | Principios, procesos y enfoques de ingeniería para intervenir sobre los sistemas. | The transformation of systems | Engineering principles, processes and approaches to intervening in systems. |
+| Las posibilidades de transformación | La Inteligencia Transformacional como hipótesis de capacidad para razonar sobre las posibilidades de transformación y su evolución. | Transformation possibilities | Transformational Intelligence as a hypothesized capability to reason about transformation possibilities and their evolution. |
+| La naturaleza del valor | El significado del valor y su relación con las transformaciones, los propósitos y los contextos. | The nature of value | The meaning of value and its relationship to transformations, purposes and contexts. |
+
+Candidato técnico `010bf574c757daba7e9c34a95846bdc53a91fbdf`. QA visual y aceptación integrada pendientes; sin publicación.
