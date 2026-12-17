@@ -281,3 +281,90 @@
   hyphens: none;
 }
 
+
+/* ER-09: scoped editorial theme variants */
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Continuidad/c10s-effects.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Continuidad/c10s-effects.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Continuidad/c10s-effects.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Continuidad/c10s-effects.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Continuidad/continuity-design.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Continuidad/continuity-design.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Continuidad/continuity-design.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Continuidad/continuity-design.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Continuidad/continuity-directions.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Continuidad/continuity-directions.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Continuidad/continuity-directions.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Continuidad/continuity-directions.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/KGFS/kgfs-capabilities.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/KGFS/kgfs-capabilities.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/KGFS/kgfs-capabilities.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/KGFS/kgfs-capabilities.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/KGFS/kgfs-chain.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/KGFS/kgfs-chain.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/KGFS/kgfs-chain.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/KGFS/kgfs-chain.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/KGFS/kgfs-design.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/KGFS/kgfs-design.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/KGFS/kgfs-design.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/KGFS/kgfs-design.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Mapa/scientific-chain-expanded.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Mapa/scientific-chain-expanded.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Mapa/scientific-chain-expanded.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Mapa/scientific-chain-expanded.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Mexico/urban-changes.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Mexico/urban-changes.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Mexico/urban-changes.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Mexico/urban-changes.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Mexico/urban-coverage.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Mexico/urban-coverage.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Mexico/urban-coverage.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Mexico/urban-coverage.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Mexico/urban-effect.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Mexico/urban-effect.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Mexico/urban-effect.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Mexico/urban-effect.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Mexico/urban-universe.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Mexico/urban-universe.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Mexico/urban-universe.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Mexico/urban-universe.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Rust/rust-changes.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Rust/rust-changes.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Rust/rust-changes.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Rust/rust-changes.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Rust/rust-distinction.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Rust/rust-distinction.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Rust/rust-distinction.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Rust/rust-distinction.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Rust/rust-results.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Rust/rust-results.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/Rust/rust-results.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/Rust/rust-results.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S01/o3-abstention.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S01/o3-abstention.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S01/o3-abstention.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S01/o3-abstention.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S01/software-chain.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S01/software-chain.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S01/software-chain.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S01/software-chain.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S01/swim-traj-state.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S01/swim-traj-state.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S01/swim-traj-state.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S01/swim-traj-state.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S01/viatra-observation.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S01/viatra-observation.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S01/viatra-observation.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S01/viatra-observation.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S02/contrast-levels.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S02/contrast-levels.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S02/contrast-levels.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S02/contrast-levels.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S02/decision-utility.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S02/decision-utility.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S02/decision-utility.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S02/decision-utility.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S02/electricity-coverage.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S02/electricity-coverage.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S02/electricity-coverage.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S02/electricity-coverage.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S02/synthetic-domains.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S02/synthetic-domains.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S02/synthetic-domains.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S02/synthetic-domains.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S02/visitall-tree.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S02/visitall-tree.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S02/visitall-tree.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S02/visitall-tree.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S03/next-balance.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S03/next-balance.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S03/next-balance.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S03/next-balance.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S03/next3-mapping.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S03/next3-mapping.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S03/next3-mapping.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S03/next3-mapping.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S03/next4-grid.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S03/next4-grid.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S03/next4-grid.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S03/next4-grid.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S03/ti-program.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S03/ti-program.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S03/ti-program.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S03/ti-program.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S04/identification-chain.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S04/identification-chain.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S04/identification-chain.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S04/identification-chain.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S04/identification-matrix.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S04/identification-matrix.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S04/identification-matrix.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S04/identification-matrix.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S04/paving-functions.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S04/paving-functions.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S04/paving-functions.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S04/paving-functions.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S05/historical-weights.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S05/historical-weights.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S05/historical-weights.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S05/historical-weights.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S05/indicator-counts.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S05/indicator-counts.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S05/indicator-counts.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S05/indicator-counts.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S05/measurement-trace.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S05/measurement-trace.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S05/measurement-trace.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S05/measurement-trace.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S06/value-chain.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S06/value-chain.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S06/value-chain.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S06/value-chain.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S06/value-controls.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S06/value-controls.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S06/value-controls.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S06/value-controls.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S07/ev-grid.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S07/ev-grid.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S07/ev-grid.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S07/ev-grid.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S07/evidence-levels.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S07/evidence-levels.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/S07/evidence-levels.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/S07/evidence-levels.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/TI/ILL-01.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/TI/ILL-01.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/TI/ILL-01.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/TI/ILL-01.es.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/TI/ti-design.en.light.svg']:not(.light-figure) { content:url('/images/research/editorial/TI/ti-design.en.dark.svg'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/images/research/editorial/TI/ti-design.es.light.svg']:not(.light-figure) { content:url('/images/research/editorial/TI/ti-design.es.dark.svg'); }
+.sl-markdown-content img[src^='/images/research/editorial/'] { max-width:100%; height:auto; }
+.sl-markdown-content:has(img[src^='/images/research/editorial/']) :is(td,th) { text-align:left; }
+
+/* ER-09 visual review: isolate native MathML from prose layout rules. */
+.sl-markdown-content .editorial-equation { text-align:center; overflow-x:auto; margin:1.5rem 0; }
+.sl-markdown-content:has(img[src^='/images/research/editorial/']) math { font-family: math, 'Cambria Math', serif; overflow-wrap:normal; white-space:nowrap; }
+.sl-markdown-content:has(img[src^='/images/research/editorial/']) math * { margin:0; padding:0; }
