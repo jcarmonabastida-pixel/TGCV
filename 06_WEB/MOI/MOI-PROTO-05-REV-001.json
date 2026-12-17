@@ -1,0 +1,34 @@
+{
+  "id": "MOI-PROTO-05-REV-001",
+  "candidate": "fb2551bd2927d607ebced8729b3d6f503a96788c",
+  "operatorStatement": "Confirmo las cinco comprobaciones de PROTO-05.",
+  "checks": [
+    {
+      "check": "cards",
+      "result": "PASS reported by operator"
+    },
+    {
+      "check": "filter updates",
+      "result": "PASS reported by operator"
+    },
+    {
+      "check": "potential and maturity distinction",
+      "result": "PASS reported by operator"
+    },
+    {
+      "check": "uncharacterised contexts",
+      "result": "PASS reported by operator"
+    },
+    {
+      "check": "bilingual light/dark presentation",
+      "result": "PASS reported by operator"
+    }
+  ],
+  "rawLogsAvailable": false,
+  "reservations": [
+    "integrated QA",
+    "prior visual correctives not explicitly confirmed",
+    "editorial classification",
+    "JS-dependent contextual detail"
+  ]
+}

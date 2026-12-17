@@ -138,3 +138,6 @@ Dirección solicita representar ceros mediante guion. Candidato 8f52ffb6f21962d7
 
 ## 23. PROTO-05 · Espacio de oportunidades
 Candidato fb2551bd2927d607ebced8729b3d6f503a96788c: tarjetas únicas por oportunidad, título y aportación general, contextos desplegables con necesidad/ámbito, matching directo/complementario, potencial y madurez mínima específica propuestos o sin caracterizar, alcance parcial explícito. Apertura automática con ambos filtros. Sin agregación, ranking, matriz ni cambio de catálogo. SSR básico con título/aportación/recuento; detalle contextual depende de JS. Pendientes check/build, revisión visual, regresión correctivos anteriores y fichas enriquecidas PROTO-06. Etiquetas locales limitadas a categorías presentes en catálogo actual. No aceptación implícita de correctivos anteriores.
+
+## 24. PROTO-05 · Revisión humana
+Dirección confirma 5/5 comprobaciones del candidato fb2551bd2927d607ebced8729b3d6f503a96788c: tarjetas, filtros, distinción potencial/madurez, contextos sin caracterizar, presentación bilingüe claro/oscuro. PASS declarativo, sin logs independientes. Cierre del bloque de prototipo, no aceptación editorial definitiva. Pendientes QA integrada, confirmación explícita de correctivos anteriores y detalle contextual dependiente de JS. Siguiente PROTO-06 fichas enriquecidas. Sin cambios técnicos.
