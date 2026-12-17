@@ -87,7 +87,10 @@
           {
             "anchor": "ref-hernan-robins",
             "citation": "- Hernán, M. A., & Robins, J. M. (2020). [Causal Inference: What If](https://miguelhernan.org/whatifbook). Chapman & Hall/CRC. Revisión en línea consultada: enero de 2024.",
-            "registry_ids": []
+            "registry_ids": [
+              "TV-REF-031"
+            ],
+            "match_basis": "Registry note explicitly identifies author landing page and consulted January 2024 PDF."
           },
           {
             "anchor": "ref-pearl",
@@ -106,7 +109,10 @@
           {
             "anchor": "ref-sna",
             "citation": "- European Commission, IMF, OECD, United Nations & World Bank (2009). [System of National Accounts 2008](https://doi.org/10.5089/9789211615227.071), §29.42.",
-            "registry_ids": []
+            "registry_ids": [
+              "TV-REF-034"
+            ],
+            "match_basis": "Registry note explicitly identifies IMF DOI and UN PDF, publication year 2009."
           },
           {
             "anchor": "ref-merton",
@@ -223,7 +229,10 @@
           {
             "anchor": "ref-hernan-robins",
             "citation": "- Hernán, M. A., & Robins, J. M. (2020). [Causal Inference: What If](https://miguelhernan.org/whatifbook). Chapman & Hall/CRC. Online revision consulted: January 2024.",
-            "registry_ids": []
+            "registry_ids": [
+              "TV-REF-031"
+            ],
+            "match_basis": "Registry note explicitly identifies author landing page and consulted January 2024 PDF."
           },
           {
             "anchor": "ref-pearl",
@@ -242,7 +251,10 @@
           {
             "anchor": "ref-sna",
             "citation": "- European Commission, IMF, OECD, United Nations & World Bank (2009). [System of National Accounts 2008](https://doi.org/10.5089/9789211615227.071), §29.42.",
-            "registry_ids": []
+            "registry_ids": [
+              "TV-REF-034"
+            ],
+            "match_basis": "Registry note explicitly identifies IMF DOI and UN PDF, publication year 2009."
           },
           {
             "anchor": "ref-merton",
