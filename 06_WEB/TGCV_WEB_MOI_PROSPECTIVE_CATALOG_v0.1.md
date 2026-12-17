@@ -244,3 +244,15 @@ Consulta ejecutada sobre JSON remoto fijado en 8f3c0f83b303be62d4800794d5ab60833
 
 ## DEC-WEB-MOI · Caracterización a dos niveles — 2026-12-17
 Dirección acepta el modelo de caracterización propuesto. Nivel oportunidad: aportación general, desarrollo específico, conocimiento científico, metodología, tecnología y brechas. Nivel contextual: relevancia, capacidad diferencial, alcance y posibilidades de construcción de valor para necesidad y ámbito seleccionados. Mostrar ficha enriquecida aun sin caracterización contextual; distinguir información disponible y pendiente. No elevar madurez ni extrapolar potencial automáticamente. Los 16 contextos caracterizados siguen siendo propuestas; 67 relaciones pendientes. Aceptación del modelo no equivale a aceptación de clasificaciones individuales.
+
+## PROTO-01 · Custodia del comportamiento del prototipo
+![Mecanismo de consulta](MOI/diagrams/MOI-PROTOTYPE-BEHAVIOR-v0.1.svg)
+```mermaid
+flowchart TD
+ N[Necesidad] --> Q[Motor de consulta: relaciones explícitas]
+ A[Ámbito] --> Q
+ Q --> O[Oportunidades únicas]
+ O --> G[Información general: ficha enriquecida siempre disponible]
+ O --> C[Información contextual: potencial específico cuando esté caracterizado]
+```
+Selección opcional e independiente; deduplicación conservando contextos. Reproducción vectorial del boceto. Datos candidatos v0.2 en f8ef75d8608b6aeba7c8d4ccad3e16b406c14f97; reservas PROTO-01 vigentes.
