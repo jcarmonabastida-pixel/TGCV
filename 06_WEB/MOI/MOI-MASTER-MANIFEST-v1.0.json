@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "Validate integrated Home and Starlight cards, then PROTO-07 public bundle separation",
+  "next": "Validate compact Home and full Starlight cards before PROTO-07",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "bd8e5bfac012c547941ed28f2e35ccb3a9af939b",
+    "commit": "bae2b11df3eab8147705d2db27e9ed398493fa5c",
     "inventory": [
       {
         "path": "web/src/components/home/OpportunityAreas.astro",
@@ -187,19 +187,19 @@
         "sha": "4b07c7d6927e290927874123294b0bd00c721fba"
       },
       {
-        "path": "web/src/components/home/MoiConstellation.astro",
-        "sha": "54be53abffe92388b1d335aa5bb99251627403dd"
+        "path": "web/src/components/moi/opportunity-cards.css",
+        "sha": "109bebe942fb4f698f35fba7d80ee7b1888fc02e"
       },
       {
         "path": "web/src/components/moi/renderOpportunityCards.ts",
-        "sha": "f443389a5040a4b29dee940a74a1ac336bc0f8b9"
+        "sha": "c2ab20289f189fce897f68048dbaaefc887f8523"
       },
       {
-        "path": "web/src/components/moi/opportunity-cards.css",
-        "sha": "109bebe942fb4f698f35fba7d80ee7b1888fc02e"
+        "path": "web/src/components/home/MoiConstellation.astro",
+        "sha": "18476bb639a7b0633bfa63cde0f50afc2dbf2d89"
       }
     ],
-    "status": "MOI-HOME-003 shared enriched cards candidate"
+    "status": "MOI-HOME-004 compact cards candidate"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
