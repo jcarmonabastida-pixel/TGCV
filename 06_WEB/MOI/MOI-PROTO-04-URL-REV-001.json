@@ -1,0 +1,39 @@
+{
+  "id": "MOI-PROTO-04-URL-REV-001",
+  "candidate": "fac772e24ed70bddf5e0e4500e2b38e95b379a26",
+  "operatorStatement": "Confirmo las cinco comprobaciones de selección compartida mediante URL.",
+  "selection": {
+    "need": "N5",
+    "area": "A1"
+  },
+  "checks": [
+    {
+      "check": "need URL",
+      "result": "PASS reported by operator"
+    },
+    {
+      "check": "area URL",
+      "result": "PASS reported by operator"
+    },
+    {
+      "check": "new tab restores both",
+      "result": "PASS reported by operator"
+    },
+    {
+      "check": "same four opportunities",
+      "result": "PASS reported by operator"
+    },
+    {
+      "check": "clear removes parameters",
+      "result": "PASS reported by operator"
+    }
+  ],
+  "rawLogsAvailable": false,
+  "remaining": [
+    "Home handoff",
+    "back/forward",
+    "ES/EN",
+    "responsive and light/dark",
+    "integrated QA"
+  ]
+}
