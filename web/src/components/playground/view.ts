@@ -315,7 +315,8 @@ export async function mount(
       if (!ready || j !== stage) return c.unconfirmed;
       return i === 3 ? c.late : i === 1 ? c.attempt : c.condition + ' · ' + names[i];
     }
-    const detailsOpen = app.querySelector('details[open]');
+    const detailsOpen = app.querySelector('[data-pg-method][open]');
+    const processOpen = app.querySelector('[data-pg-process][open]');
 
     app.innerHTML = `
 ${fallback ? t('Fichas precalculadas', 'Precomputed cards') : ''}
@@ -368,8 +369,8 @@ ${ready ? '<h4>' + c.continuity + '</h4>' : ''}
 ${issue && (issue !== 'coverage' || structuralError) ? btn('retry', t('Volver a comprobar', 'Check again')) : ''}
 ${ready ? plot(ids[i]) + '<p>' + names[i] + ' · ' + reasons[i] + '</p>' + (sign === t('Indeterminado', 'Uncertain') ? t('El intervalo incluye cero. No prueba ausencia de efecto.', 'The interval includes zero. It does not prove there is no effect.') : '') : ''}
 <p class="note">${ready ? t('La diferencia compara el permiso habilitado con su ausencia. No hay dos niveles individuales de Valor.', 'The estimate compares enabled permission against its absence. Individual before and after Value levels are unavailable.') : ''}</p></article></div>
-<section><h3>${c.understand}</h3><p>${c.understandHint}</p>
-<ol class="process">${stages.map((v, j) => '<li><strong>' + v + '</strong><span>' + step(j) + '</span>' + description[j] + '</li>').join('')}</ol></section>
+<details data-pg-process ${processOpen ? 'open' : ''}><summary>${c.understand}</summary><p>${c.understandHint}</p>
+<ol class="process">${stages.map((v, j) => '<li><strong>' + v + '</strong><span>' + step(j) + '</span>' + description[j] + '</li>').join('')}</ol></details>
 ${
   ready
     ? btn(
@@ -389,7 +390,7 @@ ${
         : '')
     : ''
 }
-<details ${detailsOpen ? 'open' : ''}><summary>${t('Método, fuentes y límites', 'Method, sources and limits')}</summary>
+<details data-pg-method ${detailsOpen ? 'open' : ''}><summary>${t('Método, fuentes y límites', 'Method, sources and limits')}</summary>
 ${structuralError ? '' : `<p>${c.method} ${tip}</p>`}
 ${ready ? `<p>${c.effect}${t(', en unidades de efecto. Intervalos simultáneos del 95 % condicionados a 20 mundos por caso, 10 asignaciones por mundo. La incertidumbre de asignación no cubre otros sistemas ni el Valor general.', ', in effect units. Simultaneous 95% intervals conditional on 20 worlds per case, 10 assignments per world. Assignment uncertainty does not cover other systems or general Value.')}</p>` : ''}
 ${
@@ -466,7 +467,7 @@ ${
       i = noProfile;
       k = noPermission;
       compare = false;
-      app.querySelector('details')?.removeAttribute('open');
+      app.querySelectorAll('details').forEach(d=>d.removeAttribute('open'));
       return render('p0');
     }
     if (id === 'restore') {
@@ -539,7 +540,8 @@ ${
             bar,
             +compare,
             contrast,
-            Number(!!app.querySelector('details[open]')),
+            Number(!!app.querySelector('[data-pg-method][open]')),
+            Number(!!app.querySelector('[data-pg-process][open]')),
           ]),
         );
       } catch {
@@ -548,14 +550,15 @@ ${
     }),
   );
   let expanded = false;
+  let processExpanded = false;
   try {
     const values = JSON.parse(sessionStorage.getItem(storageKey) ?? 'null');
     sessionStorage.removeItem(storageKey);
     if (
       Array.isArray(values) &&
-      values.length === 7 &&
+      (values.length === 7 || values.length === 8) &&
       values.every(
-        (x, j) => Number.isInteger(x) && x >= 0 && x < [3, noProfile + 1, 4, 6, 2, 6, 2][j],
+        (x, j) => Number.isInteger(x) && x >= 0 && x < [3, noProfile + 1, 4, 6, 2, 6, 2, 2][j],
       )
     ) {
       resume = true;
@@ -567,11 +570,13 @@ ${
       compare = i !== noProfile && m !== 2 && !!values[4];
       contrast = values[5];
       expanded = !!values[6];
+      processExpanded = !!values[7];
     }
   } catch {
     /* Storage is optional. */
   }
   render();
   if (resume) app.querySelector<HTMLElement>('#pg-m' + m)?.focus();
-  if (expanded) app.querySelector('details')?.setAttribute('open', '');
+  if (expanded) app.querySelector('[data-pg-method]')?.setAttribute('open', '');
+  if (processExpanded) app.querySelector('[data-pg-process]')?.setAttribute('open', '');
 }

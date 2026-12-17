@@ -30,10 +30,11 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
   <p data-perspective-text>{en?'Select a need to explore the TGCV perspective.':'Selecciona una necesidad para explorar la perspectiva TGCV.'}</p>
   <p data-count-text></p>
  </div>
+ <label class="moi-area-picker">{en?'Your area':'Tu ámbito'} <select data-moi-area><option value="">{en?'Select an area':'Selecciona un ámbito'}</option>{catalog.areas.map(a=><option value={a.id}>{a.label[lang]}</option>)}</select></label>
  <button type="button" data-clear hidden>{en?'Clear selection':'Limpiar selección'}</button>
  <details data-moi-preview hidden class="moi-preview">
   <summary>{en?'View related opportunities':'Ver oportunidades relacionadas'}</summary>
-  {nodes.map(n=><ul data-preview-need={n.id} hidden>{query(catalog,{need:n.id,locale:lang}).map(o=><li>{o.title}</li>)}</ul>)}
+  {nodes.flatMap(n=>catalog.areas.map(a=><ul data-preview-need={n.id} data-preview-area={a.id} hidden>{query(catalog,{need:n.id,area:a.id,locale:lang}).map(o=><li>{o.title}</li>)}</ul>))}
  </details>
  <p><a data-moi-link href={route+'#_top'}>{en?'Explore the opportunity map':'Explora el mapa de oportunidades'} <span aria-hidden="true">→</span></a></p>
 </section>
@@ -46,19 +47,27 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
   const clear=root.querySelector<HTMLButtonElement>('[data-clear]');
   const preview=root.querySelector<HTMLDetailsElement>('[data-moi-preview]');
   const lists=Array.from(root.querySelectorAll<HTMLUListElement>('[data-preview-need]'));
-  if(!perspective||!count||!link||!clear||!preview)return;
+  const area=root.querySelector<HTMLSelectElement>('[data-moi-area]');
+  if(!perspective||!count||!link||!clear||!preview||!area)return;
+  let selected:HTMLButtonElement|undefined;
   const initial=perspective.textContent;
   const initialHref=link.href;
   function select(button?:HTMLButtonElement){
+   selected=button;
    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
    root.querySelectorAll<SVGLineElement>('[data-connection]').forEach(line=>line.classList.toggle('is-selected',line.dataset.connection===button?.dataset.need));
    perspective!.textContent=button?.dataset.perspective??initial;
-   count!.textContent=button?(document.documentElement.lang.startsWith('en')?'Proposed opportunities: ':'Oportunidades propuestas: ')+button.dataset.count:'';
-   link!.href=button?.dataset.href??initialHref;
-   clear!.hidden=!button;
-   preview!.hidden=!button;
-   if(!button)preview!.open=false;
-   lists.forEach(list=>{list.hidden=list.dataset.previewNeed!==button?.dataset.need});
+   const need=button?.dataset.need, areaId=area!.value;
+   const complete=Boolean(need&&areaId);
+   const match=lists.find(list=>list.dataset.previewNeed===need&&list.dataset.previewArea===areaId);
+   const en=document.documentElement.lang.startsWith('en');
+   count!.textContent=complete?(en?'Proposed opportunities: ':'Oportunidades propuestas: ')+(match?.children.length??0):'';
+   const url=new URL(initialHref);if(need)url.searchParams.set('need',need);if(areaId)url.searchParams.set('area',areaId);
+   link!.href=url.href;
+   clear!.hidden=!need&&!areaId;
+   preview!.hidden=!complete;
+   if(!complete)preview!.open=false;
+   lists.forEach(list=>{list.hidden=list!==match});
   }
   buttons.forEach(b=>{
    const highlight=(active:boolean)=>root.querySelectorAll<SVGLineElement>('[data-connection]').forEach(line=>{if(line.dataset.connection===b.dataset.need)line.classList.toggle('is-preview',active)});
@@ -68,7 +77,8 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
    b.addEventListener('blur',()=>highlight(false));
    b.addEventListener('click',()=>select(b));
   });
-  clear.addEventListener('click',()=>{select();buttons[0]?.focus()});
+  area.addEventListener('change',()=>select(selected));
+  clear.addEventListener('click',()=>{area.value='';select();buttons[0]?.focus()});
  });
 </script>
 <style>
@@ -98,4 +108,5 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
 .moi-preview ul{margin:.4rem 0 .6rem;padding-inline-start:1.3rem}
 .moi-preview li{margin:.35rem 0;line-height:1.5}
 .moi-preview[hidden],.moi-preview ul[hidden]{display:none!important}
+.moi-area-picker{display:grid;gap:.4rem;max-width:38rem;margin:.75rem auto;text-align:start;font-weight:600}.moi-area-picker select{font:inherit;font-weight:400;color:inherit;background:var(--color-bg,Canvas);border:1px solid currentColor;border-radius:.5rem;padding:.6rem;min-height:44px;width:100%}.moi-area-picker select:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style>
