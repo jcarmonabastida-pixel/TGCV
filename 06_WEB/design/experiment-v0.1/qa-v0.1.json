@@ -1,0 +1,23 @@
+{
+  "type": "QA estática de boceto, no QA renderizada",
+  "pages": [
+    "es",
+    "en"
+  ],
+  "h1": 2,
+  "heroImages": 2,
+  "targets": [
+    "/#playground",
+    "/library/research/evidence/comparative-evidence/",
+    "/library/research/opportunities/",
+    "/library/research/",
+    "/library/foundations/",
+    "/en/#playground",
+    "/en/library/research/evidence/comparative-evidence/",
+    "/en/library/research/opportunities/",
+    "/en/library/research/",
+    "/en/library/foundations/"
+  ],
+  "result": "PASS",
+  "renderedQA": "STOP: Chromium ejecutable real ausente; no se ejecutó ningún caso de navegador. Revisión humana y QA hospedada pendientes."
+}
