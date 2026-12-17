@@ -4,23 +4,23 @@ export const learn = {
     "title": "Comprender mejor. Transformar con propósito.",
     "intro": "Desarrolla conocimientos y capacidades para comprender los sistemas, explorar sus posibilidades de transformación y orientar sus cambios hacia la construcción de valor.",
     "foundations": "Fundamentos",
-    "foundationIntro": "Aprende a comprender los sistemas, diseñar sus transformaciones, explorar nuevas posibilidades y construir valor.",
+    "foundationIntro": "Profundiza en las cuatro bases conceptuales de TGCV y descubre cómo contribuyen a comprender los sistemas, sus posibilidades de transformación y la construcción de valor.",
     "items": [
       [
-        "Comprender sistemas",
-        "Identifica relaciones, interdependencias y dinámicas para comprender situaciones complejas."
+        "La naturaleza de los sistemas",
+        "Relaciones, interdependencias, dinámicas y propiedades emergentes."
       ],
       [
-        "Diseñar transformaciones",
-        "Aprende a estructurar problemas, definir requisitos y diseñar intervenciones sobre sistemas."
+        "La transformación de los sistemas",
+        "Principios, procesos y enfoques de ingeniería para intervenir sobre los sistemas."
       ],
       [
-        "Explorar posibilidades",
-        "Comprende cómo identificar, evaluar y ampliar las posibilidades de transformación."
+        "Las posibilidades de transformación",
+        "La Inteligencia Transformacional como hipótesis de capacidad para razonar sobre las posibilidades de transformación y su evolución."
       ],
       [
-        "Construir valor",
-        "Aprende a conectar oportunidades, conocimientos y decisiones con resultados valiosos."
+        "La naturaleza del valor",
+        "El significado del valor y su relación con las transformaciones, los propósitos y los contextos."
       ]
     ],
     "courses": "Cursos y guías",
@@ -55,23 +55,23 @@ export const learn = {
     "title": "Understand better. Transform with purpose.",
     "intro": "Develop the knowledge and capabilities to understand systems, explore their possibilities for transformation and guide their evolution towards value construction.",
     "foundations": "Foundations",
-    "foundationIntro": "Learn to understand systems, design their transformations, explore new possibilities and build value.",
+    "foundationIntro": "Explore the four conceptual foundations of TGCV in greater depth and discover how they contribute to understanding systems, their transformation possibilities and value construction.",
     "items": [
       [
-        "Understand systems",
-        "Identify relationships, interdependencies and dynamics to understand complex situations."
+        "The nature of systems",
+        "Relationships, interdependencies, dynamics and emergent properties."
       ],
       [
-        "Design transformations",
-        "Learn to structure problems, define requirements and design interventions in systems."
+        "The transformation of systems",
+        "Engineering principles, processes and approaches to intervening in systems."
       ],
       [
-        "Explore possibilities",
-        "Understand how to identify, evaluate and expand transformation possibilities."
+        "Transformation possibilities",
+        "Transformational Intelligence as a hypothesized capability to reason about transformation possibilities and their evolution."
       ],
       [
-        "Build value",
-        "Learn to connect opportunities, knowledge and decisions with valuable outcomes."
+        "The nature of value",
+        "The meaning of value and its relationship to transformations, purposes and contexts."
       ]
     ],
     "courses": "Courses & Guides",
