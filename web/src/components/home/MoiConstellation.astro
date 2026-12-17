@@ -33,12 +33,15 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
  <label class="moi-area-picker">{en?'Your area':'Tu ámbito'} <select data-moi-area><option value="">{en?'Select an area':'Selecciona un ámbito'}</option>{catalog.areas.map(a=><option value={a.id}>{a.label[lang]}</option>)}</select></label>
  <button type="button" data-clear hidden>{en?'Clear selection':'Limpiar selección'}</button>
  <details data-moi-preview hidden class="moi-preview">
-  <summary>{en?'View related opportunities':'Ver oportunidades relacionadas'}</summary>
-  {nodes.flatMap(n=>catalog.areas.map(a=><ul data-preview-need={n.id} data-preview-area={a.id} hidden>{query(catalog,{need:n.id,area:a.id,locale:lang}).map(o=><li>{o.title}</li>)}</ul>))}
+  <summary>{en?'Explore your opportunities':'Explora tus oportunidades'}</summary>
+  <div data-home-cards class="moi-results"></div>
+  {nodes.flatMap(n=>catalog.areas.map(a=><span data-preview-need={n.id} data-preview-area={a.id} data-result-count={query(catalog,{need:n.id,area:a.id,locale:lang}).length} hidden/>))}
  </details>
  <p><a data-moi-link href={route+'#_top'}>{en?'Explore the opportunity map':'Explora el mapa de oportunidades'} <span aria-hidden="true">→</span></a></p>
 </section>
 <script>
+ import {renderOpportunityCards} from '../moi/renderOpportunityCards';
+ import '../moi/opportunity-cards.css';
  document.querySelectorAll<HTMLElement>('[data-moi-constellation]').forEach(root=>{
   const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-need]'));
   const perspective=root.querySelector<HTMLElement>('[data-perspective-text]');
@@ -46,9 +49,10 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
   const link=root.querySelector<HTMLAnchorElement>('[data-moi-link]');
   const clear=root.querySelector<HTMLButtonElement>('[data-clear]');
   const preview=root.querySelector<HTMLDetailsElement>('[data-moi-preview]');
-  const lists=Array.from(root.querySelectorAll<HTMLUListElement>('[data-preview-need]'));
+  const lists=Array.from(root.querySelectorAll<HTMLElement>('[data-preview-need]'));
+  const cards=root.querySelector<HTMLElement>('[data-home-cards]');
   const area=root.querySelector<HTMLSelectElement>('[data-moi-area]');
-  if(!perspective||!count||!link||!clear||!preview||!area)return;
+  if(!perspective||!count||!link||!clear||!preview||!area||!cards)return;
   let selected:HTMLButtonElement|undefined;
   const initial=perspective.textContent;
   const initialHref=link.href;
@@ -61,13 +65,14 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
    const complete=Boolean(need&&areaId);
    const match=lists.find(list=>list.dataset.previewNeed===need&&list.dataset.previewArea===areaId);
    const en=document.documentElement.lang.startsWith('en');
-   count!.textContent=complete?(en?'Proposed opportunities: ':'Oportunidades propuestas: ')+(match?.children.length??0):'';
+   count!.textContent=complete?(en?'Proposed opportunities: ':'Oportunidades propuestas: ')+(match?.dataset.resultCount??'0'):'';
    const url=new URL(initialHref);if(need)url.searchParams.set('need',need);if(areaId)url.searchParams.set('area',areaId);
    link!.href=url.href;
    clear!.hidden=!need&&!areaId;
    preview!.hidden=!complete;
    if(!complete)preview!.open=false;
-   lists.forEach(list=>{list.hidden=list!==match});
+   if(complete)renderOpportunityCards(cards!,en?'en':'es',{need,area:areaId});
+   else cards!.replaceChildren();
   }
   buttons.forEach(b=>{
    const highlight=(active:boolean)=>root.querySelectorAll<SVGLineElement>('[data-connection]').forEach(line=>{if(line.dataset.connection===b.dataset.need)line.classList.toggle('is-preview',active)});
