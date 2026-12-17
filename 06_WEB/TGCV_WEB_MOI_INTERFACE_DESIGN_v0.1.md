@@ -70,3 +70,29 @@ Potencial cualitativo: qué podría investigarse/aplicarse, sin puntuación, ran
 Infraestructuras digitales: MOI-01 y MOI-02; fabricación: MOI-03; decisiones reguladas: MOI-04 transversal sin escenario explícito. Necesidades sugeridas para revisión editorial: MOI-01 resiliencia/adaptación/decisiones; MOI-02 adaptación/decisiones; MOI-03 recursos/adaptación; MOI-04 decisiones. No afirmar utilidad ni asignar otros vínculos sin justificación.
 ### Reglas de interacción
 Selección por necesidad o ámbito muestra escenarios y oportunidades vinculados diferenciados; ficha de oportunidad conserva estado y límites; sin coincidencias controladas mostrar mensaje explícito y escenarios potenciales separados. Acceso a evidencia y detalle Starlight; siguiente paso permitido no equivale a autorización. Accesibilidad teclado, no depender del color, ES/EN, claro/oscuro y responsive. Siguiente bloque: arquitectura de experiencia e interacción.
+
+
+## Decisión de Dirección · Reorientación de la interfaz MOI (2026-12-17)
+Dirección confirma las tres perspectivas de exploración y el matching necesidades–perspectiva TGCV. Esta decisión prevalece sobre propuestas anteriores que tomaban los experimentos incipientes cloud, redes 5G y fabricación como referencia de diseño, contenido ejemplar o calibración de potencial/madurez. Se excluyen esos experimentos de tales funciones; se conserva intacto el registro científico histórico y sus estados. No se convierte la ausencia de evidencia suficiente en una afirmación de validación.
+### Diagrama aprobado como concepto de experiencia
+```mermaid
+flowchart TD
+ N["Necesidades · ¿Qué quiero resolver?"] --> M["Mapa de Oportunidades · Perspectiva TGCV sobre las posibilidades de transformación"]
+ A["Ámbitos · ¿Dónde desarrollo mi actividad?"] --> M
+ O["Oportunidades · ¿Qué puede aportar TGCV?"] --> M
+ M --> P["Potencial de aplicación"]
+ M --> D["Madurez de la oportunidad"]
+ M --> E["Evidencias y límites · información complementaria"]
+```
+Las tres perspectivas son accesos al mismo modelo. El recorrido prioritario combina necesidades y ámbitos entendidos por el destinatario, y devuelve visual e interactivamente oportunidades TGCV pertinentes. La exploración directa por oportunidades es complementaria. No exigir conocimientos previos de TGCV.
+### Matching editorial preservado
+| Necesidad del destinatario | Perspectiva que aporta TGCV |
+|---|---|
+| Adaptarse a condiciones cambiantes | Comprender cómo evolucionan las posibilidades de transformación. |
+| Mejorar la resiliencia | Identificar alternativas accesibles de recuperación y reconfiguración. |
+| Aprovechar mejor los recursos | Analizar las condiciones que habilitan o restringen alternativas. |
+| Mejorar la toma de decisiones | Comprender y comparar posibilidades de actuación. |
+| Innovar y transformar | Explorar nuevas configuraciones y trayectorias de evolución. |
+| Construir valor | Relacionar las transformaciones con resultados, propósitos y contextos. |
+### Criterio rector para los bloques siguientes
+Entrada: necesidades × ámbitos. Proceso: matching explicable mediante mecanismos y perspectivas TGCV. Salida: oportunidades pertinentes, caracterizadas al menos cualitativamente por potencial y madurez. Evidencia: información complementaria y límite de afirmaciones, no eje principal de navegación ni sustituto de madurez. No inventar puntuaciones, categorías definitivas, beneficios demostrados o estados de madurez. Diseñar y someter a revisión criterios cualitativos de potencial y madurez, distinguiendo madurez conceptual/metodológica de preparación industrial y preservando la taxonomía formal del MOI controlado sin trasladarla automáticamente a nuevas oportunidades prospectivas. El universo prospectivo de la interfaz no queda limitado a las cuatro entradas históricas controladas; distinguir explícitamente propuestas de aplicación de entradas formalmente admitidas. No usar cloud, 5G o fabricación experimental como ejemplos de referencia ni calibración. No se autoriza expansión del registro científico, pilotos ni implementación. Siguiente: revisar modelo del bloque 02 bajo este mandato y desarrollar arquitectura de interacción.
