@@ -1,0 +1,21 @@
+{
+  "id": "DEC-WEB-PT2.4-REF-001",
+  "status": "accepted",
+  "date": "2026-12-17",
+  "approval": "Acepto DEC-WEB-PT2.4-REF-001 en su revisión actualizada y autorizo su persistencia e implementación.",
+  "bibliography_candidate": "2d394488dc92d0af2a4166174d29bb3ffd26193f",
+  "research_candidate": "87a54e3652ecdef4aceb24a80c3e72edf83162cb",
+  "integrated_base": "7f06d6b4fe92d373f44fed7aa3402ad6daeb90a7",
+  "decisions": [
+    "Admit 35 reconciled bilingual bibliography sources",
+    "Retain 004,005,020 in central registry only",
+    "Preserve chapter 6 local references and anchors",
+    "Resolve 78 bibliography references to stable destinations",
+    "Preserve narrative of 20 scientific references",
+    "Offer complementary integrated F2–F3 sheets",
+    "Activate only validated accepted destinations",
+    "Exclude internal records and draft notes",
+    "Implement rules in BE-12"
+  ],
+  "publication_authorized": false
+}
