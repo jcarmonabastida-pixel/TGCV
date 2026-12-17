@@ -36,3 +36,8 @@ Candidato técnico `010bf574c757daba7e9c34a95846bdc53a91fbdf`. QA visual y acept
 
 
 Ajuste editorial aprobado por Dirección (2026-12-17): la inteligencia se refiere a quienes comprenden y orientan las transformaciones, no necesariamente al sistema objeto de intervención. Se omite la calificación de hipótesis en la presentación divulgativa de Aprende, sin modificar las reservas científicas del corpus de destino. Resto de bloques intacto. Candidato acumulado `6626eaf2c24643574f79273f03684653ed32e460`; QA visual pendiente.
+
+
+## DEC-WEB-STARLIGHT-003 · Enlaces editoriales de las introducciones (2026-12-17)
+
+Estándar aprobado: enlaces editoriales de las introducciones de Fundamentos, Investigación y Valor Transformacional, ES/EN, sin subrayado en reposo, con flecha derecha visible y decorativa; en hover o foco se subraya únicamente el texto y el foco de teclado dispone de contorno visible. Colores TG/CV adaptados al tema claro/oscuro. Estilo CSS compartido, sin alterar enlaces ordinarios del corpus ni botones principales. Candidato técnico `254299b32671c89729e2d8e64083a34937ce463a`. Validación visual y compilación pendientes.
