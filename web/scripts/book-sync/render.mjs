@@ -23,7 +23,7 @@ export function renderManuscript(doc, original, dispositions) {
       edits.push({start:start+index,end:start+index+node.url.length,replacement:ref.href});
     } else throw new Error('Unresolved reference: '+ref.target);
   }
-  return transformDocument(doc,{title:editorialTitle({...doc,tree:parsed.tree}),edits});
+  return transformDocument(doc,{title:(/^TV-CH-\d+$/.test(doc.metadata.content_id)?Number(doc.metadata.content_id.slice(-2))+'. ':'')+editorialTitle({...doc,tree:parsed.tree}),edits});
 }
 
 export function renderBibliography(source) {
