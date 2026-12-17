@@ -71,3 +71,7 @@ Decisión aprobada: mantener en Home «Aprende sus fundamentos» / «Learn their
 ## DEC-WEB-STARLIGHT-003 · CTA Hero Investiga (2026-12-17)
 
 Decisión aprobada: sustituir «Descubre la investigación» / «Explore the research» por «Conoce la investigación» / «Get to know the research», conservando flecha, estilo, posición y destino de la introducción de Investigación en Starlight ES/EN. Prevalece sobre copy anterior del CTA Hero. Candidato `33298f5fb3429af48699f4ab27467a8cac171de4`; QA renderizada pendiente.
+
+
+## Apertura de diseño MOI · 2026-12-17
+Dirección autoriza bloque específico de diseño de interfaz MOI y custodia de propuestas iniciales en [MOI Interface Design v0.1](TGCV_WEB_MOI_INTERFACE_DESIGN_v0.1.md). No implica aprobación de bocetos ni autorización de implementación.
