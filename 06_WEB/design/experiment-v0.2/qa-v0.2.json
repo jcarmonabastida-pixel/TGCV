@@ -1,0 +1,24 @@
+{
+  "result": "PASS · static checks only",
+  "checks": [
+    {
+      "lang": "es",
+      "one-demo-mount": true,
+      "one-hero": true,
+      "three-entry-options": true,
+      "no-external-product-catalogue": true,
+      "no-simulated-links-or-controls": true,
+      "embedded-original-hero": true
+    },
+    {
+      "lang": "en",
+      "one-demo-mount": true,
+      "one-hero": true,
+      "three-entry-options": true,
+      "no-external-product-catalogue": true,
+      "no-simulated-links-or-controls": true,
+      "embedded-original-hero": true
+    }
+  ],
+  "renderedQA": "NOT RUN · prior Chromium launch blocked; dimensions and appearance remain for human/browser QA"
+}
