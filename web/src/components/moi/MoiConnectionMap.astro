@@ -25,7 +25,9 @@ const families=catalog.families.map(f=>({...f,count:query(catalog).filter(o=>o.o
  </fieldset>
  <button type="button" data-reset>{en?'Clear selection':'Limpiar selección'}</button>
  <p role="status" data-summary>{en?'Proposed opportunities:':'Oportunidades propuestas:'} {catalog.opportunities.length}</p>
- <ul data-results>{query(catalog,{locale:lang}).map(o=><li>{o.title}</li>)}</ul>
+ <h3>{en?'Opportunity space':'Espacio de oportunidades'}</h3>
+ <p>{en?'Contextual proposals, not rankings or evidence of impact.':'Propuestas contextuales, no rankings ni evidencia de impacto.'}</p>
+ <div data-results class="moi-results">{query(catalog,{locale:lang}).map(o=><article class="moi-result"><h4>{o.title}</h4><p>{o.opportunity.contribution[lang]}</p><small>{en?'Contexts':'Contextos'}: {o.contexts.length}</small></article>)}</div>
 </section>
 <script>
  import catalog from '../../lib/moi/moi-catalog.json';
@@ -48,7 +50,26 @@ const families=catalog.families.map(f=>({...f,count:query(catalog).filter(o=>o.o
     const label=f.querySelector('[data-family-count]');if(label){label.textContent=count===0?'–':String(count);label.setAttribute('aria-label',String(count));}
    });
    const summary=root!.querySelector('[data-summary]');if(summary)summary.textContent=(lang==='en'?'Proposed opportunities: ':'Oportunidades propuestas: ')+results.length;
-   const list=root!.querySelector('[data-results]');if(list)list.replaceChildren(...results.map(o=>{const li=document.createElement('li');li.textContent=o.title;return li}));
+   const list=root!.querySelector('[data-results]');
+   if(list){
+    const en=lang==='en';
+    const make=(tag:string,value?:string,cls?:string)=>{const e=document.createElement(tag);if(value)e.textContent=value;if(cls)e.className=cls;return e};
+    const potential:Record<string,string>=en?{exploratory:'Exploratory',complementary:'Complementary',differential:'Differential',transformative:'Transformative'}:{exploratory:'Exploratorio',complementary:'Complementario',differential:'Diferencial',transformative:'Transformador'};
+    const maturity:Record<string,string>=en?{conceptual:'Conceptual',methodological:'Methodological'}:{conceptual:'Conceptual',methodological:'Metodológica'};
+    const pending=en?'Not characterised':'Sin caracterizar';
+    list.replaceChildren(...results.map(o=>{
+     const card=make('article',undefined,'moi-result');
+     card.append(make('h4',o.title),make('p',o.opportunity.contribution[lang]));
+     const details=document.createElement('details');details.open=Boolean(selection.need&&selection.area);
+     details.append(make('summary',(en?'Contexts':'Contextos')+' ('+o.contexts.length+')'));
+     for(const c of o.contexts){
+      const ctx=make('div',undefined,'moi-context'),ch=c.characterization;
+      ctx.append(make('strong',(catalog.needs.find(n=>n.id===c.need)?.label[lang]??c.need)+' · '+(catalog.areas.find(a=>a.id===c.area)?.label[lang]??c.area)),make('small',(c.kind==='direct'?(en?'Direct':'Directa'):(en?'Complementary':'Complementaria'))+' · '+(ch?(en?'Proposed':'Propuesto'):pending)),make('div',(en?'Potential: ':'Potencial: ')+(ch?potential[ch.potential]:pending)),make('div',(en?'Minimum specific maturity: ':'Madurez específica mínima: ')+(ch?maturity[ch.maturity]+(ch.partial?(en?' · partial scope':' · alcance parcial'):''):pending)));details.append(ctx);
+     }
+     card.append(details);return card;
+    }));
+    if(!results.length)list.append(make('p',en?'No matching opportunities.':'No hay oportunidades relacionadas.'));
+   }
   }
   function update(){
    const url=new URL(location.href);
@@ -78,4 +99,11 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .moi-family.inactive{border-inline-start-color:var(--sl-color-gray-4)}
 .moi-areas{display:flex;flex-wrap:wrap;gap:.4rem;margin-block:1rem}.moi-areas button{width:auto;margin:0}
 @media(max-width:50rem){.moi-connections{grid-template-columns:1fr}.moi-hub span{transform:rotate(90deg)}}
+
+.moi-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.8rem;margin-block:1rem}
+.moi-results :global(.moi-result){border:1px solid var(--sl-color-gray-5);border-inline-start:3px solid #176B78;border-radius:.65rem;padding:.85rem;min-width:0}
+.moi-results :global(h4){font-size:1.05rem;margin:0 0 .5rem}
+.moi-results :global(p){font-size:.9rem}
+.moi-results :global(summary){cursor:pointer;font-weight:600}
+.moi-results :global(.moi-context){border-top:1px solid var(--sl-color-gray-5);padding:.6rem 0;font-size:.85rem;display:grid;gap:.2rem}
 </style>
