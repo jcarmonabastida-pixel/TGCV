@@ -1586,3 +1586,9 @@ Dirección aprueba comunicación científica mediante contenidos de Investigaci�
 
 ## BE-11 · Recursos complementarios de Learning — aprobado 2026-12-17
 Añadir familia interna /library/explorers/ y /en/library/explorers/ con segmentos counterfactual, possibilities-and-value, distribution-and-pareto. No altera los seis corpus editoriales ni menú global Aprende directo. Una aplicación Astro; páginas complementarias, no duplicación ni subdominio. Activación solo tras aceptación y disponibilidad. Contrato BE-11: ed7c86f4edc2a8d407c72dc3224a0678c96ca090.
+
+## DEC-WEB-STARLIGHT-003 · 2026-12-17
+
+Tres portadas definitivas ES /library/foundations/, /library/research/, /library/book/; EN añade /en. Portada/Overview como primer acceso de cada grupo documental. Home y Explora enlazan los cuatro conceptos a sus documentos; Investiga enlaza portada, concept-core y evidence; Aprende enlaza portada de Fundamentos, documentos individuales, Libro e Investigación. Lecturas, guías, legal y experiencias mantienen puertas de disponibilidad. No cambiar rutas existentes.
+
+Decisión de Dirección: [DEC-WEB-STARLIGHT-003](DEC-WEB-STARLIGHT-003.md). Candidato técnico `web/pt2-4-f2-f3-integrated` SHA `1cd4f6991a4ffb4a08beac62b10b116ff4b9e592`. Enmienda limitada a estas materias; preservar el historial y demás requisitos. Implementación candidata, textos nuevos y composición sujetos a revisión; QA y aceptación pendientes. Sin autorización de publicación.
