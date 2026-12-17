@@ -1524,3 +1524,8 @@ Decisión aprobada: «Aprende sus fundamentos» / «Learn their foundations» su
 ## DEC-WEB-STARLIGHT-003 · Progresión narrativa Home–Aprende–Fundamentos (2026-12-17)
 
 Decisión aprobada: mantener en Home «Aprende sus fundamentos» / «Learn their foundations» y sustituir el CTA general de Aprende por «Profundiza en los fundamentos» / «Explore the foundations in depth», con flecha derecha y destino existente `/library/foundations/` o `/en/library/foundations/`. Se conserva composición y estilo. Esta decisión prevalece sobre copy anterior del CTA general. Candidato `668ac7ae511cb667ac9fafad845cd5396e9fb8c1`; QA renderizada pendiente.
+
+
+## DEC-WEB-STARLIGHT-003 · CTA Hero Investiga (2026-12-17)
+
+Decisión aprobada: sustituir «Descubre la investigación» / «Explore the research» por «Conoce la investigación» / «Get to know the research», conservando flecha, estilo, posición y destino de la introducción de Investigación en Starlight ES/EN. Prevalece sobre copy anterior del CTA Hero. Candidato `33298f5fb3429af48699f4ab27467a8cac171de4`; QA renderizada pendiente.

@@ -301,3 +301,8 @@ Aprobados por Dirección tras revisión localhost. Esta enmienda prevalece sobre
 Añadir CTA Hero de navegación significativa «Descubre la investigación →» / «Explore the research →» a la portada Investigación, no desplazamiento interno. Activar invitaciones existentes de arquitectura científica a concept-core y evidencias a evidence. Conservar cierre y afirmaciones científicas.
 
 Decisión de Dirección: [DEC-WEB-STARLIGHT-003](DEC-WEB-STARLIGHT-003.md). Candidato técnico `web/pt2-4-f2-f3-integrated` SHA `1cd4f6991a4ffb4a08beac62b10b116ff4b9e592`. Enmienda limitada a estas materias; preservar el historial y demás requisitos. Implementación candidata, textos nuevos y composición sujetos a revisión; QA y aceptación pendientes. Sin autorización de publicación.
+
+
+## DEC-WEB-STARLIGHT-003 · CTA Hero Investiga (2026-12-17)
+
+Decisión aprobada: sustituir «Descubre la investigación» / «Explore the research» por «Conoce la investigación» / «Get to know the research», conservando flecha, estilo, posición y destino de la introducción de Investigación en Starlight ES/EN. Prevalece sobre copy anterior del CTA Hero. Candidato `33298f5fb3429af48699f4ab27467a8cac171de4`; QA renderizada pendiente.

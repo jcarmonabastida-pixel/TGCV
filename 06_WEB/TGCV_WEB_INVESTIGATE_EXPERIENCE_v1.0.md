@@ -112,3 +112,8 @@ Estado: requisitos solicitados por Dirección y persistidos para prevenir regres
 Investiga: superficies y separadores temáticos; en ResearchDiagram, etiquetas T1–T4 con color de texto y S con color de fondo sobre nodo TG luminoso; conservar líneas continuas/discontinuas, geometría y significado. Correctivo 0903c7ee020c4d89bb9d79cbf65ed7d9465a7747. Verificar legibilidad de ambas configuraciones ES/EN en escritorio/móvil.
 
 Candidato temático `web/theme-001` en `0903c7ee020c4d89bb9d79cbf65ed7d9465a7747`. Mantener modo claro aprobado. Validación final pendiente; no implica integración ni publicación.
+
+
+## DEC-WEB-STARLIGHT-003 · CTA Hero Investiga (2026-12-17)
+
+Decisión aprobada: sustituir «Descubre la investigación» / «Explore the research» por «Conoce la investigación» / «Get to know the research», conservando flecha, estilo, posición y destino de la introducción de Investigación en Starlight ES/EN. Prevalece sobre copy anterior del CTA Hero. Candidato `33298f5fb3429af48699f4ab27467a8cac171de4`; QA renderizada pendiente.
