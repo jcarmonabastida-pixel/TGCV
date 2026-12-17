@@ -1,0 +1,7 @@
+# PT3.7.4 — admission and documentary reconciliation 001
+Frozen scientific revision d717c36831c7a203ec7cdc15c79bc23351f36e63.
+- B1182: documentary identity resolved: matrix v1.51 lines 1182ff explicitly names VSL_PAIRED_E1_E2_v001 and Closure_003; both report A/B N100, +1, zero value and identical A/B dataset SHA256 strings. No fresh binary verification. Preserve Copy.
+- Mexico: C10C002_BOUNDED_CAUSAL_EXPERIMENT_CLOSURE_001 §5 explicitly records 157 openings/238 closures; matrix C07 line 30 records 104/171. Closure authoritative for its own experiment, discrepancy remains for scientific governance; no raw artifact available in this check. Copy omits disputed counts; no change or rerun.
+- TSTC: matrix lines 988/990 contain VSL text inside TSTC section; 990 also contains TSTC-specific clause. Preserve only TSTC-specific methodological scope; do not attribute VSL valuation to TSTC. Scientific source correction referred to governance, not silently edited.
+- KGFS: D178F70 source inconsistency audit documents file 28730 verified current 5660036 bytes MD5 42b62693db82e8725ef0f40021e0b84e; historical 5661173 retained; 74/74 technical verification historical. DOI/version and external figures not newly verified here.
+- B668 integrity, B614 permission, B1253 STOP, B647 nonreportable, B530/B551 custody remain. S07 remove cloud placeholder and generic contribution; retitle to synthetic scope before publication; no Pagefind activation until admission. Third-party rights not established. No main/publication.
