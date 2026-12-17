@@ -1,0 +1,2 @@
+# PT3.6-QA-003 — PASS
+Run 49967781226, job 154018373508, SHA 2f8a227f14772e3dd0b1c2806170c7d78a69b29c. Astro check, 22 unit tests, build, static and browser validation PASS. COR-001 excludes editorial SVG from automatic recoloring; COR-002 encodes MathML asterisks as HTML entities. COR-002 copies supersede Mexico pair in ER-09-FINAL-v1.0 for integration only; scientific content unchanged. Full F2 regression, Pagefind, human review and PT3.7 pending. TRACK deferred by Dirección.
