@@ -108,7 +108,7 @@
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "Validate public asset wording and links; audit public bundle before publication",
+  "next": "Validate refined public terminology before PROTO-07",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,7 +116,7 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "dac70d19a976a2632c429d5d2b06daba6421bdaa",
+    "commit": "b27b8e8c1d9485f5ad091aab7f8e9788c47f514e",
     "inventory": [
       {
         "path": "web/src/components/home/MoiConstellation.astro",
@@ -132,7 +132,7 @@
       },
       {
         "path": "web/src/components/moi/MoiConnectionMap.astro",
-        "sha": "92b78fa3622f1521826f4bf70f4edf38bad5cf99"
+        "sha": "f6377baa950bd0bb936cc9c3fd202171ed76ca48"
       },
       {
         "path": "web/src/content/docs/en/library/research/opportunities.md",
@@ -187,7 +187,7 @@
         "sha": "f70bb7239d23eab0f288f057409de7b5222f9ea3"
       }
     ],
-    "status": "PROTO-06 functional review favorable with editorial corrective candidate"
+    "status": "PROTO-06-COR-002 editorial refinement candidate"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {
