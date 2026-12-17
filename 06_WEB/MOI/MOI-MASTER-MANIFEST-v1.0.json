@@ -106,9 +106,9 @@
       "url": "https://api.github.com/repos/jcarmonabastida-pixel/TGCV/git/blobs/02362bb098f2dcd26b824183b8d65a7f5b48975f"
     }
   ],
-  "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.json",
+  "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
   "status": "consolidated-with-open-reservations",
-  "next": "Retest Vitest, Astro check and build; resolve FC33",
+  "next": "Retest FC33 corrected candidate then PROTO-03",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -116,8 +116,12 @@
   },
   "technical": {
     "branch": "web/moi-prototype-001",
-    "commit": "775e40f6fd76562f4dad9c9633d1286de108e0b8",
+    "commit": "11097b6dc17d32e0cc64a3f7f2426964ba211e5a",
     "inventory": [
+      {
+        "path": "web/src/lib/moi/PROTO-02-RETEST.json",
+        "sha": "5f7b0d5a17fcb2c285b377ed46153c5fb2782650"
+      },
       {
         "path": "web/src/lib/moi/PROTO-02-VALIDATION.json",
         "sha": "658b8cc0e756f84cd079d66815b2d0a803c4e0c1"
@@ -128,7 +132,7 @@
       },
       {
         "path": "web/src/lib/moi/moi-catalog.json",
-        "sha": "498293fd814efa1be8c855dce56e660cdd9d6560"
+        "sha": "e3e699db1423f15a05b4b1fcd8944488f113b61f"
       },
       {
         "path": "web/src/lib/moi/moi-query.d.mts",
@@ -155,7 +159,7 @@
         "sha": "8c97bdc3cfd85ad9981db8e126f25af79e04320d"
       }
     ],
-    "status": "COR-001 candidate; retest pending"
+    "status": "COR-001 PASS operator; FC33 correction retest pending"
   },
   "diagramRevision": "9a8136ea220d24cfd6386c71cff3c548d468d991",
   "schemaCustody": {

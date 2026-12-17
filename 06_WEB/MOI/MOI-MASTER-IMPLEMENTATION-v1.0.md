@@ -108,3 +108,6 @@ Esquema exacto: [JSON Schema](MOI-CATALOG-SCHEMA-v0.2.json), recuperado de 4e438
 
 ## 13. PROTO-02-COR-001
 Dirección aporta Astro check de 107 archivos: 15 errores, 0 warnings, 0 hints; TS2353 y TS7006 en moi-query.test.ts. Candidato correctivo 775e40f6fd76562f4dad9c9633d1286de108e0b8: declaración moi-query.d.mts con tipos derivados del JSON, filtros opcionales, resultados y contextos tipados; sin cambios de runtime ni relajación de strict. Aviso deprecación Markdown fuera de alcance. Reejecutar Vitest, check y build; no declarar PASS antes de evidencia. FC33 sigue pendiente.
+
+## 14. Retest COR-001 y corrección FC33
+Dirección confirma marcador VALIDACIÓN COMPLETADA del bloque set -e sobre 775e40f6fd76562f4dad9c9633d1286de108e0b8: Vitest, check y build finalizaron satisfactoriamente según operador; logs completos no aportados. Candidato posterior 11097b6dc17d32e0cc64a3f7f2426964ba211e5a corrige OP-16 FC33 nuevo: scope proposed-new, status not-available. No modifica matching ni caracterizaciones. Catálogo documental v0.2.1 es copia exacta del técnico, conserva campo version 0.2 por compatibilidad de esquema. Revisión anterior histórica. Repetir pruebas sobre nuevo commit antes de cerrar PROTO-02; reservas editoriales siguen abiertas.
