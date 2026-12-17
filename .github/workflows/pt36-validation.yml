@@ -29,3 +29,4 @@ jobs:
           npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/er09-preview.log 2>&1 &
           for i in $(seq 1 60); do curl -fsS http://127.0.0.1:4321/ >/dev/null && break; sleep 1; done
           node ../qa/er09-browser.mjs
+          node scripts/pt36-search.mjs

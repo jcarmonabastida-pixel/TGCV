@@ -1,0 +1,138 @@
+name: PT3.6 full regression
+
+on:
+  push:
+    branches: [web/pt3-6-integration]
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    defaults:
+      run:
+        shell: bash
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Validar entradas
+        env:
+          CANDIDATE_BRANCH: web/pt3-6-integration
+          CANDIDATE_SHA: ${{ github.sha }}
+          MODE: full
+        run: |
+          git check-ref-format "refs/heads/$CANDIDATE_BRANCH"
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          case "$MODE" in
+            e2e|a11y|full|foundations) ;;
+            *) exit 1 ;;
+          esac
+
+      - name: Obtener rama candidata
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Verificar SHA antes de ejecutar código del candidato
+        env:
+          CANDIDATE_BRANCH: web/pt3-6-integration
+          CANDIDATE_SHA: ${{ github.sha }}
+          MODE: full
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          {
+            printf 'Rama candidata: `%s`\n\n' "$CANDIDATE_BRANCH"
+            printf 'SHA candidato: `%s`\n\n' "$CANDIDATE_SHA"
+            printf 'Modalidad: %s\n\n' "$MODE"
+            printf 'Referencia del workflow: `%s`\n\n' "$GITHUB_WORKFLOW_REF"
+            printf 'SHA del workflow: `%s`\n\n' "$GITHUB_WORKFLOW_SHA"
+            printf 'Ejecución: %s (intento %s)\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+
+      - name: Instalar dependencias del lockfile
+        working-directory: web
+        run: |
+          node --version
+          test "$(npm --version)" = 10.9.9
+          npm ci --engine-strict --strict-peer-deps --include=optional
+
+      - name: Instalar navegadores y dependencias oficiales de Playwright
+        working-directory: web
+        run: npm exec -- playwright install --with-deps --no-shell chromium firefox webkit
+
+      - name: Preparar sandbox de Chromium
+        id: sandbox
+        working-directory: web
+        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
+
+      - name: Ejecutar E2E
+        id: e2e
+        timeout-minutes: 25
+        if: inputs.mode == 'e2e' || inputs.mode == 'full' || inputs.mode == 'foundations'
+        working-directory: web
+        env:
+          MODE: full
+          BROWSER: ${{ matrix.browser }}
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/e2e
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+        run: |
+          test -x "$TGCV_CHROMIUM_EXECUTABLE"
+          projects=(--project="$BROWSER-desktop" --project="$BROWSER-tablet" --project="$BROWSER-mobile")
+          if [[ "$MODE" == foundations ]]; then
+            setpriv --no-new-privs npm exec -- playwright test tests/e2e/foundations.spec.ts "${projects[@]}" --output=test-results/e2e --timeout=15000
+          else
+            setpriv --no-new-privs npm run test:e2e -- "${projects[@]}" --output=test-results/e2e
+          fi
+
+      - name: Conservar informes E2E
+        if: ${{ !cancelled() && (steps.e2e.outcome == 'success' || steps.e2e.outcome == 'failure') }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: playwright-e2e-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            web/playwright-report/e2e/
+            web/test-results/e2e/
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Ejecutar accesibilidad
+        id: a11y
+        timeout-minutes: 6
+        if: ${{ !cancelled() && steps.sandbox.outcome == 'success' && (inputs.mode == 'a11y' || inputs.mode == 'full') }}
+        working-directory: web
+        env:
+          BROWSER: ${{ matrix.browser }}
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/a11y
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+        run: |
+          test -x "$TGCV_CHROMIUM_EXECUTABLE"
+          setpriv --no-new-privs npm run test:a11y -- --project="$BROWSER-desktop" --project="$BROWSER-tablet" --project="$BROWSER-mobile" --output=test-results/a11y
+
+      - name: Retirar perfil y ejecutable temporales
+        if: ${{ always() && steps.sandbox.outputs.directory != '' }}
+        timeout-minutes: 2
+        env:
+          TGCV_CHROMIUM_DIRECTORY: ${{ steps.sandbox.outputs.directory }}
+        run: bash .github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
+
+      - name: Conservar informes de accesibilidad
+        if: ${{ !cancelled() && (steps.a11y.outcome == 'success' || steps.a11y.outcome == 'failure') }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: playwright-a11y-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            web/playwright-report/a11y/
+            web/test-results/a11y/
+          retention-days: 7
+          if-no-files-found: error
