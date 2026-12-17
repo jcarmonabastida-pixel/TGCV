@@ -21,7 +21,7 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
  <div class="moi-orbit" role="group" aria-label={en?'Select a need':'Selecciona una necesidad'}>
   <svg viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none">
    <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-dasharray="1 2" opacity=".16"/>
-   {nodes.map(n=><line data-connection={n.id} x1="50" y1="50" x2={n.x} y2={n.y} stroke="currentColor" opacity=".28" stroke-width=".3"/>)}
+   {nodes.map(n=><line data-connection={n.id} x1={50+(n.x-50)*.53} y1={50+(n.y-50)*.53} x2={n.x} y2={n.y} stroke="currentColor" opacity=".28" stroke-width=".3"/>)}
   </svg>
   <div class="moi-centre"><strong><span class="moi-tg">TG</span><span class="moi-cv">CV</span></strong><small>{en?'Transformational perspective':'Perspectiva transformacional'}</small></div>
   {nodes.map(n=><button type="button" class="moi-node" style={`--x:${n.x}%;--y:${n.y}%`} data-need={n.id} data-perspective={n.perspective} data-count={n.count} data-href={n.href} aria-pressed="false">{n.label}</button>)}
@@ -120,7 +120,9 @@ const nodes = catalog.needs.map((n,i)=>({id:n.id,label:n.label[lang],perspective
 .moi-centre strong{font-size:clamp(1.65rem,3vw,2.2rem);letter-spacing:-.045em;line-height:1}
 .moi-centre .moi-tg{color:var(--color-tg,#176B78)}
 .moi-centre .moi-cv{color:var(--color-cv,#9C542F)}
-.moi-centre small{font-weight:500;line-height:1.35}
+.moi-centre small{font-size:clamp(.95rem,1.6vw,1.1rem);font-weight:600;line-height:1.3}
+.moi-centre{gap:.55rem;width:30%}
+@media(max-width:600px){.moi-centre{width:auto}.moi-centre small{font-size:1rem}}
 .moi-node{background:color-mix(in srgb,#176B78 7%,var(--color-bg,Canvas));color:inherit;border:1.5px solid #176B78;border-radius:.75rem}
 .moi-node[aria-pressed=true],.moi-node:focus-visible{background:#9C542F;color:white;border-color:#9C542F}
 @media(hover:hover) and (pointer:fine){.moi-node:hover{background:#9C542F;color:white}}
