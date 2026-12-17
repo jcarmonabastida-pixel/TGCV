@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, lstatSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
+import { shellPages } from './shell.mjs';
 import { sha256 } from './assets.mjs';
 import { validateManifestSchema } from './schema-validation.mjs';
 import { validateCandidate } from './validator.mjs';
@@ -35,12 +36,17 @@ try {
   mkdirSync(dirname(target),{recursive:true});
   writeFileSync(target,bytes,{flag:'wx'});
  }
+ for(const lang of ['es','en']) for(const [route,body] of shellPages(lang)){
+  const target=join(root,'web/src/content/docs',route.slice(1),'index.md');
+  mkdirSync(dirname(target),{recursive:true});
+  writeFileSync(target,body,{flag:'wx'});
+ }
  const config=join(root,'web/astro.config.mjs');
  const original=readFileSync(config,'utf8');
  const old="{ label: 'Libro', translations: { en: 'Book' }, items: [{ slug: 'library/preview/book' }] }";
- const replacement="{ label: 'Valor Transformacional', translations: { en: 'Transformational Value' }, items: [{ slug: 'library/book/contents' }, { label: 'Parte I', translations: { en: 'Part I' }, items: ["+Array.from({length:6},(_,i)=>"{ slug: 'library/book/part-01/ch-0"+(i+1)+"' }").join(', ')+", { slug: 'library/book/part-01/synthesis' }] }, { slug: 'library/book/glossary' }, { slug: 'library/book/references' }] }";
+ const replacement="{ label: 'Valor Transformacional', translations: { en: 'Transformational Value' }, items: [{ slug: 'library/book' }, { slug: 'library/book/contents' }, { label: 'Parte I', translations: { en: 'Part I' }, items: [{ slug: 'library/book/part-01' }, "+Array.from({length:6},(_,i)=>"{ slug: 'library/book/part-01/ch-0"+(i+1)+"' }").join(', ')+", { slug: 'library/book/part-01/synthesis' }] }, { slug: 'library/book/glossary' }, { slug: 'library/book/references' }] }";
  if(original.split(old).length!==2) throw new Error('Unexpected sidebar configuration');
- writeFileSync(config,original.replace(old,replacement));
+ writeFileSync(config,original.replace(old,replacement).replace("'./src/styles/starlight.css'","'./src/styles/starlight.css', './src/styles/book.css'"));
  console.log(JSON.stringify({status:'PREVIEW_ONLY',root,head,source:manifest.technical_commit,outputs:outputs.size},null,2));
 } catch(error) {
  execFileSync('git',['worktree','remove','--force',root],{cwd:repo});
