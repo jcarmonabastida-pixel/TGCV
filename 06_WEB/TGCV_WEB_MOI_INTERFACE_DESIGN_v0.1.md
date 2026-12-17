@@ -160,3 +160,28 @@ Cuatro dimensiones: desarrollo conceptual, desarrollo metodológico, capacidad d
 Boceto matriz cualitativa: columnas Exploratorio, Complementario, Diferencial, Transformador; filas Conceptual, Metodológico, Experimental, Demostrativo, Aplicativo, Transferible. Ejes independientes, sin puntuación, sin ranking ni diagonal de progreso. Matriz como vista opcional de exploración, no obligatoria si categorías se solapan; ficha primaria con etiquetas textuales, explicación y límites. No poblar matriz con oportunidades reales sin caracterización justificada. Ejemplo conceptual hipotético: necesidad de adaptación en sistemas productivos; explorar cómo cambian alternativas al variar condiciones habilitantes; potencial diferencial y madurez conceptual exclusivamente ilustrativos, no dictamen ni referencia experimental.
 ### Reglas
 Matching necesidades × ámbitos → perspectiva TGCV → oportunidades prospectivas → potencial y madurez con justificación. Evidencia complementaria, visible en detalle y límites; no eje principal. Mantener acceso a registro industrial controlado cuando corresponda. Sin cambios científicos ni implementación. Siguiente bloque 03: arquitectura de experiencia e interacción tras revisión de Dirección.
+
+
+## Custodia específica · Caracterización y categorías del potencial de aplicación
+Dirección solicita preservar íntegramente la caracterización del potencial, su diagrama y categorías del bloque 02.1. No implica aprobación definitiva de la clasificación de madurez ni de la matriz bidimensional.
+### Diagrama reproducible
+```mermaid
+flowchart TD
+ P["Potencial de aplicación"]
+ P --> R["Relevancia<br/>¿En qué medida responde a la necesidad del destinatario?"]
+ P --> D["Capacidad diferencial<br/>¿Qué perspectiva, conocimiento o capacidad adicional podría aportar TGCV?"]
+ P --> A["Alcance<br/>¿A qué sistemas, procesos, decisiones y contextos podría extenderse?"]
+ P --> V["Construcción de valor<br/>¿Qué posibilidades de creación de valor permitiría explorar?"]
+ classDef tg fill:#176B78,color:#fff,stroke:#176B78
+ class P tg
+```
+Especificación del boceto original: tarjeta vertical con título Potencial de aplicación en verde TG #176B78; cuatro filas con icono objetivo, huella, red y gema respectivamente, título y pregunta de caracterización. Fondo neutro adaptable claro/oscuro.
+### Categorías preservadas
+| Potencial | Interpretación |
+|---|---|
+| Exploratorio | Existe una conexión conceptual interesante con la necesidad. |
+| Complementario | TGCV podría enriquecer enfoques y capacidades existentes. |
+| Diferencial | TGCV podría aportar una perspectiva o capacidad adicional relevante para resolver la problemática. |
+| Transformador | TGCV podría contribuir a replantear la forma de abordar la problemática o las posibilidades del sistema. |
+
+Describen naturaleza y alcance de aportación potencial, no impacto demostrado ni escala cuantitativa. Caracterizar en relación con necesidad y ámbito seleccionados, no como propiedad absoluta. No recurrir a estimaciones económicas, porcentajes de mejora o puntuaciones sin fundamento. Admitir solapamiento e indeterminación. Se conserva el resto del bloque 02.1 como propuesta pendiente de revisión; sin cambios de implementación ni científicos.
