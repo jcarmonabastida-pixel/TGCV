@@ -1,0 +1,11 @@
+{
+  "testedCommit": "775e40f6fd76562f4dad9c9633d1286de108e0b8",
+  "result": "PASS reported by operator completion sentinel",
+  "commands": [
+    "npx vitest run src/lib/moi/",
+    "npm run check",
+    "npm run build"
+  ],
+  "rawLogsAvailable": false,
+  "subsequentChange": "FC33 metadata corrected; retest required"
+}

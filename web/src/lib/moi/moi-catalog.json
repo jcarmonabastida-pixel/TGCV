@@ -1244,8 +1244,8 @@
             "label": "FC33 nuevo",
             "kind": "technology",
             "source": "fullchain",
-            "scope": "historical-synthetic",
-            "status": "documentary-reference"
+            "scope": "proposed-new",
+            "status": "not-available"
           }
         ]
       },
