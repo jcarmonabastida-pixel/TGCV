@@ -9,7 +9,7 @@ How can transformations defined by a system, those accessible in its current sta
 
 ![Distinction between structure, accessibility and execution.](/images/research/editorial/S01/software-chain.en.light.svg)
 
-*Distinction between structure, accessibility and execution.* ([dark version](/images/research/editorial/S01/software-chain.en.dark.svg))
+*Distinction between structure, accessibility and execution.*
 
 ## Resource and service adaptation
 SWIM provides a case of server and service-level adaptation. A defined action may be inadmissible: removing a server when only one remains. Reconstruction of the Reactive 0 variant separates prior admissibility from subsequent selection. Accessibility of adding servers changes in intervals 600–660 and 4680–4740, and of removing them in 660–3960 and 3960–4680. Capacity limits constrain both families; service adjustments form another family.
@@ -19,7 +19,7 @@ A secondary analysis of the same execution, without a new simulation, reconstruc
 
 ![Observed resource trajectory in SWIM.](/images/research/editorial/S01/swim-traj-state.en.light.svg)
 
-*Observed resource trajectory in SWIM.* ([dark version](/images/research/editorial/S01/swim-traj-state.en.dark.svg))
+*Observed resource trajectory in SWIM.*
 
 ## Accessibility and policy
 The second adaptation variant preserves the analytical separation of candidates, prior accessibility, selection and execution at inspected points. Temporal and partial variable matches do not establish complete state and context equivalence; histories and event order may differ. General invariance under policy changes is not established.
@@ -29,14 +29,14 @@ VIATRA provides serial execution of a frozen model-transformation fixture. The c
 
 ![Observation of model rule executions.](/images/research/editorial/S01/viatra-observation.en.light.svg)
 
-*Observation of model rule executions.* ([dark version](/images/research/editorial/S01/viatra-observation.en.dark.svg))
+*Observation of model rule executions.*
 
 ## When accessibility cannot be determined
 A reassessment of a transformation option distinguishes native candidate definition from material admissibility conditions. Of three material conditions, one was resolved through native evidence and two remained unresolved. Executor repair corrected an internal inconsistency without changing frozen inputs or the scientific conclusion: accessibility indeterminate. The prescribed stop was triggered; the comparative contrast was not completed. No subsequent outcomes were used and no causal or value estimate was introduced. Insufficient evidence is not equivalent to inaccessibility.
 
 ![One resolved question and two open questions: identification withheld.](/images/research/editorial/S01/o3-abstention.en.light.svg)
 
-*One resolved question and two open questions: identification withheld.* ([dark version](/images/research/editorial/S01/o3-abstention.en.dark.svg))
+*One resolved question and two open questions: identification withheld.*
 
 ## Contribution and limitations
 SWIM contributes accessibility and trajectory reconstruction; VIATRA, controlled execution observability; the reassessment, disciplined abstention when conditions are missing. These are distinct methodological contributions, not proof of generality, superiority, causality or industrial utility. Reproducible execution and valid scientific identification are different requirements.

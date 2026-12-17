@@ -12,14 +12,14 @@ The minimum synthetic experiment implements an external S' → O → V* layer. I
 
 ![Separation of possibilities, execution, outcome and valuation.](/images/research/editorial/S06/value-chain.en.light.svg)
 
-*Separation of possibilities, execution, outcome and valuation.* ([dark version](/images/research/editorial/S06/value-chain.en.dark.svg))
+*Separation of possibilities, execution, outcome and valuation.*
 
 ## More possibilities, same outcome
 Two paired synthetic constructions, A and B, contain 100 fixtures each. In every fixture accessible-set cardinality increases by one and value change is zero. Under the specified deterministic policy the realized trajectory remains unchanged. Two independent executions/reconstructions reproduce the same canonical hash within each construction. These are 200 synthetic fixtures, not 400 independent observations or industrial evidence. The result demonstrates the possibility of separation, not that expanding accessibility generally leaves value unchanged.
 
 ![Synthetic controls for accessibility and value changes.](/images/research/editorial/S06/value-controls.en.light.svg)
 
-*Synthetic controls for accessibility and value changes.* ([dark version](/images/research/editorial/S06/value-controls.en.dark.svg))
+*Synthetic controls for accessibility and value changes.*
 
 ## From trajectory to value
 The nuclear admission-continuity study examines conditional causal contributions within a synthetic bank: three positive conditions, two adverse and four directionally uncertain. This does not contradict the preceding examples: different mechanisms, conditions and criteria can yield different results. Samples are not pooled and the distribution is not interpreted as a probability in real systems.

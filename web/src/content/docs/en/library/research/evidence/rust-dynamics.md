@@ -12,7 +12,7 @@ Do changes in accessible transformations necessarily change reachable futures?
 
 ## Context
 
-The Rust package ecosystem enables comparison of consecutive versions. The accessible transformation set (T_acc) is distinguished from the set of potential one-step successors (Reach¹_pot).
+The Rust package ecosystem enables comparison of consecutive versions. The accessible transformation set (<math><msub><mi>T</mi><mtext>acc</mtext></msub></math>) is distinguished from the set of potential one-step successors (<math><msubsup><mi>Reach</mi><mtext>pot</mtext><mn>1</mn></msubsup></math>).
 
 A package is a unit of software distributed in versions. Consecutive versions are compared using a frozen structural representation. One step means a potential successor in that representation, not a program execution.
 
@@ -23,7 +23,7 @@ In the frozen population these objects are distinguishable: transformations can 
 
 ![Two different transformation sets lead to the same potential successors. Conceptual example.](/images/research/editorial/Rust/rust-distinction.en.light.svg)
 
-*Two different transformation sets lead to the same potential successors. Conceptual example.* ([dark version](/images/research/editorial/Rust/rust-distinction.en.dark.svg))
+*Two different transformation sets lead to the same potential successors. Conceptual example.*
 
 ## Design
 
@@ -32,16 +32,16 @@ The analysis covered 516,061 adjacent version pairs ordered by creation time, at
 
 ![Examples of persistence, expansion, contraction and reconfiguration of sets.](/images/research/editorial/Rust/rust-changes.en.light.svg)
 
-*Examples of persistence, expansion, contraction and reconfiguration of sets.* ([dark version](/images/research/editorial/Rust/rust-changes.en.dark.svg))
+*Examples of persistence, expansion, contraction and reconfiguration of sets.*
 
 ## Results
 
-Persistence: 77,858; expansion: 8,295; contraction: 3,786; reconfiguration: 426,122. In 159,921 pairs T_acc changed without Reach changing; in 278,282 both changed. In 266,201 pairs Reach retained its cardinality but changed membership; this count is not an additional temporal classification category.
+Persistence: 77,858; expansion: 8,295; contraction: 3,786; reconfiguration: 426,122. In 159,921 pairs <math><msub><mi>T</mi><mtext>acc</mtext></msub></math> changed without Reach changing; in 278,282 both changed. In 266,201 pairs Reach retained its cardinality but changed membership; this count is not an additional temporal classification category.
 
 
 ![Distribution of 516,061 temporal pairs by change type.](/images/research/editorial/Rust/rust-results.en.light.svg)
 
-*Distribution of 516,061 temporal pairs by change type.* ([dark version](/images/research/editorial/Rust/rust-results.en.dark.svg))
+*Distribution of 516,061 temporal pairs by change type.*
 
 84.91% of pairs exhibit changes. Among the 438,203 nonpersistent pairs, 36.5% retain potential successors and 63.5% change them. These percentages describe that population, not a sample.
 

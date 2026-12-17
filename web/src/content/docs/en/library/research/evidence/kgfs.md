@@ -21,7 +21,7 @@ Randomized early branch opening identifies a bounded causal contribution of the 
 
 ![Assigned intervention, accessible capabilities and trajectories; not evidence of exclusive mediation.](/images/research/editorial/KGFS/kgfs-chain.en.light.svg)
 
-*Assigned intervention, accessible capabilities and trajectories; not evidence of exclusive mediation.* ([dark version](/images/research/editorial/KGFS/kgfs-chain.en.dark.svg))
+*Assigned intervention, accessible capabilities and trajectories; not evidence of exclusive mediation.*
 
 ## Design
 
@@ -30,7 +30,7 @@ The study covers 101 service areas (50 matched groups, one a triplet) and 4,184 
 
 ![Loans, savings, insurance and advice: availability, not actual use.](/images/research/editorial/KGFS/kgfs-capabilities.en.light.svg)
 
-*Loans, savings, insurance and advice: availability, not actual use.* ([dark version](/images/research/editorial/KGFS/kgfs-capabilities.en.dark.svg))
+*Loans, savings, insurance and advice: availability, not actual use.*
 
 ## Results
 
@@ -39,7 +39,7 @@ The reconstruction distinguishes structural exposure from actual use and economi
 
 ![Service-area assignment and follow-up; conceptual diagram.](/images/research/editorial/KGFS/kgfs-design.en.light.svg)
 
-*Service-area assignment and follow-up; conceptual diagram.* ([dark version](/images/research/editorial/KGFS/kgfs-design.en.dark.svg))
+*Service-area assignment and follow-up; conceptual diagram.*
 
 Causal identification comes from randomized assignment in the original study. TGCV represents that intervention as structural accessibility expansion without defining it using subsequent responses. Product uptake is not required to identify the assigned intervention effect; this does not separately identify all mediating pathways.
 

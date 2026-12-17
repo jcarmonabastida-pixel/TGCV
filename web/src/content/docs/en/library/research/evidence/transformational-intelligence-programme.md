@@ -9,7 +9,7 @@ How can a decision that considers future possibilities be distinguished from a c
 
 ![Sequence of questions in the experimental programme.](/images/research/editorial/S03/ti-program.en.light.svg)
 
-*Sequence of questions in the experimental programme.* ([dark version](/images/research/editorial/S03/ti-program.en.dark.svg))
+*Sequence of questions in the experimental programme.*
 
 ## Making the hypothesis observable
 Two independent executions of a frozen task compared explicit future information with a control. Each yielded 420 valid decisions; 380/420 responses matched (90.48%). Treatment-minus-control differences in the proportion choosing A were −6.43 and −3.57 percentage points. These are separate descriptive contrasts, not causal effects or general validation.
@@ -19,7 +19,7 @@ In a balanced task of 72 units, all responses were valid. The agent always chose
 
 ![Comparison with a fixed action preference.](/images/research/editorial/S03/next-balance.en.light.svg)
 
-*Comparison with a fixed action preference.* ([dark version](/images/research/editorial/S03/next-balance.en.dark.svg))
+*Comparison with a fixed action preference.*
 
 ## Primary contrast
 The nuclear study of decision selection under future correspondences introduces a negative control. Its global contrast does not confirm the proposed mechanism. See the nuclear sheet for design, results and reservations; samples are not pooled and exploratory findings do not replace the primary contrast.
@@ -29,14 +29,14 @@ Of 23,040 decisions, 22,649 were valid and 391 excluded. Eight registered contra
 
 ![Mapping between profiles and actions.](/images/research/editorial/S03/next3-mapping.en.light.svg)
 
-*Mapping between profiles and actions.* ([dark version](/images/research/editorial/S03/next3-mapping.en.dark.svg))
+*Mapping between profiles and actions.*
 
 ## Calibrating the instrument
 Monte Carlo simulation: five sizes (1728, 2304, 3456, 5184, 6912), eight effects (0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.75, 1), 1000 planned replicates per cell. All 40 cells are covered. Under the null, rejection rates were 4.2%, 4.7%, 5.2%, 5.8% and 5.105%; final cell 51/999 due to one invalid replicate. For simulated effect 0.2, rates were 42.7%, 70.1% and 94.4% at sizes 1728, 3456 and 6912. Power depends on the generator and procedure; it is not evidence of a real effect.
 
 ![Power calibration under simulated conditions.](/images/research/editorial/S03/next4-grid.en.light.svg)
 
-*Power calibration under simulated conditions.* ([dark version](/images/research/editorial/S03/next4-grid.en.dark.svg))
+*Power calibration under simulated conditions.*
 
 ## Contribution and limitations
 The program provides auditable operationalization, discrimination of rival explanations, a non-confirmatory primary contrast, an exploratory conditional hypothesis and instrument calibration. It establishes neither general Transformational Intelligence, causality on value, nor universal absence of the capacity. Negative findings delimit the problem and guide new designs.

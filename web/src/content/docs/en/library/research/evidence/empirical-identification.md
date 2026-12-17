@@ -9,7 +9,7 @@ How can transformation possibilities be reconstructed from real data without ret
 
 ![From observed states to accessibility: identification requirements.](/images/research/editorial/S04/identification-chain.en.light.svg)
 
-*From observed states to accessibility: identification requirements.* ([dark version](/images/research/editorial/S04/identification-chain.en.dark.svg))
+*From observed states to accessibility: identification requirements.*
 
 ## Egypt: reconstructing states is not enough
 The replication archive of the export and firm-performance experiment supports reconstruction of the initial state for the identified sample, the subsequent state for the longitudinal subset and descriptive changes. Documentation, Stata programs and data were inspected without executing programs or estimating effects. Assignment, take-up, product categories, orders, production, quality and training do not provide an explicit pre-selection accessibility predicate. The universe is not identified through retrospective union of configurations, and initial and final accessible sets are not reconstructed. Partial result, not a refutation of conventional causal findings.
@@ -22,14 +22,14 @@ In Acayucan, Mexico (2006–2009), Gonzalez-Navarro and Quintana-Domeque's Pavin
 
 ![Five prospectively defined candidate functions.](/images/research/editorial/S04/paving-functions.en.light.svg)
 
-*Five prospectively defined candidate functions.* ([dark version](/images/research/editorial/S04/paving-functions.en.dark.svg))
+*Five prospectively defined candidate functions.*
 
 ## Comparing without conflating cases
 Egypt reconstructs states and changes; India provides partial states and distinguishes offer from realization; Acayucan adds an ex-ante functional universe and observable connectivity. None fully identifies the required admissibility predicate. These are distinct cases, not stages of one experiment or poolable samples. The nuclear Mexican urban infrastructure sheet examines a different dataset and a bounded minimal-feasibility contrast; it must not be conflated with Acayucan. The KGFS financial sheet provides an assigned-intervention contrast, not exclusive identification of accessibility mediation.
 
 ![Comparison of identified and unidentified elements.](/images/research/editorial/S04/identification-matrix.en.light.svg)
 
-*Comparison of identified and unidentified elements.* ([dark version](/images/research/editorial/S04/identification-matrix.en.dark.svg))
+*Comparison of identified and unidentified elements.*
 
 ## Contribution and limitations
 The evidence delineates empirical identification requirements: prospective universe, justified admissibility rules, pre-decision observations and separation of execution and outcomes. Lack of identification is not absence of possibilities. General causality, Transformational Intelligence and value construction are not established. Outcome analyses are not repeated to rescue identification.

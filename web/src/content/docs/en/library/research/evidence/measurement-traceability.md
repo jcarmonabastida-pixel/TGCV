@@ -34,18 +34,26 @@ The final five labels remain questionnaire references until their specific seman
 
 ![Traceability from question to reconstructed measure.](/images/research/editorial/S05/measurement-trace.en.light.svg)
 
-*Traceability from question to reconstructed measure.* ([dark version](/images/research/editorial/S05/measurement-trace.en.dark.svg))
+*Traceability from question to reconstructed measure.*
 
 ![Affirmative counts by indicator in 5,551 households.](/images/research/editorial/S05/indicator-counts.en.light.svg)
 
-*Affirmative counts by indicator in 5,551 households.* ([dark version](/images/research/editorial/S05/indicator-counts.en.dark.svg))
+*Affirmative counts by indicator in 5,551 households.*
 
 ## Standardization and aggregation
-Each indicator x_i is standardized as z_i = (x_i − mean(x_i))/s_i, where s_i is the sample standard deviation. The historical expression sums z1 + 2z2 + z4 + ... + z14: it duplicates the second dimension and omits the third. Reconstruction explicitly preserves this anomaly; correcting it would be a different specification, not faithful reproduction.
+Each indicator <math><msub><mi>x</mi><mi>i</mi></msub></math> is standardized using its mean and sample standard deviation <math><msub><mi>s</mi><mi>i</mi></msub></math>.
+
+<div class="editorial-equation"><math display="block"><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><msub><mi>x</mi><mi>i</mi></msub><mo>¯</mo></mover></mrow><msub><mi>s</mi><mi>i</mi></msub></mfrac></mrow></math></div>
+
+The historical expression is:
+
+<div class="editorial-equation"><math display="block"><mrow><mi>I</mi><mo>=</mo><msub><mi>z</mi><mn>1</mn></msub><mo>+</mo><mn>2</mn><msub><mi>z</mi><mn>2</mn></msub><mo>+</mo><msub><mi>z</mi><mn>4</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>z</mi><mn>14</mn></msub></mrow></math></div>
+
+This rule duplicates the second dimension and omits the third. Reconstruction explicitly preserves this anomaly; correcting it would be a different specification, not faithful reproduction.
 
 ![Historical rule weights, including duplication and omission.](/images/research/editorial/S05/historical-weights.en.light.svg)
 
-*Historical rule weights, including duplication and omission.* ([dark version](/images/research/editorial/S05/historical-weights.en.dark.svg))
+*Historical rule weights, including duplication and omission.*
 
 ## Reconstruction result
 N = 5551; mean approximately zero; sample standard deviation 8.218129454; minimum −5.965017097; maximum 53.466739700; zero missing values in the constructed index. The record verifies the complete operational chain within the defined scope. The data did not contain precomputed index or indicator variables. Zero mean follows from standardization, not absence of autonomy; the aggregate index is not standardized to unit variance. Zero missing index values do not imply absence of questionnaire nonresponse.

@@ -9,7 +9,7 @@ How can the distinction between possibilities, admissibility, execution and outc
 
 ![Distinction between synthetic, bounded technical and industrial evidence.](/images/research/editorial/S07/evidence-levels.en.light.svg)
 
-*Distinction between synthetic, bounded technical and industrial evidence.* ([dark version](/images/research/editorial/S07/evidence-levels.en.dark.svg))
+*Distinction between synthetic, bounded technical and industrial evidence.*
 
 ## Electric vehicles and grid: synthetic demonstrator
 Two 11 kW charging sites share an initial grid capacity of 22 kW. Two vehicles start at 20 kWh and require 24 kWh at departure. The frozen universe contains twelve candidate transformations, including accepting charging, deferring, reducing power, redirecting, reserving capacity and discharging under explicit conditions. Predicates use prior state and context, not future outcomes.
@@ -20,7 +20,7 @@ The conventional comparison reuses the exact admissibility function: it is not a
 
 ![Capacity restriction and closure of two options in the synthetic demonstrator.](/images/research/editorial/S07/ev-grid.en.light.svg)
 
-*Capacity restriction and closure of two options in the synthetic demonstrator.* ([dark version](/images/research/editorial/S07/ev-grid.en.dark.svg))
+*Capacity restriction and closure of two options in the synthetic demonstrator.*
 
 ## Cloud infrastructure recovery
 

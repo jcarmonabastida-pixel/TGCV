@@ -12,7 +12,7 @@ Candidato editorial v0.5 — no publicado.
 
 ## Contexto
 
-El ecosistema de paquetes Rust permite estudiar cambios entre versiones consecutivas. Se distingue el conjunto de transformaciones accesibles (T_acc) del conjunto de sucesores potenciales a un paso (Reach¹_pot).
+El ecosistema de paquetes Rust permite estudiar cambios entre versiones consecutivas. Se distingue el conjunto de transformaciones accesibles (<math><msub><mi>T</mi><mtext>acc</mtext></msub></math>) del conjunto de sucesores potenciales a un paso (<math><msubsup><mi>Reach</mi><mtext>pot</mtext><mn>1</mn></msubsup></math>).
 
 Un paquete es una unidad de software distribuida en versiones. Aquí se comparan versiones consecutivas mediante una representación estructural congelada. Un paso significa un sucesor potencial en esa representación, no una ejecución del programa.
 
@@ -36,7 +36,7 @@ Se analizaron 516.061 pares de versiones adyacentes ordenadas por fecha de creac
 
 ## Resultados
 
-Persistencia: 77.858; expansión: 8.295; contracción: 3.786; reconfiguración: 426.122. En 159.921 pares cambió T_acc sin cambiar Reach; en 278.282 cambiaron ambos. En 266.201 pares Reach conservó cardinalidad pero cambió su composición; este último recuento no es una categoría adicional de la clasificación temporal.
+Persistencia: 77.858; expansión: 8.295; contracción: 3.786; reconfiguración: 426.122. En 159.921 pares cambió <math><msub><mi>T</mi><mtext>acc</mtext></msub></math> sin cambiar Reach; en 278.282 cambiaron ambos. En 266.201 pares Reach conservó cardinalidad pero cambió su composición; este último recuento no es una categoría adicional de la clasificación temporal.
 
 
 ![Distribución de los 516.061 pares temporales por tipo de cambio.](/images/research/editorial/Rust/rust-results.es.light.svg)

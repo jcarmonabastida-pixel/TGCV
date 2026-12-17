@@ -8,7 +8,6 @@ The studies examine complementary aspects of TGCV. The map organizes questions a
 
 ![Map of scientific contributions](/images/research/editorial/Mapa/scientific-chain-expanded.en.light.svg)
 
-[Dark version](/images/research/editorial/Mapa/scientific-chain-expanded.en.dark.svg)
 
 ## Core studies
 

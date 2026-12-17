@@ -15,7 +15,6 @@ Before deciding, the agent receives the current state, four candidate actions an
 
 ![Information available before deciding and subsequent realization](/images/research/editorial/TI/ILL-01.en.light.svg)
 
-[Dark version](/images/research/editorial/TI/ILL-01.en.dark.svg)
 
 ## Main finding
 The global contrast did not provide sufficient evidence of the predicted difference between conditions. This does not demonstrate equivalence or that the mechanism is impossible.
@@ -25,7 +24,6 @@ The design crosses four domains, five future-space operationalizations, four pre
 
 ![Design and primary contrast](/images/research/editorial/TI/ti-design.en.light.svg)
 
-[Dark version](/images/research/editorial/TI/ti-design.en.dark.svg)
 
 The pre-specified direct contrast compares the informative and uninformative null conditions. There were 22,435 valid decisions overall and 11,182 in the primary comparison. Mixed-effects logistic regression used a decision-unit random intercept and adjusted for presentation, operationalization and domain. The full model includes the three-way action identity × future assignment × mapping condition interaction; the reduced model omits that three-way interaction.
 
