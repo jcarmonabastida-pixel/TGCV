@@ -1583,3 +1583,6 @@ Conexiones: Explora → Fundamentos; Investiga → Investigación y evidencias; 
 ### DEC-WEB-SCI-001 (2026-12-16)
 
 Dirección aprueba comunicación científica mediante contenidos de Investigación y fichas resumen F3 ES/EN, sin enlaces ni exposición de artefactos internos. Mantener referencias externas, fuentes originales de datos, trazabilidad interna y reservas científicas. No se exige acceso público a originales; STOP materiales y permisos siguen vigentes. Cierre administrativo PT3.4 sujeto a contraste de criterios restantes y TRACK; no equivale a verificación material integral.
+
+## BE-11 · Recursos complementarios de Learning — aprobado 2026-12-17
+Añadir familia interna /library/explorers/ y /en/library/explorers/ con segmentos counterfactual, possibilities-and-value, distribution-and-pareto. No altera los seis corpus editoriales ni menú global Aprende directo. Una aplicación Astro; páginas complementarias, no duplicación ni subdominio. Activación solo tras aceptación y disponibilidad. Contrato BE-11: ed7c86f4edc2a8d407c72dc3224a0678c96ca090.

@@ -337,3 +337,117 @@ Dirección aprueba [preparación documental PT3.5](work-packages/EXEC-002/DEC-WE
 
 ## DEC-WEB-F3-PERM-001 · 2026-12-15
 Dirección confirma facultades editoriales sobre producción propia TGCV, incluido NEXT2. Régimen común condicionado a titularidad y alcance acreditados; terceros y recursos restringidos excluidos de autorización automática. Registrar permiso nuevo por recurso y operación, sin alterar registros históricos PT3.4. Descarga y redistribución de originales específicas. Sin autorización de producción, integración ni publicación por esta decisión. TRACK-007 pendiente de regeneración canónica.
+
+## Arquitectura objetivo de mantenimiento y publicación · 2026-12-17
+
+Dirección solicita persistir los principios discutidos para tenerlos presentes en el plan maestro. Referencia transversal para BE-12, SP2-IE.1–IE.5 y F5; no constituye autorización de implementación, creación de repositorios, compra de dominio, migración ni publicación.
+
+### Fuente editorial, integración y producción
+
+- Fuente única de autoridad editorial: rama `strategy/transformational-value-learning` del repositorio TGCV, con manuscritos originales ES/EN (incluidos los seis capítulos de Parte I, síntesis, glosario, bibliografía, ilustraciones, ejercicios y metadatos de aprobación). Cambios conceptuales en origen editorial; cambios de presentación en web. No mantener dos manuscritos canónicos ni escribir inversamente desde web.
+- Arquitectura objetivo: una sola aplicación Astro/Starlight. Sincronización editorial unidireccional y reproducible en desarrollo, preferentemente GitHub Actions, desde revisiones editoriales exactas autorizadas hacia ramas de integración web; conservar derivados versionados y manifiesto de procedencia (alternativa B como orientación a concretar en BE-12). Validar integridad, fidelidad ES/EN, referencias, fórmulas, imágenes, glosario, bibliografía, navegación, accesibilidad y regresiones. No incorporar automáticamente borradores ni partes II/III hasta su aprobación.
+- Tres espacios diferenciados: TGCV (investigación, edición, desarrollo); repositorio público de distribución de la web (nombre provisional TGCV-Web); dominio público propio. Transferir únicamente una versión integrada y autorizada, de forma selectiva, sin clonar indiscriminadamente el repositorio ni su historial. Producción no sincroniza manuscritos ni consulta ramas editoriales durante compilación: recibe código y derivados publicables suficientes para compilar autónomamente. La transferencia desarrollo–producción es publicación de versiones, no sincronización editorial.
+- Manifiesto por versión: revisiones exactas editorial y técnica, selección de contenidos y activos, integridad, licencias/permisos, pruebas, aceptación y procedencia. Verificar identidad y compilación del paquete de producción, pruebas de despliegue y controles de regresión pertinentes; recuperar versiones anteriores sin revertir trabajo editorial. No prescindir de QA de producción por existir QA de desarrollo.
+- Excluir documentación interna, evidencias no autorizadas, borradores, secretos, credenciales e historial innecesario. Aplicar DEC-WEB-SCI-001 y permisos específicos; código, contenidos del libro, exploradores, demostrador y documentación pública solo según autorización/licencia. Separar repositorios no cambia visibilidad de materiales ya públicos en TGCV.
+
+### Dominio, titularidad y acceso público
+
+- Dominio propio con DNS y HTTPS, configuración centralizada de URL canónica/base, rutas ES/EN estables independientes de cuenta GitHub, sitemap y metadatos coherentes. Alojamiento y dominio aún por seleccionar; distribuir artefactos compilados (dist para salida estática) al alojamiento, no el repositorio completo. Si futuras funciones requieren servidor, especificar dependencias y portabilidad.
+- Mantener por ahora repositorio actual asociado a cuenta personal; considerar organización TGCV para continuidad institucional, permisos por equipos y colaboradores. Migración futura requiere revisión de permisos, secretos, workflows, integraciones y enlaces. Independencia editorial, de alojamiento, dominio y titularidad; no comprometer proveedor concreto.
+- Incorporar GitHub como canal institucional previsto en footer común Astro/Starlight, reutilizando SocialLinks.astro conforme a Master Brief: icono monocromático discreto bajo descripción TGCV, nombre accesible, foco/hover, ES/EN, responsive y temas; enlazar al repositorio público de producción, no al de desarrollo. Activar solo cuando destino oficial exista y esté autorizado; sin enlace vacío ni espacio reservado. README público con retorno al dominio oficial, documentación, licencias y contribución según alcance autorizado. No adoptar otros canales por inferencia ni rediseñar footer aprobado.
+
+### Aplicación y puertas
+
+BE-12 concretará contrato de sincronización, manifiesto, transformación reproducible y controles. Reconciliar requisitos aplicables en Master Brief, Information Architecture, Home Experience, Starlight Experience, Book Experience y arquitectura técnica antes de implementación afectada; F5 validará repositorio público, dominio, despliegue y reversibilidad. Mantener WBS, dependencias, TRACK, autorizaciones separadas y presupuesto vigente. No crear servicios ni modificar main por esta anotación.
+
+
+### Diagramas de arquitectura objetivo
+
+Los siguientes diagramas Mermaid son vistas complementarias de los principios anteriores, no acreditan infraestructura desplegada. TGCV-Web es un nombre provisional.
+
+#### D-ARQ-01 · Arquitectura global y distribución
+
+```mermaid
+flowchart TD
+  subgraph DEV["TGCV · Desarrollo"]
+    E["Rama editorial · fuente canónica ES/EN"]
+    W["Ramas web · Astro/Starlight"]
+    S["Sincronización reproducible · GitHub Actions"]
+    I["Candidato integrado · derivados versionados"]
+    Q["QA y aceptación de Dirección"]
+    E --> S
+    S --> I
+    W --> I
+    I --> Q
+  end
+  Q -->|"Transferencia selectiva autorizada"| P
+  subgraph PROD["TGCV-Web · Producción"]
+    P["Código y contenidos publicables + manifiesto"]
+    B["Compilación autónoma y verificación"]
+    P --> B
+  end
+  B -->|"Artefactos de despliegue"| H["Alojamiento web"]
+  H --> D["Dominio propio · DNS / HTTPS"]
+  D -.->|"Icono GitHub del footer"| P
+  classDef tg fill:#EEF4F3,stroke:#176B78,color:#242B31
+  classDef cv fill:#FBF5EE,stroke:#9C542F,color:#242B31
+  class E,W,S,I,Q tg
+  class P,B,H,D cv
+```
+
+La compilación de producción no consulta la rama editorial. El enlace institucional apunta al repositorio público, no al de desarrollo.
+
+#### D-ARQ-02 · Ciclo de actualización editorial y publicación
+
+```mermaid
+flowchart TD
+  A["Cambio en manuscrito canónico"] --> B{"Aprobación editorial"}
+  B -->|No| A
+  B -->|Sí| C["Fijar revisión editorial y técnica"]
+  C --> D["Generar derivados ES/EN en desarrollo"]
+  D --> E["Validar fidelidad, enlaces, recursos y regresiones"]
+  E --> F{"QA favorable y aceptación"}
+  F -->|No| G["Corregir en la fuente responsable"]
+  G --> C
+  F -->|Sí| H["Versión integrada + manifiesto"]
+  H --> I{"Autorización de publicación"}
+  I -->|No| J["Conservar candidato sin publicar"]
+  I -->|Sí| K["Transferencia selectiva a producción"]
+  K --> L["Verificar integridad, compilar y probar"]
+  L --> M{"Controles de producción favorables"}
+  M -->|No| N["Detener promoción; conservar versión pública anterior"]
+  M -->|Sí| O["Desplegar versión autorizada"]
+  O --> P["Verificar dominio y conservar versión recuperable"]
+  P -->|"Incidencia que requiere reversión"| R["Restaurar versión pública anterior autorizada"]
+  classDef tg fill:#EEF4F3,stroke:#176B78,color:#242B31
+  classDef cv fill:#FBF5EE,stroke:#9C542F,color:#242B31
+  class A,B,C,D,E,F,G,H,I,J tg
+  class K,L,M,N,O,P,R cv
+```
+
+Los cambios de presentación se corrigen en web; los conceptuales requieren nueva aprobación editorial. No hay edición manual de manuscritos en producción.
+
+#### D-ARQ-03 · Responsabilidades y portabilidad
+
+```mermaid
+flowchart LR
+  subgraph AUTH["Autoridad y desarrollo"]
+    ED["SP2 · Autoridad editorial"]
+    TEC["SP1/SP2/SP3/SP4 · Integración técnica según alcance"]
+    DIR["Dirección · Aceptación y autorización"]
+    ED --> TEC
+    TEC --> DIR
+  end
+  DIR -->|"Versión autorizada"| REP["Repositorio público autónomo"]
+  REP -->|"Artefactos"| HOST["Proveedor de alojamiento sustituible"]
+  HOST --> DOM["Dominio propio"]
+  OWN["Cuenta personal actual / posible organización TGCV"] -.->|"Titularidad y permisos"| REP
+  OWN -.->|"Titularidad y permisos"| AUTH
+  DOM -.->|"Enlace institucional GitHub"| REP
+  classDef tg fill:#EEF4F3,stroke:#176B78,color:#242B31
+  classDef cv fill:#FBF5EE,stroke:#9C542F,color:#242B31
+  class ED,TEC,DIR tg
+  class REP,HOST,DOM,OWN cv
+```
+
+La titularidad, el alojamiento y el dominio son decisiones separables. La migración futura exige revisar permisos, secretos, workflows e integraciones; no requiere duplicar la autoridad editorial. F5 concreta y verifica el despliegue. Ningún diagrama autoriza creación de servicios, migración o publicación.

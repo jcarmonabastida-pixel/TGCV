@@ -1,6 +1,6 @@
 import csv, hashlib, json, os, pathlib, subprocess, xml.etree.ElementTree as ET
 from playwright.sync_api import sync_playwright
-root=pathlib.Path('06_WEB/development/work-packages/PT3/PT3.5-EDITORIAL-REVIEW-001/GRAPHIC-CANDIDATE-v0.1')
+root=pathlib.Path('06_WEB/development/work-packages/PT3/PT3.5-EDITORIAL-REVIEW-001/GRAPHIC-CANDIDATE-v0.2')
 engine=os.environ['ENGINE']
 out=pathlib.Path('gr05-output'); out.mkdir(exist_ok=True)
 rows=list(csv.DictReader((root/'MANIFEST.csv').open()))
