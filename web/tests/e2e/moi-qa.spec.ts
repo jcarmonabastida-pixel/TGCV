@@ -128,11 +128,25 @@ for (const lang of ['es', 'en'] as const) {
       await expect(map.locator('[data-need=N5]')).toHaveAttribute('aria-pressed', 'true');
       await expect(map.locator('[data-area=A1]')).toHaveAttribute('aria-pressed', 'true');
       await expect(map.locator('[data-results] article').first()).toBeVisible();
-      const bounds = await map.evaluate((el) => ({
-        documentOverflow: document.documentElement.scrollWidth > innerWidth + 1,
-        internalOverflow: el.scrollWidth > el.clientWidth + 1,
-      }));
-      expect(bounds).toEqual({ documentOverflow: false, internalOverflow: false });
+      const bounds = await map.evaluate((el) => {
+        const hub = el.querySelector('.moi-hub')!;
+        const box = hub.getBoundingClientRect();
+        const arrows = [...hub.querySelectorAll(':scope > span[aria-hidden=true]')];
+        return {
+          documentOverflow: document.documentElement.scrollWidth > innerWidth + 1,
+          internalOverflow: el.scrollWidth > el.clientWidth + 1,
+          arrowsContained: arrows.length === 2 && arrows.every((arrow) => {
+            const rect = arrow.getBoundingClientRect();
+            return rect.left >= box.left - 1 && rect.right <= box.right + 1
+              && rect.top >= box.top - 1 && rect.bottom <= box.bottom + 1;
+          }),
+          arrowsNonInteractive: arrows.every((arrow) => getComputedStyle(arrow).pointerEvents === 'none'),
+        };
+      });
+      expect(bounds).toEqual({
+        documentOverflow: false, internalOverflow: false,
+        arrowsContained: true, arrowsNonInteractive: true,
+      });
       await info.attach('starlight-map-' + lang + '-' + theme + '.png', {
         body: await map.locator('.moi-connections').screenshot({ animations: 'disabled' }), contentType: 'image/png',
       });
