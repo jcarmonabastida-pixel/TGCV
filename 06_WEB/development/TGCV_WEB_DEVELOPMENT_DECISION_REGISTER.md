@@ -632,3 +632,10 @@ Dirección solicita siete ajustes: eliminar abreviatura redundante de Inteligenc
 ### DEC-WEB-ILL-005 — Adenda de legibilidad de tablas (2026-12-16)
 
 Por indicación de Dirección, alinear a la izquierda encabezados y textos de celdas, incluidos párrafos y listas; desactivar la separación silábica automática (`hyphens: none`). Conservar anchuras legibles, desplazamiento horizontal contenido y centrado de ecuaciones independientes. Aplicación transversal Starlight ES/EN, ambos temas y todos los corpus. Implementación: `1f9e7e659ba183664b3fbf1d65ffdb3b14557430`; recuperación documental verificada, revisión visual pendiente. No altera el copy científico.
+
+
+## MOI-INT-009 · Aceptación integrada (2026-12-18)
+
+Dirección confirma 7/7 comprobaciones humanas de MOI-INT-008 y acepta el catálogo contextual: 83 correspondencias, 16 caracterizadas y 67 sin caracterizar con justificación contextual aprobada. Potencial y madurez corresponden al contexto exacto, sin herencia automática. «Sin caracterizar» es un estado válido, no un defecto. Esta decisión sustituye los estados anteriores de aceptación editorial pendiente, sin alterar los resultados históricos ni dar por resueltas reservas técnicas sin evidencia. Se conserva la experiencia bilingüe Home–Starlight y el copy aprobado. [Acta de Dirección](../MOI/MOI-INT-009.md). SHA técnico exacto de INT-008 pendiente de vinculación; no implica publicación ni modificación de main.
+
+Hito transversal sin WP independiente: no crear un paquete ni modificar estados de los 46 WP sin efecto acreditado, conforme a DEC-WEB-TRACK-007. Verificación de TRACK pendiente.
