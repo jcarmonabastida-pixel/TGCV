@@ -39,8 +39,19 @@ for (const lang of ['es', 'en']) {
       ]);
     }
     const actions = page.locator('main a');
-    await expect(actions).toHaveCount(8);
+    await expect(actions).toHaveCount(12);
+    const concepts = page.locator('.concepts__title a');
+    await expect(concepts).toHaveCount(4);
+    for (const [i, slug] of ['systems-thinking', 'systems-engineering', 'transformational-intelligence', 'value-construction'].entries()) {
+      await expect(concepts.nth(i)).toHaveAttribute('href', path + 'library/foundations/' + slug + '/');
+    }
     for (const link of await actions.all()) {
+      if (await link.evaluate(el => !!el.closest('.concepts__title'))) continue;
+      if (['Ver el demostrador', 'Ver experiencias', 'View the demo', 'View experiences'].includes((await link.innerText()).trim())) {
+        await expect(link).toHaveAttribute('href', en ? '/en/experiment/' : '/experimenta/');
+        await expect(link).not.toHaveAttribute('aria-description', /.+/);
+        continue;
+      }
       if (
         /^(Conocer la investigación|Explore the research)$/.test((await link.innerText()).trim())
       ) {
@@ -102,6 +113,10 @@ for (const lang of ['es', 'en']) {
       await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     }
     await page.keyboard.press('Tab');
+    if (!compact) {
+      await expect(page.locator('#primary-navigation a[href="' + path + (en ? 'experiment/' : 'experimenta/') + '"]')).toBeFocused();
+      await page.keyboard.press('Tab');
+    }
     const pair = page.locator('.header__languages a');
     await expect(pair).toBeFocused();
     await expect(pair).toHaveCSS('outline-style', 'solid');
@@ -123,6 +138,8 @@ for (const path of ['/', '/en/']) {
     const learn = page.locator('#primary-navigation').getByRole('link', { name: path === '/' ? 'Aprende' : 'Learn', exact: true });
     await learn.focus();
     await expect(learn).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#primary-navigation a[href="' + path + (path === '/' ? 'experimenta/' : 'experiment/') + '"]')).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(page.locator('.header__languages a')).toBeFocused();
     const action = page.locator('.hero__actions a').first();
