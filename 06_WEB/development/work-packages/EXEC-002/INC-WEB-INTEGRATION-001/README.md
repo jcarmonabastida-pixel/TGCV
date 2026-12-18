@@ -62,3 +62,16 @@ Leer primero este acta y verificar SHA y ascendencia antes de integrar un WP. Pa
 - Conforme a DEC-WEB-TRACK-007, reflejar los hitos acreditados de PT1.5 y PT2.4 como **Pendiente de aceptación**, no cerrar paquetes por el cierre de una incidencia. Conservar estados y reservas de los restantes 44 WP.
 - MOI-INT-009 conserva el cierre previamente aprobado; la evidencia acumulativa presente no se identifica retroactivamente con el SHA exacto de INT-008.
 - No se autoriza main, despliegue, publicación, modificación de fuente editorial, ni nuevo gasto Codex. El SHA técnico aceptado permanece inalterado; documentos y TRACK se versionan por separado en `strategy/tgcv-web-master`.
+
+## Recepción y sincronización TRACK · 2026-12-18
+
+**PASS.** Respaldo documental [4cfdd85b42cb](https://github.com/jcarmonabastida-pixel/TGCV/commit/4cfdd85b42cb9063ce690a61e47c56381f67ef0d); corte TRACK [5f4b7a9c087e](https://github.com/jcarmonabastida-pixel/TGCV/commit/5f4b7a9c087ef48eac755bb2c7c56b9a68a0eb6d). Los cuatro productos se regeneraron mediante `track.py apply/check`, se recuperaron independientemente desde GitHub y se comprobó su identidad binaria. 46 WP, 154 registros (152 previos preservados íntegramente); transición exclusiva de PT1.5 y PT2.4 de Pendiente a Pendiente de aceptación. 27 aceptados, 3 pendientes de aceptación, 13 pendientes, 3 autorizados, cero en ejecución, QA y bloqueados. Visor público en vivo actualizado a ese SHA a las 17:38:09 de Madrid, 154 resultados en Histórico y descarga con indicador «Huella verificada · 5f4b7a9c». Sin alteración del visor ni de su mecanismo de publicación.
+
+| Archivo | SHA-256 |
+|---|---|
+| WP-HISTORY.csv | `44a789d0e8278d33804c7f0bc84eb6e65d0c36601653360828cd783b16125216` |
+| WP-STATUS.csv | `b3a4b48a016cbba618dcc57ac0a122103a1d592e84a9b525173284a82b7a59d6` |
+| TGCV-WEB-TRACK-001.xlsx | `3e3bc7f0802b01cf9a353595fe8ed06daa655fc3e13a7f8bd86f8080347ae6e0` |
+| TRACK-VIEW.json | `c31e88d22897371995e9f4bf3e89043d3a9c34b5dd9d8c401e855eef6387d021` |
+
+La sincronización y comprobación completan el cierre de la operación administrativa. El SHA del visor corresponde al corte del JSON y no al commit posterior de recepción, que no modifica TRACK.

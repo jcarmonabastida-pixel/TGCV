@@ -512,3 +512,7 @@ Dirección confirma 7/7 comprobaciones humanas. Catálogo editorial verificado: 
 ## INC-WEB-INTEGRATION-001 · Aceptación y cierre (2026-12-18)
 
 PASS técnico 1.512/1.512 y aceptación humana favorable 7/7 de Dirección sobre [38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5); [run](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50330858546). [Acta de cierre](work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md). La incidencia de regresión queda cerrada. La base MOI y correctivos acumulados se conservan; Experimenta contenedor ES/EN y Parte I Libro preview-only verificados. PT1.5 y PT2.4 listos para decisión formal separada; TRACK: reflejar los dos hitos sin cerrar los paquetes, sin cambios de otros WP. No publicar ni modificar main.
+
+### INC-WEB-INTEGRATION-001 · Verificación de seguimiento
+
+TRACK sincronizado y verificado independientemente: [5f4b7a9c087e](https://github.com/jcarmonabastida-pixel/TGCV/commit/5f4b7a9c087ef48eac755bb2c7c56b9a68a0eb6d), 46 WP, 154 registros (152 + 2). PT1.5 y PT2.4 pendientes de aceptación formal; demás estados intactos. Visor activo actualizado al corte, histórico 154 y descarga con huella verificada. [Acta y huellas](work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md). Cierre administrativo completo.
