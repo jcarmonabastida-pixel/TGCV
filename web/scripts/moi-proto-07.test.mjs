@@ -76,3 +76,10 @@ test('MOI browser entry points use only the public catalogue',()=>{
   assert.ok(!content.includes('moi-catalog.json'),path);assert.ok(!content.includes('moi-public-projection'),path);
  }
 });
+
+test('approved editorial catalogue is reproduced exactly',()=>{
+ const editorial=JSON.parse(readFileSync(new URL('../src/lib/moi/moi-editorial-approved.json',import.meta.url),'utf8'));
+ assert.equal(editorial.status,'editorial-approved');
+ assert.deepEqual(publicData.matches,editorial.matches);
+ assert.deepEqual(publicData.characterizations.map(({op,need,area,potential,maturity,partial})=>({op,need,area,potential,maturity,partial})),editorial.characterizations);
+});
