@@ -1,6 +1,6 @@
 # DEC-WEB-EXPERIMENTA-001 · Alcance de Experimenta
 **Fecha:** 2026-12-18
-**Estado:** decisiones de alcance expresadas por Dirección; composición y Copy v0.5 pendientes de revisión. No autoriza implementación, aceptación de PT1.5, cambio de TRACK ni publicación.
+**Estado** — Arquitectura consolidada por Dirección. PT1.5 en preparación. Véase la revisión v0.6.
 
 ## Decisiones de Dirección
 1. El Playground reside en Home. No repetirlo en Experimenta ni crear una segunda instancia.
@@ -12,7 +12,7 @@
 ## Reconciliación normativa
 Esta decisión prevalece sobre IA §29.7, Content Blueprint §20.5, los mapas y las tablas anteriores de Labs & Applications y las referencias incompatibles de PT1.5. Se conserva el historial sin hacer de los antiguos requisitos de catálogo y Aplicaciones condiciones de aceptación. PT1.5 se centra en la página contenedora ES/EN, accesibilidad, navegación e integración preparada; PT4.10 mantiene el montaje y PT4.11 la guía y aceptación funcional. Sin cambios en la WBS, en las autorizaciones F4, contenidos científicos, el MOI, Home, libro o publicación. Conservar los contratos del Demostrator Experience v0.3, particularmente §§6, 11, 50 y 62, y la separación TGCV–VALUE–ValueLabOS de TGCV-VALUE-IDENTITY-ARCH-001.
 
-## Próxima revisión
+## Antecedentes de la revisión
 El boceto v0.5 deberá materializar esta arquitectura sin duplicar la pantalla de entrada ni simular funcionalidades; Hero y área de demostración se coordinarán con el diseño F4. La reflexión sobre ValueLabOS no es una autorización de lanzamiento, una nueva línea prioritaria de ejecución ni una decisión de exclusión definitiva. No se altera el estatuto de ninguno de los 46 WP.
 
 ## Enmienda de Dirección · CTA de la guía de uso · 2026-12-18
@@ -33,3 +33,11 @@ El boceto autocontenido `TGCV-Experimenta-boceto-v0.5.html` sustituye la imagen 
 ## Custodia del boceto · 2026-12-18
 
 El [HTML bilingüe v0.5](https://github.com/jcarmonabastida-pixel/TGCV/blob/0bd595fef3a5c446409caa197b7dda1933ece0ac/06_WEB/design/experimenta-v0.5/TGCV-Experimenta-boceto-v0.5.html) se recuperó del commit de custodia y coincide íntegramente con el archivo de referencia (263 475 bytes, SHA-256 `4bda9098119ded56ab5b68262216693ec525eab005545c251d49a1cf4ef6b048`). Ambas versiones incorporan el mismo WebP aprobado. Véanse [Experience](TGCV_WEB_EXPERIMENTA_EXPERIENCE_v0.5.md) y [Copy ES/EN](TGCV_WEB_EXPERIMENTA_COPY_v0.5.md).
+
+## Revisión v0.6 · 2026-12-18
+
+Dirección consolida la arquitectura de v0.5 y aprueba dos cambios de redacción. El Hero relaciona las posibilidades de transformación con las oportunidades de construir valor. La introducción explica cómo combinar TGCV y VALUE para explorar, evaluar y fundamentar decisiones. Se conserva la entrada única con tres opciones y el Hero original.
+
+Referencias vigentes · [Boceto](design/experimenta-v0.6/TGCV-Experimenta-boceto-v0.6.html) · [Experience](TGCV_WEB_EXPERIMENTA_EXPERIENCE_v0.6.md) · [Copy](TGCV_WEB_EXPERIMENTA_COPY_v0.6.md).
+
+Se avanza con el contenedor bilingüe PT1.5. Quedan pendientes las pruebas de integración, la revisión visual y la aceptación del paquete. PT4.10 mantiene el montaje y PT4.11 la guía y la aceptación funcional.
