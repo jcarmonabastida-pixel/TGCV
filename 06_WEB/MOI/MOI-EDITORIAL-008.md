@@ -1,6 +1,6 @@
 # Desarrollar la capacidad de construir valor · Revisión editorial ES/EN
 
-18 de diciembre de 2026 · Octavo lote propuesto a Dirección. Aplica el [criterio aprobado](MOI-EDITORIAL-001.md) al [catálogo v0.2.1](MOI-CATALOG-DATA-v0.2.1.json).
+18 de diciembre de 2026 · Octavo lote aprobado por Dirección. Aplica el [criterio aprobado](MOI-EDITORIAL-001.md) al [catálogo v0.2.1](MOI-CATALOG-DATA-v0.2.1.json).
 
 ¿Qué significa resolver una reclamación para el cliente y para quien la tramita? Una vez acordado el criterio, el equipo puede revisar qué ocurrió en casos concretos y cambiar lo que comprueba antes de cerrar el siguiente. Los ejemplos son hipotéticos.
 
@@ -88,6 +88,6 @@ OP-16 / N1 / A4 · Complementaria · Potencial y madurez indeterminados
 
 **EN** If enquiries start arriving in a new language, review the AI assistant’s mistakes with the team. Which examples would you add to the tests before deciding which replies need human review?
 
-## Decisión pendiente
+## Decisión de Dirección · 18 de diciembre de 2026
 
-Se proponen diez justificaciones bilingües, seis directas y cuatro complementarias. Las dos caracterizaciones provisionales siguen sujetas a revisión independiente. El catálogo operativo permanece sin cambios.
+Se aprueban diez justificaciones bilingües, seis directas y cuatro complementarias. Las dos caracterizaciones provisionales siguen sujetas a revisión independiente. El catálogo operativo permanece sin cambios.
