@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { homeRoutes, investigateRoutes, exploreRoutes } from '../../src/lib/site-navigation';
+import { homeRoutes, investigateRoutes, exploreRoutes, learnRoutes, experimentRoutes } from '../../src/lib/site-navigation';
 for (const lang of ['es', 'en'] as const) {
   test('Footer común ' + lang, async ({ page }) => {
     let geometry: number[][] | undefined;
     let reference: Buffer | undefined;
-    for (const routes of [homeRoutes, exploreRoutes, investigateRoutes]) {
+    for (const routes of [homeRoutes, exploreRoutes, investigateRoutes, learnRoutes, experimentRoutes]) {
       await page.goto(routes[lang]);
       const footer = page.getByRole('contentinfo');
       await page.evaluate(() => document.fonts.ready);

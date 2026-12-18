@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import catalog from '../../src/lib/moi/moi-public-catalog.json' with { type: 'json' };
+import editorial from '../../src/lib/moi/moi-editorial-approved.json' with { type: 'json' };
 import { query } from '../../src/lib/moi/moi-query.mjs';
 
 for (const lang of ['es', 'en'] as const) {
@@ -46,6 +47,22 @@ for (const lang of ['es', 'en'] as const) {
         await map.locator('[data-area="' + area.id + '"]').click();
         const expected = query(catalog, { need: need.id, area: area.id, locale: lang });
         await expect(map.locator('[data-results] h4')).toHaveText(expected.map((o) => o.title));
+        // Independent approved editorial corpus; asserting only titles would miss a wrong contextual characterization.
+        const cards = map.locator('[data-results] article');
+        const pending = lang === 'es' ? 'Sin caracterizar' : 'Not characterised';
+        const potential: Record<string, string> = lang === 'es' ? { exploratory: 'Exploratorio', complementary: 'Complementario', differential: 'Diferencial', transformative: 'Transformador' } : { exploratory: 'Exploratory', complementary: 'Complementary', differential: 'Differential', transformative: 'Transformative' };
+        const maturity: Record<string, string> = lang === 'es' ? { conceptual: 'Conceptual', methodological: 'Metodológica' } : { conceptual: 'Conceptual', methodological: 'Methodological' };
+        for (const [index, opportunity] of expected.entries()) {
+          const card = cards.nth(index);
+          const relation = editorial.matches.find(m => m.op === opportunity.id && m.need === need.id && m.area === area.id);
+          expect(relation, 'Missing approved contextual relation').toBeDefined();
+          const classification = editorial.characterizations.find(c => c.op === opportunity.id && c.need === need.id && c.area === area.id);
+          const context = card.locator('.moi-context');
+          await expect(context).toHaveCount(1);
+          await expect(context.locator('div').nth(0)).toHaveText((lang === 'es' ? 'Potencial: ' : 'Potential: ') + (classification ? potential[classification.potential] : pending));
+          await expect(context.locator('div').nth(1)).toHaveText((lang === 'es' ? 'Madurez específica mínima: ' : 'Minimum specific maturity: ') + (classification ? maturity[classification.maturity] + (classification.partial ? (lang === 'es' ? ' · alcance parcial' : ' · partial scope') : '') : pending));
+          expect(await card.locator('.moi-detail p').allTextContents()).toContain(relation!.justification[lang]);
+        }
         await expect(map.locator('[data-summary]')).toHaveText(
           (lang === 'en' ? 'Proposed opportunities: ' : 'Oportunidades propuestas: ') + expected.length,
         );

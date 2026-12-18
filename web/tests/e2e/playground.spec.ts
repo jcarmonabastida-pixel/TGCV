@@ -34,11 +34,17 @@ for (const path of ['/', '/en/'])
             .replace('.', path === '/' ? ',' : '.'),
         );
     }
+    await pg.locator('[data-pg-process] > summary').click();
+    await expect(pg.locator('[data-pg-process]')).toHaveAttribute('open', '');
+    await expect(pg.locator('[data-pg-method]')).toHaveAttribute('open', '');
     await control('compare').click();
     await expect(pg.locator('.mini')).toHaveCount(3);
+    await expect(pg.locator('[data-pg-process]')).toHaveAttribute('open', '');
     await page.locator('header a[hreflang]').first().click();
     await expect(pg.locator('.mini')).toHaveCount(3);
     await expect(control('profile')).toHaveValue('8');
+    await expect(pg.locator('[data-pg-process]')).toHaveAttribute('open', '');
+    await expect(pg.locator('[data-pg-method]')).toHaveAttribute('open', '');
     await control('m2').click();
     for (let k = 0; k < 3; k++)
       for (let b = 0; b < 6; b++) {
@@ -56,6 +62,7 @@ for (const path of ['/', '/en/'])
     await expect(control('profile')).toHaveValue('8');
     await control('reset').press('Enter');
     await neutral(path !== '/');
+    await expect(pg.locator('[data-pg-method]')).not.toHaveAttribute('open', '');
     await expect(control('p0')).toBeFocused();
   });
 test('static fallback', async ({ browser, baseURL }) => {

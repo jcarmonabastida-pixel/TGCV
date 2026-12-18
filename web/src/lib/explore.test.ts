@@ -1,10 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { destination, exploreRoutes } from './site-navigation';
+import { destination, exploreRoutes, investigateRoutes, learnRoutes, experimentRoutes, homeRoutes } from './site-navigation';
 import { exploreContent } from './explore-content';
 describe.each(['es', 'en'] as const)('PT1.2 %s', (lang) => {
-  it('links only the available destination', () => {
-    expect(destination('explore', lang, 'pending')).toEqual({ href: exploreRoutes[lang] });
-    expect(destination('demo', lang, 'pending')['aria-description']).toBe('pending');
+  it('links all available destinations and keeps Connect pending', () => {
+    for (const [section, routes] of [['explore', exploreRoutes], ['investigate', investigateRoutes], ['learn', learnRoutes], ['experiment', experimentRoutes], ['demo', experimentRoutes]] as const) {
+      expect(destination(section, lang, 'pending')).toEqual({ href: routes[lang], 'aria-description': undefined });
+    }
+    expect(destination('connect', lang, 'pending')).toEqual({ href: homeRoutes[lang], 'aria-description': 'pending' });
   });
   it('keeps the operation fixed and distinguishes the dependency and accessibility', () => {
     const [a, b] = exploreContent[lang].environments;

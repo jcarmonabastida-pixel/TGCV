@@ -77,7 +77,7 @@ test.describe('Home — interacción mediante teclado', () => {
 
     await expect(keyboardControls(page).discover).toHaveCount(5);
 
-    // 33 controles comunes y, según la vista, el botón de menú o cuatro enlaces.
+    // 33 controles comunes y, según la vista, el botón de menú o cuatro enlaces activos.
     const navigationStops = (await keyboardControls(page).toggle.isVisible()) ? 1 : 4;
     expect(order).toHaveLength(33 + navigationStops);
 
@@ -255,7 +255,7 @@ test.describe('Home — interacción mediante teclado', () => {
   });
 });
 
-for (const route of ['/', '/en/', '/explora/', '/en/explore/', '/investiga/', '/en/investigate/']) {
+for (const route of ['/', '/en/', '/explora/', '/en/explore/', '/investiga/', '/en/investigate/', '/aprende/', '/en/learn/']) {
   test('Salto al contenido ' + route, async ({ page }) => {
     await page.goto(route);
     await page.keyboard.press('Tab');

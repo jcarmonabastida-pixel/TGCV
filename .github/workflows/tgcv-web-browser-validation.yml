@@ -91,6 +91,14 @@ jobs:
           test "$(npm --version)" = 10.9.9
           npm ci --engine-strict --strict-peer-deps --include=optional
 
+      - name: Ejecutar pruebas unitarias y de contratos (una vez)
+        if: inputs.mode == 'full' && matrix.browser == 'chromium'
+        working-directory: web
+        run: |
+          npm run test
+          npm run test:moi
+          node --test scripts/book-sync/*.test.mjs
+
       - name: Instalar navegadores y dependencias oficiales de Playwright
         working-directory: web
         run: npm exec -- playwright install --with-deps --no-shell chromium firefox webkit
