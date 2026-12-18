@@ -1,6 +1,6 @@
 # Coordinar transformaciones interdependientes · Revisión editorial ES/EN
 
-18 de diciembre de 2026 · Quinto lote propuesto a Dirección. Aplica el [criterio aprobado](MOI-EDITORIAL-001.md) al [catálogo v0.2.1](MOI-CATALOG-DATA-v0.2.1.json).
+18 de diciembre de 2026 · Quinto lote aprobado por Dirección. Aplica el [criterio aprobado](MOI-EDITORIAL-001.md) al [catálogo v0.2.1](MOI-CATALOG-DATA-v0.2.1.json).
 
 La primera oportunidad examina qué cambios deben coordinar varias áreas para adaptarse o mantener un servicio. La segunda explora qué podrían hacer juntas al combinar capacidades que están repartidas entre ellas. Los ejemplos son hipotéticos.
 
@@ -104,6 +104,6 @@ OP-10 / N6 / A2 · Complementaria · Potencial y madurez indeterminados
 
 **EN** To assess the value of a joint home repair service, estimate how much time customers could save if the repair shop and parts distributor scheduled delivery and repair for a single appointment.
 
-## Decisión pendiente
+## Decisión de Dirección · 18 de diciembre de 2026
 
-Se proponen doce justificaciones bilingües, diez directas y dos complementarias. El ejemplo de reparación a domicilio permite distinguir la posibilidad de ofrecer el servicio entre varios socios del beneficio que podría aportar al cliente. Las dos caracterizaciones provisionales siguen sujetas a revisión independiente. El catálogo operativo permanece sin cambios.
+Se aprueban doce justificaciones bilingües, diez directas y dos complementarias. El ejemplo de reparación a domicilio permite distinguir la posibilidad de ofrecer el servicio entre varios socios del beneficio que podría aportar al cliente. Las dos caracterizaciones provisionales siguen sujetas a revisión independiente. El catálogo operativo permanece sin cambios.
