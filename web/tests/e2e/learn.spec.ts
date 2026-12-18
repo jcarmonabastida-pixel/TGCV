@@ -31,6 +31,9 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('.closing article > .cta')).toHaveText(lang === 'es'
       ? ['Explora la investigación →', 'Prueba el demostrador →', 'Participa →']
       : ['Explore the research →', 'Try the demonstrator →', 'Take part →']);
+    for (const link of await page.locator('.closing article > .cta').all()) {
+      await expect(link).toHaveCSS('font-size', '16px');
+    }
     await page.evaluate(() => document.fonts.ready);
     const closingCards = await page.locator('.closing article').evaluateAll((cards) =>
       cards.map((card) => ({
