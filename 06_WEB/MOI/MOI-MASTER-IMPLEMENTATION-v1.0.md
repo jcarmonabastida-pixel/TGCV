@@ -198,3 +198,8 @@ Home permite elegir necesidad y ámbito mediante la constelación y el selector.
 Starlight mantiene el mapa de conexiones, las fichas completas y los contadores funcionales. El enlace individual abre la ficha mediante `op`. El retorno recupera el contexto. Las flechas decorativas no interceptan pulsaciones.
 
 Los parámetros válidos `need` y `area` conservan la selección al navegar, recargar y cambiar de idioma. La apertura de los desplegables no se serializa.
+
+
+## MOI-INT-009 · Aceptación integrada (2026-12-18)
+
+Dirección confirma 7/7 comprobaciones humanas de MOI-INT-008 y acepta el catálogo contextual: 83 correspondencias, 16 caracterizadas y 67 sin caracterizar con justificación contextual aprobada. Potencial y madurez corresponden al contexto exacto, sin herencia automática. «Sin caracterizar» es un estado válido, no un defecto. Esta decisión sustituye los estados anteriores de aceptación editorial pendiente, sin alterar los resultados históricos ni dar por resueltas reservas técnicas sin evidencia. Se conserva la experiencia bilingüe Home–Starlight y el copy aprobado. [Acta de Dirección](MOI-INT-009.md). SHA técnico exacto de INT-008 pendiente de vinculación; no implica publicación ni modificación de main.
