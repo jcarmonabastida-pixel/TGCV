@@ -1,5 +1,11 @@
 # TGCV Web Investigate Experience v1.0
 
+## DEC-WEB-CTA-EXPERIMENTA-001 · Enmienda aprobada (2026-12-18)
+
+Dirección: «Conforme con una puntualización, cambiaría el nombre de los CTA "Ver experiencias" de Investiga y Aprende». Se aplica el correctivo de continuidad aprobado, con etiqueta unificada «Conoce el demostrador» / «Get to know the demonstrator» (flecha según el diseño). Candidato [c0b181a2ff35ce1d785309dfb0c4b03153a8c52e](https://github.com/jcarmonabastida-pixel/TGCV/commit/c0b181a2ff35ce1d785309dfb0c4b03153a8c52e) en rama `web/cta-experimenta-cor-001`; revisión estática favorable, QA integral y aceptación técnica/humana pendientes. Prevalece sobre las referencias históricas que indiquen CTA deshabilitado, destino provisional o texto anterior. No acredita ejecución del Demostrador, guía ni publicación.
+
+En la tarjeta final Experimenta / Experiment se sustituye «Ver experiencias →» / «View experiences →» por «Conoce el demostrador →» / «Get to know the demonstrator →» y se activa el enlace localizado a `/experimenta/` o `/en/experiment/`, conservando el texto descriptivo, composición y estilo. Conecta permanece pendiente.
+
 ## Lectura normativa consolidada · DEC-WEB-QA-RECON-001 · 2026-12-15
 
 Dirección aprueba preservar el diseño revisado y distinguir requisitos vigentes de antecedentes. Las enmiendas aprobadas prevalecen únicamente en las materias que modifican; el resto de requisitos permanece aplicable. En particular, DEC-WEB-NAV-002 sustituye las disposiciones históricas sobre el desplegable global Aprende/Learn por un enlace directo ES/EN; no afecta a los controles documentales propios de Starlight. AJ-13 sustituye los destinos provisionales de Aprende en Home, Explora e Investiga por /aprende/ y /en/learn/. AJ-14 fija el título Home «De las posibilidades al valor» / «From possibilities to value» sin punto final. AJ-12 conserva foco visible y subrayado al hover/foco. Las referencias anteriores incompatibles se conservan exclusivamente como historial, no como requisitos de implementación o QA. No se modifican las restantes decisiones, composición, identidad, copy, cobertura ni puertas de aceptación. Véase [expediente de reconciliación](development/work-packages/EXEC-002/DEC-WEB-QA-RECON-001.md).

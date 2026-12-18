@@ -1,5 +1,11 @@
 # TGCV Web · Learn Experience v0.1
 
+## DEC-WEB-CTA-EXPERIMENTA-001 · Enmienda aprobada (2026-12-18)
+
+Dirección: «Conforme con una puntualización, cambiaría el nombre de los CTA "Ver experiencias" de Investiga y Aprende». Se aplica el correctivo de continuidad aprobado, con etiqueta unificada «Conoce el demostrador» / «Get to know the demonstrator» (flecha según el diseño). Candidato [c0b181a2ff35ce1d785309dfb0c4b03153a8c52e](https://github.com/jcarmonabastida-pixel/TGCV/commit/c0b181a2ff35ce1d785309dfb0c4b03153a8c52e) en rama `web/cta-experimenta-cor-001`; revisión estática favorable, QA integral y aceptación técnica/humana pendientes. Prevalece sobre las referencias históricas que indiquen CTA deshabilitado, destino provisional o texto anterior. No acredita ejecución del Demostrador, guía ni publicación.
+
+En la tarjeta final Experimenta / Experiment se sustituye «Ver experiencias →» / «View experiences →» por «Conoce el demostrador →» / «Get to know the demonstrator →» y se activa el enlace localizado a `/experimenta/` o `/en/experiment/`, conservando el texto descriptivo, composición y estilo. Conecta permanece pendiente.
+
 Estado: borrador de diseño; arquitectura de navegación aprobada mediante DEC-WEB-NAV-002. No constituye aprobación del Copy ni del boceto visual.
 
 Fuente: Information Architecture §29.6, Content Blueprint §20.4, Master Brief y EXEC-003.

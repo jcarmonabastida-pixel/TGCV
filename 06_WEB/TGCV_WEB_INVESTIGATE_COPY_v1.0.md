@@ -1,5 +1,11 @@
 # TGCV Web Investigate Copy v1.0
 
+## DEC-WEB-CTA-EXPERIMENTA-001 · Enmienda aprobada (2026-12-18)
+
+Dirección: «Conforme con una puntualización, cambiaría el nombre de los CTA "Ver experiencias" de Investiga y Aprende». Se aplica el correctivo de continuidad aprobado, con etiqueta unificada «Conoce el demostrador» / «Get to know the demonstrator» (flecha según el diseño). Candidato [c0b181a2ff35ce1d785309dfb0c4b03153a8c52e](https://github.com/jcarmonabastida-pixel/TGCV/commit/c0b181a2ff35ce1d785309dfb0c4b03153a8c52e) en rama `web/cta-experimenta-cor-001`; revisión estática favorable, QA integral y aceptación técnica/humana pendientes. Prevalece sobre las referencias históricas que indiquen CTA deshabilitado, destino provisional o texto anterior. No acredita ejecución del Demostrador, guía ni publicación.
+
+En la tarjeta final Experimenta / Experiment se sustituye «Ver experiencias →» / «View experiences →» por «Conoce el demostrador →» / «Get to know the demonstrator →» y se activa el enlace localizado a `/experimenta/` o `/en/experiment/`, conservando el texto descriptivo, composición y estilo. Conecta permanece pendiente.
+
 **Estado:** aprobado por Dirección (DEC-WEB-PT1.3-DESIGN-001), con enmienda DEC-WEB-DESIGN-REF-002.
 **Fuente ES:** TGCV-Investiga-boceto-v2.html, SHA-256 `3d808b5c86734941f0e53a20caa9617aefd7039474870eee4adb9e32aaa88efc`.
 **Referencias:** Content Blueprint 9.11, IA 8.12, Master Brief 5.34; consolidación `bc965d2d462ad026c670209ee95b032746bf9675`. Candidato técnico `8d5bacc713b8fa7097f48da3e82d1a112663291a`.
@@ -234,7 +240,7 @@ Experimenta
 
 Explora los modelos y las posibilidades mediante la experiencia.
 
-Ver experiencias →
+Conoce el demostrador →
 
 Conecta
 
@@ -256,7 +262,7 @@ Experiment
 
 Explore models and possibilities through experience.
 
-View experiences →
+Get to know the demonstrator →
 
 Connect
 

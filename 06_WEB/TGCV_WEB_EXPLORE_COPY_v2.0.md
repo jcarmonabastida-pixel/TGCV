@@ -1,4 +1,11 @@
 # TGCV — Explore Copy
+
+## DEC-WEB-CTA-EXPERIMENTA-001 · Enmienda aprobada (2026-12-18)
+
+Dirección: «Conforme con una puntualización, cambiaría el nombre de los CTA "Ver experiencias" de Investiga y Aprende». Se aplica el correctivo de continuidad aprobado, con etiqueta unificada «Conoce el demostrador» / «Get to know the demonstrator» (flecha según el diseño). Candidato [c0b181a2ff35ce1d785309dfb0c4b03153a8c52e](https://github.com/jcarmonabastida-pixel/TGCV/commit/c0b181a2ff35ce1d785309dfb0c4b03153a8c52e) en rama `web/cta-experimenta-cor-001`; revisión estática favorable, QA integral y aceptación técnica/humana pendientes. Prevalece sobre las referencias históricas que indiquen CTA deshabilitado, destino provisional o texto anterior. No acredita ejecución del Demostrador, guía ni publicación.
+
+Explora: la invitación final «Experimenta →» / «Experiment →» enlaza a `/experimenta/` o `/en/experiment/`. La llamada bajo el diagrama A/B «Experimenta cómo cambian las posibilidades de transformación →» / «Experiment with how transformation possibilities change →» activa el Playground existente de Home, `/#playground` o `/en/#playground`; no se confunde con Experimenta ni se duplica contenido.
+
 **Identifier:** TGCV-WEB-EXPLORE-COPY-001  
 **Version:** 2.1 · 2026-12-14<br>
 **Status:** Approved Spanish mockup wording; English adaptation and minimal scientific clarifications consolidated for implementation. Publication pending.

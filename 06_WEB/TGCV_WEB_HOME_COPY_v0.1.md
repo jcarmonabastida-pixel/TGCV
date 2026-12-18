@@ -1,5 +1,11 @@
 # TGCV — Home Copy
 
+## DEC-WEB-CTA-EXPERIMENTA-001 · Enmienda aprobada (2026-12-18)
+
+Dirección: «Conforme con una puntualización, cambiaría el nombre de los CTA "Ver experiencias" de Investiga y Aprende». Se aplica el correctivo de continuidad aprobado, con etiqueta unificada «Conoce el demostrador» / «Get to know the demonstrator» (flecha según el diseño). Candidato [c0b181a2ff35ce1d785309dfb0c4b03153a8c52e](https://github.com/jcarmonabastida-pixel/TGCV/commit/c0b181a2ff35ce1d785309dfb0c4b03153a8c52e) en rama `web/cta-experimenta-cor-001`; revisión estática favorable, QA integral y aceptación técnica/humana pendientes. Prevalece sobre las referencias históricas que indiquen CTA deshabilitado, destino provisional o texto anterior. No acredita ejecución del Demostrador, guía ni publicación.
+
+Home conserva el CTA secundario del Hero y la tarjeta Experimenta dentro de Descubre TGCV, ambos con enlace localizado a `/experimenta/` o `/en/experiment/`. Etiqueta de ambos: «Conoce el demostrador» / «Get to know the demonstrator». Copy de tarjeta ES: «Descubre cómo explorar transformaciones y evaluar alternativas con el Demostrador Integrado TGCV.» EN: «Discover how to explore transformations and assess alternatives with the TGCV Integrated Demonstrator.» Se elimina la alusión a laboratorios y aplicaciones (estas últimas se ordenan a través del MOI). No se altera el Playground de Home.
+
 **Identifier:** TGCV-WEB-HOME-COPY-001  
 **Version:** 2.19<br>
 **Date:** 2026-12-14<br>
@@ -28,7 +34,7 @@ The Home page should be clear, engaging and easy to scan. Detailed explanations,
 
 TGCV es un programa de investigación aplicada e innovación que explora cómo ampliar las posibilidades de transformación de los sistemas y cómo estas pueden contribuir a construir valor.
 
-**CTA** Explorar el programa · Ver el demostrador
+**CTA** Explorar el programa · Conoce el demostrador
 
 ## 2.2 El potencial de los sistemas
 
@@ -114,9 +120,9 @@ Profundiza en los fundamentos y accede a cursos, guías y lecturas.
 
 **Experimenta**
 
-Explora demostradores, laboratorios y posibles aplicaciones.
+Descubre cómo explorar transformaciones y evaluar alternativas con el Demostrador Integrado TGCV.
 
-**Ver experiencias**
+**Conoce el demostrador**
 
 **Conecta**
 
@@ -146,7 +152,7 @@ Un programa de investigación aplicada e innovación que explora cómo ampliar l
 
 TGCV is a programme of applied research and innovation exploring how to expand the transformation possibilities of systems and how these can contribute to building value.
 
-**CTA** Explore the programme · View the demo
+**CTA** Explore the programme · Get to know the demonstrator
 
 ## 3.2 The potential of systems
 
@@ -232,9 +238,9 @@ Build on the foundations and access courses, guides and readings.
 
 **Experiment**
 
-Explore demonstrators, labs and potential applications.
+Discover how to explore transformations and assess alternatives with the TGCV Integrated Demonstrator.
 
-**View experiences**
+**Get to know the demonstrator**
 
 **Connect**
 

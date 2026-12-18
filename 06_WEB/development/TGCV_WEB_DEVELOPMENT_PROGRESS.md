@@ -542,3 +542,7 @@ La rama técnica `web/integration-current-001` se verifica intacta en `38d5dbdbe
 ## DEC-WEB-CONTINUITY-001 · Secuencia restante aprobada (2026-12-18)
 
 Dirección aprueba el [orden de ejecución](work-packages/EXEC-002/DEC-WEB-CONTINUITY-001.md): completar web principal (CTA, Conecta, contribución, corpus legal); reconciliar SP2-IE; experiencias interactivas (exploradores y demostrador, con dependencias y autorizaciones diferenciadas); guías, informes y aceptación integrada. La inspección del candidato acumulativo identifica CTAs ya diseñados, pendientes de activación en Explora, Investiga y Aprende, y copy histórico de Home. Propuesta precisa en la decisión, pendiente de conformidad; sin modificación técnica, de estados TRACK o de reservas. No autoriza promoción ni publicación.
+
+## DEC-WEB-CTA-EXPERIMENTA-001 · Correctivo aprobado, candidato pendiente de QA
+
+[Acta y candidato](work-packages/EXEC-002/DEC-WEB-CTA-EXPERIMENTA-001.md). Dirección acepta el correctivo y solicita cambiar las etiquetas de Investiga y Aprende; se unifican con «Conoce el demostrador» / «Get to know the demonstrator». Enlaces reales localizados a Experimenta; CTA de ilustración Explora a Playground de Home. Copy y Experience de las cuatro páginas reconciliados. Candidato c0b181a2ff35ce1d785309dfb0c4b03153a8c52e en web/cta-experimenta-cor-001, revisión estática PASS; validación integral y aceptación pendientes. Base técnica aceptada y TRACK intactos.

@@ -24,3 +24,7 @@ Inspección estática de las páginas y textos ES/EN del candidato aceptado. La 
 | Aprende | Tarjeta Experimenta presenta span `t.links[1]`, no enlace. | Activar enlace localizado a Experimenta conservando tarjeta y texto. |
 
 Destino ES `/experimenta/`; EN `/en/experiment/`. Conservar etiqueta, color, flecha, comportamiento de foco y estilo canónico de las páginas. No simular demostrador funcional ni guía no disponible. Conecta y lecturas no se activarán mediante este correctivo. Validar enlaces reales, teclado, paridad ES/EN, aspecto y regresión acumulativa antes de aceptación; actualizar Experience/Copy para cambios textuales aprobados. No se han modificado las páginas: la propuesta de ajustes específicos está pendiente de conformidad de Dirección.
+
+## Conformidad y enmienda de etiquetas
+
+Dirección acepta la propuesta con puntualización de las llamadas de Investiga y Aprende. [DEC-WEB-CTA-EXPERIMENTA-001](DEC-WEB-CTA-EXPERIMENTA-001.md) registra el ajuste y el candidato, pendiente QA. Sustituye la referencia anterior a conservar literalmente «Ver experiencias →» / «View experiences →» en dichas tarjetas.
