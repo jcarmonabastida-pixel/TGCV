@@ -1,6 +1,6 @@
 # Comprender las condiciones de transformación · Revisión editorial ES/EN
 
-18 de diciembre de 2026 · Segundo lote propuesto a Dirección. Aplica el [criterio aprobado](MOI-EDITORIAL-001.md) al [catálogo v0.2.1](MOI-CATALOG-DATA-v0.2.1.json). Se conservan siete relaciones directas y dos complementarias. Los ejemplos ilustran situaciones posibles.
+18 de diciembre de 2026 · Segundo lote aprobado por Dirección. Aplica el [criterio aprobado](MOI-EDITORIAL-001.md) al [catálogo v0.2.1](MOI-CATALOG-DATA-v0.2.1.json). Se conservan siete relaciones directas y dos complementarias. Los ejemplos ilustran situaciones posibles.
 
 En operaciones, una misma necesidad permite distinguir dos preguntas. ¿Qué obstáculo impide utilizar una máquina disponible? ¿Qué recursos y capacidades deben coincidir para ejecutar una tarea? La primera identifica una restricción crítica. La segunda describe una dependencia.
 
@@ -80,6 +80,6 @@ OP-04 / N4 / A5 · Complementaria · Potencial y madurez indeterminados
 
 **EN** To compare two investments, identify the capabilities each requires and which would need to be developed or sourced externally before work could begin.
 
-## Decisión pendiente
+## Decisión de Dirección · 18 de diciembre de 2026
 
-Se somete a aprobación la redacción bilingüe de las nueve relaciones. El tipo de relación indica cómo responde la oportunidad a la necesidad. El potencial se valora aparte. Por eso la dependencia de recursos en operaciones puede responder directamente a la necesidad y tener un potencial complementario. Se conservan las dos caracterizaciones provisionales sin extenderlas a otros contextos. La incorporación al catálogo operativo queda pendiente.
+Dirección aprueba la redacción bilingüe de las nueve relaciones. El tipo de relación indica cómo responde la oportunidad a la necesidad. El potencial se valora aparte. Por eso la dependencia de recursos en operaciones puede responder directamente a la necesidad y tener un potencial complementario. Se conservan las dos caracterizaciones provisionales sin extenderlas a otros contextos. La incorporación al catálogo operativo queda pendiente.
