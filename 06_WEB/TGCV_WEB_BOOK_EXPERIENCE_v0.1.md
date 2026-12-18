@@ -196,3 +196,8 @@ Para nuevos SVG, inventariar colores, revisar superficies y primer plano, valida
 ## INC-WEB-INTEGRATION-001 · Aceptación y cierre (2026-12-18)
 
 Parte I ES/EN: experiencia integrada aceptada en previsualización aislada del [candidato](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5), fuente editorial `5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f`; [acta](development/work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md). QA multimotor PASS y revisión humana: portada, índice, seis capítulos, glosario, referencias, ilustraciones, ampliación y soluciones razonadas. El glosario conserva 43 entradas y referencias 35 por idioma con anclas estables; filtro real sobre las entradas, sin alterar los originales. El nombre del registro bibliográfico interno se conserva como texto, no enlace. Desplazamiento horizontal de tablas accesible por teclado. Esta aceptación actualiza los estados pendientes de QA integrado dentro de la incidencia; no acredita promoción de contenido, cierre formal PT2.4, Partes II/III ni publicación.
+
+## Aceptación formal PT2.4 · 2026-12-18
+
+[PT2.4-CLOSE-001](development/work-packages/EXEC-002/PT2.4-CLOSE-001.md) acepta y cierra Parte I ES/EN en previsualización aislada, BE-01–BE-12 y QA acreditada. No autoriza promoción al build ordinario, publicación, Partes II/III o futuros recursos interactivos. Los estados históricos pendientes se superan únicamente en este alcance.
+

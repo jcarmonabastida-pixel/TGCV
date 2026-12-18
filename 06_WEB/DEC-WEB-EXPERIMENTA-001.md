@@ -45,3 +45,8 @@ Se avanza con el contenedor bilingüe PT1.5. Quedan pendientes las pruebas de in
 ## INC-WEB-INTEGRATION-001 · Aceptación y cierre (2026-12-18)
 
 El contenedor bilingüe, Hero custodiado y arquitectura v0.6 han sido revisados favorablemente por Dirección sobre [38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5); [acta](development/work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md). La incidencia de integración está cerrada; aceptación formal PT1.5 y trabajos PT4.10/PT4.11 permanecen diferenciados. No activa publicación ni guía inexistente.
+
+## Aceptación formal PT1.5 · 2026-12-18
+
+Por autorización expresa de Dirección, [PT1.5-CLOSE-001](development/work-packages/EXEC-002/PT1.5-CLOSE-001.md) acepta y cierra el alcance de Experimenta ES/EN, incluyendo arquitectura, copy y Hero custodiado v0.6. Supera los estados históricos pendientes de validación/aceptación dentro de este alcance. PT4.10 y PT4.11 conservan su alcance independiente; no activa publicación ni enlace simulado.
+

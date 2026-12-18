@@ -962,3 +962,8 @@ Dirección confirma 7/7 comprobaciones humanas de MOI-INT-008 y acepta el catál
 ## INC-WEB-INTEGRATION-001 · Aceptación y cierre (2026-12-18)
 
 Dirección confirma en [candidato acumulativo](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5) Home con MOI integrado y Playground desplegable, conservando el diseño y correctivos aprobados, sin duplicar experiencias en Experimenta. [Acta](development/work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md). La base MOI actualizada está incorporada en el candidato. Sin cambios de copy ni alteración de reservas de MOI-INT-009.
+
+## Aceptación formal PT4.3 · 2026-12-18
+
+[PT4.3-CLOSE-001](development/work-packages/EXEC-002/PT4.3-CLOSE-001.md) acepta y cierra el Playground integrado y desplegable en Home con reservas A8 (lector real y revisión experta), A9 (zoom real 400 % y dispositivos físicos), A10 (comprensión humana) y A13 (cinco participantes por idioma y rúbrica). No se declara realizadas estas evaluaciones ni certificación WCAG integral. Se mantienen los límites científicos y las reservas de MOI.
+

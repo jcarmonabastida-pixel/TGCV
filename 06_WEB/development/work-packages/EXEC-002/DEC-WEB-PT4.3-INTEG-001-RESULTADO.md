@@ -129,3 +129,8 @@ Dirección confirma el restablecimiento de la política restringida original de 
 Dirección confirma el guardado definitivo de la configuración restringida original de 150 entradas y la retirada de los tres dominios temporales. La observación de Cloud de las 10:52 UTC sustituye la discrepancia anterior de 153 entradas. Modo restricted, estado enforced, observación vigente y revisión aplicada 4 de 4. Las 150 entradas configuradas, los grupos predefinidos y los 151 nombres efectivos coinciden exactamente, comparados como listas ordenadas, con la captura previa a la ampliación. El nombre adicional de la lista efectiva ya existía en el corte original. Ninguno de los tres destinos temporales figura en la política efectiva.
 
 Se cierra la incidencia administrativa por confirmación del propietario y comprobación de la restauración efectiva. Alcance de la comprobación: Cloud reanudó la misma instancia, cuya versión de origen difiere de la última publicada. No se pudo comprobar el arranque de una segunda instancia desde esta sesión. Queda esa comprobación independiente para el próximo arranque nuevo. Sin pruebas de conectividad, descargas de originales, cambios de permisos, nuevas ejecuciones ni modificación de Home. PT4.3 permanece pendiente de aceptación con A8, A9, A10 y A13 abiertas.
+
+## Aceptación y cierre formal · 2026-12-18
+
+[PT4.3-CLOSE-001](PT4.3-CLOSE-001.md) registra la autorización de Dirección y cierre con reservas A8, A9, A10 y A13. La aceptación pendiente queda superada exclusivamente con esas reservas; se preservan resultados, alcance y SHA históricos. La comprobación de segunda instancia no se declara realizada. No se altera Home ni se ejecutan nuevas pruebas.
+

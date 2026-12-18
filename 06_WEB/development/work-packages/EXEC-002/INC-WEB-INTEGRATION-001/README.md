@@ -75,3 +75,8 @@ Leer primero este acta y verificar SHA y ascendencia antes de integrar un WP. Pa
 | TRACK-VIEW.json | `c31e88d22897371995e9f4bf3e89043d3a9c34b5dd9d8c401e855eef6387d021` |
 
 La sincronización y comprobación completan el cierre de la operación administrativa. El SHA del visor corresponde al corte del JSON y no al commit posterior de recepción, que no modifica TRACK.
+
+## Cierres formales derivados · 2026-12-18
+
+Dirección autoriza los cierres [PT1.5](../PT1.5-CLOSE-001.md), [PT2.4](../PT2.4-CLOSE-001.md) y [PT4.3](../PT4.3-CLOSE-001.md). Los estados pendientes de aceptación de esos WP quedan superados en el alcance de sus actas. PT2.4 se cierra sin promoción; PT4.3 mantiene A8/A9/A10/A13 como reservas. El candidato aceptado y los resultados de esta incidencia se conservan intactos.
+

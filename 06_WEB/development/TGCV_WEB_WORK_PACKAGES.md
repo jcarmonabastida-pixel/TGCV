@@ -222,3 +222,8 @@ Dirección aprueba [preparación documental PT3.5](work-packages/EXEC-002/DEC-WE
 
 ## DEC-WEB-F3-PERM-001 · 2026-12-15
 Dirección confirma facultades editoriales sobre producción propia TGCV, incluido NEXT2. Régimen común condicionado a titularidad y alcance acreditados; terceros y recursos restringidos excluidos de autorización automática. Registrar permiso nuevo por recurso y operación, sin alterar registros históricos PT3.4. Descarga y redistribución de originales específicas. Sin autorización de producción, integración ni publicación por esta decisión. TRACK-007 pendiente de regeneración canónica.
+
+## Cierre formal PT1.5, PT2.4 y PT4.3 · 2026-12-18
+
+Dirección autoriza el cierre formal de [PT1.5-CLOSE-001](work-packages/EXEC-002/PT1.5-CLOSE-001.md), [PT2.4-CLOSE-001](work-packages/EXEC-002/PT2.4-CLOSE-001.md) y [PT4.3-CLOSE-001](work-packages/EXEC-002/PT4.3-CLOSE-001.md) (2026-12-18), sobre [38d5dbdbe0b5](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5) y [run 50330858546](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50330858546). PT1.5 aceptación definitiva de Experimenta contenedora; PT2.4 aceptación y cierre de Parte I en previsualización aislada, sin promoción ni publicación, Partes II/III fuera del corte; PT4.3 aceptación y cierre con reservas A8, A9, A10 y A13 no acreditadas específicamente. Se preservan las puertas independientes de publicación y de futuros WP. No se modifica código ni se autoriza main. Los estados de aceptación pendientes en registros anteriores quedan superados únicamente en este alcance.
+

@@ -85,3 +85,8 @@ Se avanza con el contenedor bilingüe PT1.5. Quedan pendientes las pruebas de in
 ## INC-WEB-INTEGRATION-001 · Aceptación y cierre (2026-12-18)
 
 Copy v0.6 ES/EN cotejado con el [código aceptado](https://github.com/jcarmonabastida-pixel/TGCV/blob/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5/web/src/lib/experiment-content.ts), conserva los textos y arquitectura aprobados. Dirección confirma revisión integrada y equivalencia ES/EN; [acta](development/work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md). CTA de guía visible sin enlace simulado hasta PT4.11. Sin nuevos cambios de contenido ni cierre formal PT1.5.
+
+## Aceptación formal PT1.5 · 2026-12-18
+
+Por autorización expresa de Dirección, [PT1.5-CLOSE-001](development/work-packages/EXEC-002/PT1.5-CLOSE-001.md) acepta y cierra el alcance de Experimenta ES/EN, incluyendo arquitectura, copy y Hero custodiado v0.6. Supera los estados históricos pendientes de validación/aceptación dentro de este alcance. PT4.10 y PT4.11 conservan su alcance independiente; no activa publicación ni enlace simulado.
+
