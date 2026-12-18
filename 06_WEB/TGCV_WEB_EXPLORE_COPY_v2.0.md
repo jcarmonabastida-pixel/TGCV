@@ -1,8 +1,8 @@
 # TGCV — Explore Copy
 
-## DEC-WEB-CTA-EXPERIMENTA-001 · Enmienda aprobada (2026-12-18)
+## DEC-WEB-CTA-EXPERIMENTA-001 · Enmienda definitiva aprobada (2026-12-18)
 
-Dirección: «Conforme con una puntualización, cambiaría el nombre de los CTA "Ver experiencias" de Investiga y Aprende». Se aplica el correctivo de continuidad aprobado, con etiqueta unificada «Conoce el demostrador» / «Get to know the demonstrator» (flecha según el diseño). Candidato [c0b181a2ff35ce1d785309dfb0c4b03153a8c52e](https://github.com/jcarmonabastida-pixel/TGCV/commit/c0b181a2ff35ce1d785309dfb0c4b03153a8c52e) en rama `web/cta-experimenta-cor-001`; revisión estática favorable, QA integral y aceptación técnica/humana pendientes. Prevalece sobre las referencias históricas que indiquen CTA deshabilitado, destino provisional o texto anterior. No acredita ejecución del Demostrador, guía ni publicación.
+Dirección aprueba el texto definitivo, orientado a probar, interactuar y trabajar con el Demostrador Integrado TGCV, no a una presentación provisional. Los dos CTA de Home Hero están en imperativo (segunda persona en ES). La enmienda sustituye la propuesta previa «Conoce el demostrador» / «Get to know the demonstrator»; la revisión previa se conserva en Git. Candidato vigente [83e44905f52563cae8ac7c6f92c8417a3479df55](https://github.com/jcarmonabastida-pixel/TGCV/commit/83e44905f52563cae8ac7c6f92c8417a3479df55) en rama `web/cta-experimenta-cor-001`; revisión estática favorable, QA integral y aceptación técnica/humana pendientes. Prevalece sobre las referencias históricas que indiquen CTA deshabilitado, destino provisional o texto anterior. No acredita ejecución del Demostrador antes de PT4.10, guía ni publicación.
 
 Explora: la invitación final «Experimenta →» / «Experiment →» enlaza a `/experimenta/` o `/en/experiment/`. La llamada bajo el diagrama A/B «Experimenta cómo cambian las posibilidades de transformación →» / «Experiment with how transformation possibilities change →» activa el Playground existente de Home, `/#playground` o `/en/#playground`; no se confunde con Experimenta ni se duplica contenido.
 

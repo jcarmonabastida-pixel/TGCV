@@ -1,10 +1,10 @@
 # TGCV Web Investigate Copy v1.0
 
-## DEC-WEB-CTA-EXPERIMENTA-001 · Enmienda aprobada (2026-12-18)
+## DEC-WEB-CTA-EXPERIMENTA-001 · Enmienda definitiva aprobada (2026-12-18)
 
-Dirección: «Conforme con una puntualización, cambiaría el nombre de los CTA "Ver experiencias" de Investiga y Aprende». Se aplica el correctivo de continuidad aprobado, con etiqueta unificada «Conoce el demostrador» / «Get to know the demonstrator» (flecha según el diseño). Candidato [c0b181a2ff35ce1d785309dfb0c4b03153a8c52e](https://github.com/jcarmonabastida-pixel/TGCV/commit/c0b181a2ff35ce1d785309dfb0c4b03153a8c52e) en rama `web/cta-experimenta-cor-001`; revisión estática favorable, QA integral y aceptación técnica/humana pendientes. Prevalece sobre las referencias históricas que indiquen CTA deshabilitado, destino provisional o texto anterior. No acredita ejecución del Demostrador, guía ni publicación.
+Dirección aprueba el texto definitivo, orientado a probar, interactuar y trabajar con el Demostrador Integrado TGCV, no a una presentación provisional. Los dos CTA de Home Hero están en imperativo (segunda persona en ES). La enmienda sustituye la propuesta previa «Conoce el demostrador» / «Get to know the demonstrator»; la revisión previa se conserva en Git. Candidato vigente [83e44905f52563cae8ac7c6f92c8417a3479df55](https://github.com/jcarmonabastida-pixel/TGCV/commit/83e44905f52563cae8ac7c6f92c8417a3479df55) en rama `web/cta-experimenta-cor-001`; revisión estática favorable, QA integral y aceptación técnica/humana pendientes. Prevalece sobre las referencias históricas que indiquen CTA deshabilitado, destino provisional o texto anterior. No acredita ejecución del Demostrador antes de PT4.10, guía ni publicación.
 
-En la tarjeta final Experimenta / Experiment se sustituye «Ver experiencias →» / «View experiences →» por «Conoce el demostrador →» / «Get to know the demonstrator →» y se activa el enlace localizado a `/experimenta/` o `/en/experiment/`, conservando el texto descriptivo, composición y estilo. Conecta permanece pendiente.
+En la tarjeta final Experimenta / Experiment se sustituye la etiqueta anterior por «Experimenta con el demostrador →» / «Experiment with the demonstrator →» y se activa el enlace localizado a `/experimenta/` o `/en/experiment/`, conservando el texto descriptivo, composición y estilo. Conecta permanece pendiente.
 
 **Estado:** aprobado por Dirección (DEC-WEB-PT1.3-DESIGN-001), con enmienda DEC-WEB-DESIGN-REF-002.
 **Fuente ES:** TGCV-Investiga-boceto-v2.html, SHA-256 `3d808b5c86734941f0e53a20caa9617aefd7039474870eee4adb9e32aaa88efc`.
@@ -240,7 +240,7 @@ Experimenta
 
 Explora los modelos y las posibilidades mediante la experiencia.
 
-Conoce el demostrador →
+Experimenta con el demostrador →
 
 Conecta
 
@@ -262,7 +262,7 @@ Experiment
 
 Explore models and possibilities through experience.
 
-Get to know the demonstrator →
+Experiment with the demonstrator →
 
 Connect
 

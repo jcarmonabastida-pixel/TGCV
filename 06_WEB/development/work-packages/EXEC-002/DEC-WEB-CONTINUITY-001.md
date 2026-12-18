@@ -28,3 +28,7 @@ Destino ES `/experimenta/`; EN `/en/experiment/`. Conservar etiqueta, color, fle
 ## Conformidad y enmienda de etiquetas
 
 Dirección acepta la propuesta con puntualización de las llamadas de Investiga y Aprende. [DEC-WEB-CTA-EXPERIMENTA-001](DEC-WEB-CTA-EXPERIMENTA-001.md) registra el ajuste y el candidato, pendiente QA. Sustituye la referencia anterior a conservar literalmente «Ver experiencias →» / «View experiences →» en dichas tarjetas.
+
+## Ajuste definitivo de CTA · Dirección conforme
+
+Se sustituye la redacción provisional por imperativos «Explora el programa» y «Prueba el demostrador» en el Hero de Home, y «Experimenta con el demostrador →» en las tarjetas de Descubre TGCV, Investiga y Aprende, con equivalencia EN. El copy Home invita a trabajar con modelos y casos de uso. Explora conserva sus dos destinos. [Acta vigente](DEC-WEB-CTA-EXPERIMENTA-001.md). Este ajuste prevalece sobre la propuesta de etiquetas anterior; candidato 83e44905f52563cae8ac7c6f92c8417a3479df55, pendiente QA.

@@ -1,10 +1,10 @@
 # TGCV — Home Experience Specification
 
-## DEC-WEB-CTA-EXPERIMENTA-001 · Enmienda aprobada (2026-12-18)
+## DEC-WEB-CTA-EXPERIMENTA-001 · Enmienda definitiva aprobada (2026-12-18)
 
-Dirección: «Conforme con una puntualización, cambiaría el nombre de los CTA "Ver experiencias" de Investiga y Aprende». Se aplica el correctivo de continuidad aprobado, con etiqueta unificada «Conoce el demostrador» / «Get to know the demonstrator» (flecha según el diseño). Candidato [c0b181a2ff35ce1d785309dfb0c4b03153a8c52e](https://github.com/jcarmonabastida-pixel/TGCV/commit/c0b181a2ff35ce1d785309dfb0c4b03153a8c52e) en rama `web/cta-experimenta-cor-001`; revisión estática favorable, QA integral y aceptación técnica/humana pendientes. Prevalece sobre las referencias históricas que indiquen CTA deshabilitado, destino provisional o texto anterior. No acredita ejecución del Demostrador, guía ni publicación.
+Dirección aprueba el texto definitivo, orientado a probar, interactuar y trabajar con el Demostrador Integrado TGCV, no a una presentación provisional. Los dos CTA de Home Hero están en imperativo (segunda persona en ES). La enmienda sustituye la propuesta previa «Conoce el demostrador» / «Get to know the demonstrator»; la revisión previa se conserva en Git. Candidato vigente [83e44905f52563cae8ac7c6f92c8417a3479df55](https://github.com/jcarmonabastida-pixel/TGCV/commit/83e44905f52563cae8ac7c6f92c8417a3479df55) en rama `web/cta-experimenta-cor-001`; revisión estática favorable, QA integral y aceptación técnica/humana pendientes. Prevalece sobre las referencias históricas que indiquen CTA deshabilitado, destino provisional o texto anterior. No acredita ejecución del Demostrador antes de PT4.10, guía ni publicación.
 
-Home conserva el CTA secundario del Hero y la tarjeta Experimenta dentro de Descubre TGCV, ambos con enlace localizado a `/experimenta/` o `/en/experiment/`. Etiqueta de ambos: «Conoce el demostrador» / «Get to know the demonstrator». Copy de tarjeta ES: «Descubre cómo explorar transformaciones y evaluar alternativas con el Demostrador Integrado TGCV.» EN: «Discover how to explore transformations and assess alternatives with the TGCV Integrated Demonstrator.» Se elimina la alusión a laboratorios y aplicaciones (estas últimas se ordenan a través del MOI). No se altera el Playground de Home.
+Home Hero: CTA principal «Explora el programa» / «Explore the programme» enlaza a Explora; CTA secundario «Prueba el demostrador» / «Try the demonstrator» enlaza a Experimenta. La tarjeta Experimenta dentro de Descubre TGCV utiliza «Experimenta con el demostrador» / «Experiment with the demonstrator» con flecha editorial. Ambos enlaces al Demostrador apuntan a `/experimenta/` o `/en/experiment/`. Copy de tarjeta ES: «Trabaja con modelos de sistemas, explora casos de uso y experimenta con nuevas posibilidades de transformación y construcción de valor.» EN: «Work with system models, explore use cases and experiment with new possibilities for transformation and value construction.». No se duplica ni altera el Playground o MOI de Home; no se promete una implementación ya disponible en esta fase.
 
 ## Lectura normativa consolidada · DEC-WEB-QA-RECON-001 · 2026-12-15
 
@@ -226,7 +226,7 @@ Present five concise visual destination blocks, using the approved menu names an
 | **Explora** | **Explore** | Comprende la propuesta de TGCV y las ideas que la sustentan. | Understand TGCV's proposition and the ideas behind it. | Descubrir la propuesta | Discover the proposition |
 | **Investiga** | **Investigate** | Consulta las preguntas abiertas, los métodos y la evidencia disponible. | Examine open questions, methods and available evidence. | Conocer la investigación | Explore the research |
 | **Aprende** | **Learn** | Profundiza en los fundamentos y accede a cursos, guías y lecturas. | Build on the foundations and access courses, guides and readings. | Explorar los contenidos | Explore the content |
-| **Experimenta** | **Experiment** | Explora demostradores, laboratorios y posibles aplicaciones. | Explore demonstrators, labs and potential applications. | Ver experiencias | View experiences |
+| **Experimenta** | **Experiment** | Trabaja con modelos de sistemas, explora casos de uso y experimenta con nuevas posibilidades de transformación y construcción de valor. | Work with system models, explore use cases and experiment with new possibilities for transformation and value construction. | Experimenta con el demostrador | Experiment with the demonstrator |
 | **Conecta** | **Connect** | Descubre cómo participar y contribuir al programa. | Find out how to take part in and contribute to the programme. | Conocer cómo participar | Find out how to participate |
 
 **Composición vigente.** 5×1 desde 66,625rem útiles, 3+2 en el resto del escritorio, 2+2+1 en tablet y una columna hasta 40rem según DEC-WEB-RESPONSIVE-001. Mantener el mismo peso visual para todos los elementos.
@@ -617,8 +617,8 @@ El boceto no sustituye Home Experience ni Home Copy y no autoriza a inventar sec
 
 El Hero incluye dos acciones complementarias, presentadas como botones y no como enlaces de texto:
 
-1. **Explorar el programa** / **Explore the programme** — CTA principal, dirige a Explora / Explore.
-2. **Ver el demostrador** / **View the demo** — CTA secundario, dirige al demostrador sintético de TGCV.
+1. **Explora el programa** / **Explore the programme** — CTA principal, dirige a Explora / Explore.
+2. **Prueba el demostrador** / **Try the demonstrator** — CTA secundario, dirige a la página Experimenta / Experiment del Demostrador Integrado TGCV.
 
 La pareja de botones debe mantener una jerarquía clara: el CTA principal recibe el énfasis visual; el secundario conserva suficiente contraste y reconocimiento sin competir con él. Se aplicarán la paleta y tipografía aprobadas, con estados hover/focus/active, foco visible, contraste suficiente y áreas de interacción cómodas. En móvil los botones se apilan o adaptan al espacio sin perder orden ni legibilidad.
 
@@ -627,7 +627,7 @@ La pareja de botones debe mantener una jerarquía clara: el CTA principal recibe
 Los destinos se conectarán a las páginas/secciones correspondientes cuando se implementen; no se fijan rutas no verificadas en esta especificación. La pareja de CTA se incorporará también a la composición inglesa con etiquetas equivalentes.
 
 ### v3.34 — 2026-12-03
-- Añade dos botones al Hero: «Explorar el programa» (principal) y «Ver el demostrador» (secundario), con equivalentes ingleses.
+- Añade dos botones al Hero: «Explora el programa» (principal) y «Prueba el demostrador» (secundario), con equivalentes ingleses.
 - Precisa jerarquía, accesibilidad y adaptación móvil.
 - Mantiene como enlaces de texto todos los demás CTA de Home y no modifica el copy restante.
 - Sincroniza Information Architecture v8.0, Content Blueprint v9.1 y Web Master Brief v5.0. No implica implementación.
