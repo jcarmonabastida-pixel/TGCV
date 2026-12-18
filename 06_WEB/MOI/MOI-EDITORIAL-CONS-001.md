@@ -2,7 +2,7 @@
 
 18 de diciembre de 2026 · [Revisión de origen](https://github.com/jcarmonabastida-pixel/TGCV/commit/cfe0a2239ffe056c7e52cd50bd8c2da103cf939b)
 
-Dirección ha aprobado los ocho lotes de justificaciones ES/EN. Las recomendaciones sobre las 16 caracterizaciones quedan pendientes de decisión. Este documento conserva los textos aprobados y no modifica el catálogo operativo.
+Dirección ha aprobado los ocho lotes de justificaciones ES/EN. La [decisión del 18 de diciembre](MOI-EDITORIAL-REV-001.md) incorpora tres sustituciones ES/EN y ratifica tres potenciales. Los lotes originales conservan la redacción histórica. Este documento conserva los textos aprobados y no modifica el catálogo operativo.
 
 ## Control de cobertura
 
@@ -19,13 +19,13 @@ El cruce con el [catálogo documental](MOI-CATALOG-DATA-v0.2.1.json) por oportun
 | [Orientar decisiones hacia el valor](MOI-EDITORIAL-007.md) | 12 | 3 | 15 |
 | [Desarrollar la capacidad de construir valor](MOI-EDITORIAL-008.md) | 6 | 4 | 10 |
 
-## Revisión de las 16 caracterizaciones provisionales
+## Revisión de las 16 caracterizaciones
 
 Cada valoración se limita a la combinación indicada. Las otras 67 relaciones conservan potencial y madurez indeterminados. La relación directa o complementaria expresa el vínculo con la necesidad. El potencial se valora por separado.
 
 Se propone mantener 13 valoraciones de madurez conceptual y 3 de madurez metodológica parcial. En estas últimas el campo `partial` del catálogo es verdadero. El [ciclo VALUE](https://github.com/jcarmonabastida-pixel/TGCV/blob/47247a5141d35b569e6145648f4a287f8c544f3d/05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md) documenta fases aplicables. Sigue pendiente validar su aplicación específica. Los ejemplos son hipotéticos.
 
-Antes de ratificar el potencial, revisar en especial OP-11 y las condiciones de OP-05 y OP-14. Las observaciones se basan en los ejemplos aprobados, las dimensiones y las limitaciones documentadas de cada oportunidad.
+Dirección ratificó el potencial de OP-05, OP-11 y OP-14 solo en los contextos indicados. Quedan en revisión los otros 13 potenciales. La decisión no modifica las valoraciones de madurez. Las observaciones se basan en los ejemplos aprobados, las dimensiones y las limitaciones documentadas de cada oportunidad.
 
 | Contexto | Potencial | Madurez | Fundamento y reserva |
 |---|---|---|---|
@@ -33,16 +33,16 @@ Antes de ratificar el potencial, revisar en especial OP-11 y las condiciones de 
 | OP-02 / N5 / A4 | Exploratorio | Conceptual | La nueva función depende de la compatibilidad de las interfaces. Hay que comprobar que los sistemas puedan intercambiar e interpretar los resultados. |
 | OP-03 / N4 / A3 | Diferencial | Conceptual | La inspección delimita qué tareas pueden adelantarse. Conservar «diferencial» si se explicita qué alternativa queda bloqueada y por qué. |
 | OP-04 / N3 / A3 | Complementario | Conceptual | La coincidencia de personal, herramientas y equipos complementa la planificación de turnos. La relación con la necesidad es directa. |
-| OP-05 / N5 / A1 | Transformador | Conceptual | Delegar autoridad y presupuesto puede abrir iniciativas antes inviables. Reservar «transformador» para el supuesto de que esas iniciativas estuvieran efectivamente fuera del alcance local. |
+| OP-05 / N5 / A1 | Transformador | Conceptual | Potencial ratificado. El presupuesto propio y la autonomía permiten iniciar pilotos que antes requerían autorización central. |
 | OP-06 / N5 / A2 | Complementario | Conceptual | La intercambiabilidad amplía las opciones futuras de un instrumento. El análisis completa el diseño modular y carece de un método específico verificado. |
 | OP-07 / N4 / A5 | Diferencial | Conceptual | La posibilidad de cambiar de proveedor distingue ofertas hoy equivalentes. Falta comprobar las condiciones de sustitución. |
 | OP-08 / N1 / A5 | Diferencial | Conceptual | Alquilar o construir modifica la secuencia de decisiones disponibles si cambia la demanda. Falta evaluar una trayectoria concreta. |
 | OP-09 / N2 / A3 | Diferencial | Conceptual | El traslado de pedidos depende de cambios coordinados en tres áreas. Identificar qué dependencia impediría la continuidad. |
 | OP-10 / N5 / A1 | Exploratorio | Conceptual | El servicio conjunto es una hipótesis. Queda por comprobar qué capacidad aporta cada socio y si basta la combinación. |
-| OP-11 / N1 / A3 | Diferencial | Conceptual | Revisar el potencial diferencial. Priorizar pedidos también es planificación ordinaria. Para mantenerlo, precisar qué pedidos dejan de poder salir hoy y qué cambio recuperaría esa opción. |
+| OP-11 / N1 / A3 | Diferencial | Conceptual | Potencial ratificado. Cambiar el punto de recogida puede recuperar envíos que ya no salen a tiempo aunque se preparen primero. |
 | OP-12 / N2 / A3 | Diferencial | Conceptual | El caso distingue los formatos que siguen siendo viables de los que podrían recuperarse. Falta demostrar la viabilidad del ajuste. |
 | OP-13 / N6 / A5 | Diferencial | Metodológica parcial | DESIGN y DECIDE permiten comparar propuestas y criterios por grupo. Queda pendiente validar la integración específica y las estimaciones de tiempo. |
-| OP-14 / N3 / A5 | Diferencial | Conceptual | La comparación distingue qué paradas podría evitar cada inversión. Para sostener el potencial diferencial, precisar qué operaciones nuevas permite cada alternativa. |
+| OP-14 / N3 / A5 | Diferencial | Conceptual | Potencial ratificado. La formación puede habilitar ajustes autónomos y la segunda máquina puede permitir trabajo en paralelo si hay personal disponible. |
 | OP-15 / N4 / A1 | Complementario | Metodológica parcial | ALIGN, SENSE y CONNECT ayudan a contrastar los compromisos de ventas con las restricciones del taller. El acuerdo efectivo entre equipos sigue por comprobar. |
 | OP-16 / N6 / A1 | Complementario | Metodológica parcial | LEARN vincula los reembolsos pendientes con la revisión de la siguiente decisión. Falta medir si el cambio mejora la capacidad del equipo. |
 
@@ -156,9 +156,9 @@ Antes de ratificar el potencial, revisar en especial OP-11 y las condiciones de 
 
 #### N5 · Innovar y transformar / A1 · Transformación organizativa · Directa
 
-**ES** ¿Qué iniciativas podrían probar los equipos locales si tuvieran autoridad para aprobar pequeños proyectos piloto con un presupuesto propio?
+**ES** Hoy solo la dirección central puede aprobar proyectos piloto. Si cada equipo local pudiera decidir cómo usar un presupuesto propio, ¿qué iniciativas podría poner en marcha por primera vez sin pedir autorización a la central?
 
-**EN** What initiatives could local teams test if they had the authority and their own budget to approve small pilot projects?
+**EN** Today, only head office can approve pilot projects. If local teams could decide how to spend their own budgets, which initiatives could they launch for the first time without seeking approval from head office?
 
 #### N5 · Innovar y transformar / A3 · Operaciones y procesos · Directa
 
@@ -372,9 +372,9 @@ Antes de ratificar el potencial, revisar en especial OP-11 y las condiciones de 
 
 #### N1 · Adaptarse a condiciones cambiantes / A3 · Operaciones y procesos · Directa
 
-**ES** Si se adelanta la última recogida del transportista, ¿qué pedidos conviene preparar primero para que salgan hoy?
+**ES** Si el transportista adelanta la última recogida, ¿qué pedidos ya no podrían salir hoy aunque se preparasen primero? ¿Cuáles aún podrían enviarse si se trasladaran a otro punto de recogida?
 
-**EN** If the carrier moves the last collection to an earlier time, which orders should the team pack first to ship them today?
+**EN** If the carrier brings the last collection forward, which orders could no longer ship today even if packed first? Which of those could still ship today from another collection point?
 
 #### N1 · Adaptarse a condiciones cambiantes / A4 · IA y sistemas tecnológicos · Directa
 
@@ -486,9 +486,9 @@ Antes de ratificar el potencial, revisar en especial OP-11 y las condiciones de 
 
 #### N3 · Aprovechar mejor los recursos / A5 · Alternativas de transformación e inversión · Directa
 
-**ES** Con el mismo presupuesto, ¿permitiría formar al personal para ajustar las máquinas aprovechar más horas de producción que comprar otra máquina? ¿Qué paradas seguirían produciéndose?
+**ES** Con el mismo presupuesto, ¿qué ajustes podría hacer el equipo sin esperar a un técnico si recibiera formación? Si se comprara otra máquina, ¿qué pedidos podrían fabricarse en paralelo con el personal disponible?
 
-**EN** For the same budget, would training staff to adjust the machines free up more production hours than buying another machine? Which stoppages would still occur?
+**EN** For the same budget, which adjustments could the team make without waiting for a technician if they received training? If the business bought a second machine instead, which orders could the available staff produce in parallel?
 
 #### N4 · Mejorar la toma de decisiones / A5 · Alternativas de transformación e inversión · Directa
 
