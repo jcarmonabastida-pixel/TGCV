@@ -10,7 +10,9 @@ La ejecución histórica de diciembre acreditó la capacidad del runner con tres
 
 El workflow de referencia es `.github/workflows/tgcv-web-browser-validation.yml`, cuyo blob auditado fue `29a1e220082fc8131916c68f241b215b72f16c30`. Es una referencia histórica, **no una afirmación de que el archivo esté actualmente habilitado en la rama de integración**.
 
-El contrato previsto utiliza Ubuntu 24.04, `workflow_dispatch` y permisos `contents: read`. Recibe la rama candidata, el SHA completo y uno de los modos `e2e`, `a11y` o `full`. Comprueba la correspondencia de rama y SHA, sin introducir entradas externas en comandos de shell.
+El contrato operativo utiliza Ubuntu 24.04, `workflow_dispatch` y permisos `contents: read`. Recibe la rama candidata, el SHA completo y una modalidad autorizada. En la [referencia vigente](https://github.com/jcarmonabastida-pixel/TGCV/blob/1b1b848eaf6f4e06351708eec7837afca5ce30df/.github/workflows/tgcv-web-browser-validation.yml) están disponibles `e2e`, `a11y`, `full`, `foundations`, `moi`, `book` y `cta`. Comprueba rama/SHA y no introduce entradas externas en comandos de shell; en `book` y `cta` exige también que el SHA del workflow coincida con el candidato.
+
+La modalidad `book` ejecuta la regresión integrada con Libro ES/EN generado de forma determinista en preview aislada. `cta` prepara esa misma web integrada, limita E2E a navegación, copy, destinos, teclado, alineación y tipografía de Home, Explora, Investiga y Aprende, y axe a esas cuatro páginas; no ejecuta la batería general ni las unitarias de `full`/`book`. La decisión [DEC-WEB-CTA-EXPERIMENTA-001](../work-packages/EXEC-002/DEC-WEB-CTA-EXPERIMENTA-001.md) acredita la modalidad focalizada, no una dispensa de regresión integral para futuros cambios de mayor alcance.
 
 La ejecución instala las dependencias con el lockfile, configura Playwright con Chromium, Firefox y WebKit, y ejecuta `npm run test:e2e` y/o `npm run test:a11y` conforme al modo y la cobertura presente. La matriz objetivo combina los tres motores con escritorio (1440×900), tableta (768×1024) y móvil (390×844) cuando sea aplicable. Las exclusiones deben documentarse.
 

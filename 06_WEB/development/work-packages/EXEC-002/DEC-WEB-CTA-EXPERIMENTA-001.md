@@ -1,8 +1,8 @@
-# DEC-WEB-CTA-EXPERIMENTA-001 · Correctivo de invitaciones a Experimenta · Revisión definitiva
+# DEC-WEB-CTA-EXPERIMENTA-001 · Correctivo de invitaciones a Experimenta · Aceptado y cerrado
 
 **Fecha:** 2026-12-18. **Mandato:** [DEC-WEB-CONTINUITY-001](DEC-WEB-CONTINUITY-001.md). Dirección rechaza una llamada provisional que solo invite a conocer la herramienta, solicita experimentar con ella y exige coherencia verbal de ambos CTA del Hero. Aprueba la propuesta en imperativo y la preparación del candidato y documentación canónica.
 
-**Candidato vigente:** [b8a49667d122b25b86dad4b24c0e1908d6173f23](https://github.com/jcarmonabastida-pixel/TGCV/commit/b8a49667d122b25b86dad4b24c0e1908d6173f23), rama `web/cta-experimenta-cor-001`. Sustituye el candidato `4e515ea85009120fad329a0f76306b7bb33058a0` mediante un ajuste de tamaño tipográfico en el cierre de Aprende. El correctivo conserva la armonización de copy y alineación previa. Base acumulativa aceptada: `38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5`, rama `web/integration-current-001`, run [50330858546](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50330858546) (1.512 PASS, 0 FAIL, 48 omisiones previstas), intacta. El run [50349209489](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50349209489) pertenece al SHA sustituido y no acredita esta revisión.
+**Candidato aceptado e integrado:** [1b1b848eaf6f4e06351708eec7837afca5ce30df](https://github.com/jcarmonabastida-pixel/TGCV/commit/1b1b848eaf6f4e06351708eec7837afca5ce30df) (`web/cta-experimenta-cor-001` y `web/integration-current-001`). El SHA `b8a49667d122b25b86dad4b24c0e1908d6173f23` corresponde a la revisión visual conforme; el commit posterior añade únicamente la modalidad `cta` del workflow y conserva idéntico el árbol `web/`. Base acumulativa precedente: `38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5`, con el run [50330858546](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50330858546) (1.512 PASS, 0 FAIL, 48 omisiones previstas). El run [50349209489](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50349209489) pertenece a una revisión anterior.
 
 ## Decisión editorial y funcional definitiva
 
@@ -27,9 +27,21 @@ La llamada responde al propósito funcional final, sin temporalidad editorial. N
 
 ## Control de alcance y validación
 
-- Dirección autoriza expresamente la persistencia del candidato y la documentación en las dos ramas indicadas, sin despacho de Actions, cierre, promoción, publicación ni modificación de main.
-- Ajuste tipográfico posterior: dos archivos respecto a `4e515ea85009120fad329a0f76306b7bb33058a0`, la página Aprende y su prueba E2E; comprobación sintáctica TypeScript PASS y renderizado pendiente. Se comprueba tamaño de fuente de 16 px en los tres CTA de cierre ES/EN, sin retirar aserciones anteriores.
-- Diferencial de la revisión de armonización precedente: 10 archivos respecto al SHA `83e44905f52563cae8ac7c6f92c8417a3479df55` (3 de contenido, 2 páginas Astro, 5 suites E2E); sin cambios en Libro, MOI, Playground, Starlight, Experimenta, Explora, dependencias o workflow. Revisión sintáctica de los 8 TypeScript modificados mediante análisis local de sintaxis: PASS. No acredita ejecución de pruebas o compilación.
-- Las pruebas de Home distinguen CTA de Hero y de tarjeta por contenedor, a pesar de compartir texto. Las suites de Investiga y Aprende comprueban alineación por fila y las etiquetas/destinos, preservando pruebas existentes. Ejecución: NOT RUN.
-- Revisión visual local pendiente sobre el candidato exacto con Libro ES/EN generado mediante `scripts/book-sync/sync.mjs --stage` y `preview.mjs`, compilando el árbol aislado. No usar el build ordinario como evidencia de la web completa. Si se autoriza regresión integrada, aplicar `mode=book` conforme a la baseline vigente; se priorizan comprobaciones focalizadas para esta corrección.
-- Ocho maestros Copy/Experience reconciliados. Sin modificación de TRACK ni de la referencia acumulativa aceptada. No se declaran aceptación técnica o humana, cierre ni publicación.
+Dirección autorizó la persistencia del correctivo, la modalidad focalizada `cta` y su ejecución; confirmó visualmente «Visto, están bien los CTA» y el resultado PASS. El 2026-12-18 autorizó expresamente el cierre, la reconciliación documental y la actualización por fast-forward de la rama de integración, sin modificar main ni publicar la web.
+
+- Diferencial de alcance frente a la base: cinco commits, 14 archivos, cero divergencia; tres módulos de copy, tres páginas Astro, siete suites E2E y un workflow. No se modifican las fuentes del Libro, MOI, Playground, Starlight, Experimenta ni dependencias/lockfile.
+- La revisión visual se efectuó sobre la web completa con el Libro ES/EN generado en preview aislada; el único cambio entre ese SHA y el aceptado es el workflow. Se preserva la corrección tipográfica de Aprende y la alineación por fila de los CTA.
+- [Run 50363986805](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50363986805), intento 1, modo `cta`, candidato y workflow en el SHA aceptado. Verificación de entradas y SHA, instalación con lockfile, staging/preview del Libro ES/EN, build, sandbox, informes y limpieza: PASS en los tres motores.
+
+| Motor | E2E | Accesibilidad | Fallos | Omisiones |
+|---|---:|---:|---:|---:|
+| Chromium | 51 | 30 | 0 | 0 |
+| Firefox | 51 | 30 | 0 | 0 |
+| WebKit | 51 | 30 | 0 | 0 |
+| Total | 153 | 90 | 0 | 0 |
+
+Alcance: 17 casos E2E y 10 de accesibilidad por resolución en los tres motores y tres tamaños canónicos (1440×900, 768×1024, 390×844): 243 ejecuciones PASS, 0 FAIL, 0 omisiones de la selección. Los nueve artefactos de generación del Libro e informes E2E/axe están referenciados en el run; su retención operativa es de siete días. El paso general de unitarias/contratos se omite deliberadamente en modo `cta`; no se repite la batería completa de 1.512 ni se certifica conformidad WCAG global por esta ejecución. Su evidencia heredada permanece asociada al SHA precedente.
+
+## Cierre y continuidad
+
+**Aceptado y cerrado.** Los ocho maestros Copy/Experience, la baseline, el contrato de navegadores y los registros de dirección/progreso quedan reconciliados. `web/integration-current-001` adopta exactamente el candidato validado por fast-forward (sin merge de contenido, sin modificar main). No se promueve el Libro fuera de su preview aislada, no se reabren WP ni cambian los estados TRACK ni las reservas anteriores. No se publica la web. El siguiente WP de la secuencia es PT1.6 Conecta ES/EN, sujeto a su propia admisión y autorización.

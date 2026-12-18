@@ -2,11 +2,11 @@
 Fecha: 2026-12-18. Dirección: «De acuerdo con el orden de ejecución que propones».
 
 ## Referencias
-- Candidato acumulativo aceptado: [38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5), rama `web/integration-current-001`.
+- Candidato acumulativo vigente: [1b1b848eaf6f4e06351708eec7837afca5ce30df](https://github.com/jcarmonabastida-pixel/TGCV/commit/1b1b848eaf6f4e06351708eec7837afca5ce30df), rama `web/integration-current-001` (correctivo CTA cerrado, run [50363986805](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50363986805)). Base histórica anterior `38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5` (regresión integral [50330858546](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50330858546)).
 - TRACK verificado: [5160da7dc830560e9cc58991aa38f4d32e2764e2](https://github.com/jcarmonabastida-pixel/TGCV/commit/5160da7dc830560e9cc58991aa38f4d32e2764e2), 46 WP, 157 registros, 30 aceptados y cerrados, 3 autorizados, 13 pendientes.
 
 ## Secuencia aprobada
-1. Completar web principal: evaluar correctivo CTA hacia Experimenta, PT1.6 Conecta ES/EN, PT2.5 guía de contribución y PT2.6 corpus legal y mapa de enlaces.
+1. Completar web principal: correctivo CTA hacia Experimenta (aceptado y cerrado), PT1.6 Conecta ES/EN, PT2.5 guía de contribución y PT2.6 corpus legal y mapa de enlaces.
 2. Reconciliar SP2-IE.1 a SP2-IE.5 con las evidencias de PT2.4 y determinar qué cierres corresponden sin repetir trabajo realizado. Parte I aceptada en previsualización aislada, no promovida; SP2-IE.5 capacidad permanente.
 3. Experiencias interactivas: especificar y autorizar exploradores de aprendizaje (F4 etapa 2, todavía sin nuevos WP aprobados); desarrollar e integrar el Demostrador TGCV mediante PT4.7, PT4.9 y PT4.10 previamente autorizados, respetando admisión y disponibilidad. Ambas líneas pueden avanzar con independencia cuando sus dependencias estén satisfechas.
 4. Guía definitiva y aceptación del Demostrador (PT4.11/PT2.7), informes PT1.7 y PT2.8, validación y aceptación final PT5.1. Los informes pueden prepararse antes cuando sus requisitos estén satisfechos. Preservar decisión independiente de promoción del Libro y publicación, y reservas PT1.1/PT4.3 y científicas vigentes.
@@ -23,7 +23,7 @@ Inspección estática de las páginas y textos ES/EN del candidato aceptado. La 
 | Investiga | Tarjeta Experimenta presenta invitación no enlazada; ya existe texto «Ver experiencias →» / «View experiences →». | Activar enlace localizado a Experimenta conservando tarjeta y texto. |
 | Aprende | Tarjeta Experimenta presenta span `t.links[1]`, no enlace. | Activar enlace localizado a Experimenta conservando tarjeta y texto. |
 
-Destino ES `/experimenta/`; EN `/en/experiment/`. Conservar etiqueta, color, flecha, comportamiento de foco y estilo canónico de las páginas. No simular demostrador funcional ni guía no disponible. Conecta y lecturas no se activarán mediante este correctivo. Validar enlaces reales, teclado, paridad ES/EN, aspecto y regresión acumulativa antes de aceptación; actualizar Experience/Copy para cambios textuales aprobados. No se han modificado las páginas: la propuesta de ajustes específicos está pendiente de conformidad de Dirección.
+Destino ES `/experimenta/`; EN `/en/experiment/`. Conservar etiqueta, color, flecha, comportamiento de foco y estilo canónico de las páginas. No simular demostrador funcional ni guía no disponible. Conecta y lecturas no se activarán mediante este correctivo. Validar enlaces reales, teclado, paridad ES/EN, aspecto y regresión acumulativa antes de aceptación; actualizar Experience/Copy para cambios textuales aprobados. Esta tabla conserva el diagnóstico y la propuesta inicial; las decisiones vigentes son las del acta de cierre posterior.
 
 ## Conformidad y enmienda de etiquetas
 
@@ -31,4 +31,4 @@ Dirección acepta la propuesta con puntualización de las llamadas de Investiga 
 
 ## Ajuste definitivo de CTA · Dirección conforme
 
-Se sustituye la redacción provisional por imperativos «Explora el programa» y «Prueba el demostrador» en el Hero de Home, y «Experimenta con el demostrador →» en las tarjetas de Descubre TGCV, Investiga y Aprende, con equivalencia EN. El copy Home invita a trabajar con modelos y casos de uso. Explora conserva sus dos destinos. [Acta vigente](DEC-WEB-CTA-EXPERIMENTA-001.md). Este ajuste prevalece sobre la propuesta de etiquetas anterior; candidato 83e44905f52563cae8ac7c6f92c8417a3479df55, pendiente QA.
+Dirección aprueba imperativos «Explora el programa» y «Prueba el demostrador» para el Hero Home, y «Prueba el demostrador →» para Descubre TGCV, Investiga y Aprende, con equivalencia EN. Los cuatro cierres emplean imperativo; el copy Experimenta de Home se abrevia y se ajustan alineación y tamaño de CTA de Aprende. Explora conserva sus dos destinos. [Acta de cierre](DEC-WEB-CTA-EXPERIMENTA-001.md): revisión humana conforme, 243 PASS en el run [50363986805](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50363986805), promoción por fast-forward a la referencia acumulativa vigente. Sustituye las etiquetas propuestas y los estados pendientes anteriores. Siguiente paso: PT1.6 Conecta ES/EN, previa admisión y autorización.
