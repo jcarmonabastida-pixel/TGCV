@@ -21,6 +21,7 @@ on:
           - full
           - foundations
           - moi
+          - book
 
 permissions:
   contents: read
@@ -28,7 +29,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: ${{ inputs.mode == 'book' && 60 || 45 }}
     strategy:
       fail-fast: false
       matrix:
@@ -48,7 +49,7 @@ jobs:
           git check-ref-format "refs/heads/$CANDIDATE_BRANCH"
           [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
           case "$MODE" in
-            e2e|a11y|full|foundations|moi) ;;
+            e2e|a11y|full|foundations|moi|book) ;;
             *) exit 1 ;;
           esac
 
@@ -67,6 +68,9 @@ jobs:
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           if [[ "$MODE" == moi ]]; then
             test "$CANDIDATE_BRANCH" = "web/moi-prototype-001"
+            test "$GITHUB_WORKFLOW_SHA" = "$CANDIDATE_SHA"
+          fi
+          if [[ "$MODE" == book ]]; then
             test "$GITHUB_WORKFLOW_SHA" = "$CANDIDATE_SHA"
           fi
           {
@@ -92,27 +96,79 @@ jobs:
           npm ci --engine-strict --strict-peer-deps --include=optional
 
       - name: Ejecutar pruebas unitarias y de contratos (una vez)
-        if: inputs.mode == 'full' && matrix.browser == 'chromium'
+        if: (inputs.mode == 'full' || inputs.mode == 'book') && matrix.browser == 'chromium'
         working-directory: web
         run: |
           npm run test
           npm run test:moi
           node --test scripts/book-sync/*.test.mjs
 
-      - name: Instalar navegadores y dependencias oficiales de Playwright
+      - name: Generar previsualización aislada del libro
+        if: inputs.mode == 'book'
+        id: book
         working-directory: web
+        env:
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          editorial=$(node -p "require('./scripts/book-sync/admission.json').editorial_commit")
+          [[ "$editorial" =~ ^[0-9a-f]{40}$ ]]
+          if ! git cat-file -e "$editorial^{commit}"; then
+            git fetch --no-tags --depth=1 origin "$editorial"
+          fi
+          git cat-file -e "$editorial^{commit}"
+          mkdir -p "$RUNNER_TEMP/tgcv-book-evidence"
+          evidence="$RUNNER_TEMP/tgcv-book-evidence"
+          rc=0
+          node scripts/book-sync/sync.mjs --stage > "$evidence/sync.json" || rc=$?
+          # STOP/exit 1 is deliberate: this script never promotes generated content.
+          test "$rc" = 1
+          stage=$(node --input-type=module - "$evidence/sync.json" <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const r = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+          if (r.status !== 'STOP' || r.determinism !== 'PASS' || r.validation.status !== 'PASS' || !r.staging) throw new Error('Rejected staging');
+          console.log(r.staging);
+          NODE
+          )
+          cp "$stage/manifest.json" "$evidence/manifest.json"
+          node scripts/book-sync/preview.mjs "$stage" > "$evidence/preview.json"
+          root=$(node --input-type=module - "$evidence/preview.json" "$CANDIDATE_SHA" <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const r = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+          if (r.status !== 'PREVIEW_ONLY' || r.head !== process.argv[3] || r.source !== process.argv[3] || !r.root) throw new Error('Rejected preview');
+          console.log(r.root);
+          NODE
+          )
+          test "$(git -C "$root" rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test -f "$root/web/src/content/docs/library/book/index.md"
+          test -f "$root/web/src/content/docs/en/library/book/index.md"
+          printf 'web=%s/web\n' "$root" >> "$GITHUB_OUTPUT"
+          printf 'Fuente editorial: `%s`\n\nPrevisualización aislada del candidato: `%s`\n' "$editorial" "$CANDIDATE_SHA" >> "$GITHUB_STEP_SUMMARY"
+          cd "$root/web"
+          npm ci --engine-strict --strict-peer-deps --include=optional
+
+      - name: Conservar evidencia de generación del libro
+        if: ${{ !cancelled() && inputs.mode == 'book' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: book-generation-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tgcv-book-evidence/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Instalar navegadores y dependencias oficiales de Playwright
+        working-directory: ${{ steps.book.outputs.web || 'web' }}
         run: npm exec -- playwright install --with-deps --no-shell chromium firefox webkit
 
       - name: Preparar sandbox de Chromium
         id: sandbox
-        working-directory: web
+        working-directory: ${{ steps.book.outputs.web || 'web' }}
         run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
 
       - name: Ejecutar E2E
         id: e2e
-        timeout-minutes: 25
-        if: inputs.mode == 'e2e' || inputs.mode == 'full' || inputs.mode == 'foundations' || inputs.mode == 'moi'
-        working-directory: web
+        timeout-minutes: ${{ inputs.mode == 'book' && 30 || 25 }}
+        if: inputs.mode == 'e2e' || inputs.mode == 'full' || inputs.mode == 'foundations' || inputs.mode == 'moi' || inputs.mode == 'book'
+        working-directory: ${{ steps.book.outputs.web || 'web' }}
         env:
           MODE: ${{ inputs.mode }}
           BROWSER: ${{ matrix.browser }}
@@ -121,7 +177,9 @@ jobs:
         run: |
           test -x "$TGCV_CHROMIUM_EXECUTABLE"
           projects=(--project="$BROWSER-desktop" --project="$BROWSER-tablet" --project="$BROWSER-mobile")
-          if [[ "$MODE" == foundations ]]; then
+          if [[ "$MODE" == book ]]; then
+            TGCV_BOOK_PREVIEW=1 setpriv --no-new-privs npm exec -- playwright test tests/e2e tests/book/e2e.spec.ts "${projects[@]}" --output=test-results/e2e
+          elif [[ "$MODE" == foundations ]]; then
             setpriv --no-new-privs npm exec -- playwright test tests/e2e/foundations.spec.ts "${projects[@]}" --output=test-results/e2e --timeout=15000
           elif [[ "$MODE" == moi ]]; then
             setpriv --no-new-privs npm exec -- playwright test tests/e2e/moi.spec.ts tests/e2e/moi-qa.spec.ts "${projects[@]}" --output=test-results/e2e
@@ -135,16 +193,16 @@ jobs:
         with:
           name: playwright-e2e-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            web/playwright-report/e2e/
-            web/test-results/e2e/
+            ${{ steps.book.outputs.web || 'web' }}/playwright-report/e2e/
+            ${{ steps.book.outputs.web || 'web' }}/test-results/e2e/
           retention-days: 7
           if-no-files-found: error
 
       - name: Ejecutar accesibilidad
         id: a11y
-        timeout-minutes: 6
-        if: ${{ !cancelled() && steps.sandbox.outcome == 'success' && (inputs.mode == 'a11y' || inputs.mode == 'full' || inputs.mode == 'moi') }}
-        working-directory: web
+        timeout-minutes: ${{ inputs.mode == 'book' && 15 || 6 }}
+        if: ${{ !cancelled() && steps.sandbox.outcome == 'success' && (inputs.mode == 'a11y' || inputs.mode == 'full' || inputs.mode == 'moi' || inputs.mode == 'book') }}
+        working-directory: ${{ steps.book.outputs.web || 'web' }}
         env:
           MODE: ${{ inputs.mode }}
           BROWSER: ${{ matrix.browser }}
@@ -152,7 +210,9 @@ jobs:
           TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
         run: |
           test -x "$TGCV_CHROMIUM_EXECUTABLE"
-          if [[ "$MODE" == moi ]]; then
+          if [[ "$MODE" == book ]]; then
+            TGCV_BOOK_PREVIEW=1 setpriv --no-new-privs npm exec -- playwright test tests/a11y tests/book/a11y.spec.ts --project="$BROWSER-desktop" --project="$BROWSER-tablet" --project="$BROWSER-mobile" --output=test-results/a11y
+          elif [[ "$MODE" == moi ]]; then
             setpriv --no-new-privs npm exec -- playwright test tests/a11y/moi.spec.ts --project="$BROWSER-desktop" --project="$BROWSER-tablet" --project="$BROWSER-mobile" --output=test-results/a11y
           else
             setpriv --no-new-privs npm run test:a11y -- --project="$BROWSER-desktop" --project="$BROWSER-tablet" --project="$BROWSER-mobile" --output=test-results/a11y
@@ -171,7 +231,7 @@ jobs:
         with:
           name: playwright-a11y-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            web/playwright-report/a11y/
-            web/test-results/a11y/
+            ${{ steps.book.outputs.web || 'web' }}/playwright-report/a11y/
+            ${{ steps.book.outputs.web || 'web' }}/test-results/a11y/
           retention-days: 7
           if-no-files-found: error

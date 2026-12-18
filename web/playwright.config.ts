@@ -11,7 +11,7 @@ const viewports = [
 
 export default defineConfig({
   testDir: './tests',
-  testMatch: ['e2e/**/*.spec.ts', 'a11y/**/*.spec.ts'],
+  testMatch: ['e2e/**/*.spec.ts', 'a11y/**/*.spec.ts', ...(env.TGCV_BOOK_PREVIEW === '1' ? ['book/**/*.spec.ts'] : [])],
   fullyParallel: false,
   workers: 1,
   retries: 0,
