@@ -73,7 +73,9 @@ test.describe('Home — interacción mediante teclado', () => {
 
     await expect(keyboardControls(page).discover).toHaveCount(5);
 
-    expect(order).toHaveLength((await keyboardControls(page).toggle.isVisible()) ? 21 : 23);
+    // 24 controles comunes y, según la vista, el botón de menú o cuatro enlaces.
+    const navigationStops = (await keyboardControls(page).toggle.isVisible()) ? 1 : 4;
+    expect(order).toHaveLength(24 + navigationStops);
 
     for (const target of order) {
       await page.keyboard.press('Tab');
