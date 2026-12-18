@@ -1,6 +1,6 @@
 # Adaptar la actuación · Revisión editorial ES/EN
 
-18 de diciembre de 2026 · Sexto lote propuesto a Dirección. Aplica el [criterio aprobado](MOI-EDITORIAL-001.md) al [catálogo v0.2.1](MOI-CATALOG-DATA-v0.2.1.json).
+18 de diciembre de 2026 · Sexto lote aprobado por Dirección. Aplica el [criterio aprobado](MOI-EDITORIAL-001.md) al [catálogo v0.2.1](MOI-CATALOG-DATA-v0.2.1.json).
 
 Ante una avería, una pregunta es cómo reorganizar el trabajo con los medios disponibles. Otra es qué se ha dejado de poder hacer y cómo recuperar esa capacidad. Los ejemplos son hipotéticos.
 
@@ -72,6 +72,6 @@ OP-12 / N1 / A1 · Complementaria · Potencial y madurez indeterminados
 
 **EN** If teams are reorganised, first identify which decisions would have no owner. Who could take responsibility for those decisions so work can continue?
 
-## Decisión pendiente
+## Decisión de Dirección · 18 de diciembre de 2026
 
-Se proponen ocho justificaciones bilingües, seis directas y dos complementarias. Las dos caracterizaciones provisionales siguen sujetas a revisión independiente. El catálogo operativo permanece sin cambios.
+Se aprueban ocho justificaciones bilingües, seis directas y dos complementarias. Las dos caracterizaciones provisionales siguen sujetas a revisión independiente. El catálogo operativo permanece sin cambios.
