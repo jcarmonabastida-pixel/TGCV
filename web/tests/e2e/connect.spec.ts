@@ -38,7 +38,7 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('.contribute a')).toHaveCount(0);
     await expect(page.locator('main form, .contact [action], .contact [name]')).toHaveCount(0);
     await expect(page.locator('#contact-status')).toHaveText(t.pending);
-    await expect(page.locator('.contact fieldset')).toBeDisabled();
+    await expect(page.locator('.contact fieldset')).toHaveJSProperty('disabled', true);
     const controls = page.locator('.contact :is(input,textarea,select,button)');
     await expect(controls).toHaveCount(6);
     for (const control of await controls.all()) await expect(control).toBeDisabled();

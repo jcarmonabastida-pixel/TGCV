@@ -24,6 +24,7 @@ on:
           - book
           - cta
           - conecta
+          - conecta-limites
 
 permissions:
   contents: read
@@ -31,7 +32,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta') && 60 || 45 }}
+    timeout-minutes: ${{ (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites') && 60 || 45 }}
     strategy:
       fail-fast: false
       matrix:
@@ -51,7 +52,7 @@ jobs:
           git check-ref-format "refs/heads/$CANDIDATE_BRANCH"
           [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
           case "$MODE" in
-            e2e|a11y|full|foundations|moi|book|cta|conecta) ;;
+            e2e|a11y|full|foundations|moi|book|cta|conecta|conecta-limites) ;;
             *) exit 1 ;;
           esac
 
@@ -72,7 +73,7 @@ jobs:
             test "$CANDIDATE_BRANCH" = "web/moi-prototype-001"
             test "$GITHUB_WORKFLOW_SHA" = "$CANDIDATE_SHA"
           fi
-          if [[ "$MODE" == book || "$MODE" == cta || "$MODE" == conecta ]]; then
+          if [[ "$MODE" == book || "$MODE" == cta || "$MODE" == conecta || "$MODE" == conecta-limites ]]; then
             test "$GITHUB_WORKFLOW_SHA" = "$CANDIDATE_SHA"
           fi
           {
@@ -111,7 +112,7 @@ jobs:
         run: npm run test -- src/lib/explore.test.ts
 
       - name: Generar previsualización aislada del libro
-        if: inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta'
+        if: inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites'
         id: book
         working-directory: web
         env:
@@ -154,7 +155,7 @@ jobs:
           npm ci --engine-strict --strict-peer-deps --include=optional
 
       - name: Conservar evidencia de generación del libro
-        if: ${{ !cancelled() && (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta') }}
+        if: ${{ !cancelled() && (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites') }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: book-generation-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -173,8 +174,8 @@ jobs:
 
       - name: Ejecutar E2E
         id: e2e
-        timeout-minutes: ${{ (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta') && 30 || 25 }}
-        if: inputs.mode == 'e2e' || inputs.mode == 'full' || inputs.mode == 'foundations' || inputs.mode == 'moi' || inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta'
+        timeout-minutes: ${{ (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites') && 30 || 25 }}
+        if: inputs.mode == 'e2e' || inputs.mode == 'full' || inputs.mode == 'foundations' || inputs.mode == 'moi' || inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites'
         working-directory: ${{ steps.book.outputs.web || 'web' }}
         env:
           MODE: ${{ inputs.mode }}
@@ -199,6 +200,11 @@ jobs:
               tests/e2e/investigate-copy.spec.ts tests/e2e/investigate.spec.ts \
               tests/e2e/learn.spec.ts tests/e2e/navigation.spec.ts \
               tests/e2e/keyboard.spec.ts tests/e2e/footer.spec.ts \
+              "${projects[@]}" --output=test-results/e2e
+          elif [[ "$MODE" == conecta-limites ]]; then
+            TGCV_BOOK_PREVIEW=1 setpriv --no-new-privs npm exec -- playwright test \
+              tests/e2e/connect.spec.ts \
+              --grep 'PT1\.6 Conecta · copy, Hero, iconografía y límites (es|en)$' \
               "${projects[@]}" --output=test-results/e2e
           elif [[ "$MODE" == foundations ]]; then
             setpriv --no-new-privs npm exec -- playwright test tests/e2e/foundations.spec.ts "${projects[@]}" --output=test-results/e2e --timeout=15000
