@@ -503,3 +503,8 @@ Dirección autoriza campaña completa hospedada, preparación, custodia, correcc
 Dirección confirma 7/7 comprobaciones humanas de MOI-INT-008 y acepta el catálogo contextual: 83 correspondencias, 16 caracterizadas y 67 sin caracterizar con justificación contextual aprobada. Potencial y madurez corresponden al contexto exacto, sin herencia automática. «Sin caracterizar» es un estado válido, no un defecto. Esta decisión sustituye los estados anteriores de aceptación editorial pendiente, sin alterar los resultados históricos ni dar por resueltas reservas técnicas sin evidencia. Se conserva la experiencia bilingüe Home–Starlight y el copy aprobado. [Acta de Dirección](../MOI/MOI-INT-009.md). SHA técnico exacto de INT-008 pendiente de vinculación; no implica publicación ni modificación de main.
 
 Hito transversal sin WP independiente: no crear un paquete ni modificar estados de los 46 WP sin efecto acreditado, conforme a DEC-WEB-TRACK-007. Verificación de TRACK pendiente.
+
+
+## MOI-INT-009 · Aceptación integrada (2026-12-18)
+
+Dirección confirma 7/7 comprobaciones humanas. Catálogo editorial verificado: 83 correspondencias únicas, 16 caracterizaciones exactas y 67 sin caracterizar; justificaciones ES/EN y ausencia de herencia. [Acta](../MOI/MOI-INT-009.md). Maestros Home, Starlight y Blueprint reconciliados. Hito transversal sin WP independiente ni transición acreditada de los 46 WP, conforme a DEC-WEB-TRACK-007. Se preservan reservas técnicas y queda pendiente vincular el SHA de INT-008 y verificar TRACK. No publicación ni main.
