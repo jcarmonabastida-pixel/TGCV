@@ -1,6 +1,6 @@
 # Anticipar trayectorias de transformación · Revisión editorial ES/EN
 
-18 de diciembre de 2026 · Cuarto lote propuesto a Dirección. Aplica el [criterio aprobado](MOI-EDITORIAL-001.md) al [catálogo v0.2.1](MOI-CATALOG-DATA-v0.2.1.json).
+18 de diciembre de 2026 · Cuarto lote aprobado por Dirección. Aplica el [criterio aprobado](MOI-EDITORIAL-001.md) al [catálogo v0.2.1](MOI-CATALOG-DATA-v0.2.1.json).
 
 Cuando dos oportunidades responden a la misma necesidad, la primera pregunta qué opciones permanecerían abiertas tras una decisión. La segunda compara cómo el orden de las actuaciones condiciona los pasos siguientes. Los ejemplos son hipotéticos.
 
@@ -120,6 +120,6 @@ OP-08 / N5 / A4 · Complementaria · Potencial y madurez indeterminados
 
 **EN** To explore new AI features, compare two approaches. What could we test sooner if we integrated the data first? What if we started with a prototype using a sample?
 
-## Decisión pendiente
+## Decisión de Dirección · 18 de diciembre de 2026
 
-Se proponen catorce justificaciones bilingües, ocho directas y seis complementarias. Las dos caracterizaciones provisionales siguen sujetas a revisión independiente. El catálogo operativo permanece sin cambios.
+Dirección aprueba las catorce justificaciones bilingües, ocho directas y seis complementarias. Las dos caracterizaciones provisionales siguen sujetas a revisión independiente. El catálogo operativo permanece sin cambios.
