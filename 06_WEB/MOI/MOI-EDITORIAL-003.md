@@ -1,6 +1,6 @@
 # Ampliar el espacio de posibilidades · Revisión editorial ES/EN
 
-18 de diciembre de 2026 · Tercer lote propuesto a Dirección. Se aplica el [criterio editorial aprobado](MOI-EDITORIAL-001.md) a las ocho relaciones de esta familia en el [catálogo v0.2.1](MOI-CATALOG-DATA-v0.2.1.json).
+18 de diciembre de 2026 · Tercer lote aprobado por Dirección. Se aplica el [criterio editorial aprobado](MOI-EDITORIAL-001.md) a las ocho relaciones de esta familia en el [catálogo v0.2.1](MOI-CATALOG-DATA-v0.2.1.json).
 
 La primera oportunidad invita a elegir un cambio por las actuaciones que haría posibles. La segunda plantea cómo diseñar hoy un producto o servicio para que pueda evolucionar mañana. Los ejemplos son hipotéticos.
 
@@ -72,6 +72,6 @@ OP-06 / N2 / A2 · Complementaria · Potencial y madurez indeterminados
 
 **EN** If the main support channel fails, an alternative channel that lets users resume an application where they left off could spare them from starting over.
 
-## Decisión pendiente
+## Decisión de Dirección · 18 de diciembre de 2026
 
-Se propone aprobar las ocho justificaciones bilingües, cinco directas y tres complementarias. En productos y servicios se distinguen tres objetivos según la necesidad elegida: incorporar funciones nuevas, adaptarse a cambios de requisitos y mantener la continuidad ante una interrupción. Las dos caracterizaciones provisionales siguen sujetas a revisión independiente. El catálogo operativo permanece sin cambios.
+Dirección aprueba las ocho justificaciones bilingües, cinco directas y tres complementarias. En productos y servicios se distinguen tres objetivos según la necesidad elegida: incorporar funciones nuevas, adaptarse a cambios de requisitos y mantener la continuidad ante una interrupción. Las dos caracterizaciones provisionales siguen sujetas a revisión independiente. El catálogo operativo permanece sin cambios.
