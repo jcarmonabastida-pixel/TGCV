@@ -41,7 +41,7 @@ export const learn = {
       [
         "Experimenta",
         "Lleva los conceptos a la experiencia.",
-        "Ver experiencias →"
+        "Conoce el demostrador →"
       ],
       [
         "Conecta",
@@ -92,7 +92,7 @@ export const learn = {
       [
         "Experiment",
         "Bring concepts into experience.",
-        "View experiences →"
+        "Get to know the demonstrator →"
       ],
       [
         "Connect",

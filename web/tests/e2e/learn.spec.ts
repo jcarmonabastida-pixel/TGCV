@@ -28,6 +28,13 @@ for (const lang of ['es', 'en'] as const) {
     // operational availability is a separate open integration check (AUDIT-001).
     await expect(page.locator('main a[href="' + prefix + '/library/book/"]')).toHaveCount(1);
     await expect(page.locator('main a[href="' + prefix + '/library/research/"]')).toHaveCount(1);
+    const experiment = page.getByRole('link', { name: lang === 'es' ? 'Conoce el demostrador →' : 'Get to know the demonstrator →', exact: true });
+    const experimentRoute = lang === 'es' ? '/experimenta/' : '/en/experiment/';
+    await expect(experiment).toHaveAttribute('href', experimentRoute);
+    await experiment.press('Enter');
+    await expect(page).toHaveURL(experimentRoute);
+    await expect(page.locator('#demonstrator')).toBeVisible();
+    await page.goto(route);
     await page.locator('header a[hreflang]').click();
     await expect(page).toHaveURL(other);
     await page.goto(route);

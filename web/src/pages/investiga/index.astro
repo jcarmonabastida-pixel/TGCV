@@ -2,7 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/explore/Icon.astro';
 import ResearchDiagram from '../../components/ResearchDiagram.astro';
-import { investigateRoutes, learnRoutes, site, type Locale } from '../../lib/site-navigation';
+import { investigateRoutes, learnRoutes, experimentRoutes, site, type Locale } from '../../lib/site-navigation';
 import { research } from '../../lib/investigate-content';
 interface Props {
   lang?: Locale;
@@ -120,7 +120,7 @@ const paths = {
             <article>
               <h3>{title}</h3>
               <p>{body}</p>
-              {title === site[lang].navigation.learn ? <p><a class="invitation" href={learnRoutes[lang]}>{invitation}</a></p> : <p class="invitation">{invitation}</p>}
+              {title === site[lang].navigation.learn ? <p><a class="invitation" href={learnRoutes[lang]}>{invitation}</a></p> : title === site[lang].navigation.experiment ? <p><a class="invitation" href={experimentRoutes[lang]}>{invitation}</a></p> : <p class="invitation">{invitation}</p>}
             </article>
           ))}
         </div>

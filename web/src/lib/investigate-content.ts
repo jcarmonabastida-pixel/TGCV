@@ -106,7 +106,7 @@ export const research = {
         [
           'Experimenta',
           'Explora los modelos y las posibilidades mediante la experiencia.',
-          'Ver experiencias →',
+          'Conoce el demostrador →',
         ],
         [
           'Conecta',
@@ -213,7 +213,7 @@ export const research = {
         [
           'Experiment',
           'Explore models and possibilities through experience.',
-          'View experiences →',
+          'Get to know the demonstrator →',
         ],
         ['Connect', 'Share questions, perspectives and research opportunities.', 'Take part →'],
       ],

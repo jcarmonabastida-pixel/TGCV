@@ -3,7 +3,7 @@ import '@fontsource/ibm-plex-sans/700.css';
 
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
-import { exploreRoutes, investigateRoutes, learnRoutes, type Locale } from '../../lib/site-navigation';
+import { exploreRoutes, investigateRoutes, learnRoutes, experimentRoutes, homeRoutes, type Locale } from '../../lib/site-navigation';
 import { exploreContent } from '../../lib/explore-content';
 interface Props {
   lang?: Locale;
@@ -196,9 +196,9 @@ const anchor = es ? 'perspectiva' : 'perspective';
               </div>
             </div>
             <figcaption>{t.change}</figcaption>
-            <span aria-disabled="true" class="pending" role="link" title={t.pending}>
+            <a class="playground-link" href={homeRoutes[lang] + '#playground'}>
               {t.demo}
-            </span>
+            </a>
           </figure>
         </div>
       </div>
@@ -498,9 +498,7 @@ const anchor = es ? 'perspectiva' : 'perspective';
         <div class="next">
           <a href={investigateRoutes[lang]}>{t.investigate}</a>
           <a href={learnRoutes[lang]}>{t.learn}</a>
-          <span aria-disabled="true" role="link" title={t.pending}>
-            {t.experiment}
-          </span>
+          <a href={experimentRoutes[lang]}>{t.experiment}</a>
         </div>
       </div>
     </section>
@@ -632,7 +630,7 @@ const anchor = es ? 'perspectiva' : 'perspective';
   }
   figcaption,
   .note,
-  .pending {
+  .playground-link {
     font-size: 0.92rem;
     line-height: 1.35;
     color: #46545a;
@@ -707,10 +705,13 @@ const anchor = es ? 'perspectiva' : 'perspective';
     background: #fae9d4;
     color: #8d430e;
   }
-  .pending {
+  .playground-link {
     display: block;
     font-weight: 600;
+    color: var(--color-tg);
+    text-decoration: none;
   }
+  .playground-link:is(:hover, :focus-visible) { text-decoration: underline; }
   .candidate {
     font-weight: 600;
     margin-bottom: 0.75rem;
@@ -1011,7 +1012,7 @@ const anchor = es ? 'perspectiva' : 'perspective';
   :global([data-theme='dark']) :is(.system,.closing,.panel,.levels > div) { background:var(--color-mist); }
   :global([data-theme='dark']) :is(.value,.panel.absent,.levels > div:nth-child(n + 3)) { background:var(--color-sand); }
   :global([data-theme='dark']) .value h2:before { background:var(--color-cv); }
-  :global([data-theme='dark']) :is(figcaption,.note,.pending) { color:var(--color-text-secondary); }
+  :global([data-theme='dark']) :is(figcaption,.note) { color:var(--color-text-secondary); }
   :global([data-theme='dark']) :is(.panel,.dependency) { border-color:#70878c; }
   :global([data-theme='dark']) :is(.absent .ico,.absent b,.absent strong,.levels > div:nth-child(n + 3) .ico,.concepts > div:last-child .ico,.concepts > div:last-child .concept-link) { color:var(--color-cv); }
   :global([data-theme='dark']) .dependency { background:var(--color-paper); }

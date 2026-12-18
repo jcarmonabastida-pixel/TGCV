@@ -12,8 +12,8 @@ function keyboardControls(page: Page) {
       name: 'Explorar el programa',
       exact: true,
     }),
-    heroDemo: page.getByRole('link', {
-      name: 'Ver el demostrador',
+    heroDemo: page.locator('.hero__actions').getByRole('link', {
+      name: 'Conoce el demostrador',
       exact: true,
     }),
     concepts: page.getByRole('link', {
@@ -218,7 +218,7 @@ test.describe('Home — interacción mediante teclado', () => {
       const name = (await target.innerText()).trim();
       const concept = await target.evaluate(el => Array.from(document.querySelectorAll('.concepts__title a')).indexOf(el));
       const path = await target.getAttribute('data-moi-link') !== null ? '/library/research/opportunities/' : concept >= 0 ? '/library/foundations/' + ['systems-thinking', 'systems-engineering', 'transformational-intelligence', 'value-construction'][concept] + '/'
-        : ['Experimenta', 'Ver el demostrador', 'Ver experiencias'].includes(name) ? '/experimenta/'
+        : ['Experimenta', 'Conoce el demostrador'].includes(name) ? '/experimenta/'
         : name === 'EN'
           ? '/en/'
           : ['Investiga', 'Conocer la investigación'].includes(name)

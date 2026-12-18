@@ -35,9 +35,13 @@ for (const lang of ['es', 'en']) {
       ]);
       await expect(page.locator('.hero__actions a')).toHaveText([
         'Explore the programme',
-        'View the demo',
+        'Get to know the demonstrator',
       ]);
     }
+    const demoName = en ? 'Get to know the demonstrator' : 'Conoce el demostrador';
+    const demoLinks = page.getByRole('main').getByRole('link', { name: demoName, exact: true });
+    await expect(demoLinks).toHaveCount(2);
+    await expect(page.locator('.discover__item').filter({ has: page.getByRole('heading', { name: en ? 'Experiment' : 'Experimenta', exact: true }) }).locator('.discover__description')).toHaveText(en ? 'Discover how to explore transformations and assess alternatives with the TGCV Integrated Demonstrator.' : 'Descubre cómo explorar transformaciones y evaluar alternativas con el Demostrador Integrado TGCV.');
     const actions = page.locator('main a');
     await expect(actions).toHaveCount(13);
     const concepts = page.locator('.concepts__title a');
@@ -51,7 +55,7 @@ for (const lang of ['es', 'en']) {
         await expect(link).toHaveAttribute('href', path + 'library/research/opportunities/#_top');
         continue;
       }
-      if (['Ver el demostrador', 'Ver experiencias', 'View the demo', 'View experiences'].includes((await link.innerText()).trim())) {
+      if (['Conoce el demostrador', 'Get to know the demonstrator'].includes((await link.innerText()).trim())) {
         await expect(link).toHaveAttribute('href', en ? '/en/experiment/' : '/experimenta/');
         await expect(link).not.toHaveAttribute('aria-description', /.+/);
         continue;

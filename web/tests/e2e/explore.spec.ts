@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { exploreRoutes, homeRoutes } from '../../src/lib/site-navigation';
+import { exploreRoutes, homeRoutes, experimentRoutes } from '../../src/lib/site-navigation';
 import { exploreContent } from '../../src/lib/explore-content';
 for (const lang of ['es', 'en'] as const) {
   test('PT1.2 ' + lang, async ({ page }) => {
@@ -27,7 +27,12 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('.intro img')).toHaveJSProperty('naturalWidth', 1672);
     await expect(page.locator('main svg[role=img]')).toHaveCount(2);
     await expect(page.locator('.panel strong')).toHaveText(t.environments.map((row) => row[3]));
-    await expect(page.getByRole('link', { name: t.demo })).toBeDisabled();
+    const playground = page.getByRole('link', { name: t.demo, exact: true });
+    await expect(playground).toHaveAttribute('href', homeRoutes[lang] + '#playground');
+    await expect(playground).toBeEnabled();
+    const experiment = page.locator('main .closing').getByRole('link', { name: t.experiment, exact: true });
+    await expect(experiment).toHaveAttribute('href', experimentRoutes[lang]);
+    await expect(experiment).toBeEnabled();
     await expect(page.locator('.levels h3')).toHaveText(t.assessment.map((row) => row[0]));
     await expect(page.locator('.intro a')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
@@ -41,5 +46,14 @@ for (const lang of ['es', 'en'] as const) {
     await expect(footerBrand).toHaveText(await brand.innerText(), { useInnerText: true });
     await brand.click();
     await expect(page).toHaveURL(homeRoutes[other]);
+    // Both destinations are live and localized, without conflating the Playground and the demonstrator.
+    await page.goto(exploreRoutes[lang]);
+    await playground.press('Enter');
+    await expect(page).toHaveURL(homeRoutes[lang] + '#playground');
+    await expect(page.locator('#playground .pg')).toBeVisible();
+    await page.goto(exploreRoutes[lang]);
+    await experiment.press('Enter');
+    await expect(page).toHaveURL(experimentRoutes[lang]);
+    await expect(page.locator('#demonstrator')).toBeVisible();
   });
 }

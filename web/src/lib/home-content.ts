@@ -9,7 +9,7 @@ export const homeContent = {
       second: 'Construye valor.',
       actions: 'Acciones principales',
       explore: 'Explorar el programa',
-      demo: 'Ver el demostrador',
+      demo: 'Conoce el demostrador',
     },
     why: {
       heading: 'El potencial de los sistemas',
@@ -113,8 +113,8 @@ export const homeContent = {
         {
           id: 'experiment' as const,
           title: 'Experimenta',
-          description: 'Explora demostradores, laboratorios y posibles aplicaciones.',
-          label: 'Ver experiencias',
+          description: 'Descubre cómo explorar transformaciones y evaluar alternativas con el Demostrador Integrado TGCV.',
+          label: 'Conoce el demostrador',
         },
         {
           id: 'connect' as const,
@@ -141,7 +141,7 @@ export const homeContent = {
       second: 'Build value.',
       actions: 'Main actions',
       explore: 'Explore the programme',
-      demo: 'View the demo',
+      demo: 'Get to know the demonstrator',
     },
     why: {
       heading: 'The potential of systems',
@@ -245,8 +245,8 @@ export const homeContent = {
         {
           id: 'experiment' as const,
           title: 'Experiment',
-          description: 'Explore demonstrators, labs and potential applications.',
-          label: 'View experiences',
+          description: 'Discover how to explore transformations and assess alternatives with the TGCV Integrated Demonstrator.',
+          label: 'Get to know the demonstrator',
         },
         {
           id: 'connect' as const,

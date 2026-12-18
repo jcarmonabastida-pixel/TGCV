@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { expect, test } from '@playwright/test';
-import { investigateRoutes, learnRoutes } from '../../src/lib/site-navigation';
+import { investigateRoutes, learnRoutes, experimentRoutes } from '../../src/lib/site-navigation';
 
 // SHA-256 of visible units joined with LF, no trailing LF. Source:
 // d122286f / 06_WEB / TGCV_WEB_INVESTIGATE_COPY_v1.0.md.
@@ -58,7 +58,7 @@ const approvedBody = {
     'Acceder al conocimiento →',
     'Experimenta',
     'Explora los modelos y las posibilidades mediante la experiencia.',
-    'Ver experiencias →',
+    'Conoce el demostrador →',
     'Conecta',
     'Comparte preguntas, perspectivas y oportunidades de investigación.',
     'Participar →',
@@ -114,7 +114,7 @@ const approvedBody = {
     'Access knowledge →',
     'Experiment',
     'Explore models and possibilities through experience.',
-    'View experiences →',
+    'Get to know the demonstrator →',
     'Connect',
     'Share questions, perspectives and research opportunities.',
     'Take part →',
@@ -147,12 +147,17 @@ for (const lang of ['es', 'en'] as const) {
           .digest('hex'),
       ),
     ).toEqual([approved[lang][1]]);
-    await expect(main.getByRole('link')).toHaveCount(4);
+    await expect(main.getByRole('link')).toHaveCount(5);
     const link = main.locator('a[href="' + learnRoutes[lang] + '"]');
     await expect(link).toHaveCount(1);
     await expect(link).toHaveAccessibleName(lang === 'es' ? 'Acceder al conocimiento →' : 'Access knowledge →');
     await expect(link).toHaveAttribute('href', learnRoutes[lang]);
-    await expect(main.locator('article :is(a,button,[tabindex],[role=link])')).toHaveCount(1);
+    await expect(main.locator('article :is(a,button,[tabindex],[role=link])')).toHaveCount(2);
+    const experimentLink = main.getByRole('link', { name: lang === 'es' ? 'Conoce el demostrador →' : 'Get to know the demonstrator →', exact: true });
+    await expect(experimentLink).toHaveAttribute('href', experimentRoutes[lang]);
+    await experimentLink.press('Enter');
+    await expect(page).toHaveURL(experimentRoutes[lang]);
+    await page.goto(investigateRoutes[lang]);
     await link.press('Enter');
     await expect(page).toHaveURL(learnRoutes[lang]);
   });
