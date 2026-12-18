@@ -28,7 +28,26 @@ for (const lang of ['es', 'en'] as const) {
     // operational availability is a separate open integration check (AUDIT-001).
     await expect(page.locator('main a[href="' + prefix + '/library/book/"]')).toHaveCount(1);
     await expect(page.locator('main a[href="' + prefix + '/library/research/"]')).toHaveCount(1);
-    const experiment = page.getByRole('link', { name: lang === 'es' ? 'Experimenta con el demostrador →' : 'Experiment with the demonstrator →', exact: true });
+    await expect(page.locator('.closing article > .cta')).toHaveText(lang === 'es'
+      ? ['Explora la investigación →', 'Prueba el demostrador →', 'Participa →']
+      : ['Explore the research →', 'Try the demonstrator →', 'Take part →']);
+    await page.evaluate(() => document.fonts.ready);
+    const closingCards = await page.locator('.closing article').evaluateAll((cards) =>
+      cards.map((card) => ({
+        row: card.getBoundingClientRect().top,
+        cta: card.querySelector('.cta')!.getBoundingClientRect().toJSON(),
+      })),
+    );
+    expect(closingCards).toHaveLength(3);
+    for (const card of closingCards) {
+      for (const peer of closingCards.filter((other) => Math.abs(other.row - card.row) < 1)) {
+        expect(Math.abs(card.cta.bottom - peer.cta.bottom)).toBeLessThan(1);
+        if (Math.abs(card.cta.height - peer.cta.height) < 1) {
+          expect(Math.abs(card.cta.top - peer.cta.top)).toBeLessThan(1);
+        }
+      }
+    }
+    const experiment = page.getByRole('link', { name: lang === 'es' ? 'Prueba el demostrador →' : 'Try the demonstrator →', exact: true });
     const experimentRoute = lang === 'es' ? '/experimenta/' : '/en/experiment/';
     await expect(experiment).toHaveAttribute('href', experimentRoute);
     await experiment.press('Enter');

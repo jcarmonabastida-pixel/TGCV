@@ -21,13 +21,13 @@ async function expectHomeDestination(page: Page, link: Locator) {
   await expect(link).toBeVisible();
   const label = (await link.innerText()).trim();
   const path =
-    (await link.innerText()).trim() === 'Conocer la investigación'
+    (await link.innerText()).trim() === 'Conoce la investigación'
       ? '/investiga/'
-      : ['Explora el programa', 'Descubrir la propuesta'].includes((await link.innerText()).trim())
+      : ['Explora el programa', 'Descubre la propuesta'].includes((await link.innerText()).trim())
         ? '/explora/'
-        : ['Aprende sus fundamentos', 'Explorar los contenidos'].includes((await link.innerText()).trim())
+        : ['Aprende sus fundamentos', 'Explora los contenidos'].includes((await link.innerText()).trim())
           ? '/aprende/'
-          : ['Prueba el demostrador', 'Experimenta con el demostrador'].includes((await link.innerText()).trim()) ? '/experimenta/' : label === 'Conocer cómo participar' || await link.evaluate(el => el.classList.contains('header__identity')) ? '/' : undefined;
+          : ['Prueba el demostrador'].includes((await link.innerText()).trim()) ? '/experimenta/' : label === 'Conoce cómo participar' || await link.evaluate(el => el.classList.contains('header__identity')) ? '/' : undefined;
   if (!path) throw new Error('Unrecognised Home destination: ' + label);
   await expect(link).toHaveAttribute('href', path);
 
@@ -86,11 +86,11 @@ test.describe('Home — navegación y enlaces', () => {
     const discover = page.locator('.discover');
 
     const labels = [
-      'Descubrir la propuesta',
-      'Conocer la investigación',
-      'Explorar los contenidos',
-      'Experimenta con el demostrador',
-      'Conocer cómo participar',
+      'Descubre la propuesta',
+      'Conoce la investigación',
+      'Explora los contenidos',
+      'Prueba el demostrador',
+      'Conoce cómo participar',
     ];
 
     await expect(discover.getByRole('link')).toHaveCount(5);

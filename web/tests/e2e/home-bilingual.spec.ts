@@ -37,11 +37,11 @@ for (const lang of ['es', 'en']) {
     await expect(page.locator('.hero__actions a')).toHaveText(en ? ['Explore the programme', 'Try the demonstrator'] : ['Explora el programa', 'Prueba el demostrador']);
     const destination = en ? '/en/experiment/' : '/experimenta/';
     const heroDemo = page.locator('.hero__actions').getByRole('link', { name: en ? 'Try the demonstrator' : 'Prueba el demostrador', exact: true });
-    const cardDemo = page.locator('.discover').getByRole('link', { name: en ? 'Experiment with the demonstrator' : 'Experimenta con el demostrador', exact: true });
+    const cardDemo = page.locator('.discover').getByRole('link', { name: en ? 'Try the demonstrator' : 'Prueba el demostrador', exact: true });
     await expect(heroDemo).toHaveAttribute('href', destination);
     await expect(cardDemo).toHaveAttribute('href', destination);
     await expect(page.getByRole('main').locator('a[href="' + destination + '"]')).toHaveCount(2);
-    await expect(page.locator('.discover__item').filter({ has: page.getByRole('heading', { name: en ? 'Experiment' : 'Experimenta', exact: true }) }).locator('.discover__description')).toHaveText(en ? 'Work with system models, explore use cases and experiment with new possibilities for transformation and value construction.' : 'Trabaja con modelos de sistemas, explora casos de uso y experimenta con nuevas posibilidades de transformación y construcción de valor.');
+    await expect(page.locator('.discover__item').filter({ has: page.getByRole('heading', { name: en ? 'Experiment' : 'Experimenta', exact: true }) }).locator('.discover__description')).toHaveText(en ? 'Work with system models and explore use cases.' : 'Trabaja con modelos de sistemas y explora casos de uso.');
     const actions = page.locator('main a');
     await expect(actions).toHaveCount(13);
     const concepts = page.locator('.concepts__title a');
@@ -55,20 +55,20 @@ for (const lang of ['es', 'en']) {
         await expect(link).toHaveAttribute('href', path + 'library/research/opportunities/#_top');
         continue;
       }
-      if (['Prueba el demostrador', 'Try the demonstrator', 'Experimenta con el demostrador', 'Experiment with the demonstrator'].includes((await link.innerText()).trim())) {
+      if (['Prueba el demostrador', 'Try the demonstrator'].includes((await link.innerText()).trim())) {
         await expect(link).toHaveAttribute('href', en ? '/en/experiment/' : '/experimenta/');
         await expect(link).not.toHaveAttribute('aria-description', /.+/);
         continue;
       }
       if (
-        /^(Conocer la investigación|Explore the research)$/.test((await link.innerText()).trim())
+        /^(Conoce la investigación|Explore the research)$/.test((await link.innerText()).trim())
       ) {
         await expect(link).toHaveAttribute('href', en ? '/en/investigate/' : '/investiga/');
         await expect(link).not.toHaveAttribute('aria-description', /.+/);
         continue;
       }
       if (
-        /^(Explora el programa|Explore the programme|Descubrir la propuesta|Discover the proposition)$/.test(
+        /^(Explora el programa|Explore the programme|Descubre la propuesta|Discover the proposition)$/.test(
           (await link.innerText()).trim(),
         )
       ) {
@@ -76,12 +76,12 @@ for (const lang of ['es', 'en']) {
         await expect(link).not.toHaveAttribute('aria-description', /.+/);
         continue;
       }
-      if (/^(Aprende sus fundamentos|Learn their foundations|Explorar los contenidos|Explore the content)$/.test((await link.innerText()).trim())) {
+      if (/^(Aprende sus fundamentos|Learn their foundations|Explora los contenidos|Explore the content)$/.test((await link.innerText()).trim())) {
         await expect(link).toHaveAttribute('href', en ? '/en/learn/' : '/aprende/');
         await expect(link).not.toHaveAttribute('aria-description', /.+/);
         continue;
       }
-      await expect(link).toHaveText(en ? 'Find out how to participate' : 'Conocer cómo participar');
+      await expect(link).toHaveText(en ? 'Find out how to participate' : 'Conoce cómo participar');
       await expect(link).toHaveAttribute('href', path);
       await expect(link).toHaveAccessibleName(/\S/);
       await expect(link).toHaveAccessibleDescription(/pending|pendiente/);

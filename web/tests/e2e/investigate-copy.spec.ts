@@ -55,13 +55,13 @@ const approvedBody = {
     'Continúa investigando',
     'Aprende',
     'Profundiza en los fundamentos y desarrolla nuevas capacidades.',
-    'Acceder al conocimiento →',
+    'Accede al conocimiento →',
     'Experimenta',
     'Explora los modelos y las posibilidades mediante la experiencia.',
-    'Experimenta con el demostrador →',
+    'Prueba el demostrador →',
     'Conecta',
     'Comparte preguntas, perspectivas y oportunidades de investigación.',
-    'Participar →',
+    'Participa →',
   ],
   en: [
     'Understanding how possibilities for transformation evolve',
@@ -114,7 +114,7 @@ const approvedBody = {
     'Access knowledge →',
     'Experiment',
     'Explore models and possibilities through experience.',
-    'Experiment with the demonstrator →',
+    'Try the demonstrator →',
     'Connect',
     'Share questions, perspectives and research opportunities.',
     'Take part →',
@@ -150,10 +150,26 @@ for (const lang of ['es', 'en'] as const) {
     await expect(main.getByRole('link')).toHaveCount(5);
     const link = main.locator('a[href="' + learnRoutes[lang] + '"]');
     await expect(link).toHaveCount(1);
-    await expect(link).toHaveAccessibleName(lang === 'es' ? 'Acceder al conocimiento →' : 'Access knowledge →');
+    await expect(link).toHaveAccessibleName(lang === 'es' ? 'Accede al conocimiento →' : 'Access knowledge →');
     await expect(link).toHaveAttribute('href', learnRoutes[lang]);
     await expect(main.locator('article :is(a,button,[tabindex],[role=link])')).toHaveCount(2);
-    const experimentLink = main.getByRole('link', { name: lang === 'es' ? 'Experimenta con el demostrador →' : 'Experiment with the demonstrator →', exact: true });
+    await page.evaluate(() => document.fonts.ready);
+    const closingCards = await page.locator('.end article').evaluateAll((cards) =>
+      cards.map((card) => ({
+        row: card.getBoundingClientRect().top,
+        cta: card.querySelector('p:last-of-type')!.getBoundingClientRect().toJSON(),
+      })),
+    );
+    expect(closingCards).toHaveLength(3);
+    for (const card of closingCards) {
+      for (const peer of closingCards.filter((other) => Math.abs(other.row - card.row) < 1)) {
+        expect(Math.abs(card.cta.bottom - peer.cta.bottom)).toBeLessThan(1);
+        if (Math.abs(card.cta.height - peer.cta.height) < 1) {
+          expect(Math.abs(card.cta.top - peer.cta.top)).toBeLessThan(1);
+        }
+      }
+    }
+    const experimentLink = main.getByRole('link', { name: lang === 'es' ? 'Prueba el demostrador →' : 'Try the demonstrator →', exact: true });
     await expect(experimentLink).toHaveAttribute('href', experimentRoutes[lang]);
     await experimentLink.press('Enter');
     await expect(page).toHaveURL(experimentRoutes[lang]);
