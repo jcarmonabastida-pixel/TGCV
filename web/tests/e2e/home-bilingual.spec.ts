@@ -82,14 +82,16 @@ for (const lang of ['es', 'en']) {
         continue;
       }
       await expect(link).toHaveText(en ? 'Find out how to participate' : 'Conoce cómo participar');
-      await expect(link).toHaveAttribute('href', path);
+      await expect(link).toHaveAttribute('href', en ? '/en/connect/' : '/conecta/');
       await expect(link).toHaveAccessibleName(/\S/);
-      await expect(link).toHaveAccessibleDescription(/pending|pendiente/);
+      await expect(link).not.toHaveAttribute('aria-description', /.+/);
     }
     await expect(
-      page.locator('.possibilities__preview,footer a:not(.header__identity),.social-links'),
+      page.locator('.possibilities__preview,.social-links'),
     ).toHaveCount(0);
     await expect(page.locator('footer .header__identity')).toHaveAttribute('href', path);
+    await expect(page.locator('footer a:not(.header__identity)')).toHaveCount(1);
+    await expect(page.locator('footer a:not(.header__identity)')).toHaveAttribute('href', en ? '/en/connect/' : '/conecta/');
     await expect(page.locator('main img, .concepts__item > svg')).toHaveCount(6);
     await page.evaluate(async () => {
       await document.fonts.ready;
@@ -125,6 +127,8 @@ for (const lang of ['es', 'en']) {
     if (!compact) {
       await expect(page.locator('#primary-navigation a[href="' + path + (en ? 'experiment/' : 'experimenta/') + '"]')).toBeFocused();
       await page.keyboard.press('Tab');
+      await expect(page.locator('#primary-navigation a[href="' + path + (en ? 'connect/' : 'conecta/') + '"]')).toBeFocused();
+      await page.keyboard.press('Tab');
     }
     const pair = page.locator('.header__languages a');
     await expect(pair).toBeFocused();
@@ -149,6 +153,8 @@ for (const path of ['/', '/en/']) {
     await expect(learn).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(page.locator('#primary-navigation a[href="' + path + (path === '/' ? 'experimenta/' : 'experiment/') + '"]')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#primary-navigation a[href="' + path + (path === '/' ? 'conecta/' : 'connect/') + '"]')).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(page.locator('.header__languages a')).toBeFocused();
     const action = page.locator('.hero__actions a').first();

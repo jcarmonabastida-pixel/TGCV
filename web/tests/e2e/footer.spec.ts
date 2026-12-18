@@ -1,15 +1,16 @@
 import { expect, test } from '@playwright/test';
-import { homeRoutes, investigateRoutes, exploreRoutes, learnRoutes, experimentRoutes } from '../../src/lib/site-navigation';
+import { homeRoutes, investigateRoutes, exploreRoutes, learnRoutes, experimentRoutes, connectRoutes } from '../../src/lib/site-navigation';
 for (const lang of ['es', 'en'] as const) {
   test('Footer común ' + lang, async ({ page }) => {
     let geometry: number[][] | undefined;
     let reference: Buffer | undefined;
-    for (const routes of [homeRoutes, exploreRoutes, investigateRoutes, learnRoutes, experimentRoutes]) {
+    for (const routes of [homeRoutes, exploreRoutes, investigateRoutes, learnRoutes, experimentRoutes, connectRoutes]) {
       await page.goto(routes[lang]);
       const footer = page.getByRole('contentinfo');
       await page.evaluate(() => document.fonts.ready);
       await expect(footer.locator('.header__identity')).toHaveAttribute('href', homeRoutes[lang]);
       await expect(footer.locator('.footer__grid > div')).toHaveCount(4);
+      await expect(footer.getByRole('link', { name: lang === 'es' ? 'Conecta' : 'Connect', exact: true })).toHaveAttribute('href', connectRoutes[lang]);
       const boxes = await footer.evaluate((el) => {
         const top = el.getBoundingClientRect().top;
         return [el, ...el.querySelectorAll('*')].map((node) => {

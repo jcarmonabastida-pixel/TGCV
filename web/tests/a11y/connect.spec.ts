@@ -1,0 +1,20 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { connectRoutes } from '../../src/lib/site-navigation';
+
+for (const lang of ['es', 'en'] as const) {
+  for (const theme of ['light', 'dark'] as const) {
+    test('Conecta ' + lang + ' ' + theme, async ({ page }, info) => {
+      await page.emulateMedia({ colorScheme: theme });
+      expect((await page.goto(connectRoutes[lang]))?.status()).toBe(200);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await page.evaluate(() => document.fonts.ready);
+      const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa']).analyze();
+      await info.attach('axe-connect-' + lang + '-' + theme + '.json', { body: JSON.stringify(result), contentType: 'application/json' });
+      expect(result.passes.length).toBeGreaterThan(0);
+      expect(result.violations).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    });
+  }
+}

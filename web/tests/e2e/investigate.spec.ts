@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { investigateRoutes, exploreRoutes, homeRoutes, learnRoutes, experimentRoutes } from '../../src/lib/site-navigation';
+import { investigateRoutes, exploreRoutes, homeRoutes, learnRoutes, experimentRoutes, connectRoutes } from '../../src/lib/site-navigation';
 import { research } from '../../src/lib/investigate-content';
 for (const lang of ['es', 'en'] as const) {
   test('PT1.3 ' + lang, async ({ page }) => {
@@ -16,9 +16,9 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('figure').first()).toContainText('T4');
     await expect(page.locator('figure li')).toHaveCount(4);
     const links = page.locator('main a');
-    await expect(links).toHaveCount(5);
+    await expect(links).toHaveCount(6);
     const root = homeRoutes[lang] + 'library/research/';
-    for (const [i, href] of [root, root + 'concept-core/', root + 'evidence/', learnRoutes[lang], experimentRoutes[lang]].entries()) {
+    for (const [i, href] of [root, root + 'concept-core/', root + 'evidence/', learnRoutes[lang], experimentRoutes[lang], connectRoutes[lang]].entries()) {
       await expect(links.nth(i)).toHaveAttribute('href', href);
     }
     await expect(page.locator('main .invitation')).toHaveCount(6);

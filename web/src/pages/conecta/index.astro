@@ -1,0 +1,180 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Icon from '../../components/explore/Icon.astro';
+import { connectRoutes, type Locale } from '../../lib/site-navigation';
+import { connectContent } from '../../lib/connect-content';
+
+const { lang = 'es' } = Astro.props as { lang?: Locale };
+const t = connectContent[lang];
+const icons = ['search', 'links', 'gear', 'book'] as const;
+---
+
+<SiteLayout lang={lang} routes={connectRoutes} title={t.label + ' · TGCV'} description={t.lead}>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <strong>{t.label}</strong>
+        <h1>{t.hero}</h1>
+        <p>{t.lead}</p>
+        <a class="cta" href="#participation">{t.heroLink} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="/images/hero-conecta.webp" width="1774" height="887" alt="" fetchpriority="high" />
+    </div>
+  </section>
+  <section class="programme" aria-labelledby="programme-title">
+    <div class="wrap programme-grid">
+      <div>
+        <h2 id="programme-title">{t.programme}</h2>
+        <p>{t.programmeText}</p>
+      </div>
+      <div class="principles">
+        <h3 class="principles-heading">{t.principlesTitle}</h3>
+        {t.principles.map(([title, detail]) => (
+          <article class="principle">
+            <h4>{title}</h4>
+            <p>{detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section id="participation" class="participation" aria-labelledby="participation-title" tabindex="-1">
+    <div class="wrap">
+      <h2 id="participation-title">{t.participation}</h2>
+      <p>{t.participationText}</p>
+      <div class="mode-grid">
+        {t.modes.map(([title, detail], i) => (
+          <article class="mode">
+            <div class="mode-icon"><Icon name={icons[i]} /></div>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="contribute" aria-labelledby="contribute-title">
+    <div class="wrap">
+      <h2 id="contribute-title">{t.contribute}</h2>
+      <p>{t.contributeText}</p>
+      <div class="step-grid">
+        {t.steps.map(([title, detail]) => (
+          <article class="step">
+            <h3>{title}</h3>
+            <p>{detail}</p>
+          </article>
+        ))}
+      </div>
+      <!-- PT2.5 supplies the verified contribution guide URL. -->
+      <p class="guide-status">{t.guideStatus}</p>
+    </div>
+  </section>
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="contact-intro">
+        <h2 id="contact-title">{t.contact}</h2>
+        <p>{t.contactText}</p>
+      </div>
+      <div class="form-card">
+        <p class="pending" id="contact-status">{t.pending}</p>
+        <!-- PT1.6: visual definition only. No form, action, field names, submission or collection. -->
+        <fieldset disabled aria-labelledby="contact-title" aria-describedby="contact-status">
+          <div class="fields two">
+            <label for="contact-name">{t.form[0]}<input id="contact-name" type="text" disabled /></label>
+            <label for="contact-email">{t.form[1]}<input id="contact-email" type="email" disabled /></label>
+          </div>
+          <div class="fields">
+            <label for="contact-reason">
+              {t.form[2]}
+              <select id="contact-reason" disabled>
+                {t.options.map((option) => <option>{option}</option>)}
+              </select>
+            </label>
+            <label for="contact-subject">{t.form[3]}<input id="contact-subject" type="text" disabled /></label>
+            <label for="contact-message">{t.form[4]}<textarea id="contact-message" rows="5" disabled></textarea></label>
+          </div>
+          <p class="privacy">{t.privacy}</p>
+          <button type="button" class="send" disabled>{t.send}</button>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .wrap { max-width: 82.5rem; padding-inline: clamp(1.25rem, 4vw, 2.5rem); margin-inline: auto; }
+  section:not(.hero) { padding-block: clamp(2.2rem, 4vw, 3.5rem); }
+  h1, h2, h3, h4, p { margin: 0; }
+  h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; }
+  h2 { font-size: clamp(1.7rem, 2.7vw, 2.25rem); color: var(--color-tg); margin-bottom: 1rem; }
+  h3 { font-size: 1.22rem; color: var(--color-tg); }
+  p { font-size: 1.0625rem; text-wrap: pretty; }
+  .hero { background: var(--color-paper); position: relative; isolation: isolate; overflow: hidden; min-height: 290px; }
+  .hero > .wrap { position: relative; z-index: 1; width: 100%; }
+  .hero-copy { width: 46%; padding: 2.5rem 0 2.4rem; }
+  .hero-copy strong { color: var(--color-tg); font-size: 1.1rem; }
+  .hero h1 { color: var(--color-tg); font-size: clamp(2rem, 3.35vw, 2.77rem); margin: .8rem 0 1rem; line-height: 1.13; }
+  .hero p { font-size: 1.08rem; line-height: 1.55; }
+  .cta { display: inline-block; font-weight: 600; color: var(--color-tg); font-size: 1rem; text-decoration: none; margin-top: 1.1rem; }
+  .cta:hover, .cta:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+  .hero-media { position: absolute; inset: 0 0 0 auto; width: 50%; height: 100%; z-index: 0; overflow: hidden; }
+  .hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 90% 44%; }
+  .hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--color-paper), transparent 35%); pointer-events: none; }
+  .programme { background: var(--color-background); }
+  .programme-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .programme-grid > div:first-child p { line-height: 1.65; }
+  .principles { border-left: 1px solid var(--connect-line); padding-left: clamp(1.5rem, 3vw, 2.5rem); }
+  .principles-heading { margin: 0 0 .45rem; font-size: 1.15rem; color: var(--color-text); }
+  .principle { padding: .8rem 0; border-bottom: 1px solid var(--connect-line); }
+  .principle:last-child { border: 0; padding-bottom: 0; }
+  .principle h4 { font-size: 1rem; color: var(--color-tg); }
+  .principle p { margin-top: .25rem; font-size: 1rem; color: var(--color-text); }
+  .participation { background: var(--color-mist); }
+  .mode-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; }
+  .mode { min-width: 0; padding: 1.15rem 0 0; border-top: 2px solid currentColor; color: var(--color-tg); }
+  .mode:nth-child(2n) { color: var(--color-cv); }
+  .mode h3 { color: inherit; }
+  .mode-icon { display: block; width: 36px; height: 36px; margin-bottom: .65rem; color: inherit; }
+  .mode p, .step p { margin-top: .65rem; font-size: 1rem; line-height: 1.55; color: var(--color-text); }
+  .contribute { background: var(--color-paper); }
+  .step-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; margin-top: 1.75rem; }
+  .step { padding: .9rem 0 0; border-top: 2px solid var(--color-tg); }
+  .step h3 { font-size: 1.16rem; }
+  .guide-status { margin-top: 1.5rem; color: var(--color-text-secondary); font-size: .95rem; }
+  .contact { background: var(--color-background); }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .contact-intro { padding-top: .35rem; }
+  .form-card { background: var(--color-paper); border: 1px solid var(--connect-line); border-radius: .8rem; padding: clamp(1.15rem, 3vw, 1.9rem); }
+  .pending { border-left: 3px solid var(--color-cv); background: var(--color-sand); padding: .75rem .85rem; font-size: .94rem; line-height: 1.5; margin-bottom: 1.25rem; }
+  .fields { display: grid; gap: 1rem; margin-bottom: 1rem; }
+  .fields.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  label { display: flex; flex-direction: column; gap: .35rem; color: var(--color-text); font-size: .95rem; font-weight: 600; min-width: 0; }
+  input, textarea, select { min-width: 0; background: var(--color-background); border: 1px solid var(--connect-line); border-radius: .26rem; padding: .6rem .7rem; width: 100%; color: var(--color-text-secondary); font-weight: 400; }
+  input, select { min-height: 2.7rem; }
+  textarea { resize: none; }
+  input:disabled, textarea:disabled, select:disabled { opacity: 1; }
+  .privacy { font-size: .88rem; color: var(--color-text-secondary); margin-bottom: 1rem; }
+  .send { border: 0; border-radius: .3rem; background: var(--color-surface); color: var(--color-text-secondary); padding: .65rem 1.05rem; font-weight: 600; opacity: 1; }
+  .programme, .contact { --connect-line: #cbd2d0; }
+  :global([data-theme='dark']) .programme, :global([data-theme='dark']) .contact { --connect-line: #526268; }
+  @media (max-width: 64rem) {
+    .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 48rem) {
+    .hero .hero-copy { width: 100%; text-align: center; padding: 1.5rem 0 1.6rem; }
+    .hero-media { position: relative; width: 100%; height: auto; }
+    .hero-media img { height: auto; object-fit: initial; object-position: center; }
+    .hero-media::after { background: linear-gradient(to bottom, var(--color-paper), transparent 22%); }
+    .programme-grid, .contact-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .principles { padding-left: 0; border-left: 0; border-top: 1px solid var(--connect-line); padding-top: 1.3rem; }
+    .step-grid { grid-template-columns: 1fr; gap: 1.15rem; }
+    .contact-intro { padding: 0; }
+  }
+  @media (max-width: 40rem) {
+    .mode-grid, .fields.two { grid-template-columns: 1fr; gap: 1.1rem; }
+    .mode-grid, .step-grid { margin-top: 1.4rem; }
+  }
+</style>

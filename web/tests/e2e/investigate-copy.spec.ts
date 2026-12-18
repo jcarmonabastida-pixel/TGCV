@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { expect, test } from '@playwright/test';
-import { investigateRoutes, learnRoutes, experimentRoutes } from '../../src/lib/site-navigation';
+import { investigateRoutes, learnRoutes, experimentRoutes, connectRoutes } from '../../src/lib/site-navigation';
 
 // SHA-256 of visible units joined with LF, no trailing LF. Source:
 // d122286f / 06_WEB / TGCV_WEB_INVESTIGATE_COPY_v1.0.md.
@@ -147,12 +147,12 @@ for (const lang of ['es', 'en'] as const) {
           .digest('hex'),
       ),
     ).toEqual([approved[lang][1]]);
-    await expect(main.getByRole('link')).toHaveCount(5);
+    await expect(main.getByRole('link')).toHaveCount(6);
     const link = main.locator('a[href="' + learnRoutes[lang] + '"]');
     await expect(link).toHaveCount(1);
     await expect(link).toHaveAccessibleName(lang === 'es' ? 'Accede al conocimiento →' : 'Access knowledge →');
     await expect(link).toHaveAttribute('href', learnRoutes[lang]);
-    await expect(main.locator('article :is(a,button,[tabindex],[role=link])')).toHaveCount(2);
+    await expect(main.locator('article :is(a,button,[tabindex],[role=link])')).toHaveCount(3);
     await page.evaluate(() => document.fonts.ready);
     const closingCards = await page.locator('.end article').evaluateAll((cards) =>
       cards.map((card) => ({
@@ -176,5 +176,10 @@ for (const lang of ['es', 'en'] as const) {
     await page.goto(investigateRoutes[lang]);
     await link.press('Enter');
     await expect(page).toHaveURL(learnRoutes[lang]);
+    await page.goto(investigateRoutes[lang]);
+    const connect = page.getByRole('main').getByRole('link', { name: lang === 'es' ? 'Participa →' : 'Take part →', exact: true });
+    await expect(connect).toHaveAttribute('href', connectRoutes[lang]);
+    await connect.press('Enter');
+    await expect(page).toHaveURL(connectRoutes[lang]);
   });
 }

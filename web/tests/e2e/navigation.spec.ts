@@ -27,7 +27,7 @@ async function expectHomeDestination(page: Page, link: Locator) {
         ? '/explora/'
         : ['Aprende sus fundamentos', 'Explora los contenidos'].includes((await link.innerText()).trim())
           ? '/aprende/'
-          : ['Prueba el demostrador'].includes((await link.innerText()).trim()) ? '/experimenta/' : label === 'Conoce cómo participar' || await link.evaluate(el => el.classList.contains('header__identity')) ? '/' : undefined;
+          : ['Prueba el demostrador'].includes((await link.innerText()).trim()) ? '/experimenta/' : label === 'Conoce cómo participar' ? '/conecta/' : await link.evaluate(el => el.classList.contains('header__identity')) ? '/' : undefined;
   if (!path) throw new Error('Unrecognised Home destination: ' + label);
   await expect(link).toHaveAttribute('href', path);
 
@@ -58,6 +58,8 @@ test.describe('Home — navegación y enlaces', () => {
     const items = controls(page).navigation.locator('.header__links > li > span');
 
     await expect(items).toHaveText(['Explora', 'Investiga', 'Aprende', 'Experimenta', 'Conecta']);
+    await expect(controls(page).navigation.getByRole('link')).toHaveCount(5);
+    await expect(controls(page).navigation.getByRole('link', { name: 'Conecta', exact: true })).toHaveAttribute('href', '/conecta/');
   });
 
   test('F09 — dos CTA del Hero', async ({ page }) => {

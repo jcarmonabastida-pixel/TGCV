@@ -48,16 +48,12 @@ const t = site[lang];
           {sections.map((item) => (
             <li class="header__item">
               <span>
-                {item === 'explore' || item === 'investigate' || item === 'learn' || item === 'experiment' ? (
-                  <a
-                    href={available[item][lang]}
-                    aria-current={routes[lang] === available[item][lang] ? 'page' : undefined}
-                  >
-                    {t.navigation[item]}
-                  </a>
-                ) : (
-                  t.navigation[item]
-                )}
+                <a
+                  href={available[item][lang]}
+                  aria-current={routes[lang] === available[item][lang] ? 'page' : undefined}
+                >
+                  {t.navigation[item]}
+                </a>
               </span>
             </li>
           ))}

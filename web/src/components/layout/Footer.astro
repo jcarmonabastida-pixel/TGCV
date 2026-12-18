@@ -3,7 +3,7 @@ import Brand from './Brand.astro';
 import Container from './Container.astro';
 import SocialLinks from './SocialLinks.astro';
 
-import { site, sections, type Locale } from '../../lib/site-navigation';
+import { site, sections, connectRoutes, type Locale } from '../../lib/site-navigation';
 interface Props {
   lang: Locale;
 }
@@ -34,7 +34,9 @@ const year = new Date().getFullYear();
             <ul class="footer__links">
               {group.links.map((link) => (
                 <li>
-                  <span>{link}</span>
+                  {group.title === t.discover && link === t.navigation.connect ? (
+                    <a href={connectRoutes[lang]}>{link}</a>
+                  ) : <span>{link}</span>}
                 </li>
               ))}
             </ul>

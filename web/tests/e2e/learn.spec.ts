@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { connectRoutes } from '../../src/lib/site-navigation';
 
 const titles = {
   es: ['La naturaleza de los sistemas', 'La transformación de los sistemas', 'La inteligencia para transformar', 'La naturaleza del valor'],
@@ -56,6 +57,11 @@ for (const lang of ['es', 'en'] as const) {
     await experiment.press('Enter');
     await expect(page).toHaveURL(experimentRoute);
     await expect(page.locator('#demonstrator')).toBeVisible();
+    await page.goto(route);
+    const connect = page.getByRole('main').getByRole('link', { name: lang === 'es' ? 'Participa →' : 'Take part →', exact: true });
+    await expect(connect).toHaveAttribute('href', connectRoutes[lang]);
+    await connect.press('Enter');
+    await expect(page).toHaveURL(connectRoutes[lang]);
     await page.goto(route);
     await page.locator('header a[hreflang]').click();
     await expect(page).toHaveURL(other);

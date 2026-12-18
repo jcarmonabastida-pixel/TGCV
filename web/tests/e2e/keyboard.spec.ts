@@ -77,8 +77,8 @@ test.describe('Home — interacción mediante teclado', () => {
 
     await expect(keyboardControls(page).discover).toHaveCount(5);
 
-    // 33 controles comunes y, según la vista, el botón de menú o cuatro enlaces activos.
-    const navigationStops = (await keyboardControls(page).toggle.isVisible()) ? 1 : 4;
+    // 33 controles comunes y, según la vista, el botón de menú o cinco enlaces activos.
+    const navigationStops = (await keyboardControls(page).toggle.isVisible()) ? 1 : 5;
     expect(order).toHaveLength(33 + navigationStops);
 
     for (const target of order) {
@@ -178,6 +178,8 @@ test.describe('Home — interacción mediante teclado', () => {
       await expect(controls.navigation.locator('details')).toHaveCount(0);
 
       await page.keyboard.press('Tab');
+      await expect(controls.navigation.getByRole('link', { name: 'Conecta', exact: true })).toBeFocused();
+      await page.keyboard.press('Tab');
       await expect(page.locator('.header__languages a')).toBeFocused();
       await page.keyboard.press('Tab');
       await expect(page.locator('select[data-tgcv-theme]')).toBeFocused();
@@ -218,6 +220,7 @@ test.describe('Home — interacción mediante teclado', () => {
       const name = (await target.innerText()).trim();
       const concept = await target.evaluate(el => Array.from(document.querySelectorAll('.concepts__title a')).indexOf(el));
       const path = await target.getAttribute('data-moi-link') !== null ? '/library/research/opportunities/' : concept >= 0 ? '/library/foundations/' + ['systems-thinking', 'systems-engineering', 'transformational-intelligence', 'value-construction'][concept] + '/'
+        : ['Conecta', 'Conoce cómo participar'].includes(name) ? '/conecta/'
         : ['Experimenta', 'Prueba el demostrador'].includes(name) ? '/experimenta/'
         : name === 'EN'
           ? '/en/'
@@ -255,7 +258,7 @@ test.describe('Home — interacción mediante teclado', () => {
   });
 });
 
-for (const route of ['/', '/en/', '/explora/', '/en/explore/', '/investiga/', '/en/investigate/', '/aprende/', '/en/learn/']) {
+for (const route of ['/', '/en/', '/explora/', '/en/explore/', '/investiga/', '/en/investigate/', '/aprende/', '/en/learn/', '/conecta/', '/en/connect/']) {
   test('Salto al contenido ' + route, async ({ page }) => {
     await page.goto(route);
     await page.keyboard.press('Tab');
