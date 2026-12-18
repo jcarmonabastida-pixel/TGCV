@@ -33,15 +33,15 @@ for (const lang of ['es', 'en']) {
         'From exploration to practice',
         'Discover TGCV',
       ]);
-      await expect(page.locator('.hero__actions a')).toHaveText([
-        'Explore the programme',
-        'Get to know the demonstrator',
-      ]);
     }
-    const demoName = en ? 'Get to know the demonstrator' : 'Conoce el demostrador';
-    const demoLinks = page.getByRole('main').getByRole('link', { name: demoName, exact: true });
-    await expect(demoLinks).toHaveCount(2);
-    await expect(page.locator('.discover__item').filter({ has: page.getByRole('heading', { name: en ? 'Experiment' : 'Experimenta', exact: true }) }).locator('.discover__description')).toHaveText(en ? 'Discover how to explore transformations and assess alternatives with the TGCV Integrated Demonstrator.' : 'Descubre cómo explorar transformaciones y evaluar alternativas con el Demostrador Integrado TGCV.');
+    await expect(page.locator('.hero__actions a')).toHaveText(en ? ['Explore the programme', 'Try the demonstrator'] : ['Explora el programa', 'Prueba el demostrador']);
+    const destination = en ? '/en/experiment/' : '/experimenta/';
+    const heroDemo = page.locator('.hero__actions').getByRole('link', { name: en ? 'Try the demonstrator' : 'Prueba el demostrador', exact: true });
+    const cardDemo = page.locator('.discover').getByRole('link', { name: en ? 'Experiment with the demonstrator' : 'Experimenta con el demostrador', exact: true });
+    await expect(heroDemo).toHaveAttribute('href', destination);
+    await expect(cardDemo).toHaveAttribute('href', destination);
+    await expect(page.getByRole('main').locator('a[href="' + destination + '"]')).toHaveCount(2);
+    await expect(page.locator('.discover__item').filter({ has: page.getByRole('heading', { name: en ? 'Experiment' : 'Experimenta', exact: true }) }).locator('.discover__description')).toHaveText(en ? 'Work with system models, explore use cases and experiment with new possibilities for transformation and value construction.' : 'Trabaja con modelos de sistemas, explora casos de uso y experimenta con nuevas posibilidades de transformación y construcción de valor.');
     const actions = page.locator('main a');
     await expect(actions).toHaveCount(13);
     const concepts = page.locator('.concepts__title a');
@@ -55,7 +55,7 @@ for (const lang of ['es', 'en']) {
         await expect(link).toHaveAttribute('href', path + 'library/research/opportunities/#_top');
         continue;
       }
-      if (['Conoce el demostrador', 'Get to know the demonstrator'].includes((await link.innerText()).trim())) {
+      if (['Prueba el demostrador', 'Try the demonstrator', 'Experimenta con el demostrador', 'Experiment with the demonstrator'].includes((await link.innerText()).trim())) {
         await expect(link).toHaveAttribute('href', en ? '/en/experiment/' : '/experimenta/');
         await expect(link).not.toHaveAttribute('aria-description', /.+/);
         continue;
@@ -68,7 +68,7 @@ for (const lang of ['es', 'en']) {
         continue;
       }
       if (
-        /^(Explorar el programa|Explore the programme|Descubrir la propuesta|Discover the proposition)$/.test(
+        /^(Explora el programa|Explore the programme|Descubrir la propuesta|Discover the proposition)$/.test(
           (await link.innerText()).trim(),
         )
       ) {

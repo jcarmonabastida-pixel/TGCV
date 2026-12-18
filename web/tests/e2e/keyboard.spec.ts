@@ -9,11 +9,11 @@ function keyboardControls(page: Page) {
     navigation: header.locator('#primary-navigation'),
     learn: header.locator('#primary-navigation').getByRole('link', { name: 'Aprende', exact: true }),
     heroExplore: page.getByRole('link', {
-      name: 'Explorar el programa',
+      name: 'Explora el programa',
       exact: true,
     }),
     heroDemo: page.locator('.hero__actions').getByRole('link', {
-      name: 'Conoce el demostrador',
+      name: 'Prueba el demostrador',
       exact: true,
     }),
     concepts: page.getByRole('link', {
@@ -218,12 +218,12 @@ test.describe('Home — interacción mediante teclado', () => {
       const name = (await target.innerText()).trim();
       const concept = await target.evaluate(el => Array.from(document.querySelectorAll('.concepts__title a')).indexOf(el));
       const path = await target.getAttribute('data-moi-link') !== null ? '/library/research/opportunities/' : concept >= 0 ? '/library/foundations/' + ['systems-thinking', 'systems-engineering', 'transformational-intelligence', 'value-construction'][concept] + '/'
-        : ['Experimenta', 'Conoce el demostrador'].includes(name) ? '/experimenta/'
+        : ['Experimenta', 'Prueba el demostrador', 'Experimenta con el demostrador'].includes(name) ? '/experimenta/'
         : name === 'EN'
           ? '/en/'
           : ['Investiga', 'Conocer la investigación'].includes(name)
             ? '/investiga/'
-            : ['Explora', 'Explorar el programa', 'Descubrir la propuesta'].includes(name)
+            : ['Explora', 'Explora el programa', 'Descubrir la propuesta'].includes(name)
               ? '/explora/'
               : ['Aprende', 'Aprende sus fundamentos', 'Explorar los contenidos'].includes(name)
                 ? '/aprende/'

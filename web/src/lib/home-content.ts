@@ -8,8 +8,8 @@ export const homeContent = {
       first: 'Abre nuevas posibilidades.',
       second: 'Construye valor.',
       actions: 'Acciones principales',
-      explore: 'Explorar el programa',
-      demo: 'Conoce el demostrador',
+      explore: 'Explora el programa',
+      demo: 'Prueba el demostrador',
     },
     why: {
       heading: 'El potencial de los sistemas',
@@ -113,8 +113,8 @@ export const homeContent = {
         {
           id: 'experiment' as const,
           title: 'Experimenta',
-          description: 'Descubre cómo explorar transformaciones y evaluar alternativas con el Demostrador Integrado TGCV.',
-          label: 'Conoce el demostrador',
+          description: 'Trabaja con modelos de sistemas, explora casos de uso y experimenta con nuevas posibilidades de transformación y construcción de valor.',
+          label: 'Experimenta con el demostrador',
         },
         {
           id: 'connect' as const,
@@ -141,7 +141,7 @@ export const homeContent = {
       second: 'Build value.',
       actions: 'Main actions',
       explore: 'Explore the programme',
-      demo: 'Get to know the demonstrator',
+      demo: 'Try the demonstrator',
     },
     why: {
       heading: 'The potential of systems',
@@ -245,8 +245,8 @@ export const homeContent = {
         {
           id: 'experiment' as const,
           title: 'Experiment',
-          description: 'Discover how to explore transformations and assess alternatives with the TGCV Integrated Demonstrator.',
-          label: 'Get to know the demonstrator',
+          description: 'Work with system models, explore use cases and experiment with new possibilities for transformation and value construction.',
+          label: 'Experiment with the demonstrator',
         },
         {
           id: 'connect' as const,

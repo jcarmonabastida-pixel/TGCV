@@ -58,7 +58,7 @@ const approvedBody = {
     'Acceder al conocimiento →',
     'Experimenta',
     'Explora los modelos y las posibilidades mediante la experiencia.',
-    'Conoce el demostrador →',
+    'Experimenta con el demostrador →',
     'Conecta',
     'Comparte preguntas, perspectivas y oportunidades de investigación.',
     'Participar →',
@@ -114,7 +114,7 @@ const approvedBody = {
     'Access knowledge →',
     'Experiment',
     'Explore models and possibilities through experience.',
-    'Get to know the demonstrator →',
+    'Experiment with the demonstrator →',
     'Connect',
     'Share questions, perspectives and research opportunities.',
     'Take part →',
@@ -153,7 +153,7 @@ for (const lang of ['es', 'en'] as const) {
     await expect(link).toHaveAccessibleName(lang === 'es' ? 'Acceder al conocimiento →' : 'Access knowledge →');
     await expect(link).toHaveAttribute('href', learnRoutes[lang]);
     await expect(main.locator('article :is(a,button,[tabindex],[role=link])')).toHaveCount(2);
-    const experimentLink = main.getByRole('link', { name: lang === 'es' ? 'Conoce el demostrador →' : 'Get to know the demonstrator →', exact: true });
+    const experimentLink = main.getByRole('link', { name: lang === 'es' ? 'Experimenta con el demostrador →' : 'Experiment with the demonstrator →', exact: true });
     await expect(experimentLink).toHaveAttribute('href', experimentRoutes[lang]);
     await experimentLink.press('Enter');
     await expect(page).toHaveURL(experimentRoutes[lang]);
