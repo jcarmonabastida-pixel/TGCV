@@ -40,6 +40,7 @@ async function expectedTabOrder(page: Page): Promise<Locator[]> {
     page.locator('select[data-tgcv-theme]'),
     controls.heroExplore,
     controls.heroDemo,
+    ...[0, 1, 2, 3].map(i => page.locator('.concepts__title a').nth(i)),
     controls.concepts,
     ...['m0', 'm1', 'm2', 'reset', 'p0', 'p1', 'p2'].map((id) => page.locator('#pg-' + id)),
     page.locator('.pg summary'),
@@ -72,7 +73,9 @@ test.describe('Home — interacción mediante teclado', () => {
 
     await expect(keyboardControls(page).discover).toHaveCount(5);
 
-    expect(order).toHaveLength((await keyboardControls(page).toggle.isVisible()) ? 21 : 23);
+    // 24 controles comunes y, según la vista, el botón de menú o cuatro enlaces.
+    const navigationStops = (await keyboardControls(page).toggle.isVisible()) ? 1 : 4;
+    expect(order).toHaveLength(24 + navigationStops);
 
     for (const target of order) {
       await page.keyboard.press('Tab');
@@ -165,6 +168,8 @@ test.describe('Home — interacción mediante teclado', () => {
       await expect(controls.navigation.locator('a').nth(1)).toBeFocused();
       await page.keyboard.press('Tab');
       await expect(controls.learn).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(controls.navigation.getByRole('link', { name: 'Experimenta', exact: true })).toBeFocused();
 
       await expect(controls.navigation.locator('details')).toHaveCount(0);
 
@@ -207,8 +212,10 @@ test.describe('Home — interacción mediante teclado', () => {
         continue;
       }
       const name = (await target.innerText()).trim();
-      const path =
-        name === 'EN'
+      const concept = await target.evaluate(el => Array.from(document.querySelectorAll('.concepts__title a')).indexOf(el));
+      const path = concept >= 0 ? '/library/foundations/' + ['systems-thinking', 'systems-engineering', 'transformational-intelligence', 'value-construction'][concept] + '/'
+        : ['Experimenta', 'Ver el demostrador', 'Ver experiencias'].includes(name) ? '/experimenta/'
+        : name === 'EN'
           ? '/en/'
           : ['Investiga', 'Conocer la investigación'].includes(name)
             ? '/investiga/'

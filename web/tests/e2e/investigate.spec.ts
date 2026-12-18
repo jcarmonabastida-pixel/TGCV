@@ -15,9 +15,13 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('main img')).toHaveJSProperty('naturalWidth', 1774);
     await expect(page.locator('figure').first()).toContainText('T4');
     await expect(page.locator('figure li')).toHaveCount(4);
-    await expect(page.locator('main a')).toHaveCount(1);
-    await expect(page.locator('main a')).toHaveAttribute('href', learnRoutes[lang]);
-    await expect(page.locator('main .invitation')).toHaveCount(5);
+    const links = page.locator('main a');
+    await expect(links).toHaveCount(4);
+    const root = homeRoutes[lang] + 'library/research/';
+    for (const [i, href] of [root, root + 'concept-core/', root + 'evidence/', learnRoutes[lang]].entries()) {
+      await expect(links.nth(i)).toHaveAttribute('href', href);
+    }
+    await expect(page.locator('main .invitation')).toHaveCount(6);
     for (const invitation of await page.locator('main .invitation').all()) {
       await expect(invitation).toHaveCSS('color', 'rgb(23, 107, 120)');
       await expect(invitation).toHaveCSS('font-weight', '600');

@@ -63,8 +63,9 @@ export const site = {
 export const exploreRoutes = { es: '/explora/', en: '/en/explore/' } as const;
 export const investigateRoutes = { es: '/investiga/', en: '/en/investigate/' } as const;
 export const learnRoutes = { es: '/aprende/', en: '/en/learn/' } as const;
-export const available = { explore: exploreRoutes, investigate: investigateRoutes, learn: learnRoutes };
-const destinations: Partial<Record<SectionId | 'demo', RoutePair>> = available;
+export const experimentRoutes = { es: '/experimenta/', en: '/en/experiment/' } as const;
+export const available = { explore: exploreRoutes, investigate: investigateRoutes, learn: learnRoutes, experiment: experimentRoutes };
+const destinations: Partial<Record<SectionId | 'demo', RoutePair>> = { ...available, demo: experimentRoutes };
 export function destination(id: SectionId | 'demo', lang: Locale, pending: string) {
   const pair = destinations[id];
   return { href: pair?.[lang] ?? homeRoutes[lang], 'aria-description': pair ? undefined : pending };
