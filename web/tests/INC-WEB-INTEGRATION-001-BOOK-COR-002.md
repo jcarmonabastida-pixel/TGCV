@@ -11,3 +11,7 @@ Replace the proxy count with explicit reachability of every one of the twelve ad
 ## Status
 
 Full `mode=book` validation on the new exact candidate is required; no acceptance or publication yet.
+
+## Final diagnostic addendum (all three browsers)
+
+BOOK-COR-001 finished with 1,069 E2E passes, 20 failures and 45 skips; 249 accessibility passes, zero failures and 3 skips. Chromium and WebKit have six identical inventory failures each; Firefox has those six plus two English mobile reading scenarios (light/dark) failing the strict target-width assertion: measured 23.999984741210938 CSS px vs minimum 24. The 24px Axe checks passed in all engines. Increase the Starlight mobile language link minimum width and height to 26px to allow for subpixel rounding, retaining the strict >=24px checks unchanged. No editorial, other product, or test coverage changes. Full validation of the resulting candidate remains pending.
