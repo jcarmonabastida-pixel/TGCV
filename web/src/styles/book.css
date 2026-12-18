@@ -56,3 +56,10 @@ html[data-tgcv-book] .book-solution>summary .book-resource-icon{display:block;fl
 html[data-tgcv-book] .book-solution-body{padding:0 1rem 1rem;border-top:1px solid var(--sl-color-gray-5)}
 html[data-tgcv-book] .book-solution-original-heading{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;margin:0!important;padding:0!important}
 html[data-tgcv-book] .book-solution-original-heading:focus-within{position:static!important;width:auto!important;height:auto!important;clip-path:none;white-space:normal}
+
+/* Search visibility and keyboard access to horizontally scrollable tables. */
+html[data-tgcv-book] .sl-markdown-content [data-book-filter-item][hidden]{display:none!important}
+html[data-tgcv-book] .sl-markdown-content table[tabindex="0"]:focus-visible{outline:2px solid var(--book-tg);outline-offset:3px}
+html[data-tgcv-book] .book-search{display:flex;flex-direction:column;gap:.5rem;font-weight:600;max-width:28rem}
+html[data-tgcv-book] .book-search input{box-sizing:border-box;min-height:44px;width:100%;font:inherit;font-weight:400;padding:.5rem .75rem;border:1px solid var(--sl-color-gray-3);border-radius:4px;background:var(--sl-color-bg);color:var(--sl-color-text)}
+html[data-tgcv-book] .book-search input:focus-visible{outline:2px solid var(--book-tg);outline-offset:3px}

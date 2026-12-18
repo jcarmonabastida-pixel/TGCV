@@ -13,7 +13,7 @@ export function renderGlossary(lang, docs, catalog, originals, dispositions) {
   const index = items.map(x=>'- ['+escapeLabel(x.title)+'](#'+x.anchor+')').join('\n');
   const entries = items.map(({d,title,anchor})=>{
     const rendered=body(renderManuscript(d,originals.get(d.path),dispositions.get(d.path)));
-    return '<a id="'+anchor+'"></a>\n\n## '+title+'\n\n'+rendered.replace(/^\s*# [^\n]+\n/,'');
+    return '<a id="'+anchor+'" data-book-entry="glossary"></a>\n\n## '+title+'\n\n'+rendered.replace(/^\s*# [^\n]+\n/,'');
   });
   return front(lang==='es'?'Glosario':'Glossary')+index+'\n\n'+entries.join('\n\n');
 }

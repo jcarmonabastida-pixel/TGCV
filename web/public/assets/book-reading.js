@@ -36,8 +36,26 @@ if (/^\/(en\/)?library\/book(?:\/|$)/.test(location.pathname)) {
   // Search only existing editorial entries, without rewriting or inventing synonyms.
   const collection=location.pathname.match(/\/(glossary|references)\/?$/)?.[1];
   if(collection){
-   const anchors=[...main.querySelectorAll('a[id]')].filter(a=>collection==='references'?/^tv-ref-\d+$/.test(a.id):!!a.nextElementSibling?.matches('h2'));
-   const groups=anchors.map((a,i)=>{const nodes=[a];let n=a.nextElementSibling;while(n&&n!==anchors[i+1]){nodes.push(n);n=n.nextElementSibling;}return {anchor:a,nodes,text:nodes.map(n=>n.textContent).join(' ')};});
+   // Markdown can place anchors in paragraphs and Starlight wraps headings.
+   // Explicit generation markers identify entries independently of that markup.
+   const anchors=[...main.querySelectorAll('a[data-book-entry="'+collection+'"]')];
+   const entryUnits=anchors.map(anchor=>{
+    let unit=anchor;
+    while(unit.parentElement&&unit.parentElement!==main)unit=unit.parentElement;
+    return {anchor,unit};
+   }).filter(({unit})=>unit.parentElement===main);
+   const boundaries=new Set(entryUnits.map(({unit})=>unit));
+   const groups=entryUnits.map(({anchor,unit})=>{
+    const nodes=[unit];
+    for(let n=unit.nextElementSibling;n&&!boundaries.has(n);n=n.nextElementSibling){
+     // Bibliographic section headings and editorial notes are not citations.
+     if(collection==='references'&&n.matches('h1,h2,h3,h4,h5,h6,.sl-heading-wrapper,hr'))break;
+     nodes.push(n);
+    }
+    const indexLinks=collection==='glossary'?[...main.querySelectorAll('li > a[href^="#"]')].filter(a=>a.getAttribute('href')==='#'+anchor.id).map(a=>a.closest('li')).filter(li=>!nodes.some(n=>n.contains(li))):[];
+    [...nodes,...indexLinks].forEach(n=>n.setAttribute('data-book-filter-item',''));
+    return {anchor,nodes:[...nodes,...indexLinks],text:nodes.map(n=>n.textContent).join(' ')};
+   });
    const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase(es?'es':'en');
    if(groups.length){
     const label=document.createElement('label'),input=document.createElement('input'),status=document.createElement('p');
@@ -48,6 +66,19 @@ if (/^\/(en\/)?library\/book(?:\/|$)/.test(location.pathname)) {
     const reveal=()=>{if(!location.hash)return;let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}if(groups.some(g=>g.anchor.id===id)){input.value='';apply();document.getElementById(id)?.scrollIntoView();}};
     window.addEventListener('hashchange',reveal);
    }
+  }
+  // A genuinely scrollable table must enter the keyboard tab order.
+  // Recheck after fonts, resizing, and opening a previously hidden solution.
+  const tables=[...main.querySelectorAll('table')].filter(t=>!t.hasAttribute('tabindex'));
+  if(tables.length){
+   const refreshTables=()=>{for(const t of tables){
+    if(t.clientWidth>0&&t.scrollWidth>t.clientWidth)t.tabIndex=0;
+    else t.removeAttribute('tabindex');
+   }};
+   const observer=new ResizeObserver(refreshTables);
+   tables.forEach(t=>observer.observe(t));
+   refreshTables();document.fonts.ready.then(refreshTables);
+   window.addEventListener('resize',refreshTables,{passive:true});
   }
   const index=main.querySelector('.book-index');
   if(index){

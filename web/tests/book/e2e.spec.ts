@@ -95,10 +95,28 @@ for (const lang of ['es', 'en'] as const) {
       await expect(search).toBeVisible();
       const status = page.locator('.sl-markdown-content [role=status]');
       await expect(status).toHaveText(count + ' / ' + count);
+      const entries = page.locator('.sl-markdown-content a[data-book-entry="'+route.slice(0,-1)+'"]');
+      await expect(entries).toHaveCount(count);
+      const hidden = page.locator('.sl-markdown-content [data-book-filter-item][hidden]');
+      // A real query must exclude some entries and preserve at least one match.
+      const query = route === 'glossary/' ? await entries.evaluateAll(nodes => {
+        const ids = new Set(nodes.map(n => n.id));
+        const labels = [...document.querySelectorAll('.sl-markdown-content li a[href^="#"]')]
+          .filter(a => ids.has(a.getAttribute('href')!.slice(1)))
+          .map(a => a.textContent!.trim()).filter(Boolean).sort((a, b) => b.length - a.length);
+        return labels[0];
+      }) : 'Meadows';
+      expect(query).toBeTruthy();
+      await search.fill(query);
+      await expect.poll(async () => Number((await status.textContent())?.split(' / ')[0])).toBeGreaterThan(0);
+      await expect.poll(async () => Number((await status.textContent())?.split(' / ')[0])).toBeLessThan(count);
+      expect(await hidden.count()).toBeGreaterThan(0);
       await search.fill('zzzz-no-match-98765');
       await expect(status).toHaveText('0 / ' + count);
+      expect(await entries.evaluateAll(nodes => nodes.every(n => !!n.closest('[data-book-filter-item][hidden]')))).toBe(true);
       await search.fill('');
       await expect(status).toHaveText(count + ' / ' + count);
+      await expect(hidden).toHaveCount(0);
     }
   });
 
@@ -110,6 +128,18 @@ for (const lang of ['es', 'en'] as const) {
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       await page.evaluate(() => document.fonts.ready);
       const main = page.locator('.sl-markdown-content');
+      await expect.poll(() => main.locator('table').evaluateAll(tables => tables.filter(t => t.clientWidth > 0 && t.scrollWidth > t.clientWidth).every(t => t.getAttribute('tabindex') === '0'))).toBe(true);
+      for (const table of await main.locator('table[tabindex="0"]').all()) {
+        await table.focus();
+        await expect(table).toBeFocused();
+      }
+      const language = page.locator('.tgcv-starlight-header .header__languages a[hreflang]');
+      if ((page.viewportSize()?.width ?? 0) <= 480) {
+        const box = await language.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.width).toBeGreaterThanOrEqual(24);
+        expect(box!.height).toBeGreaterThanOrEqual(24);
+      }
       const figures = main.locator('img[src*="/assets/book/"]');
       await expect(figures).toHaveCount(11);
       for (const image of await figures.all()) {

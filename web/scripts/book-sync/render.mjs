@@ -31,7 +31,11 @@ export function renderBibliography(source) {
   const heading = source.lang === 'es' ? 'Referencias del capítulo 6' : 'Chapter 6 references';
   const entries = source.chapter.entries.map(e => {
     if (e.registry_ids.length !== 1 || !/^TV-REF-\d+$/.test(e.registry_ids[0])) throw new Error('Invalid bibliography identity');
-    return '<a id="'+e.registry_ids[0].toLowerCase()+'"></a>\n\n'+e.citation;
+    return '<a id="'+e.registry_ids[0].toLowerCase()+'" data-book-entry="references"></a>\n\n'+e.citation;
   });
-  return '---\ntitle: '+JSON.stringify(title)+'\n---\n\n'+source.appendix.body.replace(/^\s*# [^\n]+\n/,'')+'\n\n## '+heading+'\n\n'+entries.join('\n\n')+'\n';
+  // The registry is an internal editorial artifact, not a public destination.
+  const appendix = source.appendix.body.replace(/^\s*# [^\n]+\n/,'')
+    .replaceAll('[references/references.yml](../../../references/references.yml)', 'references/references.yml')
+    .replace(/<a id="(tv-ref-\d+)"><\/a>/g, '<a id="$1" data-book-entry="references"></a>');
+  return '---\ntitle: '+JSON.stringify(title)+'\n---\n\n'+appendix+'\n\n## '+heading+'\n\n'+entries.join('\n\n')+'\n';
 }
