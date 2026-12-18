@@ -4,6 +4,12 @@
 
 Dirección ha aprobado los ocho lotes de justificaciones ES/EN. La [decisión del 18 de diciembre](MOI-EDITORIAL-REV-001.md) incorpora tres sustituciones ES/EN y ratifica tres potenciales. Los lotes originales conservan la redacción histórica. Este documento conserva los textos aprobados y no modifica el catálogo operativo.
 
+## Catálogo editorial aprobado
+
+El [catálogo editorial v1.0](MOI-CATALOG-EDITORIAL-v1.0.json) reúne las 83 justificaciones ES/EN y las 16 valoraciones ratificadas. Para integrarlo, cruzar los registros con el catálogo de base por la clave completa `op`, `need`, `area`. Mostrar una sola vez la justificación del idioma seleccionado. Las notas agrupadas anteriores quedan sustituidas en la capa editorial. Mantener el indicador `partial` para los tres casos metodológicos. Cuando no exista una valoración para la clave exacta, ambas dimensiones quedan indeterminadas.
+
+El archivo cubre las decisiones editoriales y conserva por separado los datos de base. La integración web y su validación quedan pendientes.
+
 ## Control de cobertura
 
 El cruce con el [catálogo documental](MOI-CATALOG-DATA-v0.2.1.json) por oportunidad, necesidad y ámbito cubre las 83 relaciones una sola vez. Coinciden los 59 vínculos directos y los 24 complementarios. Hay 83 textos distintos en cada idioma. Los identificadores son internos.
@@ -23,9 +29,9 @@ El cruce con el [catálogo documental](MOI-CATALOG-DATA-v0.2.1.json) por oportun
 
 Cada valoración se limita a la combinación indicada. Las otras 67 relaciones conservan potencial y madurez indeterminados. La relación directa o complementaria expresa el vínculo con la necesidad. El potencial se valora por separado.
 
-Se propone mantener 13 valoraciones de madurez conceptual y 3 de madurez metodológica parcial. En estas últimas el campo `partial` del catálogo es verdadero. El [ciclo VALUE](https://github.com/jcarmonabastida-pixel/TGCV/blob/47247a5141d35b569e6145648f4a287f8c544f3d/05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md) documenta fases aplicables. Sigue pendiente validar su aplicación específica. Los ejemplos son hipotéticos.
+Dirección ratifica 13 valoraciones de madurez conceptual y 3 de madurez metodológica parcial. En estas últimas el campo `partial` del catálogo es verdadero. El [ciclo VALUE](https://github.com/jcarmonabastida-pixel/TGCV/blob/47247a5141d35b569e6145648f4a287f8c544f3d/05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md) documenta fases aplicables. Sigue pendiente validar su aplicación específica. Los ejemplos son hipotéticos.
 
-Dirección ratificó el potencial de OP-05, OP-11 y OP-14 solo en los contextos indicados. Quedan en revisión los otros 13 potenciales. La decisión no modifica las valoraciones de madurez. Las observaciones se basan en los ejemplos aprobados, las dimensiones y las limitaciones documentadas de cada oportunidad.
+Dirección ratificó el potencial de OP-05, OP-11 y OP-14 solo en los contextos indicados. La [segunda decisión](MOI-EDITORIAL-REV-002.md) ratifica los 13 potenciales restantes y las 16 valoraciones de madurez. Las observaciones se basan en los ejemplos aprobados, las dimensiones y las limitaciones documentadas de cada oportunidad.
 
 | Contexto | Potencial | Madurez | Fundamento y reserva |
 |---|---|---|---|
