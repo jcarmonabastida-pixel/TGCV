@@ -1,6 +1,6 @@
 # TGCV Web · Conecta — Experience v0.2
 
-**Estado:** diseño v0.2 conforme por Dirección el 2026-12-18, con autorización de implementación y persistencia limitada a `web/pt1-6-conecta-001` y `strategy/tgcv-web-master`. Candidato [0eb4b77bc59e775d823fcbb309ec447e342d004e](https://github.com/jcarmonabastida-pixel/TGCV/commit/0eb4b77bc59e775d823fcbb309ec447e342d004e). Pendiente compilación integrada y QA; no autoriza Actions, integración, aceptación final, activación del canal ni publicación.
+**Estado:** diseño v0.2 conforme por Dirección el 2026-12-18, con autorización de implementación y persistencia limitada a `web/pt1-6-conecta-001` y `strategy/tgcv-web-master`. Candidato [0eb4b77bc59e775d823fcbb309ec447e342d004e](https://github.com/jcarmonabastida-pixel/TGCV/commit/0eb4b77bc59e775d823fcbb309ec447e342d004e). Revisión visual de la previsualización integrada conforme por Dirección el 2026-12-18 («Revisado. Conforme»). Se autoriza preparar el modo focalizado `conecta` y la reconciliación documental, candidato de QA [0ea1d0c0fc186d77f92b2ed9725d222ba45e028b](https://github.com/jcarmonabastida-pixel/TGCV/commit/0ea1d0c0fc186d77f92b2ed9725d222ba45e028b), con idéntico árbol web. Pendiente despacho expresamente autorizado de QA hospedada, integración, aceptación final, activación del canal y publicación.
 
 ## 1. Propósito y referencias
 
@@ -70,4 +70,4 @@ El prototipo y el candidato técnico utilizan controles deshabilitados; el candi
 
 ## 6. Fuera de alcance
 
-No implementar backend de contacto, gestión de comunidad, alta de miembros, repositorio público, publicación, guía PT2.5 ni políticas PT2.6 en este borrador. Se preservan main, rama de integración, Libro, dependencias, workflow y estados TRACK. La recepción técnica y la decisión de publicación siguen pendientes. Los campos propuestos no constituyen una definición de tratamiento de datos.
+No implementar backend de contacto, gestión de comunidad, alta de miembros, repositorio público, publicación, guía PT2.5 ni políticas PT2.6 en este borrador. Se preservan main, rama de integración, Libro, dependencias y estados TRACK. La extensión del workflow en la rama candidata se limita al modo focalizado `conecta`, sin lanzamiento ni modificación del workflow de integración. La recepción técnica y la decisión de publicación siguen pendientes. Los campos propuestos no constituyen una definición de tratamiento de datos.

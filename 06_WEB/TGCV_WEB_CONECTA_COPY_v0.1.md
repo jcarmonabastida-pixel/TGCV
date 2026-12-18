@@ -1,5 +1,5 @@
 # TGCV Web · Conecta — Copy v0.1
-**Estado:** diseño editorial aprobado por Dirección el 2026-12-18 (revisión visual v0.2 con iconografía), implementado en [0eb4b77bc59e775d823fcbb309ec447e342d004e](https://github.com/jcarmonabastida-pixel/TGCV/commit/0eb4b77bc59e775d823fcbb309ec447e342d004e), rama `web/pt1-6-conecta-001`. Candidato pendiente de build integrado, QA y aceptación técnica/humana de PT1.6. Contacto y guía no habilitados.
+**Estado:** diseño editorial aprobado por Dirección el 2026-12-18 (revisión visual v0.2 con iconografía), implementado en [0eb4b77bc59e775d823fcbb309ec447e342d004e](https://github.com/jcarmonabastida-pixel/TGCV/commit/0eb4b77bc59e775d823fcbb309ec447e342d004e), rama `web/pt1-6-conecta-001`. Dirección declara conforme la revisión visual de la previsualización integrada el 2026-12-18 («Revisado. Conforme»). Candidato de QA [0ea1d0c0fc186d77f92b2ed9725d222ba45e028b](https://github.com/jcarmonabastida-pixel/TGCV/commit/0ea1d0c0fc186d77f92b2ed9725d222ba45e028b), con idéntico árbol web. Pendiente QA hospedada y aceptación definitiva de PT1.6. Contacto y guía no habilitados.
 
 ## 1. Hero
 **ES:** Conecta
