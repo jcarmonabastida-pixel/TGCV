@@ -54,23 +54,38 @@ for (const lang of ['es', 'en'] as const) {
     page.on('pageerror', error => errors.push(error.message));
     // Each locale has 12 book routes: cover, contents, part introduction, six chapters, synthesis, glossary, references.
     const targets = new Map<string, Set<string>>();
+    const inbound = new Set<string>();
+    const canonicalPath = (path: string) => path.replace(/\/?$/, '/');
     for (const route of routes) {
       expect((await page.goto(base + route))?.status(), base + route).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expect(page.locator('html')).toHaveAttribute('data-tgcv-book', '');
       const main = page.locator('.sl-markdown-content');
       await expect(main).toBeVisible();
-      const links = await main.locator('a[href]').evaluateAll(nodes => nodes.map(a => (a as HTMLAnchorElement).href));
-      for (const href of links) {
+      // Audit every link inside the book content plus real links to this locale's
+      // book in Starlight navigation (including the cover, not linked by the prose).
+      const contentLinks = await main.locator('a[href]').evaluateAll(nodes => nodes.map(a => (a as HTMLAnchorElement).href));
+      const navigationLinks = await page.locator('a[href]').evaluateAll((nodes, root) =>
+        nodes.map(a => (a as HTMLAnchorElement).href).filter(href => {
+          const url = new URL(href);
+          return url.origin === location.origin && url.pathname.replace(/\/?$/, '/').startsWith(root);
+        }), base);
+      await expect(main.locator('a[href*="references/references.yml"]')).toHaveCount(0);
+      for (const href of [...new Set([...contentLinks, ...navigationLinks])]) {
         const url = new URL(href, page.url());
         if (url.origin !== new URL(page.url()).origin) continue;
         const key = url.pathname + url.search;
+        if (canonicalPath(url.pathname) !== canonicalPath(new URL(page.url()).pathname)) {
+          inbound.add(canonicalPath(url.pathname));
+        }
         const anchors = targets.get(key) ?? new Set<string>();
         if (url.hash.length > 1) anchors.add(decodeURIComponent(url.hash.slice(1)));
         targets.set(key, anchors);
       }
     }
-    expect(targets.size).toBeGreaterThanOrEqual(routes.length);
+    // A numeric count could be satisfied by an accidental or broken URL.
+    // Instead require a real cross-page link to every admitted book route.
+    expect(routes.map(route => base + route).filter(path => !inbound.has(path)), 'Book routes without inbound navigation').toEqual([]);
     const failures: string[] = [];
     for (const [url, anchors] of targets) {
       const response = await page.request.get(url);
