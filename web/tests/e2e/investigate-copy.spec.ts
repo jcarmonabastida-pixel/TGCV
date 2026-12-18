@@ -10,7 +10,7 @@ const approvedBody = {
   es: [
     'Comprender cómo evolucionan las posibilidades de transformación',
     'Investigamos cómo se configuran y evolucionan las posibilidades de transformación de los sistemas, cómo podemos anticipar sus cambios y en qué condiciones pueden contribuir a la construcción de valor.',
-    'Descubre la investigación →',
+    'Conoce la investigación →',
     'Las posibilidades de transformación también cambian',
     'Cuando un sistema se transforma, no solo puede cambiar su estado. También pueden cambiar las transformaciones que están a su alcance.',
     'La evolución de sus capacidades, relaciones, dependencias y condiciones puede abrir nuevas posibilidades, cerrar otras o reconfigurar las existentes.',
@@ -66,7 +66,7 @@ const approvedBody = {
   en: [
     'Understanding how possibilities for transformation evolve',
     'We study how possibilities for transformation in systems take shape and evolve, how we might anticipate changes and under what conditions they may contribute to value creation.',
-    'Explore the research →',
+    'Get to know the research →',
     'The possibilities for transformation change too',
     'When a system changes, its state may change. So may the transformations available to it.',
     'As capabilities, relationships, dependencies and conditions evolve, new possibilities may emerge, others may disappear and existing ones may be reconfigured.',

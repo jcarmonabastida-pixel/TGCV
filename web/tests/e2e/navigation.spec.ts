@@ -19,14 +19,16 @@ async function exposeNavigation(page: Page) {
 
 async function expectHomeDestination(page: Page, link: Locator) {
   await expect(link).toBeVisible();
+  const label = (await link.innerText()).trim();
   const path =
     (await link.innerText()).trim() === 'Conocer la investigación'
       ? '/investiga/'
       : ['Explorar el programa', 'Descubrir la propuesta'].includes((await link.innerText()).trim())
         ? '/explora/'
-        : ['Conoce los fundamentos en Aprende.', 'Explorar los contenidos'].includes((await link.innerText()).trim())
+        : ['Aprende sus fundamentos', 'Explorar los contenidos'].includes((await link.innerText()).trim())
           ? '/aprende/'
-          : ['Ver el demostrador', 'Ver experiencias'].includes((await link.innerText()).trim()) ? '/experimenta/' : '/';
+          : ['Ver el demostrador', 'Ver experiencias'].includes((await link.innerText()).trim()) ? '/experimenta/' : label === 'Conocer cómo participar' || await link.evaluate(el => el.classList.contains('header__identity')) ? '/' : undefined;
+  if (!path) throw new Error('Unrecognised Home destination: ' + label);
   await expect(link).toHaveAttribute('href', path);
 
   const response = await page.request.get(path);
@@ -74,7 +76,7 @@ test.describe('Home — navegación y enlaces', () => {
     await expectHomeDestination(
       page,
       page.getByRole('link', {
-        name: 'Conoce los fundamentos en Aprende.',
+        name: 'Aprende sus fundamentos',
         exact: true,
       }),
     );

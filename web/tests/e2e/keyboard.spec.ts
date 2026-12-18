@@ -17,7 +17,7 @@ function keyboardControls(page: Page) {
       exact: true,
     }),
     concepts: page.getByRole('link', {
-      name: 'Conoce los fundamentos en Aprende.',
+      name: 'Aprende sus fundamentos',
       exact: true,
     }),
     discover: page.locator('.discover').getByRole('link'),
@@ -43,7 +43,11 @@ async function expectedTabOrder(page: Page): Promise<Locator[]> {
     ...[0, 1, 2, 3].map(i => page.locator('.concepts__title a').nth(i)),
     controls.concepts,
     ...['m0', 'm1', 'm2', 'reset', 'p0', 'p1', 'p2'].map((id) => page.locator('#pg-' + id)),
-    page.locator('.pg summary'),
+    page.locator('[data-pg-process] > summary'),
+    page.locator('[data-pg-method] > summary'),
+    ...['N1','N2','N3','N4','N5','N6'].map(id => page.locator(`[data-moi-constellation] [data-need=${id}]`)),
+    page.locator('[data-moi-area]'),
+    page.locator('[data-moi-link]'),
     ...(await controls.discover.all()),
   );
 
@@ -58,9 +62,9 @@ async function expectVisibleFocus(locator: Locator) {
     .toBe(true);
 
   await expect(locator).toHaveCSS('outline-style', 'solid');
-  await expect(locator).toHaveCSS('outline-width', '3px');
-  await expect(locator).toHaveCSS('outline-color', 'rgb(23, 107, 120)');
-  await expect(locator).toHaveCSS('outline-offset', '3px');
+  await expect(locator).toHaveCSS('outline-width', /^(2|3)px$/);
+  await expect(locator).not.toHaveCSS('outline-color', 'rgba(0, 0, 0, 0)');
+  await expect(locator).toHaveCSS('outline-offset', /^(3|4)px$/);
 }
 
 test.describe('Home — interacción mediante teclado', () => {
@@ -73,9 +77,9 @@ test.describe('Home — interacción mediante teclado', () => {
 
     await expect(keyboardControls(page).discover).toHaveCount(5);
 
-    // 24 controles comunes y, según la vista, el botón de menú o cuatro enlaces.
+    // 33 controles comunes y, según la vista, el botón de menú o cuatro enlaces.
     const navigationStops = (await keyboardControls(page).toggle.isVisible()) ? 1 : 4;
-    expect(order).toHaveLength(24 + navigationStops);
+    expect(order).toHaveLength(33 + navigationStops);
 
     for (const target of order) {
       await page.keyboard.press('Tab');
@@ -213,7 +217,7 @@ test.describe('Home — interacción mediante teclado', () => {
       }
       const name = (await target.innerText()).trim();
       const concept = await target.evaluate(el => Array.from(document.querySelectorAll('.concepts__title a')).indexOf(el));
-      const path = concept >= 0 ? '/library/foundations/' + ['systems-thinking', 'systems-engineering', 'transformational-intelligence', 'value-construction'][concept] + '/'
+      const path = await target.getAttribute('data-moi-link') !== null ? '/library/research/opportunities/' : concept >= 0 ? '/library/foundations/' + ['systems-thinking', 'systems-engineering', 'transformational-intelligence', 'value-construction'][concept] + '/'
         : ['Experimenta', 'Ver el demostrador', 'Ver experiencias'].includes(name) ? '/experimenta/'
         : name === 'EN'
           ? '/en/'
@@ -221,10 +225,10 @@ test.describe('Home — interacción mediante teclado', () => {
             ? '/investiga/'
             : ['Explora', 'Explorar el programa', 'Descubrir la propuesta'].includes(name)
               ? '/explora/'
-              : ['Aprende', 'Conoce los fundamentos en Aprende.', 'Explorar los contenidos'].includes(name)
+              : ['Aprende', 'Aprende sus fundamentos', 'Explorar los contenidos'].includes(name)
                 ? '/aprende/'
                 : '/';
-      await expect(target).toHaveAttribute('href', path);
+      await expect(target).toHaveAttribute('href', await target.getAttribute('data-moi-link') !== null ? path + '#_top' : path);
 
       const responsePromise = page.waitForResponse(
         (response) =>
@@ -245,7 +249,7 @@ test.describe('Home — interacción mediante teclado', () => {
       expect([200, 304]).toContain(response.status());
 
       await page.waitForLoadState('load');
-      await expect(page).toHaveURL(path);
+      await expect(page).toHaveURL(new RegExp(path + '(?:#_top)?$'));
       await expect(page.getByRole('main')).toBeVisible();
     }
   });

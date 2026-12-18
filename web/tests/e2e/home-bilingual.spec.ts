@@ -39,7 +39,7 @@ for (const lang of ['es', 'en']) {
       ]);
     }
     const actions = page.locator('main a');
-    await expect(actions).toHaveCount(12);
+    await expect(actions).toHaveCount(13);
     const concepts = page.locator('.concepts__title a');
     await expect(concepts).toHaveCount(4);
     for (const [i, slug] of ['systems-thinking', 'systems-engineering', 'transformational-intelligence', 'value-construction'].entries()) {
@@ -47,6 +47,10 @@ for (const lang of ['es', 'en']) {
     }
     for (const link of await actions.all()) {
       if (await link.evaluate(el => !!el.closest('.concepts__title'))) continue;
+      if (await link.getAttribute('data-moi-link') !== null) {
+        await expect(link).toHaveAttribute('href', path + 'library/research/opportunities/#_top');
+        continue;
+      }
       if (['Ver el demostrador', 'Ver experiencias', 'View the demo', 'View experiences'].includes((await link.innerText()).trim())) {
         await expect(link).toHaveAttribute('href', en ? '/en/experiment/' : '/experimenta/');
         await expect(link).not.toHaveAttribute('aria-description', /.+/);
@@ -68,11 +72,12 @@ for (const lang of ['es', 'en']) {
         await expect(link).not.toHaveAttribute('aria-description', /.+/);
         continue;
       }
-      if (/^(Conoce los fundamentos en Aprende\.|Explore the foundations in Learn\.|Explorar los contenidos|Explore the content)$/.test((await link.innerText()).trim())) {
+      if (/^(Aprende sus fundamentos|Learn their foundations|Explorar los contenidos|Explore the content)$/.test((await link.innerText()).trim())) {
         await expect(link).toHaveAttribute('href', en ? '/en/learn/' : '/aprende/');
         await expect(link).not.toHaveAttribute('aria-description', /.+/);
         continue;
       }
+      await expect(link).toHaveText(en ? 'Find out how to participate' : 'Conocer cómo participar');
       await expect(link).toHaveAttribute('href', path);
       await expect(link).toHaveAccessibleName(/\S/);
       await expect(link).toHaveAccessibleDescription(/pending|pendiente/);

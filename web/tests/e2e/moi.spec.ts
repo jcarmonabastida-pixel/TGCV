@@ -48,7 +48,7 @@ for (const lang of ['es','en'] as const) {
   await expect(map.locator('[data-results] article > details').last()).toHaveAttribute('open','');
   await switcher.click();
   await expect(page).toHaveURL(new RegExp('op='+id));
-  await expect(map.locator('[data-results] h4')).toHaveText(titles(lang)[0]);
+  await expect(map.locator('[data-results] h4')).toHaveText([titles(lang)[0]]);
   await page.reload();
   await expect(map.locator('[data-results] article')).toHaveCount(1);
   await map.locator('[data-return]').click();
