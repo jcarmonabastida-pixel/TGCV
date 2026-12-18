@@ -107,8 +107,8 @@
     }
   ],
   "activeData": "06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json",
-  "status": "consolidated-with-open-reservations",
-  "next": "Dispatch authorized MOI-only mode on exact candidate f81c125c1268813c1bddc37675ff15a5fb209042; verify run and web tree; global QA remains open",
+  "status": "Integrated human and editorial acceptance recorded; technical evidence linkage and TRACK verification pending",
+  "next": "Link exact INT-008 evidence and verify TRACK; preserve historical inventory",
   "counts": {
     "opportunities": 16,
     "matches": 83,
@@ -768,5 +768,23 @@
       "status": "dispatch-pending",
       "fullRunStatus": "FAIL retained, 99 out-of-scope failures unresolved"
     }
+  },
+  "int009": {
+    "date": "2026-12-18",
+    "acceptance": "human 7/7; editorial approved",
+    "actCommit": "574a03bcc883ed313d0d07daf567b2dd5d474f7d",
+    "catalogBlob": "63d6f85570787464a7774fa0a2555d1a1b29d314",
+    "checks": {
+      "matches": 83,
+      "unique": 83,
+      "characterizations": 16,
+      "uncharacterized": 67,
+      "allExact": true,
+      "bilingual": true,
+      "noInheritance": true
+    },
+    "technicalCandidate": null,
+    "reservations": "Historical technical reservations retained until evidenced",
+    "tracking": "No independent WP; no state transition established; verification pending"
   }
 }
