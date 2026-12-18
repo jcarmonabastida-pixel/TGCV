@@ -958,3 +958,7 @@ Los parámetros válidos `need` y `area` conservan la selección al navegar, rec
 ## MOI-INT-009 · Aceptación integrada (2026-12-18)
 
 Dirección confirma 7/7 comprobaciones humanas de MOI-INT-008 y acepta el catálogo contextual: 83 correspondencias, 16 caracterizadas y 67 sin caracterizar con justificación contextual aprobada. Potencial y madurez corresponden al contexto exacto, sin herencia automática. «Sin caracterizar» es un estado válido, no un defecto. Esta decisión sustituye los estados anteriores de aceptación editorial pendiente, sin alterar los resultados históricos ni dar por resueltas reservas técnicas sin evidencia. Se conserva la experiencia bilingüe Home–Starlight y el copy aprobado. [Acta de Dirección](MOI/MOI-INT-009.md). SHA técnico exacto de INT-008 pendiente de vinculación; no implica publicación ni modificación de main.
+
+## INC-WEB-INTEGRATION-001 · Aceptación y cierre (2026-12-18)
+
+Dirección confirma en [candidato acumulativo](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5) Home con MOI integrado y Playground desplegable, conservando el diseño y correctivos aprobados, sin duplicar experiencias en Experimenta. [Acta](development/work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md). La base MOI actualizada está incorporada en el candidato. Sin cambios de copy ni alteración de reservas de MOI-INT-009.

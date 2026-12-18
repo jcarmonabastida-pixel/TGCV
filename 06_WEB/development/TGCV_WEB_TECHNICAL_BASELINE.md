@@ -1,5 +1,9 @@
 # TGCV — Línea base técnica y visual
 
+## INC-WEB-INTEGRATION-001 · Aceptación y cierre (2026-12-18)
+
+**Referencia técnica acumulativa vigente:** [38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5) de `web/integration-current-001`. [Acta](work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md) · [run multimotor PASS](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50330858546). Esta actualización prevalece sobre referencias técnicas anteriores para continuidad web, no sobre especificaciones de diseño y autoridad editorial. Base MOI `b34891fcf06b29f32d3cc5ca3718ad8fdde203bc` verificada como antecesor. El Libro se genera desde la fuente editorial `5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f` mediante staging determinista y preview aislada, **sin promoción**; el build ordinario sin esta generación no representa la experiencia del Libro validada. Mantener `mode=book` para regresión integral, anclas y rutas exactas; SHA, árbol y fuente editorial fijados. Starlight móvil: selector de idioma mínimo 26 × 26 CSS px; tablas con overflow accesibles por teclado; buscadores del glosario y referencias actúan sobre entradas reales y conservan el contenido y anclas originales. No modifica lockfile, diseño histórico, ni autoriza publicación.
+
 ## Referencia vigente · 2026-12-14
 
 [159b177f](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#aj-01-a-aj-05) en web/design-ref-001 fija la referencia técnica y visual ES/EN. Conservar Brand, los criterios de reflujo, la tipografía y los componentes compartidos. Las variantes locales se aplican solo a sus secciones.

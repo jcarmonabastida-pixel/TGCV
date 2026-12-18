@@ -1,5 +1,9 @@
 # TGCV — Mapa de fuentes autorizadas
 
+## INC-WEB-INTEGRATION-001 · Aceptación y cierre (2026-12-18)
+
+Para continuidad de implementación y QA acumulativa consultar el candidato [38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5) en `web/integration-current-001`, aceptado por Dirección en [acta](work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md); no usar ramas obsoletas como base. La autoridad de los maestros Copy/Experience, corpus científico y manuscrito permanece separada. El Libro Parte I está validado con generación aislada y fuente `5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f`; no se confunde preview con promoción o publicación.
+
 ## DEC-WEB-PT1.3-DESIGN-001 · Investiga
 
 [Investigate Copy v1.0](../TGCV_WEB_INVESTIGATE_COPY_v1.0.md) y [Investigate Experience v1.0](../TGCV_WEB_INVESTIGATE_EXPERIENCE_v1.0.md) son las fuentes específicas de texto y experiencia. El [boceto v2](../design/investiga-v2/TGCV-Investiga-boceto-v2.html) fija la composición, subordinada a las reglas transversales. El [candidato](https://github.com/jcarmonabastida-pixel/TGCV/commit/8d5bacc713b8fa7097f48da3e82d1a112663291a) acredita implementación y Footer, sin autoridad editorial. Consultar [huellas de originales](../design/investiga-v2/SHA256SUMS). F3 controla el alcance científico. Elevar discrepancias a Dirección.

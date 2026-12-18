@@ -508,3 +508,7 @@ Hito transversal sin WP independiente: no crear un paquete ni modificar estados 
 ## MOI-INT-009 · Aceptación integrada (2026-12-18)
 
 Dirección confirma 7/7 comprobaciones humanas. Catálogo editorial verificado: 83 correspondencias únicas, 16 caracterizaciones exactas y 67 sin caracterizar; justificaciones ES/EN y ausencia de herencia. [Acta](../MOI/MOI-INT-009.md). Maestros Home, Starlight y Blueprint reconciliados. Hito transversal sin WP independiente ni transición acreditada de los 46 WP, conforme a DEC-WEB-TRACK-007. Se preservan reservas técnicas y queda pendiente vincular el SHA de INT-008 y verificar TRACK. No publicación ni main.
+
+## INC-WEB-INTEGRATION-001 · Aceptación y cierre (2026-12-18)
+
+PASS técnico 1.512/1.512 y aceptación humana favorable 7/7 de Dirección sobre [38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5); [run](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50330858546). [Acta de cierre](work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md). La incidencia de regresión queda cerrada. La base MOI y correctivos acumulados se conservan; Experimenta contenedor ES/EN y Parte I Libro preview-only verificados. PT1.5 y PT2.4 listos para decisión formal separada; TRACK: reflejar los dos hitos sin cerrar los paquetes, sin cambios de otros WP. No publicar ni modificar main.

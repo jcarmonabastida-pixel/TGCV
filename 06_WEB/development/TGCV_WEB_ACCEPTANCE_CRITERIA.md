@@ -1,5 +1,9 @@
 # TGCV — Criterios de aceptación de la web
 
+## INC-WEB-INTEGRATION-001 · Aceptación y cierre (2026-12-18)
+
+Regresión acumulativa aceptada sobre [38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5) · [acta](work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md). No sustituir por conteos indirectos ni reducir la cobertura. Para Libro: 12 rutas ES y 12 EN con navegación real, respuesta HTTP y anclas válidas, 43 conceptos y 35 referencias por idioma consultables y filtrables, sin enlaces al registro interno; preservar términos y citas. Las tablas con desplazamiento horizontal entran en el orden de tabulación; el selector Starlight móvil reserva 26 × 26 px, con prueba estricta de al menos 24 px. Validar contenidos, navegación, MOI, Playground, Experimenta y Starlight en la misma revisión; utilizar `mode=book` (preview aislada) y distinguir PASS automatizado de aceptación humana. Mantener reservas de accesibilidad y de publicación no cubiertas.
+
 ## Consolidación vigente · PT2.2-COR-008-A · aceptación de diseño por Dirección · 2026-12-15
 
 Referencia congelada: [c23bdea423d8045439df37242de631ab2f09cf0b](https://github.com/jcarmonabastida-pixel/TGCV/commit/c23bdea423d8045439df37242de631ab2f09cf0b), rama web/pt2-2-cor-008. Dirección da por bueno el diseño y AJ-18–22 tras revisiones sucesivas y comprobación real final ES escritorio y móvil 390×844. No reabrir diseño salvo defecto acreditado. Esta consolidación prevalece sobre estados de diseño pendientes y expectativas incompatibles anteriores, sin eliminar historial ni levantar puertas editoriales, técnicas o de publicación.

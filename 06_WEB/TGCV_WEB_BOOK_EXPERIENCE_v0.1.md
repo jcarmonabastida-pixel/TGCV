@@ -192,3 +192,7 @@ Paleta normativa de derivados SVG para este corpus (atributos fill/stroke explí
 | #D0D5D5 | #829092 |
 
 Para nuevos SVG, inventariar colores, revisar superficies y primer plano, validar ambas lenguas y temas antes de admitir cambios de paleta. Conservar originales y trazabilidad BE12. Regeneración, pruebas de regresión y QA integrado pendientes; no autoriza publicación.
+
+## INC-WEB-INTEGRATION-001 · Aceptación y cierre (2026-12-18)
+
+Parte I ES/EN: experiencia integrada aceptada en previsualización aislada del [candidato](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5), fuente editorial `5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f`; [acta](development/work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md). QA multimotor PASS y revisión humana: portada, índice, seis capítulos, glosario, referencias, ilustraciones, ampliación y soluciones razonadas. El glosario conserva 43 entradas y referencias 35 por idioma con anclas estables; filtro real sobre las entradas, sin alterar los originales. El nombre del registro bibliográfico interno se conserva como texto, no enlace. Desplazamiento horizontal de tablas accesible por teclado. Esta aceptación actualiza los estados pendientes de QA integrado dentro de la incidencia; no acredita promoción de contenido, cierre formal PT2.4, Partes II/III ni publicación.

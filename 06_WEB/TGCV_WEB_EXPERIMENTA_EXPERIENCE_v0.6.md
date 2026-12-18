@@ -29,3 +29,7 @@ Dirección consolida la arquitectura de v0.5 y aprueba dos cambios de redacción
 Referencias vigentes · [Boceto](design/experimenta-v0.6/TGCV-Experimenta-boceto-v0.6.html) · [Experience](TGCV_WEB_EXPERIMENTA_EXPERIENCE_v0.6.md) · [Copy](TGCV_WEB_EXPERIMENTA_COPY_v0.6.md).
 
 Se avanza con el contenedor bilingüe PT1.5. Quedan pendientes las pruebas de integración, la revisión visual y la aceptación del paquete. PT4.10 mantiene el montaje y PT4.11 la guía y la aceptación funcional.
+
+## INC-WEB-INTEGRATION-001 · Aceptación y cierre (2026-12-18)
+
+El contenedor ES/EN integrado sobre [38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5) supera QA integral y revisión humana de Hero, composición y espacio protagonista; [acta](development/work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md). Hero original verificado por blob `9185572a1c895de26cc7482c2f1c13e39bec41f0`. La revisión visual/integración pendiente de esta versión se considera satisfecha dentro del alcance de la incidencia; el cierre formal PT1.5 sigue pendiente. PT4.10 conserva el montaje real y PT4.11 la guía y aceptación funcional; no hay CTA con destino simulado ni ejecución del demostrador acreditada.
