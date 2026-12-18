@@ -538,3 +538,7 @@ Actas y conciliación documental persistidas en [c9ebb853afdd760312ea1e40a637d7d
 | TRACK-VIEW.json | `f399db5c85b9ac3ae171fa8126e9feb225c011648a1de39d0ec64386ccba5669` |
 
 La rama técnica `web/integration-current-001` se verifica intacta en `38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5`. Se mantienen las reservas de PT2.4 y PT4.3; no se ha promovido el Libro, autorizado nuevos WP ni intervenido main o producción. Cierre administrativo completo.
+
+## DEC-WEB-CONTINUITY-001 · Secuencia restante aprobada (2026-12-18)
+
+Dirección aprueba el [orden de ejecución](work-packages/EXEC-002/DEC-WEB-CONTINUITY-001.md): completar web principal (CTA, Conecta, contribución, corpus legal); reconciliar SP2-IE; experiencias interactivas (exploradores y demostrador, con dependencias y autorizaciones diferenciadas); guías, informes y aceptación integrada. La inspección del candidato acumulativo identifica CTAs ya diseñados, pendientes de activación en Explora, Investiga y Aprende, y copy histórico de Home. Propuesta precisa en la decisión, pendiente de conformidad; sin modificación técnica, de estados TRACK o de reservas. No autoriza promoción ni publicación.
