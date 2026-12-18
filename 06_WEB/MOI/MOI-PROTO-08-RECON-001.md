@@ -1,0 +1,9 @@
+# MOI-PROTO-08-RECON-001 · Reconciliación técnica
+
+Fecha 2026-12-18 CET. Candidato f81c125c1268813c1bddc37675ff15a5fb209042. Evidencia local aportada por Dirección: checkout exacto, Node 22.23.5/npm 10.9.9, npm ci PASS, Astro check 118 archivos 0 errores/avisos/hints, Vitest 6 archivos 29/29 PASS. ESLint 84 errores, Prettier 93 archivos FAIL. npm audit resumen 4 bajas/6 moderadas; detalle no disponible. Build/postbuild acreditado indirectamente por contrato Playwright (npm run build && preview, reuseExistingServer false; prebuild moi:check y visual:prepare, postbuild moi:bundle-check). 126/126 browser PASS y 121/121 pruebas específicas previas conservados.
+
+## Clasificación por procedencia
+Comparación GitHub 33298f5fb3429af48699f4ab27467a8cac171de4...f81c125c1268813c1bddc37675ff15a5fb209042: 32 archivos web cambiados. ESLint: 12 errores no-undef en cuatro archivos nuevos MOI (check-moi-bundle 3, moi-proto-07.test 2, prepare-moi-public 4, moi-query 3); 72 restantes en archivos no modificados respecto a base. No se ha ejecutado lint de base; atribución por identidad de archivos, no comparación dinámica. Prettier: 93 archivos globales, incluye archivos nuevos MOI y modificados y no modificados; no aplicar formato global. Configuración de globals Node/navegador requiere revisión transversal; no desactivar reglas indiscriminadamente. No ejecutar npm audit fix --force.
+
+## Dictamen provisional
+Favorable funcional y accesibilidad automatizada, con reservas de calidad estática y seguridad de dependencias pendientes de clasificación. No equivale a validate PASS ni cierre formal. Los 99 fallos no MOI del full anterior permanecen abiertos. Informes ZIP/capturas pendientes de inspección y custodia. Propuesta: tratar configuración lint y formato en correctivo transversal aislado, incluyendo archivos MOI; verificar no regresión y mantener candidato funcional intacto hasta autorización. No main, TRACK, publicación ni nuevos runs.
