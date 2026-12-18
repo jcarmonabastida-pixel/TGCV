@@ -2,9 +2,9 @@
 
 ## DEC-WEB-CTA-EXPERIMENTA-001 · Enmienda definitiva aprobada (2026-12-18)
 
-Dirección aprueba el texto definitivo, orientado a probar, interactuar y trabajar con el Demostrador Integrado TGCV, no a una presentación provisional. Los dos CTA de Home Hero están en imperativo (segunda persona en ES). La enmienda sustituye la propuesta previa «Conoce el demostrador» / «Get to know the demonstrator»; la revisión previa se conserva en Git. Candidato vigente [83e44905f52563cae8ac7c6f92c8417a3479df55](https://github.com/jcarmonabastida-pixel/TGCV/commit/83e44905f52563cae8ac7c6f92c8417a3479df55) en rama `web/cta-experimenta-cor-001`; revisión estática favorable, QA integral y aceptación técnica/humana pendientes. Prevalece sobre las referencias históricas que indiquen CTA deshabilitado, destino provisional o texto anterior. No acredita ejecución del Demostrador antes de PT4.10, guía ni publicación.
+Los CTA de las secciones previas al footer de Home, Explora, Investiga y Aprende se expresan en imperativo (segunda persona del singular en ES), al igual que sus invitaciones descriptivas. Se conserva la equivalencia editorial y funcional EN. La etiqueta «Prueba el demostrador» / «Try the demonstrator» invita a la experiencia funcional y evita repetir Experimenta / Experiment. Candidato vigente [4e515ea85009120fad329a0f76306b7bb33058a0](https://github.com/jcarmonabastida-pixel/TGCV/commit/4e515ea85009120fad329a0f76306b7bb33058a0) en rama `web/cta-experimenta-cor-001`, sobre la base acumulativa aceptada `38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5`. Revisión estática de alcance y sintaxis favorable; build, QA del nuevo candidato y aceptación humana pendientes. Prevalece sobre las referencias anteriores incompatibles; no acredita el motor, la guía, el cierre o la publicación.
 
-En la tarjeta final Experimenta / Experiment se sustituye la etiqueta anterior por «Experimenta con el demostrador →» / «Experiment with the demonstrator →» y se activa el enlace localizado a `/experimenta/` o `/en/experiment/`, conservando el texto descriptivo, composición y estilo. Conecta permanece pendiente.
+Los tres CTA del cierre son «Explora la investigación →», «Prueba el demostrador →» y «Participa →» (EN: «Explore the research →», «Try the demonstrator →», «Take part →»). Experimenta conserva su enlace localizado a `/experimenta/` o `/en/experiment/`; Conecta permanece pendiente. Se preservan las descripciones y destinos aprobados.
 
 Referencia editorial: TGCV-Aprende-boceto-v0.9.html. Transcripción del contenido principal aprobado. Header y Footer comunes quedan fuera de esta transcripción. Invitaciones sin destino operativo se muestran como texto, no enlaces ficticios.
 
@@ -41,8 +41,8 @@ Explora las lecturas →
 
 ### Continúa aprendiendo
 - Investiga — Conoce las preguntas, los métodos y las evidencias. — Explora la investigación →
-- Experimenta — Lleva los conceptos a la experiencia. — Experimenta con el demostrador →
-- Conecta — Comparte conocimiento y nuevas perspectivas. — Participar →
+- Experimenta — Lleva los conceptos a la experiencia. — Prueba el demostrador →
+- Conecta — Comparte conocimiento y nuevas perspectivas. — Participa →
 
 ## EN
 
@@ -77,7 +77,7 @@ Explore readings →
 
 ### Continue learning
 - Investigate — Discover the questions, methods and evidence. — Explore the research →
-- Experiment — Bring concepts into experience. — Experiment with the demonstrator →
+- Experiment — Bring concepts into experience. — Try the demonstrator →
 - Connect — Share knowledge and new perspectives. — Take part →
 
 ## Implementation constraints

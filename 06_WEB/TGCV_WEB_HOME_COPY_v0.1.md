@@ -2,9 +2,9 @@
 
 ## DEC-WEB-CTA-EXPERIMENTA-001 · Enmienda definitiva aprobada (2026-12-18)
 
-Dirección aprueba el texto definitivo, orientado a probar, interactuar y trabajar con el Demostrador Integrado TGCV, no a una presentación provisional. Los dos CTA de Home Hero están en imperativo (segunda persona en ES). La enmienda sustituye la propuesta previa «Conoce el demostrador» / «Get to know the demonstrator»; la revisión previa se conserva en Git. Candidato vigente [83e44905f52563cae8ac7c6f92c8417a3479df55](https://github.com/jcarmonabastida-pixel/TGCV/commit/83e44905f52563cae8ac7c6f92c8417a3479df55) en rama `web/cta-experimenta-cor-001`; revisión estática favorable, QA integral y aceptación técnica/humana pendientes. Prevalece sobre las referencias históricas que indiquen CTA deshabilitado, destino provisional o texto anterior. No acredita ejecución del Demostrador antes de PT4.10, guía ni publicación.
+Los CTA de las secciones previas al footer de Home, Explora, Investiga y Aprende se expresan en imperativo (segunda persona del singular en ES), al igual que sus invitaciones descriptivas. Se conserva la equivalencia editorial y funcional EN. La etiqueta «Prueba el demostrador» / «Try the demonstrator» invita a la experiencia funcional y evita repetir Experimenta / Experiment. Candidato vigente [4e515ea85009120fad329a0f76306b7bb33058a0](https://github.com/jcarmonabastida-pixel/TGCV/commit/4e515ea85009120fad329a0f76306b7bb33058a0) en rama `web/cta-experimenta-cor-001`, sobre la base acumulativa aceptada `38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5`. Revisión estática de alcance y sintaxis favorable; build, QA del nuevo candidato y aceptación humana pendientes. Prevalece sobre las referencias anteriores incompatibles; no acredita el motor, la guía, el cierre o la publicación.
 
-Home Hero: CTA principal «Explora el programa» / «Explore the programme» enlaza a Explora; CTA secundario «Prueba el demostrador» / «Try the demonstrator» enlaza a Experimenta. La tarjeta Experimenta dentro de Descubre TGCV utiliza «Experimenta con el demostrador» / «Experiment with the demonstrator» con flecha editorial. Ambos enlaces al Demostrador apuntan a `/experimenta/` o `/en/experiment/`. Copy de tarjeta ES: «Trabaja con modelos de sistemas, explora casos de uso y experimenta con nuevas posibilidades de transformación y construcción de valor.» EN: «Work with system models, explore use cases and experiment with new possibilities for transformation and value construction.». No se duplica ni altera el Playground o MOI de Home; no se promete una implementación ya disponible en esta fase.
+Home Hero: CTA principal «Explora el programa» / «Explore the programme» enlaza a Explora; CTA secundario «Prueba el demostrador» / «Try the demonstrator» enlaza a Experimenta. La tarjeta Experimenta dentro de Descubre TGCV utiliza «Prueba el demostrador» / «Try the demonstrator» con flecha editorial. Ambos enlaces al Demostrador apuntan a `/experimenta/` o `/en/experiment/`. Copy de tarjeta ES: «Trabaja con modelos de sistemas y explora casos de uso.» EN: «Work with system models and explore use cases.». No se duplica ni altera el Playground o MOI de Home; no se promete una implementación ya disponible en esta fase. Los cinco CTA finales son «Descubre la propuesta», «Conoce la investigación», «Explora los contenidos», «Prueba el demostrador» y «Conoce cómo participar».
 
 **Identifier:** TGCV-WEB-HOME-COPY-001  
 **Version:** 2.19<br>
@@ -104,31 +104,31 @@ Hay diferentes maneras de acercarte a TGCV, profundizar en sus ideas, experiment
 
 Comprende la propuesta de TGCV y las ideas que la sustentan.
 
-**Descubrir la propuesta**
+**Descubre la propuesta**
 
 **Investiga**
 
 Consulta las preguntas abiertas, los métodos y la evidencia disponible.
 
-**Conocer la investigación**
+**Conoce la investigación**
 
 **Aprende**
 
 Profundiza en los fundamentos y accede a cursos, guías y lecturas.
 
-**Explorar los contenidos**
+**Explora los contenidos**
 
 **Experimenta**
 
-Trabaja con modelos de sistemas, explora casos de uso y experimenta con nuevas posibilidades de transformación y construcción de valor.
+Trabaja con modelos de sistemas y explora casos de uso.
 
-**Experimenta con el demostrador**
+**Prueba el demostrador**
 
 **Conecta**
 
 Descubre cómo participar y contribuir al programa.
 
-**Conocer cómo participar**
+**Conoce cómo participar**
 
 ## 2.7 Footer
 
@@ -238,9 +238,9 @@ Build on the foundations and access courses, guides and readings.
 
 **Experiment**
 
-Work with system models, explore use cases and experiment with new possibilities for transformation and value construction.
+Work with system models and explore use cases.
 
-**Experiment with the demonstrator**
+**Try the demonstrator**
 
 **Connect**
 
