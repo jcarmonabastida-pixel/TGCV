@@ -1,6 +1,6 @@
 # Orientar decisiones hacia el valor · Revisión editorial ES/EN
 
-18 de diciembre de 2026 · Séptimo lote propuesto a Dirección. Aplica el [criterio aprobado](MOI-EDITORIAL-001.md) al [catálogo v0.2.1](MOI-CATALOG-DATA-v0.2.1.json).
+18 de diciembre de 2026 · Séptimo lote aprobado por Dirección. Aplica el [criterio aprobado](MOI-EDITORIAL-001.md) al [catálogo v0.2.1](MOI-CATALOG-DATA-v0.2.1.json).
 
 Abrir un punto de atención o ampliar el horario exige comparar costes y resultados. Para entender el valor de cada alternativa, importa saber a quién ahorra desplazamientos o ausencias del trabajo. Si se elige ampliar el horario, queda otra pregunta. ¿Cómo disponer de personal cualificado por las tardes? Los ejemplos son hipotéticos.
 
@@ -128,6 +128,6 @@ OP-14 / N5 / A5 · Complementaria · Potencial y madurez indeterminados
 
 **EN** Which new services could the team try out by investing in a shared test environment? Identify which experiments would be feasible there and what else it would take to offer the service to the public.
 
-## Decisión pendiente
+## Decisión de Dirección · 18 de diciembre de 2026
 
-Se proponen quince justificaciones bilingües, doce directas y tres complementarias. Las dos caracterizaciones provisionales siguen sujetas a revisión independiente. El catálogo operativo permanece sin cambios.
+Se aprueban quince justificaciones bilingües, doce directas y tres complementarias. Las dos caracterizaciones provisionales siguen sujetas a revisión independiente. El catálogo operativo permanece sin cambios.
