@@ -1,6 +1,6 @@
 # DEC-WEB-EXPERIMENTA-001 · Alcance de Experimenta
 **Fecha:** 2026-12-18
-**Estado:** decisiones de alcance expresadas por Dirección; composición y Copy v0.2 pendientes de revisión. No autoriza implementación, aceptación de PT1.5, cambio de TRACK ni publicación.
+**Estado:** decisiones de alcance expresadas por Dirección; composición y Copy v0.5 pendientes de revisión. No autoriza implementación, aceptación de PT1.5, cambio de TRACK ni publicación.
 
 ## Decisiones de Dirección
 1. El Playground reside en Home. No repetirlo en Experimenta ni crear una segunda instancia.
@@ -13,7 +13,7 @@
 Esta decisión prevalece sobre IA §29.7, Content Blueprint §20.5, los mapas y las tablas anteriores de Labs & Applications y las referencias incompatibles de PT1.5. Se conserva el historial sin hacer de los antiguos requisitos de catálogo y Aplicaciones condiciones de aceptación. PT1.5 se centra en la página contenedora ES/EN, accesibilidad, navegación e integración preparada; PT4.10 mantiene el montaje y PT4.11 la guía y aceptación funcional. Sin cambios en la WBS, en las autorizaciones F4, contenidos científicos, el MOI, Home, libro o publicación. Conservar los contratos del Demostrator Experience v0.3, particularmente §§6, 11, 50 y 62, y la separación TGCV–VALUE–ValueLabOS de TGCV-VALUE-IDENTITY-ARCH-001.
 
 ## Próxima revisión
-El borrador v0.2 deberá materializar esta arquitectura sin duplicar la pantalla de entrada ni simular funcionalidades; Hero y área de demostración se coordinarán con el diseño F4. La reflexión sobre ValueLabOS no es una autorización de lanzamiento, una nueva línea prioritaria de ejecución ni una decisión de exclusión definitiva. No se altera el estatuto de ninguno de los 46 WP.
+El boceto v0.5 deberá materializar esta arquitectura sin duplicar la pantalla de entrada ni simular funcionalidades; Hero y área de demostración se coordinarán con el diseño F4. La reflexión sobre ValueLabOS no es una autorización de lanzamiento, una nueva línea prioritaria de ejecución ni una decisión de exclusión definitiva. No se altera el estatuto de ninguno de los 46 WP.
 
 ## Enmienda de Dirección · CTA de la guía de uso · 2026-12-18
 
@@ -27,4 +27,9 @@ Dirección señala una incidencia con la imagen Hero del boceto y solicita aprov
 
 Dirección identifica como incorrecta la imagen del boceto v0.4. La referencia de activo de dicho ajuste queda expresamente sustituida por la familia visual aprobada DEC-WEB-HERO-001, custodiada en el commit `6f214b56bc3c4f9b5a8c2be81d53a0082d1269a0`, directorio `06_WEB/assets/TGCV-HERO-001/`. Para Experimenta se utilizará `hero-experimenta.webp` (blob Git `9185572a1c895de26cc7482c2f1c13e39bec41f0`), motivo «Configuraciones alternativas», original PNG de 1774 × 887 px. Referencia: [README de custodia](https://github.com/jcarmonabastida-pixel/TGCV/blob/6f214b56bc3c4f9b5a8c2be81d53a0082d1269a0/06_WEB/assets/TGCV-HERO-001/README.md).
 
-El boceto autocontenido `TGCV-Experimenta-boceto-v0.5.html` sustituye la imagen en ES y EN; conserva copy, composición, ancho editorial, CTA de guía, área del demostrador, identidad, temas y responsive de v0.4. No regenerar la imagen ni reutilizar el activo provisional v0.1. La revisión visual del boceto v0.5 y la custodia del propio HTML quedan pendientes; esta enmienda no constituye aceptación de PT1.5, autorización de implementación, publicación ni cambio de TRACK.
+El boceto autocontenido `TGCV-Experimenta-boceto-v0.5.html` sustituye la imagen en ES y EN; conserva copy, composición, ancho editorial, CTA de guía, área del demostrador, identidad, temas y responsive de v0.4. No regenerar la imagen ni reutilizar el activo provisional v0.1. La revisión visual del boceto v0.5 sigue pendiente. Esta enmienda no constituye aceptación de PT1.5, autorización de implementación, publicación ni cambio de TRACK.
+
+
+## Custodia del boceto · 2026-12-18
+
+El [HTML bilingüe v0.5](https://github.com/jcarmonabastida-pixel/TGCV/blob/0bd595fef3a5c446409caa197b7dda1933ece0ac/06_WEB/design/experimenta-v0.5/TGCV-Experimenta-boceto-v0.5.html) se recuperó del commit de custodia y coincide íntegramente con el archivo de referencia (263 475 bytes, SHA-256 `4bda9098119ded56ab5b68262216693ec525eab005545c251d49a1cf4ef6b048`). Ambas versiones incorporan el mismo WebP aprobado. Véanse [Experience](TGCV_WEB_EXPERIMENTA_EXPERIENCE_v0.5.md) y [Copy ES/EN](TGCV_WEB_EXPERIMENTA_COPY_v0.5.md).
