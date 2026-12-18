@@ -1,10 +1,10 @@
-# MOI · Propuesta de ratificación de potencial y madurez
+# MOI · Ratificación de potencial y madurez
 
-18 de diciembre de 2026 · Pendiente de decisión de Dirección
+18 de diciembre de 2026 · Aprobado por Dirección
 
-Se propone ratificar **13 potenciales y 16 valoraciones de madurez** en los contextos de este documento. La [decisión previa](https://github.com/jcarmonabastida-pixel/TGCV/blob/8b4e9589ad875f5a264b67d978967c8f6d3f841c/06_WEB/MOI/MOI-EDITORIAL-REV-001.md) conserva su alcance. Las otras 67 relaciones siguen indeterminadas en ambas dimensiones.
+Dirección ratifica **13 potenciales y 16 valoraciones de madurez** en los contextos de este documento. La [decisión previa](https://github.com/jcarmonabastida-pixel/TGCV/blob/8b4e9589ad875f5a264b67d978967c8f6d3f841c/06_WEB/MOI/MOI-EDITORIAL-REV-001.md) conserva su alcance. Las otras 67 relaciones siguen indeterminadas en ambas dimensiones.
 
-## Potenciales pendientes
+## Potenciales ratificados en esta decisión
 
 El potencial expresa la aportación que cabe explorar en cada contexto. No acredita resultados ni superioridad frente a otros métodos. El tipo de vínculo con la necesidad se conserva por separado.
 
@@ -46,7 +46,7 @@ La posibilidad conjunta depende de una compatibilidad técnica u organizativa a�
 
 Para los 13 casos conceptuales, el catálogo describe qué podría examinarse y recoge una carencia de procedimiento específico o de verificación. Los tres casos metodológicos parciales cuentan con fases identificables en el [ciclo VALUE](https://github.com/jcarmonabastida-pixel/TGCV/blob/47247a5141d35b569e6145648f4a287f8c544f3d/05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md). La calificación parcial conserva la reserva sobre su aplicación concreta.
 
-| Oportunidad / necesidad / ámbito | Madurez propuesta | Fundamento documental |
+| Oportunidad / necesidad / ámbito | Madurez ratificada | Fundamento documental |
 |---|---|---|
 | OP-01 / N5 / A1 | Conceptual | Representación candidata TI; falta procedimiento específico. |
 | OP-02 / N5 / A4 | Conceptual | Relaciones sistémicas y accesibilidad; falta método específico. |
@@ -69,8 +69,8 @@ En OP-13, DESIGN y DECIDE permiten formular alternativas y documentar la decisi�
 
 ## Alcance de la ratificación
 
-Para OP-05 / N5 / A1, OP-11 / N1 / A3 y OP-14 / N3 / A5 solo se somete a decisión la madurez conceptual. Sus potenciales ya están ratificados.
+Para OP-05 / N5 / A1, OP-11 / N1 / A3 y OP-14 / N3 / A5 se ratifica únicamente la madurez conceptual. Sus potenciales ya están ratificados.
 
-Si se aprueba el conjunto, los 16 contextos tendrán 9 potenciales diferenciales, 4 complementarios, 2 exploratorios y 1 transformador. Cada valoración queda vinculada a su combinación de oportunidad, necesidad y ámbito, sin extenderse a otras relaciones.
+Los 16 contextos tienen 9 potenciales diferenciales, 4 complementarios, 2 exploratorios y 1 transformador. Cada valoración queda vinculada a su combinación de oportunidad, necesidad y ámbito, sin extenderse a otras relaciones.
 
-Se han contrastado los 16 contextos del [catálogo](https://github.com/jcarmonabastida-pixel/TGCV/blob/8b4e9589ad875f5a264b67d978967c8f6d3f841c/06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json) con el [consolidado](https://github.com/jcarmonabastida-pixel/TGCV/blob/8b4e9589ad875f5a264b67d978967c8f6d3f841c/06_WEB/MOI/MOI-EDITORIAL-CONS-001.md). Esta propuesta conserva las 83 justificaciones ES/EN y deja pendiente la integración en la web.
+Se han contrastado los 16 contextos del [catálogo](https://github.com/jcarmonabastida-pixel/TGCV/blob/8b4e9589ad875f5a264b67d978967c8f6d3f841c/06_WEB/MOI/MOI-CATALOG-DATA-v0.2.1.json) con el [consolidado](https://github.com/jcarmonabastida-pixel/TGCV/blob/8b4e9589ad875f5a264b67d978967c8f6d3f841c/06_WEB/MOI/MOI-EDITORIAL-CONS-001.md). Esta decisión conserva las 83 justificaciones ES/EN y deja pendiente la integración en la web.
