@@ -523,3 +523,18 @@ Dirección autoriza el cierre formal de [PT1.5-CLOSE-001](work-packages/EXEC-002
 
 TRACK: sincronización de los tres eventos mediante operación atómica posterior; preservar los 43 WP restantes.
 
+
+## PT1.5 / PT2.4 / PT4.3 · Verificación de cierre administrativo
+
+Actas y conciliación documental persistidas en [c9ebb853afdd760312ea1e40a637d7d65ede743f](https://github.com/jcarmonabastida-pixel/TGCV/commit/c9ebb853afdd760312ea1e40a637d7d65ede743f). TRACK regenerado y publicado atómicamente en [5160da7dc830560e9cc58991aa38f4d32e2764e2](https://github.com/jcarmonabastida-pixel/TGCV/commit/5160da7dc830560e9cc58991aa38f4d32e2764e2), 46 WP, 157 registros (154 + 3), 30 aceptados y cerrados, 13 pendientes, 3 autorizados, cero pendientes de aceptación, ejecución, QA y bloqueo. Histórico previo conservado byte a byte; los otros 43 estados permanecen idénticos. Recuperación independiente desde el commit exacto y `track.py check`: PASS.
+
+[Visor TRACK en vivo](https://jcarmonabastida-pixel.github.io/TGCV-Tracking/): revisión 5160da7dc830560e9cc58991aa38f4d32e2764e2, consultada el 2026-12-18 (reloj mostrado por el visor 17:46:27); sincronizado, 65,2 % de aceptación por recuento, 157 resultados en histórico y descarga Excel «Huella verificada · 5160da7d». El SHA de datos del visor corresponde al commit de TRACK, no a este recibo documental posterior.
+
+| Producto | SHA-256 verificada |
+|---|---|
+| WP-HISTORY.csv | `3c15c1a3443c62d31b1520681fd027d2c13889e0ffeef4da7a8b42fdd583d9b9` |
+| WP-STATUS.csv | `44d6b37932554657d57d999659b66c058e87ef22f66c5e9f8cd9c0329ed9ad2f` |
+| TGCV-WEB-TRACK-001.xlsx | `d70f69c3b338d91fb6f8b5947975ae818179dc6d40e4ffbe11fe2a8dfb8bbbea` |
+| TRACK-VIEW.json | `f399db5c85b9ac3ae171fa8126e9feb225c011648a1de39d0ec64386ccba5669` |
+
+La rama técnica `web/integration-current-001` se verifica intacta en `38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5`. Se mantienen las reservas de PT2.4 y PT4.3; no se ha promovido el Libro, autorizado nuevos WP ni intervenido main o producción. Cierre administrativo completo.
