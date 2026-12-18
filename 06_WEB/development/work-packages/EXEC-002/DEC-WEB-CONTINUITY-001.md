@@ -2,11 +2,12 @@
 Fecha: 2026-12-18. Dirección: «De acuerdo con el orden de ejecución que propones».
 
 ## Referencias
-- Candidato acumulativo vigente: [1b1b848eaf6f4e06351708eec7837afca5ce30df](https://github.com/jcarmonabastida-pixel/TGCV/commit/1b1b848eaf6f4e06351708eec7837afca5ce30df), rama `web/integration-current-001` (correctivo CTA cerrado, run [50363986805](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50363986805)). Base histórica anterior `38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5` (regresión integral [50330858546](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50330858546)).
+- Candidato acumulativo vigente al 19-12-2026: [e7c7c3337795b68ace61e879ecf942b4b6499bc7](https://github.com/jcarmonabastida-pixel/TGCV/commit/e7c7c3337795b68ace61e879ecf942b4b6499bc7), rama `web/integration-current-001`. [PT1.6 aceptado y cerrado](PT1.6-CLOSE-001.md); 606 PASS acumulados. Siguiente PT2.5, sujeto a admisión/autorización.
+- Referencia acumulativa anterior: [1b1b848eaf6f4e06351708eec7837afca5ce30df](https://github.com/jcarmonabastida-pixel/TGCV/commit/1b1b848eaf6f4e06351708eec7837afca5ce30df), rama `web/integration-current-001` (correctivo CTA cerrado, run [50363986805](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50363986805)). Base histórica anterior `38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5` (regresión integral [50330858546](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50330858546)).
 - TRACK verificado: [5160da7dc830560e9cc58991aa38f4d32e2764e2](https://github.com/jcarmonabastida-pixel/TGCV/commit/5160da7dc830560e9cc58991aa38f4d32e2764e2), 46 WP, 157 registros, 30 aceptados y cerrados, 3 autorizados, 13 pendientes.
 
 ## Secuencia aprobada
-1. Completar web principal: correctivo CTA hacia Experimenta (aceptado y cerrado), PT1.6 Conecta ES/EN, PT2.5 guía de contribución y PT2.6 corpus legal y mapa de enlaces.
+1. Completar web principal: correctivo CTA hacia Experimenta (aceptado y cerrado), PT1.6 Conecta ES/EN (aceptado y cerrado), PT2.5 guía de contribución y PT2.6 corpus legal y mapa de enlaces.
 2. Reconciliar SP2-IE.1 a SP2-IE.5 con las evidencias de PT2.4 y determinar qué cierres corresponden sin repetir trabajo realizado. Parte I aceptada en previsualización aislada, no promovida; SP2-IE.5 capacidad permanente.
 3. Experiencias interactivas: especificar y autorizar exploradores de aprendizaje (F4 etapa 2, todavía sin nuevos WP aprobados); desarrollar e integrar el Demostrador TGCV mediante PT4.7, PT4.9 y PT4.10 previamente autorizados, respetando admisión y disponibilidad. Ambas líneas pueden avanzar con independencia cuando sus dependencias estén satisfechas.
 4. Guía definitiva y aceptación del Demostrador (PT4.11/PT2.7), informes PT1.7 y PT2.8, validación y aceptación final PT5.1. Los informes pueden prepararse antes cuando sus requisitos estén satisfechos. Preservar decisión independiente de promoción del Libro y publicación, y reservas PT1.1/PT4.3 y científicas vigentes.
