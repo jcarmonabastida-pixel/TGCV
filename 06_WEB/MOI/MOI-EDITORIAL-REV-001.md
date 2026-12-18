@@ -1,8 +1,8 @@
-# MOI · Resolución propuesta de tres reservas de potencial
+# MOI · Resolución aprobada de tres reservas de potencial
 
-18 de diciembre de 2026 · Pendiente de decisión de Dirección
+18 de diciembre de 2026 · Aprobado por Dirección
 
-La [consolidación aprobada en sus ocho lotes](https://github.com/jcarmonabastida-pixel/TGCV/blob/1ab8ebd36efdba38cc7ebd5cac15a6ecc8131226/06_WEB/MOI/MOI-EDITORIAL-CONS-001.md) conserva las 83 justificaciones. Esta propuesta revisa tres ejemplos de forma conjunta en ES y EN. El [catálogo documental](MOI-CATALOG-DATA-v0.2.1.json) mantiene sus valores provisionales. Las preguntas describen situaciones hipotéticas.
+La [consolidación aprobada en sus ocho lotes](https://github.com/jcarmonabastida-pixel/TGCV/blob/1ab8ebd36efdba38cc7ebd5cac15a6ecc8131226/06_WEB/MOI/MOI-EDITORIAL-CONS-001.md) conserva las 83 justificaciones. Esta decisión actualiza tres ejemplos de forma conjunta en ES y EN. El [catálogo documental](MOI-CATALOG-DATA-v0.2.1.json) mantiene sus valores provisionales. Las preguntas describen situaciones hipotéticas.
 
 ## Dictamen
 
@@ -10,17 +10,17 @@ Se propone conservar los tres potenciales con la redacción siguiente. Los tres 
 
 ## OP-05 · Diseñar intervenciones que abran nuevas posibilidades
 
-N5 · Innovar y transformar / A1 · Transformación organizativa · Potencial propuesto **transformador**
+N5 · Innovar y transformar / A1 · Transformación organizativa · Potencial ratificado **transformador**
 
 La condición decisiva es que el equipo local adquiera la facultad de iniciar un piloto que antes no podía autorizar. Si solo se acorta un trámite para los mismos proyectos, el ejemplo pierde su fundamento transformador.
 
-### Texto aprobado
+### Texto anterior
 
 **ES** ¿Qué iniciativas podrían probar los equipos locales si tuvieran autoridad para aprobar pequeños proyectos piloto con un presupuesto propio?
 
 **EN** What initiatives could local teams test if they had the authority and their own budget to approve small pilot projects?
 
-### Sustitución propuesta
+### Sustitución aprobada
 
 **ES** Hoy solo la dirección central puede aprobar proyectos piloto. Si cada equipo local pudiera decidir cómo usar un presupuesto propio, ¿qué iniciativas podría poner en marcha por primera vez sin pedir autorización a la central?
 
@@ -28,17 +28,17 @@ La condición decisiva es que el equipo local adquiera la facultad de iniciar un
 
 ## OP-11 · Reconfigurar operaciones ante cambios del contexto
 
-N1 · Adaptarse a condiciones cambiantes / A3 · Operaciones y procesos · Potencial propuesto **diferencial**
+N1 · Adaptarse a condiciones cambiantes / A3 · Operaciones y procesos · Potencial ratificado **diferencial**
 
 La prioridad entre pedidos viables deja fuera los que han perdido su vía de salida. El análisis compara qué se puede enviar antes y después del cambio de horario y qué alternativa permitiría recuperar parte de los envíos. Si solo se ordena la cola de trabajo, el potencial diferencial queda sin justificar.
 
-### Texto aprobado
+### Texto anterior
 
 **ES** Si se adelanta la última recogida del transportista, ¿qué pedidos conviene preparar primero para que salgan hoy?
 
 **EN** If the carrier moves the last collection to an earlier time, which orders should the team pack first to ship them today?
 
-### Sustitución propuesta
+### Sustitución aprobada
 
 **ES** Si el transportista adelanta la última recogida, ¿qué pedidos ya no podrían salir hoy aunque se preparasen primero? ¿Cuáles aún podrían enviarse si se trasladaran a otro punto de recogida?
 
@@ -46,17 +46,17 @@ La prioridad entre pedidos viables deja fuera los que han perdido su vía de sal
 
 ## OP-14 · Orientar inversiones hacia capacidades habilitantes
 
-N3 · Aprovechar mejor los recursos / A5 · Alternativas de transformación e inversión · Potencial propuesto **diferencial**
+N3 · Aprovechar mejor los recursos / A5 · Alternativas de transformación e inversión · Potencial ratificado **diferencial**
 
 La formación podría permitir ajustes autónomos durante el turno. Una segunda máquina podría permitir producir en paralelo si hay personal para atenderla. La comparación debe identificar las restricciones que cada inversión elimina y las que permanecen. Comparar solo horas de producción dejaría fuera ese análisis.
 
-### Texto aprobado
+### Texto anterior
 
 **ES** Con el mismo presupuesto, ¿permitiría formar al personal para ajustar las máquinas aprovechar más horas de producción que comprar otra máquina? ¿Qué paradas seguirían produciéndose?
 
 **EN** For the same budget, would training staff to adjust the machines free up more production hours than buying another machine? Which stoppages would still occur?
 
-### Sustitución propuesta
+### Sustitución aprobada
 
 **ES** Con el mismo presupuesto, ¿qué ajustes podría hacer el equipo sin esperar a un técnico si recibiera formación? Si se comprara otra máquina, ¿qué pedidos podrían fabricarse en paralelo con el personal disponible?
 
@@ -64,4 +64,4 @@ La formación podría permitir ajustes autónomos durante el turno. Una segunda 
 
 ## Alcance de la decisión
 
-Se solicita aprobar las tres sustituciones bilingües y ratificar el potencial indicado en cada contexto. Hasta entonces siguen vigentes los textos anteriores. Las otras 80 justificaciones permanecen intactas. Las 13 caracterizaciones restantes se mantienen en revisión y las 67 relaciones sin caracterizar siguen indeterminadas.
+Dirección aprueba las tres sustituciones bilingües y ratifica el potencial indicado en cada contexto. El [consolidado vigente](MOI-EDITORIAL-CONS-001.md) incorpora los nuevos textos. La madurez conceptual se conserva sin nueva ratificación. Las otras 80 justificaciones permanecen intactas. Las 13 caracterizaciones restantes se mantienen en revisión y las 67 relaciones sin caracterizar siguen indeterminadas.
