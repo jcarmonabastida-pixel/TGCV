@@ -204,3 +204,11 @@ Los seis enlaces editoriales de la introducción de Investigación, ES/EN, deben
 ## DEC-WEB-STARLIGHT-003 · Continuidad cromática (2026-12-17)
 
 El título principal y su línea decorativa mantienen el acento semántico de la introducción de Investigación: Visión y posicionamiento, Concepto y Core, Evidencias y preguntas abiertas conservan verde TG; Impacto y transferencia, Mapa de oportunidades y Guía de investigación utilizan terracota CV (#9C542F en claro, #E6AD89 en oscuro), ES/EN. La selección se realiza por ruta exacta normalizada, sin modificar los documentos ni su jerarquía tipográfica. Candidato `1be7c97343a73fe93b4c1e7fbe27b72aac23ce4b`; compilación y QA visual pendientes.
+
+## MOI · Aceptación funcional del 18 de diciembre de 2026
+
+Dirección acepta el prototipo bilingüe con las [cinco reservas de PROTO-08](MOI/MOI-PROTO-08-CLOSE-001.md). Esta enmienda prevalece sobre estados provisionales anteriores del MOI. La integración definitiva y el cierre editorial del catálogo quedan pendientes.
+
+Starlight mantiene el mapa de conexiones, las fichas completas y los contadores funcionales. El enlace individual abre la ficha mediante `op`. El retorno recupera el contexto. Las flechas decorativas no interceptan pulsaciones.
+
+Los parámetros válidos `need` y `area` conservan la selección al navegar, recargar y cambiar de idioma. La apertura de los desplegables no se serializa.

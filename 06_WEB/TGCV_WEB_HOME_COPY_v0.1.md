@@ -335,3 +335,9 @@ Por solicitud de Dirección de reducir altura de múltiples tarjetas Home, se mo
 
 ## Enmienda MOI-HOME-010 · Supresión de contadores Home
 Dirección aprueba eliminar contadores de oportunidades en Home: constelación, respuesta, desplegable y tarjetas sin cantidades ni numeración. Se elimina «Oportunidades propuestas» / «Proposed opportunities» y precálculo de 30 combinaciones para conteo, así como atributos redundantes. El número de coincidencias no mide valor, relevancia ni madurez. Starlight conserva contadores funcionales sin interpretación de valor. Filtros, tarjetas, estados vacíos y CTA permanecen. Candidato 7334a5fc5afd0db5a870f5833e618d0de5562aa6. Se reduce espacio reservado a respuesta de 4 a 2rem; pendiente check/build y revisión visual ES/EN.
+
+## MOI · Aceptación funcional del 18 de diciembre de 2026
+
+Dirección acepta el prototipo bilingüe con las [cinco reservas de PROTO-08](MOI/MOI-PROTO-08-CLOSE-001.md). Esta enmienda prevalece sobre estados provisionales anteriores del MOI. La integración definitiva y el cierre editorial del catálogo quedan pendientes.
+
+Se mantienen «Oportunidades relacionadas» / «Related opportunities», «Problema y perspectiva TGCV» / «Problem and TGCV perspective» y el enlace «Explora el mapa de oportunidades» / «Explore the opportunity map». Home omite cantidades y códigos internos. La ausencia de caracterización no implica ausencia de potencial.

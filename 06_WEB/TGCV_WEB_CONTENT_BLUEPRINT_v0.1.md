@@ -1533,3 +1533,13 @@ Decisión aprobada: mantener en Home «Aprende sus fundamentos» / «Learn their
 ## DEC-WEB-STARLIGHT-003 · CTA Hero Investiga (2026-12-17)
 
 Decisión aprobada: sustituir «Descubre la investigación» / «Explore the research» por «Conoce la investigación» / «Get to know the research», conservando flecha, estilo, posición y destino de la introducción de Investigación en Starlight ES/EN. Prevalece sobre copy anterior del CTA Hero. Candidato `33298f5fb3429af48699f4ab27467a8cac171de4`; QA renderizada pendiente.
+
+## MOI · Aceptación funcional del 18 de diciembre de 2026
+
+Dirección acepta el prototipo bilingüe con las [cinco reservas de PROTO-08](MOI/MOI-PROTO-08-CLOSE-001.md). Esta enmienda prevalece sobre estados provisionales anteriores del MOI. La integración definitiva y el cierre editorial del catálogo quedan pendientes.
+
+Home permite elegir necesidad y ámbito mediante la constelación y el selector. Conserva la máscara central y la interacción por teclado. Presenta oportunidades relacionadas sin contadores, con título y aportación visibles al desplegar el conjunto y un único detalle individual abierto. Al cambiar la selección se cierran los detalles.
+
+Starlight mantiene el mapa de conexiones, las fichas completas y los contadores funcionales. El enlace individual abre la ficha mediante `op`. El retorno recupera el contexto. Las flechas decorativas no interceptan pulsaciones.
+
+Los parámetros válidos `need` y `area` conservan la selección al navegar, recargar y cambiar de idioma. La apertura de los desplegables no se serializa.

@@ -945,3 +945,11 @@ Dirección aprueba eliminar contadores de oportunidades en Home: constelación, 
 
 ## Enmienda MOI-HOME-011 · Transparencia central en ambos temas
 Dirección detecta fondo negro central en modo oscuro. Se sustituye fondo del centro por transparencia real en ambos temas y se protege el texto mediante máscara SVG de exclusión central (32×28 unidades sobre viewBox 100×100), conservando inicio radial al 39%. Sustituye la protección por fondo de MOI-HOME-008. Candidato 8d602e780b22f2bcb64bacee577d063158a2576b. Pendiente verificar longitud visible, legibilidad y ausencia de solapamiento ES/EN en navegador. Sin cambios funcionales ni de copy.
+
+## MOI · Aceptación funcional del 18 de diciembre de 2026
+
+Dirección acepta el prototipo bilingüe con las [cinco reservas de PROTO-08](MOI/MOI-PROTO-08-CLOSE-001.md). Esta enmienda prevalece sobre estados provisionales anteriores del MOI. La integración definitiva y el cierre editorial del catálogo quedan pendientes.
+
+Home permite elegir necesidad y ámbito mediante la constelación y el selector. Conserva la máscara central y la interacción por teclado. Presenta oportunidades relacionadas sin contadores, con título y aportación visibles al desplegar el conjunto y un único detalle individual abierto. Al cambiar la selección se cierran los detalles.
+
+Los parámetros válidos `need` y `area` conservan la selección al navegar, recargar y cambiar de idioma. La apertura de los desplegables no se serializa.
