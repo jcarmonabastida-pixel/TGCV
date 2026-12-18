@@ -341,3 +341,8 @@ Dirección aprueba eliminar contadores de oportunidades en Home: constelación, 
 Dirección acepta el prototipo bilingüe con las [cinco reservas de PROTO-08](MOI/MOI-PROTO-08-CLOSE-001.md). Esta enmienda prevalece sobre estados provisionales anteriores del MOI. La integración definitiva y el cierre editorial del catálogo quedan pendientes.
 
 Se mantienen «Oportunidades relacionadas» / «Related opportunities», «Problema y perspectiva TGCV» / «Problem and TGCV perspective» y el enlace «Explora el mapa de oportunidades» / «Explore the opportunity map». Home omite cantidades y códigos internos. La ausencia de caracterización no implica ausencia de potencial.
+
+
+## MOI-INT-009 · Aceptación integrada (2026-12-18)
+
+Dirección confirma 7/7 comprobaciones humanas de MOI-INT-008 y acepta el catálogo contextual: 83 correspondencias, 16 caracterizadas y 67 sin caracterizar con justificación contextual aprobada. Potencial y madurez corresponden al contexto exacto, sin herencia automática. «Sin caracterizar» es un estado válido, no un defecto. Esta decisión sustituye los estados anteriores de aceptación editorial pendiente, sin alterar los resultados históricos ni dar por resueltas reservas técnicas sin evidencia. Se conserva la experiencia bilingüe Home–Starlight y el copy aprobado. [Acta de Dirección](MOI/MOI-INT-009.md). SHA técnico exacto de INT-008 pendiente de vinculación; no implica publicación ni modificación de main.
