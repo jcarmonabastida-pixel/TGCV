@@ -79,6 +79,6 @@ OP-02 / N3 / A2 · Complementaria · Potencial y madurez indeterminados
 
 **EN** To avoid duplicating resources when designing a service, consider which functions a partner system could provide and under what conditions.
 
-## Decisión pendiente
+## Decisión de Dirección · 18 de diciembre de 2026
 
-Se propone conservar las cinco relaciones directas y las dos complementarias. La primera oportunidad combina capacidades dentro del sistema analizado. La segunda depende de la interacción entre sistemas. En tecnología, el límite de análisis distingue módulos internos de sistemas autónomos. Las preguntas ilustran posibilidades y no atribuyen resultados observados. Las dos clasificaciones existentes siguen sujetas a revisión individual. Este documento no modifica datos ni textos publicados.
+Dirección aprueba las siete justificaciones ES/EN y el criterio de redacción para las ocho familias. Se conservan las cinco relaciones directas y las dos complementarias. La primera oportunidad combina capacidades dentro del sistema analizado. La segunda depende de la interacción entre sistemas. En tecnología, el límite de análisis distingue módulos internos de sistemas autónomos. Las preguntas ilustran posibilidades y no atribuyen resultados observados. Las dos clasificaciones existentes siguen sujetas a revisión individual. Este documento no modifica datos ni textos publicados.
