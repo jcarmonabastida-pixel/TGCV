@@ -591,3 +591,5 @@ Dirección confirma H1–H5, acepta PT1.7 y autoriza cierre F1 con reservas y TR
 ## SP2-IE-CLOSE-001 · Cierre de IE.1 e IE.3 (2026-12-19)
 
 Dirección acepta y autoriza el [cierre de SP2-IE.1 y SP2-IE.3 con reservas](work-packages/SP2/SP2-IE-CLOSE-001.md) y sincronización TRACK. Contrato/admisión de Parte I inicial y derivado ES/EN en previsualización aislada; REC-002 acredita 278 entradas y tres manifiestos idénticos, con custodia histórica. IE.2, IE.4 e IE.5 siguen abiertos. Sin promoción, publicación, modificación editorial o main. Siguiente REC-003 según reservas; recepción TRACK se documentará tras verificación.
+
+**TRACK SP2-IE.1/IE.3 sincronizado y verificado:** [98b02d486894](https://github.com/jcarmonabastida-pixel/TGCV/commit/98b02d4868948e1764a138d6e771c4c63edba693); 46 WP, 175 registros, 36 aceptados, F2 8/13, 7 pendientes, 3 autorizados. Cuatro productos recuperados y comprobados byte a byte; visor muestra la revisión, las dos fichas, histórico y huella de Excel. [Recepción en acta](work-packages/SP2/SP2-IE-CLOSE-001.md#recepción-y-sincronización-track--pass). No promoción del Libro. Próxima actuación REC-003.
