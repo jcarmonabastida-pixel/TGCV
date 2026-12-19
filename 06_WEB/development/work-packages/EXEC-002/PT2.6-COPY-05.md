@@ -18,3 +18,17 @@ Cuatro COPY aprobados, DEC-01 a DEC-05 y condición producción F4.
 Verificación remota de igualdad del contenido escrito. Adendas normativas, no sustitución exhaustiva de copy público ni revisión de todas las líneas históricas.
 ## Pendientes
 Revisar Home/Explora/Investiga/Aprende Copy, detalle participación, expedientes F4, progreso y restantes contenidos activos. Contrastar rutas y enlaces con web/integration-current-001; fijar matriz ES/EN y verificar ausencia de referencias públicas a F4 futuro. Resolver diferencias entre textos mostrados en conversación y fuentes canónicas antes de implementación. Mantener reservas de derechos, titular, hosting, auditoría dinámica y revisión jurídica. No publicar, activar contacto, modificar web, TRACK, F4 ni main.
+
+## Segundo bloque · 2026-12-19
+Adendas verificadas por igualdad remota:
+| Documento | Commit |
+|---|---|
+| Home Copy | 98bf0b64102d04f437b8862bec0c1970f0d32a6a |
+| Explora Copy | ae23299cc0ba663007a543646eb57dfafaaacea9 |
+| Investiga Copy | 487d99573eb7c1ce5602e5bc6a0df8fa7b1d64e5 |
+| Aprende Copy | 499e0d5ff08118ebcbe668893f02d958525f2e35 |
+| Participation Detail Copy | 9b0d311da72c391d8f45b65c2dd1d5b3a8ec8498 |
+| PT4.6 README | 8ccb8d8088f28a8685594c5f24a9f4162bc8ecca |
+| Mandato PT4 | 8f0cb9401305ecbe8386d16c3066d1eb71a0a0eb |
+| Development Progress | 5105939fd7cc80a7dd89dbbc33ce6ce6451cc101 |
+Total 19 documentos reconciliados mediante adendas. Pendiente matriz rutas ES/EN sobre integración vigente, contraste exhaustivo de copy público y fuentes legales, aceptación COPY-05. No se acredita implementación ni cierre.
