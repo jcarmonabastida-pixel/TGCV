@@ -169,3 +169,6 @@ Aprobado el 2026-12-19, con reservas operativas y jurídicas. Matriz interna cus
 
 ## COPY-04 · Candidato editorial
 [Cookies y almacenamiento ES/EN](PT2.6-COPY-04.md), v0.1, incluye tabla pública y matriz interna; pendiente aprobación, auditoría dinámica y revisión jurídica. Sin publicación.
+
+## Correctivo transversal de Dirección · 2026-12-19
+La salida a producción de TGCV Web requiere el Demostrador Integrado TGCV implementado y operativo. El corpus público ES/EN se redacta en presente desde esa versión objetivo; no describirlo como experiencia futura. Las afirmaciones de funcionamiento, licencias y privacidad quedan condicionadas a la verificación de F4 y del despliegue final. Los estados históricos y controles internos mantienen el estado real de desarrollo. Aplicar también a Blueprint, Copy, Experience, guía y demás contenidos públicos durante reconciliación. No autoriza publicación ni activa contacto.
