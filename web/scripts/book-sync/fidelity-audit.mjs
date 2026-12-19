@@ -202,35 +202,72 @@ function cellText(node){
   if(node.nodeName==='#text') return node.value;
   return (node.childNodes??[]).map(cellText).join('');
 }
+// A failed check must not hide the rest of the corpus. Report only
+// structural indices, hashes, sizes and first differing codepoint: never
+// upload the textual expectations or the generated HTML.
+function delta(actual, expected) {
+  const x=String(actual??''),y=String(expected??'');
+  let i=0;
+  while(i<Math.min(x.length,y.length)&&x[i]===y[i])i++;
+  return {actualLength:x.length,expectedLength:y.length,
+    actualSha:digest(x),expectedSha:digest(y),firstOffset:i,
+    actualCode:x.codePointAt(i)??null,expectedCode:y.codePointAt(i)??null,
+    whitespaceEqual:normalize(x)===normalize(y),nfcEqual:x.normalize('NFC')===y.normalize('NFC')};
+}
 function htmlAudit(dist,expectationsFile){
-  const expected=JSON.parse(read(expectationsFile)), rows=[];
+  const expected=JSON.parse(read(expectationsFile)), rows=[],failures=[];
+  const fail=(url,control,details)=>failures.push({url,control,...details});
+  const compare=(url,control,actual,wanted,details={})=>{
+    if(JSON.stringify(actual)!==JSON.stringify(wanted))fail(url,control,{...details,delta:delta(JSON.stringify(actual),JSON.stringify(wanted))});
+  };
   for(const [url,e] of Object.entries(expected)){
-    const tree=parseHtml(read(join(dist,url.slice(1),'index.html')));
-    const main=[...htmlWalk(tree)].find(n=>hasClass(n,'sl-markdown-content'));
-    require(main,'rendered main '+url);
-    const nodes=[...htmlWalk(main)], all=[...htmlWalk(tree)];
-    const math=nodes.filter(n=>n.tagName==='annotation'&&attr(n,'encoding')==='application/x-tex').map(n=>textContent(n).trim());
-    equal(math,e.math,'MathML TeX sequence '+url);
-    equal(nodes.filter(n=>hasClass(n,'katex-error')).length,0,'KaTeX errors '+url);
-    const tables=nodes.filter(n=>n.tagName==='table').map(t=>{
-      const r=[...htmlWalk(t)].filter(n=>n.tagName==='tr');
-      require(r.length&&r[0].childNodes.some(n=>n.tagName==='th'),'semantic table header '+url);
-      return r.map(tr=>tr.childNodes.filter(n=>['th','td'].includes(n.tagName)).map(n=>normalize(cellText(n))));
-    });
-    equal(tables,e.tables,'semantic table contents '+url);
-    const figures=nodes.filter(n=>n.tagName==='img'&&(attr(n,'src')??'').startsWith('/assets/book/')).map(n=>({src:attr(n,'src'),alt:attr(n,'alt')}));
-    equal(figures,e.figures,'images and alternative text '+url);
-    for(const id of e.anchors) equal(all.filter(n=>attr(n,'id')===id).length,1,'unique rendered anchor '+url+'#'+id);
-    rows.push({url,math:math.length,tables:tables.length,figures:figures.length,anchors:e.anchors.length});
+    try {
+      const tree=parseHtml(read(join(dist,url.slice(1),'index.html')));
+      const main=[...htmlWalk(tree)].find(n=>hasClass(n,'sl-markdown-content'));
+      require(main,'rendered main '+url);
+      const nodes=[...htmlWalk(main)], all=[...htmlWalk(tree)];
+      const math=nodes.filter(n=>n.tagName==='annotation'&&attr(n,'encoding')==='application/x-tex').map(n=>textContent(n).trim());
+      compare(url,'MathML count',math.length,e.math.length);
+      for(let i=0;i<Math.min(math.length,e.math.length);i++)
+        if(math[i]!==e.math[i])fail(url,'MathML TeX',{index:i,delta:delta(math[i],e.math[i])});
+      compare(url,'KaTeX errors',nodes.filter(n=>hasClass(n,'katex-error')).length,0);
+      const tables=nodes.filter(n=>n.tagName==='table').map((t,index)=>{
+        const r=[...htmlWalk(t)].filter(n=>n.tagName==='tr');
+        if(!(r.length&&r[0].childNodes.some(n=>n.tagName==='th')))fail(url,'semantic table header',{index});
+        return r.map(tr=>tr.childNodes.filter(n=>['th','td'].includes(n.tagName)).map(n=>normalize(cellText(n))));
+      });
+      compare(url,'table count',tables.length,e.tables.length);
+      for(let i=0;i<Math.min(tables.length,e.tables.length);i++){
+        const a=tables[i],b=e.tables[i];
+        compare(url,'table row count',a.length,b.length,{table:i});
+        for(let j=0;j<Math.min(a.length,b.length);j++){
+          compare(url,'table cell count',a[j].length,b[j].length,{table:i,row:j});
+          for(let k=0;k<Math.min(a[j].length,b[j].length);k++)
+            if(a[j][k]!==b[j][k])fail(url,'table cell text',{table:i,row:j,cell:k,delta:delta(a[j][k],b[j][k])});
+        }
+      }
+      const figures=nodes.filter(n=>n.tagName==='img'&&(attr(n,'src')??'').startsWith('/assets/book/')).map(n=>({src:attr(n,'src'),alt:attr(n,'alt')}));
+      compare(url,'figure count',figures.length,e.figures.length);
+      for(let i=0;i<Math.min(figures.length,e.figures.length);i++){
+        const a=figures[i],b=e.figures[i];
+        if(a.src!==b.src)fail(url,'figure destination',{index:i,actual:a.src,expected:b.src});
+        if(a.alt!==b.alt)fail(url,'figure alternative text',{index:i,src:b.src,delta:delta(a.alt,b.alt),actualMissing:a.alt==null,expectedMissing:b.alt==null});
+      }
+      for(const id of e.anchors)compare(url,'unique rendered anchor',all.filter(n=>attr(n,'id')===id).length,1,{id});
+      rows.push({url,math:math.length,tables:tables.length,figures:figures.length,anchors:e.anchors.length});
+    } catch(error) {
+      fail(url,'page inspection',{reason:error.message});
+    }
   }
-  return {status:'PASS_HTML',scope:'PREVIEW_ONLY',pages:rows,limitations:'Static HTML structure and formulas; not visual contrast or translation quality'};
+  return {status:failures.length?'STOP':'PASS_HTML',scope:'PREVIEW_ONLY',pages:rows,failures,limitations:'Static HTML structure and formulas; not visual contrast or translation quality'};
 }
 const [mode,dir,expectationsFile,reportFile]=process.argv.slice(2);
 require(['stage','html'].includes(mode)&&dir&&expectationsFile&&reportFile,'usage: stage|html DIR EXPECTATIONS REPORT');
 try{
   const result=mode==='stage'?stageAudit(dir,expectationsFile):htmlAudit(dir,expectationsFile);
   writeFileSync(reportFile,JSON.stringify(result,null,2)+'\n');
-  console.log(JSON.stringify({status:result.status,pages:result.pages.length,checked:result.checked??null}));
+  console.log(JSON.stringify({status:result.status,pages:result.pages.length,checked:result.checked??null,failures:result.failures?.length??0}));
+  if(result.status==='STOP')process.exitCode=1;
 }catch(error){
   // Do not leak original or derived text in workflow logs or artifacts.
   writeFileSync(reportFile,JSON.stringify({status:'STOP',reason:error.message},null,2)+'\n');

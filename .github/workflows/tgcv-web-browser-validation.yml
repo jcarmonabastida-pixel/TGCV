@@ -24,6 +24,7 @@ on:
           - book
           - book-maintenance
           - book-fidelity
+          - book-fidelity-html
           - cta
           - conecta
           - conecta-limites
@@ -38,7 +39,7 @@ permissions:
 
 jobs:
   browser:
-    if: inputs.mode != 'license-audit' && inputs.mode != 'legal' && inputs.mode != 'book-maintenance' && inputs.mode != 'book-fidelity'
+    if: inputs.mode != 'license-audit' && inputs.mode != 'legal' && inputs.mode != 'book-maintenance' && inputs.mode != 'book-fidelity' && inputs.mode != 'book-fidelity-html'
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective') && 60 || 45 }}
     strategy:
@@ -526,7 +527,7 @@ jobs:
           if-no-files-found: warn
 
   book-fidelity:
-    if: inputs.mode == 'book-fidelity'
+    if: inputs.mode == 'book-fidelity' || inputs.mode == 'book-fidelity-html'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     defaults:
@@ -559,12 +560,16 @@ jobs:
           node-version: '22.23.5'
           package-manager-cache: false
       - name: Install locked dependencies and test synchronization contracts
+        env:
+          MODE: ${{ inputs.mode }}
         working-directory: web
         run: |
           set -euo pipefail
           test "$(npm --version)" = 10.9.9
           npm ci --engine-strict --strict-peer-deps --include=optional
-          node --test scripts/book-sync/*.test.mjs | tee "$RUNNER_TEMP/tgcv-book-fidelity-evidence/book-sync-tests.txt"
+          if [[ "$MODE" == book-fidelity ]]; then
+            node --test scripts/book-sync/*.test.mjs | tee "$RUNNER_TEMP/tgcv-book-fidelity-evidence/book-sync-tests.txt"
+          fi
       - name: Generate exact admitted corpus and verify editorial fidelity
         id: fidelity_stage
         working-directory: web
@@ -595,16 +600,19 @@ jobs:
       - name: Install locked dependencies in preview
         env:
           PREVIEW: ${{ steps.fidelity_stage.outputs.preview }}
+          MODE: ${{ inputs.mode }}
         run: |
           set -euo pipefail
           cd "$PREVIEW/web"
           npm ci --engine-strict --strict-peer-deps --include=optional --prefer-offline
-          npm exec -- playwright install --with-deps --no-shell chromium
+          if [[ "$MODE" == book-fidelity ]]; then npm exec -- playwright install --with-deps --no-shell chromium; fi
       - name: Prepare approved Chromium sandbox
+        if: inputs.mode == 'book-fidelity'
         id: fidelity_sandbox
         working-directory: web
         run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
       - name: Build once and verify every chapter in themes and five viewports
+        if: inputs.mode == 'book-fidelity'
         env:
           PREVIEW: ${{ steps.fidelity_stage.outputs.preview }}
           TGCV_BOOK_PREVIEW: '1'
@@ -615,6 +623,14 @@ jobs:
           cd "$PREVIEW/web"
           test -x "$TGCV_CHROMIUM_EXECUTABLE"
           setpriv --no-new-privs npm exec -- playwright test tests/book/fidelity.spec.ts --project=chromium-desktop --reporter=list --output="$RUNNER_TEMP/tgcv-fidelity-local-results" | tee "$TGCV_FIDELITY_EVIDENCE/render-tests.txt"
+      - name: Build isolated preview for the HTML-only diagnostic
+        if: inputs.mode == 'book-fidelity-html'
+        env:
+          PREVIEW: ${{ steps.fidelity_stage.outputs.preview }}
+        run: |
+          set -euo pipefail
+          cd "$PREVIEW/web"
+          npm run build | tee "$RUNNER_TEMP/tgcv-book-fidelity-evidence/html-build.txt"
       - name: Verify the built HTML even if interactive checks fail
         if: always() && steps.fidelity_stage.outcome == 'success'
         working-directory: web
@@ -634,7 +650,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: tgcv-book-fidelity-${{ github.run_id }}-${{ github.run_attempt }}
+          name: tgcv-${{ inputs.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/tgcv-book-fidelity-evidence
           retention-days: 7
           if-no-files-found: warn
