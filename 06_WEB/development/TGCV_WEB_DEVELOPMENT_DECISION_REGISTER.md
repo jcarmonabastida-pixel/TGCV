@@ -722,3 +722,6 @@ Dirección establece como condición de salida a producción el Demostrador Inte
 
 ## DEC-WEB-PT2.6-COPY-04 · 2026-12-19
 Aprobado COPY-04 ES/EN con tabla, matriz, presentación y correctivo de producción F4. Sin publicación. Próximo COPY-05.
+
+## DEC-WEB-PT2.6-ROUTES-001 · 2026-12-19
+Dirección aprueba [arquitectura de integración legal](work-packages/EXEC-002/PT2.6-ROUTES-001.md): ocho rutas ES/EN, footer compartido, anclas, grupo Legal Starlight, enlaces contextuales y diagrama. Sin autorización de publicación ni activación de contacto.
