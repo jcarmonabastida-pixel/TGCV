@@ -992,6 +992,8 @@ Systems Thinking y Systems Engineering son perspectivas complementarias que cont
 
 **Research** desarrolla conocimiento, fundamentos, métodos, modelos, experimentos y evidencia. **Value Construction** presenta VALUE como framework aplicado complementario a TGCV para estructurar comprensión de oportunidades, diseño de alternativas, decisión, acción y aprendizaje. **Labs & Applications** reúne experimentación, demostradores y exploración de contextos de aplicación. Son elementos con funciones diferentes y relaciones de retroalimentación; no fases lineales ni promesas de laboratorios físicos o aplicaciones desplegadas.
 
+La [estrategia de activación y visión del ecosistema de participación](TGCV_WEB_PARTICIPATION_ECOSYSTEM_v0.1.md) complementa esta orientación: facilitar aportaciones de baja barrera, retos concretos y reconocimiento responsable, con una visión de diálogo, comunidad de práctica, investigación aplicada, transferencia tecnológica y aprendizaje compartido. Se estudiarán recorridos diferenciados para personas, instituciones y organizaciones con necesidades reales y para potenciales apoyos interesados en el desarrollo del programa. La orientación no constituye una oferta comercial, solicitud de financiación, estructura institucional operativa ni promesa de resultados; el diseño de dichos recorridos requiere revisión.
+
 ### 21.3 Narrativa aprobada de Home · antecedente histórico
 
 La secuencia obligatoria de diseño es:

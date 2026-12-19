@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="es" viewBox="0 0 900 560" role="img" aria-labelledby="title desc" font-family="IBM Plex Sans, Arial, sans-serif">
+  <title id="title">Visión de evolución del ecosistema de participación TGCV</title>
+  <desc id="desc">TGCV, conocimiento abierto, en el centro de cinco posibles capacidades futuras complementarias: foro de diálogo, comunidad de práctica, transferencia tecnológica, investigación aplicada y aprendizaje compartido. No son capacidades operativas.</desc>
+  <path d="M450 285 L450 72" fill="none" stroke="#8CA5A8" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <path d="M450 285 L720 218" fill="none" stroke="#8CA5A8" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <path d="M450 285 L620 482" fill="none" stroke="#8CA5A8" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <path d="M450 285 L280 482" fill="none" stroke="#8CA5A8" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <path d="M450 285 L180 218" fill="none" stroke="#8CA5A8" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <circle cx="450" cy="285" r="95" fill="#176B78" stroke="#176B78" stroke-width="2"/>
+  <text x="450" y="280" font-size="43" fill="#FFFFFF" text-anchor="middle" font-weight="700">TGCV</text>
+  <text x="450" y="308" font-size="17" fill="#FFFFFF" text-anchor="middle">Conocimiento abierto</text>
+  <g transform="translate(332 27)"><rect width="236" height="90" rx="14" fill="#EEF4F3" stroke="#176B78" stroke-width="2"/><text x="118" y="38" fill="#176B78" text-anchor="middle" font-weight="600" font-size="21"><tspan x="118">Foro de</tspan><tspan x="118" dy="27">diálogo</tspan></text></g>
+  <g transform="translate(602 173)"><rect width="236" height="90" rx="14" fill="#F9F1EB" stroke="#9C542F" stroke-width="2"/><text x="118" y="38" fill="#9C542F" text-anchor="middle" font-weight="600" font-size="21"><tspan x="118">Comunidad</tspan><tspan x="118" dy="27">de práctica</tspan></text></g>
+  <g transform="translate(502 437)"><rect width="236" height="90" rx="14" fill="#F9F1EB" stroke="#9C542F" stroke-width="2"/><text x="118" y="38" fill="#9C542F" text-anchor="middle" font-weight="600" font-size="21"><tspan x="118">Transferencia</tspan><tspan x="118" dy="27">tecnológica</tspan></text></g>
+  <g transform="translate(162 437)"><rect width="236" height="90" rx="14" fill="#EEF4F3" stroke="#176B78" stroke-width="2"/><text x="118" y="38" fill="#176B78" text-anchor="middle" font-weight="600" font-size="21"><tspan x="118">Investigación</tspan><tspan x="118" dy="27">aplicada</tspan></text></g>
+  <g transform="translate(62 173)"><rect width="236" height="90" rx="14" fill="#EEF4F3" stroke="#176B78" stroke-width="2"/><text x="118" y="38" fill="#176B78" text-anchor="middle" font-weight="600" font-size="21"><tspan x="118">Aprendizaje</tspan><tspan x="118" dy="27">compartido</tspan></text></g>
+</svg>

@@ -1054,6 +1054,8 @@ Approved proper names remain unchanged in both languages. In particular, TGCV Fu
 
 Connect presents genuine ways to join or contribute to the programme and integrates the contact action and form at the end of the page, after the participation and collaboration information. Contact is not a separate primary-navigation or footer destination. The form must not be activated until its monitored destination, processing responsibilities, privacy information, secure handling and response process are real. No provisional email, placeholder form or fictitious community is permitted.
 
+The [participation ecosystem strategy](TGCV_WEB_PARTICIPATION_ECOSYSTEM_v0.1.md) defines participation motivations, a progression from small contributions to collaborative work, concrete open challenges, responsible recognition and a future ecosystem vision. The proposed Connect content extension distinguishes people wishing to contribute, people or organisations bringing a challenge and potential supporters. Present practical needs and maturity transparently; avoid advertising established services, guaranteed solutions, financial offers or active collaboration mechanisms. The detailed ES/EN copy and navigation remain subject to review; no change to the accepted Connect content is implied.
+
 ### 20.7 Archive and reuse
 
 Frozen snapshots of the previous visitor-facing Experience and Copy documents are stored under 06_WEB/archive/2026-12-02_pre-five-menu-architecture/. Their content remains reusable after editorial reconciliation; their former page structure and navigation are not current authority. Evidence notes and the Learning Publishing Contract remain supporting assets.

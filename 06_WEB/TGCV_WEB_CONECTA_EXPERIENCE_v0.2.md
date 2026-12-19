@@ -21,6 +21,10 @@ Conecta convierte la apertura a contribuciones y colaboración en un recorrido c
 | Contacto | Sección integrada al final, título e invitación; formulario propuesto en columna derecha, apilado en móvil. No es un destino separado de navegación o footer. En el boceto está deshabilitado y se muestra el estado real. |
 | Pie común | Reutilizar el footer aprobado de SiteLayout, sin un nuevo CTA de contacto autónomo. |
 
+### Evolución de diseño propuesta
+
+La [estrategia de activación y visión del ecosistema](TGCV_WEB_PARTICIPATION_ECOSYSTEM_v0.1.md) orienta una ampliación posterior de Conecta: explorar una representación navegable de cinco capacidades futuras, inspirada en la constelación de Home y conectada con Starlight, y entradas diferenciadas según motivación. La representación custodiada ES/EN es conceptual. Se conservan los cuatro ámbitos y su iconografía, la integración del contacto al final y el Hero aprobado. La composición, destinos y copy de los perfiles de demanda y apoyo están pendientes de revisión; el diseño PT1.6 aceptado y su implementación no cambian por esta orientación.
+
 ### Identidad visual
 
 Tokens de la rama integrada: TG #176B78, CV #9C542F, fondos #F7F7F4, #FFFFFF, #EEF4F3 y #E9ECE9; tema oscuro según tokens.css. Tipografía IBM Plex Sans. Reutilizar Brand, Header, Footer y SiteLayout, sin introducir una identidad alternativa. En el boceto independiente se incluyen las imágenes del monograma existentes y las fuentes IBM Plex Sans regular y negrita; en implementación se emplearán los pesos y componentes oficiales.
