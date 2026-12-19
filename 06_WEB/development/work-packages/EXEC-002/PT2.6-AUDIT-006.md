@@ -13,3 +13,6 @@ PT26-AUDIT-006.json, SHA256 90433c679f71dbd30addd393d61797db150ebf14dc98c203bedb
 ![Procedimiento permanente de cumplimiento de licencias TGCV](PT2.6-LICENSING-COMPLIANCE-001.svg)
 
 Secuencia propuesta: inventario de dependencias y activos (versiones, procedencia, licencias); clasificación de distribución (desarrollo, compilación, navegador); matriz de obligaciones (atribución, avisos, código fuente); THIRD-PARTY-NOTICES (textos de licencia y titulares); validación de publicación (GitHub Actions y control de cambios). Materialización propuesta: THIRD-PARTY-NOTICES.md, LICENSES/, inventario técnico versionado, control automatizado de cambios y enlace desde Licencias y reutilización. Extender al Demostrador Integrado TGCV antes de su publicación. Diagrama SVG autónomo custodiado junto al expediente. Propuesta pendiente de aprobación e implementación; no acredita cumplimiento ni autoriza publicación. Sin cambios en web, TRACK, diseño F4 ni main.
+
+## Consolidación avisos prioritarios
+Evidencia complementaria PT26-PAGEFIND-NOTICES.zip: avisos Pagefind 1.6.0 y mark.js 8.11.1 recuperados. Listado dist identifica wasm.unknown.pagefind, wasm.en.pagefind, wasm.es.pagefind; extensión no .wasm, confirmar cabecera y dependencias compiladas. No inferir cobertura exhaustiva.
