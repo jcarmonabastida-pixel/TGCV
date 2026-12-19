@@ -14,7 +14,7 @@ Los fundamentos, publicaciones, explicaciones e ilustraciones propios expresamen
 Los documentos, modelos expresados en materiales protegidos y plantillas VALUE expresamente licenciados bajo CC BY 4.0 pueden reutilizarse y adaptarse según sus términos. El código se rige por su licencia de software. Distingue las adaptaciones propias de los materiales originales y respeta las condiciones específicas de cada recurso.
 
 ### Software
-El código propio de la web, Playground y, cuando se publique, Demostrador Integrado TGCV podrá distribuirse bajo [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) cuando esté expresamente identificado como tal. La licencia permite uso, modificación y redistribución, también comercial, con sus condiciones de avisos, modificaciones y atribución; incluye una concesión de patentes delimitada por sus términos. Las dependencias mantienen sus licencias originales. Consulta los avisos de terceros asociados a la distribución.
+El código propio de la web, Playground y Demostrador Integrado TGCV puede distribuirse bajo [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) cuando esté expresamente identificado como tal. La licencia permite uso, modificación y redistribución, también comercial, con sus condiciones de avisos, modificaciones y atribución; incluye una concesión de patentes delimitada por sus términos. Las dependencias mantienen sus licencias originales. Consulta los avisos de terceros asociados a la distribución.
 
 ### Datos y evidencias
 Consulta la licencia y procedencia de cada conjunto. Los datos propios podrán identificarse bajo CC BY 4.0 o, para metadatos seleccionados, CC0 cuando proceda. La disponibilidad de una ficha, síntesis o referencia no autoriza la descarga o redistribución de originales de terceros. Conserva el contexto, las limitaciones y la distinción entre hipótesis, resultados y evidencias.
@@ -41,7 +41,7 @@ Our foundations, publications, explanations and illustrations expressly identifi
 VALUE documents, models expressed in protected materials and templates expressly licensed under CC BY 4.0 may be reused and adapted under its terms. Code is governed by its software licence. Distinguish your adaptations from original materials and respect resource-specific conditions.
 
 ### Software
-Our own website and Playground code and, when released, Integrated TGCV Demonstrator code may be distributed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) when expressly identified as such. It permits use, modification and redistribution, including commercially, subject to its notice, modification and attribution conditions; it includes a patent grant limited by its terms. Dependencies retain their original licences. Consult the third-party notices accompanying the distribution.
+Our own website, Playground and Integrated TGCV Demonstrator code may be distributed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) when expressly identified as such. It permits use, modification and redistribution, including commercially, subject to its notice, modification and attribution conditions; it includes a patent grant limited by its terms. Dependencies retain their original licences. Consult the third-party notices accompanying the distribution.
 
 ### Data and evidence
 Check the licence and provenance of each dataset. Our own data may be identified under CC BY 4.0 or, for selected metadata, CC0 where appropriate. Availability of an evidence record, synthesis or reference does not authorise downloading or redistributing third-party originals. Preserve context, limitations and the distinction between hypotheses, results and evidence.
@@ -67,3 +67,6 @@ Antes de publicación: confirmar titular y facultades, inventario por activo y m
 
 ## Aprobación de Dirección · 2026-12-19
 Aprobados contenido editorial ES/EN, resumen visual de regímenes de licenciamiento e integración posterior en corpus legal. Reservas jurídicas y técnicas vigentes; no publicación ni concesión efectiva de licencias.
+
+## Correctivo transversal de Dirección · 2026-12-19
+La salida a producción de TGCV Web requiere el Demostrador Integrado TGCV implementado y operativo. El corpus público ES/EN se redacta en presente desde esa versión objetivo; no describirlo como experiencia futura. Las afirmaciones de funcionamiento, licencias y privacidad quedan condicionadas a la verificación de F4 y del despliegue final. Los estados históricos y controles internos mantienen el estado real de desarrollo. Aplicar también a Blueprint, Copy, Experience, guía y demás contenidos públicos durante reconciliación. No autoriza publicación ni activa contacto.
