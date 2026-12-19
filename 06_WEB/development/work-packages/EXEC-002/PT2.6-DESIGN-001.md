@@ -183,3 +183,6 @@ Aprobado el 2026-12-19. Cuatro documentos editoriales aprobados; reconciliación
 
 ## Arquitectura de integración legal aprobada
 2026-12-19: [PT2.6-ROUTES-001](PT2.6-ROUTES-001.md) aprobado, incluido [diagrama contextual](PT2.6-CONTEXTUAL-LINKS-001.svg). Validaciones pendientes; no publicación.
+
+## Aceptación de Dirección · 2026-12-19
+Bloque 4 aceptado y cerrado documentalmente. COPY-05 aceptado. Próximo bloque 5: implementación ES/EN sobre rama candidata derivada de web/integration-current-001. Producción condicionada a F4 operativo y resolución de reservas.
