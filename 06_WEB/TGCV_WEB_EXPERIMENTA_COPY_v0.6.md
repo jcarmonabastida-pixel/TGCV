@@ -90,3 +90,7 @@ Copy v0.6 ES/EN cotejado con el [código aceptado](https://github.com/jcarmonaba
 
 Por autorización expresa de Dirección, [PT1.5-CLOSE-001](development/work-packages/EXEC-002/PT1.5-CLOSE-001.md) acepta y cierra el alcance de Experimenta ES/EN, incluyendo arquitectura, copy y Hero custodiado v0.6. Supera los estados históricos pendientes de validación/aceptación dentro de este alcance. PT4.10 y PT4.11 conservan su alcance independiente; no activa publicación ni enlace simulado.
 
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+Copy público de producción: Demostrador operativo y guía PT4.11 disponible; conservar CTA aprobado y excluir notas de boceto. No cambiar estados históricos.
+Fuente editorial: [corpus legal aprobado](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Condición de producción DEC-WEB-PT2.6-PROD-F4. Esta adenda prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación.
