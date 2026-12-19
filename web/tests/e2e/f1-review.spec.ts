@@ -11,6 +11,9 @@ for (const lang of ['es', 'en'] as const) {
       const origin = new URL(baseURL).origin;
       const errors: string[] = [];
       const failedResources: string[] = [];
+      const cancelledRequests: { url: string; reason: string; resourceType: string; navigation: boolean }[] = [];
+      const counterpart = new URL(pair[other], baseURL).href;
+      let languageChangeStarted = false;
       page.on('pageerror', (error) => errors.push(error.message));
       page.on('response', (response) => {
         if (new URL(response.url()).origin === origin && response.status() >= 400) {
@@ -18,8 +21,17 @@ for (const lang of ['es', 'en'] as const) {
         }
       });
       page.on('requestfailed', (request) => {
-        if (new URL(request.url()).origin === origin && request.failure()?.errorText !== 'net::ERR_ABORTED') {
-          failedResources.push(request.failure()?.errorText + ' ' + request.url());
+        if (new URL(request.url()).origin !== origin) return;
+        const reason = request.failure()?.errorText ?? 'Unknown request failure';
+        // Preserve the existing Chromium cancellation handling. For Firefox,
+        // allow a cancellation only for the exact language target after activation.
+        // Confirm actual navigation, HTTP and content below; retain the raw event.
+        const expectedCancellation = reason === 'net::ERR_ABORTED' ||
+          (reason === 'NS_BINDING_ABORTED' && languageChangeStarted && request.url() === counterpart);
+        if (expectedCancellation) {
+          cancelledRequests.push({ url: request.url(), reason, resourceType: request.resourceType(), navigation: request.isNavigationRequest() });
+        } else {
+          failedResources.push(reason + ' ' + request.url());
         }
       });
       await page.emulateMedia({ colorScheme: 'light' });
@@ -86,7 +98,7 @@ for (const lang of ['es', 'en'] as const) {
         };
       });
       await info.attach('pt17-lab-seo.json', {
-        body: JSON.stringify({ project: info.project.name, viewport: page.viewportSize(), ...measurement, errors, failedResources }, null, 2),
+        body: JSON.stringify({ project: info.project.name, viewport: page.viewportSize(), ...measurement, errors, failedResources, cancelledRequests }, null, 2),
         contentType: 'application/json',
       });
       expect(errors).toEqual([]);
@@ -114,10 +126,23 @@ for (const lang of ['es', 'en'] as const) {
       await expect(language).toHaveAttribute('href', pair[other]);
       await language.focus();
       await expect(language).toBeFocused();
-      await language.press('Enter');
+      languageChangeStarted = true;
+      const [navigationResponse] = await Promise.all([
+        page.waitForNavigation({ url: counterpart, waitUntil: 'load' }),
+        language.press('Enter'),
+      ]);
       await expect(page).toHaveURL(pair[other]);
       await expect(page.locator('html')).toHaveAttribute('lang', other);
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page).toHaveTitle(section ? site[other].navigation[section] + ' · TGCV' : 'TGCV');
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      const targetResponse = await page.request.get(pair[other]);
+      await info.attach('pt17-navigation.json', {
+        body: JSON.stringify({ counterpart, navigationStatus: navigationResponse?.status(), targetStatus: targetResponse.status(), cancelledRequests, errors, failedResources }, null, 2),
+        contentType: 'application/json',
+      });
+      expect([200, 304]).toContain(navigationResponse?.status());
+      expect(targetResponse.status(), counterpart).toBe(200);
       expect(errors).toEqual([]);
       expect(failedResources).toEqual([]);
     });
