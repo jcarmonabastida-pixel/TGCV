@@ -31,5 +31,10 @@ for (const [path, lang, label] of [
       contentType: 'application/json',
     });
     expect(report.violations).toEqual([]);
+    expect(
+      report.incomplete
+        .flatMap((rule) => rule.nodes)
+        .filter((node) => node.target.some((target) => String(target).includes('data-workspace'))),
+    ).toEqual([]);
   });
 }
