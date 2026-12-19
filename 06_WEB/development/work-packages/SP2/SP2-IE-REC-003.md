@@ -23,11 +23,11 @@
 ## Validación GH Actions
 
 ```bash
-gh workflow run tgcv-web-browser-validation.yml \\
-  --repo jcarmonabastida-pixel/TGCV \\
-  --ref web/sp2-ie-rec-003 \\
-  -f candidate_branch=web/sp2-ie-rec-003 \\
-  -f candidate_sha=9411cc0fc454e60a597cbf3abd3ce16976698d6c \\
+gh workflow run tgcv-web-browser-validation.yml \
+  --repo jcarmonabastida-pixel/TGCV \
+  --ref web/sp2-ie-rec-003 \
+  -f candidate_branch=web/sp2-ie-rec-003 \
+  -f candidate_sha=9411cc0fc454e60a597cbf3abd3ce16976698d6c \
   -f mode=book-maintenance
 ```
 
