@@ -1,0 +1,35 @@
+import AxeBuilder from '@axe-core/playwright';
+import { test, expect } from '@playwright/test';
+
+for (const [path, lang, label] of [
+  ['/experimenta/', 'es', 'Abrir Diamond'],
+  ['/en/experiment/', 'en', 'Open Diamond'],
+] as const) {
+  test('Q28 · keyboard, live feedback and axe in ' + lang, async ({ page }, info) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(path);
+    const open = page.getByRole('button', { name: label });
+    await open.focus();
+    await open.press('Enter');
+    const workspace = page.locator('[data-workspace]');
+    await expect(workspace).toBeFocused();
+    const firstPhase = workspace.getByRole('button', { name: 'ALIGN', exact: true });
+    await firstPhase.focus();
+    await firstPhase.press('Space');
+    await expect(firstPhase).toBeFocused();
+    await expect(firstPhase).toHaveAttribute('aria-pressed', 'true');
+    const button = workspace.locator('button[data-action="explore"]');
+    await button.focus();
+    await button.press('Enter');
+    await expect(page.locator('[data-demo-status]')).not.toBeEmpty();
+    const report = await new AxeBuilder({ page })
+      .include('[data-pt4-demo]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    await info.attach('q28-axe', {
+      body: JSON.stringify(report, null, 2),
+      contentType: 'application/json',
+    });
+    expect(report.violations).toEqual([]);
+  });
+}
