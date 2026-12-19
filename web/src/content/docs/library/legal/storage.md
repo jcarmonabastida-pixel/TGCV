@@ -20,3 +20,7 @@ El Demostrador Integrado TGCV utiliza IndexedDB para conservar casos localmente 
 ## Consentimiento y cambios
 Las tecnologías se evaluarán según su finalidad y normativa aplicable. Cuando sea necesario consentimiento, se solicitará antes de activar la tecnología correspondiente y se facilitará su retirada. [PENDIENTE: evaluación individual de excepciones, consentimiento y controles necesarios; no presumir exención ni decidir banner por defecto].
 Consulta Privacidad para conocer el tratamiento de datos personales. Fecha y versión: [PENDIENTE].
+
+## Información relacionada
+
+- [Privacidad](/library/legal/privacy/)
