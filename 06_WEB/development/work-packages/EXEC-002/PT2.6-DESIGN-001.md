@@ -133,3 +133,8 @@ DEC-05 aprobada expresamente el 2026-12-19. DEC-01 a DEC-05 aprobadas; bloque es
 
 ## Bloque 4 · Plan de redacción
 [PT2.6-COPY-PLAN-001](PT2.6-COPY-PLAN-001.md): propuesta de secuencia de redacción condicional ES/EN; arquitectura pendiente de aprobación sustantiva y reservas vigentes.
+
+## Diagrama complementario de integración · Bloque 4
+![Arquitectura de integración del corpus legal TGCV](PT2.6-LEGAL-INTEGRATION-001.svg)
+
+Custodia compartida con [PT2.6-COPY-PLAN-001](PT2.6-COPY-PLAN-001.md). Complementa el mapa conceptual original sin sustituirlo ni modificar su estado de aprobación.
