@@ -130,3 +130,6 @@ DEC-04 aprobada expresamente el 2026-12-19; sustituye estado pendiente. Datos op
 
 ## DEC-05 · Aprobación y cierre del bloque estratégico
 DEC-05 aprobada expresamente el 2026-12-19. DEC-01 a DEC-05 aprobadas; bloque estratégico completado. Reservas de auditoría, aprobación sustantiva de arquitectura y datos operativos pendientes. Redacción condicional ES/EN siguiente; no publicación ni contacto.
+
+## Bloque 4 · Plan de redacción
+[PT2.6-COPY-PLAN-001](PT2.6-COPY-PLAN-001.md): propuesta de secuencia de redacción condicional ES/EN; arquitectura pendiente de aprobación sustantiva y reservas vigentes.
