@@ -26,6 +26,11 @@ for (const locale of locales) {
     await expect(workspace.getByRole('heading', { name: 'Diamond', exact: true })).toBeVisible();
     const instruments = workspace.getByRole('navigation', { name: locale.tools });
     await expect(instruments.getByRole('button')).toHaveCount(6);
+    const stages = workspace
+      .locator('details')
+      .filter({ has: page.locator('[data-chain-stages]') });
+    await stages.locator('summary').click();
+    await expect(stages.locator('tbody tr')).toHaveCount(10);
     await workspace.locator('button[data-action="explore"]').click();
     await expect(workspace.getByText('A, B, C, D', { exact: false }).first()).toBeVisible();
     await workspace.locator('select[name="mode"]').selectOption('free');

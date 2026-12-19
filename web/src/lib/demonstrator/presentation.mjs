@@ -189,6 +189,7 @@ export function presenter(lang) {
     REVIEWED: ['Revisado', 'Reviewed'],
     NOT_REVIEWED: ['Pendiente de revisión', 'Awaiting review'],
     NOT_ASSESSED: ['Sin valorar', 'Not assessed'],
+    NOT_RUN: ['Sin ejecutar', 'Not run'],
     ACCESSIBLE: ['Accesible', 'Accessible'],
     BLOCKED: ['Bloqueado', 'Blocked'],
     COMPLETED: ['Completado', 'Completed'],
@@ -1102,6 +1103,85 @@ export function presenter(lang) {
     );
   }
 
+  function chainStages(state, interaction, snapshot, local) {
+    const scenario = interaction.scenario;
+    const valid = Object.values(state.computations).filter(
+      (item) => item.scenario === scenario && state.validity[item.id] !== 'STALE',
+    );
+    const recorded = (id) => valid.findLast((item) => item.kind === id)?.output;
+    const exploration = recorded('FCAPI11');
+    const activeGraph =
+      Object.values(local.results).find(
+        (item) => item.scenarioId === scenario && item.output?.graph,
+      )?.output.graph ?? exploration?.tgcv;
+    const reference = state.model?.scenarios.find((item) => item.id === 'baseline');
+    const variant = state.model?.scenarios.find((item) => item.id === scenario);
+    const traceRecords = snapshot.records.filter(
+      (item) => item.caseId === state.id && item.type === 'trace',
+    );
+    const modelRevision = JSON.stringify(state.model);
+    const trace = state.traces.findLast(
+      (item, index) =>
+        item.scenario_id === scenario &&
+        JSON.stringify(traceRecords[index]?.snapshot.model) === modelRevision,
+    );
+    const outcome =
+      trace && state.outcomes.findLast((item) => item.execution_id === trace.execution_id);
+    const assessment =
+      outcome && state.assessments.findLast((item) => item.outcome_id === outcome.id);
+    const packageReady = Object.values(local.results).some(
+      (item) => item.operationId === 'FCAPI16' && item.scenarioId === scenario && item.output,
+    );
+    const stages = [
+      [t('Sistema y contexto', 'System and context'), state.model ? 'PASS' : 'NOT_RUN'],
+      [
+        t('Transformaciones y relaciones', 'Transformations and relations'),
+        activeGraph ? 'PASS' : 'NOT_RUN',
+      ],
+      [
+        t('Accesibilidad operativa', 'Operational accessibility'),
+        activeGraph?.current ? 'PASS' : 'NOT_RUN',
+      ],
+      [
+        t('Referencia e intervención', 'Baseline and intervention'),
+        reference && variant && scenario !== 'baseline' ? 'PASS' : 'NOT_RUN',
+      ],
+      [
+        t('Cambio de alcanzabilidad', 'Reachability change'),
+        recorded('FCAPI10') ? 'PASS' : 'NOT_RUN',
+      ],
+      [
+        t('Trayectorias posibles', 'Possible trajectories'),
+        exploration?.trajectories
+          ? exploration.trajectories.truncated
+            ? 'TRUNCATED'
+            : 'PASS'
+          : 'NOT_RUN',
+      ],
+      [
+        t('Ejecución de secuencia', 'Sequence execution'),
+        trace?.status === 'COMPLETED' ? 'PASS' : (trace?.status ?? 'NOT_RUN'),
+      ],
+      [t('Resultados', 'Outcomes'), outcome ? 'PASS' : 'NOT_RUN'],
+      [
+        t('Valoración por observador y contexto', 'Observer-contextual assessment'),
+        assessment ? 'PASS' : 'NOT_ASSESSED',
+      ],
+      [t('Auditoría y exportación', 'Audit and export'), packageReady ? 'PASS' : 'NOT_RUN'],
+    ];
+    const tableRows = stages.map(([label, code], index) => [
+      String(index + 1),
+      label,
+      displayCode(code === 'PASS' ? 'COMPLETED' : code),
+    ]);
+    return detail(
+      t('Etapas Full Chain', 'Full Chain stages'),
+      '<div data-chain-stages>' +
+        table([t('Etapa', 'Stage'), t('Artefacto', 'Artifact'), t('Estado', 'Status')], tableRows) +
+        '</div>',
+    );
+  }
+
   function render(context, local) {
     const { state, interaction: i, runtime, snapshot } = context;
     const available = Object.values(snapshot.cases).map((item) => [item.id, item.name]);
@@ -1191,6 +1271,7 @@ export function presenter(lang) {
           button(label, 'instrument', `data-index="${j}" aria-pressed="${j === i.instrument}"`),
         )
         .join('')}</nav>
+      ${chainStages(state, i, snapshot, local)}
       <div class="pt4-main" data-composition="${escape(i.depth)}">
         <section class="pt4-instrument" aria-label="${localized(instruments)[i.instrument]}">
           <h4>${localized(instruments)[i.instrument]}</h4><p>${instrumentPurposes[i.instrument][languageIndex]}</p>
