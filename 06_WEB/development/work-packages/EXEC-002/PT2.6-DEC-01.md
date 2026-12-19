@@ -13,3 +13,18 @@ Conocimiento y contenidos propios: vocación de apertura. VALUE: diferenciar met
 
 ## Propuesta de decisión
 Adoptar B como política estratégica, con presunción favorable a apertura de activos propios cuando existan derechos suficientes y no haya motivo justificado para limitarla. Documentar excepciones por activo o familia. Resolver licencias concretas y uso comercial en DEC-02/03; privacidad y participación en DEC-04/05. Mantener contacto inactivo, libro preview-only, reservas F3 y revisión F4 antes de activación. Sin cambios web, TRACK, main ni F4. Pendiente aprobación de Dirección.
+
+## Modelo conceptual de apertura y construcción de valor
+
+![Modelo conceptual de apertura y construcción de valor TGCV](PT2.6-OPENNESS-VALUE-001.svg)
+
+La apertura responsable y diferenciada del conocimiento, metodología y capacidades TGCV facilita acceso, reutilización y adaptación, habilitando aprendizaje, investigación, aplicación e innovación en nuevos contextos. Puede ampliar el espacio de transformaciones accesibles; la construcción de valor depende de su materialización contextual. Publicar conocimiento o código no garantiza valor. Modelo conceptual, no relación causal empíricamente validada.
+
+## Declaración de política propuesta
+TGCV promueve una política de apertura responsable y diferenciada del conocimiento, orientada a facilitar su comprensión, investigación, experimentación, transferencia y aplicación en distintos contextos.
+
+Esta política favorece la reutilización y evolución de los materiales propios sobre los que existan derechos suficientes, mediante condiciones transparentes y adecuadas a la naturaleza de cada activo.
+
+La apertura se desarrolla preservando la integridad científica, la atribución, los derechos de terceros, la privacidad, la identidad de TGCV y la sostenibilidad de su evolución científica, tecnológica y editorial.
+
+No se propone una prohibición transversal del uso comercial; sus condiciones se decidirán por familia en DEC-02/03. La actualización documental no equivale a aprobación de la política ni de licencias concretas. Sin cambios web, TRACK, F4 ni main.
