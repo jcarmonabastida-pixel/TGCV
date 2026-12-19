@@ -1,0 +1,134 @@
+---
+import Icon from '../explore/Icon.astro';
+import { participationAccents, participationContent } from '../../lib/connect-content';
+import { participationRoutes, type Locale } from '../../lib/site-navigation';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = participationContent[lang];
+const positions = [[50, 12], [83, 38], [72, 83], [28, 83], [17, 38]];
+const detail = (id: string) => participationRoutes[lang] + '#participation-' + id;
+---
+
+<section class="ecosystem" id="ecosystem" aria-labelledby="ecosystem-title" tabindex="-1">
+  <div class="wrap">
+    <h2 id="ecosystem-title">{t.title}</h2>
+    <p class="ecosystem-intro">{t.intro}</p>
+    <div class="ecosystem-grid">
+      <div class="ways" role="group" aria-label={t.waysTitle}>
+        {t.ways.map((w) => (
+          <article class="way" data-accent={participationAccents[w.id]}>
+            <div class="way-icon"><Icon name={w.icon} /></div>
+            <div>
+              <h3>{w.title}</h3>
+              <p>{w.short}</p>
+              <a class="cta" href={detail(w.id)}>{w.cta} <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="vision-area">
+        <div class="constellation" role="group" aria-label={t.vision}>
+          <svg class="connections" viewBox="0 0 1000 550" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            {positions.map(([x, y]) => <line x1="500" y1="275" x2={x * 10} y2={y * 5.5} vector-effect="non-scaling-stroke" />)}
+          </svg>
+          <div class="constellation-core">
+            <strong class="core-wordmark" aria-label="TGCV"><span class="core-tg">TG</span><span class="core-cv">CV</span></strong>
+            <span class="core-label">{t.knowledge}</span>
+          </div>
+          {t.nodes.map((n, i) => (
+            <button type="button" class="ecosystem-node" data-node={n.id} data-accent={participationAccents[n.id]} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="node-summary" style={`--x:${positions[i][0]}%;--y:${positions[i][1]}%`}>
+              <span>{n.lines[0]}</span><span>{n.lines[1]}</span>
+            </button>
+          ))}
+        </div>
+        <div class="node-summary" id="node-summary" aria-live="polite">
+          {t.nodes.map((n, i) => (
+            <div class="node-summary-item" data-summary={n.id} data-accent={participationAccents[n.id]} hidden={i !== 0}>
+              <div><h3>{n.title}</h3><p>{n.short}</p></div>
+              <a class="cta" href={detail(n.id)}>{t.nodeCta} <span aria-hidden="true">→</span></a>
+            </div>
+          ))}
+        </div>
+        <noscript>
+          <ul>{t.nodes.map((n) => <li><a href={detail(n.id)}>{n.title}</a></li>)}</ul>
+        </noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const ecosystem = document.getElementById('ecosystem');
+  if (ecosystem) {
+    const buttons = ecosystem.querySelectorAll<HTMLButtonElement>('[data-node]');
+    const summaries = ecosystem.querySelectorAll<HTMLElement>('[data-summary]');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const peer of buttons) peer.setAttribute('aria-pressed', String(peer === button));
+        for (const summary of summaries) summary.hidden = summary.dataset.summary !== button.dataset.node;
+      });
+    }
+  }
+</script>
+
+<style>
+  .ecosystem { background: var(--color-mist); padding-block: clamp(2.2rem,4vw,3.5rem); --ecosystem-line:#cbd2d0; }
+  :global([data-theme='dark']) .ecosystem { --ecosystem-line:#526268; }
+  .wrap { max-width:82.5rem; padding-inline:clamp(1.25rem,4vw,2.5rem); margin-inline:auto; }
+  h2,h3,p { margin:0; }
+  h2 { font-size:clamp(1.7rem,2.7vw,2.25rem); color:var(--color-tg); line-height:1.2; text-wrap:balance; margin-bottom:.55rem; text-align:center; }
+  .ecosystem-intro { max-width:80ch; text-align:center; margin:0 auto 1.65rem; line-height:1.55; font-size:1.0625rem; }
+  .ecosystem-grid { display:grid; grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr); gap:clamp(2rem,4vw,4rem); align-items:center; }
+  [data-accent='tg'] { --accent:var(--color-tg); }
+  [data-accent='cv'] { --accent:var(--color-cv); }
+  .ways { display:grid; }
+  .way { display:grid; grid-template-columns:36px minmax(0,1fr); gap:1rem; padding:1.1rem 0; border-top:1px solid var(--ecosystem-line); }
+  .way:first-child { padding-top:.25rem; border-top:0; }
+  .way:last-child { padding-bottom:0; }
+  .way-icon { color:var(--accent); margin-top:.1rem; }
+  .way h3 { color:var(--accent); font-size:1.22rem; line-height:1.2; margin-bottom:.35rem; }
+  .way p { line-height:1.5; font-size:1rem; }
+  .cta { display:inline-block; font-size:1rem; font-weight:600; color:var(--accent); margin-top:.38rem; text-decoration:none; }
+  .cta:hover,.cta:focus-visible { text-decoration:underline; text-underline-offset:.2em; }
+  .vision-area { min-width:0; }
+  .constellation { position:relative; width:100%; aspect-ratio:1000/550; min-height:255px; max-height:365px; }
+  .connections { position:absolute; width:100%; height:100%; inset:0; overflow:visible; pointer-events:none; }
+  .connections line { stroke:var(--ecosystem-line); stroke-width:1.5; stroke-dasharray:5 5; }
+  .constellation-core { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:clamp(87px,24%,152px); aspect-ratio:1; border-radius:50%; background:var(--color-paper); border:1px solid var(--ecosystem-line); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:.3rem; }
+  .core-wordmark { display:flex; font-size:clamp(1.3rem,2.1vw,1.9rem); line-height:1.13; letter-spacing:-.04em; }
+  .core-tg { color:var(--color-tg); }
+  .core-cv { color:var(--color-cv); }
+  .core-label { font-size:clamp(.65rem,1.05vw,.85rem); line-height:1.16; max-width:13ch; color:var(--color-text-secondary); margin-top:.18rem; }
+  .ecosystem-node { position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%); width:32.5%; max-width:188px; min-height:52px; padding:.48rem .35rem; display:flex; flex-direction:column; align-items:center; justify-content:center; border:1.5px solid var(--accent); border-radius:.5rem; background:var(--color-paper); color:var(--accent); font-size:clamp(.82rem,1.15vw,1rem); font-weight:600; line-height:1.22; cursor:pointer; }
+  .ecosystem-node:hover { background:var(--color-sand); }
+  .ecosystem-node[aria-pressed='true'] { border:2px solid var(--accent); box-shadow:0 0 0 2px var(--accent); }
+  .ecosystem-node:focus-visible { outline:3px solid var(--color-tg); outline-offset:4px; }
+  .node-summary { border-top:1px solid var(--ecosystem-line); padding:.75rem 0 .4rem; }
+  .node-summary-item { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.45rem 1rem; align-items:end; }
+  .node-summary-item[hidden] { display:none; }
+  .node-summary-item > div { flex:1 1 16rem; }
+  .node-summary-item h3 { color:var(--accent); font-size:1.06rem; margin-bottom:.25rem; }
+  .node-summary-item p { font-size:.94rem; line-height:1.4; }
+  .node-summary .cta { margin:0; font-size:.94rem; }
+  @media(max-width:64rem) {
+    .ecosystem-grid { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:2rem; }
+    .way { gap:.65rem; }
+  }
+  @media(max-width:49rem) {
+    .ecosystem-grid { grid-template-columns:1fr; gap:1.5rem; }
+    .ecosystem-intro,h2 { text-align:left; }
+    .vision-area { max-width:640px; width:100%; margin:0 auto; }
+    .constellation { min-height:240px; max-height:none; }
+    .ecosystem-node { max-width:178px; font-size:clamp(.77rem,2.2vw,1rem); }
+  }
+  @media(max-width:25rem) {
+    .constellation { aspect-ratio:1.35; min-height:240px; }
+    .ecosystem-node { font-size:.77rem; min-height:48px; width:33%; }
+    .constellation-core { width:24%; min-width:78px; }
+    .core-wordmark { font-size:1.18rem; }
+    .core-label { font-size:.62rem; }
+  }
+</style>

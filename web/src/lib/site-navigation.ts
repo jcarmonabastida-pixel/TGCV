@@ -71,3 +71,6 @@ export function destination(id: SectionId | 'demo', lang: Locale, pending: strin
   const pair = destinations[id];
   return { href: pair?.[lang] ?? homeRoutes[lang], 'aria-description': pair ? undefined : pending };
 }
+
+export const participationRoutes = { es: '/library/guides/participation-ecosystem/', en: '/en/library/guides/participation-ecosystem/' } as const;
+export const contributionRoutes = { es: '/library/guides/contribution/', en: '/en/library/guides/contribution/' } as const;

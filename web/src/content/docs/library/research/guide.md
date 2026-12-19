@@ -161,7 +161,7 @@ Como punto de partida, una propuesta debería explicar el problema, la pregunta 
 
 ## Leer la evidencia y continuar el recorrido
 
-El registro de investigaciones permite recorrer los estudios por pregunta, método, resultado, contribución y límites. Conviene comenzar por el estudio relacionado con la pregunta propia, recuperar sus fuentes primarias y examinar qué se ha establecido y qué permanece abierto. La guía de contribución complementará este recorrido con los procedimientos de participación cuando esté disponible.
+El registro de investigaciones permite recorrer los estudios por pregunta, método, resultado, contribución y límites. Conviene comenzar por el estudio relacionado con la pregunta propia, recuperar sus fuentes primarias y examinar qué se ha establecido y qué permanece abierto. La [guía de contribución](/library/guides/contribution/) complementa este recorrido con orientaciones para preparar una aportación.
 
 La investigación no tiene un resultado final predeterminado. Puede conducir a una teoría consolidada, a una arquitectura útil en determinados dominios, a una delimitación de aplicabilidad o a resultados negativos. Su valor científico reside en aprender de forma acumulativa y contrastable.
 

@@ -161,7 +161,7 @@ A proposal should explain the problem, scientific question, prior work, system a
 
 ## Reading evidence and continuing the journey
 
-The research catalogue enables readers to explore studies by question, method, finding, contribution and boundaries. Begin with a study related to your question, recover its primary sources and examine what has been established and what remains open. The contribution guide will complement this journey with participation procedures when available.
+The research catalogue enables readers to explore studies by question, method, finding, contribution and boundaries. Begin with a study related to your question, recover its primary sources and examine what has been established and what remains open. The [contribution guide](/en/library/guides/contribution/) complements this journey with guidance on preparing a contribution.
 
 Research has no predetermined final result. It may lead to a consolidated theory, an architecture useful in certain domains, an applicability boundary or negative findings. Its scientific value lies in cumulative, testable learning.
 

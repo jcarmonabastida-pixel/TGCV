@@ -430,3 +430,16 @@
 /* Research destination title follows the introduction's semantic accent. */
 :root:has(.tgcv-starlight-header[data-research-accent='cv']) #_top { color:#9C542F; }
 :root[data-theme='dark']:has(.tgcv-starlight-header[data-research-accent='cv']) #_top { color:#E6AD89; }
+
+/* PT2.5: shared semantic accents and restrained guide iconography. */
+.sl-markdown-content .tgcv-participation-key[data-accent='tg'] { color:var(--color-tg); }
+.sl-markdown-content .tgcv-participation-key[data-accent='cv'] { color:var(--color-cv); }
+.sl-markdown-content .tgcv-participation-key[id] { scroll-margin-top:calc(var(--sl-nav-height, 4rem) + 1.5rem); }
+.sl-markdown-content .tgcv-guide-icon { display:inline-block; width:1.35em; height:1.35em; vertical-align:middle; margin-inline-end:.4rem; }
+.sl-markdown-content h2 > .tgcv-guide-icon { color:var(--color-tg); }
+.sl-markdown-content .tgcv-participation-areas { list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem 1rem; }
+.sl-markdown-content .tgcv-participation-areas li { display:flex; align-items:center; font-weight:600; margin:0; }
+.sl-markdown-content .tgcv-participation-areas .tgcv-guide-icon { flex:none; }
+@media(max-width:30rem) {
+  .sl-markdown-content .tgcv-participation-areas { grid-template-columns:1fr; }
+}

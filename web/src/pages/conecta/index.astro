@@ -1,8 +1,9 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/explore/Icon.astro';
-import { connectRoutes, type Locale } from '../../lib/site-navigation';
-import { connectContent } from '../../lib/connect-content';
+import ParticipationEcosystem from '../../components/connect/ParticipationEcosystem.astro';
+import { connectRoutes, participationRoutes, type Locale } from '../../lib/site-navigation';
+import { collaborationAccents, connectContent } from '../../lib/connect-content';
 
 const { lang = 'es' } = Astro.props as { lang?: Locale };
 const t = connectContent[lang];
@@ -16,13 +17,14 @@ const icons = ['search', 'links', 'gear', 'book'] as const;
         <strong>{t.label}</strong>
         <h1>{t.hero}</h1>
         <p>{t.lead}</p>
-        <a class="cta" href="#participation">{t.heroLink} <span aria-hidden="true">→</span></a>
+        <a class="cta" href="#ecosystem">{t.heroLink} <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="hero-media">
       <img src="/images/hero-conecta.webp" width="1774" height="887" alt="" fetchpriority="high" />
     </div>
   </section>
+  <ParticipationEcosystem lang={lang} />
   <section class="programme" aria-labelledby="programme-title">
     <div class="wrap programme-grid">
       <div>
@@ -46,7 +48,7 @@ const icons = ['search', 'links', 'gear', 'book'] as const;
       <p>{t.participationText}</p>
       <div class="mode-grid">
         {t.modes.map(([title, detail], i) => (
-          <article class="mode">
+          <article class="mode" data-accent={collaborationAccents[i]}>
             <div class="mode-icon"><Icon name={icons[i]} /></div>
             <h3>{title}</h3>
             <p>{detail}</p>
@@ -67,8 +69,7 @@ const icons = ['search', 'links', 'gear', 'book'] as const;
           </article>
         ))}
       </div>
-      <!-- PT2.5 supplies the verified contribution guide URL. -->
-      <p class="guide-status">{t.guideStatus}</p>
+      <a class="cta" href={participationRoutes[lang]}>{t.firstStepCta} <span aria-hidden="true">→</span></a>
     </div>
   </section>
   <section class="contact" aria-labelledby="contact-title">
@@ -134,7 +135,7 @@ const icons = ['search', 'links', 'gear', 'book'] as const;
   .participation { background: var(--color-mist); }
   .mode-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; }
   .mode { min-width: 0; padding: 1.15rem 0 0; border-top: 2px solid currentColor; color: var(--color-tg); }
-  .mode:nth-child(2n) { color: var(--color-cv); }
+  .mode[data-accent='cv'] { color: var(--color-cv); }
   .mode h3 { color: inherit; }
   .mode-icon { display: block; width: 36px; height: 36px; margin-bottom: .65rem; color: inherit; }
   .mode p, .step p { margin-top: .65rem; font-size: 1rem; line-height: 1.55; color: var(--color-text); }
@@ -142,7 +143,6 @@ const icons = ['search', 'links', 'gear', 'book'] as const;
   .step-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; margin-top: 1.75rem; }
   .step { padding: .9rem 0 0; border-top: 2px solid var(--color-tg); }
   .step h3 { font-size: 1.16rem; }
-  .guide-status { margin-top: 1.5rem; color: var(--color-text-secondary); font-size: .95rem; }
   .contact { background: var(--color-background); }
   .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .contact-intro { padding-top: .35rem; }

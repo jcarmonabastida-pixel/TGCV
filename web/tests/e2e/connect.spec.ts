@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { connectContent } from '../../src/lib/connect-content';
-import { connectRoutes, homeRoutes, investigateRoutes, learnRoutes, site } from '../../src/lib/site-navigation';
+import { collaborationAccents, connectContent, participationAccents, participationContent } from '../../src/lib/connect-content';
+import { connectRoutes, contributionRoutes, participationRoutes, homeRoutes, investigateRoutes, learnRoutes, site } from '../../src/lib/site-navigation';
 
 for (const lang of ['es', 'en'] as const) {
   const path = connectRoutes[lang];
   const other = connectRoutes[lang === 'es' ? 'en' : 'es'];
   const t = connectContent[lang];
+  const ecosystem = participationContent[lang];
   test('PT1.6 Conecta · copy, Hero, iconografía y límites ' + lang, async ({ page }) => {
     expect((await page.goto(path))?.status()).toBe(200);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
@@ -16,7 +17,7 @@ for (const lang of ['es', 'en'] as const) {
     }
     await expect(page.locator('#primary-navigation a[aria-current=page]')).toHaveAttribute('href', path);
     await expect(page.locator('main h1')).toHaveText(t.hero);
-    await expect(page.locator('main h2')).toHaveText([t.programme, t.participation, t.contribute, t.contact]);
+    await expect(page.locator('main h2')).toHaveText([ecosystem.title, t.programme, t.participation, t.contribute, t.contact]);
     const hero = page.locator('.hero-media img');
     await expect(hero).toHaveAttribute('src', '/images/hero-conecta.webp');
     await expect(hero).toHaveAttribute('alt', '');
@@ -34,8 +35,8 @@ for (const lang of ['es', 'en'] as const) {
       await expect(icon).toHaveCSS('height', '36px');
     }
     expect(new Set(await icons.locator('path').evaluateAll(nodes => nodes.map(n => n.getAttribute('d')))).size).toBe(4);
-    await expect(page.locator('.guide-status')).toHaveText(t.guideStatus);
-    await expect(page.locator('.contribute a')).toHaveCount(0);
+    await expect(page.locator('.guide-status')).toHaveCount(0);
+    await expect(page.locator('.contribute a')).toHaveAttribute('href', participationRoutes[lang]);
     await expect(page.locator('main form, .contact [action], .contact [name]')).toHaveCount(0);
     await expect(page.locator('#contact-status')).toHaveText(t.pending);
     await expect(page.locator('.contact fieldset')).toHaveJSProperty('disabled', true);
@@ -44,12 +45,53 @@ for (const lang of ['es', 'en'] as const) {
     for (const control of await controls.all()) await expect(control).toBeDisabled();
     await expect(page.locator('.send')).toHaveText(t.send);
     const cta = page.getByRole('main').getByRole('link', { name: t.heroLink, exact: true });
-    await expect(cta).toHaveAttribute('href', '#participation');
+    await expect(cta).toHaveAttribute('href', '#ecosystem');
     await cta.press('Enter');
-    await expect(page).toHaveURL(path + '#participation');
-    await expect(page.locator('#participation')).toBeVisible();
+    await expect(page).toHaveURL(path + '#ecosystem');
+    await expect(page.locator('#ecosystem')).toBeVisible();
     await page.locator('header a[hreflang]').click();
     await expect(page).toHaveURL(other);
+  });
+  test('PT2.5 Conecta · recorridos y ecosistema ' + lang, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('.way h3')).toHaveText(ecosystem.ways.map(w => w.title));
+    await expect(page.locator('.ecosystem-node')).toHaveCount(5);
+    for (const [i, w] of ecosystem.ways.entries()) {
+      const way = page.locator('.way').nth(i);
+      await expect(way).toHaveAttribute('data-accent', participationAccents[w.id]);
+      await expect(way.locator('a')).toHaveAttribute('href', participationRoutes[lang] + '#participation-' + w.id);
+    }
+    for (const [i, n] of ecosystem.nodes.entries()) {
+      const button = page.locator('.ecosystem-node').nth(i);
+      await button.press('Enter');
+      await expect(button).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('.ecosystem-node[aria-pressed=true]')).toHaveCount(1);
+      const summary = page.locator('.node-summary-item:visible');
+      await expect(summary).toHaveCount(1);
+      await expect(summary.locator('h3')).toHaveText(n.title);
+      await expect(summary).toHaveAttribute('data-accent', participationAccents[n.id]);
+      await expect(summary.locator('a')).toHaveAttribute('href', participationRoutes[lang] + '#participation-' + n.id);
+    }
+    await page.locator('.node-summary-item:visible a').click();
+    await expect(page).toHaveURL(participationRoutes[lang] + '#participation-learning');
+    for (const item of [...ecosystem.ways, ...ecosystem.nodes]) {
+      const heading = page.locator('#participation-' + item.id);
+      await expect(heading).toHaveText(item.title);
+      await expect(heading).toHaveAttribute('data-accent', participationAccents[item.id]);
+    }
+    for (const [i, accent] of collaborationAccents.entries()) {
+      await expect(page.locator('.tgcv-participation-areas li').nth(i)).toHaveAttribute('data-accent', accent);
+    }
+    await page.locator('.sl-markdown-content a[href="' + contributionRoutes[lang] + '"]').click();
+    await expect(page).toHaveURL(contributionRoutes[lang]);
+    await expect(page.locator('.sl-markdown-content h3 .tgcv-guide-icon')).toHaveCount(4);
+    await expect(page.locator('.sl-markdown-content h2 .tgcv-guide-icon')).toHaveCount(5);
+    await expect(page.locator('.sl-markdown-content a[href="' + path + '"]')).toBeVisible();
+    for (const source of [participationRoutes[lang], contributionRoutes[lang]]) {
+      expect((await page.goto(source))?.status()).toBe(200);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    }
   });
   test('PT1.6 Conecta · enlaces entrantes ' + lang, async ({ page }) => {
     const home = lang === 'es' ? 'Conoce cómo participar' : 'Find out how to participate';
