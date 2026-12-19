@@ -25,3 +25,6 @@ Acuerdos específicos cuando proceda: alcance, recursos, responsables, confidenc
 
 ## Condiciones de activación
 Responsable y canal real, información legal ES/EN, condiciones de contribución, procedimiento operativo, seguridad y privacidad, validación técnica y humana, autorización separada. No activar contacto, publicar ni modificar web, TRACK, F4 o main. Aprobación de política no equivale a habilitación.
+
+## Aprobación de Dirección · 2026-12-19
+Dirección aprueba alternativa B: participación progresiva, condiciones proporcionadas, conservación de derechos de contribuyentes y activación separada del contacto. No habilita canales ni publicación.
