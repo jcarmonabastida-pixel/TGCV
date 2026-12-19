@@ -15,3 +15,9 @@ Decisiones pendientes: identidad y contacto del responsable, proveedor/dominio d
 
 ## Hallazgo transversal de derechos
 Registro de decisiones recuperado: Dirección confirma facultades editoriales sobre producción propia TGCV incluido NEXT2; régimen común condicionado a titularidad y alcance acreditados, terceros y restringidos excluidos, descarga y redistribución de originales específicas. Incorporar a AUDIT-007 sin ampliar alcance.
+
+## Arquitectura conceptual de tratamiento de datos
+
+![Arquitectura conceptual de tratamiento de datos](PT2.6-DATA-PROCESSING-001.svg)
+
+Procesamiento local y alojamiento diferenciados; infraestructura pendiente de confirmar, demostrador y participación futuros. Diagrama conceptual, no acredita flujos efectivos. Privacidad desde diseño, minimización, transparencia, control de usuario y activación separada. No presupone consentimiento ni exención.
