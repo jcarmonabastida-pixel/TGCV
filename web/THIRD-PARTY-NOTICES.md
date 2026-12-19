@@ -1,0 +1,12 @@
+# Third-party notices — working inventory / inventario de trabajo
+Not a complete distribution notice. No publication approval.
+| Component | Version | Declared licence | Evidence / pending |
+|---|---|---|---|
+| KaTeX | 0.16.22 | MIT | 59 exact matches in audited dist; recover full notices including fonts |
+| @fontsource/ibm-plex-sans | 5.3.0 | OFL-1.1 | 48 exact matches; recover full copyright and OFL text |
+| Pagefind | 1.6.0 | MIT | verify actual distribution and upstream notices |
+| mark.js | 8.11.1 | MIT | notice observed in pagefind-highlight.js; verify complete notice |
+| Astro | 7.4.14 | verify installed metadata | classify runtime bundles |
+| Starlight | 0.43.2 | verify installed metadata | classify runtime bundles |
+MPL/LGPL and other dependencies: determine actual distribution, including transformed bundles; absence of exact matches is not proof of absence.
+See LICENSES/README.md and licensing/inventory.json. Third-party rights remain unchanged. Do not distribute this file as a complete notice until reviewed.
