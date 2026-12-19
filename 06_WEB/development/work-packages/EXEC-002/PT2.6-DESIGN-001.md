@@ -109,3 +109,6 @@ DEC-01 aprobada expresamente por Dirección; sustituye estados anteriores de pen
 
 ## DEC-02 · Propuesta presentada
 [PT2.6-DEC-02](PT2.6-DEC-02.md): matriz de licencias por familias, CC BY 4.0 y Apache-2.0 como propuestas principales; pendiente aprobación expresa. DEC-03 a 05 pendientes.
+
+## DEC-02 · Aprobación y continuidad
+DEC-02 aprobada por Dirección el 2026-12-19; sustituye estado anterior pendiente. DEC-03 propuesta siguiente. No se aplican licencias todavía.
