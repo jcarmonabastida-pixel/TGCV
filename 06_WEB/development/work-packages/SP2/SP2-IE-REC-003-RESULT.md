@@ -29,3 +29,14 @@ IE.2: mecanismo de sincronización, manifiesto gestionado, idempotencia y equiva
 ## TRACK y decisión solicitada
 
 Corte QA previo [4e345fc1eb24a74968e00ba442b8f4c3eb7f866a](https://github.com/jcarmonabastida-pixel/TGCV/commit/4e345fc1eb24a74968e00ba442b8f4c3eb7f866a), 46 WP / 179 registros, 36 cerrados, F2 8/13. Registrar solo IE.2 e IE.5 de En QA a Pendiente de aceptación mediante DEC-WEB-TRACK-007, 181 registros esperados; respaldo de este dictamen, sin aceptación anticipada. Dirección decidirá explícitamente aceptación/cierre con reservas e integración selectiva del mecanismo aislado (sin promoción del Libro). Después, REC-004 para IE.4. No cerrar SP2-IE global ni F2 antes de esta decisión y del cotejo pendiente.
+
+## Recepción y sincronización TRACK · PASS
+
+[Corte atómico 9526bb1662cf9b72b9008b12511f74f6e0a84ff3](https://github.com/jcarmonabastida-pixel/TGCV/commit/9526bb1662cf9b72b9008b12511f74f6e0a84ff3), exclusivamente cuatro productos. check (179), apply con huella inicial fijada y check (181), prefijo histórico idéntico, únicamente IE.2 e IE.5 de En QA a Pendiente de aceptación. Recuperación independiente por SHA de track.py y cuatro productos, identidad byte a byte, check PASS. 46 WP / 181 registros / 36 cerrados / F2 8/13 / 5 pendientes / 2 pendientes de aceptación / 3 autorizados. [Visor público](https://jcarmonabastida-pixel.github.io/TGCV-Tracking/) comprobado sincronizado en revisión exacta 9526bb1662cf9b72b9008b12511f74f6e0a84ff3; ambos WP en Pendiente de aceptación, histórico 181 resultados y dos últimas transiciones confirmadas, descarga «Huella verificada · 9526bb16». No se redepliega el visor. Huellas:
+
+- WP-HISTORY.csv: `cf1190c07ed80958f11cb320da7e865366520475b621185b00e552824b34468e`
+- WP-STATUS.csv: `9a320f65dbddd77d003886ee20905e9fc8e1de82748651e97a75c73d62633986`
+- TGCV-WEB-TRACK-001.xlsx: `6ab54acc72fdc0a849076345b9dc92c7d7e3be1df2c3b83b7516d02937601b00`
+- TRACK-VIEW.json: `3c67d80ac3f8ece24479509c1d91bce8f695fd193615a4df0fceb40aed362058`
+
+La revisión del visor corresponde al commit de TRACK-VIEW.json, no al presente registro documental. Ninguna integración técnica ni aceptación anticipada.
