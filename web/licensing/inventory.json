@@ -28,15 +28,27 @@
       "name": "pagefind",
       "version": "1.6.0",
       "license": "MIT",
-      "noticePath": null,
-      "review": "pending"
+      "noticePath": "LICENSES/pagefind-1.6.0.txt",
+      "review": "pending",
+      "noticeSha256": "4736929bfded122bd969f0621a0d917484b126d981270d68a63ed42cb55503d5",
+      "source": "https://raw.githubusercontent.com/CloudCannon/pagefind/v1.6.0/LICENSE",
+      "noticeVerified": true,
+      "distributedResources": [
+        "wasm.unknown.pagefind",
+        "wasm.en.pagefind",
+        "wasm.es.pagefind"
+      ]
     },
     {
       "name": "mark.js",
       "version": "8.11.1",
       "license": "MIT",
-      "noticePath": null,
-      "review": "pending"
+      "noticePath": "LICENSES/markjs-8.11.1.txt",
+      "review": "pending",
+      "noticeSha256": "402936bcc8f1b6947750eb9193183d7d0c4dbca3c0ba06398571d94ee85c24be",
+      "source": "https://raw.githubusercontent.com/julmot/mark.js/8.11.1/LICENSE",
+      "noticeVerified": true,
+      "bundle": "pagefind-highlight.js"
     }
   ],
   "releaseConditions": [
