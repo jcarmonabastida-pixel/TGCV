@@ -19,3 +19,6 @@
 
 ## Condiciones pendientes
 Identificar responsable y datos de contacto publicables; confirmar jurisdicción y normativa aplicable (RGPD/LSSI si corresponde); proveedor/dominio y condiciones reales; inventario de logs y plazos, encargados y transferencias, bases jurídicas por finalidad, derechos y autoridad de control. No afirmar ausencia de tratamiento por ser web estática. AUDIT-003 local parcial: 18 rutas HTTP 200, sin cookies ni solicitudes externas según resumen; JSON e interacciones pendientes. Verificar despliegue real, cabeceras, red, almacenamiento y consentimiento cuando proceda. No instalar banner por defecto ni afirmar exención general: evaluar cada acceso/almacenamiento y necesidad técnica. Sin publicación, activación de contacto, cambios web, F4, TRACK ni main. Aprobación de principios separada de datos operativos y revisión jurídica.
+
+## Aprobación de Dirección · 2026-12-19
+Dirección aprueba alternativa B y ocho principios: privacidad desde diseño y por defecto, minimización, procesamiento local preferente, ausencia de seguimiento publicitario y evaluación previa de servicios. Datos operativos y revisión jurídica pendientes; no autoriza publicación ni contacto.
