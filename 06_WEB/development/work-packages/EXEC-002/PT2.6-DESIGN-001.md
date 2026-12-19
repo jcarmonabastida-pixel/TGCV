@@ -106,3 +106,6 @@ Persistir cada propuesta, justificación, matriz y diagrama en expediente especi
 
 ## Actualización de decisión · 2026-12-19
 DEC-01 aprobada expresamente por Dirección; sustituye estados anteriores de pendiente de aprobación de DEC-01. DEC-02 en propuesta. Arquitectura general y reservas de auditoría conservan sus estados.
+
+## DEC-02 · Propuesta presentada
+[PT2.6-DEC-02](PT2.6-DEC-02.md): matriz de licencias por familias, CC BY 4.0 y Apache-2.0 como propuestas principales; pendiente aprobación expresa. DEC-03 a 05 pendientes.
