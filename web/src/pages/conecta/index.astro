@@ -2,7 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/explore/Icon.astro';
 import ParticipationEcosystem from '../../components/connect/ParticipationEcosystem.astro';
-import { connectRoutes, participationRoutes, type Locale } from '../../lib/site-navigation';
+import { connectRoutes, participationRoutes, legalAvailable, legalRoutes, type Locale } from '../../lib/site-navigation';
 import { collaborationAccents, connectContent } from '../../lib/connect-content';
 
 const { lang = 'es' } = Astro.props as { lang?: Locale };
@@ -96,7 +96,7 @@ const icons = ['search', 'links', 'gear', 'book'] as const;
             <label for="contact-subject">{t.form[3]}<input id="contact-subject" type="text" disabled /></label>
             <label for="contact-message">{t.form[4]}<textarea id="contact-message" rows="5" disabled></textarea></label>
           </div>
-          <p class="privacy">{t.privacy}</p>
+          <p class="privacy">{legalAvailable ? <>{lang === 'es' ? 'Consulta ' : 'See '}<a href={legalRoutes(lang).privacy}>{lang === 'es' ? 'Privacidad' : 'Privacy'}</a>{lang === 'es' ? ' y ' : ' and '}<a href={legalRoutes(lang).terms}>{lang === 'es' ? 'Aviso legal y condiciones de uso' : 'Legal notice and terms of use'}</a>.</> : t.privacy}</p>
           <button type="button" class="send" disabled>{t.send}</button>
         </fieldset>
       </div>
