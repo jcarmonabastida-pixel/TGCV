@@ -124,3 +124,6 @@ DEC-03 aprobada expresamente el 2026-12-19; sustituye estado pendiente. Próximo
 
 ## DEC-04 · Aprobación
 DEC-04 aprobada expresamente el 2026-12-19; sustituye estado pendiente. Datos operativos pendientes. Próximo bloque DEC-05.
+
+## DEC-05 · Propuesta presentada
+[PT2.6-DEC-05](PT2.6-DEC-05.md) y [modelo gobernanza progresiva](PT2.6-PARTICIPATION-GOVERNANCE-001.svg): condiciones proporcionales, sin cesión automática, contacto inactivo hasta autorización separada. Pendiente aprobación.
