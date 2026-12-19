@@ -160,3 +160,6 @@ Dirección aprueba contenido ES/EN, resumen visual e integración posterior el 2
 
 ## COPY-02 · Aprobación
 Aprobado el 2026-12-19, con reservas institucionales y jurídicas. Próximo COPY-03.
+
+## COPY-03 · Candidato editorial
+[Privacidad ES/EN](PT2.6-COPY-03.md), v0.1 pendiente de aprobación editorial, datos operativos y revisión jurídica. Sin publicación.
