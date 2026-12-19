@@ -9,16 +9,20 @@
       "version": "0.16.22",
       "license": "MIT",
       "exactMatches": 59,
-      "noticePath": null,
-      "review": "pending"
+      "noticePath": "LICENSES/katex-0.16.22.txt",
+      "review": "pending",
+      "noticeSha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+      "noticeVerified": true
     },
     {
       "name": "@fontsource/ibm-plex-sans",
       "version": "5.3.0",
       "license": "OFL-1.1",
       "exactMatches": 48,
-      "noticePath": null,
-      "review": "pending"
+      "noticePath": "LICENSES/ibm-plex-sans-5.3.0.txt",
+      "review": "pending",
+      "noticeSha256": "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd",
+      "noticeVerified": true
     },
     {
       "name": "pagefind",
