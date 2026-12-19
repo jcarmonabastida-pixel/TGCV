@@ -76,7 +76,7 @@ export const participationRoutes = { es: '/library/guides/participation-ecosyste
 export const contributionRoutes = { es: '/library/guides/contribution/', en: '/en/library/guides/contribution/' } as const;
 
 // Legal drafts are accessible only in Astro development until production approval.
-export const legalAvailable = import.meta.env.DEV;
+export { legalAvailable } from '../../legal-availability.mjs';
 export const legalRoutes = (lang: Locale) => {
   const base = (lang === 'en' ? '/en' : '') + '/library/legal/';
   return { terms: base + 'terms/', privacy: base + 'privacy/', storage: base + 'storage/', licensing: base + 'licensing/' };
