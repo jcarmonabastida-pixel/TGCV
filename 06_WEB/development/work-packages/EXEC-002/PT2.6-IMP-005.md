@@ -24,3 +24,9 @@ ZIP SHA256 5f457d39889a56e78799185a7202121319c7dbc4c0df04848c45f5064b8b7ad7 coin
 
 ## Matriz de reservas propuesta
 Véase [PT2.6-RESERVES-001](PT2.6-RESERVES-001.md). Pendiente aprobación explícita de Dirección; sin cierre ni modificación del gate.
+
+## Diagrama de aceptación progresiva
+
+![Arquitectura de aceptación progresiva PT2.6](PT2.6-PROGRESSIVE-ACCEPTANCE-001.svg)
+
+Fuente canónica: [SVG](PT2.6-PROGRESSIVE-ACCEPTANCE-001.svg). Representa la propuesta de puertas y reservas de PT2.6-RESERVES-001; su custodia no implica aprobación, cierre ni autorización de producción.
