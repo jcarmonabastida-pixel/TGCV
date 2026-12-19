@@ -16,3 +16,7 @@ Fuente única strategy/transformational-value-learning, revisión inicial 5861c6
 Cambios conceptuales en origen editorial; presentación en componentes/reglas web; nunca editar derivados manualmente. Actualización incremental calcula cierre transitivo de dependencias, incluida búsqueda e índices; si no puede demostrar cobertura, regeneración completa. Nuevas partes por registro autorizado, no por número fijo. Conservar anclajes y registrar redirecciones si se aprueban cambios. GitHub Actions preferente; nombres Book Sync, Book Validation, Web Release lógicos. Sin publicación automática. Sin nuevos WP ni gasto adicional.
 ## Evidencias
 Manifiesto JSON, matriz de validación, informe de diferencias, hashes y commits, resultados de build/QA, aceptación y manifiesto de release separado. El esquema es propuesta, no prueba de ejecución. Contrastar rutas físicas y workflows con candidato real. Aplicar SP2-IE.1–5 y Plan Maestro D-ARQ-01–05.
+
+## Procedimiento de mantenimiento · REC-003
+
+[Candidato de procedimiento permanente](BE-12-update-procedure.md) y [expediente REC-003](../development/work-packages/SP2/SP2-IE-REC-003.md). Implementación aislada pendiente QA/aceptación; no modifica las puertas ni certifica los controles pendientes.
