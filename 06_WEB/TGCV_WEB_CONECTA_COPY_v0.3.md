@@ -171,3 +171,7 @@ Motivos: Select a reason · Question or comment · Research · Application chall
 Privacy and data-handling information will be added before the form is enabled.
 
 Send your message
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+Sustituir promesa de futura información de privacidad por enlace a Privacidad / Privacy al integrar corpus. Mantener aviso de canal inactivo hasta autorización separada. No presentar recepción operativa.
+Fuente editorial: [corpus legal aprobado](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Condición de producción DEC-WEB-PT2.6-PROD-F4. Esta adenda prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación.
