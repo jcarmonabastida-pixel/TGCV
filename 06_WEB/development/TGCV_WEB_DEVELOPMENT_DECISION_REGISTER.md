@@ -713,3 +713,6 @@ Aprobado [COPY-01](work-packages/EXEC-002/PT2.6-COPY-01.md): contenido ES/EN, re
 
 ## DEC-WEB-PT2.6-COPY-02 · 2026-12-19
 Aprobado [COPY-02](work-packages/EXEC-002/PT2.6-COPY-02.md), contenido ES/EN, estructura y presentación sobria. Sin publicación.
+
+## DEC-WEB-PT2.6-COPY-03 · 2026-12-19
+Aprobado [COPY-03](work-packages/EXEC-002/PT2.6-COPY-03.md), contenido ES/EN, estructura, presentación y distinción actual/futuro. Sin publicación.
