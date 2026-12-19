@@ -15,8 +15,8 @@ La auditoría local preliminar no detectó cookies en las 18 rutas examinadas. [
 TGCV no contempla seguimiento publicitario ni analítica de visitantes por defecto. Los enlaces a otras webs pueden llevar a servicios que utilicen sus propias tecnologías y políticas. [PENDIENTE: verificar solicitudes y almacenamiento reales del despliegue].
 ### Control de la información
 Puedes gestionar o eliminar cookies y datos de sitios desde la configuración de tu navegador. Al eliminar datos locales pueden perderse preferencias o estados de exploración. El bloqueo de determinadas tecnologías puede afectar a las funciones que dependen de ellas.
-### Futuras experiencias
-El futuro Demostrador Integrado TGCV está diseñado para conservar casos localmente mediante IndexedDB, con mecanismos de importación, exportación y borrado. No es una funcionalidad disponible actualmente. Antes de habilitarlo se documentarán los datos, duración, controles y condiciones aplicables.
+### Demostrador Integrado TGCV
+El Demostrador Integrado TGCV utiliza IndexedDB para conservar casos localmente en tu navegador. Puedes importar, exportar y borrar casos mediante sus controles. Los datos locales pueden perderse si eliminas los datos del sitio o el navegador libera almacenamiento. [PENDIENTE: confirmar categorías, duración y controles efectivos en la implementación final].
 ### Consentimiento y cambios
 Las tecnologías se evaluarán según su finalidad y normativa aplicable. Cuando sea necesario consentimiento, se solicitará antes de activar la tecnología correspondiente y se facilitará su retirada. [PENDIENTE: evaluación individual de excepciones, consentimiento y controles necesarios; no presumir exención ni decidir banner por defecto].
 Consulta Privacidad para conocer el tratamiento de datos personales. Fecha y versión: [PENDIENTE].
@@ -35,8 +35,8 @@ The preliminary local audit detected no cookies on the 18 routes examined. [PEND
 TGCV does not envisage advertising tracking or visitor analytics by default. Links to other websites may lead to services using their own technologies and policies. [PENDING: verify actual deployment requests and storage].
 ### Control of information
 You can manage or delete cookies and site data through your browser settings. Clearing local data may remove preferences or exploration states. Blocking certain technologies may affect functions that depend on them.
-### Future experiences
-The future Integrated TGCV Demonstrator is designed to retain cases locally using IndexedDB, with import, export and deletion mechanisms. This feature is not currently available. Before activation, data, duration, controls and applicable conditions will be documented.
+### Integrated TGCV Demonstrator
+The Integrated TGCV Demonstrator uses IndexedDB to retain cases locally in your browser. You can import, export and delete cases using its controls. Local data may be lost if you clear site data or the browser frees storage. [PENDING: confirm actual categories, duration and controls in the final implementation].
 ### Consent and changes
 Technologies will be assessed according to their purpose and applicable law. Where consent is required, it will be requested before activating the relevant technology and withdrawal will be facilitated. [PENDING: individual assessment of exemptions, consent and necessary controls; do not presume exemption or decide on a banner by default].
 See Privacy for information on personal data processing. Date and version: [PENDING].
@@ -53,3 +53,6 @@ See Privacy for information on personal data processing. Date and version: [PEND
 | Hosting/CDN | Pendiente | Cookies, logs, servicios y condiciones |
 ## Presentación
 Documento sobrio, índice accesible, tabla de tecnologías ES/EN con adaptación móvil, enlaces a Privacidad y Aviso legal. Sin Hero ni iconos nuevos. No publicar marcadores. Revisar normativa aplicable, incluyendo LSSI/RGPD si corresponde, con asesoramiento jurídico. Contacto inactivo. Sin cambios web, TRACK, F4 ni main.
+
+## Correctivo transversal de Dirección · 2026-12-19
+La salida a producción de TGCV Web requiere el Demostrador Integrado TGCV implementado y operativo. El corpus público ES/EN se redacta en presente desde esa versión objetivo; no describirlo como experiencia futura. Las afirmaciones de funcionamiento, licencias y privacidad quedan condicionadas a la verificación de F4 y del despliegue final. Los estados históricos y controles internos mantienen el estado real de desarrollo. Aplicar también a Blueprint, Copy, Experience, guía y demás contenidos públicos durante reconciliación. No autoriza publicación ni activa contacto.
