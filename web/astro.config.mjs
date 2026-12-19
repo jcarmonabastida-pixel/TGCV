@@ -1,5 +1,6 @@
 // @ts-check
 import { env } from 'node:process';
+import { legalAvailable } from './legal-availability.mjs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import remarkMath from 'remark-math';
@@ -26,7 +27,7 @@ export default defineConfig({
         { label: 'Investigación', translations: { en: 'Research' }, items: [{ slug: 'library/research', label: 'Introducción', translations: { en: 'Introduction' } }, { slug: 'library/research/vision' }, { slug: 'library/research/concept-core' }, { label: 'Evidencias y preguntas abiertas', translations: { en: 'Evidence and open questions' }, items: [{ ...{ slug: 'library/research/evidence-open-questions' }, label: 'Visión general', translations: { en: 'Overview' } }, { label: 'Fichas de evidencias', translations: { en: 'Evidence sheets' }, items: [{ slug: 'library/research/evidence', label: 'Visión general', translations: { en: 'Overview' } }, { label: 'Fichas nucleares', translations: { en: 'Core studies' }, items: [{ slug: 'library/research/evidence/rust-dynamics' }, { slug: 'library/research/evidence/kgfs' }, { slug: 'library/research/evidence/c10-s' }, { slug: 'library/research/evidence/next2' }, { slug: 'library/research/evidence/urban-mexico' }] }, { label: 'Síntesis temáticas', translations: { en: 'Thematic syntheses' }, items: [{ slug: 'library/research/evidence/software-accessibility' }, { slug: 'library/research/evidence/comparative-evidence' }, { slug: 'library/research/evidence/transformational-intelligence-programme' }, { slug: 'library/research/evidence/empirical-identification' }, { slug: 'library/research/evidence/measurement-traceability' }, { slug: 'library/research/evidence/possibilities-value' }, { slug: 'library/research/evidence/applications-demonstrators' }] }] }] }, { slug: 'library/research/impact-transfer' }, { slug: 'library/research/opportunities' }, { slug: 'library/research/guide' }] },
         { label: 'Guías', translations: { en: 'Guides' }, items: [{ slug: 'library/guides/participation-ecosystem' }, { slug: 'library/guides/contribution' }] },
         { label: 'Libro', translations: { en: 'Book' }, items: [{ slug: 'library/preview/book' }] },
-        ...(process.argv.includes('dev') ? [{ label: 'Legal', items: [{ slug: 'library/legal/terms' }, { slug: 'library/legal/privacy' }, { slug: 'library/legal/storage' }, { slug: 'library/legal/licensing' }] }] : []),
+        ...(legalAvailable ? [{ label: 'Legal', items: [{ slug: 'library/legal/terms' }, { slug: 'library/legal/privacy' }, { slug: 'library/legal/storage' }, { slug: 'library/legal/licensing' }] }] : []),
       ],
       favicon: '/favicon.svg',
       head: [
