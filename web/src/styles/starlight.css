@@ -443,3 +443,13 @@
 @media(max-width:30rem) {
   .sl-markdown-content .tgcv-participation-areas { grid-template-columns:1fr; }
 }
+
+/* PT2.5: three participation principles, using the existing theme tokens. */
+.sl-markdown-content .tgcv-participation-principle {
+  background:var(--color-sand);
+  border-inline-start:3px solid var(--color-cv);
+  color:var(--color-text);
+  padding:1rem 1.25rem;
+  font-size:inherit;
+  font-weight:inherit;
+}

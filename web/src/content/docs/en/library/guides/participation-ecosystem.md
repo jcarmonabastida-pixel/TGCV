@@ -23,7 +23,7 @@ You do not need a finished solution or institutional affiliation. A question, ob
 3. **Contribute and collaborate.** Prepare a specific contribution: evidence, a method, a case, a technical resource or learning material.
 4. **Build together.** Consider collaborative initiatives when conditions, resources and objectives are defined.
 
-Share your perspective and broaden your knowledge. Traceability and recognition of genuine contributions will guide collaboration, while respecting authorship and terms of use.
+<p class="tgcv-participation-principle">Share your perspective and broaden your knowledge. Traceability and recognition of genuine contributions will guide collaboration, while respecting authorship and terms of use.</p>
 
 [Read the contribution guide](/en/library/guides/contribution/)
 
@@ -38,7 +38,7 @@ The problem itself can be your first contribution. You do not need to know TGCV,
 3. **Assess the fit.** Relate the challenge to its context, alternatives and available evidence. Distinguish hypotheses from demonstrated findings.
 4. **Assess prospects for collaboration.** If there is a good fit and sufficient capacity, an applied study, use case or contextual evaluation with defined objectives could be considered.
 
-The aim is to connect real needs with knowledge and possible developments. No solution, pilot or service is guaranteed.
+<p class="tgcv-participation-principle">The aim is to connect real needs with knowledge and possible developments. No solution, pilot or service is guaranteed.</p>
 
 [View the opportunity map](/en/library/research/opportunities/)
 
@@ -53,7 +53,7 @@ If you are interested in TGCV's future, you can identify ways to support its dev
 3. **Consider ways to collaborate.** Sponsorship, research funding or future investment initiatives could be considered, depending on fit and maturity.
 4. **Define the conditions.** Any specific initiative would require agreements, responsibilities, resources and an independent assessment of feasibility.
 
-Support for the programme does not determine the independence or rigour of research. This vision is not a commercial offer, a funding solicitation or an available investment opportunity.
+<p class="tgcv-participation-principle">Support for the programme does not determine the independence or rigour of research. This vision is not a commercial offer, a funding solicitation or an available investment opportunity.</p>
 
 [Learn about the research](/en/library/research/)
 

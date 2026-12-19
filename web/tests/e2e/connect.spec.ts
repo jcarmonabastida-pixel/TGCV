@@ -79,6 +79,12 @@ for (const lang of ['es', 'en'] as const) {
       await expect(heading).toHaveText(item.title);
       await expect(heading).toHaveAttribute('data-accent', participationAccents[item.id]);
     }
+    const principles = page.locator('.sl-markdown-content p.tgcv-participation-principle');
+    await expect(principles).toHaveText(ecosystem.ways.map(w => w.return));
+    for (const principle of await principles.all()) {
+      await expect(principle).toBeVisible();
+      await expect(principle).toHaveCSS('border-inline-start-width', '3px');
+    }
     for (const [i, accent] of collaborationAccents.entries()) {
       await expect(page.locator('.tgcv-participation-areas li').nth(i)).toHaveAttribute('data-accent', accent);
     }

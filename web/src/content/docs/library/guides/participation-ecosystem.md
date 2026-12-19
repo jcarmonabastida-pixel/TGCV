@@ -23,7 +23,7 @@ No necesitas tener una solución terminada ni una afiliación institucional. Pue
 3. **Contribuye y colabora.** Prepara una aportación delimitada: evidencia, método, caso, recurso técnico o material didáctico.
 4. **Construye conjuntamente.** Considera iniciativas de colaboración cuando existan condiciones, recursos y objetivos definidos.
 
-Comparte tu perspectiva y amplía tu conocimiento. La trazabilidad y el reconocimiento de las aportaciones reales serán principios de la colaboración, respetando la autoría y las condiciones de uso.
+<p class="tgcv-participation-principle">Comparte tu perspectiva y amplía tu conocimiento. La trazabilidad y el reconocimiento de las aportaciones reales serán principios de la colaboración, respetando la autoría y las condiciones de uso.</p>
 
 [Consulta la guía de contribución](/library/guides/contribution/)
 
@@ -38,7 +38,7 @@ El propio problema puede ser tu primera aportación. No necesitas conocer TGCV, 
 3. **Delimita el encaje.** Relaciona el reto con el contexto, las alternativas y las evidencias disponibles. Distingue hipótesis de resultados demostrados.
 4. **Valora una posible colaboración.** Si existe encaje y capacidad, podría plantearse una investigación aplicada, un caso de uso o una evaluación contextual con objetivos definidos.
 
-El objetivo es conectar necesidades reales con conocimiento y posibles desarrollos. No se garantiza una solución, un piloto ni una prestación de servicios.
+<p class="tgcv-participation-principle">El objetivo es conectar necesidades reales con conocimiento y posibles desarrollos. No se garantiza una solución, un piloto ni una prestación de servicios.</p>
 
 [Consulta el mapa de oportunidades](/library/research/opportunities/)
 
@@ -53,7 +53,7 @@ Si te interesa el futuro de TGCV, puedes identificar cómo contribuir a su desar
 3. **Considera vías de colaboración.** Podrían estudiarse mecanismos de patrocinio, financiación de investigación o futuras iniciativas de inversión, según el encaje y la madurez.
 4. **Define las condiciones.** Toda iniciativa concreta requeriría acuerdos, responsables, recursos y una evaluación independiente de su viabilidad.
 
-El apoyo al programa no condiciona la independencia ni el rigor de la investigación. Esta visión no constituye una oferta comercial, solicitud de financiación ni una oportunidad de inversión habilitada.
+<p class="tgcv-participation-principle">El apoyo al programa no condiciona la independencia ni el rigor de la investigación. Esta visión no constituye una oferta comercial, solicitud de financiación ni una oportunidad de inversión habilitada.</p>
 
 [Conoce la investigación](/library/research/)
 
