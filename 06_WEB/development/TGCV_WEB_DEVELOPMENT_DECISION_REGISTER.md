@@ -698,3 +698,6 @@ Dirección aprueba [PT2.6-DEC-02](work-packages/EXEC-002/PT2.6-DEC-02.md): CC BY
 
 ## DEC-WEB-PT2.6-03 · Regímenes específicos · 2026-12-19
 Dirección aprueba [PT2.6-DEC-03](work-packages/EXEC-002/PT2.6-DEC-03.md): régimen editorial específico del libro, identidad separada con usos referenciales legítimos e imágenes IA según derechos efectivos. No autorización de publicación ni concesión efectiva de licencias.
+
+## DEC-WEB-PT2.6-04 · Privacidad desde diseño · 2026-12-19
+Dirección aprueba [PT2.6-DEC-04](work-packages/EXEC-002/PT2.6-DEC-04.md), alternativa B y ocho principios. Minimización, procesamiento local preferente, ausencia de seguimiento publicitario y evaluación previa de servicios. Sin autorización de publicación ni contacto; datos operativos pendientes.
