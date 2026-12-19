@@ -701,3 +701,6 @@ Dirección aprueba [PT2.6-DEC-03](work-packages/EXEC-002/PT2.6-DEC-03.md): régi
 
 ## DEC-WEB-PT2.6-04 · Privacidad desde diseño · 2026-12-19
 Dirección aprueba [PT2.6-DEC-04](work-packages/EXEC-002/PT2.6-DEC-04.md), alternativa B y ocho principios. Minimización, procesamiento local preferente, ausencia de seguimiento publicitario y evaluación previa de servicios. Sin autorización de publicación ni contacto; datos operativos pendientes.
+
+## DEC-WEB-PT2.6-05 · Gobernanza de participación · 2026-12-19
+Dirección aprueba [PT2.6-DEC-05](work-packages/EXEC-002/PT2.6-DEC-05.md), alternativa B: participación progresiva, condiciones proporcionadas, derechos de contribuyentes y activación separada. DEC-01 a 05 aprobadas. No autoriza publicación ni contacto.
