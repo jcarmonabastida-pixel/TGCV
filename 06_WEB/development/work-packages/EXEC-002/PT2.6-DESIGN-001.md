@@ -210,3 +210,6 @@ IMP-005: cuatro avisos prioritarios incorporados; inventario y control de hashes
 
 ## Automatización auditoría licencias
 Workflow manual .github/workflows/tgcv-web-license-audit.yml commit 772b9947750ff03843fbdaeb71315f3ded777652; script web/licensing/audit-distribution.mjs commit 8bf1315460846703223aa2292a75487f993d1afe. Lectura remota verificada. Build único, inventario dist, hashes avisos, detección cabecera WASM y candidatos comprimidos, prueba bloqueo esperado y artefacto. No atribuye automáticamente bundles ni dependencias WASM. Pendiente dispatch y revisión; no conectado a publicación. No cierre ni main.
+
+## Matriz de reservas propuesta
+Véase [PT2.6-RESERVES-001](PT2.6-RESERVES-001.md). Pendiente aprobación explícita de Dirección; sin cierre ni modificación del gate.
