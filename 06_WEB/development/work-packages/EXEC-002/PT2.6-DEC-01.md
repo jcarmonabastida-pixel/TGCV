@@ -28,3 +28,6 @@ Esta política favorece la reutilización y evolución de los materiales propios
 La apertura se desarrolla preservando la integridad científica, la atribución, los derechos de terceros, la privacidad, la identidad de TGCV y la sostenibilidad de su evolución científica, tecnológica y editorial.
 
 No se propone una prohibición transversal del uso comercial; sus condiciones se decidirán por familia en DEC-02/03. La actualización documental no equivale a aprobación de la política ni de licencias concretas. Sin cambios web, TRACK, F4 ni main.
+
+## Aprobación de Dirección · 2026-12-19
+Dirección aprueba expresamente alternativa B, presunción favorable a apertura con derechos suficientes, ausencia de restricción comercial transversal, licenciamiento diferenciado, ocho principios rectores y protección de integridad científica, identidad y terceros. Política aprobada; licencias concretas pendientes. No autoriza publicación ni contacto.
