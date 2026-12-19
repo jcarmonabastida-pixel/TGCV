@@ -695,3 +695,6 @@ Dirección aprueba [PT2.6-DEC-01](work-packages/EXEC-002/PT2.6-DEC-01.md): apert
 
 ## DEC-WEB-PT2.6-02 · Licencias por familias · 2026-12-19
 Dirección aprueba [PT2.6-DEC-02](work-packages/EXEC-002/PT2.6-DEC-02.md): CC BY 4.0 contenidos y metodología propios, Apache-2.0 software propio, CC BY 4.0 datos admisibles y CC0 opcional metadatos seleccionados; sujetos a derechos suficientes y restricciones de terceros. Regímenes específicos DEC-03 pendientes. No concesión efectiva ni publicación.
+
+## DEC-WEB-PT2.6-03 · Regímenes específicos · 2026-12-19
+Dirección aprueba [PT2.6-DEC-03](work-packages/EXEC-002/PT2.6-DEC-03.md): régimen editorial específico del libro, identidad separada con usos referenciales legítimos e imágenes IA según derechos efectivos. No autorización de publicación ni concesión efectiva de licencias.
