@@ -352,3 +352,7 @@ Se mantienen «Oportunidades relacionadas» / «Related opportunities», «Probl
 ## MOI-INT-009 · Aceptación integrada (2026-12-18)
 
 Dirección confirma 7/7 comprobaciones humanas de MOI-INT-008 y acepta el catálogo contextual: 83 correspondencias, 16 caracterizadas y 67 sin caracterizar con justificación contextual aprobada. Potencial y madurez corresponden al contexto exacto, sin herencia automática. «Sin caracterizar» es un estado válido, no un defecto. Esta decisión sustituye los estados anteriores de aceptación editorial pendiente, sin alterar los resultados históricos ni dar por resueltas reservas técnicas sin evidencia. Se conserva la experiencia bilingüe Home–Starlight y el copy aprobado. [Acta de Dirección](MOI/MOI-INT-009.md). SHA técnico exacto de INT-008 pendiente de vinculación; no implica publicación ni modificación de main.
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+En producción, «Prueba el demostrador» / «Try the demonstrator» enlaza a Experimenta con el Demostrador operativo. Footer Legal: Aviso legal y condiciones de uso · Privacidad · Cookies y almacenamiento / Legal notice and terms of use · Privacy · Cookies and storage. Conservar los tres enlaces de Investigación abierta y software a secciones de Licencias y reutilización, sin duplicar documentos.
+Fuente: [PT2.6-DESIGN-001](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación.
