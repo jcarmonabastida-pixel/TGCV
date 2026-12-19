@@ -1,7 +1,7 @@
 # R2-FID-001 — Registro acumulativo de fidelidad al diseño del Demostrador Integrado TGCV
 
-**Versión:** 0.2 · 2026-12-19  
-**Estado:** registro de revisión abierto; 3/6 lotes revisados preliminarmente, 29 propuestas identificadas, ninguna implementada ni aceptada como entregable.  
+**Versión:** 0.3 · 2026-12-19  
+**Estado:** registro de revisión abierto; 4/6 lotes revisados preliminarmente, 39 propuestas identificadas, ninguna implementada ni aceptada como entregable.  
 **Ámbito:** PT4.7 / PT4.9 / PT4.10. PT4.11 conserva aceptación funcional.  
 **Finalidad:** no perder hallazgos durante la revisión de Dirección y preparar un único mandato correctivo, trazable, priorizado y económicamente acotado. Este documento no es todavía el mandato de ejecución.
 
@@ -73,23 +73,59 @@ Fuentes: instrumentos.md §§36–46 (INS01–INS24), sistema-visual.md §§68�
 
 **Dictamen del lote:** la desviación más importante es de experiencia de trabajo y representación, no una prueba de invalidez general del núcleo computacional. Las verificaciones de este lote constituyen propuestas trazables, no PASS de INS01–24. Prioridad provisional alta para C02, C03–C04, C06–C10 (fidelidad funcional/visual de la interacción); las prioridades definitivas se establecerán al deduplicar y contrastar FID-04–06. Mantener el núcleo probado y comparar los diagramas originales al definir criterios finales de interfaz.
 
-## 6. Lotes siguientes
+## 6. FID-04 — Integración, transparencia y cobertura de Full Chain
+
+Fuentes fijadas: mandato v0.6 §2 y evidencias de admisión I0; PREP-001-MATRIZ-FULL-CHAIN.csv (40 capacidades FC01–FC40, literal de PT4.4 según I0), PREP-001-PLAN-QA.md (Q01–Q32), PREP-001-ORACULOS.md y fixture temporal, corte de diseño de §1. Cotejo estático de `presentation.mjs` líneas 1106–1184 (chainStages), `coordinator.mjs`, `browser.mjs` (operation/resetResults), `store.mjs`, `full-chain/operations.mjs` y `full-chain/packages.mjs` en el SHA probado. Fuente de ejecución: [matriz capacidades.csv](https://github.com/jcarmonabastida-pixel/TGCV/blob/34f9af293c731b0afbe52075dbf9a15663e7344a/qa/pt4-i0/recepcion/capacidades.csv) y [admisión I0](https://github.com/jcarmonabastida-pixel/TGCV/blob/34f9af293c731b0afbe52075dbf9a15663e7344a/qa/pt4-i0/README.md). No se han ejecutado pruebas nuevas. Estado: revisión preliminar completada.
+
+### 6.1. Línea de base de capacidades (no aceptación)
+
+| Grupo | PASS individual | NOT RUN / sin evidencia suficiente | Diferida |
+|---|---|---|---|
+| Representación FC01–10 | FC01, FC05, FC07, FC08 (4) | FC02, FC03, FC04, FC06, FC09 (5) | FC10 (1) |
+| Exploración FC11–18 | FC11, FC14, FC15, FC16, FC17 (5) | FC12, FC13, FC18 (3) | — |
+| Evaluación FC19–25 | FC19, FC20, FC21, FC22, FC24, FC25 (6) | FC23 (1) | — |
+| Realización FC26–33 | FC26, FC27, FC28, FC33 (4) | FC29, FC30, FC31, FC32 (4) | — |
+| Integridad FC34–40 | FC37 (1) | FC34, FC35, FC36, FC38, FC39, FC40 (6) | — |
+| Total | 20 | 19 | 1 |
+
+NOT RUN significa insuficiencia de evidencia individual, no ausencia demostrada de implementación ni FAIL. FC10 (importación desde imágenes) está explícitamente diferida: no confundir con la décima etapa del recorrido Full Chain (auditoría/exportación). Los 20 PASS pertenecen al candidato exacto y no acreditan todas las tareas de usuario, entradas históricas o futuras modificaciones. Mantener perfil 3 operativo, alcanzabilidad exhaustiva independiente de enumeración limitada, perfiles 1/2 exclusivamente para replay con adaptadores; no reabrir estas decisiones ni convertir una traza COMPLETED en prueba de valor o causalidad.
+
+### 6.2. Correctivos propuestos
+
+| ID | Hallazgo / correctivo propuesto | Comprobación esperada y trazabilidad |
+|---|---|---|
+| FID-04-C01 | Las diez etapas se muestran como tabla dentro de detalle plegable: sistema/contexto; transformaciones/relaciones; accesibilidad; referencia/intervención; cambio de alcanzabilidad; trayectorias; ejecución; resultados; valoración; auditoría/exportación. Integrarlas como orientación computacional consultable y enlazada a resultados y operaciones de los seis instrumentos, no aplicación paralela ni nuevo flujo obligatorio. Evitar confundir etapas con las fases VALUE y el inventario FC01–40. | Navegar desde etapas al instrumento y artefacto pertinente, continuar libremente y mostrar estado por escenario/revisión; no duplicar Store ni obligar a recorrer diez pasos. FC38–40, Q25–28; vincular FID-01-C03/C06, FID-02-C03/C06 y FID-03-C13. |
+| FID-04-C02 | Revisar semántica y procedencia de los indicadores. chainStages declara algunos estados a partir de presencia de datos (modelo, activeGraph.current, variante, resultado, valoración), selecciona la traza por posición en lista de registros y coincidencia JSON de modelo, y auditoría se basa en resultado local FCAPI16. Esto no prueba vigencia, cálculo explícito, revisión ni exportación recuperable; puede perder estados al cambiar sesión o confundir histórico con vigente. Sustituir inferencias superficiales por vínculos verificables a operaciones/entidades/revisiones y diagnósticos; distinguir pendiente, vigente, parcial/truncado, bloqueado, obsoleto, no valorado y registro/exportación verificados según contrato. | Reabrir caso, cambiar escenario/modelo/mapping, registrar resultado y valoración, exportar/importar; estados coinciden con artefactos válidos y no con presencia de datos; trazas históricas recuperables por identidad, no índice. Ningún PASS de QA representado como aceptación operacional. FC09/18/34/38/39, Q18–22/Q25/Q32. |
+| FID-04-C03 | Robustecer coherencia de resultados y revisiones. El Store evita commits obsoletos mediante expected id/revision, pero browser.operation acepta resultados locales por coincidencia de caso y escenario y status no NOT_RUN, sin contraste explícito de revisión/modelo; FCAPI07/08 son consultas no persistidas por compute. `chainStages` mezcla resultados locales (incluida primera coincidencia con graph) con registros persistidos y render usa el último resultado por instrumento. Riesgo estático de mostrar datos antiguos tras cambios o carreras; reproducir antes de declarar fallo. Usar identidad de entradas, modelo, escenario, mappings y dependencias, sin invalidar innecesariamente cambios puramente visuales. | Prueba adversarial Q20 con consulta asíncrona y cambio de modelo/escenario/mapping, navegación, guardado/recarga; resultado obsoleto nunca se muestra vigente ni completa etapa, historial permanece. Q17–21, FC09/18/34/38; vincular C02 y FID-03-C13. |
+| FID-04-C04 | Auditar representación y edición/importación: FC02/03/04/06/09 carecen de evidencia suficiente. El candidato contiene importación JSON/DOT/Mermaid/GraphML, transcripción acotada y derivación/revisión/aplicación, pero ello no acredita el catálogo ni la edición equivalente. completar cobertura y correctivos necesarios; no añadir OCR (FC10). | Q01/Q02/Q04/Q18/Q23/Q28: válido e inválido, ambos grafos tipados, equivalencia edición visual/estructurada, transcripción no interpretada explícita, correspondencias y conflictos sin mutación, invalidación. Vincular FID-03-C02–05. |
+| FID-04-C05 | Auditar intervención, accesibilidad operativa e instantánea de candidatas (FC12/13/18 NOT RUN). El motor distingue condiciones ausentes, obsoletas, UNKNOWN/FALSE, origen y prerrequisitos; FCAPI08 admite state/history para diagnóstico de transiciones, pero el conjunto TGCV se obtiene de source.current del escenario. Cotejar semántica de cada representación con contratos: no confundir accesibilidad local dependiente de historia con conjunto de transformaciones del grafo; no prometer que controles de origen/objetivo actúen sobre ambos sin comprobarlo. Si hace falta capacidad adicional dentro del diseño, justificar y elevar ambigüedad. | Q03/Q05–07/Q19/Q32: oráculos independientes para accesibilidad y motivos, conjunto alcanzable exhaustivo, instantánea vinculada al modelo/escenario/mapping y resultado reproducible; intervención preserva referencia. Conservar O01–O07, 8 conjuntos y truncamiento; vínculo FID-03-C06–08. |
+| FID-04-C06 | Cerrar las reservas de evaluación y comparabilidad FC23/32: funcionamiento de abstención explícita y conclusión incomparable, sin imputar a una selección heurística una decisión de valor. Preservar FC19–22 ya probadas; hacer visibles configuración, métricas/empates, reglas y limitaciones, con procedencia. | Q09–12: candidatos excluidos, empates, repetibilidad, criterios sin equivalencia y abstención; prohibir score universal, recuperar evidencia y separar decisión/autorización. Vincular FID-03-C09. |
+| FID-04-C07 | Cerrar reservas de resultado, comparación de ejecuciones y valoración contextual FC29/30/31. FCAPI14 devuelve dos trazas con resultados/valoraciones, pero salida de comparación no tiene representación específica (detalle JSON genérico). Comparar ejecuciones con referencias, estado de completitud, primer bloqueo, procedencia, observador, unidad/contexto y comparabilidad; no equiparar simulación con entrega real. | Q08/Q11/Q12: traza completada frente a bloqueada, comparación de trazas, resultados sintéticos vs observados y múltiples perspectivas sin inferir valor/causalidad; impedir resultado de ejecución completada sobre traza bloqueada. Vincular FID-03-C10–12. |
+| FID-04-C08 | Hacer visible auditoría, identidad, exportación/importación y replay (FC34–36 NOT RUN) y conservar paquetes y revisiones originales. Existen hash, validación y adaptadores; no basta con descargar JSON o mostrar REPLAY_VERIFIED sin ámbito. Exponer procedencia, perfil, versión, identidad, etapa, comprobación y diagnóstico; distinguir replay verificado de inspección sin equivalencia y rechazo, sin mutación parcial. | Q22–24/Q30/Q32: exportar y recuperar paquete actual, alteración de hash/referencias, fixtures históricos de perfiles 1/2 y formatos navegador, compatibilidad por combinación demostrada, caso no soportado INSPECT_ONLY; verificar que el replay no cambie perfil operativo ni modifique caso original indebidamente. |
+| FID-04-C09 | Preservar y ampliar evidencia semántica independiente FC37 y regresión histórica Q30: la concordancia PASS se limita a perfil operativo y fixture temporal; replay disponible probado solo para combinaciones identificadas. Registrar diferencias históricas (alcanzabilidad JS vs Python con cotas), equivalencia por perfil/versión y adaptación PASS histórico→COMPLETED. No cambiar motor válido para maquillar experiencia. | Reejecutar oráculos del mandato y regresiones aplicables sobre candidato corregido; comparar proyecciones semánticas y hashes cuando proceda, explicitar cualquier divergencia y su resolución autorizada. Q05–08/Q24/Q29–30. |
+| FID-04-C10 | Cerrar transversalmente FC38/39/40 y el balance de 19 NOT RUN por ID; no aceptar por conteo agregado. Ampliar QA del recorrido integrado, estado compartido, accesibilidad y paridad ES/EN, incluyendo tres composiciones, seis anchuras, temas y tareas completas sin regresiones del sitio. Reutilizar pruebas actuales e incluir únicamente nuevas aserciones necesarias; no duplicar Q ya ejecutadas sin motivo. | Matriz 40 capacidades con evidencia individual, parámetros/oráculo, SHA, estado y reservas (FC10 diferida); Q17/Q20/Q25–28/Q32, conexión a FID-01/02/03/06. Preservar PT4.11 para aceptación funcional. |
+
+**Dictamen del lote:** Full Chain dispone de una base computacional y contractual valiosa. Los correctivos de presentación deben introducir una experiencia integrada y evidencia visible, no un motor paralelo. Prioridad provisional alta: C02/C03 (integridad y vigencia), C05 (semántica de exploración), C08/C09 (reproducibilidad histórica) y C10 (cobertura). C03 y el alcance de C05 son riesgos identificados por lectura estática; reproducir y delimitar antes de intervenir. Los 19 NOT RUN requieren evidencia suficiente o reserva expresa, no se presupone que sean 19 defectos de código. Este lote no añade PASS ni autoriza reimplementación.
+
+## 7. Lotes siguientes
 
 | Lote | Ámbito | Estado |
 |---|---|---|
 | FID-01 | Navegación y espacio de trabajo | Revisado preliminarmente; 8 propuestas |
 | FID-02 | VALUE y profundidad progresiva | Revisado preliminarmente; 8 propuestas |
 | FID-03 | Seis instrumentos y visualizaciones | Revisado preliminarmente; 13 propuestas |
-| FID-04 | Full Chain | Pendiente |
+| FID-04 | Full Chain | Revisado preliminarmente; 10 propuestas |
 | FID-05 | Diamond, CLINIC-001 y casos propios | Pendiente |
 | FID-06 | Sistema visual, copy, ES/EN, responsive, accesibilidad | Pendiente |
 
-## 7. Cierre del registro y control de recursos
+## 8. Cierre del registro y control de recursos
 
 Pendiente hasta completar los seis lotes: matriz consolidada de correctivos con prioridades y dependencias, vínculos a los 254 requisitos/40 capacidades/Q01–Q32, selección de pruebas y revisión humana; recuperación y custodia de artefactos temporales de QA cuando corresponda. Ningún PASS nuevo se declara aquí. El presupuesto autorizado original es el único paquete de 500 créditos/20 EUR; el saldo efectivo no es observable en el expediente. No presumir nueva disponibilidad ni autorizar recargas. El esfuerzo Alto y velocidad estándar son la configuración comunicada por Dirección durante la ejecución original; cualquier nueva ejecución queda sujeta al mandato consolidado y disponibilidad confirmada.
 
-## 8. Historial
+## 9. Historial
 
 - v0.1 — 2026-12-19: apertura a petición de Dirección; persistencia acumulativa de FID-01 y FID-02 (16 propuestas). FID-03–06 pendientes. Sin intervención en código, candidato, QA, TRACK ni estados WP.
 
 - v0.2 — 2026-12-19: FID-03 incorporado tras cotejo de diseño INS01–INS24 y presentación/acciones del candidato; 13 propuestas adicionales (29 acumuladas), solapamientos vinculados para consolidación futura. Sin ejecución ni aceptación.
+
+- v0.3 — 2026-12-19: FID-04 incorporado; cotejo de las 40 capacidades y Q01–32, diez etapas, contratos y resultados/vigencia; 10 propuestas adicionales (39 acumuladas). Se preserva FC10 diferida, perfiles y evidencia anterior. Sin ejecución ni aceptación.
