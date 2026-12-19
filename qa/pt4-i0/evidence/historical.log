@@ -1,0 +1,20 @@
+O01 PASS
+O02 PASS
+O03 PASS
+O04 PASS
+O05 PASS
+O06 PASS
+O07 PASS
+REACH 4 PASS
+REACH 1 PASS
+PASS: historical engine checks; not integrated acceptance
+{"check":"Q06/Q29-historical","depth":4,"scenario":"baseline","engineVersion":"collective-toy-engine-001","profile":{"type":"temporal_prerequisite_graph","version":"1"},"expected":["S0","S1","S2","S3"],"observed":["S0","S1","S2","S3"],"result":"PASS"}
+{"check":"Q06/Q29-historical","depth":4,"scenario":"disable_T2","engineVersion":"collective-toy-engine-001","profile":{"type":"temporal_prerequisite_graph","version":"1"},"expected":["S0","S1","S2","S3"],"observed":["S0","S1","S2","S3"],"result":"PASS"}
+{"check":"Q06/Q29-historical","depth":4,"scenario":"false_T1","engineVersion":"collective-toy-engine-001","profile":{"type":"temporal_prerequisite_graph","version":"1"},"expected":["S0","S2"],"observed":["S0","S2"],"result":"PASS"}
+{"check":"Q06/Q29-historical","depth":4,"scenario":"unknown_T1","engineVersion":"collective-toy-engine-001","profile":{"type":"temporal_prerequisite_graph","version":"1"},"expected":["S0","S2"],"observed":["S0","S2"],"result":"PASS"}
+{"check":"Q06/Q29-historical","depth":1,"scenario":"baseline","engineVersion":"collective-toy-engine-001","profile":{"type":"temporal_prerequisite_graph","version":"1"},"expected":["S0","S1","S2","S3"],"observed":["S0","S1","S2"],"result":"FAIL"}
+{"check":"Q06/Q29-historical","depth":1,"scenario":"disable_T2","engineVersion":"collective-toy-engine-001","profile":{"type":"temporal_prerequisite_graph","version":"1"},"expected":["S0","S1","S2","S3"],"observed":["S0","S1","S2"],"result":"FAIL"}
+{"check":"Q06/Q29-historical","depth":1,"scenario":"false_T1","engineVersion":"collective-toy-engine-001","profile":{"type":"temporal_prerequisite_graph","version":"1"},"expected":["S0","S2"],"observed":["S0","S2"],"result":"PASS"}
+{"check":"Q06/Q29-historical","depth":1,"scenario":"unknown_T1","engineVersion":"collective-toy-engine-001","profile":{"type":"temporal_prerequisite_graph","version":"1"},"expected":["S0","S2"],"observed":["S0","S2"],"result":"PASS"}
+{"check":"Q24-historical","retiredProfile":"finite_deterministic_graph","rejectedBy":["JS","Python"]}
+{"check":"Q24-historical","retiredProfile":"relation_guarded_graph","rejectedBy":["JS","Python"]}
