@@ -306,8 +306,9 @@ jobs:
       - run: npm run build
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
-      - run: |
-          mkdir -p /tmp/tgcv-license-audit
+      - run: mkdir -p /tmp/tgcv-license-audit
+      - if: inputs.mode == 'license-audit'
+        run: |
           node licensing/collect-notices.mjs /tmp/tgcv-license-audit/notices
           node licensing/audit-distribution.mjs /tmp/tgcv-license-audit/distribution.json
       - name: Verify ordinary legal isolation
@@ -322,8 +323,28 @@ jobs:
           fi
           grep -q 'Inventory not approved' /tmp/tgcv-license-audit/release-gate.txt
           cat /tmp/tgcv-license-audit/release-gate.txt
+      - name: Install Chromium for legal preview
+        if: inputs.mode == 'legal'
+        run: npm exec -- playwright install --with-deps chromium
+      - name: Validate isolated editorial preview
+        if: inputs.mode == 'legal'
+        timeout-minutes: 25
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+          TGCV_LEGAL_PREVIEW_URL: http://127.0.0.1:4363
+        run: |
+          set -euo pipefail
+          setsid npm run dev -- --host 127.0.0.1 --port 4363 > /tmp/tgcv-license-audit/legal-dev.log 2>&1 &
+          server=$!
+          trap 'kill -- -"$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do
+            if curl -fsS "$TGCV_LEGAL_PREVIEW_URL/" > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS "$TGCV_LEGAL_PREVIEW_URL/" > /dev/null
+          node scripts/check-legal-preview.mjs > /tmp/tgcv-license-audit/legal-preview.json 2> /tmp/tgcv-license-audit/legal-preview-errors.log
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
-          name: tgcv-license-audit
+          name: ${{ inputs.mode == 'legal' && 'tgcv-legal-validation' || 'tgcv-license-audit' }}
           path: /tmp/tgcv-license-audit
