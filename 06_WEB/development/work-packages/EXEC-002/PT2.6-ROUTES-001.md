@@ -26,3 +26,6 @@ Comprobar ocho rutas HTTP, seis enlaces footer por idioma en web y Starlight, tr
 ## Diagrama de arquitectura de enlaces contextuales
 ![Arquitectura de enlaces contextuales del corpus legal TGCV](PT2.6-CONTEXTUAL-LINKS-001.svg)
 Representación de la propuesta del apartado 6: accesos desde Conecta y las guías al corpus legal Starlight y footer compartido. La matriz de enlaces determina los destinos concretos. Custodia documental; aprobación de rutas y validación de renderizado pendientes.
+
+## Aprobación de Dirección · 2026-12-19
+Aprobada arquitectura de ocho rutas ES/EN, footer compartido, anclas estables, grupo Legal Starlight, enlaces contextuales y diagrama PT2.6-CONTEXTUAL-LINKS-001. Pendientes comprobación de colisiones, contraste editorial y validación técnica. Sin autorización de publicación.
