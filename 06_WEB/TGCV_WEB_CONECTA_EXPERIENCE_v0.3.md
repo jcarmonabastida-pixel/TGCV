@@ -42,3 +42,7 @@ Anclas de detalle estables: participation-contribute, participation-challenge, p
 ## Aceptación
 
 Verificar build desde la integración vigente, equivalencia ES/EN, temas claro/oscuro, reflujo, interacción por teclado, anclas, contraste, iconografía, entrada desde Conecta y navegación Starlight. Comprobar que los nuevos destinos no alteran libro, MOI ni páginas principales. Contacto permanece pendiente de PT2.6. La implementación no acredita operaciones, servicios, financiación, comunidad, foro ni compromiso de respuesta.
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+Footer común con cuatro documentos legales ES/EN; enlaces contextuales Privacidad y Aviso legal junto al contacto, Licencias y reutilización en guía. No habilitar controles.
+Fuente editorial: [corpus legal aprobado](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Condición de producción DEC-WEB-PT2.6-PROD-F4. Esta adenda prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación.
