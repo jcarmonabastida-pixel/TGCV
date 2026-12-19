@@ -143,3 +143,7 @@ Aprobados por Dirección tras revisión localhost. Esta enmienda prevalece sobre
 Conservar enlaces existentes de los cuatro conceptos hacia sus fundamentos homólogos ES/EN; no activar demostradores pendientes.
 
 Decisión de Dirección: [DEC-WEB-STARLIGHT-003](DEC-WEB-STARLIGHT-003.md). Candidato técnico `web/pt2-4-f2-f3-integrated` SHA `1cd4f6991a4ffb4a08beac62b10b116ff4b9e592`. Enmienda limitada a estas materias; preservar el historial y demás requisitos. Implementación candidata, textos nuevos y composición sujetos a revisión; QA y aceptación pendientes. Sin autorización de publicación.
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+Conservar CTA aprobados y destinos reales. No presentar el Demostrador Integrado como futuro en producción; no implica activar otros prototipos o demostradores autónomos. Footer común PT2.6.
+Fuente: [PT2.6-DESIGN-001](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación.
