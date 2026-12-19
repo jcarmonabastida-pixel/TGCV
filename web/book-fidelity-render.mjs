@@ -70,6 +70,45 @@ export function rehypeBookFidelity() {
     const expected = [...walk(original)];
     const rendered = [...walk(tree)];
 
+    // SP2-IE4-COR-002:
+    // Preserve canonical glossary anchors and prevent
+    // automatic heading IDs from duplicating them.
+    const canonical = new Set();
+
+    for (const node of expected) {
+      if (node.type !== 'html') continue;
+
+      const match = /^<a id="([^"]+)" data-book-entry="glossary"><\/a>$/
+        .exec(node.value.trim());
+
+      if (match) canonical.add(match[1]);
+    }
+
+    const occupied = new Set(
+      rendered.map(n => n.properties?.id)
+        .filter(Boolean)
+    );
+
+    for (const node of rendered) {
+      if (node.tagName !== 'h2') continue;
+
+      const id = node.properties?.id;
+      if (!canonical.has(id)) continue;
+
+      let replacement = 'book-heading-' + id;
+      let suffix = 2;
+
+      while (occupied.has(replacement) ||
+             canonical.has(replacement)) {
+        replacement = 'book-heading-' + id +
+          '-' + suffix++;
+      }
+
+      node.properties.id = replacement;
+      occupied.add(replacement);
+    }
+
+
     const images = expected.filter(n =>
       n.type === 'image' &&
       n.url.startsWith('/assets/book/')
