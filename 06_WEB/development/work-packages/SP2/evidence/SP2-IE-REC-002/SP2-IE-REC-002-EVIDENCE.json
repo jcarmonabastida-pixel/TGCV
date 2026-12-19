@@ -1,0 +1,311 @@
+{
+  "id": "SP2-IE-REC-002-EVIDENCE",
+  "date": "2026-12-19",
+  "documentary_base": "acfdf20e6eecbfaf403f121f4e8771319bbdf5ef",
+  "current_technical": "f9dc540a752c38e58d23e603a5d50d0d6d78eb45",
+  "accepted_technical": "38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5",
+  "run": 50330858546,
+  "attempt": 1,
+  "source_tree_comparison": {
+    "reports": [
+      {
+        "folder": "assets",
+        "n": 369,
+        "truncated": false
+      },
+      {
+        "folder": "book",
+        "n": 28,
+        "truncated": false
+      },
+      {
+        "folder": "glossary",
+        "n": 89,
+        "truncated": false
+      },
+      {
+        "folder": "metadata",
+        "n": 107,
+        "truncated": false
+      },
+      {
+        "folder": "references",
+        "n": 2,
+        "truncated": false
+      }
+    ],
+    "count": 278,
+    "unique": 278,
+    "stats": {
+      "SVG": 178,
+      "manuscrito/síntesis": 14,
+      "glosario": 86
+    },
+    "matched": 278,
+    "differences": [],
+    "bib": [
+      {
+        "language": "es",
+        "appendixMatch": true,
+        "chapterInAllowlist": true
+      },
+      {
+        "language": "en",
+        "appendixMatch": true,
+        "chapterInAllowlist": true
+      }
+    ],
+    "registry": [
+      "05_ASSETS/TRANSFORMATIONAL_VALUE/references/references.yml"
+    ]
+  },
+  "accepted_current_blob_comparison": [
+    {
+      "file": "admission.json",
+      "old": "3d7a1764ea08f754c42872796aae8889a1c12ea2",
+      "current": "3d7a1764ea08f754c42872796aae8889a1c12ea2",
+      "identical": true
+    },
+    {
+      "file": "DEC-WEB-PT2.4-REF-001.json",
+      "old": "a94d132bf4f8606b8abd36e82c52b9a1ddf1d444",
+      "current": "a94d132bf4f8606b8abd36e82c52b9a1ddf1d444",
+      "identical": true
+    },
+    {
+      "file": "bibliography-candidate.json",
+      "old": "b4d9c2f3ac1a79eae1d3e0e15c976ebaf4bb59dc",
+      "current": "b4d9c2f3ac1a79eae1d3e0e15c976ebaf4bb59dc",
+      "identical": true
+    },
+    {
+      "file": "manifest.schema.json",
+      "old": "0e32fb7cc45327966dcbe93e19c806ecb1608c9e",
+      "current": "0e32fb7cc45327966dcbe93e19c806ecb1608c9e",
+      "identical": true
+    }
+  ],
+  "artifact_metadata": [
+    {
+      "id": 17242805634,
+      "name": "book-generation-chromium-50330858546-1",
+      "expired": false,
+      "size": 52838,
+      "expires_at": "2026-12-25T15:50:01Z"
+    },
+    {
+      "id": 17242675889,
+      "name": "book-generation-firefox-50330858546-1",
+      "expired": false,
+      "size": 52838,
+      "expires_at": "2026-12-25T15:49:58Z"
+    },
+    {
+      "id": 17240249562,
+      "name": "book-generation-webkit-50330858546-1",
+      "expired": false,
+      "size": 52834,
+      "expires_at": "2026-12-25T15:50:04Z"
+    }
+  ],
+  "artifact_inspection": {
+    "chromium": {
+      "zip_sha256": "f640c9f3260be67cd46f4e680ef5ba708cada0a2e3686a76d27cfbd78a6b76a7",
+      "members": {
+        "manifest.json": {
+          "size": 583210,
+          "sha256": "c6a2f3da86a64a9ad573bb8011d9960133c8d8798012e1ce6e1d514b6747287b"
+        },
+        "preview.json": {
+          "size": 202,
+          "sha256": "bd3ff94c47d79b5c580f13397f780ee896fbd439d21fc256cc3422e13819f872"
+        },
+        "sync.json": {
+          "size": 138115,
+          "sha256": "59b237d38424d0f4219d803cf6f1fc1d8ada4ad238e69bd5202bc6e839cb9718"
+        }
+      },
+      "manifest": {
+        "schema_version": "0.1",
+        "editorial_commit": "5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f",
+        "technical_commit": "38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5",
+        "rules_version": "0.1-diagnostic",
+        "scope": "Part I in-memory derivatives; no promotion",
+        "authorization_ref": "PT2.4-SOURCE-001; PT2.4-IMPL-001"
+      },
+      "relations": 472,
+      "sources": 280,
+      "outputs": 376,
+      "output_types": {
+        ".svg": 356,
+        ".md": 20
+      },
+      "conflicts": [],
+      "sync": {
+        "determinism": "PASS",
+        "status": "STOP",
+        "reason": "Diagnostic only; diagnostic or isolated staging only; fidelity, build and promotion pending",
+        "admitted": 278,
+        "documents": 100,
+        "assets": 178,
+        "generatedOutputs": 376,
+        "manifestRelations": 472,
+        "reviewCounts": {},
+        "referenceCounts": {
+          "resolved": 604,
+          "narrative_preserved": 20,
+          "external": 36
+        },
+        "validation": {
+          "status": "PASS",
+          "errors": []
+        }
+      },
+      "preview": {
+        "status": "PREVIEW_ONLY",
+        "head": "38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5",
+        "source": "38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5",
+        "outputs": 376
+      }
+    },
+    "firefox": {
+      "zip_sha256": "284147e63857cd5e6ff3d16bca4fe28b0dc2506a17a4fa9d73d5f2b7e5034394",
+      "members": {
+        "preview.json": {
+          "size": 202,
+          "sha256": "fce99c683a5568e3f725a6b02df15b09b8c1f334ffe9db7b3d687467194ad834"
+        },
+        "sync.json": {
+          "size": 138115,
+          "sha256": "8c468f0d0e86c4318c86ad679fdc30dfce14c4174c2e09a65cb5667ab847ac55"
+        },
+        "manifest.json": {
+          "size": 583210,
+          "sha256": "c6a2f3da86a64a9ad573bb8011d9960133c8d8798012e1ce6e1d514b6747287b"
+        }
+      },
+      "manifest": {
+        "schema_version": "0.1",
+        "editorial_commit": "5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f",
+        "technical_commit": "38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5",
+        "rules_version": "0.1-diagnostic",
+        "scope": "Part I in-memory derivatives; no promotion",
+        "authorization_ref": "PT2.4-SOURCE-001; PT2.4-IMPL-001"
+      },
+      "relations": 472,
+      "sources": 280,
+      "outputs": 376,
+      "output_types": {
+        ".svg": 356,
+        ".md": 20
+      },
+      "conflicts": [],
+      "sync": {
+        "determinism": "PASS",
+        "status": "STOP",
+        "reason": "Diagnostic only; diagnostic or isolated staging only; fidelity, build and promotion pending",
+        "admitted": 278,
+        "documents": 100,
+        "assets": 178,
+        "generatedOutputs": 376,
+        "manifestRelations": 472,
+        "reviewCounts": {},
+        "referenceCounts": {
+          "resolved": 604,
+          "narrative_preserved": 20,
+          "external": 36
+        },
+        "validation": {
+          "status": "PASS",
+          "errors": []
+        }
+      },
+      "preview": {
+        "status": "PREVIEW_ONLY",
+        "head": "38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5",
+        "source": "38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5",
+        "outputs": 376
+      }
+    },
+    "webkit": {
+      "zip_sha256": "a67b2a8f8c0df85a707c8ad38fbdb8c70eee373de69ca53215323389e2dfdb13",
+      "members": {
+        "manifest.json": {
+          "size": 583210,
+          "sha256": "c6a2f3da86a64a9ad573bb8011d9960133c8d8798012e1ce6e1d514b6747287b"
+        },
+        "preview.json": {
+          "size": 202,
+          "sha256": "500e94debcd50714e42f7744c1131d679b0316ccc24f63643a4f61497257e662"
+        },
+        "sync.json": {
+          "size": 138115,
+          "sha256": "4a510ecb77422a18d4cbec1ef5031e5c4d30d10aac38fdcf9ecf3ee5b9417f6d"
+        }
+      },
+      "manifest": {
+        "schema_version": "0.1",
+        "editorial_commit": "5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f",
+        "technical_commit": "38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5",
+        "rules_version": "0.1-diagnostic",
+        "scope": "Part I in-memory derivatives; no promotion",
+        "authorization_ref": "PT2.4-SOURCE-001; PT2.4-IMPL-001"
+      },
+      "relations": 472,
+      "sources": 280,
+      "outputs": 376,
+      "output_types": {
+        ".svg": 356,
+        ".md": 20
+      },
+      "conflicts": [],
+      "sync": {
+        "determinism": "PASS",
+        "status": "STOP",
+        "reason": "Diagnostic only; diagnostic or isolated staging only; fidelity, build and promotion pending",
+        "admitted": 278,
+        "documents": 100,
+        "assets": 178,
+        "generatedOutputs": 376,
+        "manifestRelations": 472,
+        "reviewCounts": {},
+        "referenceCounts": {
+          "resolved": 604,
+          "narrative_preserved": 20,
+          "external": 36
+        },
+        "validation": {
+          "status": "PASS",
+          "errors": []
+        }
+      },
+      "preview": {
+        "status": "PREVIEW_ONLY",
+        "head": "38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5",
+        "source": "38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5",
+        "outputs": 376
+      }
+    }
+  },
+  "artifact_manifest_crosscheck": {
+    "unexpected_sources": [],
+    "missing_sources": [],
+    "unique_relations": 472,
+    "original_svg_hash_identity": 178,
+    "normal_svg": 178,
+    "dark_svg": 178,
+    "markdown_es": 10,
+    "markdown_en": 10,
+    "git_blobs": {
+      "webkit": "f45ab77f5a4845baaf69b86649988a9aa33de246",
+      "firefox": "134080e140237f9218d3aaa0fe4593706c6c37c2",
+      "chromium": "b4031eea915dab08600c9dc0d033cb0b5151ceb7"
+    }
+  },
+  "limitations": [
+    "No new build or tests executed.",
+    "Source identity is checked from Git tree SHA and sizes, not independently rehashed source bytes.",
+    "Historical manifests cover generated assets and markdown, not the four preview shell pages or Astro config edits; no proof of publication/promotion or new current-SHA full QA.",
+    "Artifacts contain manifests, sync and preview metadata, not generated output bytes."
+  ]
+}
