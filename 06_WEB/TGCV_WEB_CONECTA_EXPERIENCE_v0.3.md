@@ -27,6 +27,8 @@ Centro de fondo suave, borde discreto y wordmark TG verde / CV terracota; «Cono
 
 Los mismos colores semánticos se mantienen en el detalle y la guía de Starlight, en ambos idiomas y temas, usando tokens comunes (oscuro TG #83C9D0 / CV #E6AD89). Iconos de acercamientos: personas, diana, brote. Guía: cinco iconos sobrios para secciones y cuatro para ámbitos; no iconizar cada párrafo. Las figuras son recursos comunicativos, no evidencia científica.
 
+En el detalle del ecosistema, conservar el realce de cierre de los tres acercamientos: cada declaración de principios se presenta como un párrafo sobre fondo arena suave, línea vertical terracota (3 px), espaciado interior y tipografía ordinaria. Usar los tokens comunes de superficie, texto y CV en ambos temas e idiomas, sin icono de advertencia ni título adicional. No alterar el texto ni los acentos semánticos del recorrido.
+
 ## Rutas y destinos
 
 | ES | EN |
