@@ -33,3 +33,14 @@ gh workflow run tgcv-web-browser-validation.yml \
 ```
 
 Recepción: comprobar SHA exacto, logs, manifiesto y comparación histórica, informes estático/HTML, inventario SVG y datos de navegador. Si falla, diagnóstico focalizado sin editar originales ni corregir significado científico. Completar revisión humana y reservas antes de decisión explícita de Dirección. TRACK IE.4 de Pendiente a En ejecución, no en QA hasta lanzamiento confirmado ni aceptación hasta decisión expresa. Ningún otro WP cambia.
+
+## Recepción y sincronización TRACK · PASS
+
+[Corte atómico 751a1d6830c20da8a2118cbded0f45e91cd6852c](https://github.com/jcarmonabastida-pixel/TGCV/commit/751a1d6830c20da8a2118cbded0f45e91cd6852c), exclusivamente cuatro productos. check (183), apply con huella inicial fijada y check (184); prefijo histórico idéntico, únicamente IE.4 de Pendiente a En ejecución. Recuperación independiente por SHA de track.py y cuatro productos, coincidencia byte a byte, check PASS. **46 WP, 184 registros, 38 cerrados, F2 10/13, 4 pendientes, 1 en ejecución, 3 autorizados, cero en QA y pendiente de aceptación.** [Visor público](https://jcarmonabastida-pixel.github.io/TGCV-Tracking/) comprobado sincronizado en revisión exacta 751a1d6830c20da8a2118cbded0f45e91cd6852c; IE.4 en ejecución, histórico 184 resultados y transición confirmada, descarga «Huella verificada · 751a1d68». Sin redepliegue del visor. Huellas:
+
+- WP-HISTORY.csv: `d11890a18030804ed4ad2c53f4e0636fb9911cc9a3bba688d42adf6e5b8e5aaa`
+- WP-STATUS.csv: `32aad327b9740bf3b31cebb7d49f801f90eb70321e15b15088e19c5ae2969b2f`
+- TGCV-WEB-TRACK-001.xlsx: `873b49c7dc635bf0888dc7f9d54a5f60d8a484d9109e3fde9cfdd42bf1df1a31`
+- TRACK-VIEW.json: `ca8ffb9bdb0be6e495cd93e00829b093aaf73eaf951d42e0cbad431a1a81e1fd`
+
+La revisión del visor corresponde al commit de TRACK-VIEW.json, no al presente registro documental. Siguiente: lanzamiento y recepción de QA sobre candidato exacto.
