@@ -312,3 +312,7 @@ Decisión de Dirección: [DEC-WEB-STARLIGHT-003](DEC-WEB-STARLIGHT-003.md). Cand
 ## DEC-WEB-STARLIGHT-003 · CTA Hero Investiga (2026-12-17)
 
 Decisión aprobada: sustituir «Descubre la investigación» / «Explore the research» por «Conoce la investigación» / «Get to know the research», conservando flecha, estilo, posición y destino de la introducción de Investigación en Starlight ES/EN. Prevalece sobre copy anterior del CTA Hero. Candidato `33298f5fb3429af48699f4ab27467a8cac171de4`; QA renderizada pendiente.
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+Conservar «Prueba el demostrador» / «Try the demonstrator» y «Participa» / «Take part» hacia Experimenta y Conecta respectivamente. Demostrador operativo en producción; Conecta disponible como página, sin presuponer canal de contacto activo. Footer común PT2.6.
+Fuente: [PT2.6-DESIGN-001](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación.
