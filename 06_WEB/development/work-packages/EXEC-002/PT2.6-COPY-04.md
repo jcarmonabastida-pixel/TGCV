@@ -10,6 +10,7 @@ TGCV utiliza tecnologías de almacenamiento en el navegador para facilitar deter
 |---|---|---|
 | localStorage: starlight-theme | Recordar la preferencia de tema visual | Sin caducidad programada; hasta su eliminación o modificación |
 | sessionStorage: tgcv.pt43.ref1 | Mantener parámetros del Playground al cambiar de idioma | Diseñado para eliminarse tras recuperarlos; en otro caso sujeto al ciclo de la sesión del navegador |
+| IndexedDB | Conservar casos del Demostrador Integrado | Hasta borrado mediante sus controles o eliminación de datos del sitio; sujeto a disponibilidad de almacenamiento [PENDIENTE: verificar implementación final] |
 La auditoría local preliminar no detectó cookies en las 18 rutas examinadas. [PENDIENTE: confirmar inventario completo en producción, interacciones, buscador, alojamiento y servicios externos; sustituir esta nota por resultado definitivo].
 ### Seguimiento y servicios externos
 TGCV no contempla seguimiento publicitario ni analítica de visitantes por defecto. Los enlaces a otras webs pueden llevar a servicios que utilicen sus propias tecnologías y políticas. [PENDIENTE: verificar solicitudes y almacenamiento reales del despliegue].
@@ -30,6 +31,7 @@ TGCV uses browser storage technologies to support certain functions and retain p
 |---|---|---|
 | localStorage: starlight-theme | Remember visual theme preference | No programmed expiry; until removed or changed |
 | sessionStorage: tgcv.pt43.ref1 | Preserve Playground parameters when switching language | Designed to be removed after retrieval; otherwise subject to the browser session lifecycle |
+| IndexedDB | Retain Integrated Demonstrator cases | Until deletion using its controls or clearing site data; subject to storage availability [PENDING: verify final implementation] |
 The preliminary local audit detected no cookies on the 18 routes examined. [PENDING: confirm full inventory in production, interactions, search, hosting and external services; replace this note with definitive findings].
 ### Tracking and external services
 TGCV does not envisage advertising tracking or visitor analytics by default. Links to other websites may lead to services using their own technologies and policies. [PENDING: verify actual deployment requests and storage].
@@ -59,3 +61,6 @@ La salida a producción de TGCV Web requiere el Demostrador Integrado TGCV imple
 
 ## Aprobación de Dirección · 2026-12-19
 Aprobado COPY-04 ES/EN, tabla, matriz, presentación y correctivo de producción con Demostrador operativo. Reservas de validación y revisión jurídica vigentes. Sin publicación.
+
+## Ajuste de reconciliación COPY-05 · 2026-12-19
+Ajuste editorial propuesto para aceptación final COPY-05, sin ampliar derechos ni afirmar validación de producción.
