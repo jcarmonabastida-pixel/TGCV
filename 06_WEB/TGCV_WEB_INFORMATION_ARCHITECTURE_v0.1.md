@@ -1113,7 +1113,7 @@ The form is part of the target architecture, not permission to publish a non-ope
 
 Do not add a separate **Contact / Contacto** destination to the global footer or primary navigation. Visitors reach the contact action within Conecta, where the form appears at the end of the page after the participation and collaboration information.
 
-The [participation ecosystem strategy](TGCV_WEB_PARTICIPATION_ECOSYSTEM_v0.1.md) adds a forward-looking participation map to the Connect design: a low-barrier entry, open challenges and five potential complementary capabilities. A proposed distinction between interest in contributing, bringing a real need and supporting TGCV's development is subject to Direction's interface and wording approval. Link the vision to maintained Starlight detail and the contribution guide, only when those destinations exist. This is not a new primary destination, active community, service or financing channel; the existing contact gates remain in force.
+The [participation ecosystem strategy](TGCV_WEB_PARTICIPATION_ECOSYSTEM_v0.1.md) defines three approaches and five potential complementary capabilities. Connect presents the interactive ecosystem immediately after its Hero; all three approaches relate to the four collaboration areas. The localized Starlight Guides group includes /library/guides/participation-ecosystem/ and /library/guides/contribution/ (English /en/ equivalents). Each approach and node links to a stable detail anchor. See [Conecta Experience v0.3](TGCV_WEB_CONECTA_EXPERIENCE_v0.3.md). These are candidate destinations pending integrated acceptance; contact activation gates remain unchanged.
 
 ### 29.9 Bilingual and terminology rules
 

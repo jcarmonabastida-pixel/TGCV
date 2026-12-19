@@ -21,9 +21,9 @@ Conecta convierte la apertura a contribuciones y colaboración en un recorrido c
 | Contacto | Sección integrada al final, título e invitación; formulario propuesto en columna derecha, apilado en móvil. No es un destino separado de navegación o footer. En el boceto está deshabilitado y se muestra el estado real. |
 | Pie común | Reutilizar el footer aprobado de SiteLayout, sin un nuevo CTA de contacto autónomo. |
 
-### Evolución de diseño propuesta
+### Evolución de diseño
 
-La [estrategia de activación y visión del ecosistema](TGCV_WEB_PARTICIPATION_ECOSYSTEM_v0.1.md) orienta una ampliación posterior de Conecta: explorar una representación navegable de cinco capacidades futuras, inspirada en la constelación de Home y conectada con Starlight, y entradas diferenciadas según motivación. La representación custodiada ES/EN es conceptual. Se conservan los cuatro ámbitos y su iconografía, la integración del contacto al final y el Hero aprobado. La composición, destinos y copy de los perfiles de demanda y apoyo están pendientes de revisión; el diseño PT1.6 aceptado y su implementación no cambian por esta orientación.
+PT1.6 conserva su aceptación histórica. La evolución aprobada el 2026-12-19 se especifica en [Conecta Experience v0.3](TGCV_WEB_CONECTA_EXPERIENCE_v0.3.md) y [Copy v0.3](TGCV_WEB_CONECTA_COPY_v0.3.md), para candidato PT2.5 independiente.
 
 ### Identidad visual
 
