@@ -3,3 +3,6 @@
 
 ## Consolidación IMP-004 · 2026-12-19
 Consolidación: EN privacy verificado con enlace storage. Control único web/legal-availability.mjs (75a9ab420aedbb3e977f7fc1624d8f8d09f7236a), importado por site-navigation (92e8e4ff5191ea7b8919ddf341797765985c48b9) y astro.config (e6252adde45b08a8d2863be3da43568b47457903). Plugin remark elimina hipervínculos Markdown a rutas legales cuando no disponibles, conserva texto. Guía contribución ES 81a443dae9f2506e9704580e1070c7af01280951 y EN a72a525dde3ef1911615bb523448305a8a71e6e9 con tres enlaces. Escrituras verificadas. IMP-004 completado en fuente, pendiente build/dev, comprobar compatibilidad de módulo server-only y plugin, exclusión de borradores y enlaces. PT4.11 pendiente. No publicación.
+
+![Control de disponibilidad legal](PT2.6-LEGAL-AVAILABILITY-001.svg)
+Diagrama custodiado; renderizado pendiente.
