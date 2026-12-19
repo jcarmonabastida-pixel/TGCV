@@ -2,7 +2,7 @@
 
 **Fecha:** 2026-12-19. Dirección confirma «Visto, funcionan los enlaces y está integrado el contenido de legal», comunica PASS para DEC-WEB-FOOTER-NAV-001 y responde «Sí» a la conformidad visual, editorial y funcional de las páginas legales ES/EN y al cierre de PT2.6 y sincronización de TRACK, manteniendo las reservas acordadas. Aceptación del alcance de desarrollo y previsualización, no aprobación jurídica ni autorización de publicación.
 
-**Candidato aceptado e integrado:** [897bb8db81cfeef6b519501a90b525fb77009fa9](https://github.com/jcarmonabastida-pixel/TGCV/commit/897bb8db81cfeef6b519501a90b525fb77009fa9), rama `web/pt2-6-legal-001`. Comparación remota con `web/integration-current-001` anterior `d828da84458d50fe493e7ea980727aba5fe25280`: 61 commits por delante, cero divergencia, 28 archivos de alcance legal, navegación, Conecta, guía, avisos y validación. Fast-forward sin forzar a `web/integration-current-001` efectuado y comprobado por comparación remota idéntica (0/0). No se ha modificado main ni desplegado.
+**Candidato aceptado e integrado:** [897bb8db81cfeef6b519501a90b525fb77009fa9](https://github.com/jcarmonabastida-pixel/TGCV/commit/897bb8db81cfeef6b519501a90b525fb77009fa9), rama `web/pt2-6-legal-001`. Comparación remota con `web/integration-current-001` anterior `d828da84458d50fe493e7ea980727aba5fe25280`: 61 commits por delante, cero divergencia, 30 archivos de alcance legal, navegación, Conecta, guía, avisos y validación. Fast-forward sin forzar a `web/integration-current-001` efectuado y comprobado por comparación remota idéntica (0/0). No se ha modificado main ni desplegado.
 
 ## Alcance aceptado
 
