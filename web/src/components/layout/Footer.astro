@@ -3,7 +3,7 @@ import Brand from './Brand.astro';
 import Container from './Container.astro';
 import SocialLinks from './SocialLinks.astro';
 
-import { site, sections, connectRoutes, legalAvailable, legalRoutes, type Locale } from '../../lib/site-navigation';
+import { site, sections, available, legalAvailable, legalRoutes, type Locale } from '../../lib/site-navigation';
 interface Props {
   lang: Locale;
 }
@@ -11,7 +11,7 @@ const { lang } = Astro.props;
 const t = site[lang];
 const legal = legalRoutes(lang);
 const groups = [
-  { title: t.discover, links: sections.map((id) => t.navigation[id]), hrefs: sections.map(id => id === 'connect' ? connectRoutes[lang] : undefined) },
+  { title: t.discover, links: sections.map((id) => t.navigation[id]), hrefs: sections.map((id) => available[id][lang]) },
   { title: 'Legal', links: t.legal, hrefs: [legal.terms, legal.privacy, legal.storage].map(href => legalAvailable ? href : undefined) },
   { title: t.research, links: t.licenses, hrefs: ['research-content', 'software', 'third-party'].map(id => legalAvailable ? legal.licensing + '#' + id : undefined) },
 ];
