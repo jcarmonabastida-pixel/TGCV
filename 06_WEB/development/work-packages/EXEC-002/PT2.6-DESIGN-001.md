@@ -138,3 +138,6 @@ DEC-05 aprobada expresamente el 2026-12-19. DEC-01 a DEC-05 aprobadas; bloque es
 ![Arquitectura de integración del corpus legal TGCV](PT2.6-LEGAL-INTEGRATION-001.svg)
 
 Custodia compartida con [PT2.6-COPY-PLAN-001](PT2.6-COPY-PLAN-001.md). Complementa el mapa conceptual original sin sustituirlo ni modificar su estado de aprobación.
+
+## Aprobación de arquitectura · 2026-12-19
+Dirección aprueba cuatro documentos legales bilingües, footer global y enlaces contextuales, y orden de redacción COPY-PLAN-001. Bloque 1 cerrado; bloque 4 autorizado para redacción condicional. Reservas de auditoría y publicación vigentes.
