@@ -38,3 +38,7 @@ El contenedor ES/EN integrado sobre [38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5](h
 
 Por autorización expresa de Dirección, [PT1.5-CLOSE-001](development/work-packages/EXEC-002/PT1.5-CLOSE-001.md) acepta y cierra el alcance de Experimenta ES/EN, incluyendo arquitectura, copy y Hero custodiado v0.6. Supera los estados históricos pendientes de validación/aceptación dentro de este alcance. PT4.10 y PT4.11 conservan su alcance independiente; no activa publicación ni enlace simulado.
 
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+Producción exige montaje real PT4.10, guía PT4.11 y aceptación funcional. Integrar footer legal común y acceso contextual a privacidad/almacenamiento y licencias desde la guía; sin duplicar entrada.
+Fuente editorial: [corpus legal aprobado](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Condición de producción DEC-WEB-PT2.6-PROD-F4. Esta adenda prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación.
