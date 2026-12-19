@@ -34,3 +34,7 @@ Workflow registrado `tgcv-web-browser-validation.yml` (ID 445678261), añade `mo
 ## Puertas de aceptación
 
 Pendiente dispatch autorizado, recepción de informes/resultados y JSON SEO/rendimiento, análisis de anomalías e incomplete, comprobación humana del conjunto, conciliación de integración en TRACK y dictamen expreso de Dirección. No contar como PASS pruebas no ejecutadas, no relajar criterios ni omitir fallos. Si hay defectos, correctivo focalizado y nueva evidencia sobre su SHA. F1 puede cerrar su alcance de web principal sin declarar funcional el Demostrador PT4.10 ni guía PT4.11/PT2.7; contacto inactivo, Libro en preview, PT2.6 reservas R02–R09 vigentes, autorización jurídica y publicación separadas. No main, gasto adicional Codex Cloud o publicación. Sin cambio en TRACK por esta preparación: transición acreditada al ejecutar/aceptar y reconciliación por procedimiento canónico.
+
+## Inicio de ejecución focalizada · 2026-12-19
+
+Dirección comunica «lanzado». API GitHub confirma [run 50446520063](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50446520063), workflow 445678261, evento workflow_dispatch asociado a SHA `3f5dea7c093fe54f120d36309087bfd46497a61c`, en curso. Jobs Chromium 155654717503, Firefox 155654717228 y WebKit 155654717518 en progreso; audit 155654718809 omitido conforme al alcance previsto. Estado de PT1.7: En QA, aún sin dictamen. Pendiente recepción de logs/artefactos y contraste del modo y SHA exactos, resultados, rendimiento/SEO y revisión humana; no lanzar nueva ejecución por defecto.
