@@ -1,16 +1,16 @@
 id,control,criterio,estado
-"01","Admisión","Revisión exacta y permisos; rechazo borrador",pendiente
-"02","Fidelidad","Comparación estructurada texto y recursos íntegros",pendiente
-"03","ES/EN","Pares completos y anclajes equivalentes",pendiente
-"04","Referencias","Cero enlaces internos rotos",pendiente
-"05","SVG","Inventario y huellas; contraste y significado",pendiente
-"06","Matemática y tablas","KaTeX MathML y datos preservados",pendiente
-"07","Determinismo","Dos regeneraciones mismas huellas",pendiente
+"01","Admisión","Revisión exacta y permisos; rechazo borrador",acreditado_preview
+"02","Fidelidad","Comparación estructurada texto y recursos íntegros",parcial
+"03","ES/EN","Pares completos y anclajes equivalentes",parcial
+"04","Referencias","Cero enlaces internos rotos",acreditado_preview
+"05","SVG","Inventario y huellas; contraste y significado",parcial
+"06","Matemática y tablas","KaTeX MathML y datos preservados",parcial
+"07","Determinismo","Dos regeneraciones mismas huellas",acreditado_preview
 "08","Idempotencia","Segunda ejecución sin diff",pendiente
 "09","Incremental","Equivalencia completa incluidas bajas y renombrados",pendiente
-"10","Seguridad","Sin escritura editorial ni rutas fuera de ámbito",pendiente
+"10","Seguridad","Sin escritura editorial ni rutas fuera de ámbito",acreditado_preview
 "11","Build","Autónomo sin acceso editorial",pendiente
-"12","QA","Navegadores temas responsive teclado búsqueda y regresión",pendiente
-"13","STOP","No promoción ante fallo",pendiente
+"12","QA","Navegadores temas responsive teclado búsqueda y regresión",acreditado_preview
+"13","STOP","No promoción ante fallo",acreditado_preview
 "14","Restauración","Recuperar versión exacta anterior",pendiente
-"15","Publicación","F5 autorización separada y selección verificable",pendiente
+"15","Publicación","F5 autorización separada y selección verificable",reservado_F5
