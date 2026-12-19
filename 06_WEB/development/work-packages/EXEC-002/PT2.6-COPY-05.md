@@ -35,3 +35,5 @@ Total 19 documentos reconciliados mediante adendas. Pendiente matriz rutas ES/EN
 
 ## Tercer bloque · Arquitectura de integración
 [PT2.6-ROUTES-001](PT2.6-ROUTES-001.md): propuesta de ocho rutas, seis enlaces footer por idioma, anclas estables, sidebar y enlaces contextuales contrastados con componentes actuales. Pendiente aprobación, comprobación de colisiones y contraste editorial exhaustivo. No cierre.
+
+Diagrama de arquitectura de enlaces contextuales custodiado en [PT2.6-CONTEXTUAL-LINKS-001.svg](PT2.6-CONTEXTUAL-LINKS-001.svg) e incorporado a PT2.6-ROUTES-001. Sin alterar el estado de aprobación.
