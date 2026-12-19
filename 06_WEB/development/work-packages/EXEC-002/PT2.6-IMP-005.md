@@ -12,3 +12,6 @@ ZIP reabierto y hash confirmado. KaTeX 1107 bytes, blob 37c6433e3bedca7a97e08fe3
 
 ## Consolidación avisos prioritarios
 Avisos Pagefind y mark.js incorporados (fb452a96, 2be41322). Inventario 296237122663e4c179e15e507cf21ed23ac9c948, notices 4d55452897cae146b9231fb917bfdf81c970f7e1, gate 471e993a07de2d689c5dd278d080bb1d837e1a7a. SHA256 y URLs de evidencia incorporados; gate comprueba hashes al ejecutarse. Pendiente ejecución, integración Actions y clasificación completa. No aprobación de distribución.
+
+## Automatización auditoría licencias
+Workflow manual .github/workflows/tgcv-web-license-audit.yml commit 772b9947750ff03843fbdaeb71315f3ded777652; script web/licensing/audit-distribution.mjs commit 8bf1315460846703223aa2292a75487f993d1afe. Lectura remota verificada. Build único, inventario dist, hashes avisos, detección cabecera WASM y candidatos comprimidos, prueba bloqueo esperado y artefacto. No atribuye automáticamente bundles ni dependencias WASM. Pendiente dispatch y revisión; no conectado a publicación. No cierre ni main.
