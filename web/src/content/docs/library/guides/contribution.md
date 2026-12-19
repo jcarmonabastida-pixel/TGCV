@@ -117,3 +117,9 @@ El canal de recepción está pendiente de habilitación. Por ahora puedes prepar
 [Vuelve a Conecta](/conecta/)
 
 [Conoce la visión del ecosistema](/library/guides/participation-ecosystem/)
+
+## Información relacionada
+
+- [Licencias y reutilización](/library/legal/licensing/)
+- [Privacidad](/library/legal/privacy/)
+- [Aviso legal y condiciones de uso](/library/legal/terms/)
