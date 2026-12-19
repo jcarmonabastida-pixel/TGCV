@@ -22,3 +22,7 @@ Anclas explícitas estables ES/EN, independientes de títulos traducidos. Añadi
 Proponer grupo Starlight Legal al final del sidebar, cuatro entradas traducidas; no sexto destino principal. Índice de página accesible. Selector de idioma conserva documento homólogo. Conecta: privacidad y aviso legal junto al contacto inactivo; guía contribución: licencias, privacidad y aviso legal según contexto. Guía demostrador PT4.11: licencias, privacidad, almacenamiento. Aviso legal enlaza a los otros tres y guía contribución; privacidad a almacenamiento; almacenamiento a privacidad; licencias a guía y avisos. No activar contacto. No indexar/publicar marcadores ni borradores.
 ## Validación
 Comprobar ocho rutas HTTP, seis enlaces footer por idioma en web y Starlight, tres anclas, cambio idioma, enlaces contextuales, sidebar, búsqueda de contenido autorizado, responsive y contraste. Contrastar colisiones de rutas con árbol real antes de implementar. Producción exige F4 operativo y reservas PT2.6 resueltas. No main, TRACK, código ni publicación.
+
+## Diagrama de arquitectura de enlaces contextuales
+![Arquitectura de enlaces contextuales del corpus legal TGCV](PT2.6-CONTEXTUAL-LINKS-001.svg)
+Representación de la propuesta del apartado 6: accesos desde Conecta y las guías al corpus legal Starlight y footer compartido. La matriz de enlaces determina los destinos concretos. Custodia documental; aprobación de rutas y validación de renderizado pendientes.
