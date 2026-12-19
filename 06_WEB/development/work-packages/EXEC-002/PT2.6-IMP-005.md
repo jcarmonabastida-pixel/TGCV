@@ -9,3 +9,6 @@ PT26-NOTICE-EVIDENCE.zip SHA256 5107107df295165977ebd3033098c984c5606968f94eb964
 
 ## Incorporación de avisos originales
 ZIP reabierto y hash confirmado. KaTeX 1107 bytes, blob 37c6433e3bedca7a97e08fe35d98582a5f7bac0c, commit 5f6206788afe8e865fbd6266cbeaedd3a9c468f5; IBM Plex Sans 4429 bytes, blob 2ae8ef3cc4a742c2ac6046175e04704fc5e2b58e, commit 940c1eb9ca317ed67b43f24cea4c8104d1e3d403. Ambos blobs Git calculados sobre bytes originales del ZIP coinciden con blobs remotos. Inventario 3cd26ae040380a46cf5977db67d95d5fdead614f, avisos b12906dfbcbec4cac800edab82d57043753e56a3, README 64055541bb0de0e04f7383ebc10a87148b359dc7 actualizados y verificados. Revisión distribución sigue pendiente, Pagefind/mark.js pendientes, sin aprobación de publicación. IMP-005 en curso.
+
+## Consolidación avisos prioritarios
+Avisos Pagefind y mark.js incorporados (fb452a96, 2be41322). Inventario 296237122663e4c179e15e507cf21ed23ac9c948, notices 4d55452897cae146b9231fb917bfdf81c970f7e1, gate 471e993a07de2d689c5dd278d080bb1d837e1a7a. SHA256 y URLs de evidencia incorporados; gate comprueba hashes al ejecutarse. Pendiente ejecución, integración Actions y clasificación completa. No aprobación de distribución.
