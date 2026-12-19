@@ -2,7 +2,7 @@ import { ENGINE_VERSION, addDeltaReach, runModel } from './engine.mjs';
 import { assert, canonical, freezeDeep, hash, semanticResultProjection } from './identity.mjs';
 import { assessImportedBrowserPackage } from './historical-browser-replay.mjs';
 import { replayLegacyGraph } from './legacy-graph-replay.mjs';
-import { executeSequence, normalizeModel } from './operations.mjs';
+import { executeSequence, executeTransformationSequence, normalizeModel } from './operations.mjs';
 
 export const RUN_SCHEMA = 'tgcv-integrated-run-001';
 const PYTHON_PACKAGE = 'collective-toy-run-package-001';
@@ -48,11 +48,18 @@ export async function exportRunPackage(model, scenarioId, records = {}) {
 
 async function verifyLifecycle(model, scenarioId, trace, outcome, assessment) {
   if (trace) {
-    const replay = await executeSequence(model, scenarioId, trace.submitted_transition_ids, {
-      executionId: trace.execution_id,
-      source: trace.trajectory_source,
-      transformations: trace.transformation_ids,
-    });
+    const replay =
+      trace.trajectory_source === 'TGCV_TRANSFORMATION_GRAPH'
+        ? await executeTransformationSequence(
+            model,
+            scenarioId,
+            trace.transformation_ids,
+            trace.effective_mappings,
+            trace.execution_id,
+          )
+        : await executeSequence(model, scenarioId, trace.submitted_transition_ids, {
+            executionId: trace.execution_id,
+          });
     assert(canonical(trace) === canonical(replay), 'TRACE_REPLAY_MISMATCH');
   }
   if (outcome) {
@@ -61,7 +68,7 @@ async function verifyLifecycle(model, scenarioId, trace, outcome, assessment) {
         outcome.execution_id === trace.execution_id &&
         outcome.trace_sha256 === trace.trace_sha256 &&
         outcome.id &&
-        ['synthetic', 'observed'].includes(outcome.nature),
+        outcome.nature === 'synthetic',
       'OUTCOME_LINK_INVALID',
     );
   }

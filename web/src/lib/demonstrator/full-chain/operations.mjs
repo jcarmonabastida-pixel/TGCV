@@ -151,6 +151,7 @@ export async function executeSequence(model, scenarioId, transitionIds, context 
     blocked_step: blockedStep,
     trajectory_source: context.source ?? 'STATE_TRANSITION_GRAPH',
     transformation_ids: context.transformations?.slice() ?? [],
+    effective_mappings: context.effectiveMappings ?? [],
   };
   const executionId = context.executionId ?? globalThis.crypto.randomUUID();
   return freezeDeep({ execution_id: executionId, ...semantic, trace_sha256: await hash(semantic) });
@@ -161,7 +162,22 @@ export async function executeTransformationSequence(
   scenarioId,
   transformationIds,
   mappings = [],
+  executionId = undefined,
 ) {
+  const inputHash = await hash(model);
+  assert(
+    mappings.every((mapping) => {
+      const transition = model.transitions.find((item) => item.id === mapping.system_transition_id);
+      return (
+        mapping.status === 'EFFECTIVE' &&
+        mapping.source_model_sha256 === inputHash &&
+        transition &&
+        transition.source === mapping.evidence?.system_source_state &&
+        transition.target === mapping.evidence?.system_target_state
+      );
+    }),
+    'EFFECTIVE_MAPPING_PROVENANCE_INVALID',
+  );
   const graph = computeTransformationGraph(model, scenarioId, mappings);
   assert(
     graph && Array.isArray(transformationIds) && transformationIds.length,
@@ -183,6 +199,8 @@ export async function executeTransformationSequence(
   return executeSequence(model, scenarioId, transitions, {
     source: 'TGCV_TRANSFORMATION_GRAPH',
     transformations: transformationIds,
+    effectiveMappings: globalThis.structuredClone(mappings),
+    executionId,
   });
 }
 
