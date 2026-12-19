@@ -11,3 +11,5 @@ Propuesta visual COPY-01 §4, pendiente de aprobación. summary-es.svg y summary
 | icons/fingerprint.svg | Identidad |
 | icons/image.svg | Imágenes IA |
 | icons/users.svg | Contribuciones |
+
+Dirección aprueba incorporación del resumen visual el 2026-12-19; validación de iconos, contraste, renderizado y responsive pendiente.
