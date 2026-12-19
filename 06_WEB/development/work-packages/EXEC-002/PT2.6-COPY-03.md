@@ -14,7 +14,7 @@ Identidad, domicilio y contacto del responsable: [PENDIENTE]. Contacto de protec
 La entrega de páginas puede implicar tratamiento de direcciones IP, información del navegador y registros técnicos por la infraestructura de alojamiento. [PENDIENTE: confirmar datos, finalidades, base jurídica, proveedor, destinatarios, conservación y transferencias reales]. Los enlaces externos llevan a servicios con sus propias políticas.
 
 ### Instrumentos interactivos
-La preferencia de tema se conserva en almacenamiento local del navegador. El Playground utiliza almacenamiento de sesión para mantener determinados parámetros de exploración al cambiar de idioma y está diseñado para eliminarlos tras recuperarlos. Consulta Cookies y almacenamiento. No introduzcas datos personales o confidenciales innecesarios. El Demostrador Integrado TGCV permite trabajar localmente con casos, importarlos, exportarlos y borrarlos. Consulta Cookies y almacenamiento para conocer las tecnologías utilizadas y los controles disponibles.
+La preferencia de tema se conserva en almacenamiento local del navegador. El Playground utiliza almacenamiento de sesión para mantener determinados parámetros de exploración al cambiar de idioma y está diseñado para eliminarlos tras recuperarlos. No introduzcas datos personales o confidenciales innecesarios. El Demostrador Integrado TGCV permite trabajar localmente con casos, importarlos, exportarlos y borrarlos. Consulta Cookies y almacenamiento para conocer las tecnologías utilizadas y los controles disponibles.
 
 ### Contacto y contribuciones
 El formulario de Conecta no está habilitado y no recoge ni envía datos. Antes de activar cualquier canal se informará de los datos solicitados, finalidades, base jurídica, destinatarios, conservación y derechos. Las contribuciones y colaboraciones podrán requerir condiciones específicas. No se publicarán mensajes o identidades automáticamente.
@@ -44,7 +44,7 @@ Controller identity, address and contact: [PENDING]. Data protection contact and
 Page delivery may involve processing IP addresses, browser information and technical logs by hosting infrastructure. [PENDING: confirm actual data, purposes, legal basis, provider, recipients, retention and transfers]. External links lead to services with their own policies.
 
 ### Interactive instruments
-Theme preference is retained in browser local storage. The Playground uses session storage to preserve certain exploration parameters when changing language and is designed to remove them after retrieval. See Cookies and storage. Do not enter unnecessary personal or confidential data. The Integrated TGCV Demonstrator enables you to work locally with cases, import, export and delete them. See Cookies and storage for the technologies used and available controls.
+Theme preference is retained in browser local storage. The Playground uses session storage to preserve certain exploration parameters when changing language and is designed to remove them after retrieval. Do not enter unnecessary personal or confidential data. The Integrated TGCV Demonstrator enables you to work locally with cases, import, export and delete them. See Cookies and storage for the technologies used and available controls.
 
 ### Contact and contributions
 The Connect form is not enabled and does not collect or send data. Before any channel is activated, information will be provided about requested data, purposes, legal basis, recipients, retention and rights. Contributions and collaborations may require specific terms. Messages or identities will not be published automatically.
@@ -81,3 +81,6 @@ Aprobado contenido ES/EN, estructura, presentación y distinción actual/futuro.
 
 ## Correctivo transversal de Dirección · 2026-12-19
 La salida a producción de TGCV Web requiere el Demostrador Integrado TGCV implementado y operativo. El corpus público ES/EN se redacta en presente desde esa versión objetivo; no describirlo como experiencia futura. Las afirmaciones de funcionamiento, licencias y privacidad quedan condicionadas a la verificación de F4 y del despliegue final. Los estados históricos y controles internos mantienen el estado real de desarrollo. Aplicar también a Blueprint, Copy, Experience, guía y demás contenidos públicos durante reconciliación. No autoriza publicación ni activa contacto.
+
+## Ajuste de reconciliación COPY-05 · 2026-12-19
+Ajuste editorial propuesto para aceptación final COPY-05, sin ampliar derechos ni afirmar validación de producción.
