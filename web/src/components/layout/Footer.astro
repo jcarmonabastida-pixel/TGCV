@@ -3,16 +3,17 @@ import Brand from './Brand.astro';
 import Container from './Container.astro';
 import SocialLinks from './SocialLinks.astro';
 
-import { site, sections, connectRoutes, type Locale } from '../../lib/site-navigation';
+import { site, sections, connectRoutes, legalAvailable, legalRoutes, type Locale } from '../../lib/site-navigation';
 interface Props {
   lang: Locale;
 }
 const { lang } = Astro.props;
 const t = site[lang];
+const legal = legalRoutes(lang);
 const groups = [
-  { title: t.discover, links: sections.map((id) => t.navigation[id]) },
-  { title: 'Legal', links: t.legal },
-  { title: t.research, links: t.licenses },
+  { title: t.discover, links: sections.map((id) => t.navigation[id]), hrefs: sections.map(id => id === 'connect' ? connectRoutes[lang] : undefined) },
+  { title: 'Legal', links: t.legal, hrefs: [legal.terms, legal.privacy, legal.storage].map(href => legalAvailable ? href : undefined) },
+  { title: t.research, links: t.licenses, hrefs: ['research-content', 'software', 'third-party'].map(id => legalAvailable ? legal.licensing + '#' + id : undefined) },
 ];
 const year = new Date().getFullYear();
 ---
@@ -32,10 +33,10 @@ const year = new Date().getFullYear();
             <h2 class="footer__heading">{group.title}</h2>
 
             <ul class="footer__links">
-              {group.links.map((link) => (
+              {group.links.map((link, index) => (
                 <li>
-                  {group.title === t.discover && link === t.navigation.connect ? (
-                    <a href={connectRoutes[lang]}>{link}</a>
+                  {group.hrefs[index] ? (
+                    <a href={group.hrefs[index]}>{link}</a>
                   ) : <span>{link}</span>}
                 </li>
               ))}
