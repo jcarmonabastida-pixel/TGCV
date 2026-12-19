@@ -60,9 +60,9 @@ No aplicar indiscriminadamente una licencia única: apertura científica no equi
 
 | Bloque | Alcance | Estado |
 |---|---|---|
-| 1. Arquitectura y alcance | Documentos, ubicación y relaciones | En revisión |
-| 2. Auditoría técnica y jurídica | Titularidad, licencias existentes, servicios externos, almacenamiento y tratamiento efectivo | Pendiente |
-| 3. Decisiones de Dirección | Régimen de reutilización, titularidad y condiciones | Pendiente |
+| 1. Arquitectura y alcance | Documentos, ubicación y relaciones | Propuesta documentada; aprobación sustantiva pendiente |
+| 2. Auditoría técnica y jurídica | Titularidad, licencias existentes, servicios externos, almacenamiento y tratamiento efectivo | Dictamen provisional con reservas; no cerrada |
+| 3. Decisiones de Dirección | Régimen de reutilización, titularidad y condiciones | DEC-01 propuesta; DEC-02 a DEC-05 pendientes |
 | 4. Redacción ES/EN | Corpus y mapa de enlaces | Pendiente |
 | 5. Implementación Astro | Páginas, footer y enlaces contextuales | Pendiente |
 | 6. Validación y aceptación | Revisión editorial, jurídica, funcional y accesibilidad | Pendiente |
@@ -73,3 +73,33 @@ No aplicar indiscriminadamente una licencia única: apertura científica no equi
 Aprobar la arquitectura de cuatro documentos legales bilingües, integrados en el footer global, con tratamiento diferenciado de licencias y sin habilitar todavía el contacto. La activación del contacto será una decisión independiente, una vez acreditadas condiciones jurídicas, técnicas y operativas, canal monitorizado, gestión, privacidad y seguridad.
 
 No se determinan todavía titularidad jurídica, licencias concretas, tratamientos efectivos ni necesidad de consentimiento. No se modifican implementación, rama integrada, main ni TRACK; no se lanzan Actions ni se autoriza publicación. Siguiente bloque: auditoría técnica y jurídica, sujeto a aprobación de arquitectura.
+
+## 8. Reconciliación transversal e índice vigente · 2026-12-19
+
+Este índice y los estados actualizados de §6 sustituyen las referencias de avance iniciales; no alteran el alcance ni implican aprobación. El expediente especializado conserva autoridad sobre sus evidencias y reservas.
+
+| Expediente | Alcance | Estado |
+|---|---|---|
+| [PT2.6-AUDIT-001](PT2.6-AUDIT-001.md) | Inspección e inventario estático AUDIT-002 | Ejecutado |
+| [PT2.6-AUDIT-003](PT2.6-AUDIT-003.md) | Auditoría dinámica | Parcial; JSON e interacciones pendientes |
+| [PT2.6-AUDIT-004](PT2.6-AUDIT-004.md) | Integridad acumulativa | Revisado con reservas |
+| [PT2.6-AUDIT-005](PT2.6-AUDIT-005.md) | F4 y arquitectura de licencias | Propuesta y revisión prospectiva |
+| [PT2.6-AUDIT-006](PT2.6-AUDIT-006.md) | Dependencias y cumplimiento | Inventario; avisos pendientes |
+| [PT2.6-AUDIT-007](PT2.6-AUDIT-007.md) | Activos y derechos | Clasificación; acreditación pendiente |
+| [PT2.6-AUDIT-008](PT2.6-AUDIT-008.md) | Alojamiento y privacidad | Proveedor y responsable pendientes |
+| [PT2.6-AUDIT-009](PT2.6-AUDIT-009.md) | Dictamen consolidado | Provisional |
+| [PT2.6-DEC-01](PT2.6-DEC-01.md) | Política de apertura | Pendiente aprobación expresa |
+
+### Diagramas custodiados
+
+| SVG | Expediente de origen |
+|---|---|
+| [PT2.6-LICENSING-ARCH-001](PT2.6-LICENSING-ARCH-001.svg) | [PT2.6-AUDIT-005](PT2.6-AUDIT-005.md) |
+| [PT2.6-LICENSING-COMPLIANCE-001](PT2.6-LICENSING-COMPLIANCE-001.svg) | [PT2.6-AUDIT-006](PT2.6-AUDIT-006.md) |
+| [PT2.6-RIGHTS-APPLICATION-001](PT2.6-RIGHTS-APPLICATION-001.svg) | [PT2.6-AUDIT-007](PT2.6-AUDIT-007.md) |
+| [PT2.6-DATA-PROCESSING-001](PT2.6-DATA-PROCESSING-001.svg) | [PT2.6-AUDIT-008](PT2.6-AUDIT-008.md) |
+| [PT2.6-LEGAL-GOVERNANCE-001](PT2.6-LEGAL-GOVERNANCE-001.svg) | [PT2.6-AUDIT-009](PT2.6-AUDIT-009.md) |
+| [PT2.6-OPENNESS-VALUE-001](PT2.6-OPENNESS-VALUE-001.svg) | [PT2.6-DEC-01](PT2.6-DEC-01.md) |
+
+### Control de continuidad
+Persistir cada propuesta, justificación, matriz y diagrama en expediente especializado; verificar remotamente; obtener aprobación expresa cuando corresponda; reconciliar decisiones aprobadas con registro general, Content Blueprint, Copy y Experience según impacto; actualizar progreso y TRACK por procedimiento canónico cuando proceda. No inferir aceptación de persistencia ni de avance conversacional. DEC-01 pendiente; DEC-02 selección de licencias, DEC-03 regímenes específicos, DEC-04 privacidad, DEC-05 participación. Mantener reservas de AUDIT-009, libro preview-only, contacto inactivo y revisión F4 antes de activación. Próximo hito: decisión expresa DEC-01. No se modifican implementación, TRACK, F4 ni main. Esta reconciliación verifica existencia y enlaces, no cotejo exhaustivo de conversaciones ni titularidad.
