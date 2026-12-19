@@ -58,3 +58,7 @@ TGCV identifying signs, including the wordmark and monogram, are excluded from g
 
 ## Contributions and exceptions
 Contributing does not automatically transfer rights or imply acceptance. Evaluation, incorporation, licensing and recognition terms are expressly agreed where appropriate. Consult the contribution guide. Specific licences and third-party rights prevail over general statements; absence of a notice does not constitute an open licence. Nothing restricts uses permitted by law. No additional permission is required for uses already authorised by a valid licence.
+
+## Related information
+
+- [Contribution guide](/en/library/guides/contribution/)
