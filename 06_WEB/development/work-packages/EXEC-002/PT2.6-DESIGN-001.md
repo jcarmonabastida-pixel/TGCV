@@ -115,3 +115,6 @@ DEC-02 aprobada por Dirección el 2026-12-19; sustituye estado anterior pendient
 
 ## DEC-03 · Propuesta presentada
 [PT2.6-DEC-03](PT2.6-DEC-03.md) y [modelo de regímenes específicos](PT2.6-SPECIFIC-RIGHTS-001.svg): libro con régimen editorial propio, identidad separada, imágenes IA sujetas a derechos efectivos. Pendiente aprobación.
+
+## DEC-03 · Aprobación
+DEC-03 aprobada expresamente el 2026-12-19; sustituye estado pendiente. Próximo bloque DEC-04.
