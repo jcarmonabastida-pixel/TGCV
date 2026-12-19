@@ -117,3 +117,9 @@ The submission channel is not yet available. For now, you can prepare your propo
 [Return to Connect](/en/connect/)
 
 [Learn about the ecosystem vision](/en/library/guides/participation-ecosystem/)
+
+## Related information
+
+- [Licensing and reuse](/en/library/legal/licensing/)
+- [Privacy](/en/library/legal/privacy/)
+- [Legal notice and terms of use](/en/library/legal/terms/)
