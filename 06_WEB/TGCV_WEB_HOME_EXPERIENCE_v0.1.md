@@ -973,3 +973,7 @@ Dirección confirma en [candidato acumulativo](https://github.com/jcarmonabastid
 
 [PT4.3-CLOSE-001](development/work-packages/EXEC-002/PT4.3-CLOSE-001.md) acepta y cierra el Playground integrado y desplegable en Home con reservas A8 (lector real y revisión experta), A9 (zoom real 400 % y dispositivos físicos), A10 (comprensión humana) y A13 (cinco participantes por idioma y rúbrica). No se declara realizadas estas evaluaciones ni certificación WCAG integral. Se mantienen los límites científicos y las reservas de MOI.
 
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+Conservar footer cuatro áreas, identidad y responsive. Enlazar cuatro documentos legales ES/EN, licencias mediante enlaces de investigación/software. Mantener CTA Prueba el demostrador / Try the demonstrator con destino Experimenta operativo en producción. No cambiar composición Home.
+Fuente: [PT2.6-DESIGN-001](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Esta adenda prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación. DEC-WEB-PT2.6-PROD-F4.
