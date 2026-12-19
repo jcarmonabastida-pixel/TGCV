@@ -567,7 +567,7 @@ jobs:
           set -euo pipefail
           test "$(npm --version)" = 10.9.9
           npm ci --engine-strict --strict-peer-deps --include=optional
-          if [[ "$MODE" == book-fidelity ]]; then
+          if [[ "$MODE" == book-fidelity || "$MODE" == book-fidelity-html ]]; then
             node --test scripts/book-sync/*.test.mjs | tee "$RUNNER_TEMP/tgcv-book-fidelity-evidence/book-sync-tests.txt"
           fi
       - name: Generate exact admitted corpus and verify editorial fidelity
