@@ -225,3 +225,7 @@ An explanation of transformational intelligence in another discipline, with clea
 [Discover how to contribute](#participation-contribute)
 
 [Return to Connect](/en/connect/#ecosystem)
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+Conservar capacidades prospectivas de participación como tales; no confundirlas con el Demostrador operativo en producción. Aplicar DEC-05: sin cesión automática ni promesas de aceptación, coautoría o respuesta; enlaces a guía, privacidad y licencias según contexto.
+Fuente: [PT2.6-DESIGN-001](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación.
