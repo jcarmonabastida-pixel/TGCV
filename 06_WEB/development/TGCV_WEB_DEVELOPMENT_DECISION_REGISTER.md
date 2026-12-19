@@ -692,3 +692,6 @@ Dirección acepta la guía ES/EN de contribución y Conecta con los tres realces
 
 ## DEC-WEB-PT2.6-01 · Política de apertura · 2026-12-19
 Dirección aprueba [PT2.6-DEC-01](work-packages/EXEC-002/PT2.6-DEC-01.md): apertura responsable, diferenciada y orientada a construcción de valor; presunción favorable con derechos suficientes, sin restricción comercial transversal, ocho principios y regímenes por familia. Licencias concretas pendientes; reservas F3, libro preview-only, contacto inactivo. Sin autorización de publicación ni cambios main.
+
+## DEC-WEB-PT2.6-02 · Licencias por familias · 2026-12-19
+Dirección aprueba [PT2.6-DEC-02](work-packages/EXEC-002/PT2.6-DEC-02.md): CC BY 4.0 contenidos y metodología propios, Apache-2.0 software propio, CC BY 4.0 datos admisibles y CC0 opcional metadatos seleccionados; sujetos a derechos suficientes y restricciones de terceros. Regímenes específicos DEC-03 pendientes. No concesión efectiva ni publicación.
