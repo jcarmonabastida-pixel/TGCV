@@ -716,3 +716,6 @@ Aprobado [COPY-02](work-packages/EXEC-002/PT2.6-COPY-02.md), contenido ES/EN, es
 
 ## DEC-WEB-PT2.6-COPY-03 · 2026-12-19
 Aprobado [COPY-03](work-packages/EXEC-002/PT2.6-COPY-03.md), contenido ES/EN, estructura, presentación y distinción actual/futuro. Sin publicación.
+
+## DEC-WEB-PT2.6-PROD-F4 · 2026-12-19
+Dirección establece como condición de salida a producción el Demostrador Integrado TGCV implementado y operativo. Redactar todo contenido público ES/EN desde esa versión objetivo, sin referencias al Demostrador como experiencia futura. Verificar afirmaciones contra implementación final; mantener estados reales e históricos en expedientes internos. Correctivo COPY-01/03/04, COPY-PLAN y DESIGN; reconciliar maestros y restantes contenidos públicos en COPY-05. No autoriza publicación ni contacto.
