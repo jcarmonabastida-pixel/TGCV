@@ -129,7 +129,7 @@ const anchor = es ? 'perspectiva' : 'perspective';
               </svg>
               <div class="legend">
                 <p>{t.accessible}</p>
-                <p style="color:#9c542f">{t.inaccessible}</p>
+                <p class="legend-inaccessible">{t.inaccessible}</p>
               </div>
             </div>
             <figcaption>{t.candidates}</figcaption>
@@ -651,6 +651,9 @@ const anchor = es ? 'perspectiva' : 'perspective';
     text-align: left;
     font-size: 0.9rem;
   }
+  .legend-inaccessible {
+    color: var(--color-cv);
+  }
   .pair,
   .levels,
   .concepts,
@@ -943,7 +946,7 @@ const anchor = es ? 'perspectiva' : 'perspective';
     text-decoration: none;
   }
   .concepts > div:last-child .concept-link {
-    color: #9c542f;
+    color: var(--color-cv);
   }
 
   .argument-end {
