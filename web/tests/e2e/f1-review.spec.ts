@@ -28,7 +28,8 @@ for (const lang of ['es', 'en'] as const) {
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expect(page.locator('main h1')).toHaveCount(1);
       await expect(page.locator('main h1')).toBeVisible();
-      await expect(page).toHaveTitle(/\S/);
+      const section = sections.find((id) => available[id] === pair);
+      await expect(page).toHaveTitle(section ? site[lang].navigation[section] + ' · TGCV' : 'TGCV');
       await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /\S/);
       await expect(page.locator('meta[name=viewport]')).toHaveAttribute('content', /width=device-width/);
       for (const locale of ['es', 'en'] as const) {
@@ -43,6 +44,11 @@ for (const lang of ['es', 'en'] as const) {
       for (const id of sections) {
         await expect(navigation.locator('a').filter({ hasText: site[lang].navigation[id] })).toHaveAttribute('href', available[id][lang]);
         await expect(footer.getByRole('link', { name: site[lang].navigation[id], exact: true })).toHaveAttribute('href', available[id][lang]);
+      }
+      if (section === 'learn' && process.env.TGCV_BOOK_PREVIEW === '1') {
+        const book = lang === 'es' ? '/library/book/' : '/en/library/book/';
+        await expect(page.locator('main a[href="' + book + '"]')).toHaveCount(1);
+        expect((await page.request.get(book)).status(), book).toBe(200);
       }
       if (pair === homeRoutes) {
         await expect(page.locator('#playground')).toBeVisible();
