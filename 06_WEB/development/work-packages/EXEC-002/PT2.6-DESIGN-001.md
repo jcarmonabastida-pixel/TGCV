@@ -192,3 +192,6 @@ Bloque 4 aceptado y cerrado documentalmente. COPY-05 aceptado. Próximo bloque 5
 
 ## IMP-002 · Corpus incorporado
 [PT2.6-IMP-002](PT2.6-IMP-002.md): ocho fuentes ES/EN verificadas, draft:true por reservas. Build pendiente; próximo IMP-003.
+
+## IMP-003 · Integración visual
+[PT2.6-IMP-003](PT2.6-IMP-003.md): resumen visual ES/EN, iconos, anclas y tablas implementados en fuentes, verificados remotamente. Validación visual y build pendientes. Próximo IMP-004.
