@@ -157,3 +157,6 @@ Dirección aprueba contenido ES/EN, resumen visual e integración posterior el 2
 
 ## COPY-02 · Candidato editorial
 [Aviso legal y condiciones de uso ES/EN](PT2.6-COPY-02.md), v0.1 pendiente de aprobación editorial, datos del titular y revisión jurídica. Sin publicación.
+
+## COPY-02 · Aprobación
+Aprobado el 2026-12-19, con reservas institucionales y jurídicas. Próximo COPY-03.
