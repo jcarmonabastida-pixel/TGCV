@@ -94,8 +94,21 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('.sl-markdown-content h2 .tgcv-guide-icon')).toHaveCount(5);
     await expect(page.locator('.sl-markdown-content a[href="' + path + '"]')).toBeVisible();
     for (const source of [participationRoutes[lang], contributionRoutes[lang]]) {
-      expect((await page.goto(source))?.status()).toBe(200);
+      // Verify a fresh HTTP request independently of the browser cache.
+      const fresh = await page.request.get(source, { headers: { 'cache-control': 'no-cache' } });
+      expect(fresh.status()).toBe(200);
+      // A revisited document may legitimately return 304 (not modified).
+      const response = await page.goto(source);
+      expect([200, 304]).toContain(response?.status());
+      await expect(page).toHaveURL(source);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      if (source === participationRoutes[lang]) {
+        await expect(page.locator('#participation-contribute')).toHaveText(ecosystem.ways[0].title);
+        await expect(page.locator('.sl-markdown-content p.tgcv-participation-principle')).toHaveText(ecosystem.ways.map(w => w.return));
+      } else {
+        await expect(page.locator('.sl-markdown-content h3 .tgcv-guide-icon')).toHaveCount(4);
+        await expect(page.locator('.sl-markdown-content h2 .tgcv-guide-icon')).toHaveCount(5);
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     }
   });
