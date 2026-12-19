@@ -189,3 +189,6 @@ Bloque 4 aceptado y cerrado documentalmente. COPY-05 aceptado. Próximo bloque 5
 
 ## Bloque 5 · Inicio
 [PT2.6-IMP-001](PT2.6-IMP-001.md): rama web/pt2-6-legal-001 creada y verificada, plan de seis unidades custodiado. Próximo IMP-002.
+
+## IMP-002 · Corpus incorporado
+[PT2.6-IMP-002](PT2.6-IMP-002.md): ocho fuentes ES/EN verificadas, draft:true por reservas. Build pendiente; próximo IMP-003.
