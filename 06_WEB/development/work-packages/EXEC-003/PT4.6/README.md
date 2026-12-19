@@ -25,3 +25,6 @@ Svelte, SVG-first, IndexedDB, esquema, firmas, límites y estructura propuestas 
 - [componentes.svg](componentes.svg)
 - [persistencia.svg](persistencia.svg)
 - [validacion.svg](validacion.svg)
+
+## Reconciliación PT2.6-COPY-05 · 2026-12-19
+Requisitos transversales PT2.6: procesamiento local por defecto, sin telemetría ni sincronización remota implícita; verificar categorías IndexedDB, duración, borrado, importación/exportación, fallos de cuota y red efectiva. Apache-2.0 para código propio expresamente identificado y CC BY 4.0 para materiales propios identificados, previa acreditación de derechos; inventario y avisos de dependencias, licencias por recurso y excepciones. No alterar contrato funcional ni afirmar implementación.
