@@ -142,3 +142,7 @@ Ajuste editorial aprobado por Dirección (2026-12-17): la inteligencia se refier
 ## DEC-WEB-STARLIGHT-003 · Progresión narrativa Home–Aprende–Fundamentos (2026-12-17)
 
 Decisión aprobada: mantener en Home «Aprende sus fundamentos» / «Learn their foundations» y sustituir el CTA general de Aprende por «Profundiza en los fundamentos» / «Explore the foundations in depth», con flecha derecha y destino existente `/library/foundations/` o `/en/library/foundations/`. Se conserva composición y estilo. Esta decisión prevalece sobre copy anterior del CTA general. Candidato `668ac7ae511cb667ac9fafad845cd5396e9fb8c1`; QA renderizada pendiente.
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+Conservar «Prueba el demostrador» / «Try the demonstrator» y «Participa» / «Take part» hacia Experimenta y Conecta respectivamente. Demostrador operativo en producción; Conecta disponible como página, sin presuponer canal de contacto activo. Footer común PT2.6.
+Fuente: [PT2.6-DESIGN-001](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación.
