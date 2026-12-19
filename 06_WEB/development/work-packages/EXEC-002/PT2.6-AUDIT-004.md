@@ -19,3 +19,7 @@ Fecha 2026-12-19. Estado: primera pasada de ascendencia verificada; equivalencia
 | web/pt2-3-search-001; web/pt3-7-validation | 404 | No determinado |
 
 Ascendencia no garantiza ausencia de regresiones posteriores. Contrastar TRACK y expedientes de aceptación, resolver divergencia por equivalencia editorial/funcional y recuperar SHA de PT3.7. No fusionar ramas históricas automáticamente. No modificar implementación, TRACK ni main. Demostrador F4: auditoría prospectiva separada pendiente.
+
+## Reconciliación documental F3
+
+TRACK confirma PT3.5, PT3.6 y PT3.7 aceptados y cerrados. PT3.5-CLOSE-001 (d37dc4842afd859e55748846555f604986f10d5a) identifica candidato definitivo bd2703f56eef731f6259af50137cf8b320cf0239, no el lote 04; alcance cinco fichas nucleares, siete síntesis, dos índices, 26 Copy ES/EN, 156 variantes SVG; QA 49964669647. Comparación con integrado: diverged, ahead=24, behind=326. F3-CLOSE-001 (c7041ae05ed964dab6f52f0fac9668db523bdccf) identifica candidato conjunto PT3.6/PT3.7 11dc2104de137a3dfe1b372f34c4f799add5b995, ancestro a 169 commits; QA 49973357754 y 49973357738 success según expediente. No es necesaria rama independiente PT3.7. Reservas ADMISSION-001 y FINAL-REVIEW-001, derechos de terceros y exclusión S07 de Pagefind vigentes. Pendiente cotejo de manifiesto selectivo y archivos finales, ausencia de regresiones; no declarar integridad total aún.
