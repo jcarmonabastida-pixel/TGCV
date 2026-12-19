@@ -34,3 +34,13 @@ gh workflow run tgcv-web-browser-validation.yml \
 Recepción: verificar SHA exacto, logs, 31 pruebas book-sync esperadas si las 23 históricas se conservan (23 + 7 puras + 1 del generador; recuento real manda), 2 smoke, manifiestos, estado, build, índices, reserva de promoción; conservar artefactos de evidencia sin bytes de derivados. No se contabiliza un PASS por el mero lanzamiento. Si la cobertura gráfica no se demuestra, el modo real fallback completo es seguro pero no satisface la prueba de selección y deberá explicarse/corregirse.
 
 **Siguiente:** lanzamiento por Dirección, recibir QA real, subsanar solo carencias. Preparar cierre parcial IE.2/IE.5 tras dictamen y decisión expresa; IE.4 sigue pendiente de cotejo de fidelidad. TRACK no se marcará aceptado por este candidato; registrar inicio y siguiente actuación sin anticipar QA.
+
+## Seguimiento y recepción TRACK · PASS
+
+[Corte atómico dae27df43b7d760acd153cbd504bfa94b47f5060](https://github.com/jcarmonabastida-pixel/TGCV/commit/dae27df43b7d760acd153cbd504bfa94b47f5060), cuatro productos; check (175), apply con huella de partida fijada y check (177); prefijo histórico íntegro, solo SP2-IE.2 e IE.5 pasan de Pendiente a En ejecución, **no En QA ni aceptados**. Recuperación independiente de track.py y cuatro productos, identidad byte a byte, check PASS. 46 WP, 177 registros, 36 cerrados, F2 8/13, 5 pendientes, 2 en ejecución, 3 autorizados, cero en QA. Visor público en revisión exacta dae27df43b7d760acd153cbd504bfa94b47f5060 con ambos estados, 177 resultados históricos, descarga «Huella verificada · dae27df4». No se redepliega el visor. 
+- WP-HISTORY.csv: `4fe26589f4c6c2a3ffe94f6d5c14d8eb975a1c9b918d3d733739b48bf5fa1df5`
+- WP-STATUS.csv: `585a0e90fe85813227fe9858ab0b399dff084d1baf7ad7757e4fc828b74ea4a2`
+- TGCV-WEB-TRACK-001.xlsx: `da55a82bc4aa286915d34c243c21f67ffdcd18fc714ffe79aab7e662246f1bae`
+- TRACK-VIEW.json: `846b53de6f520991e4e3d674f93c564d20b8aa842f272c272aefa5b3e33f85b5`
+
+Siguiente actuación: lanzar modalidad book-maintenance sobre SHA indicado y recibir el run. No nuevas aceptaciones; candidato aislado, no promoción ni publicación.
