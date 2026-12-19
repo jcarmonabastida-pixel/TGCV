@@ -35,7 +35,7 @@ const detail = (id: string) => participationRoutes[lang] + '#participation-' + i
             {positions.map(([x, y]) => <line x1="500" y1="275" x2={x * 10} y2={y * 5.5} vector-effect="non-scaling-stroke" />)}
           </svg>
           <div class="constellation-core">
-            <strong class="core-wordmark" aria-label="TGCV"><span class="core-tg">TG</span><span class="core-cv">CV</span></strong>
+            <strong class="core-wordmark"><span class="core-tg">TG</span><span class="core-cv">CV</span></strong>
             <span class="core-label">{t.knowledge}</span>
           </div>
           {t.nodes.map((n, i) => (
