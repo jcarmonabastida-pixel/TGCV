@@ -1,6 +1,6 @@
 # PT2.5-CONTRIBUTION-001 · Guía de contribución y evolución de Conecta
 
-**Estado:** aceptado, integrado y cerrado por Dirección el 2026-12-19 (PT2.5-CLOSE-001). Sincronización TRACK pendiente de verificación.
+**Estado:** aceptado, integrado y cerrado por Dirección el 2026-12-19 (PT2.5-CLOSE-001). TRACK publicado y huellas remotas verificadas; comprobación humana del visor pendiente.
 
 ## Entrada y alcance
 
@@ -21,3 +21,7 @@ Dirección confirma la revisión visual, editorial y funcional de Conecta y su d
 ## PT2.5-CLOSE-001 · Cierre definitivo
 
 Dirección autoriza completar el cierre el 2026-12-19. Revalidación [50430207229](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50430207229): PASS. Candidato e integración coinciden en [d828da84458d50fe493e7ea980727aba5fe25280](https://github.com/jcarmonabastida-pixel/TGCV/commit/d828da84458d50fe493e7ea980727aba5fe25280), sin diferencias. Las indicaciones de pendientes anteriores constituyen historial superado. Contacto permanece deshabilitado hasta PT2.6 y autorización expresa. No modificar main. Reconciliar TRACK mediante su procedimiento canónico y verificar publicación antes de iniciar PT2.6.
+
+## Verificación TRACK
+
+[Commit de sincronización](https://github.com/jcarmonabastida-pixel/TGCV/commit/836b81beb47821e85ecf136780b3db9948485e87): 46 WP, 164 registros, cuatro productos validados y huellas locales/remotas coincidentes. Visor pendiente de confirmación humana explícita.
