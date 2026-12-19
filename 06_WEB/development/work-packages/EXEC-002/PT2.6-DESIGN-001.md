@@ -103,3 +103,6 @@ Este índice y los estados actualizados de §6 sustituyen las referencias de ava
 
 ### Control de continuidad
 Persistir cada propuesta, justificación, matriz y diagrama en expediente especializado; verificar remotamente; obtener aprobación expresa cuando corresponda; reconciliar decisiones aprobadas con registro general, Content Blueprint, Copy y Experience según impacto; actualizar progreso y TRACK por procedimiento canónico cuando proceda. No inferir aceptación de persistencia ni de avance conversacional. DEC-01 pendiente; DEC-02 selección de licencias, DEC-03 regímenes específicos, DEC-04 privacidad, DEC-05 participación. Mantener reservas de AUDIT-009, libro preview-only, contacto inactivo y revisión F4 antes de activación. Próximo hito: decisión expresa DEC-01. No se modifican implementación, TRACK, F4 ni main. Esta reconciliación verifica existencia y enlaces, no cotejo exhaustivo de conversaciones ni titularidad.
+
+## Actualización de decisión · 2026-12-19
+DEC-01 aprobada expresamente por Dirección; sustituye estados anteriores de pendiente de aprobación de DEC-01. DEC-02 en propuesta. Arquitectura general y reservas de auditoría conservan sus estados.
