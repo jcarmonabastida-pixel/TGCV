@@ -118,3 +118,6 @@ DEC-02 aprobada por Dirección el 2026-12-19; sustituye estado anterior pendient
 
 ## DEC-03 · Aprobación
 DEC-03 aprobada expresamente el 2026-12-19; sustituye estado pendiente. Próximo bloque DEC-04.
+
+## DEC-04 · Propuesta presentada
+[PT2.6-DEC-04](PT2.6-DEC-04.md) y [modelo privacidad desde diseño](PT2.6-PRIVACY-DESIGN-001.svg): minimización, procesamiento local, alojamiento evaluado y activación separada de participación. Pendiente aprobación y datos operativos.
