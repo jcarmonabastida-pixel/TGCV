@@ -204,3 +204,6 @@ IMP-004 completado en fuente tras consolidar disponibilidad y guía contribució
 
 ## IMP-005 · Infraestructura de licencias
 [PT2.6-IMP-005](PT2.6-IMP-005.md) en curso. Infraestructura y colector de avisos custodiados, ejecución y revisión pendientes. [Diagrama disponibilidad legal](PT2.6-LEGAL-AVAILABILITY-001.svg) custodiado.
+
+## Consolidación avisos prioritarios
+IMP-005: cuatro avisos prioritarios incorporados; inventario y control de hashes actualizados. Pendiente automatización y ejecución.
