@@ -15,3 +15,6 @@ Avisos Pagefind y mark.js incorporados (fb452a96, 2be41322). Inventario 29623712
 
 ## Automatización auditoría licencias
 Workflow manual .github/workflows/tgcv-web-license-audit.yml commit 772b9947750ff03843fbdaeb71315f3ded777652; script web/licensing/audit-distribution.mjs commit 8bf1315460846703223aa2292a75487f993d1afe. Lectura remota verificada. Build único, inventario dist, hashes avisos, detección cabecera WASM y candidatos comprimidos, prueba bloqueo esperado y artefacto. No atribuye automáticamente bundles ni dependencias WASM. Pendiente dispatch y revisión; no conectado a publicación. No cierre ni main.
+
+## Recepción técnica run 50441999808
+Workflow registrado adaptado en 228fee3da486c3ea99ee637634e734652cb0f3f2, modo license-audit. API GitHub confirma audit success (12 pasos), browser skipped, SHA exacto. Build, comprobación integridad y bloqueo esperado PASS. Artefacto tgcv-license-audit ID 17290997650, 327930 bytes, digest sha256:5f457d39889a56e78799185a7202121319c7dbc4c0df04848c45f5064b8b7ad7. Pendiente descargar e inspeccionar contenido; no cierre ni autorización de publicación.
