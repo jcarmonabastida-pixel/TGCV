@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import IntegratedDemonstrator from '../../components/demonstrator/IntegratedDemonstrator.astro';
 import { experimentRoutes, type Locale } from '../../lib/site-navigation';
 import { experiment } from '../../lib/experiment-content';
 const { lang = 'es' } = Astro.props as { lang?: Locale };
@@ -20,21 +21,8 @@ const t = experiment[lang];
       <!-- PT4.11 supplies the verified localized guide URL. -->
       <span class="guide-cta">{t.guide} <span aria-hidden="true">→</span></span>
     </div>
-    <!-- PT4.10 replaces the static entrance inside this mount. -->
     <div class="demo-mount" id="demo-mount">
-      <div class="demo-entrance">
-        <h3>{t.question}</h3>
-        <div class="entry-grid">
-          {t.entries.map(([title, context, detail]) => (
-            <article class="entry">
-              <h4>{title}</h4>
-              <p class="entry-context">{context}</p>
-              <p>{detail}</p>
-            </article>
-          ))}
-        </div>
-        <p class="demo-limits">{t.limits}</p>
-      </div>
+      <IntegratedDemonstrator lang={lang} />
     </div>
   </div></section>
 </SiteLayout>
@@ -54,29 +42,6 @@ p{margin-top:.9rem}
 .demo-heading h2{color:var(--color-tg);font-size:clamp(1.7rem,2.7vw,2.25rem)}
 .demo-heading p{max-width:76ch}
 .demo-mount{width:100%;min-height:clamp(470px,64vh,650px);display:flex;align-items:center;justify-content:center;background:var(--color-paper);border:1px solid color-mix(in srgb,var(--color-text-secondary) 28%,transparent);border-radius:1rem;padding:clamp(1.25rem,3vw,3rem)}
-.demo-entrance{width:100%;max-width:72rem}
-.demo-entrance h3{text-align:center;font-size:clamp(1.45rem,2.4vw,2rem);color:var(--color-text)}
-.entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:2rem}
-.entry{background:var(--color-mist);border-radius:.5rem;border-top:3px solid var(--color-tg);padding:1.4rem;min-height:14rem}
-.entry:nth-child(2){background:var(--color-sand);border-color:var(--color-cv)}
-.entry:nth-child(2) h4{color:var(--color-cv)}
-.entry:nth-child(3){background:var(--color-surface)}
-.entry h4{font-size:1.23rem;letter-spacing:-.01em;line-height:1.2}
-.entry-context{font-weight:500;color:var(--color-text-secondary);font-size:.875rem!important;margin-top:.7rem}
-.entry p:not(.entry-context){line-height:1.5;margin-top:1rem}
-.demo-limits{text-align:center;max-width:80ch;margin:2.25rem auto 0;font-size:.875rem;color:var(--color-text-secondary)}
-@media (max-width:64rem){.entry-grid{gap:1rem}
-.entry{padding:1rem}}@media(max-width:48rem){.hero{min-height:0}
-.hero-copy{padding:1.5rem 0 0}
-.demo-mount{min-height:0;display:block}
-.entry-grid{grid-template-columns:1fr;margin-top:1.5rem}
-.entry{min-height:0;padding:1.25rem}
-.demo-limits{text-align:left;margin-top:1.5rem}
-.demo-section{padding-block:2rem}}
-
-/* DEC-WEB-EXPERIMENTA-001: CTA editorial a la futura guía Starlight. */
-.demo-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem}
-.demo-intro{min-width:0;flex:1}
 .guide-cta{flex:none;color:var(--color-tg);font-weight:600;line-height:1.5;margin-top:.25rem;max-width:22rem}
 .guide-cta:any-link{text-decoration:none}
 .guide-cta:any-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}@media(max-width:48rem){.demo-heading{display:block}

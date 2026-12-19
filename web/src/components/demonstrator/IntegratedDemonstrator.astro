@@ -1,0 +1,96 @@
+---
+import { experiment } from '../../lib/experiment-content';
+import type { Locale } from '../../lib/site-navigation';
+const { lang } = Astro.props as { lang: Locale };
+const t = experiment[lang];
+const labels =
+  lang === 'es'
+    ? ['Abrir Diamond', 'Abrir CLINIC-001', 'Crear o recuperar un caso', 'Espacio de trabajo']
+    : ['Open Diamond', 'Open CLINIC-001', 'Create or recover a case', 'Workspace'];
+---
+
+<div class="pt4-demo" data-pt4-demo data-language={lang}>
+  <div class="pt4-entrance">
+    <h3>{t.question}</h3>
+    <div class="pt4-entries">
+      {t.entries.map(([title, context, detail], index) => (
+        <article aria-labelledby={'pt4-entry-' + index}>
+          <h4 id={'pt4-entry-' + index}>{title}</h4>
+          <p>{context}</p>
+          <p>{detail}</p>
+          <button type="button" data-case={['diamond', 'clinic', 'workspace'][index]}>
+            {labels[index]}
+          </button>
+        </article>
+      ))}
+    </div>
+    <p>{t.limits}</p>
+    <noscript>
+      <p>
+        {lang === 'es'
+          ? 'Activa JavaScript para abrir el espacio de trabajo.'
+          : 'Enable JavaScript to open the workspace.'}
+      </p>
+    </noscript>
+  </div>
+  <p data-demo-status role="status" aria-live="polite"></p>
+  <div data-workspace tabindex="-1" aria-label={labels[3]} hidden></div>
+</div>
+
+<script>
+  import '../../lib/demonstrator/demonstrator.css';
+
+  const workspaceKey = 'tgcv-integrated-workspace';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-pt4-demo]')) {
+    let initialization: ReturnType<typeof load> | undefined;
+    async function load() {
+      const { mountDemo } = await import('../../lib/demonstrator/browser.mjs');
+      return mountDemo(root, root.dataset.language === 'en' ? 'en' : 'es');
+    }
+    function initialize() {
+      initialization ??= load().catch((error: unknown) => {
+        initialization = undefined;
+        throw error;
+      });
+      return initialization;
+    }
+    root.addEventListener('click', async (event) => {
+      const trigger = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-case]');
+      if (!trigger || initialization) return;
+      const status = root.querySelector('[data-demo-status]');
+      try {
+        trigger.disabled = true;
+        const app = await initialize();
+        try {
+          sessionStorage.setItem(workspaceKey, 'open');
+        } catch {
+          /* Local storage may be unavailable. */
+        }
+        if (trigger.dataset.case !== 'workspace') await app.create(trigger.dataset.case, '');
+        root.querySelector<HTMLElement>('[data-workspace]')?.focus();
+      } catch {
+        if (status)
+          status.textContent =
+            root.dataset.language === 'es'
+              ? 'No se pudo abrir el espacio de trabajo.'
+              : 'The workspace could not be opened.';
+      } finally {
+        trigger.disabled = false;
+      }
+    });
+    try {
+      if (sessionStorage.getItem(workspaceKey) === 'open') {
+        initialize().catch(() => {
+          const status = root.querySelector('[data-demo-status]');
+          if (status)
+            status.textContent =
+              root.dataset.language === 'es'
+                ? 'Selecciona un caso para volver a abrir el espacio de trabajo.'
+                : 'Choose a case to reopen the workspace.';
+        });
+      }
+    } catch {
+      /* Start on selection when session storage is disabled. */
+    }
+  }
+</script>

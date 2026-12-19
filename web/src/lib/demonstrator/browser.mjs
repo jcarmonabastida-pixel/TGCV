@@ -1,0 +1,514 @@
+import { createCoordinator } from './coordinator.mjs';
+import { caseTemplate } from './fixtures/cases.mjs';
+import { parseGraphText, parseNaturalLanguageSystem } from './graph-import.mjs';
+import { indexedPersistence } from './persistence.mjs';
+import { presenter } from './presentation.mjs';
+import { createStore, newCase } from './store.mjs';
+import { newId } from './value.mjs';
+
+const mapInputs = new Set(['scenario', 'mode', 'depth', 'view', 'filter', 'layer', 'activeCase']);
+const split = (value) =>
+  String(value ?? '')
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean);
+const fieldLines = (value) =>
+  String(value ?? '')
+    .split('\n')
+    .map((part) => part.trim())
+    .filter(Boolean);
+const clone = (value) => globalThis.structuredClone(value);
+
+export async function mountDemo(root, lang) {
+  const panel = root.querySelector('[data-workspace]');
+  const status = root.querySelector('[data-demo-status]');
+  const { render, t } = presenter(lang);
+  const local = { results: {}, imported: null, draft: null, graph: null };
+  const store = createStore(indexedPersistence(globalThis.indexedDB));
+  const coordinator = createCoordinator(store);
+  const formDrafts = new Map();
+  const openDetails = new Map();
+  let activeCase = null;
+
+  function message(value, error = false) {
+    status.dataset.error = String(error);
+    status.textContent = value;
+  }
+  function statusText(operation) {
+    const labels = {
+      PASS: t('Operación completada.', 'Operation complete.'),
+      TRUNCATED: t(
+        'Enumeración truncada. Consulta los límites.',
+        'Enumeration was truncated. Review the limits.',
+      ),
+      BLOCKED: t(
+        'Operación bloqueada. Consulta el diagnóstico.',
+        'Operation blocked. Review the diagnostic.',
+      ),
+      NOT_RUN: t(
+        'La operación corresponde a una revisión anterior.',
+        'The operation belongs to an earlier revision.',
+      ),
+      NOT_ASSESSED: t(
+        'Evidencia insuficiente para concluir.',
+        'Insufficient evidence to reach a conclusion.',
+      ),
+    };
+    return labels[operation.status] ?? operation.status;
+  }
+
+  function keys(elements, key) {
+    const counts = new Map();
+    return elements.map((item) => {
+      const type = key(item);
+      const occurrence = (counts.get(type) ?? 0) + 1;
+      counts.set(type, occurrence);
+      return type + ':' + occurrence;
+    });
+  }
+  const formKeys = (values) => keys(values, (entry) => entry.dataset.command);
+  const detailKeys = (values) =>
+    keys(values, (entry) => entry.querySelector('summary').textContent);
+
+  function display(context = store.current()) {
+    const focus = globalThis.document.activeElement;
+    const hadFocus = panel.contains(focus);
+    const focusForm = hadFocus ? focus.closest('form') : null;
+    const focusFormIndex = focusForm ? [...panel.querySelectorAll('form')].indexOf(focusForm) : -1;
+    const key = focus?.name;
+    const action = focus?.dataset.action;
+    const index = focus?.dataset.index;
+    const caseId = context.state?.id ?? '';
+    const forms = [...panel.querySelectorAll('form')];
+
+    if (activeCase === caseId) {
+      const previous = formKeys(forms);
+      forms.forEach((entry, i) => {
+        if (entry.dataset.dirty !== 'true') return;
+        formDrafts.set(
+          previous[i],
+          [...entry.elements]
+            .filter((input) => input.name && input.type !== 'file' && input.type !== 'hidden')
+            .map((input) => ({
+              name: input.name,
+              type: input.type,
+              value: input.value,
+              checked: input.checked,
+            })),
+        );
+      });
+      const details = [...panel.querySelectorAll('details')];
+      const previousDetails = detailKeys(details);
+      details.forEach((entry, i) => openDetails.set(previousDetails[i], entry.open));
+    } else {
+      formDrafts.clear();
+      openDetails.clear();
+    }
+    activeCase = caseId;
+
+    panel.hidden = false;
+    panel.innerHTML = render(context, local);
+    const next = [...panel.querySelectorAll('form')];
+    const nextKeys = formKeys(next);
+    next.forEach((entry, i) => {
+      const draft = formDrafts.get(nextKeys[i]);
+      if (!draft) return;
+      entry.dataset.dirty = 'true';
+      for (const field of draft) {
+        const node = entry.elements.namedItem(field.name);
+        if (!node) continue;
+        if (field.type === 'checkbox') node.checked = field.checked;
+        else node.value = field.value;
+      }
+    });
+    const details = [...panel.querySelectorAll('details')];
+    const nextDetails = detailKeys(details);
+    details.forEach((entry, i) => {
+      if (openDetails.has(nextDetails[i])) entry.open = openDetails.get(nextDetails[i]);
+    });
+    if (hadFocus) {
+      const target =
+        focusFormIndex >= 0
+          ? key
+            ? next[focusFormIndex]?.elements.namedItem(key)
+            : next[focusFormIndex]?.querySelector('button')
+          : [...panel.querySelectorAll('select,button')].find(
+              (item) =>
+                (key && item.name === key) ||
+                (action && item.dataset.action === action && item.dataset.index === index),
+            );
+      target?.focus({ preventScroll: true });
+    }
+  }
+
+  function resetResults() {
+    local.results = {};
+    local.graph = null;
+    local.draft = null;
+  }
+
+  async function operation(id, input = {}) {
+    const requested = store.current();
+    const result = await coordinator.execute(id, input);
+    const current = store.current();
+    if (
+      current.state?.id === requested.state?.id &&
+      result.status !== 'NOT_RUN' &&
+      current.interaction.scenario === requested.interaction.scenario
+    ) {
+      local.results[requested.interaction.instrument] = result;
+      if (result.output?.graph) local.graph = result.output.graph;
+      display();
+    }
+    message(statusText(result));
+    return result;
+  }
+
+  async function updateModel(model, archiveBaseline = false) {
+    const validated = (await coordinator.execute('FCAPI02', { model })).output;
+    const result = await store.command('model', {
+      model: validated,
+      replaceBaseline: archiveBaseline,
+    });
+    resetResults();
+    store.navigate({
+      scenario: result.scenarios.some((s) => s.id === store.current().interaction.scenario)
+        ? store.current().interaction.scenario
+        : 'baseline',
+    });
+  }
+
+  function fileDownload(name, data) {
+    const link = globalThis.document.createElement('a');
+    const href = globalThis.URL.createObjectURL(
+      new globalThis.Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
+    );
+    link.href = href;
+    link.download = name;
+    link.click();
+    globalThis.setTimeout(() => globalThis.URL.revokeObjectURL(href), 1000);
+  }
+
+  async function readFile(file) {
+    if (!file?.text || file.size > 8 * 1024 * 1024) throw new Error('PACKAGE_SIZE_LIMIT');
+    return file.text();
+  }
+  async function create(id, name) {
+    resetResults();
+    local.imported = null;
+    await store.addCase(newCase(caseTemplate(id, lang, name)));
+    if (id === 'diamond') {
+      store.navigate({ phase: 2, instrument: 2 });
+      await operation('FCAPI08');
+    }
+    if (id === 'clinic') store.navigate({ phase: 0, instrument: 0 });
+    panel.focus();
+  }
+
+  async function submit(action, data) {
+    const state = store.state();
+    const model = state?.model;
+    const current = store.current().interaction;
+    switch (action) {
+      case 'createOwn':
+        return create('own', data.name.trim());
+      case 'import':
+        local.imported = await coordinator.inspectImport(await readFile(data.file));
+        return display();
+      case 'artifact':
+        return store.command('editArtifact', {
+          code: data.code,
+          patch: { text: data.text, status: data.status },
+        });
+      case 'vsmElement': {
+        const vsm = clone(state.vsm);
+        const item = {
+          id: data.id || newId(),
+          label: data.label,
+          type: data.type,
+          nature: data.nature,
+          mode: data.mode,
+        };
+        vsm.elements = vsm.elements.some((element) => element.id === item.id)
+          ? vsm.elements.map((element) => (element.id === item.id ? item : element))
+          : [...vsm.elements, item];
+        return operation('VAPI03', vsm);
+      }
+      case 'vsmLink': {
+        const vsm = clone(state.vsm);
+        vsm.relations.push({ ...data, id: newId() });
+        return operation('VAPI03', vsm);
+      }
+      case 'layout':
+        if (
+          Number(data.x) < 50 ||
+          Number(data.y) < 15 ||
+          Number(data.x) > 2000 ||
+          Number(data.y) > 2000
+        )
+          throw new Error('LAYOUT_INVALID');
+        return store.command('layout', { id: data.id, x: Number(data.x), y: Number(data.y) });
+      case 'modelJson':
+        return updateModel(data.model, true);
+      case 'graphFile': {
+        const text = await readFile(data.file);
+        return updateModel(
+          data.file.name.toLowerCase().endsWith('.json')
+            ? text
+            : parseGraphText(text, data.file.name),
+          true,
+        );
+      }
+      case 'transcribe':
+        local.draft = parseNaturalLanguageSystem(data.description);
+        return display();
+      case 'transition': {
+        const next = clone(model ?? caseTemplate('own', lang, state.name).model);
+        const transition = {
+          id: data.id,
+          source: data.source,
+          target: data.target,
+          ...(data.condition ? { condition: data.condition } : {}),
+        };
+        next.states = [...new Set([...next.states, data.source, data.target])];
+        next.transitions = next.transitions.some((item) => item.id === data.id)
+          ? next.transitions.map((item) => (item.id === data.id ? transition : item))
+          : [...next.transitions, transition];
+        if (data.condition) next.schema_version = 'collective-toy-input-002';
+        for (const scenario of next.scenarios) {
+          if (
+            scenario.condition_evaluations?.[data.id]?.condition !== data.condition &&
+            scenario.condition_evaluations
+          ) {
+            delete scenario.condition_evaluations[data.id];
+          }
+        }
+        return updateModel(next, true);
+      }
+      case 'formalization':
+        return operation('VAPI04', {
+          ...data,
+          vsmRevision: state.vsm.revision,
+          modelRevision: state.modelRevision,
+        });
+      case 'derive':
+        return operation('FCAPI03', { catalogue: JSON.parse(data.catalogue) });
+      case 'reviewMapping':
+        return operation('FCAPI04', {
+          ...data,
+          chosenCandidateId: data.decision === 'ACCEPTED' ? data.id : null,
+        });
+      case 'variant': {
+        const parent = model.scenarios.find((s) => s.id === current.scenario);
+        const changes = { disabled_transitions: split(data.disabled) };
+        if (data.transition) {
+          const transition = model.transitions.find((item) => item.id === data.transition);
+          changes.condition_evaluations = {
+            ...(parent.condition_evaluations ?? {}),
+            [transition.id]: { condition: transition.condition, result: data.condition },
+          };
+        }
+        await operation('FCAPI06', { id: data.id, parentId: parent.id, changes });
+        resetResults();
+        return store.navigate({ scenario: data.id });
+      }
+      case 'compare':
+        return operation('FCAPI10', data);
+      case 'bounds':
+        return updateModel({
+          ...model,
+          exploration: {
+            max_depth: Number(data.max_depth),
+            max_trajectories: Number(data.max_trajectories),
+          },
+        });
+      case 'rank':
+        return operation('FCAPI12', {
+          configuration: {
+            contract_version: 'tgcv-heuristic-config-001',
+            criteria: [
+              {
+                id: 'P1',
+                type: data.criterion,
+                ...(data.preferred ? { transformation_id: data.preferred } : {}),
+              },
+            ],
+            constraints: data.constraint
+              ? [{ id: 'R1', type: data.constraint, transformation_id: data.restricted }]
+              : [],
+          },
+        });
+      case 'evaluate':
+        return operation('VAPI08', {
+          alternativeId: data.alternativeId,
+          rationale: data.rationale,
+          abstain: data.abstain === 'on',
+          criteria: fieldLines(data.criteria).map((line) => {
+            const [criterion, observation, unit, context, observer] = line
+              .split('|')
+              .map((item) => item.trim());
+            return {
+              criterion: criterion ?? '',
+              observation: observation ?? '',
+              unit: unit ?? '',
+              context: context ?? '',
+              observer: observer ?? '',
+            };
+          }),
+        });
+      case 'sequence':
+        return operation('FCAPI13', { ...data, sequence: split(data.sequence) });
+      case 'compareTraces':
+        return operation('FCAPI14', { ids: [data.left, data.right] });
+      case 'exportRun': {
+        const trace = state.traces.find((item) => item.execution_id === data.executionId);
+        const result = await operation('FCAPI16', {
+          ...data,
+          scenarioId: trace?.scenario_id ?? current.scenario,
+        });
+        return fileDownload('tgcv-full-chain.json', result.output);
+      }
+      case 'renew':
+        return operation('VAPI17', {
+          learningId: data.learningId,
+          capabilities: fieldLines(data.capabilities),
+        });
+      default:
+        if (action === 'VAPI09') data.evidenceIds = split(data.evidenceIds);
+        return operation(action, data);
+    }
+  }
+
+  function failure(error) {
+    const messages = {
+      FORMALIZATION_REQUIRED: t(
+        'Registra y revisa una formalización antes de calcular en CLINIC-001.',
+        'Record and review a formalisation before computing in CLINIC-001.',
+      ),
+      COMPUTATIONAL_MODEL_REQUIRED: t(
+        'Importa o define un modelo computacional antes de calcular.',
+        'Import or define a computational model before computing.',
+      ),
+      REALIZATION_NOT_AUTHORIZED: t(
+        'La realización necesita una autorización vigente y con el mismo alcance.',
+        'Actual delivery requires a current authorisation covering the same scope.',
+      ),
+      REFERENCE_NOT_FOUND: t(
+        'La referencia seleccionada no existe. Revisa los datos del formulario.',
+        'The selected reference was not found. Review the form.',
+      ),
+      REVISION_CONFLICT: t(
+        'Otra sesión guardó una revisión. Puedes exportar los cambios en memoria.',
+        'Another session saved a revision. You can export your in-memory changes.',
+      ),
+      PACKAGE_INTEGRITY: t(
+        'La huella del paquete no coincide.',
+        'The package fingerprint does not match.',
+      ),
+    };
+    message(messages[error.message] ?? error.message, true);
+  }
+
+  panel.addEventListener('input', (event) => {
+    const form = event.target.closest('form');
+    if (form) form.dataset.dirty = 'true';
+  });
+  panel.addEventListener('submit', async (event) => {
+    const form = event.target.closest('form[data-command]');
+    if (!form) return;
+    event.preventDefault();
+    const data = Object.fromEntries(new globalThis.FormData(form));
+    form.dataset.dirty = 'false';
+    const key = formKeys([...panel.querySelectorAll('form')])[
+      [...panel.querySelectorAll('form')].indexOf(form)
+    ];
+    const draft = formDrafts.get(key);
+    formDrafts.delete(key);
+    try {
+      await submit(form.dataset.command, data);
+      if (store.current().runtime.diagnostic === 'REVISION_CONFLICT')
+        failure(new Error('REVISION_CONFLICT'));
+      else if (
+        !form.dataset.command.startsWith('VAPI') &&
+        !['compare', 'sequence', 'evaluate', 'rank', 'exportRun', 'renew'].includes(
+          form.dataset.command,
+        )
+      ) {
+        message(t('Operación completada.', 'Operation complete.'));
+      }
+    } catch (error) {
+      if (draft) formDrafts.set(key, draft);
+      form.dataset.dirty = 'true';
+      failure(error);
+    }
+  });
+
+  panel.addEventListener('change', async (event) => {
+    const { name, value } = event.target;
+    if (event.target.form || !mapInputs.has(name)) return;
+    try {
+      if (name === 'activeCase') {
+        resetResults();
+        await store.activate(value);
+      } else {
+        if (name === 'scenario') resetResults();
+        store.navigate({ [name]: name === 'view' ? Number(value) : value });
+      }
+    } catch (error) {
+      failure(error);
+    }
+  });
+
+  root.addEventListener('click', async (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    try {
+      if (button.dataset.case) {
+        if (button.dataset.case === 'workspace') panel.focus();
+        else await create(button.dataset.case);
+        return;
+      }
+      switch (button.dataset.action) {
+        case 'phase':
+          return store.navigate({ phase: Number(button.dataset.index) });
+        case 'instrument':
+          return store.navigate({ instrument: Number(button.dataset.index) });
+        case 'inspect':
+          return await operation('FCAPI08');
+        case 'explore':
+          return await operation('FCAPI11');
+        case 'applyMappings': {
+          const result = await operation('FCAPI05');
+          if (result.output && !result.output.conflicts?.length) {
+            resetResults();
+            await operation('FCAPI08');
+          }
+          return;
+        }
+        case 'applyDraft':
+          return await updateModel(local.draft.model, true);
+        case 'exportCase':
+          return fileDownload('tgcv-expediente.json', await coordinator.exportCase());
+        case 'confirmImport': {
+          const preview = local.imported;
+          local.imported = null;
+          resetResults();
+          const restored = await coordinator.confirmImport(preview);
+          if (preview.type === 'case' && restored) panel.focus();
+          return;
+        }
+        case 'cancelImport':
+          local.imported = null;
+          return display();
+        default:
+          break;
+      }
+    } catch (error) {
+      failure(error);
+    }
+  });
+
+  store.subscribe(display);
+  await store.load();
+  return { create, store };
+}

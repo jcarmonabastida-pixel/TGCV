@@ -1,0 +1,1147 @@
+import { artifactIds, epistemic, phases, primaryArtifacts, views, vsmView } from './value.mjs';
+
+export const escape = (value) =>
+  String(value ?? '').replace(
+    /[&<>"']/g,
+    (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char],
+  );
+const options = (values, selected) =>
+  values
+    .map((value) => {
+      const [id, label] = Array.isArray(value) ? value : [value, value];
+      return `<option value="${escape(id)}"${id === selected ? ' selected' : ''}>${escape(label)}</option>`;
+    })
+    .join('');
+const field = (name, label, value = '', type = 'text', required = false) =>
+  `<label>${escape(label)}<input name="${name}" type="${type}" value="${escape(value)}"${required ? ' required' : ''}></label>`;
+const text = (name, label, value = '', required = false) =>
+  `<label>${escape(label)}<textarea name="${name}" rows="3"${required ? ' required' : ''}>${escape(value)}</textarea></label>`;
+const select = (name, label, values, selected) =>
+  `<label>${escape(label)}<select name="${name}">${options(values, selected)}</select></label>`;
+const button = (label, action, attrs = '') =>
+  `<button type="button" data-action="${action}" ${attrs}>${escape(label)}</button>`;
+const list = (entries) =>
+  entries.length ? `<ul>${entries.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>` : '';
+const form = (action, body, label) =>
+  `<form data-command="${action}">${body}<button type="submit">${escape(label)}</button></form>`;
+const table = (heads, rows) =>
+  `<div class="table-wrap"><table><thead><tr>${heads.map((head) => `<th scope="col">${escape(head)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const detail = (title, body, open = false) =>
+  `<details${open ? ' open' : ''}><summary>${escape(title)}</summary>${body}</details>`;
+const dump = (value) => `<pre tabindex="0">${escape(JSON.stringify(value, null, 2))}</pre>`;
+const refOptions = (items, label = 'title') =>
+  items.map((item) => [item.id, item[label] ?? item.id]);
+const phaseQuestions = [
+  ['¿Qué queremos conseguir y para quién?', 'What are we trying to achieve, and for whom?'],
+  ['¿Qué oportunidad merece atención?', 'Which opportunity needs attention?'],
+  ['¿Cómo funciona el sistema?', 'How does the system work?'],
+  ['¿Qué posibilidades podemos abrir?', 'Which possibilities can we open up?'],
+  ['¿Qué alternativa o prueba está justificada?', 'Which option or test is justified?'],
+  [
+    '¿Cómo llevar una decisión autorizada a la práctica?',
+    'How can an authorised decision be put into practice?',
+  ],
+  ['¿Qué hemos aprendido y qué debe cambiar?', 'What have we learned, and what should change?'],
+];
+const phaseTitles = [
+  ['Alinear valor', 'Align value'],
+  ['Percibir y descubrir', 'Sense and discover'],
+  ['Comprender e integrar', 'Understand and connect'],
+  ['Diseñar alternativas', 'Design alternatives'],
+  ['Decidir con evidencia', 'Decide with evidence'],
+  ['Ejecutar y adoptar', 'Act and adopt'],
+  ['Aprender y renovar', 'Learn and renew'],
+];
+const gateTitles = [
+  ['Encargo aceptado', 'Mandate agreed'],
+  ['Oportunidad entendible', 'Opportunity understood'],
+  ['Sistema suficientemente comprendido', 'System sufficiently understood'],
+  ['Alternativas contrastables', 'Testable alternatives'],
+  ['Decisión justificada', 'Justified decision'],
+  ['Ejecución registrada', 'Execution recorded'],
+  ['Aprendizaje convertido en acción', 'Learning translated into action'],
+];
+const artifactTitles = [
+  ['Intención de valor', 'Value intent'],
+  ['Oportunidad de valor', 'Value opportunity'],
+  ['Modelo del sistema de valor', 'Value system model'],
+  ['Hipótesis y alternativas', 'Hypotheses and alternatives'],
+  ['Registro de evidencia', 'Evidence record'],
+  ['Decisión de valor', 'Value decision'],
+  ['Plan y registro de realización', 'Delivery plan and record'],
+  ['Registro de aprendizaje', 'Learning record'],
+];
+const instruments = [
+  ['Modelizar', 'Model'],
+  ['Experimentar', 'Experiment'],
+  ['Explorar', 'Explore'],
+  ['Evaluar', 'Evaluate'],
+  ['Realizar', 'Realize'],
+  ['Valorar', 'Assess value'],
+];
+const instrumentPurposes = [
+  [
+    'Edita el modelo contextual y los grafos. Registra una formalización antes de usarla.',
+    'Edit the contextual model and graphs. Record a formalisation before using it.',
+  ],
+  [
+    'Crea una variante y compara qué cambia respecto a la referencia.',
+    'Create a variant and compare what changes from the reference.',
+  ],
+  [
+    'Inspecciona posibilidades operativas, estados alcanzables y trayectorias acotadas.',
+    'Inspect operational possibilities, reachable states and bounded trajectories.',
+  ],
+  [
+    'Compara criterios y evidencia, y registra la justificación de una decisión.',
+    'Compare criteria and evidence, and record the rationale for a decision.',
+  ],
+  [
+    'Simula una secuencia y examina el primer bloqueo. Registra por separado una realización efectiva autorizada.',
+    'Simulate a sequence and inspect its first blockage. Record authorised real-world delivery separately.',
+  ],
+  [
+    'Registra resultados observados o sintéticos y su valoración por observador, criterio y contexto.',
+    'Record observed or synthetic outcomes and assess them by observer, criterion and context.',
+  ],
+];
+const graphTypes = [
+  'actor',
+  'need',
+  'resource',
+  'purpose',
+  'friction',
+  'restriction',
+  'flow',
+  'knowledge',
+  'capability',
+  'hypothesis',
+  'result',
+];
+const graphLabels = [
+  ['Actor', 'Actor'],
+  ['Necesidad', 'Need'],
+  ['Recurso', 'Resource'],
+  ['Propósito', 'Purpose'],
+  ['Fricción', 'Friction'],
+  ['Restricción', 'Restriction'],
+  ['Flujo', 'Flow'],
+  ['Conocimiento', 'Knowledge'],
+  ['Capacidad', 'Capability'],
+  ['Hipótesis', 'Hypothesis'],
+  ['Resultado', 'Outcome'],
+];
+
+function svgGraph(elements, links, layout, title, legend) {
+  if (!elements.length) return '';
+  const position = new Map(
+    elements.map((node, index) => {
+      const override = Object.hasOwn(layout, node.id) ? layout[node.id] : null;
+      const columns = Math.min(4, Math.max(1, Math.ceil(Math.sqrt(elements.length))));
+      return [
+        node.id,
+        {
+          x: Number.isSafeInteger(override?.x) ? override.x : 90 + (index % columns) * 135,
+          y: Number.isSafeInteger(override?.y) ? override.y : 55 + Math.floor(index / columns) * 80,
+        },
+      ];
+    }),
+  );
+  const coords = [...position.values()];
+  const width = Math.max(200, ...coords.map((item) => item.x + 83));
+  const height = Math.max(110, ...coords.map((item) => item.y + 50));
+  const edges = links
+    .filter((link) => position.has(link.from) && position.has(link.to))
+    .map((link, index) => {
+      const a = position.get(link.from),
+        b = position.get(link.to);
+      return `<path d="M${a.x} ${a.y - 15} Q${(a.x + b.x) / 2} ${Math.min(a.y, b.y) - 36 - (index % 3) * 9} ${b.x} ${b.y - 15}" marker-end="url(#pt4-arrow-${escape(title.replace(/\W/g, ''))})"><title>${escape(link.type)} · ${escape(link.from)} → ${escape(link.to)}</title></path>`;
+    })
+    .join('');
+  return `<figure class="pt4-graph"><svg role="img" aria-label="${escape(title)}" viewBox="0 0 ${width} ${height}"><defs><marker id="pt4-arrow-${escape(title.replace(/\W/g, ''))}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>${edges}${elements
+    .map((node) => {
+      const { x, y } = position.get(node.id);
+      return `<g><title>${escape(node.label ?? node.id)}</title>${node.type === 'transformation' ? `<ellipse cx="${x}" cy="${y}" rx="50" ry="15"/>` : `<rect x="${x - 50}" y="${y - 15}" width="100" height="30" rx="4"/>`}<text x="${x}" y="${y + 4}" text-anchor="middle">${escape(node.id.slice(0, 14))}</text></g>`;
+    })
+    .join('')}</svg><figcaption>${escape(legend)}</figcaption></figure>`;
+}
+
+export function presenter(lang) {
+  const languageIndex = lang === 'es' ? 0 : 1;
+  const t = (es, en) => (lang === 'es' ? es : en);
+  const l = (value) =>
+    typeof value === 'object' && value !== null
+      ? (value[lang] ?? value.es ?? value.en ?? '')
+      : value;
+  const localized = (pairs) => pairs.map((pair) => pair[languageIndex]);
+  const save = t('Guardar', 'Save');
+  const modelRequired = t(
+    'Se requiere un modelo válido. CLINIC-001 conserva su formalización pendiente.',
+    'A valid model is required. CLINIC-001 remains unformalised.',
+  );
+  const resultOr = (result, label) => (result ? detail(label, dump(result)) : '');
+  const recordList = (collection, fields) =>
+    table(
+      fields.map(([, label]) => label),
+      collection.map((record) => fields.map(([key]) => l(record[key]) ?? '')),
+    );
+  const currentCycle = (state) => state.cycles.find((item) => item.id === state.activeCycle);
+  const titleOfArtifact = (code) => artifactTitles[artifactIds.indexOf(code)][languageIndex];
+  const noCase = t(
+    'Selecciona o recupera un caso para comenzar.',
+    'Choose or recover a case to begin.',
+  );
+
+  function artifactEditor(cycle, code) {
+    const artifact = cycle.artifacts[code];
+    return detail(
+      `${code} · ${titleOfArtifact(code)}`,
+      `<p><code>${escape(artifact.code)}</code> · ${escape(artifact.status)} · ${t('revisión', 'revision')} ${escape(artifact.revision)}</p>` +
+        form(
+          'artifact',
+          `<input type="hidden" name="code" value="${code}">` +
+            text('text', t('Contenido', 'Content'), artifact.text) +
+            select(
+              'status',
+              t('Estado documental', 'Document status'),
+              [
+                ['DRAFT', t('Borrador', 'Draft')],
+                ['REVIEWED', t('Revisado', 'Reviewed')],
+              ],
+              artifact.status,
+            ),
+          save,
+        ) +
+        (artifact.references.length
+          ? detail(t('Referencias', 'References'), list(artifact.references))
+          : ''),
+      false,
+    );
+  }
+
+  function modeling(state, i, result, local) {
+    const model = state.model;
+    const vsm = vsmView(state.vsm, i.view, i.filter, i.layer);
+    const vsmElements = vsm.elements.map((item) => ({ ...item, label: l(item.label) }));
+    const graph = result?.graph ?? local.graph;
+    const viewLabels = t(
+      [
+        'Mapa del sistema',
+        'Mapa de red',
+        'Mapa de inteligencia colectiva',
+        'Mapa de capacidades',
+        'Mapa de flujos',
+      ],
+      views,
+    );
+    const detailSystem = model
+      ? svgGraph(
+          model.states.map((id) => ({ id, label: id, type: 'state' })),
+          model.transitions.map((tr) => ({ from: tr.source, to: tr.target, type: tr.id })),
+          state.layout,
+          t('Grafo del sistema', 'System graph'),
+          t(
+            'Rectángulo: estado. Flecha: transición dirigida.',
+            'Rectangle: state. Arrow: directed transition.',
+          ),
+        ) +
+        table(
+          [
+            t('Transición', 'Transition'),
+            t('Origen', 'Source'),
+            t('Destino', 'Target'),
+            t('Condición', 'Condition'),
+          ],
+          model.transitions.map((tr) => [tr.id, tr.source, tr.target, tr.condition ?? '']),
+        )
+      : '';
+    return `<section><h4>VSM</h4>${select(
+      'view',
+      t('Vista VSM', 'VSM view'),
+      viewLabels.map((label, j) => [String(j), label]),
+      String(i.view),
+    )}
+      ${select('filter', t('Mostrar elementos', 'Show elements'), [['', t('Todos', 'All')], ...graphTypes.map((key, j) => [key, graphLabels[j][languageIndex]])], i.filter)}
+      ${select(
+        'layer',
+        t('Configuración', 'Configuration'),
+        [
+          ['current', t('Actual', 'Current')],
+          ['desired', t('Deseada', 'Desired')],
+        ],
+        i.layer,
+      )}
+      ${svgGraph(vsmElements, vsm.relations, state.layout, viewLabels[i.view], t('Nodos: elementos contextuales. Flechas: relaciones tipadas.', 'Nodes: contextual elements. Arrows: typed relationships.'))}
+      ${table(
+        [t('Elemento', 'Element'), t('Tipo', 'Type'), t('Nombre', 'Name')],
+        vsmElements.map((item) => [item.id, item.type, item.label]),
+      )}
+      ${
+        vsm.relations.length
+          ? table(
+              [t('Origen', 'Source'), t('Relación', 'Relationship'), t('Destino', 'Target')],
+              vsm.relations.map((link) => [link.from, link.type, link.to]),
+            )
+          : ''
+      }
+      ${detail(
+        t('Edición estructurada del VSM', 'Structured VSM editing'),
+        form(
+          'vsmElement',
+          select('id', t('Elemento', 'Element'), [
+            ['', t('Nuevo', 'New')],
+            ...state.vsm.elements.map((item) => [item.id, l(item.label)]),
+          ]) +
+            field('label', t('Nombre', 'Name'), '', 'text', true) +
+            select(
+              'type',
+              t('Tipo', 'Type'),
+              graphTypes.map((key, j) => [key, graphLabels[j][languageIndex]]),
+            ) +
+            select('nature', t('Procedencia', 'Provenance'), epistemic, 'reported') +
+            select(
+              'mode',
+              t('Configuración', 'Configuration'),
+              [
+                ['both', t('Ambas', 'Both')],
+                ['current', t('Actual', 'Current')],
+                ['desired', t('Deseada', 'Desired')],
+              ],
+              'both',
+            ),
+          save,
+        ) +
+          form(
+            'vsmLink',
+            field('from', t('ID origen', 'Source ID'), '', 'text', true) +
+              field('to', t('ID destino', 'Target ID'), '', 'text', true) +
+              field('type', t('Relación', 'Relationship'), '', 'text', true),
+            t('Añadir relación', 'Add relationship'),
+          ) +
+          form(
+            'layout',
+            field('id', t('ID de nodo', 'Node ID'), '', 'text', true) +
+              field('x', 'X', '90', 'number', true) +
+              field('y', 'Y', '55', 'number', true),
+            t('Colocar nodo', 'Position node'),
+          ),
+      )}
+      </section>
+      <section><h4>${t('Grafo del sistema', 'System graph')}</h4>${detailSystem}
+      ${form('transition', field('id', t('ID de transición', 'Transition ID'), '', 'text', true) + field('source', t('Estado origen', 'Source state'), '', 'text', true) + field('target', t('Estado destino', 'Target state'), '', 'text', true) + field('condition', t('Condición', 'Condition')), t('Guardar transición', 'Save transition'))}
+      ${detail(
+        t('Modelo JSON y archivos de grafo', 'JSON model and graph files'),
+        form(
+          'modelJson',
+          text('model', 'JSON', model ? JSON.stringify(model, null, 2) : '', true),
+          t('Validar e importar', 'Validate and import'),
+        ) +
+          form(
+            'graphFile',
+            `<label>${t('Archivo JSON, DOT, Mermaid o GraphML', 'JSON, DOT, Mermaid or GraphML file')}<input name="file" type="file" accept=".json,.dot,.gv,.mmd,.mermaid,.graphml" required></label>`,
+            t('Importar archivo', 'Import file'),
+          ) +
+          form(
+            'transcribe',
+            text(
+              'description',
+              t(
+                'Transiciones o descripción acotada, por ejemplo S0 → S1',
+                'Transitions or bounded description, for example S0 → S1',
+              ),
+              '',
+              true,
+            ),
+            t('Proponer borrador', 'Propose draft'),
+          ) +
+          (local.draft
+            ? `<p>${t('Borrador por revisar', 'Draft for review')}</p>${list(local.draft.unparsed ?? [])}${dump(local.draft.model)}${button(t('Aplicar borrador', 'Apply draft'), 'applyDraft')}`
+            : ''),
+      )}
+      </section>
+      <section><h4>${t('Grafo de transformaciones TGCV', 'TGCV transformation graph')}</h4>
+      ${
+        graph
+          ? svgGraph(
+              graph.mappings.map((m) => ({ id: m.tgcv_transformation_id, type: 'transformation' })),
+              graph.relations.map(([from, to]) => ({ from, to, type: 'TGCV' })),
+              state.layout,
+              'TGCV',
+              t(
+                'Óvalo: transformación. Flecha: relación TGCV.',
+                'Oval: transformation. Arrow: TGCV relation.',
+              ),
+            )
+          : ''
+      }
+      ${
+        graph
+          ? table(
+              [
+                t('Transformación', 'Transformation'),
+                t('Transición', 'Transition'),
+                t('Procedencia', 'Provenance'),
+              ],
+              graph.mappings.map((m) => [
+                m.tgcv_transformation_id,
+                m.system_transition_id,
+                m.provenance,
+              ]),
+            )
+          : ''
+      }
+      ${button(t('Consultar grafo y accesibilidad', 'Inspect graph and accessibility'), 'inspect')}
+      ${detail(
+        t('Revisar correspondencias', 'Review correspondences'),
+        form(
+          'derive',
+          text(
+            'catalogue',
+            t('Catálogo versionado (JSON)', 'Versioned catalogue (JSON)'),
+            state.correspondence
+              ? JSON.stringify(state.correspondence.catalogue, null, 2)
+              : JSON.stringify(
+                  { schema: 'tgcv-target-catalogue-001', version: '1', transformations: [] },
+                  null,
+                  2,
+                ),
+            true,
+          ),
+          t('Derivar propuestas', 'Derive proposals'),
+        ) +
+          (state.correspondence?.candidates
+            .map((candidate) =>
+              form(
+                'reviewMapping',
+                `<p>${escape(candidate.system_transition_id)} → ${escape(candidate.tgcv_transformation_id)} · ${escape(candidate.status)} · ${escape(candidate.decision ?? 'NOT_REVIEWED')}</p><input type="hidden" name="id" value="${escape(candidate.candidate_id)}">` +
+                  select('decision', t('Revisión', 'Review'), [
+                    ['ACCEPTED', t('Aceptar explícitamente', 'Accept explicitly')],
+                    ['REJECTED', t('Rechazar', 'Reject')],
+                  ]),
+                save,
+              ),
+            )
+            .join('') ?? '') +
+          (state.correspondence
+            ? button(t('Aplicar solo las aceptadas', 'Apply accepted mappings'), 'applyMappings')
+            : ''),
+      )}
+      </section>
+      ${detail(
+        t('Formalización contextual', 'Contextual formalisation'),
+        form(
+          'formalization',
+          field('selection', t('Selección', 'Selection'), '', 'text', true) +
+            field('abstraction', t('Abstracción', 'Abstraction'), '', 'text', true) +
+            text('assumptions', t('Supuestos', 'Assumptions'), '', true) +
+            field(
+              'basis',
+              t('Correspondencias y fundamento', 'Correspondences and rationale'),
+              '',
+              'text',
+              true,
+            ) +
+            field('reviewer', t('Revisor', 'Reviewer'), '', 'text', true) +
+            select('status', t('Estado', 'Status'), [
+              ['PROPOSED', t('Proponer', 'Propose')],
+              ['CONFIRMED', t('Confirmar', 'Confirm')],
+              ['REJECTED', t('Rechazar', 'Reject')],
+            ]) +
+            select('proposalId', t('Propuesta revisada', 'Proposal under review'), [
+              ['', '—'],
+              ...refOptions(state.formalizations, 'selection'),
+            ]),
+          save,
+        ) +
+          recordList(state.formalizations, [
+            ['selection', t('Selección', 'Selection')],
+            ['status', t('Estado', 'Status')],
+          ]),
+      )}`;
+  }
+
+  function experiment(state, i, result) {
+    if (!state.model) return `<p>${modelRequired}</p>`;
+    const scenario =
+      state.model.scenarios.find((s) => s.id === i.scenario) ?? state.model.scenarios[0];
+    const conditionTransitions = state.model.transitions.filter((tr) => tr.condition);
+    return `
+      ${form(
+        'variant',
+        field('id', t('ID de variante', 'Variant ID'), '', 'text', true) +
+          field(
+            'disabled',
+            t(
+              'Transiciones deshabilitadas (IDs separados por coma)',
+              'Disabled transitions (comma-separated IDs)',
+            ),
+            (scenario.disabled_transitions ?? []).join(', '),
+          ) +
+          (conditionTransitions.length
+            ? select('transition', t('Condición a evaluar', 'Condition to evaluate'), [
+                ['', '—'],
+                ...conditionTransitions.map((tr) => [tr.id, `${tr.id} · ${tr.condition}`]),
+              ]) +
+              select(
+                'condition',
+                t('Evaluación explícita de la condición', 'Explicit condition evaluation'),
+                [
+                  ['TRUE', t('Verdadera', 'True')],
+                  ['FALSE', t('Falsa', 'False')],
+                  ['UNKNOWN', t('Desconocida', 'Unknown')],
+                ],
+                'UNKNOWN',
+              )
+            : ''),
+        t('Crear variante desde el escenario actual', 'Create variant from current scenario'),
+      )}
+      ${form(
+        'compare',
+        select(
+          'referenceId',
+          t('Escenario de referencia', 'Reference scenario'),
+          state.model.scenarios.map((s) => s.id),
+          'baseline',
+        ),
+        t('Comparar escenarios', 'Compare scenarios'),
+      )}
+      ${
+        result?.reachability
+          ? table(
+              [t('Medida', 'Measure'), t('Añadidos', 'Added'), t('Retirados', 'Removed')],
+              [
+                [
+                  t('Transformaciones accesibles', 'Accessible transformations'),
+                  result.accessibility.added.join(', '),
+                  result.accessibility.removed.join(', '),
+                ],
+                [
+                  t('Estados alcanzables', 'Reachable states'),
+                  result.reachability.added.join(', '),
+                  result.reachability.removed.join(', '),
+                ],
+                [
+                  t('Transiciones habilitadas al inicio', 'Initially enabled transitions'),
+                  result.initial_transitions.added.join(', '),
+                  result.initial_transitions.removed.join(', '),
+                ],
+              ],
+            )
+          : ''
+      }
+      ${result?.enumeration_truncated ? `<p>${t('La enumeración está truncada. Los estados alcanzables se calcularon de forma exhaustiva.', 'Enumeration was truncated. Reachable states were computed exhaustively.')}</p>` : ''}
+      ${resultOr(result, t('Referencias de la comparación', 'Comparison references'))}`;
+  }
+
+  function exploration(state, result) {
+    if (!state.model) return `<p>${modelRequired}</p>`;
+    return `
+      ${form(
+        'bounds',
+        field(
+          'max_depth',
+          t('Profundidad máxima', 'Maximum depth'),
+          state.model.exploration.max_depth,
+          'number',
+          true,
+        ) +
+          field(
+            'max_trajectories',
+            t('Número máximo de trayectorias', 'Maximum trajectories'),
+            state.model.exploration.max_trajectories,
+            'number',
+            true,
+          ),
+        t('Guardar límites', 'Save limits'),
+      )}
+      <div class="pt4-buttons">${button(t('Calcular accesibilidad', 'Compute accessibility'), 'inspect')}
+      ${button(t('Explorar trayectorias', 'Explore trajectories'), 'explore')}</div>
+      ${
+        result?.transitions
+          ? table(
+              [t('Transición', 'Transition'), t('Diagnóstico inicial', 'Initial diagnostic')],
+              result.transitions.map((item) => [item.id, item.reason ?? 'ACCESSIBLE']),
+            )
+          : ''
+      }
+      ${
+        result?.transformations?.length
+          ? table(
+              [
+                t('Transformación', 'Transformation'),
+                t('Accesibilidad operativa', 'Operational accessibility'),
+                t('Motivo', 'Reason'),
+              ],
+              result.transformations.map((item) => [item.id, item.status, item.reason ?? '']),
+            )
+          : ''
+      }
+      ${
+        result?.scenario
+          ? `<p><strong>${t('Estados alcanzables', 'Reachable states')}</strong> ${escape(result.scenario.reachable_states.join(', '))}</p>
+        <p>${result.scenario.truncated || result.trajectories?.truncated ? t('Enumeración truncada', 'Truncated enumeration') : t('Enumeración completa en este escenario', 'Complete enumeration in this scenario')}</p>
+        ${detail(t('Trayectorias del grafo de estados', 'State graph trajectories'), list(result.scenario.trajectories.map((path) => path.map((item) => item.state).join(' → '))), true)}
+        ${
+          result.snapshot?.candidates?.length
+            ? detail(
+                t('Trayectorias de transformaciones TGCV', 'TGCV transformation trajectories'),
+                table(
+                  [
+                    t('Candidata', 'Candidate'),
+                    t('Secuencia', 'Sequence'),
+                    t('Correspondencia', 'Mapping'),
+                  ],
+                  result.snapshot.candidates.map((path) => [
+                    path.candidate_id,
+                    path.transformation_ids.join(' → '),
+                    path.steps.map((step) => step.mapping_status).join(', '),
+                  ]),
+                ),
+                true,
+              )
+            : ''
+        }`
+          : ''
+      }
+      ${resultOr(result, t('Datos y procedencia', 'Data and provenance'))}`;
+  }
+
+  function evaluation(state, result) {
+    const alternatives = refOptions(state.alternatives);
+    return (
+      detail(
+        t(
+          'Preferencias y restricciones computacionales',
+          'Computational preferences and constraints',
+        ),
+        form(
+          'rank',
+          select('criterion', t('Preferencia', 'Preference'), [
+            ['minimize_steps', t('Minimizar pasos', 'Minimise steps')],
+            ['maximize_steps', t('Maximizar pasos', 'Maximise steps')],
+            ['prefer_transformation', t('Preferir transformación', 'Prefer transformation')],
+            ['avoid_transformation', t('Evitar transformación', 'Avoid transformation')],
+          ]) +
+            field(
+              'preferred',
+              t('ID de transformación para la preferencia', 'Transformation ID for preference'),
+            ) +
+            select('constraint', t('Restricción', 'Constraint'), [
+              ['', '—'],
+              ['require_transformation', t('Exigir transformación', 'Require transformation')],
+              ['forbid_transformation', t('Excluir transformación', 'Exclude transformation')],
+            ]) +
+            field(
+              'restricted',
+              t('ID de transformación restringida', 'Constrained transformation ID'),
+            ),
+          t('Ordenar candidatas admisibles', 'Rank admissible candidates'),
+        ) +
+          (result?.results
+            ? table(
+                [
+                  t('Candidata', 'Candidate'),
+                  t('Admisibilidad', 'Eligibility'),
+                  t('Posición', 'Rank'),
+                  t('Fundamento', 'Rationale'),
+                ],
+                result.results.map((item) => [
+                  item.candidate_id,
+                  item.eligibility,
+                  item.rank ?? '—',
+                  item.explanation ?? item.violated_constraints.join(', '),
+                ]),
+              )
+            : '') +
+          (result?.ties?.length
+            ? list(
+                result.ties.map(
+                  (group) =>
+                    `${t('Empate', 'Tie')} ${group.rank}: ${group.candidate_ids.join(', ')}`,
+                ),
+              )
+            : '') +
+          resultOr(result, t('Configuración y resultados', 'Configuration and results')),
+        true,
+      ) +
+      detail(
+        t('Alternativas, hipótesis y evidencia', 'Alternatives, hypotheses and evidence'),
+        form(
+          'VAPI05',
+          field('title', t('Alternativa', 'Alternative'), '', 'text', true) +
+            text('description', t('Propuesta y límites', 'Proposal and limits'), '', true),
+          t('Registrar alternativa', 'Record alternative'),
+        ) +
+          form(
+            'VAPI06',
+            select(
+              'alternativeId',
+              t('Alternativa relacionada', 'Related alternative'),
+              alternatives,
+            ) +
+              field('statement', t('Hipótesis', 'Hypothesis'), '', 'text', true) +
+              text('mechanism', t('Mecanismo', 'Mechanism'), '', true) +
+              text('test', t('Cómo contrastarla', 'How to test it'), '', true),
+            t('Registrar hipótesis', 'Record hypothesis'),
+          ) +
+          form(
+            'VAPI07',
+            select('hypothesisId', t('Hipótesis relacionada', 'Related hypothesis'), [
+              ['', '—'],
+              ...refOptions(state.hypotheses, 'statement'),
+            ]) +
+              field('statement', t('Evidencia', 'Evidence'), '', 'text', true) +
+              field('source', t('Fuente', 'Source'), '', 'text', true) +
+              field('context', t('Contexto', 'Context'), '', 'text', true) +
+              field('method', t('Método', 'Method'), '', 'text', true) +
+              text('limitations', t('Limitaciones', 'Limitations'), '', true) +
+              select('nature', t('Naturaleza', 'Nature'), epistemic, 'reported') +
+              select('direction', t('Relación con hipótesis', 'Effect on hypothesis'), [
+                ['supports', t('Apoya', 'Supports')],
+                ['contradicts', t('Contradice', 'Contradicts')],
+                ['uncertain', t('Incierta', 'Uncertain')],
+              ]),
+            t('Registrar en A5', 'Record in A5'),
+          ) +
+          recordList(state.alternatives, [
+            ['title', t('Alternativa', 'Alternative')],
+            ['description', t('Descripción', 'Description')],
+          ]) +
+          recordList(state.evidence, [
+            ['statement', t('Evidencia', 'Evidence')],
+            ['direction', t('Relación', 'Relationship')],
+            ['source', t('Fuente', 'Source')],
+          ]),
+      ) +
+      detail(
+        t('Evaluación multidimensional', 'Multidimensional evaluation'),
+        form(
+          'evaluate',
+          select('alternativeId', t('Alternativa', 'Alternative'), alternatives) +
+            text(
+              'criteria',
+              t(
+                'Un criterio por línea: criterio | observación | unidad | contexto | observador',
+                'One criterion per line: criterion | observation | unit | context | observer',
+              ),
+              '',
+              true,
+            ) +
+            text('rationale', t('Fundamento y límites', 'Rationale and limits'), '', true) +
+            `<label class="pt4-inline"><input type="checkbox" name="abstain"> ${t('Abstenerse', 'Abstain')}</label>`,
+          t('Registrar evaluación', 'Record evaluation'),
+        ) +
+          table(
+            [
+              t('Criterio', 'Criterion'),
+              t('Observación', 'Observation'),
+              t('Unidad', 'Unit'),
+              t('Contexto', 'Context'),
+              t('Observador', 'Observer'),
+              t('Estado', 'Status'),
+            ],
+            state.evaluations.flatMap((item) =>
+              item.criteria.map((row) => [
+                row.criterion,
+                row.observation,
+                row.unit,
+                row.context,
+                row.observer,
+                state.validity[item.id] ?? item.status,
+              ]),
+            ),
+          ),
+      ) +
+      detail(
+        t('Decisión y autorización', 'Decision and authorisation'),
+        form(
+          'VAPI09',
+          select('alternativeId', t('Alternativa', 'Alternative'), [['', '—'], ...alternatives]) +
+            select('conclusion', t('Conclusión', 'Conclusion'), [
+              ['select', t('Seleccionar', 'Select')],
+              ['test', t('Diseñar prueba', 'Design a test')],
+              ['investigate', t('Investigar', 'Investigate')],
+              ['reformulate', t('Reformular', 'Reframe')],
+              ['defer', t('Aplazar', 'Defer')],
+              ['stop', t('No continuar', 'Stop')],
+            ]) +
+            field('authority', t('Quién decide', 'Decision authority'), '', 'text', true) +
+            field('scope', t('Alcance', 'Scope'), '', 'text', true) +
+            field(
+              'evidenceIds',
+              t('IDs de evidencia separados por coma', 'Comma-separated evidence IDs'),
+            ) +
+            text('rationale', t('Fundamento', 'Rationale'), '', true),
+          t('Registrar decisión', 'Record decision'),
+        ) +
+          form(
+            'VAPI10',
+            select('decisionId', t('Decisión', 'Decision'), refOptions(state.decisions, 'scope')) +
+              select('permission', t('Permiso explícito', 'Explicit permission'), [
+                ['design', t('Diseñar', 'Design')],
+                ['prepare', t('Preparar', 'Prepare')],
+                ['execute', t('Ejecutar', 'Execute')],
+                ['revoke', t('Revocar', 'Revoke')],
+              ]) +
+              select('revokesId', t('Autorización a revocar', 'Authorisation to revoke'), [
+                ['', '—'],
+                ...refOptions(state.authorizations, 'permission'),
+              ]) +
+              field('authority', t('Autoridad', 'Authority'), '', 'text', true) +
+              field('scope', t('Alcance', 'Scope'), '', 'text', true) +
+              field(
+                'resources',
+                t('Recursos y condiciones', 'Resources and conditions'),
+                '',
+                'text',
+                true,
+              ) +
+              field('safeguards', t('Salvaguardas', 'Safeguards'), '', 'text', true) +
+              field('validUntil', t('Válida hasta', 'Valid until'), '', 'date', true),
+            t('Registrar autorización', 'Record authorisation'),
+          ) +
+          recordList(state.decisions, [
+            ['id', 'ID'],
+            ['scope', t('Alcance', 'Scope')],
+            ['conclusion', t('Conclusión', 'Conclusion')],
+          ]) +
+          recordList(state.authorizations, [
+            ['scope', t('Alcance', 'Scope')],
+            ['permission', t('Permiso', 'Permission')],
+          ]),
+      )
+    );
+  }
+
+  function realization(state, result) {
+    const trace = result?.trace_schema ? result : null;
+    return (
+      detail(
+        t('Simulación computacional', 'Computational simulation'),
+        `<p>${t('Las secuencias se ejecutan sobre el modelo seleccionado.', 'Sequences run against the selected model.')}</p>` +
+          form(
+            'sequence',
+            select('source', t('Grafo de origen', 'Source graph'), [
+              ['STATE_TRANSITION_GRAPH', t('Estados y transiciones', 'States and transitions')],
+              ['TGCV_TRANSFORMATION_GRAPH', t('Transformaciones TGCV', 'TGCV transformations')],
+            ]) +
+              field(
+                'sequence',
+                t('IDs en orden, separados por coma', 'Ordered IDs, separated by commas'),
+                '',
+                'text',
+                true,
+              ),
+            t('Simular secuencia', 'Simulate sequence'),
+          ) +
+          (trace
+            ? `<p role="status">${escape(trace.status)} · ${t('Estado final', 'Final state')} ${escape(trace.final_state)} ${escape(trace.blocked_step?.reason ?? '')}</p>` +
+              table(
+                [
+                  t('Paso', 'Step'),
+                  t('Transición', 'Transition'),
+                  t('Antes', 'Before'),
+                  t('Después', 'After'),
+                ],
+                trace.steps.map((step) => [
+                  step.index,
+                  step.transition_id,
+                  step.state_before,
+                  step.state_after,
+                ]),
+              )
+            : '') +
+          resultOr(result, t('Traza y procedencia', 'Trace and provenance')) +
+          form(
+            'compareTraces',
+            select(
+              'left',
+              t('Primera ejecución', 'First execution'),
+              state.traces.map((item) => [
+                item.execution_id,
+                `${item.status} · ${item.submitted_transition_ids.join(' → ')}`,
+              ]),
+            ) +
+              select(
+                'right',
+                t('Segunda ejecución', 'Second execution'),
+                state.traces.map((item) => [
+                  item.execution_id,
+                  `${item.status} · ${item.submitted_transition_ids.join(' → ')}`,
+                ]),
+              ),
+            t('Comparar ejecuciones', 'Compare executions'),
+          ) +
+          form(
+            'exportRun',
+            select('executionId', t('Ejecución a exportar', 'Execution to export'), [
+              ['', '—'],
+              ...state.traces.map((item) => [
+                item.execution_id,
+                `${item.status} · ${item.submitted_transition_ids.join(' → ')}`,
+              ]),
+            ]),
+            t('Exportar paquete Full Chain', 'Export Full Chain run'),
+          ),
+        true,
+      ) +
+      detail(
+        t('Plan y realización efectiva', 'Plan and actual delivery'),
+        form(
+          'VAPI11',
+          select('decisionId', t('Decisión relacionada', 'Related decision'), [
+            ['', '—'],
+            ...refOptions(state.decisions, 'scope'),
+          ]) +
+            field('scope', t('Alcance', 'Scope'), '', 'text', true) +
+            field('responsible', t('Responsable', 'Owner'), '', 'text', true) +
+            field('resources', t('Recursos', 'Resources'), '', 'text', true) +
+            field('safeguards', t('Salvaguardas', 'Safeguards'), '', 'text', true) +
+            text('actions', t('Acciones del plan', 'Planned actions'), '', true),
+          t('Guardar propuesta de plan', 'Save proposed plan'),
+        ) +
+          form(
+            'VAPI12',
+            select('planId', t('Plan', 'Plan'), refOptions(state.plans, 'scope')) +
+              select(
+                'authorizationId',
+                t('Autorización de ejecución', 'Execution authorisation'),
+                refOptions(
+                  state.authorizations.filter((item) => item.permission === 'execute'),
+                  'scope',
+                ),
+              ) +
+              field('scope', t('Alcance ejecutado', 'Implemented scope'), '', 'text', true) +
+              field('responsible', t('Responsable', 'Owner'), '', 'text', true) +
+              field('executionDate', t('Fecha de realización', 'Delivery date'), '', 'date', true) +
+              text(
+                'description',
+                t('Qué ocurrió y en qué condiciones', 'What took place and under which conditions'),
+                '',
+                true,
+              ),
+            t('Registrar realización efectiva', 'Record actual delivery'),
+          ) +
+          recordList(state.realizations, [
+            ['description', t('Realización', 'Delivery')],
+            ['executionDate', t('Fecha', 'Date')],
+          ]),
+      )
+    );
+  }
+
+  function valuation(state) {
+    const executions = [
+      ...state.traces
+        .filter((item) => item.status === 'COMPLETED')
+        .map((item) => [item.execution_id, item.submitted_transition_ids.join(' → ')]),
+      ...refOptions(state.realizations, 'description'),
+    ];
+    return (
+      detail(
+        t('Resultados y valor contextual', 'Outcomes and contextual value'),
+        form(
+          'VAPI13',
+          select(
+            'execution_id',
+            t('Ejecución o realización completada', 'Completed run or delivery'),
+            executions,
+          ) +
+            field('value', t('Resultado registrado', 'Recorded outcome'), '', 'text', true) +
+            field('unit', t('Unidad', 'Unit'), '', 'text', true) +
+            field('observedAt', t('Fecha', 'Date'), '', 'date', true) +
+            field('source', t('Fuente', 'Source'), '', 'text', true) +
+            text('uncertainty', t('Incertidumbre', 'Uncertainty'), '', true),
+          t('Registrar resultado', 'Record outcome'),
+        ) +
+          (state.assessments.length
+            ? ''
+            : `<p>NOT_ASSESSED · ${t('La valoración requiere evidencia, contexto y criterio explícito.', 'Assessment requires evidence, context and an explicit criterion.')}</p>`) +
+          form(
+            'VAPI14',
+            select(
+              'outcome_id',
+              t('Resultado relacionado', 'Related outcome'),
+              refOptions(state.outcomes, 'value'),
+            ) +
+              field('observer', t('Observador', 'Observer'), '', 'text', true) +
+              field('criterion', t('Criterio', 'Criterion'), '', 'text', true) +
+              field('context', t('Contexto', 'Context'), '', 'text', true) +
+              field('rule', t('Regla de valoración', 'Assessment rule'), '', 'text', true) +
+              text(
+                'rationale',
+                t('Justificación y límites', 'Rationale and limitations'),
+                '',
+                true,
+              ),
+            t('Registrar valoración', 'Record assessment'),
+          ) +
+          recordList(state.outcomes, [
+            ['value', t('Resultado', 'Outcome')],
+            ['unit', t('Unidad', 'Unit')],
+            ['nature', t('Naturaleza', 'Nature')],
+          ]) +
+          recordList(state.assessments, [
+            ['criterion', t('Criterio', 'Criterion')],
+            ['context', t('Contexto', 'Context')],
+            ['observer', t('Observador', 'Observer')],
+            ['rationale', t('Justificación', 'Rationale')],
+          ]),
+        true,
+      ) +
+      detail(
+        t('Aprendizaje y renovación', 'Learning and renewal'),
+        form(
+          'VAPI15',
+          text('finding', t('Aprendizaje', 'Learning'), '', true) +
+            text('uncertainty', t('Preguntas abiertas', 'Open questions'), '', true) +
+            text('nextAction', t('Siguiente actuación', 'Next action'), '', true),
+          t('Registrar aprendizaje', 'Record learning'),
+        ) +
+          form(
+            'renew',
+            select(
+              'learningId',
+              t('Aprendizaje de origen', 'Source learning'),
+              refOptions(state.learning, 'finding'),
+            ) +
+              text(
+                'capabilities',
+                t('Capacidades a incorporar, una por línea', 'Capabilities to add, one per line'),
+              ),
+            t('Abrir nuevo ciclo', 'Start a new cycle'),
+          ) +
+          list(
+            state.cycles.map(
+              (cycle) =>
+                `${cycle.id.slice(0, 8)} · ${cycle.capabilities.map((item) => item.text).join(', ')}`,
+            ),
+          ),
+      )
+    );
+  }
+
+  function render(context, local) {
+    const { state, interaction: i, runtime, snapshot } = context;
+    const available = Object.values(snapshot.cases).map((item) => [item.id, item.name]);
+    const sessions = `<div class="pt4-session">
+      ${form('createOwn', field('name', t('Nombre del caso', 'Case name'), '', 'text', true), t('Crear caso propio', 'Create a case'))}
+      ${available.length ? select('activeCase', t('Casos guardados', 'Saved cases'), available, state?.id) : ''}
+      ${form('import', `<label>${t('Recuperar paquete JSON', 'Recover JSON package')}<input type="file" name="file" accept=".json,application/json" required></label>`, t('Revisar importación', 'Review import'))}
+      ${state ? button(t('Exportar expediente', 'Export case'), 'exportCase') : ''}</div>`;
+    if (!state) return `<p>${noCase}</p>${sessions}${importPrompt(local)}`;
+    const cycle = currentCycle(state);
+    const gate = cycle.gates[i.phase];
+    const result = local.results[i.instrument]?.output;
+    const paths = [modeling, experiment, exploration, evaluation, realization, valuation];
+    const content =
+      i.instrument === 0
+        ? modeling(state, i, result, local)
+        : i.instrument === 1
+          ? paths[i.instrument](state, i, result)
+          : paths[i.instrument](state, result);
+    const artifact = primaryArtifacts[i.phase];
+    return `
+      <div class="pt4-context"><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(state.nature)}
+      ${runtime.persistence === 'SAVED' ? t('· Guardado local', '· Saved locally') : t('· Cambios en memoria', '· Changes in memory')}</p>
+      ${state.source?.url?.startsWith('https://github.com/jcarmonabastida-pixel/TGCV/blob/') ? `<p><a href="${escape(state.source.url)}">${escape(state.source.description)} · ${escape(String(state.source.revision ?? '').slice(0, 8))}</a></p>` : ''}
+      ${state.templateId === 'CLINIC-001' ? `<p>${t('Caso ficticio. Formalización computacional pendiente de revisión.', 'Fictional case. Computational formalisation is pending review.')}</p>` : ''}
+      </div>
+      ${
+        state.model
+          ? select(
+              'scenario',
+              t('Escenario', 'Scenario'),
+              state.model.scenarios.map((s) => s.id),
+              i.scenario,
+            )
+          : ''
+      }
+      ${select(
+        'mode',
+        t('Modo', 'Mode'),
+        [
+          ['guided', t('Guiado', 'Guided')],
+          ['free', t('Libre', 'Free')],
+        ],
+        i.mode,
+      )}
+      ${select(
+        'depth',
+        t('Profundidad', 'Detail level'),
+        [
+          ['essential', t('Esencial', 'Essential')],
+          ['expanded', t('Ampliado', 'Expanded')],
+          ['detail', t('Detalle', 'Detail')],
+        ],
+        i.depth,
+      )}
+      </div>
+      ${
+        i.mode === 'guided'
+          ? `<section class="pt4-journey" aria-label="VALUE">
+        <nav aria-label="${t('Fases VALUE', 'VALUE phases')}">${phases.map((phase, j) => button(phase, 'phase', `data-index="${j}" aria-pressed="${j === i.phase}"`)).join('')}</nav>
+        <h4>${phaseTitles[i.phase][languageIndex]}</h4><p>${phaseQuestions[i.phase][languageIndex]}</p>
+        ${artifactEditor(cycle, artifact)}
+        ${detail(
+          `${gate.id} · ${gateTitles[i.phase][languageIndex]} · ${gate.status}`,
+          form(
+            'VAPI16',
+            `<input type="hidden" name="gate" value="${gate.id}">` +
+              field('reviewer', t('Revisor', 'Reviewer'), '', 'text', true) +
+              select('status', t('Conclusión', 'Conclusion'), [
+                ['advance', t('Avanzar con fundamento', 'Advance with rationale')],
+                ['revise', t('Revisar', 'Revise')],
+                ['insufficient', t('Evidencia insuficiente', 'Insufficient evidence')],
+                ['defer', t('Aplazar', 'Defer')],
+                ['stop', t('No continuar', 'Stop')],
+              ]) +
+              text('rationale', t('Fundamento', 'Rationale'), '', true),
+            t('Registrar revisión humana', 'Record human review'),
+          ),
+        )}
+      </section>`
+          : ''
+      }
+      <nav class="pt4-tools" aria-label="${t('Instrumentos', 'Instruments')}">${localized(
+        instruments,
+      )
+        .map((label, j) =>
+          button(label, 'instrument', `data-index="${j}" aria-pressed="${j === i.instrument}"`),
+        )
+        .join('')}</nav>
+      <div class="pt4-main" data-composition="${escape(i.depth)}">
+        <section class="pt4-instrument" aria-label="${localized(instruments)[i.instrument]}">
+          <h4>${localized(instruments)[i.instrument]}</h4><p>${instrumentPurposes[i.instrument][languageIndex]}</p>
+          ${content}
+        </section>
+        <aside aria-label="${t('Expediente y contexto', 'Case records and context')}">
+          ${detail(t('Expediente A1–A8', 'Case records A1–A8'), artifactIds.map((code) => artifactEditor(cycle, code)).join(''), i.depth !== 'essential')}
+          ${detail(
+            'A5 · ' + t('Evidencia transversal', 'Shared evidence'),
+            recordList(state.evidence, [
+              ['id', 'ID'],
+              ['statement', t('Evidencia', 'Evidence')],
+              ['direction', t('Relación', 'Relationship')],
+              ['source', t('Fuente', 'Source')],
+            ]),
+            false,
+          )}
+          ${i.depth === 'detail' ? detail(t('Historial y vigencia', 'History and validity'), list(snapshot.records.filter((item) => item.caseId === state.id).map((item) => `${item.revision} · ${item.type} · ${item.sha256.slice(0, 10)}`)) + dump(state.validity), true) : ''}
+          ${detail(t('Sesión y recuperación', 'Session and recovery'), sessions, false)}
+          ${state.packages.length ? detail(t('Paquetes inspeccionados', 'Inspected packages'), list(state.packages.map((pkg) => `${pkg.status} · ${pkg.adapter ?? pkg.reason}`))) : ''}
+        </aside>
+      </div>${importPrompt(local)}`;
+  }
+
+  function importPrompt(local) {
+    if (!local.imported) return '';
+    const status =
+      local.imported.type === 'case'
+        ? local.imported.evidence.case.name
+        : local.imported.evidence.status;
+    return `<section class="pt4-import" aria-label="${t('Confirmar importación', 'Confirm import')}"><p>${escape(status)}</p>
+      ${button(t('Confirmar importación', 'Confirm import'), 'confirmImport')}${button(t('Cancelar', 'Cancel'), 'cancelImport')}</section>`;
+  }
+  return { render, t };
+}
