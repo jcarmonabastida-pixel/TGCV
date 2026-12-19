@@ -1,10 +1,10 @@
 id,control,criterio,estado
 "01","Admisión","Revisión exacta y permisos; rechazo borrador",acreditado_preview
-"02","Fidelidad","Comparación estructurada texto y recursos íntegros",parcial
-"03","ES/EN","Pares completos y anclajes equivalentes",parcial
+"02","Fidelidad","Comparación estructurada texto y recursos íntegros",acreditado_preview
+"03","ES/EN","Pares completos y anclajes equivalentes",acreditado_preview
 "04","Referencias","Cero enlaces internos rotos",acreditado_preview
-"05","SVG","Inventario y huellas; contraste y significado",parcial
-"06","Matemática y tablas","KaTeX MathML y datos preservados",parcial
+"05","SVG","Inventario y huellas; contraste y significado",acreditado_preview
+"06","Matemática y tablas","KaTeX MathML y datos preservados",acreditado_preview
 "07","Determinismo","Dos regeneraciones mismas huellas",acreditado_preview
 "08","Idempotencia","Segunda ejecución sin diff",acreditado_preview
 "09","Incremental","Equivalencia completa incluidas bajas y renombrados",acreditado_preview

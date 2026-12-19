@@ -599,3 +599,24 @@ Dirección acepta y autoriza el [cierre de SP2-IE.1 y SP2-IE.3 con reservas](wor
 Dirección acepta y autoriza el [cierre con reservas de SP2-IE.2 y SP2-IE.5](work-packages/SP2/SP2-IE-CLOSE-002.md), la integración selectiva y sincronización TRACK. Run 50497534109 PASS: 31 book-sync, 2 smoke ES/EN, build autónomo 24 rutas, 376 derivados preservados, 381 gestionados, idempotencia. Rama web/integration-current-001 actualizada por fast-forward verificado al SHA exacto [9411cc0fc454e60a597cbf3abd3ce16976698d6c](https://github.com/jcarmonabastida-pixel/TGCV/commit/9411cc0fc454e60a597cbf3abd3ce16976698d6c), siete archivos. Procedimiento BE-12 vigente en preview. Restauración mediante fixtures, sin ahorro de rendimiento demostrado, fallback conservador y futura admisión expresa. No promoción, publicación, modificación editorial ni main. IE.4 sigue pendiente; siguiente REC-004. TRACK por procedimiento canónico, recepción tras comprobación.
 
 **TRACK IE.2/IE.5 sincronizado y verificado:** [fc9f4a7fc22f](https://github.com/jcarmonabastida-pixel/TGCV/commit/fc9f4a7fc22f5383d197da75be7f25f97f5921bf); 46 WP, 183 registros, 38 aceptados, F2 10/13, 5 pendientes, 3 autorizados. Cuatro productos recuperados y comprobados byte a byte; visor muestra revisión, dos WP cerrados, histórico y huella de Excel. [Recepción en acta](work-packages/SP2/SP2-IE-CLOSE-002.md#recepción-y-sincronización-track--pass). Siguiente REC-004, IE.4; no promoción del Libro.
+
+## SP2-IE-CLOSE-003 · Cierre global SP2-IE (2026-12-19)
+
+Dirección autoriza la aceptación y cierre de IE.4 con reservas,
+la custodia definitiva, integración y sincronización TRACK.
+[Acta de cierre](work-packages/SP2/SP2-IE-CLOSE-003.md).
+Runs 50507854900 y 50508024556 PASS; 36 contratos,
+376 derivados, 20 páginas HTML sin discrepancias,
+6 pruebas Chromium y reutilización delimitada de la
+aceptación visual CH1 de PT2.4.
+
+Integración fast-forward no forzada, verificada en
+web/integration-current-001, SHA exacto
+[6bf4f7639a2c7d01780dc3b5b54bf7dd232f06ee](https://github.com/jcarmonabastida-pixel/TGCV/commit/6bf4f7639a2c7d01780dc3b5b54bf7dd232f06ee).
+
+SP2-IE: cinco WP aceptados y cerrados con reservas.
+Matriz BE-12: 14 acreditados_preview, cero parciales,
+uno reservado_F5. Parte I ES/EN PREVIEW_ONLY.
+Sin promoción, publicación, modificación editorial,
+main ni nuevo gasto. TRACK pendiente de sincronización
+canónica y recepción. Siguiente: Demostrador Integrado TGCV.
