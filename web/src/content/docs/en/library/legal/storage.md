@@ -20,3 +20,7 @@ The Integrated TGCV Demonstrator uses IndexedDB to retain cases locally in your 
 ## Consent and changes
 Technologies will be assessed according to their purpose and applicable law. Where consent is required, it will be requested before activating the relevant technology and withdrawal will be facilitated. [PENDING: individual assessment of exemptions, consent and necessary controls; do not presume exemption or decide on a banner by default].
 See Privacy for information on personal data processing. Date and version: [PENDING].
+
+## Related information
+
+- [Privacy](/en/library/legal/privacy/)
