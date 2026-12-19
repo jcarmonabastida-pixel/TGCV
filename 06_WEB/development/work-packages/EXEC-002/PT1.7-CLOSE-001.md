@@ -42,3 +42,16 @@ F1/SP1: **7/7 WP aceptados y cerrados**, no reapertura de aceptaciones parciales
 - No se asignan horas o gasto no acreditados ni se consumen créditos adicionales Codex Cloud. Cierre SP1 no autoriza nuevos despachos, main, contacto, despliegue o publicación.
 
 Siguiente: priorizar admisión de la implementación F4 conforme a autorización y reservas existentes, sin nuevo lanzamiento por este cierre; PT2.7 y PT2.8 se mantienen pendientes hasta sus dependencias. Sincronizar TRACK conforme a DEC-WEB-TRACK-007 (cuatro productos atómicos y comprobación remota), registrar corte al terminar.
+
+## Sincronización canónica TRACK y comprobación en línea
+
+[Commit atómico 597d7209b229c79a3acc245751c57c013b6c52e8](https://github.com/jcarmonabastida-pixel/TGCV/commit/597d7209b229c79a3acc245751c57c013b6c52e8), exactamente los cuatro productos, conforme a DEC-WEB-TRACK-007. Base 46 WP / 166 registros, 7 nuevos eventos (PT1.1–5 integración; PT1.6 actuación actualizada; PT1.7 aceptación y cierre); resultado 46 WP / 173 registros. Se ejecutó track.py check antes y después de apply en reproducción limpia del mismo SHA remoto (blobs íntegros por Git hash-object), con huella de histórico fijada; prefijo íntegro, sólo PT1.1–PT1.7 modificados en estado, sin cambios de otros WP. Publicación de los cuatro productos en un único commit Git por API con SHA esperado y fast-forward, sin forzar; recuperación independiente de los cinco archivos (track.py más cuatro productos) del nuevo SHA, check PASS y comparación exacta byte a byte con los productos locales.
+
+| Producto | SHA-256 |
+|---|---|
+| WP-HISTORY.csv | 0544e178a0273b3880823bbb65b3e2a3cb687c5ab250a2682c32f0156628a21f |
+| WP-STATUS.csv | 66bb3497d5b8f3f27ea53a00a3da5c73a0321b842abd9d3cc829f0e3dc02ef6e |
+| TGCV-WEB-TRACK-001.xlsx | e523c518240d14a094661e26d579989ea125603e858b3598d410167830e7b8bb |
+| TRACK-VIEW.json | 7d10300c13848f481c6017244282750bf5f2d80b6e718778e8aef4aa94e64cf7 |
+
+Visor público [TGCV-Tracking](https://jcarmonabastida-pixel.github.io/TGCV-Tracking/) comprobado en navegador: «Sincronizado» con revisión exacta 597d7209b229c79a3acc245751c57c013b6c52e8; 34/46 aceptados (73,9 %), 9 pendientes, 3 autorizados, cero en QA/ejecución/pendiente de aceptación/bloqueados. F0 7/7, F1 7/7, F2 6/13, F3 7/7, F4 7/11, F5 0/1. Ficha PT1.7: estado anterior En QA, Aceptado y cerrado, Con reservas, cierre WP, Integrada, 2026-12-19, asunto pendiente Sí. Histórico 173 resultados y las siete últimas entradas F1 comprobadas. Botón de descarga muestra «Huella verificada · 597d7209», además de verificación independiente del XLSX vía API. No se modificó ni redesplegó el visor, no se reescribió el histórico; sincronización completada. Cierre PT1.7/SP1/F1 acreditado con reservas; siguiente actuación conforme a dependencias, sin nueva autorización.
