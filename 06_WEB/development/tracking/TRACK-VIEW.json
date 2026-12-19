@@ -2,9 +2,9 @@
   "version": 1,
   "generado": "2026-12-19",
   "sha256": {
-    "TGCV-WEB-TRACK-001.xlsx": "bcffad1407c505c8d6f97f3609ef2a9bae7ea3d6fd84f19ff6c218795631a03e",
-    "WP-HISTORY.csv": "ade0907e2f7596a305134d81d472fd975b9ea090f8ddd0f1fde50b405486b764",
-    "WP-STATUS.csv": "e0dc2357a4706b4ebfd7a56dfde694ccfd753926bc0d451636b2570b2a8b3aa4"
+    "TGCV-WEB-TRACK-001.xlsx": "6bb64529d3cad5af69ed5196ec405e810e9b33aa4dab15a01ba98212f6a86249",
+    "WP-HISTORY.csv": "7976e5884abc27d3def4db6960ffca1dc85a10314453a668c57b20a25b5f1bac",
+    "WP-STATUS.csv": "9a10c6be656629c75e058b78717b54a036534f924cf3bdc8f5e50b1e90abb7d5"
   },
   "catalogo": [
     {
@@ -2894,6 +2894,19 @@
       "aceptacion": "Con reservas",
       "cierre": "WP",
       "integracion": "Integrada",
+      "resumen": "",
+      "bloqueo": false,
+      "pendiente": true,
+      "accion": true
+    },
+    {
+      "fecha": "2026-12-19",
+      "wp": "PT1.7",
+      "anterior": "Pendiente",
+      "estado": "En QA",
+      "aceptacion": "",
+      "cierre": "",
+      "integracion": "No integrada",
       "resumen": "",
       "bloqueo": false,
       "pendiente": true,
