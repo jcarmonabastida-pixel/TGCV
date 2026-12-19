@@ -36,32 +36,6 @@ function originalTree(file) {
     .parse(raw);
 }
 
-export function remarkBookFidelity() {
-  return (tree, file) => {
-    if (source(file) === null) return;
-
-    const children = tree.children ?? [];
-
-    for (let i = 0; i < children.length - 1; i++) {
-      const anchor = children[i];
-      const heading = children[i + 1];
-
-      if (anchor.type !== 'html') continue;
-
-      const match = /^<a id="([^"]+)" data-book-entry="glossary"><\/a>$/
-        .exec(anchor.value.trim());
-
-      if (!match || heading.type !== 'heading'
-          || heading.depth !== 2) continue;
-
-      heading.data ??= {};
-      heading.data.hProperties ??= {};
-      heading.data.hProperties.id =
-        'book-heading-' + match[1];
-    }
-  };
-}
-
 export function rehypeBookFidelity() {
   return (tree, file) => {
     const original = originalTree(file);
@@ -70,43 +44,6 @@ export function rehypeBookFidelity() {
     const expected = [...walk(original)];
     const rendered = [...walk(tree)];
 
-    // SP2-IE4-COR-002:
-    // Preserve canonical glossary anchors and prevent
-    // automatic heading IDs from duplicating them.
-    const canonical = new Set();
-
-    for (const node of expected) {
-      if (node.type !== 'html') continue;
-
-      const match = /^<a id="([^"]+)" data-book-entry="glossary"><\/a>$/
-        .exec(node.value.trim());
-
-      if (match) canonical.add(match[1]);
-    }
-
-    const occupied = new Set(
-      rendered.map(n => n.properties?.id)
-        .filter(Boolean)
-    );
-
-    for (const node of rendered) {
-      if (node.tagName !== 'h2') continue;
-
-      const id = node.properties?.id;
-      if (!canonical.has(id)) continue;
-
-      let replacement = 'book-heading-' + id;
-      let suffix = 2;
-
-      while (occupied.has(replacement) ||
-             canonical.has(replacement)) {
-        replacement = 'book-heading-' + id +
-          '-' + suffix++;
-      }
-
-      node.properties.id = replacement;
-      occupied.add(replacement);
-    }
 
 
     const images = expected.filter(n =>
