@@ -728,3 +728,7 @@ Dirección aprueba [arquitectura de integración legal](work-packages/EXEC-002/P
 
 ## Aceptación de Dirección · 2026-12-19
 DEC-WEB-PT2.6-COPY-05: aceptación de Dirección del cierre documental del bloque 4 y autorización de paso a implementación. No autorización de publicación ni contacto.
+
+## PT1.7-CLOSE-001 · Cierre de F1 con reservas · 2026-12-19
+
+Dirección confirma H1–H5, acepta PT1.7 y autoriza cierre F1 con reservas y TRACK. [Acta de cierre](work-packages/EXEC-002/PT1.7-CLOSE-001.md). QA focalizada COR-001 180/180 PASS y COR-002 36/36 PASS, run inicial con 37 fallos recuperados en ámbito corregido; no sumar casos solapados. Candidato [f9dc540a752c38e58d23e603a5d50d0d6d78eb45](https://github.com/jcarmonabastida-pixel/TGCV/commit/f9dc540a752c38e58d23e603a5d50d0d6d78eb45) integrado por fast-forward verificado en web/integration-current-001. F1: 7/7 aceptados; reservas de accesibilidad y producción F5, Libro preview-only, legal dev-only y R02–R09, contacto inactivo, F3/F4 vigentes. Sin main, publicación, activación de funciones pendientes o autorización de nuevos trabajos. TRACK por procedimiento canónico.
