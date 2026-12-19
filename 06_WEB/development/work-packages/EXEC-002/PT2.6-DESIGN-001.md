@@ -154,3 +154,6 @@ Dirección aprueba cuatro documentos legales bilingües, footer global y enlaces
 
 ## COPY-01 · Aprobación
 Dirección aprueba contenido ES/EN, resumen visual e integración posterior el 2026-12-19. Próximo COPY-02. Reconciliación de maestros y reservas de publicación pendientes.
+
+## COPY-02 · Candidato editorial
+[Aviso legal y condiciones de uso ES/EN](PT2.6-COPY-02.md), v0.1 pendiente de aprobación editorial, datos del titular y revisión jurídica. Sin publicación.
