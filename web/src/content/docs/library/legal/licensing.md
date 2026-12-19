@@ -31,8 +31,6 @@ Los fundamentos, publicaciones, explicaciones e ilustraciones propios expresamen
 ## Metodología e instrumentos
 Los documentos, modelos expresados en materiales protegidos y plantillas VALUE expresamente licenciados bajo CC BY 4.0 pueden reutilizarse y adaptarse según sus términos. El código se rige por su licencia de software. Distingue las adaptaciones propias de los materiales originales y respeta las condiciones específicas de cada recurso.
 
-<span id="software"></span>
-
 ## Software
 El código propio de la web, Playground y Demostrador Integrado TGCV puede distribuirse bajo [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) cuando esté expresamente identificado como tal. La licencia permite uso, modificación y redistribución, también comercial, con sus condiciones de avisos, modificaciones y atribución; incluye una concesión de patentes delimitada por sus términos. Las dependencias mantienen sus licencias originales. Consulta los avisos de terceros asociados a la distribución.
 
