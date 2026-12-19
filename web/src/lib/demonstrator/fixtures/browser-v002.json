@@ -1,0 +1,194 @@
+{
+  "package_version": "collective-toy-browser-run-002",
+  "package_stage": "EXPLORATION",
+  "input": {
+    "schema_version": "collective-toy-input-001",
+    "model_id": "toy-diamond-001",
+    "initial_state": "A",
+    "states": ["A", "B", "C", "D"],
+    "transitions": [
+      {
+        "id": "t_ab",
+        "source": "A",
+        "target": "B"
+      },
+      {
+        "id": "t_ac",
+        "source": "A",
+        "target": "C"
+      },
+      {
+        "id": "t_bd",
+        "source": "B",
+        "target": "D"
+      },
+      {
+        "id": "t_cd",
+        "source": "C",
+        "target": "D"
+      }
+    ],
+    "relations": [],
+    "rule_profile": {
+      "type": "temporal_prerequisite_graph",
+      "version": "1"
+    },
+    "scenarios": [
+      {
+        "id": "baseline",
+        "disabled_transitions": []
+      },
+      {
+        "id": "block_ac",
+        "disabled_transitions": ["t_ac"]
+      }
+    ],
+    "exploration": {
+      "max_depth": 4,
+      "max_trajectories": 1000
+    }
+  },
+  "result": {
+    "engine_version": "collective-toy-engine-001",
+    "schema_version": "collective-toy-input-001",
+    "model_id": "toy-diamond-001",
+    "rule_profile": {
+      "type": "temporal_prerequisite_graph",
+      "version": "1"
+    },
+    "validation": "PASS",
+    "scenario_results": {
+      "baseline": {
+        "scenario_id": "baseline",
+        "disabled_transitions": [],
+        "enabled_transitions_at_initial_state": ["t_ab", "t_ac"],
+        "reachable_states": ["A", "B", "C", "D"],
+        "trajectories": [
+          [
+            {
+              "state": "A"
+            },
+            {
+              "transition": "t_ab",
+              "state": "B"
+            },
+            {
+              "transition": "t_bd",
+              "state": "D"
+            }
+          ],
+          [
+            {
+              "state": "A"
+            },
+            {
+              "transition": "t_ac",
+              "state": "C"
+            },
+            {
+              "transition": "t_cd",
+              "state": "D"
+            }
+          ]
+        ],
+        "truncated": false,
+        "exploration_bounds": {
+          "max_depth": 4,
+          "max_trajectories": 1000
+        },
+        "temporal_prerequisites": []
+      },
+      "block_ac": {
+        "scenario_id": "block_ac",
+        "disabled_transitions": ["t_ac"],
+        "enabled_transitions_at_initial_state": ["t_ab"],
+        "reachable_states": ["A", "B", "D"],
+        "trajectories": [
+          [
+            {
+              "state": "A"
+            },
+            {
+              "transition": "t_ab",
+              "state": "B"
+            },
+            {
+              "transition": "t_bd",
+              "state": "D"
+            }
+          ]
+        ],
+        "truncated": false,
+        "exploration_bounds": {
+          "max_depth": 4,
+          "max_trajectories": 1000
+        },
+        "temporal_prerequisites": []
+      }
+    },
+    "comparisons_to_baseline": {
+      "block_ac": {
+        "intervention": {
+          "disabled_transitions": ["t_ac"]
+        },
+        "enabled_at_initial_added": [],
+        "enabled_at_initial_removed": ["t_ac"],
+        "reachable_states_added": [],
+        "reachable_states_removed": ["C"],
+        "trajectories_added": [],
+        "trajectories_removed": [
+          [
+            {
+              "state": "A"
+            },
+            {
+              "transition": "t_ac",
+              "state": "C"
+            },
+            {
+              "transition": "t_cd",
+              "state": "D"
+            }
+          ]
+        ],
+        "truncated": false
+      }
+    },
+    "scientific_interpretation": "NONE: synthetic model execution only; no empirical or TGCV validity claim.",
+    "delta_reach": {
+      "block_ac": {
+        "baseline_source_sha256": "ea349c811f4213d96a1c5d3ea5f8873b80c9945a3c6c16a76de0d779b379f3a6",
+        "intervention_source_sha256": "51c291c47ca3a901d93e91a515364124e607585693ed3201a8011056fac67775",
+        "reachable_states_added": [],
+        "reachable_states_removed": ["C"],
+        "enabled_at_initial_added": [],
+        "enabled_at_initial_removed": ["t_ac"],
+        "trajectories_added": [],
+        "trajectories_removed": [
+          [
+            {
+              "state": "A"
+            },
+            {
+              "transition": "t_ac",
+              "state": "C"
+            },
+            {
+              "transition": "t_cd",
+              "state": "D"
+            }
+          ]
+        ],
+        "truncated": false,
+        "baseline_truncated": false,
+        "intervention_truncated": false
+      }
+    },
+    "semantic_identity_version": "collective-toy-semantic-identity-001",
+    "semantic_sha256": "d741609be191c5468b32c209b4992d66ff2e098a4bd1ac69e2ea0a288d09ae74",
+    "input_sha256": "1ffbff97bc5f322ee7ce881b66b3a3998632971e2ad12533fdc035ccf666bddd",
+    "result_sha256": "02f620d5d6dd73e72f167c0f1fd898350105701ea97e50919b9fd9f026e72381"
+  },
+  "value_assessment_status": "NOT_ASSESSED",
+  "package_sha256": "5f52df588e411079eabba53ddeacbd97e06ae54550a2e26d00f7a7784c34d063"
+}

@@ -216,3 +216,12 @@
     scroll-behavior: auto;
   }
 }
+
+.pt4-graph [data-vsm-node] {
+  cursor: pointer;
+}
+
+.pt4-graph [data-vsm-node]:focus-visible rect {
+  stroke-width: 4;
+  stroke-dasharray: 4 2;
+}

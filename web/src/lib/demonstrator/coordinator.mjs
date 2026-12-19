@@ -93,7 +93,7 @@ export function createCoordinator(store) {
         assert(model, 'COMPUTATIONAL_MODEL_REQUIRED');
     }
     assert(
-      model.scenarios.some((item) => item.id === scenario),
+      operation === 'FCAPI16' || model.scenarios.some((item) => item.id === scenario),
       'SCENARIO_NOT_FOUND',
     );
     const modelAdmitted =
@@ -185,7 +185,26 @@ export function createCoordinator(store) {
         const trace = state.traces.find((item) => item.execution_id === input.executionId);
         const outcome = state.outcomes.find((item) => item.execution_id === input.executionId);
         const assessment = state.assessments.find((item) => item.outcome_id === outcome?.id);
-        return exportRunPackage(model, scenario, { trace, outcome, assessment });
+        let source = model;
+        if (trace && trace.input_sha256 !== (await hash(model))) {
+          source = null;
+          for (const record of captured.snapshot.records) {
+            if (
+              record.caseId === state.id &&
+              record.snapshot.model &&
+              (await hash(record.snapshot.model)) === trace.input_sha256
+            ) {
+              source = record.snapshot.model;
+              break;
+            }
+          }
+          assert(source, 'TRACE_SOURCE_REVISION_NOT_FOUND');
+        }
+        return exportRunPackage(source, trace?.scenario_id ?? scenario, {
+          trace,
+          outcome,
+          assessment,
+        });
       }
       default:
         throw new Error('OPERATION_UNKNOWN');

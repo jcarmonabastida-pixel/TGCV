@@ -84,6 +84,8 @@ function invalidate(state, change, key = null) {
   for (const record of Object.values(state.computations)) {
     if (
       change === 'model' ||
+      (change === 'mapping' &&
+        ['FCAPI08', 'FCAPI10', 'FCAPI11', 'FCAPI12', 'FCAPI15'].includes(record.kind)) ||
       (record.scenario === key &&
         (change === 'scenario' || (change === 'ranking' && record.kind === 'FCAPI12')))
     ) {
@@ -142,6 +144,9 @@ function applyCommand(state, type, input) {
       const next = model.scenarios.filter((item) => item.id !== input.id);
       assert(canonical(old) === canonical(next), 'BASELINE_IMMUTABLE');
       state.model = model;
+      if (state.effectiveMappings.length) invalidate(state, 'mapping');
+      state.effectiveMappings = [];
+      state.correspondence = null;
       Object.defineProperty(state.scenarioParents, input.id, {
         enumerable: true,
         configurable: true,
@@ -170,7 +175,7 @@ function applyCommand(state, type, input) {
     case 'effectiveMappings':
       assert(!input.conflicts.length, 'CORRESPONDENCE_CONFLICT');
       state.effectiveMappings = input.mappings;
-      invalidate(state, 'model');
+      invalidate(state, 'mapping');
       return input;
     case 'computation': {
       const id = newId();
@@ -316,6 +321,16 @@ export function createStore(persistence) {
   }
   function navigate(patch) {
     assert(patch.phase === undefined || phases[patch.phase], 'UNKNOWN_PHASE');
+    assert(
+      patch.instrument === undefined ||
+        (Number.isInteger(patch.instrument) && patch.instrument >= 0 && patch.instrument < 6),
+      'UNKNOWN_INSTRUMENT',
+    );
+    assert(
+      patch.view === undefined ||
+        (Number.isInteger(patch.view) && patch.view >= 0 && patch.view < 5),
+      'UNKNOWN_VSM_VIEW',
+    );
     interaction = freezeDeep({ ...interaction, ...patch });
     notify();
   }
@@ -361,6 +376,27 @@ export async function inspectCase(input) {
       (await hash(original)) === pkg.manifest.case_sha256,
     'CASE_MANIFEST_INVALID',
   );
+  assert(
+    typeof original.id === 'string' &&
+      typeof original.name === 'string' &&
+      typeof original.nature === 'string' &&
+      Number.isSafeInteger(original.revision) &&
+      original.revision >= 1 &&
+      original.source &&
+      typeof original.source === 'object' &&
+      (original.source.url === undefined || typeof original.source.url === 'string') &&
+      original.vsm &&
+      Array.isArray(original.vsm.elements) &&
+      Array.isArray(original.vsm.relations) &&
+      collections.every((name) => Array.isArray(original[name])) &&
+      ['traces', 'packages'].every((name) => Array.isArray(original[name])) &&
+      ['scenarioParents', 'computations', 'validity', 'layout'].every(
+        (name) =>
+          original[name] && typeof original[name] === 'object' && !Array.isArray(original[name]),
+      ),
+    'CASE_STRUCTURE_INVALID',
+  );
+  vsmView(original.vsm, 0);
   if (original.model) normalizeModel(original.model);
   assert(
     Array.isArray(original.cycles) &&
@@ -380,6 +416,12 @@ export async function inspectCase(input) {
   }
   const ids = new Set(collections.flatMap((name) => original[name].map((item) => item.id)));
   for (const cycle of original.cycles) {
+    assert(
+      Array.isArray(cycle.gates) &&
+        cycle.gates.length === phases.length &&
+        Array.isArray(cycle.capabilities),
+      'CYCLE_STRUCTURE_INVALID',
+    );
     assert(
       artifactIds.every(
         (code) =>

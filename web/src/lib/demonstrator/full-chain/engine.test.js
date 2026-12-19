@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import temporal from '../fixtures/temporal.json';
 import diamond from '../fixtures/diamond-reference.json';
+import browser1 from '../fixtures/browser-v001.json';
+import browser2 from '../fixtures/browser-v002.json';
 import profile1 from '../fixtures/profile-1-baseline.json';
 import profile2 from '../fixtures/profile-2-reference.json';
 import { runModel } from './engine.mjs';
@@ -128,4 +130,32 @@ describe('Independent temporal oracle', () => {
     expect(result.status).toBe('REPLAY_VERIFIED');
     expect(() => normalizeModel(pkg.input)).toThrow(/Perfil/);
   });
+});
+
+it('Q07 · amount and depth limits do not conflate reachable states with enumeration', async () => {
+  const model = { ...preset, exploration: { max_depth: 1, max_trajectories: 1 } };
+  const result = await explore(model, 'baseline');
+  expect(result.scenario.reachable_states).toEqual(['A', 'B', 'C', 'D']);
+  expect(result.scenario.trajectories).toHaveLength(1);
+  expect(result.scenario.truncated).toBe(true);
+  expect(result.trajectories.truncated).toBe(true);
+  expect(result.trajectories.paths).toHaveLength(1);
+});
+
+it('Q09 · inverted preferences change the preferred candidate', async () => {
+  const { snapshot } = await explore(preset, 'baseline');
+  const rank = async (type) =>
+    rankTgcvCandidates(snapshot, {
+      contract_version: 'tgcv-heuristic-config-001',
+      constraints: [],
+      criteria: [{ id: 'P1', type, transformation_id: 'tau_t_ab' }],
+    });
+  const a = await rank('prefer_transformation');
+  const b = await rank('avoid_transformation');
+  expect(a.ranked_candidate_ids).toEqual([...b.ranked_candidate_ids].reverse());
+});
+
+it.each([browser1, browser2])('Q24 · archived browser $package_version', async (pkg) => {
+  expect((await importRunPackage(pkg)).status).toBe('REPLAY_VERIFIED');
+  expect((await importRunPackage(pkg)).reference).toBe('d717c36831c7a203ec7cdc15c79bc23351f36e63');
 });

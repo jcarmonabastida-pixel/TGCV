@@ -132,7 +132,7 @@ const graphLabels = [
   ['Resultado', 'Outcome'],
 ];
 
-function svgGraph(elements, links, layout, title, legend) {
+function svgGraph(elements, links, layout, title, legend, interactive = false) {
   if (!elements.length) return '';
   const position = new Map(
     elements.map((node, index) => {
@@ -158,10 +158,17 @@ function svgGraph(elements, links, layout, title, legend) {
       return `<path d="M${a.x} ${a.y - 15} Q${(a.x + b.x) / 2} ${Math.min(a.y, b.y) - 36 - (index % 3) * 9} ${b.x} ${b.y - 15}" marker-end="url(#pt4-arrow-${escape(title.replace(/\W/g, ''))})"><title>${escape(link.type)} · ${escape(link.from)} → ${escape(link.to)}</title></path>`;
     })
     .join('');
-  return `<figure class="pt4-graph"><svg role="img" aria-label="${escape(title)}" viewBox="0 0 ${width} ${height}"><defs><marker id="pt4-arrow-${escape(title.replace(/\W/g, ''))}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>${edges}${elements
+  return `<figure class="pt4-graph"><svg role="${interactive ? 'group' : 'img'}" aria-label="${escape(title)}" viewBox="0 0 ${width} ${height}"><defs><marker id="pt4-arrow-${escape(title.replace(/\W/g, ''))}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>${edges}${elements
     .map((node) => {
       const { x, y } = position.get(node.id);
-      return `<g><title>${escape(node.label ?? node.id)}</title>${node.type === 'transformation' ? `<ellipse cx="${x}" cy="${y}" rx="50" ry="15"/>` : `<rect x="${x - 50}" y="${y - 15}" width="100" height="30" rx="4"/>`}<text x="${x}" y="${y + 4}" text-anchor="middle">${escape(node.id.slice(0, 14))}</text></g>`;
+      const control = interactive
+        ? ' data-vsm-node="' +
+          escape(node.id) +
+          '" role="button" tabindex="0" aria-label="' +
+          escape(node.label ?? node.id) +
+          '"'
+        : '';
+      return `<g${control}><title>${escape(node.label ?? node.id)}</title>${node.type === 'transformation' ? `<ellipse cx="${x}" cy="${y}" rx="50" ry="15"/>` : `<rect x="${x - 50}" y="${y - 15}" width="100" height="30" rx="4"/>`}<text x="${x}" y="${y + 4}" text-anchor="middle">${escape(node.id.slice(0, 14))}</text></g>`;
     })
     .join('')}</svg><figcaption>${escape(legend)}</figcaption></figure>`;
 }
@@ -223,6 +230,7 @@ export function presenter(lang) {
     const model = state.model;
     const vsm = vsmView(state.vsm, i.view, i.filter, i.layer);
     const vsmElements = vsm.elements.map((item) => ({ ...item, label: l(item.label) }));
+    const selected = state.vsm.elements.find((item) => item.id === i.selected);
     const graph = result?.graph ?? local.graph;
     const viewLabels = t(
       [
@@ -271,7 +279,7 @@ export function presenter(lang) {
         ],
         i.layer,
       )}
-      ${svgGraph(vsmElements, vsm.relations, state.layout, viewLabels[i.view], t('Nodos: elementos contextuales. Flechas: relaciones tipadas.', 'Nodes: contextual elements. Arrows: typed relationships.'))}
+      ${svgGraph(vsmElements, vsm.relations, state.layout, viewLabels[i.view], t('Nodos: elementos contextuales. Flechas: relaciones tipadas.', 'Nodes: contextual elements. Arrows: typed relationships.'), true)}
       ${table(
         [t('Elemento', 'Element'), t('Tipo', 'Type'), t('Nombre', 'Name')],
         vsmElements.map((item) => [item.id, item.type, item.label]),
@@ -288,17 +296,28 @@ export function presenter(lang) {
         t('Edición estructurada del VSM', 'Structured VSM editing'),
         form(
           'vsmElement',
-          select('id', t('Elemento', 'Element'), [
-            ['', t('Nuevo', 'New')],
-            ...state.vsm.elements.map((item) => [item.id, l(item.label)]),
-          ]) +
-            field('label', t('Nombre', 'Name'), '', 'text', true) +
+          select(
+            'id',
+            t('Elemento', 'Element'),
+            [
+              ['', t('Nuevo', 'New')],
+              ...state.vsm.elements.map((item) => [item.id, l(item.label)]),
+            ],
+            selected?.id ?? '',
+          ) +
+            field('label', t('Nombre', 'Name'), l(selected?.label) ?? '', 'text', true) +
             select(
               'type',
               t('Tipo', 'Type'),
               graphTypes.map((key, j) => [key, graphLabels[j][languageIndex]]),
+              selected?.type,
             ) +
-            select('nature', t('Procedencia', 'Provenance'), epistemic, 'reported') +
+            select(
+              'nature',
+              t('Procedencia', 'Provenance'),
+              epistemic,
+              selected?.nature ?? 'reported',
+            ) +
             select(
               'mode',
               t('Configuración', 'Configuration'),
@@ -307,7 +326,7 @@ export function presenter(lang) {
                 ['current', t('Actual', 'Current')],
                 ['desired', t('Deseada', 'Desired')],
               ],
-              'both',
+              selected?.mode ?? 'both',
             ),
           save,
         ) +
@@ -320,7 +339,7 @@ export function presenter(lang) {
           ) +
           form(
             'layout',
-            field('id', t('ID de nodo', 'Node ID'), '', 'text', true) +
+            field('id', t('ID de nodo', 'Node ID'), selected?.id ?? '', 'text', true) +
               field('x', 'X', '90', 'number', true) +
               field('y', 'Y', '55', 'number', true),
             t('Colocar nodo', 'Position node'),

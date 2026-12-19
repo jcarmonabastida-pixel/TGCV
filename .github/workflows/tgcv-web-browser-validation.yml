@@ -130,6 +130,7 @@ jobs:
           npm run test -- src/lib/demonstrator
           git fetch --no-tags --depth=1 origin d717c36831c7a203ec7cdc15c79bc23351f36e63
           node ../qa/pt4-i0/candidate-concordance.mjs
+          node ../qa/pt4-i0/browser-fixtures.mjs
 
       - name: Verificar contrato unitario de los destinos de Conecta (una vez)
         if: inputs.mode == 'conecta' && matrix.browser == 'chromium'

@@ -123,3 +123,105 @@ it('Q19/Q22/Q23 · variant preserves baseline and package links survive recovery
   expect(restored.state().model.scenarios).toEqual(store.state().model.scenarios);
   await expect(inspectCase({ ...pkg, case: { ...pkg.case, revision: 82 } })).rejects.toThrow();
 });
+
+it('Q10/Q11/Q12 · preserves heterogeneous criteria and separate contextual assessments', async () => {
+  const store = createStore(memory());
+  await store.addCase(newCase(caseTemplate('diamond', 'es')));
+  const coordinator = createCoordinator(store);
+  const run = async (id, input) => (await coordinator.execute(id, input)).output;
+  const alternative = await run('VAPI05', {
+    title: 'Probar',
+    description: 'Evaluación por criterio',
+  });
+  const views = [
+    {
+      criterion: 'Acceso',
+      observation: 'Más opciones',
+      unit: 'cualitativo',
+      context: 'Prueba',
+      observer: 'Participante',
+    },
+    {
+      criterion: 'Esfuerzo',
+      observation: 'Mayor carga',
+      unit: 'horas',
+      context: 'Prueba',
+      observer: 'Analista',
+    },
+  ];
+  const evaluation = await run('VAPI08', {
+    alternativeId: alternative.id,
+    criteria: views,
+    rationale: 'Trade-offs',
+  });
+  expect(evaluation.criteria).toEqual(views);
+  expect(evaluation).not.toHaveProperty('score');
+  const incompatible = await run('VAPI08', {
+    alternativeId: alternative.id,
+    criteria: [{ ...views[0], observer: 'Otro' }],
+    rationale: 'Diferente perspectiva',
+  });
+  expect(incompatible.status).toBe('INCOMPARABLE');
+  const trace = await run('FCAPI13', { sequence: ['t_ab', 't_bd'] });
+  expect(store.state().outcomes).toEqual([]);
+  const outcome = await run('VAPI13', {
+    execution_id: trace.execution_id,
+    value: 'D',
+    unit: 'estado',
+    observedAt: '2026-12-19',
+    source: 'Modelo',
+    uncertainty: 'Sintético',
+  });
+  expect(outcome.nature).toBe('synthetic');
+  expect(store.state().assessments).toEqual([]);
+  for (const view of views) {
+    await run('VAPI14', {
+      outcome_id: outcome.id,
+      criterion: view.criterion,
+      observer: view.observer,
+      context: view.context,
+      rule: 'Explícita',
+      rationale: 'Valoración contextual',
+    });
+  }
+  expect(store.state().assessments.map((item) => item.observer)).toEqual([
+    'Participante',
+    'Analista',
+  ]);
+});
+
+it('Q14/Q18 · contextual revisions invalidate formalisation while keeping prior records', async () => {
+  const store = createStore(memory());
+  await store.addCase(newCase(caseTemplate('clinic', 'es')));
+  const coordinator = createCoordinator(store);
+  const run = async (id, input) => (await coordinator.execute(id, input)).output;
+  const model = caseTemplate('own', 'es', 'Trabajo').model;
+  await store.command('model', { model });
+  await expect(run('FCAPI09', {})).rejects.toThrow('FORMALIZATION_REQUIRED');
+  const fields = {
+    selection: 'E01',
+    abstraction: 'Estados',
+    assumptions: 'Simplificación',
+    basis: 'R01',
+    reviewer: 'Revisor',
+    vsmRevision: store.state().vsm.revision,
+    modelRevision: store.state().modelRevision,
+  };
+  const proposed = await run('VAPI04', { ...fields, status: 'PROPOSED' });
+  await expect(run('FCAPI09', {})).rejects.toThrow('FORMALIZATION_REQUIRED');
+  const approved = await run('VAPI04', { ...fields, status: 'CONFIRMED', proposalId: proposed.id });
+  expect((await run('FCAPI09', {})).reachable_states).toEqual(['S0']);
+  const before = store.state().vsm;
+  await run('VAPI03', {
+    ...before,
+    elements: [
+      ...before.elements,
+      { id: 'USER-1', label: 'Nueva capacidad', type: 'capability', nature: 'hypothesis' },
+    ],
+  });
+  expect(store.view(3, 'capability', 'current').elements.some((item) => item.id === 'USER-1')).toBe(
+    true,
+  );
+  expect(store.state().validity[approved.id]).toBe('STALE');
+  await expect(run('FCAPI09', {})).rejects.toThrow('FORMALIZATION_REQUIRED');
+});

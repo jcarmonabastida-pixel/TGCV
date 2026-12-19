@@ -126,3 +126,27 @@ test('Q31 · Home loads without the interactive workspace; Experimenta defers it
     contentType: 'application/json',
   });
 });
+
+test('Q14 Q28 · a VSM graph node and its structured editor share identity', async ({ page }) => {
+  await page.goto('/experimenta/');
+  await page.getByRole('button', { name: 'Abrir CLINIC-001' }).click();
+  const workspace = page.locator('[data-workspace]');
+  const node = workspace.locator('svg [data-vsm-node="E01"]');
+  await node.focus();
+  await node.press('Enter');
+  const editor = workspace.locator('form[data-command="vsmElement"]');
+  await expect(editor.locator('select[name=id]')).toHaveValue('E01');
+  await expect(editor.locator('input[name=label]')).toBeFocused();
+  await editor.locator('input[name=label]').fill('Grupo de pacientes');
+  await editor.getByRole('button', { name: 'Guardar', exact: true }).click();
+  await expect(node).toHaveAttribute('aria-label', 'Grupo de pacientes');
+  await expect(
+    workspace.getByRole('cell', { name: 'Grupo de pacientes', exact: true }),
+  ).toBeVisible();
+  for (const index of ['0', '1', '2', '3', '4']) {
+    await workspace.locator('select[name=view]').selectOption(index);
+    await expect(workspace.locator('select[name=view]')).toHaveValue(index);
+  }
+  await workspace.locator('select[name=view]').selectOption('0');
+  await expect(node).toHaveAttribute('aria-label', 'Grupo de pacientes');
+});

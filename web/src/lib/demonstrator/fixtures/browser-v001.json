@@ -1,0 +1,162 @@
+{
+  "package_version": "collective-toy-browser-run-001",
+  "input": {
+    "schema_version": "collective-toy-input-001",
+    "model_id": "toy-diamond-001",
+    "initial_state": "A",
+    "states": ["A", "B", "C", "D"],
+    "transitions": [
+      {
+        "id": "t_ab",
+        "source": "A",
+        "target": "B"
+      },
+      {
+        "id": "t_ac",
+        "source": "A",
+        "target": "C"
+      },
+      {
+        "id": "t_bd",
+        "source": "B",
+        "target": "D"
+      },
+      {
+        "id": "t_cd",
+        "source": "C",
+        "target": "D"
+      }
+    ],
+    "relations": [],
+    "rule_profile": {
+      "type": "temporal_prerequisite_graph",
+      "version": "1"
+    },
+    "scenarios": [
+      {
+        "id": "baseline",
+        "disabled_transitions": []
+      },
+      {
+        "id": "block_ac",
+        "disabled_transitions": ["t_ac"]
+      }
+    ],
+    "exploration": {
+      "max_depth": 4,
+      "max_trajectories": 1000
+    }
+  },
+  "result": {
+    "engine_version": "collective-toy-engine-001",
+    "schema_version": "collective-toy-input-001",
+    "model_id": "toy-diamond-001",
+    "rule_profile": {
+      "type": "temporal_prerequisite_graph",
+      "version": "1"
+    },
+    "validation": "PASS",
+    "scenario_results": {
+      "baseline": {
+        "scenario_id": "baseline",
+        "disabled_transitions": [],
+        "enabled_transitions_at_initial_state": ["t_ab", "t_ac"],
+        "reachable_states": ["A", "B", "C", "D"],
+        "trajectories": [
+          [
+            {
+              "state": "A"
+            },
+            {
+              "transition": "t_ab",
+              "state": "B"
+            },
+            {
+              "transition": "t_bd",
+              "state": "D"
+            }
+          ],
+          [
+            {
+              "state": "A"
+            },
+            {
+              "transition": "t_ac",
+              "state": "C"
+            },
+            {
+              "transition": "t_cd",
+              "state": "D"
+            }
+          ]
+        ],
+        "truncated": false,
+        "exploration_bounds": {
+          "max_depth": 4,
+          "max_trajectories": 1000
+        },
+        "temporal_prerequisites": []
+      },
+      "block_ac": {
+        "scenario_id": "block_ac",
+        "disabled_transitions": ["t_ac"],
+        "enabled_transitions_at_initial_state": ["t_ab"],
+        "reachable_states": ["A", "B", "D"],
+        "trajectories": [
+          [
+            {
+              "state": "A"
+            },
+            {
+              "transition": "t_ab",
+              "state": "B"
+            },
+            {
+              "transition": "t_bd",
+              "state": "D"
+            }
+          ]
+        ],
+        "truncated": false,
+        "exploration_bounds": {
+          "max_depth": 4,
+          "max_trajectories": 1000
+        },
+        "temporal_prerequisites": []
+      }
+    },
+    "comparisons_to_baseline": {
+      "block_ac": {
+        "intervention": {
+          "disabled_transitions": ["t_ac"]
+        },
+        "enabled_at_initial_added": [],
+        "enabled_at_initial_removed": ["t_ac"],
+        "reachable_states_added": [],
+        "reachable_states_removed": ["C"],
+        "trajectories_added": [],
+        "trajectories_removed": [
+          [
+            {
+              "state": "A"
+            },
+            {
+              "transition": "t_ac",
+              "state": "C"
+            },
+            {
+              "transition": "t_cd",
+              "state": "D"
+            }
+          ]
+        ],
+        "truncated": false
+      }
+    },
+    "scientific_interpretation": "NONE: synthetic model execution only; no empirical or TGCV validity claim.",
+    "input_sha256": "1ffbff97bc5f322ee7ce881b66b3a3998632971e2ad12533fdc035ccf666bddd",
+    "result_sha256": "f08e989859508278b80f778c4ae681dd32592545a8cfdca025ec3bd4af06a489"
+  },
+  "value_assessment_status": "NOT_ASSESSED",
+  "package_sha256": "f1648c45597e382e876b0a52f1b7812d67aa192bc15cd3f436e7a0b2a794acaf"
+}

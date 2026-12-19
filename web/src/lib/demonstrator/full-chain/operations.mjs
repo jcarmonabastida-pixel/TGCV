@@ -112,7 +112,9 @@ function transitionDiagnostic(t, model, scenario, state, history) {
 export async function executeSequence(model, scenarioId, transitionIds, context = {}) {
   model = normalizeModel(model);
   assert(
-    Array.isArray(transitionIds) && transitionIds.every((id) => typeof id === 'string'),
+    Array.isArray(transitionIds) &&
+      transitionIds.length > 0 &&
+      transitionIds.every((id) => typeof id === 'string'),
     'SEQUENCE_INVALID',
   );
   const scenario = getScenario(model, scenarioId);

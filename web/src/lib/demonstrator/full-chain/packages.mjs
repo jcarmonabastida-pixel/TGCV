@@ -1,7 +1,5 @@
 import { ENGINE_VERSION, addDeltaReach, runModel } from './engine.mjs';
 import { assert, canonical, freezeDeep, hash, semanticResultProjection } from './identity.mjs';
-import { assessImportedBrowserPackage } from './historical-browser-replay.mjs';
-import { replayLegacyGraph } from './legacy-graph-replay.mjs';
 import { executeSequence, executeTransformationSequence, normalizeModel } from './operations.mjs';
 
 export const RUN_SCHEMA = 'tgcv-integrated-run-001';
@@ -108,6 +106,7 @@ async function assessLegacyGraph(pkg) {
     return { status: 'INSPECT_ONLY', reason: 'UNSUPPORTED_ENGINE' };
   }
 
+  const { replayLegacyGraph } = await import('./legacy-graph-replay.mjs');
   const replay = replayLegacyGraph(input);
   const observed = semanticResultProjection(replay);
   if (canonical(observed) !== canonical(projection)) {
@@ -153,6 +152,7 @@ export async function importRunPackage(input) {
     return { ...(await assessLegacyGraph(pkg)), package: freezeDeep(pkg) };
   }
   if (BROWSER_PACKAGES.includes(pkg.package_version)) {
+    const { assessImportedBrowserPackage } = await import('./historical-browser-replay.mjs');
     const observation = await assessImportedBrowserPackage(pkg);
     return {
       status: observation.replay ? 'REPLAY_VERIFIED' : 'INSPECT_ONLY',

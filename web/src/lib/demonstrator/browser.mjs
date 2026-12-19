@@ -29,6 +29,14 @@ export async function mountDemo(root, lang) {
   const formDrafts = new Map();
   const openDetails = new Map();
   let activeCase = null;
+  let recovering = true;
+  const interactionKey = 'tgcv-integrated-interaction';
+  let priorInteraction = null;
+  try {
+    priorInteraction = JSON.parse(globalThis.sessionStorage.getItem(interactionKey));
+  } catch {
+    /* Interaction preferences are optional. */
+  }
 
   function message(value, error = false) {
     status.dataset.error = String(error);
@@ -105,6 +113,16 @@ export async function mountDemo(root, lang) {
       openDetails.clear();
     }
     activeCase = caseId;
+    if (!recovering && caseId) {
+      try {
+        globalThis.sessionStorage.setItem(
+          interactionKey,
+          JSON.stringify({ caseId, interaction: context.interaction }),
+        );
+      } catch {
+        /* Session preferences may be unavailable. */
+      }
+    }
 
     panel.hidden = false;
     panel.innerHTML = render(context, local);
@@ -445,6 +463,10 @@ export async function mountDemo(root, lang) {
 
   panel.addEventListener('change', async (event) => {
     const { name, value } = event.target;
+    if (name === 'id' && event.target.form?.dataset.command === 'vsmElement') {
+      selectNode(value, false);
+      return;
+    }
     if (event.target.form || !mapInputs.has(name)) return;
     try {
       if (name === 'activeCase') {
@@ -459,7 +481,27 @@ export async function mountDemo(root, lang) {
     }
   });
 
+  function selectNode(id, focusInput) {
+    for (const form of panel.querySelectorAll('form[data-command="vsmElement"]'))
+      form.dataset.dirty = 'false';
+    for (const key of formDrafts.keys()) if (key.startsWith('vsmElement:')) formDrafts.delete(key);
+    store.navigate({ selected: id || null });
+    const form = panel.querySelector('form[data-command="vsmElement"]');
+    if (!form) return;
+    form.closest('details').open = true;
+    (focusInput ? form.elements.namedItem('label') : form.elements.namedItem('id'))?.focus();
+  }
+  panel.addEventListener('keydown', (event) => {
+    const node = event.target.closest('[data-vsm-node]');
+    if (node && ['Enter', ' '].includes(event.key)) {
+      event.preventDefault();
+      selectNode(node.dataset.vsmNode, true);
+    }
+  });
+
   root.addEventListener('click', async (event) => {
+    const node = event.target.closest('[data-vsm-node]');
+    if (node) return selectNode(node.dataset.vsmNode, true);
     const button = event.target.closest('button');
     if (!button) return;
     try {
@@ -510,5 +552,25 @@ export async function mountDemo(root, lang) {
 
   store.subscribe(display);
   await store.load();
+  recovering = false;
+  if (priorInteraction && priorInteraction.caseId === store.state()?.id) {
+    const { interaction } = priorInteraction;
+    if (
+      interaction &&
+      ['free', 'guided'].includes(interaction.mode) &&
+      ['essential', 'expanded', 'detail'].includes(interaction.depth)
+    ) {
+      try {
+        store.navigate({
+          ...interaction,
+          scenario: store.state().model?.scenarios.some((item) => item.id === interaction.scenario)
+            ? interaction.scenario
+            : 'baseline',
+        });
+      } catch {
+        /* Ignore unusable restored preferences. */
+      }
+    }
+  }
   return { create, store };
 }
