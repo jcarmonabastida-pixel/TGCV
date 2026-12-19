@@ -16,3 +16,6 @@ Secuencia propuesta: inventario de dependencias y activos (versiones, procedenci
 
 ## Consolidación avisos prioritarios
 Evidencia complementaria PT26-PAGEFIND-NOTICES.zip: avisos Pagefind 1.6.0 y mark.js 8.11.1 recuperados. Listado dist identifica wasm.unknown.pagefind, wasm.en.pagefind, wasm.es.pagefind; extensión no .wasm, confirmar cabecera y dependencias compiladas. No inferir cobertura exhaustiva.
+
+## Recepción e inspección del artefacto 17290997650
+ZIP SHA256 5f457d39889a56e78799185a7202121319c7dbc4c0df04848c45f5064b8b7ad7 coincide con GitHub. Lock SHA256 f9f80a37b12b8446ddd5a6e39ec4dc2f0edc060b26f970fd4d15136a4ca6d7be coincide con auditoría anterior. 851 archivos dist: 563 SVG, 107 fuentes, 74 HTML, 34 JS/CSS, 62 recursos de búsqueda, 11 otros. 224 textos únicos con hash de nombre verificado. Tres candidatos comprimidos Pagefind en/es/unknown, 59758/59538/55386 bytes, sin cabecera WASM directa; artefacto contiene inventario, no binarios, por tanto descompresión y atribución transitiva pendientes. Gate rechaza inventario no aprobado y cinco condiciones pendientes; avisos marcados pendientes de revisión de distribución, no fallo de integridad. No cierre jurídico ni publicación. Pendiente clasificación bundles y reservas F4.
