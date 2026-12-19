@@ -707,3 +707,6 @@ Dirección aprueba [PT2.6-DEC-05](work-packages/EXEC-002/PT2.6-DEC-05.md), alter
 
 ## DEC-WEB-PT2.6-ARCH · 2026-12-19
 Dirección aprueba arquitectura de cuatro documentos legales ES/EN, footer global, enlaces contextuales y orden COPY-PLAN-001. Sin autorización de publicación.
+
+## DEC-WEB-PT2.6-COPY-01 · 2026-12-19
+Aprobado [COPY-01](work-packages/EXEC-002/PT2.6-COPY-01.md): contenido ES/EN, resumen visual e integración posterior. No autorización de publicación.
