@@ -977,3 +977,9 @@ Dirección confirma en [candidato acumulativo](https://github.com/jcarmonabastid
 ## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
 Conservar footer cuatro áreas, identidad y responsive. Enlazar cuatro documentos legales ES/EN, licencias mediante enlaces de investigación/software. Mantener CTA Prueba el demostrador / Try the demonstrator con destino Experimenta operativo en producción. No cambiar composición Home.
 Fuente: [PT2.6-DESIGN-001](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Esta adenda prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación. DEC-WEB-PT2.6-PROD-F4.
+
+## DEC-WEB-FOOTER-NAV-001 · Correctivo de navegación global (2026-12-19)
+
+Dirección autoriza resolver la regresión observada durante la revisión de PT2.6: en el grupo «Descubre TGCV» / «Discover TGCV» del footer, las cinco entradas deben ser enlaces textuales nativos, no solo Conecta. Reutilizar la correspondencia de rutas ES/EN de la cabecera; conservar diseño, composición de cuatro áreas, distribución responsive, etiquetas, colores y comportamiento actual: sin botones, flechas ni subrayado permanente; subrayado y color de interacción en hover y foco visible. Aplicable también a Starlight, que reutiliza el footer global. No alterar CTA de las secciones de contenido ni activar contacto, Legal o licencias fuera de su disponibilidad aprobada.
+
+Implementación [e75fb1b7](https://github.com/jcarmonabastida-pixel/TGCV/commit/e75fb1b73f08b39ae447a76bc4877f02c7897c0b); candidato con prueba de no regresión [897bb8db](https://github.com/jcarmonabastida-pixel/TGCV/commit/897bb8db81cfeef6b519501a90b525fb77009fa9). Validación focalizada pendiente, no se reabre el diseño ni se repite por defecto la batería completa. Véase IA, DEC-WEB-FOOTER-NAV-001, y [PT2.6-IMP-006](development/work-packages/EXEC-002/PT2.6-IMP-006.md).
