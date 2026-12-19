@@ -219,3 +219,6 @@ Véase [PT2.6-RESERVES-001](PT2.6-RESERVES-001.md). Pendiente aprobación explí
 ![Arquitectura de aceptación progresiva PT2.6](PT2.6-PROGRESSIVE-ACCEPTANCE-001.svg)
 
 Fuente canónica: [SVG](PT2.6-PROGRESSIVE-ACCEPTANCE-001.svg). Representa la propuesta de puertas y reservas de PT2.6-RESERVES-001; su custodia no implica aprobación, cierre ni autorización de producción.
+
+## Decisión de Dirección — 2026-12-19
+Aprobación expresa de la matriz y arquitectura de aceptación progresiva. IMP-005 aceptado y cerrado técnicamente con reservas R02–R09 trasladadas a sus hitos; R01 resuelta por run 50441999808. Autorizado inicio IMP-006. Sin autorización de publicación, activación de contacto ni modificación de main. TRACK pendiente de reconciliación canónica al cierre correspondiente.
