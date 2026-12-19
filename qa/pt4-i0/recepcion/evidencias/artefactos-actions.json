@@ -1,0 +1,23 @@
+[
+    {
+        "digest": "sha256:83272a69872b45dc044fc1ba04bf8ab95dd6ecdf90865ba367885d59add77d37",
+        "expires_at": "2026-12-26T17:22:57Z",
+        "id": 17321620101,
+        "name": "playwright-e2e-webkit-50516583806-1",
+        "size_in_bytes": 8852621
+    },
+    {
+        "digest": "sha256:1d36f36c135ede8d06bcd13cee3a9283eaa3b66a6372f8f0a6afb97093f28ad3",
+        "expires_at": "2026-12-26T17:23:37Z",
+        "id": 17321247806,
+        "name": "playwright-e2e-firefox-50516583806-1",
+        "size_in_bytes": 8924217
+    },
+    {
+        "digest": "sha256:2ce7fe77ce0e9814ecd328d2964718ef87c9162c1349c4c29695eebe73a1f0a0",
+        "expires_at": "2026-12-26T17:23:22Z",
+        "id": 17320539002,
+        "name": "playwright-e2e-chromium-50516583806-1",
+        "size_in_bytes": 37289200
+    }
+]

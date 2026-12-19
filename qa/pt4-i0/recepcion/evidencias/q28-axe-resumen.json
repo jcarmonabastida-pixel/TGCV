@@ -1,0 +1,32 @@
+[
+  {
+    "project": "chromium-desktop",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "chromium-desktop",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "chromium-tablet",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "chromium-tablet",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "chromium-mobile",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "chromium-mobile",
+    "violations": [],
+    "incomplete": []
+  }
+]

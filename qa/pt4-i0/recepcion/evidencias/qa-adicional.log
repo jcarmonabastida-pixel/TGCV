@@ -1,0 +1,7 @@
+Q04 · conflicto declarado de candidatas aceptadas sin mutación · PASS
+Q11 · abstención explícita sin puntuación · PASS
+Q13 · A1–A8 estables, dos evidencias contrapuestas ligadas por A5 · PASS
+Q15 · ejecución registrada solo con autorización exacta, revocación y alcance · PASS
+Q18/Q19 · dos variantes, invalidación selectiva y replay de revisión anterior · PASS
+Q23 · referencia inválida con integridad recalculada rechazada · PASS
+Q24 · esquema histórico desconocido con integridad recalculada · PASS
