@@ -18,3 +18,9 @@ IMP-006: build y comprobación de exclusión de borradores y enlaces, preview le
 Integración F4: demostrador operativo obligatorio, reconciliar copy y reauditar dependencias y almacenamiento.
 Producción: resolver R02–R08, gate aprobado y autorización expresa. R09 no se activa automáticamente.
 Mantener reservas F3, libro preview-only, no main. TRACK por procedimiento canónico tras aceptación. Responsables son roles propuestos, no asignaciones personales.
+
+## Diagrama de aceptación progresiva
+
+![Arquitectura de aceptación progresiva PT2.6](PT2.6-PROGRESSIVE-ACCEPTANCE-001.svg)
+
+Fuente canónica: [SVG](PT2.6-PROGRESSIVE-ACCEPTANCE-001.svg). Representa la propuesta de puertas y reservas de PT2.6-RESERVES-001; su custodia no implica aprobación, cierre ni autorización de producción.
