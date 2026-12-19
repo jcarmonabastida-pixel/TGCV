@@ -736,3 +736,7 @@ Dirección confirma H1–H5, acepta PT1.7 y autoriza cierre F1 con reservas y TR
 ## SP2-IE-CLOSE-001 · Cierre de IE.1 e IE.3 (2026-12-19)
 
 Dirección acepta y autoriza el [cierre de SP2-IE.1 y SP2-IE.3 con reservas](work-packages/SP2/SP2-IE-CLOSE-001.md) y sincronización TRACK. Contrato/admisión de Parte I inicial y derivado ES/EN en previsualización aislada; REC-002 acredita 278 entradas y tres manifiestos idénticos, con custodia histórica. IE.2, IE.4 e IE.5 siguen abiertos. Sin promoción, publicación, modificación editorial o main. Siguiente REC-003 según reservas; recepción TRACK se documentará tras verificación.
+
+## SP2-IE-CLOSE-002 · Cierre de IE.2 e IE.5 (2026-12-19)
+
+Dirección acepta y autoriza el [cierre con reservas de SP2-IE.2 y SP2-IE.5](work-packages/SP2/SP2-IE-CLOSE-002.md), la integración selectiva y sincronización TRACK. Run 50497534109 PASS: 31 book-sync, 2 smoke ES/EN, build autónomo 24 rutas, 376 derivados preservados, 381 gestionados, idempotencia. Rama web/integration-current-001 actualizada por fast-forward verificado al SHA exacto [9411cc0fc454e60a597cbf3abd3ce16976698d6c](https://github.com/jcarmonabastida-pixel/TGCV/commit/9411cc0fc454e60a597cbf3abd3ce16976698d6c), siete archivos. Procedimiento BE-12 vigente en preview. Restauración mediante fixtures, sin ahorro de rendimiento demostrado, fallback conservador y futura admisión expresa. No promoción, publicación, modificación editorial ni main. IE.4 sigue pendiente; siguiente REC-004. TRACK por procedimiento canónico, recepción tras comprobación.

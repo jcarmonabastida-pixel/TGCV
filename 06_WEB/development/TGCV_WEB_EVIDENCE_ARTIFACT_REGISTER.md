@@ -172,3 +172,6 @@ Dirección autoriza el cierre formal de [PT1.5-CLOSE-001](work-packages/EXEC-002
 
 Pruebas específicas contenidas en run 50330858546: Experimenta 18 E2E y 18 accesibilidad; Libro 90 y 36; Playground 54 y 18. Total específico 234; no adicional a las 1.512 PASS. Evidencias PT4.3 históricas vinculadas en su acta, sin trasladar resultados específicos a un SHA distinto. No se declara acreditación de A8/A9/A10/A13 ni nuevas custodias binarias.
 
+## SP2-IE-REC-003 · Recepción y cierre (2026-12-19)
+
+[Dictamen y recepción](work-packages/SP2/SP2-IE-REC-003-RESULT.md), [acta aceptada](work-packages/SP2/SP2-IE-CLOSE-002.md), [run 50497534109](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50497534109) intento 1, SHA 9411cc0fc454e60a597cbf3abd3ce16976698d6c, job 155813412131 book-maintenance: 31/31 tests + 2/2 smoke Chromium ES/EN, 24 rutas, 376 derivados idénticos y 381 salidas gestionadas, no-op. [Artefacto original](work-packages/SP2/evidence/SP2-IE-REC-003-50497534109.zip) ID 17312644583, 394553 bytes, SHA-256 3a79e3c61c128c7d4b1d2aff2e855aa6d27226c2da19c7fe751114f7d064c9e7; [informe de recepción](work-packages/SP2/evidence/SP2-IE-REC-003-reception.json). Custodia verificada de ZIP original, no de bytes del CAS/editoriales. Sin QA integral nueva ni producción. IE.2/IE.5 cerrados con reservas, IE.4 pendiente.

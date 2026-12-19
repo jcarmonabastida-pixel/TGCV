@@ -1,6 +1,6 @@
-# BE-12 · Procedimiento de mantenimiento permanente (candidato REC-003)
+# BE-12 · Procedimiento de mantenimiento permanente
 
-**Estado:** propuesta operativa implementada en rama aislada web/sp2-ie-rec-003, SHA 9411cc0fc454e60a597cbf3abd3ce16976698d6c; pendiente QA y aceptación de Dirección. Complementa [contrato BE-12](BE-12-sync-contract.md), [matriz](BE-12-validation-matrix.csv) y [expediente REC-003](../development/work-packages/SP2/SP2-IE-REC-003.md). Ámbito inicial Parte I ES/EN, **PREVIEW_ONLY**, sin promoción, publicación ni escritura editorial.
+**Estado:** aceptado por Dirección con reservas (2026-12-19), [acta SP2-IE-CLOSE-002](../development/work-packages/SP2/SP2-IE-CLOSE-002.md); mecanismo integrado en web/integration-current-001, SHA 9411cc0fc454e60a597cbf3abd3ce16976698d6c, validado en [REC-003-RESULT](../development/work-packages/SP2/SP2-IE-REC-003-RESULT.md). Restauración ensayada con fixtures, rendimiento no acreditado y fallback conservador; futuras revisiones requieren admisión explícita. IE.4 conserva controles parciales de fidelidad. Complementa [contrato BE-12](BE-12-sync-contract.md), [matriz](BE-12-validation-matrix.csv) y [expediente REC-003](../development/work-packages/SP2/SP2-IE-REC-003.md). Ámbito inicial Parte I ES/EN, **PREVIEW_ONLY**, sin promoción, publicación ni escritura editorial.
 
 ## Ciclo
 
