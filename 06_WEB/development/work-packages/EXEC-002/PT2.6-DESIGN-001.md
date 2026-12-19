@@ -112,3 +112,6 @@ DEC-01 aprobada expresamente por Dirección; sustituye estados anteriores de pen
 
 ## DEC-02 · Aprobación y continuidad
 DEC-02 aprobada por Dirección el 2026-12-19; sustituye estado anterior pendiente. DEC-03 propuesta siguiente. No se aplican licencias todavía.
+
+## DEC-03 · Propuesta presentada
+[PT2.6-DEC-03](PT2.6-DEC-03.md) y [modelo de regímenes específicos](PT2.6-SPECIFIC-RIGHTS-001.svg): libro con régimen editorial propio, identidad separada, imágenes IA sujetas a derechos efectivos. Pendiente aprobación.
