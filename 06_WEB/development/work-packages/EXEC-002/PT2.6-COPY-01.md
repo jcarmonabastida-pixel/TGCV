@@ -64,3 +64,6 @@ Antes de publicación: confirmar titular y facultades, inventario por activo y m
 ![Resumen visual ES](PT2.6-LICENSING-VISUAL-001/summary-es.svg)
 
 [Resumen EN](PT2.6-LICENSING-VISUAL-001/summary-en.svg). Ocho iconos SVG independientes, recreados conceptualmente; pendiente aprobación y validación visual. No implementación.
+
+## Aprobación de Dirección · 2026-12-19
+Aprobados contenido editorial ES/EN, resumen visual de regímenes de licenciamiento e integración posterior en corpus legal. Reservas jurídicas y técnicas vigentes; no publicación ni concesión efectiva de licencias.
