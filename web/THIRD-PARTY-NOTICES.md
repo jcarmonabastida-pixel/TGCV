@@ -2,8 +2,8 @@
 Not a complete distribution notice. No publication approval.
 | Component | Version | Declared licence | Evidence / pending |
 |---|---|---|---|
-| KaTeX | 0.16.22 | MIT | 59 exact matches in audited dist; recover full notices including fonts |
-| @fontsource/ibm-plex-sans | 5.3.0 | OFL-1.1 | 48 exact matches; recover full copyright and OFL text |
+| KaTeX | 0.16.22 | MIT | 59 exact matches in audited dist; [Original MIT notice](LICENSES/katex-0.16.22.txt) verified; font-specific obligations pending |
+| @fontsource/ibm-plex-sans | 5.3.0 | OFL-1.1 | 48 exact matches; [Original OFL notice](LICENSES/ibm-plex-sans-5.3.0.txt) verified |
 | Pagefind | 1.6.0 | MIT | verify actual distribution and upstream notices |
 | mark.js | 8.11.1 | MIT | notice observed in pagefind-highlight.js; verify complete notice |
 | Astro | 7.4.14 | verify installed metadata | classify runtime bundles |
