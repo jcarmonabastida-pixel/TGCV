@@ -7,3 +7,8 @@ Ejecutar sobre build estático del SHA exacto, con Playwright Chromium y context
 
 ## Ejecución
 Usar checkout aislado del SHA aceptado, dependencias fijadas por lockfile, build y preview local. Desactivar telemetría de compilación con ASTRO_TELEMETRY_DISABLED=1. Una ejecución consolidada, sin repetir suites generales. Registrar SHA, versión de navegador, rutas, resultados y errores; conservar informe. No modificar rama integrada, main ni TRACK. Actualizar y verificar expediente canónico al recibir resultados.
+
+## Ejecución y control de vigencia · 2026-12-19
+
+Dirección comunica ejecución local sobre d828da84458d50fe493e7ea980727aba5fe25280: 18 rutas HTTP 200, 0 solicitudes externas, 0 páginas con cookies, 0 páginas con Set-Cookie, 0 errores del contador general. SHA256 comunicado del JSON: ea686837a84448fdde0d1ba759ca4f0645eae35b6c9be565c94c03cf68d1216d. Dos fallos iniciales curl durante arranque, posteriores respuestas correctas. Informe JSON íntegro pendiente de recepción; no se han verificado contadores internos ni huella directamente.
+Comparación remota GitHub del SHA auditado con web/integration-current-001 y web/pt2-5-contribution-001: identical, ahead=0, behind=0, files=0. web/moi-prototype-001: behind=23; web/pt2-4-f2-f3-integrated: behind=72. Se acredita vigencia de rama integrada, no incorporación exhaustiva de cada correctivo histórico. Pendiente revisar JSON y completar interacciones específicas. No repetir auditoría general sin cambio de base o incidencia justificada.
