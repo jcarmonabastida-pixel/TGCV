@@ -725,3 +725,6 @@ Aprobado COPY-04 ES/EN con tabla, matriz, presentación y correctivo de producci
 
 ## DEC-WEB-PT2.6-ROUTES-001 · 2026-12-19
 Dirección aprueba [arquitectura de integración legal](work-packages/EXEC-002/PT2.6-ROUTES-001.md): ocho rutas ES/EN, footer compartido, anclas, grupo Legal Starlight, enlaces contextuales y diagrama. Sin autorización de publicación ni activación de contacto.
+
+## Aceptación de Dirección · 2026-12-19
+DEC-WEB-PT2.6-COPY-05: aceptación de Dirección del cierre documental del bloque 4 y autorización de paso a implementación. No autorización de publicación ni contacto.
