@@ -221,3 +221,7 @@ Dirección confirma 7/7 comprobaciones humanas de MOI-INT-008 y acepta el catál
 ## INC-WEB-INTEGRATION-001 · Aceptación y cierre (2026-12-18)
 
 Experiencia acumulativa Starlight aceptada sobre [38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5) · [acta](development/work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md): navegación, búsqueda, ilustraciones, tablas y fórmulas conservadas. Selector móvil de idioma con área mínima 26 × 26 CSS px; tablas de lectura con overflow reciben foco de teclado. Libro en preview aislada: filtrado del glosario y referencias por entradas editoriales generadas, preservando anclas, texto y vínculos públicos autorizados. MOI, Fundamentos e Investigación conservan sus decisiones y reservas previas. No publicar ni promover contenido por esta aceptación.
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+Corpus legal documental sin Hero, índice accesible, tema claro/oscuro, tabla responsive e iconos de licencias según PT2.6-LICENSING-VISUAL-001. Footer compartido con web principal, equivalencia ES/EN, enlaces contextuales y búsqueda solo de contenido autorizado. No publicar borradores con marcadores.
+Fuente: [PT2.6-DESIGN-001](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Esta adenda prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación. DEC-WEB-PT2.6-PROD-F4.
