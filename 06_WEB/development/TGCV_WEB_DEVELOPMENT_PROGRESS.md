@@ -580,3 +580,6 @@ PT2.6: arquitectura, cinco decisiones y cuatro COPY ES/EN aprobados editorialmen
 
 ## Aceptación de Dirección · 2026-12-19
 PT2.6 bloque 4 aceptado y cerrado documentalmente; bloque 5 autorizado, aún no ejecutado. TRACK pendiente de sincronización canónica.
+
+## PT2.6 · Inicio implementación · 2026-12-19
+IMP-001 completado: rama web/pt2-6-legal-001 idéntica a base d828da84458d50fe493e7ea980727aba5fe25280. IMP-002 a 006 pendientes; sin cambios de código ni publicación.
