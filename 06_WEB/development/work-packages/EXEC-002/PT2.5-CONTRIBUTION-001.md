@@ -1,6 +1,6 @@
 # PT2.5-CONTRIBUTION-001 · Guía de contribución y evolución de Conecta
 
-**Estado:** diseño aprobado por Dirección el 2026-12-19; autorización de escritura documental y candidato técnico; aceptación pendiente. No cerrar PT2.5, no modificar TRACK de cierre.
+**Estado:** aceptado, integrado y cerrado por Dirección el 2026-12-19 (PT2.5-CLOSE-001). Sincronización TRACK pendiente de verificación.
 
 ## Entrada y alcance
 
@@ -17,3 +17,7 @@ Validación estática realizada sobre el copy, anclas, iconos, acentos y rutas d
 ## Revalidación técnica
 
 Dirección confirma la revisión visual, editorial y funcional de Conecta y su detalle Starlight, incluidos los tres realces, el 2026-12-19. El run [50429044184](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50429044184) sobre 6f304a66b327384cc139923af84bcd6db3eb68d3 obtiene Chromium y WebKit PASS; Firefox FAIL en seis instancias (dos idiomas × tres vistas) de una misma aserción E2E: al volver a las guías, HTTP 304 (no modificado) frente a 200 esperado. Firefox registra 84 pruebas de accesibilidad PASS. El correctivo de prueba [d828da84458d50fe493e7ea980727aba5fe25280](https://github.com/jcarmonabastida-pixel/TGCV/commit/d828da84458d50fe493e7ea980727aba5fe25280) exige 200 mediante una petición independiente y admite 200/304 al revisitar, comprobando URL, contenido, idioma y reflujo. No modifica la web aprobada. Pendiente de nueva ejecución y aceptación; no cerrar TRACK ni integrar todavía.
+
+## PT2.5-CLOSE-001 · Cierre definitivo
+
+Dirección autoriza completar el cierre el 2026-12-19. Revalidación [50430207229](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50430207229): PASS. Candidato e integración coinciden en [d828da84458d50fe493e7ea980727aba5fe25280](https://github.com/jcarmonabastida-pixel/TGCV/commit/d828da84458d50fe493e7ea980727aba5fe25280), sin diferencias. Las indicaciones de pendientes anteriores constituyen historial superado. Contacto permanece deshabilitado hasta PT2.6 y autorización expresa. No modificar main. Reconciliar TRACK mediante su procedimiento canónico y verificar publicación antes de iniciar PT2.6.
