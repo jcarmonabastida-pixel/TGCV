@@ -1611,3 +1611,17 @@ Aprende enlaza los cuatro títulos de capacidades a los documentos de Fundamento
 ## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
 Conservar cinco destinos principales y cuatro áreas footer. Legal: Aviso legal y condiciones de uso, Privacidad, Cookies y almacenamiento; Investigación abierta y software: enlaces a secciones de Licencias y reutilización. Un documento por idioma y familia, sin duplicados. Rutas concretas pendientes de contraste técnico. Conecta y guía con enlaces contextuales; no contacto separado.
 Fuente: [PT2.6-DESIGN-001](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Esta adenda prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación. DEC-WEB-PT2.6-PROD-F4.
+
+## DEC-WEB-FOOTER-NAV-001 · Navegación secundaria (2026-12-19)
+
+Dirección confirma que las cinco entradas de «Descubre TGCV» / «Discover TGCV» del footer global deben ser enlaces funcionales en ambos idiomas, al mismo destino que la cabecera; la activación exclusiva de Conecta era una regresión de implementación, no una restricción de arquitectura. Aplicable a Home, restantes páginas principales y Starlight mediante el componente compartido. Fuente única de rutas: `available` de `web/src/lib/site-navigation.ts`.
+
+| Destino ES / EN | Ruta ES | Ruta EN |
+|---|---|---|
+| Explora / Explore | /explora/ | /en/explore/ |
+| Investiga / Investigate | /investiga/ | /en/investigate/ |
+| Aprende / Learn | /aprende/ | /en/learn/ |
+| Experimenta / Experiment | /experimenta/ | /en/experiment/ |
+| Conecta / Connect | /conecta/ | /en/connect/ |
+
+Mantener las cuatro áreas y etiquetas aprobadas; no añadir Contacto/Contact independiente. La disponibilidad de las rutas principales es independiente del gate de Legal y licencias y de la activación del contacto. Candidato [897bb8db](https://github.com/jcarmonabastida-pixel/TGCV/commit/897bb8db81cfeef6b519501a90b525fb77009fa9) en `web/pt2-6-legal-001`; prueba focalizada pendiente. Sin autorización de publicación ni integración en main.
