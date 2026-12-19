@@ -46,3 +46,7 @@ Verificar build desde la integración vigente, equivalencia ES/EN, temas claro/o
 ## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
 Footer común con cuatro documentos legales ES/EN; enlaces contextuales Privacidad y Aviso legal junto al contacto, Licencias y reutilización en guía. No habilitar controles.
 Fuente editorial: [corpus legal aprobado](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Condición de producción DEC-WEB-PT2.6-PROD-F4. Esta adenda prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación.
+
+### PT1.7-COR-002 · Semántica del wordmark de la constelación · 2026-12-19
+
+El núcleo conserva el texto TGCV mediante las dos partes TG y CV en un elemento strong de texto nativo, con su tratamiento corporativo y tokens temáticos ya aprobados. No añadir aria-label al strong: axe lo señaló como aria-prohibited-attr incomplete en la revisión PT1.7. No convertir en imagen, ocultar texto, introducir títulos adicionales ni cambiar apariencia, contenido o interacción. Comprobar texto visible, representación en el árbol de accesibilidad y ausencia de la incidencia en ES/EN, claro/oscuro y escritorio/tableta/móvil. Corrección en [f9dc540a752c38e58d23e603a5d50d0d6d78eb45](https://github.com/jcarmonabastida-pixel/TGCV/commit/f9dc540a752c38e58d23e603a5d50d0d6d78eb45); trazabilidad [PT1.7-REVIEW-001](development/work-packages/EXEC-002/PT1.7-REVIEW-001.md). Pendiente QA; no altera el Copy ni habilita contacto, Libro, legal o publicación.
