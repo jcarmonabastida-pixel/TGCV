@@ -35,3 +35,10 @@ See Privacy and Cookies and storage for information about data processing and te
 
 ## Effective date and applicable law
 Last updated: [PENDING]. Version: [PENDING]. Applicable law and jurisdiction: [PENDING legal confirmation; preserve mandatory rights and legally applicable venues].
+
+## Related information
+
+- [Privacy](/en/library/legal/privacy/)
+- [Cookies and storage](/en/library/legal/storage/)
+- [Licensing and reuse](/en/library/legal/licensing/)
+- [Contribution guide](/en/library/guides/contribution/)
