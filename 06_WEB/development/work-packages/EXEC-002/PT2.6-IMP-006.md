@@ -6,3 +6,6 @@ Control existente legal-availability.mjs (process.argv.includes('dev')), remarkL
 
 ## Implementación de pruebas focalizadas
 V01/V02: web/scripts/check-legal-isolation.mjs, fbca2e225d76b91d6a04316c27708aebdadaf2b8. Modo legal registrado a86d5add61b8380212554ea4be5a19e469fe548c; reutiliza auditoría y build. V03/V04/V05 parcial: web/scripts/check-legal-preview.mjs, 129dbc29f5f9c924771139454a9c15f1deb695c8, Chromium, ocho rutas, idioma, h1, enlaces, anclas y footer. Pendiente integrar arranque dev y ejecución en workflow, comprobar enlaces contextuales, equivalencia editorial, responsive, oscuro, accesibilidad, contacto y gate. No resultados de ejecución todavía. No publicación.
+
+## Ampliación de preview
+Commit b8caa55cae8a2ef9cb7fc80ceec0699411ec1a78: 8 rutas x 5 viewports (1920x1080,1440x900,1152x900,768x1024,390x844) x 2 temas = 80 configuraciones; overflow y axe WCAG 2/2.1 A/AA, primer foco Tab, enlace idioma equivalente, enlaces contextuales Conecta y guía, fieldset disabled, ausencia de form y controles activos. No equivale a revisión visual humana, navegación completa por teclado ni equivalencia semántica editorial. Tema aplicado por atributo, no prueba del selector. Pendiente ejecución e integración workflow.
