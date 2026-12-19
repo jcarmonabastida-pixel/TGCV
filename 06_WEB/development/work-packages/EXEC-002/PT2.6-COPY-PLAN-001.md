@@ -16,3 +16,6 @@ Condiciones de contribución: integrar resumen y enlaces en aviso legal/licencia
 ![Arquitectura de integración del corpus legal TGCV](PT2.6-LEGAL-INTEGRATION-001.svg)
 
 Footer global de web principal y Starlight ES/EN; cuatro documentos y enlaces contextuales desde Conecta, guía de contribución y recursos/software. Esquema conceptual complementario al mapa original de DESIGN-001; no fija rutas ni habilita contacto. Pendiente aprobación sustantiva.
+
+## Aprobación de Dirección · 2026-12-19
+Arquitectura y orden de redacción aprobados. Avanzar COPY-01 sin publicar ni activar contacto.
