@@ -1,13 +1,13 @@
 // @ts-check
 import { env } from 'node:process';
-import { legalAvailable } from './legal-availability.mjs';
+import { legalAvailable, remarkLegalAvailability } from './legal-availability.mjs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
-  markdown: { remarkPlugins: [remarkMath], rehypePlugins: [[rehypeKatex, { output: 'htmlAndMathml', trust: false, throwOnError: true }]] },
+  markdown: { remarkPlugins: [remarkMath, remarkLegalAvailability], rehypePlugins: [[rehypeKatex, { output: 'htmlAndMathml', trust: false, throwOnError: true }]] },
   vite: {
     preview: { strictPort: env.TGCV_PLAYWRIGHT_PREVIEW === '1' },
   },
