@@ -16,6 +16,9 @@ Los documentos, modelos expresados en materiales protegidos y plantillas VALUE e
 ### Software
 El código propio de la web, Playground y Demostrador Integrado TGCV puede distribuirse bajo [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) cuando esté expresamente identificado como tal. La licencia permite uso, modificación y redistribución, también comercial, con sus condiciones de avisos, modificaciones y atribución; incluye una concesión de patentes delimitada por sus términos. Las dependencias mantienen sus licencias originales. Consulta los avisos de terceros asociados a la distribución.
 
+### Licencias y atribuciones de terceros
+Las dependencias y los materiales de terceros conservan sus condiciones originales. Consulta los avisos de licencias y atribuciones correspondientes a la distribución y a cada recurso. [PENDIENTE: enlaces a avisos verificados].
+
 ### Datos y evidencias
 Consulta la licencia y procedencia de cada conjunto. Los datos propios podrán identificarse bajo CC BY 4.0 o, para metadatos seleccionados, CC0 cuando proceda. La disponibilidad de una ficha, síntesis o referencia no autoriza la descarga o redistribución de originales de terceros. Conserva el contexto, las limitaciones y la distinción entre hipótesis, resultados y evidencias.
 
@@ -42,6 +45,9 @@ VALUE documents, models expressed in protected materials and templates expressly
 
 ### Software
 Our own website, Playground and Integrated TGCV Demonstrator code may be distributed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) when expressly identified as such. It permits use, modification and redistribution, including commercially, subject to its notice, modification and attribution conditions; it includes a patent grant limited by its terms. Dependencies retain their original licences. Consult the third-party notices accompanying the distribution.
+
+### Third-party licences and attributions
+Third-party dependencies and materials retain their original terms. Consult the licence and attribution notices accompanying the distribution and each resource. [PENDING: links to verified notices].
 
 ### Data and evidence
 Check the licence and provenance of each dataset. Our own data may be identified under CC BY 4.0 or, for selected metadata, CC0 where appropriate. Availability of an evidence record, synthesis or reference does not authorise downloading or redistributing third-party originals. Preserve context, limitations and the distinction between hypotheses, results and evidence.
@@ -70,3 +76,6 @@ Aprobados contenido editorial ES/EN, resumen visual de regímenes de licenciamie
 
 ## Correctivo transversal de Dirección · 2026-12-19
 La salida a producción de TGCV Web requiere el Demostrador Integrado TGCV implementado y operativo. El corpus público ES/EN se redacta en presente desde esa versión objetivo; no describirlo como experiencia futura. Las afirmaciones de funcionamiento, licencias y privacidad quedan condicionadas a la verificación de F4 y del despliegue final. Los estados históricos y controles internos mantienen el estado real de desarrollo. Aplicar también a Blueprint, Copy, Experience, guía y demás contenidos públicos durante reconciliación. No autoriza publicación ni activa contacto.
+
+## Ajuste de reconciliación COPY-05 · 2026-12-19
+Ajuste editorial propuesto para aceptación final COPY-05, sin ampliar derechos ni afirmar validación de producción.
