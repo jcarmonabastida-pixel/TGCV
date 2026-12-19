@@ -58,3 +58,7 @@ Los signos identificativos TGCV, incluido wordmark y monograma, quedan fuera de 
 
 ## Contribuciones y excepciones
 Contribuir no implica cesión automática de derechos ni aceptación de la aportación. Las condiciones de evaluación, incorporación, licencia y reconocimiento se acuerdan expresamente cuando corresponda. Consulta la guía de contribución. Las licencias específicas y derechos de terceros prevalecen sobre declaraciones generales; la ausencia de indicación no equivale a una licencia abierta. Nada limita usos permitidos por ley. No se requiere permiso adicional para usos ya autorizados por una licencia válida.
+
+## Información relacionada
+
+- [Guía de contribución](/library/guides/contribution/)
