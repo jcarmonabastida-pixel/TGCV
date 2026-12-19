@@ -689,3 +689,6 @@ Dirección acepta Conecta ES/EN, autoriza cierre, integración y TRACK. Candidat
 ## PT2.5-CLOSE-001 · Aceptación, integración y cierre · 2026-12-19
 
 Dirección acepta la guía ES/EN de contribución y Conecta con los tres realces aprobados. [Expediente](work-packages/EXEC-002/PT2.5-CONTRIBUTION-001.md). Revalidación [50430207229](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50430207229) SUCCESS; candidato e integración vigente coinciden en `d828da84458d50fe493e7ea980727aba5fe25280`. TRACK publicado y huellas remotas verificadas: [836b81beb47821e85ecf136780b3db9948485e87](https://github.com/jcarmonabastida-pixel/TGCV/commit/836b81beb47821e85ecf136780b3db9948485e87), 46 WP y 164 registros. Comprobación humana del visor pendiente de confirmación explícita. Contacto deshabilitado; PT2.6 pendiente de admisión y autorización. Sin promoción a main ni publicación web.
+
+## DEC-WEB-PT2.6-01 · Política de apertura · 2026-12-19
+Dirección aprueba [PT2.6-DEC-01](work-packages/EXEC-002/PT2.6-DEC-01.md): apertura responsable, diferenciada y orientada a construcción de valor; presunción favorable con derechos suficientes, sin restricción comercial transversal, ocho principios y regímenes por familia. Licencias concretas pendientes; reservas F3, libro preview-only, contacto inactivo. Sin autorización de publicación ni cambios main.
