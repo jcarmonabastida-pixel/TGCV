@@ -144,3 +144,10 @@ Dirección aprueba cuatro documentos legales bilingües, footer global y enlaces
 
 ## COPY-01 · Candidato editorial
 [Licencias y reutilización ES/EN](PT2.6-COPY-01.md), v0.1, pendiente de aprobación y revisión jurídica; no concede licencias ni autoriza publicación.
+
+## Propuesta visual de licencias · custodia
+[Especificación e inventario de iconos](PT2.6-LICENSING-VISUAL-001/README.md).
+
+![Resumen visual ES](PT2.6-LICENSING-VISUAL-001/summary-es.svg)
+
+[Resumen EN](PT2.6-LICENSING-VISUAL-001/summary-en.svg). Ocho iconos SVG independientes, recreados conceptualmente; pendiente aprobación y validación visual. No implementación.
