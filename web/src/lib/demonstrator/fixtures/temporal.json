@@ -1,0 +1,160 @@
+{
+  "schema_version": "collective-toy-input-002",
+  "model_id": "prep-temporal-001",
+  "initial_state": "S0",
+  "states": ["S0", "S1", "S2", "S3"],
+  "transitions": [
+    {
+      "id": "T1",
+      "source": "S0",
+      "target": "S1",
+      "condition": "enabled T1"
+    },
+    {
+      "id": "T2",
+      "source": "S1",
+      "target": "S3",
+      "condition": "enabled T2"
+    },
+    {
+      "id": "T3",
+      "source": "S0",
+      "target": "S2",
+      "condition": "enabled T3"
+    },
+    {
+      "id": "T4",
+      "source": "S2",
+      "target": "S3",
+      "condition": "enabled T4"
+    },
+    {
+      "id": "T5",
+      "source": "S1",
+      "target": "S0",
+      "condition": "enabled T5"
+    }
+  ],
+  "relations": [
+    {
+      "id": "R1",
+      "type": "requires_prior_execution",
+      "transition_id": "T4",
+      "requires_transition_id": "T1"
+    }
+  ],
+  "rule_profile": {
+    "type": "temporal_prerequisite_graph",
+    "version": "1"
+  },
+  "scenarios": [
+    {
+      "id": "baseline",
+      "disabled_transitions": [],
+      "condition_evaluations": {
+        "T1": {
+          "condition": "enabled T1",
+          "result": "TRUE"
+        },
+        "T2": {
+          "condition": "enabled T2",
+          "result": "TRUE"
+        },
+        "T3": {
+          "condition": "enabled T3",
+          "result": "TRUE"
+        },
+        "T4": {
+          "condition": "enabled T4",
+          "result": "TRUE"
+        },
+        "T5": {
+          "condition": "enabled T5",
+          "result": "TRUE"
+        }
+      }
+    },
+    {
+      "id": "false_T1",
+      "disabled_transitions": [],
+      "condition_evaluations": {
+        "T1": {
+          "condition": "enabled T1",
+          "result": "FALSE"
+        },
+        "T2": {
+          "condition": "enabled T2",
+          "result": "TRUE"
+        },
+        "T3": {
+          "condition": "enabled T3",
+          "result": "TRUE"
+        },
+        "T4": {
+          "condition": "enabled T4",
+          "result": "TRUE"
+        },
+        "T5": {
+          "condition": "enabled T5",
+          "result": "TRUE"
+        }
+      }
+    },
+    {
+      "id": "unknown_T1",
+      "disabled_transitions": [],
+      "condition_evaluations": {
+        "T1": {
+          "condition": "enabled T1",
+          "result": "UNKNOWN"
+        },
+        "T2": {
+          "condition": "enabled T2",
+          "result": "TRUE"
+        },
+        "T3": {
+          "condition": "enabled T3",
+          "result": "TRUE"
+        },
+        "T4": {
+          "condition": "enabled T4",
+          "result": "TRUE"
+        },
+        "T5": {
+          "condition": "enabled T5",
+          "result": "TRUE"
+        }
+      }
+    },
+    {
+      "id": "disable_T2",
+      "disabled_transitions": ["T2"],
+      "condition_evaluations": {
+        "T1": {
+          "condition": "enabled T1",
+          "result": "TRUE"
+        },
+        "T2": {
+          "condition": "enabled T2",
+          "result": "TRUE"
+        },
+        "T3": {
+          "condition": "enabled T3",
+          "result": "TRUE"
+        },
+        "T4": {
+          "condition": "enabled T4",
+          "result": "TRUE"
+        },
+        "T5": {
+          "condition": "enabled T5",
+          "result": "TRUE"
+        }
+      }
+    }
+  ],
+  "exploration": {
+    "max_depth": 4,
+    "max_trajectories": 1000
+  }
+}
