@@ -1,0 +1,7 @@
+# DEC-WEB-PT4-BUDGET-001 — Autorización económica excepcional
+
+2026-12-19. Dirección autoriza adquirir un único paquete de 500 créditos Codex por 20 EUR (0,04 EUR/crédito), mínimo comercial disponible comunicado por Dirección. Adquisición aún no acreditada. Exclusivamente PT4.7/PT4.9/PT4.10, I0–I8, sin reducción de alcance. Desembolso máximo autorizado: 20 EUR; nuevas adquisiciones requieren autorización expresa. Recarga automática desactivada. Estimación central 465 créditos, objetivo de planificación 600 y techo provisional 800; no constituyen autorización de gasto ni garantía de suficiencia.
+
+GPT-6.2 Sol a velocidad estándar como referencia; priorizar cuota ordinaria, reutilización histórica y GitHub Actions para QA dentro del alcance autorizado. Registrar consumo efectivo cuando sea observable y recalibrar tras I0–I2; si se agota capacidad, preservar avances mediante commits y detener de forma controlada. No crear nuevas puertas administrativas entre incrementos.
+
+Base técnica autorizada: web/integration-current-001 @ 6bf4f7639a2c7d01780dc3b5b54bf7dd232f06ee; rama candidata aislada. Mantener admisión I0, reserva semántica PT4.8, FC10 diferida, 254 requisitos, 40 capacidades, 35 operaciones, Q01–Q32, PT4.11 independiente y condiciones legales de producción. No main, publicación, aceptación de WP ni cambios TRACK por esta decisión. Lanzamiento condicionado a disponibilidad efectiva y admisión técnica según mandato v0.6. Se sustituye únicamente la prohibición económica anterior para este alcance.

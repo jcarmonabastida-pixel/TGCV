@@ -620,3 +620,7 @@ uno reservado_F5. Parte I ES/EN PREVIEW_ONLY.
 Sin promoción, publicación, modificación editorial,
 main ni nuevo gasto. TRACK pendiente de sincronización
 canónica y recepción. Siguiente: Demostrador Integrado TGCV.
+
+
+## DEC-WEB-PT4-BUDGET-001 · 2026-12-19
+Dirección autoriza exclusivamente para el Demostrador Integrado TGCV (PT4.7/PT4.9/PT4.10) un paquete de 500 créditos por 20 EUR; sin recarga automática ni compras posteriores sin autorización. Estimación 465, objetivo 600 y techo provisional 800 créditos, no autorizaciones de gasto. Mandato v0.6 reconciliado; base web/integration-current-001 @ 6bf4f7639a2c7d01780dc3b5b54bf7dd232f06ee. I0–I8 y reservas intactos; disponibilidad efectiva y lanzamiento pendientes. Sin cambio TRACK, main ni publicación.
