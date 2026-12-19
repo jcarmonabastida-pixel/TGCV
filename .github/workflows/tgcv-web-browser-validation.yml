@@ -26,13 +26,14 @@ on:
           - conecta
           - conecta-limites
           - license-audit
+          - legal
 
 permissions:
   contents: read
 
 jobs:
   browser:
-    if: inputs.mode != 'license-audit'
+    if: inputs.mode != 'license-audit' && inputs.mode != 'legal'
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites') && 60 || 45 }}
     strategy:
@@ -277,7 +278,7 @@ jobs:
           if-no-files-found: error
 
   audit:
-    if: inputs.mode == 'license-audit'
+    if: inputs.mode == 'license-audit' || inputs.mode == 'legal'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -309,6 +310,9 @@ jobs:
           mkdir -p /tmp/tgcv-license-audit
           node licensing/collect-notices.mjs /tmp/tgcv-license-audit/notices
           node licensing/audit-distribution.mjs /tmp/tgcv-license-audit/distribution.json
+      - name: Verify ordinary legal isolation
+        if: inputs.mode == 'legal'
+        run: node scripts/check-legal-isolation.mjs > /tmp/tgcv-license-audit/legal-isolation.json
       - name: Check notice integrity and expected release block
         run: |
           node licensing/audit-distribution.mjs --check-notices
