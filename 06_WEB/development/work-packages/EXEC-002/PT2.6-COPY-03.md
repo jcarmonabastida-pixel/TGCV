@@ -63,3 +63,18 @@ TGCV adopts a security and privacy approach proportionate to processing. Changes
 
 ## Control interno
 No inferir ausencia de datos personales por web estática. AUDIT-003 parcial, falta JSON/interacciones y despliegue real. Confirmar responsable, jurisdicción, RGPD/LSSI si aplican, matriz de tratamientos, contratos, transferencias, derechos, seguridad, necesidad de consentimiento por tecnología. Contacto inactivo, F4 futuro. Presentación sobria, índice accesible, enlaces a COPY-02/04. Propuesta de síntesis visual de tres ámbitos no necesaria para cumplimiento; si se incorpora, custodiar y validar antes. No publicación, cambios web, TRACK ni main.
+
+## Matriz interna de tratamientos
+| Ámbito | Finalidad | Estado |
+|---|---|---|
+| Alojamiento | Entrega y funcionamiento | Proveedor y tratamientos pendientes |
+| Tema | Personalización visual | Identificado |
+| Playground | Continuidad al cambiar idioma | Identificado |
+| Pagefind | Búsqueda | Validación dinámica pendiente |
+| Analítica | No prevista por defecto | Política aprobada |
+| Contacto | Consultas | Inactivo |
+| Contribuciones | Evaluación y colaboración | Futuro |
+| Demostrador | Trabajo local con casos | Diseño aprobado, no implementado |
+Completar datos, bases, destinatarios, conservación, seguridad y transferencias por tratamiento efectivo.
+## Aprobación de Dirección · 2026-12-19
+Aprobado contenido ES/EN, estructura, presentación y distinción actual/futuro. Reservas operativas y jurídicas vigentes; no publicación.
