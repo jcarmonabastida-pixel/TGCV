@@ -29,3 +29,7 @@ Subject to applicable law and its conditions, you may exercise rights of access,
 
 ## Security and changes
 TGCV adopts a security and privacy approach proportionate to processing. Changes introducing new processing must be assessed before activation. [PENDING: verify actual measures and need for information about automated decisions, indirect sources or other applicable matters]. Date and version: [PENDING].
+
+## Related information
+
+- [Cookies and storage](/en/library/legal/storage/)
