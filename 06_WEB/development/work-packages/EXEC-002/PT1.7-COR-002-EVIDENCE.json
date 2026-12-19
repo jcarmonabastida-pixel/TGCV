@@ -1,0 +1,564 @@
+{
+  "run_id": 50449297504,
+  "candidate_sha": "f9dc540a752c38e58d23e603a5d50d0d6d78eb45",
+  "mode": "f1-wordmark",
+  "reports": {
+    "chromium": {
+      "artifact_id": 17294350567,
+      "sha256": "3ce568f29eddf81bd044a62cb7c4bf8c3f48c5702d2bc92cdcdcac3cf8dea92e",
+      "passed": 12
+    },
+    "firefox": {
+      "artifact_id": 17294032730,
+      "sha256": "1418bbf92a3a7e693adc10e018bf7678357f3f2c3768002602a0e9de3424d30f",
+      "passed": 12
+    },
+    "webkit": {
+      "artifact_id": 17294470044,
+      "sha256": "dbd49ec21465125ee344e1e7022d8cb8ae4539e4c9dcf707728c0e2b4b16ce61",
+      "passed": 12
+    }
+  },
+  "cases": [
+    {
+      "project": "chromium-desktop",
+      "title": "Conecta es light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-desktop",
+      "title": "Conecta es dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-desktop",
+      "title": "Conecta en light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-desktop",
+      "title": "Conecta en dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-tablet",
+      "title": "Conecta es light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-tablet",
+      "title": "Conecta es dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-tablet",
+      "title": "Conecta en light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-tablet",
+      "title": "Conecta en dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-mobile",
+      "title": "Conecta es light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-mobile",
+      "title": "Conecta es dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-mobile",
+      "title": "Conecta en light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-mobile",
+      "title": "Conecta en dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "firefox-desktop",
+      "title": "Conecta es light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "firefox-desktop",
+      "title": "Conecta es dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "firefox-desktop",
+      "title": "Conecta en light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "firefox-desktop",
+      "title": "Conecta en dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "firefox-tablet",
+      "title": "Conecta es light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "firefox-tablet",
+      "title": "Conecta es dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "firefox-tablet",
+      "title": "Conecta en light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "firefox-tablet",
+      "title": "Conecta en dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "firefox-mobile",
+      "title": "Conecta es light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "firefox-mobile",
+      "title": "Conecta es dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "firefox-mobile",
+      "title": "Conecta en light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "firefox-mobile",
+      "title": "Conecta en dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "webkit-desktop",
+      "title": "Conecta es light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "webkit-desktop",
+      "title": "Conecta es dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "webkit-desktop",
+      "title": "Conecta en light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "webkit-desktop",
+      "title": "Conecta en dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "webkit-tablet",
+      "title": "Conecta es light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "webkit-tablet",
+      "title": "Conecta es dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "webkit-tablet",
+      "title": "Conecta en light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "webkit-tablet",
+      "title": "Conecta en dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "webkit-mobile",
+      "title": "Conecta es light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "webkit-mobile",
+      "title": "Conecta es dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "webkit-mobile",
+      "title": "Conecta en light",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "webkit-mobile",
+      "title": "Conecta en dark",
+      "snapshot": "- strong: TG CV",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "nodes": 6,
+          "reasons": [
+            "Fix any of the following:\n  Element content contains only non-text characters"
+          ]
+        }
+      ]
+    }
+  ]
+}
