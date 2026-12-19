@@ -75,3 +75,6 @@ Last updated: [PENDING]. Version: [PENDING]. Applicable law and jurisdiction: [P
 
 ## Control interno
 Confirmar identidad, dominio, contacto legal independiente del formulario Conecta, datos exigibles y jurisdicción; no inventar ni publicar marcadores. Revisar normativa aplicable, incluyendo LSSI/RGPD si corresponde, y límites de responsabilidad. Enlaces internos ES/EN a COPY-01, COPY-03, COPY-04 y guía PT2.5. No Hero ni iconografía adicional propuesta; presentación sobria, índice de secciones accesible, fecha y versión. No publicación, activación, cambios web, TRACK ni main.
+
+## Aprobación de Dirección · 2026-12-19
+Aprobado contenido editorial ES/EN, estructura y presentación sobria. Datos institucionales y revisión jurídica pendientes; no publicación.
