@@ -1554,3 +1554,7 @@ Dirección confirma 7/7 comprobaciones humanas de MOI-INT-008 y acepta el catál
 ## INC-WEB-INTEGRATION-001 · Aceptación y cierre (2026-12-18)
 
 Referencia acumulativa para la continuidad de la web: [38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5](https://github.com/jcarmonabastida-pixel/TGCV/commit/38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5) · [acta](development/work-packages/EXEC-002/INC-WEB-INTEGRATION-001/README.md). Dirección confirma conservación de Home, Explora, Investiga y Aprende, MOI y Playground; Experimenta contenedor del Demostrador, sin duplicaciones; Starlight con Fundamentos, Investigación y Libro Parte I en previsualización aislada. El contenido canónico conserva su autoridad, y los destinos pendientes (montaje, guía y publicación) no se simulan. Se sustituye la rama técnica obsoleta, no los diseños o textos aprobados.
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+Corpus legal aprobado: COPY-01 licencias y reutilización, COPY-02 aviso legal y condiciones de uso, COPY-03 privacidad, COPY-04 cookies y almacenamiento. Fuente única ES/EN en expedientes. CC BY 4.0 y Apache-2.0 solo para activos expresamente identificados con derechos suficientes; excepciones libro, identidad, IA y terceros. No concesión efectiva ni publicación hasta validación.
+Fuente: [PT2.6-DESIGN-001](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Esta adenda prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación. DEC-WEB-PT2.6-PROD-F4.
