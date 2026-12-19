@@ -26,3 +26,14 @@ gh workflow run tgcv-web-browser-validation.yml \
 Recepción: comprobar SHA exacto, comparar manifiesto con el run recibido y revisar informe HTML completo, resolver discrepancias justificadamente sin modificar significado editorial. Después revisión visual humana focalizada, decisión de Dirección y cierre. Sin promoción, publicación, modificación editorial, main, integración acumulativa ni gasto adicional.
 
 **TRACK:** conservar En QA, registrar el resultado parcial y nueva siguiente actuación mediante DEC-WEB-TRACK-007 (evento de seguimiento sin cambio de estado, únicamente IE.4). No reabrir IE.1/2/3/5 ni certificar cierre.
+
+## Recepción y sincronización TRACK · PASS
+
+[Corte atómico 894069b81c0e36d8eb66c0c113eaee3d7d42ec51](https://github.com/jcarmonabastida-pixel/TGCV/commit/894069b81c0e36d8eb66c0c113eaee3d7d42ec51), exclusivamente cuatro productos. check (185), apply con huella inicial fijada y check (186); prefijo histórico idéntico, únicamente se actualiza actuación IE.4, mantiene En QA. Recuperación independiente por SHA de track.py y cuatro productos, coincidencia byte a byte, check PASS. **46 WP, 186 registros, 38 cerrados, F2 10/13, 4 pendientes, 1 en QA y 3 autorizados.** [Visor público](https://jcarmonabastida-pixel.github.io/TGCV-Tracking/) comprobado sincronizado en revisión exacta 894069b81c0e36d8eb66c0c113eaee3d7d42ec51; IE.4 en QA, histórico 186 resultados y evento confirmado, descarga «Huella verificada · 894069b8». Sin redepliegue del visor. Huellas:
+
+- WP-HISTORY.csv: `a9f66a5d4357b5918bdfd9b0e60179e99aa4b408cd64a361f9b8fcf509d61a2c`
+- WP-STATUS.csv: `637805ea22e9d28efe5883e8b9146998804470fe96cd512e26242e98306b19ff`
+- TGCV-WEB-TRACK-001.xlsx: `c788d1074d57dfe7805dc4bef91cde5fa4155902290ea6bada9f3e0ad5ded479`
+- TRACK-VIEW.json: `0bf6bbdf499444e2816d4a20ec3255610d84e7ab32b7dad3ecb5aae1e8762223`
+
+La revisión del visor corresponde al commit de TRACK-VIEW.json, no al presente registro documental. Siguiente: lanzar diagnóstico book-fidelity-html sobre candidato exacto.
