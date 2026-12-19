@@ -90,8 +90,16 @@ for (const lang of ['es', 'en']) {
       page.locator('.possibilities__preview,.social-links'),
     ).toHaveCount(0);
     await expect(page.locator('footer .header__identity')).toHaveAttribute('href', path);
-    await expect(page.locator('footer a:not(.header__identity)')).toHaveCount(1);
-    await expect(page.locator('footer a:not(.header__identity)')).toHaveAttribute('href', en ? '/en/connect/' : '/conecta/');
+    // DEC-WEB-FOOTER-NAV-001: five operational primary links; legal drafts
+    // remain excluded from this ordinary/isolated-book build.
+    const footerLinks = page.locator('footer a:not(.header__identity)');
+    const footerDestinations = en
+      ? ['/en/explore/', '/en/investigate/', '/en/learn/', '/en/experiment/', '/en/connect/']
+      : ['/explora/', '/investiga/', '/aprende/', '/experimenta/', '/conecta/'];
+    await expect(footerLinks).toHaveCount(footerDestinations.length);
+    for (const [i, href] of footerDestinations.entries()) {
+      await expect(footerLinks.nth(i)).toHaveAttribute('href', href);
+    }
     await expect(page.locator('main img, .concepts__item > svg')).toHaveCount(6);
     await page.evaluate(async () => {
       await document.fonts.ready;
