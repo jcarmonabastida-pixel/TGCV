@@ -13,3 +13,9 @@
 Acreditar titularidad y permisos del material que se publique, conservar reservas F3, resolver avisos y atribución de dependencias distribuidas, completar auditoría dinámica y verificar despliegue real, aprobar textos bilingües y condiciones de almacenamiento, confirmar responsable y proveedor. Libro preview-only; contacto deshabilitado hasta autorización específica. F4 exige revisión previa a su activación, no prometer tratamientos futuros. No imponer banner ni exención sin evaluación. Mantener separación entre aceptación de desarrollo y autorización de publicación.
 
 Diagramas canónicos: [arquitectura de licencias](PT2.6-LICENSING-ARCH-001.svg), [procedimiento permanente](PT2.6-LICENSING-COMPLIANCE-001.svg), [modelo de derechos](PT2.6-RIGHTS-APPLICATION-001.svg), [tratamiento de datos](PT2.6-DATA-PROCESSING-001.svg). Propuestas no aprobadas por este acto. Sin cambios web, TRACK, F4 ni main.
+
+## Arquitectura consolidada de gobierno legal
+
+![Arquitectura consolidada de gobierno legal TGCV](PT2.6-LEGAL-GOVERNANCE-001.svg)
+
+La política de apertura establece principios y alcance; se articula en conocimiento y metodología, software y datos, derechos y excepciones, privacidad y participación. Estos ámbitos informan el corpus legal bilingüe (aviso legal, privacidad, licencias y cookies/almacenamiento), sujeto a validación, mantenimiento y control permanente de publicación. Síntesis conceptual de los cuatro modelos previos; no implica aprobación de licencias, cierre de auditoría ni autorización de publicación. Sin cambios en web, TRACK, F4 ni main.
