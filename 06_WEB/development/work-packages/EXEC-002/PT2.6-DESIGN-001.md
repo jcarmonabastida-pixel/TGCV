@@ -177,3 +177,6 @@ La salida a producción de TGCV Web requiere el Demostrador Integrado TGCV imple
 Aprobado el 2026-12-19. Cuatro documentos editoriales aprobados; reconciliación COPY-05 pendiente. Condición de producción F4:
 
 ![Condición de producción](PT2.6-PRODUCTION-GATE-001.svg)
+
+## COPY-05 · Reconciliación en curso
+[Expediente COPY-05](PT2.6-COPY-05.md): once adendas verificadas, recepción parcial. Pendientes barrido de copy activo, F4, progreso y matriz de rutas. No cierre.
