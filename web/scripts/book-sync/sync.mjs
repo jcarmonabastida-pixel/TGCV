@@ -12,6 +12,7 @@ import { provenanceEntries } from './provenance.mjs';
 import { validateManifestSchema } from './schema-validation.mjs';
 import { makeManifest } from './manifest.mjs';
 import { validateCandidate } from './validator.mjs';
+import { digest, readRevision, selectiveReuse } from './maintenance.mjs';
 
 // Read-only diagnostic. No promotion or writes until all editorial mappings are approved.
 const spec = JSON.parse(readFileSync(new URL('./admission.json', import.meta.url), 'utf8'));
@@ -37,17 +38,50 @@ for (const ref of references.filter(r => r.status === 'pending_review')) {
     /\/research-notes\/|\/research-records-ch06\.md$/.test(ref.path ?? '') ? 'research_public_mapping_required' : 'other';
   reviewCounts[category] = (reviewCounts[category] ?? 0) + 1;
 }
-const generated = generateBook({docs,assets,catalog,blobs,references,bibliography:load('./bibliography-candidate.json')});
-assertDeterministic(generated,generateBook({docs,assets,catalog,blobs,references,bibliography:load('./bibliography-candidate.json')}));
-const outputs = generated.outputs;
-const relations = provenanceEntries(generated,docs,assets,blobs,load('./bibliography-candidate.json'),(path,blob)=>{
+const bibliographyCandidate=load('./bibliography-candidate.json');
+const extraSources=new Map();
+const readOriginal=(path,blob)=>{
+  if(extraSources.has(path)) return extraSources.get(path);
   const actual=execFileSync('git',['rev-parse',spec.editorial_commit+':'+path],{encoding:'utf8'}).trim();
   if(actual!==blob) throw new Error('Bibliography source identity mismatch');
-  return execFileSync('git',['cat-file','blob',blob]);
-});
-const manifest = makeManifest({editorialCommit:spec.editorial_commit,technicalCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),rulesVersion:'0.1-diagnostic',scope:'Part I in-memory derivatives; no promotion',authorizationRef:spec.authorization,entries:relations});
+  const bytes=execFileSync('git',['cat-file','blob',blob]);
+  extraSources.set(path,bytes);
+  return bytes;
+};
+for(const b of bibliographyCandidate.sources) readOriginal(b.appendix.path,b.appendix.blob);
+const sourceInventory=[...entries.map(e=>({path:e.path,sha256:e.sha256})),...Array.from(extraSources,([path,bytes])=>({path,sha256:digest(bytes)}))];
+const knownSources=new Set(sourceInventory.map(e=>e.path));
+const resolvedEdges=references.filter(r=>r.status==='resolved');
+const covered=resolvedEdges.every(r=>knownSources.has(r.source)&&knownSources.has(r.path));
+const dependencyCoverage=covered?'resolved-reference-graph':'conservative';
+const referenceDependencies=[...new Set(resolvedEdges.filter(r=>knownSources.has(r.source)&&knownSources.has(r.path)).map(r=>JSON.stringify([r.source,r.path])))].sort().map(k=>{const [dependent,dependency]=JSON.parse(k);return {dependent,dependency};});
+const technicalCommit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const args={docs,assets,catalog,blobs,references,bibliography:bibliographyCandidate};
+const selected=process.argv.indexOf('--reuse-from');
+let selection=null;
+if(selected!==-1) {
+  const prior=readRevision(process.argv[selected+1]);
+  selection=selectiveReuse(prior,{editorial_commit:spec.editorial_commit,technical_commit:technicalCommit,
+    authorization_ref:spec.authorization,base_config_sha256:digest(execFileSync('git',['show',technicalCommit+':web/astro.config.mjs'])),
+    coverage:dependencyCoverage,sources:sourceInventory,links:referenceDependencies});
+}
+let generated=generateBook(selection?{...args,reuseOutput:selection.reuseOutput}:args);
+const oracle=generateBook(args);
+let selectiveGeneration={status:selection?.mode==='selective'?'equivalent':'full',reason:selection?.reason??null,
+  reused:generated.reused.length,regenerated:generated.regenerated.length};
+try {assertDeterministic(generated,oracle);}
+catch(error) {
+  if(selection?.mode!=='selective') throw error;
+  // No incomplete incremental result may leave staging. Use verified full generation.
+  generated=oracle;
+  assertDeterministic(generated,generateBook(args));
+  selectiveGeneration={status:'fallback-full',reason:'full-oracle-mismatch',reused:0,regenerated:generated.regenerated.length};
+}
+const outputs=generated.outputs;
+const relations=provenanceEntries(generated,docs,assets,blobs,bibliographyCandidate,readOriginal);
+const manifest=makeManifest({editorialCommit:spec.editorial_commit,technicalCommit,rulesVersion:'0.1-diagnostic',scope:'Part I in-memory derivatives; no promotion',authorizationRef:spec.authorization,entries:relations});
 validateManifestSchema(manifest);
 const result = validateCandidate(manifest.entries, outputs, references.filter(r=>!['resolved','external','narrative_preserved'].includes(r.status)).map(r=>r.source+': '+r.target));
 const staging = result.status==='PASS' && process.argv.includes('--stage') ? stageCandidate(outputs,manifest) : null;
-console.log(JSON.stringify({staging,determinism:'PASS',status:'STOP',reason:'Diagnostic only; diagnostic or isolated staging only; fidelity, build and promotion pending',admitted:entries.length,documents:docs.length,assets:assets.length,generatedOutputs:generated.outputs.size,manifestRelations:manifest.entries.length,outputInventory:generated.relations,reviewCounts,referenceCounts:references.reduce((a,r)=>(a[r.status]=(a[r.status]??0)+1,a),{}),validation:result},null,2));
+console.log(JSON.stringify({staging,determinism:'PASS',status:'STOP',reason:'Diagnostic only; diagnostic or isolated staging only; fidelity, build and promotion pending',admitted:entries.length,documents:docs.length,assets:assets.length,generatedOutputs:generated.outputs.size,manifestRelations:manifest.entries.length,dependencyCoverage,referenceDependencies,selectiveGeneration,outputInventory:generated.relations,reviewCounts,referenceCounts:references.reduce((a,r)=>(a[r.status]=(a[r.status]??0)+1,a),{}),validation:result},null,2));
 process.exitCode = 1;

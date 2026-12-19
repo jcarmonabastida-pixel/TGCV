@@ -22,6 +22,7 @@ on:
           - foundations
           - moi
           - book
+          - book-maintenance
           - cta
           - conecta
           - conecta-limites
@@ -36,7 +37,7 @@ permissions:
 
 jobs:
   browser:
-    if: inputs.mode != 'license-audit' && inputs.mode != 'legal'
+    if: inputs.mode != 'license-audit' && inputs.mode != 'legal' && inputs.mode != 'book-maintenance'
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective') && 60 || 45 }}
     strategy:
@@ -376,3 +377,149 @@ jobs:
         with:
           name: ${{ inputs.mode == 'legal' && 'tgcv-legal-validation' || 'tgcv-license-audit' }}
           path: /tmp/tgcv-license-audit
+
+  book-maintenance:
+    if: inputs.mode == 'book-maintenance'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Validate authorized candidate inputs
+        env:
+          BRANCH: ${{ inputs.candidate_branch }}
+          SHA: ${{ inputs.candidate_sha }}
+        run: |
+          test "$BRANCH" = web/sp2-ie-rec-003
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$GITHUB_WORKFLOW_SHA" = "$SHA"
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: refs/heads/${{ inputs.candidate_branch }}
+          persist-credentials: false
+      - name: Verify fixed technical revision
+        env:
+          SHA: ${{ inputs.candidate_sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SHA"
+          mkdir -p "$RUNNER_TEMP/tgcv-book-maintenance-evidence"
+          printf 'Technical candidate: %s\nWorkflow: %s\n' "$SHA" "$GITHUB_WORKFLOW_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Install locked dependencies and test synchronization contracts
+        working-directory: web
+        run: |
+          set -euo pipefail
+          test "$(npm --version)" = 10.9.9
+          npm ci --engine-strict --strict-peer-deps --include=optional
+          node --test scripts/book-sync/*.test.mjs | tee "$RUNNER_TEMP/tgcv-book-maintenance-evidence/book-sync-tests.txt"
+      - name: Generate the admitted corpus twice and verify idempotence
+        working-directory: web
+        run: |
+          set -euo pipefail
+          editorial=$(node -p "require('./scripts/book-sync/admission.json').editorial_commit")
+          [[ "$editorial" =~ ^[0-9a-f]{40}$ ]]
+          if ! git cat-file -e "$editorial^{commit}"; then git fetch --no-tags --depth=1 origin "$editorial"; fi
+          git cat-file -e "$editorial^{commit}"
+          evidence="$RUNNER_TEMP/tgcv-book-maintenance-evidence"
+          state="$RUNNER_TEMP/tgcv-book-maintenance-state"
+          for n in 1 2; do
+            rc=0
+            reuse=()
+            if [[ "$n" == 2 ]]; then reuse=(--reuse-from "$state"); fi
+            node scripts/book-sync/sync.mjs --stage "${reuse[@]}" > "$evidence/sync-$n.json" || rc=$?
+            test "$rc" = 1
+            stage=$(node --input-type=module - "$evidence/sync-$n.json" <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const r=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          if (r.status!=='STOP'||r.determinism!=='PASS'||r.validation.status!=='PASS'||!r.staging) throw new Error('Rejected staging');
+          console.log(r.staging);
+          NODE
+            )
+            cp "$stage/manifest.json" "$evidence/generator-manifest-$n.json"
+            node scripts/book-sync/preview.mjs "$stage" > "$evidence/preview-$n.json"
+            node scripts/book-sync/maintenance-cli.mjs capture "$state" "$evidence/sync-$n.json" "$evidence/preview-$n.json" > "$evidence/apply-$n.json"
+            find "$state" -type f -print0 | sort -z | xargs -0 sha256sum > "$evidence/state-files-$n.sha256"
+          done
+          cmp "$evidence/generator-manifest-1.json" "$evidence/generator-manifest-2.json"
+          cmp "$evidence/state-files-1.sha256" "$evidence/state-files-2.sha256"
+          node --input-type=module - "$evidence" "$state" <<'NODE'
+          import { readFileSync, copyFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const [e,s]=process.argv.slice(2);
+          const read=n=>JSON.parse(readFileSync(join(e,n),'utf8'));
+          const a=read('apply-1.json'),b=read('apply-2.json'),sync=read('sync-1.json'),incremental=read('sync-2.json');
+          if (a.status!=='PREVIEW_ONLY'||b.status!=='PREVIEW_ONLY'||a.plan.mode!=='full'||b.plan.mode!=='no-op'||b.id!==a.id||b.objectsWritten!==0) throw new Error('Idempotence failed');
+          if (incremental.selectiveGeneration?.status!=='equivalent'||incremental.selectiveGeneration.reused!==sync.generatedOutputs||incremental.selectiveGeneration.regenerated!==0) throw new Error('Selective rendering not demonstrated on admitted corpus');
+          const file=join(s,'revisions',a.id+'.json');
+          const m=JSON.parse(readFileSync(file,'utf8'));
+          if (m.outputs.length!==sync.generatedOutputs+5||m.scope!=='PREVIEW_ONLY') throw new Error('Shell/config not inventoried');
+          copyFileSync(file,join(e,'maintenance-manifest.json'));
+          console.log(JSON.stringify({determinism:'PASS',idempotence:'PASS',managed:m.outputs.length,coverage:m.coverage,revision:a.id}));
+          NODE
+          node scripts/book-sync/maintenance-cli.mjs materialize "$state" "$RUNNER_TEMP/tgcv-book-autonomous" > "$evidence/materialization.json"
+          test ! -e "$RUNNER_TEMP/tgcv-book-autonomous/.git"
+          test ! -e "$RUNNER_TEMP/tgcv-book-autonomous/05_ASSETS"
+          if git -C "$RUNNER_TEMP/tgcv-book-autonomous" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+            echo "Archive is not autonomous" >&2
+            exit 1
+          fi
+      - name: Install dependencies in web-only archive and Chromium
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/tgcv-book-autonomous/web"
+          npm ci --engine-strict --strict-peer-deps --include=optional --prefer-offline
+          npm exec -- playwright install --with-deps --no-shell chromium
+      - name: Prepare approved Chromium sandbox
+        id: maintenance_sandbox
+        working-directory: web
+        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
+      - name: Autonomous build and bilingual Pagefind smoke
+        env:
+          TGCV_BOOK_PREVIEW: '1'
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.maintenance_sandbox.outputs.executable }}
+          PLAYWRIGHT_HTML_OUTPUT_DIR: ${{ runner.temp }}/tgcv-book-maintenance-evidence/playwright-report
+          GIT_CEILING_DIRECTORIES: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/tgcv-book-maintenance-evidence"
+          archive="$RUNNER_TEMP/tgcv-book-autonomous"
+          cd "$archive/web"
+          test ! -e ../.git
+          test ! -e ../05_ASSETS
+          if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then echo 'Unexpected source repository' >&2; exit 1; fi
+          # After dependency installation the build must not invoke git. The archive
+          # contains only technical web files and the validated managed overlay.
+          mkdir "$RUNNER_TEMP/tgcv-no-git"
+          printf '#!/bin/sh\necho "Unexpected Git call during autonomous build" >&2\nexit 97\n' > "$RUNNER_TEMP/tgcv-no-git/git"
+          chmod +x "$RUNNER_TEMP/tgcv-no-git/git"
+          export PATH="$RUNNER_TEMP/tgcv-no-git:$PATH"
+          test -x "$TGCV_CHROMIUM_EXECUTABLE"
+          setpriv --no-new-privs npm exec -- playwright test tests/book/e2e.spec.ts --project=chromium-desktop --grep 'acceso real desde Aprende' --output="$evidence/test-results" | tee "$evidence/autonomous-smoke.txt"
+          node --input-type=module - "$evidence" <<'NODE'
+          import { existsSync, writeFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const routes=['','contents/','part-01/',...Array.from({length:6},(_,i)=>'part-01/ch-0'+(i+1)+'/'),'part-01/synthesis/','glossary/','references/'];
+          const files=['','en/'].flatMap(lang=>routes.map(route=>'dist/'+lang+'library/book/'+route+'index.html'));
+          if (files.some(p=>!existsSync(p))) throw new Error('Missing built book route');
+          if (!existsSync('dist/pagefind/pagefind.js')) throw new Error('Pagefind absent');
+          writeFileSync(join(process.argv[2],'autonomous-build.json'),JSON.stringify({status:'PASS',scope:'PREVIEW_ONLY',routes:files,search:'bilingual Chromium smoke',sourceRepository:false,gitBlockedByPath:true},null,2)+'\n');
+          NODE
+      - name: Remove protected Chromium sandbox
+        if: always() && steps.maintenance_sandbox.outputs.directory != ''
+        env:
+          TGCV_CHROMIUM_DIRECTORY: ${{ steps.maintenance_sandbox.outputs.directory }}
+        run: bash .github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
+      - name: Preserve maintenance evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: tgcv-book-maintenance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tgcv-book-maintenance-evidence
+          retention-days: 7
+          if-no-files-found: warn
