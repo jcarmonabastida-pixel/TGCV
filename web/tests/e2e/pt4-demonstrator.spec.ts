@@ -49,7 +49,8 @@ for (const locale of locales) {
         await button.click();
         await expect(button).toHaveAttribute('aria-pressed', 'true');
       }
-      await expect(workspace.getByText('G6', { exact: false }).first()).toContainText(
+      await expect(workspace.locator('input[name=gate][value=G6]')).toHaveAttribute(
+        'data-gate-status',
         'NOT_REVIEWED',
       );
       await workspace.locator('button[data-action=inspect]').click();

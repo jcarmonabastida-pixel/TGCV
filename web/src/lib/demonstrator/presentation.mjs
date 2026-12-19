@@ -176,6 +176,59 @@ function svgGraph(elements, links, layout, title, legend, interactive = false) {
 export function presenter(lang) {
   const languageIndex = lang === 'es' ? 0 : 1;
   const t = (es, en) => (lang === 'es' ? es : en);
+  const vocabulary = {
+    calculation: ['Cálculo sintético', 'Synthetic calculation'],
+    fiction: ['Ficción', 'Fiction'],
+    reported: ['Información aportada', 'Reported information'],
+    observation: ['Observación', 'Observation'],
+    inference: ['Inferencia', 'Inference'],
+    assumption: ['Supuesto', 'Assumption'],
+    hypothesis: ['Hipótesis', 'Hypothesis'],
+    decision: ['Decisión', 'Decision'],
+    DRAFT: ['Borrador', 'Draft'],
+    REVIEWED: ['Revisado', 'Reviewed'],
+    NOT_REVIEWED: ['Pendiente de revisión', 'Awaiting review'],
+    NOT_ASSESSED: ['Sin valorar', 'Not assessed'],
+    ACCESSIBLE: ['Accesible', 'Accessible'],
+    BLOCKED: ['Bloqueado', 'Blocked'],
+    COMPLETED: ['Completado', 'Completed'],
+    TRUNCATED: ['Truncado', 'Truncated'],
+    PROPOSED: ['Propuesto', 'Proposed'],
+    CONFIRMED: ['Confirmado', 'Confirmed'],
+    REJECTED: ['Rechazado', 'Rejected'],
+    MAPPED: ['Correspondencia válida', 'Valid mapping'],
+    MISSING_OR_AMBIGUOUS: ['Correspondencia ausente o ambigua', 'Missing or ambiguous mapping'],
+    ELIGIBLE: ['Admisible', 'Eligible'],
+    INELIGIBLE: ['No admisible', 'Ineligible'],
+    ASSESSED: ['Valorado', 'Assessed'],
+    ABSTAINED: ['Abstención', 'Abstained'],
+    INCOMPARABLE: ['Incomparable', 'Incomparable'],
+    STALE: ['Revisión requerida', 'Review required'],
+    ABSENT: ['Sin evaluación', 'No evaluation'],
+    UNKNOWN: ['Desconocida', 'Unknown'],
+    FALSE: ['Falsa', 'False'],
+    TRUE: ['Verdadera', 'True'],
+    transition_source_mismatch: [
+      'El origen no coincide con el estado actual',
+      'Source differs from current state',
+    ],
+    transition_disabled_by_scenario: [
+      'Deshabilitada en este escenario',
+      'Disabled in this scenario',
+    ],
+    temporal_prerequisite_not_satisfied: [
+      'Falta un prerrequisito anterior',
+      'Earlier prerequisite missing',
+    ],
+    condition_not_evaluated: ['La condición requiere evaluación', 'Condition requires evaluation'],
+    condition_not_true: ['La condición no es verdadera', 'Condition is not true'],
+    unknown_transition: ['Transición desconocida', 'Unknown transition'],
+    unreachable_in_transformation_graph: [
+      'Sin ruta en el grafo TGCV',
+      'No route in the TGCV graph',
+    ],
+  };
+  const displayCode = (code) => vocabulary[code]?.[languageIndex] ?? code;
   const l = (value) =>
     typeof value === 'object' && value !== null
       ? (value[lang] ?? value.es ?? value.en ?? '')
@@ -203,7 +256,7 @@ export function presenter(lang) {
     const artifact = cycle.artifacts[code];
     return detail(
       `${code} · ${titleOfArtifact(code)}`,
-      `<p><code>${escape(artifact.code)}</code> · ${escape(artifact.status)} · ${t('revisión', 'revision')} ${escape(artifact.revision)}</p>` +
+      `<p><code>${escape(artifact.code)}</code> · ${escape(displayCode(artifact.status))} · ${t('revisión', 'revision')} ${escape(artifact.revision)}</p>` +
         form(
           'artifact',
           `<input type="hidden" name="code" value="${code}">` +
@@ -579,7 +632,7 @@ export function presenter(lang) {
         result?.transitions
           ? table(
               [t('Transición', 'Transition'), t('Diagnóstico inicial', 'Initial diagnostic')],
-              result.transitions.map((item) => [item.id, item.reason ?? 'ACCESSIBLE']),
+              result.transitions.map((item) => [item.id, displayCode(item.reason ?? 'ACCESSIBLE')]),
             )
           : ''
       }
@@ -591,7 +644,11 @@ export function presenter(lang) {
                 t('Accesibilidad operativa', 'Operational accessibility'),
                 t('Motivo', 'Reason'),
               ],
-              result.transformations.map((item) => [item.id, item.status, item.reason ?? '']),
+              result.transformations.map((item) => [
+                item.id,
+                displayCode(item.status),
+                displayCode(item.reason ?? ''),
+              ]),
             )
           : ''
       }
@@ -613,7 +670,7 @@ export function presenter(lang) {
                   result.snapshot.candidates.map((path) => [
                     path.candidate_id,
                     path.transformation_ids.join(' → '),
-                    path.steps.map((step) => step.mapping_status).join(', '),
+                    path.steps.map((step) => displayCode(step.mapping_status)).join(', '),
                   ]),
                 ),
                 true,
@@ -666,7 +723,7 @@ export function presenter(lang) {
                 ],
                 result.results.map((item) => [
                   item.candidate_id,
-                  item.eligibility,
+                  displayCode(item.eligibility),
                   item.rank ?? '—',
                   item.explanation ?? item.violated_constraints.join(', '),
                 ]),
@@ -714,7 +771,12 @@ export function presenter(lang) {
               field('context', t('Contexto', 'Context'), '', 'text', true) +
               field('method', t('Método', 'Method'), '', 'text', true) +
               text('limitations', t('Limitaciones', 'Limitations'), '', true) +
-              select('nature', t('Naturaleza', 'Nature'), epistemic, 'reported') +
+              select(
+                'nature',
+                t('Naturaleza', 'Nature'),
+                epistemic.map((code) => [code, displayCode(code)]),
+                'reported',
+              ) +
               select('direction', t('Relación con hipótesis', 'Effect on hypothesis'), [
                 ['supports', t('Apoya', 'Supports')],
                 ['contradicts', t('Contradice', 'Contradicts')],
@@ -766,7 +828,7 @@ export function presenter(lang) {
                 row.unit,
                 row.context,
                 row.observer,
-                state.validity[item.id] ?? item.status,
+                displayCode(state.validity[item.id] ?? item.status),
               ]),
             ),
           ),
@@ -854,7 +916,7 @@ export function presenter(lang) {
             t('Simular secuencia', 'Simulate sequence'),
           ) +
           (trace
-            ? `<p role="status">${escape(trace.status)} · ${t('Estado final', 'Final state')} ${escape(trace.final_state)} ${escape(trace.blocked_step?.reason ?? '')}</p>` +
+            ? `<p role="status">${escape(displayCode(trace.status))} · ${t('Estado final', 'Final state')} ${escape(trace.final_state)} ${escape(displayCode(trace.blocked_step?.reason ?? ''))}</p>` +
               table(
                 [
                   t('Paso', 'Step'),
@@ -975,7 +1037,7 @@ export function presenter(lang) {
         ) +
           (state.assessments.length
             ? ''
-            : `<p>NOT_ASSESSED · ${t('La valoración requiere evidencia, contexto y criterio explícito.', 'Assessment requires evidence, context and an explicit criterion.')}</p>`) +
+            : `<p>${displayCode('NOT_ASSESSED')} · ${t('La valoración requiere evidencia, contexto y criterio explícito.', 'Assessment requires evidence, context and an explicit criterion.')}</p>`) +
           form(
             'VAPI14',
             select(
@@ -1061,7 +1123,7 @@ export function presenter(lang) {
           : paths[i.instrument](state, result);
     const artifact = primaryArtifacts[i.phase];
     return `
-      <div class="pt4-context"><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(state.nature)}
+      <div class="pt4-context"><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
       ${runtime.persistence === 'SAVED' ? t('· Guardado local', '· Saved locally') : t('· Cambios en memoria', '· Changes in memory')}</p>
       ${state.source?.url?.startsWith('https://github.com/jcarmonabastida-pixel/TGCV/blob/') ? `<p><a href="${escape(state.source.url)}">${escape(state.source.description)} · ${escape(String(state.source.revision ?? '').slice(0, 8))}</a></p>` : ''}
       ${state.templateId === 'CLINIC-001' ? `<p>${t('Caso ficticio. Formalización computacional pendiente de revisión.', 'Fictional case. Computational formalisation is pending review.')}</p>` : ''}
@@ -1103,10 +1165,10 @@ export function presenter(lang) {
         <h4>${phaseTitles[i.phase][languageIndex]}</h4><p>${phaseQuestions[i.phase][languageIndex]}</p>
         ${artifactEditor(cycle, artifact)}
         ${detail(
-          `${gate.id} · ${gateTitles[i.phase][languageIndex]} · ${gate.status}`,
+          `${gate.id} · ${gateTitles[i.phase][languageIndex]} · ${displayCode(gate.status)}`,
           form(
             'VAPI16',
-            `<input type="hidden" name="gate" value="${gate.id}">` +
+            `<input type="hidden" name="gate" value="${gate.id}" data-gate-status="${escape(gate.status)}">` +
               field('reviewer', t('Revisor', 'Reviewer'), '', 'text', true) +
               select('status', t('Conclusión', 'Conclusion'), [
                 ['advance', t('Avanzar con fundamento', 'Advance with rationale')],
