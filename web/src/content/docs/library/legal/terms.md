@@ -35,3 +35,10 @@ Consulta Privacidad y Cookies y almacenamiento para conocer las condiciones de t
 
 ## Vigencia y normativa aplicable
 Fecha de actualización: [PENDIENTE]. Versión: [PENDIENTE]. Normativa y jurisdicción: [PENDIENTE de confirmación jurídica; respetar derechos imperativos y fueros legalmente aplicables].
+
+## Información relacionada
+
+- [Privacidad](/library/legal/privacy/)
+- [Cookies y almacenamiento](/library/legal/storage/)
+- [Licencias y reutilización](/library/legal/licensing/)
+- [Guía de contribución](/library/guides/contribution/)
