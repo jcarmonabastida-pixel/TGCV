@@ -16,3 +16,5 @@ Primera consulta: comprobación de entradas, SHA y dependencias y suite de contr
 - TRACK-VIEW.json: `b56205c949b6a6434d2db773faf10a02c9d839637e6e68383861a0e6791dfcbb`
 
 La revisión del visor corresponde al commit de TRACK-VIEW.json, no al presente registro documental. Segunda consulta del job: cotejo de staging, instalación preview y sandbox con success; build/navegador en curso. Siguiente: recepción y verificación de resultados, sin aceptación anticipada.
+
+**Recepción:** resultado failure por comparación HTML; [dictamen parcial, artefacto y diagnóstico](SP2-IE-REC-004-RESULT.md). IE.4 conserva En QA.
