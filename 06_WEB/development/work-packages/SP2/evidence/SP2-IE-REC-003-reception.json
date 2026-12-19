@@ -1,0 +1,158 @@
+{
+  "zip_sha256": "3a79e3c61c128c7d4b1d2aff2e855aa6d27226c2da19c7fe751114f7d064c9e7",
+  "git_blob": "1aa10f95cbb2e70c7e2f407b332069ab32c0c9d6",
+  "size": 394553,
+  "manifest_sha256": "46f0ce413ef1f1c5302b721146977070490376c1c6e23604aff1c1746062a7ae",
+  "maintenance_sha256": "24831932ab7d05e44ce26801eac7441f0d1b45f3d5c357fbca6442169d8e7e5f",
+  "state_inventory_sha256": "8b4b38f7c1f9bc2d7aac815a0a3fcc04c797b74c316234e9c35c95c1a90978c7",
+  "generator_manifest_equal": true,
+  "state_inventory_equal": true,
+  "technical_commit": "9411cc0fc454e60a597cbf3abd3ce16976698d6c",
+  "editorial_commit": "5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f",
+  "source_count": 280,
+  "reference_edges": 426,
+  "coverage": "resolved-reference-graph",
+  "managed_outputs": 381,
+  "generated": 376,
+  "relations": 472,
+  "references": {
+    "resolved": 604,
+    "narrative_preserved": 20,
+    "external": 36
+  },
+  "selective": {
+    "status": "equivalent",
+    "reason": null,
+    "reused": 376,
+    "regenerated": 0
+  },
+  "objects_written_initial": 381,
+  "objects_written_repeat": 0,
+  "repeated_apply_mode": "no-op",
+  "materialization": {
+    "status": "PREVIEW_ONLY",
+    "id": "24831932ab7d05e44ce26801eac7441f0d1b45f3d5c357fbca6442169d8e7e5f",
+    "outputs": 381
+  },
+  "autonomous_build": {
+    "status": "PASS",
+    "scope": "PREVIEW_ONLY",
+    "routes": [
+      "dist/library/book/index.html",
+      "dist/library/book/contents/index.html",
+      "dist/library/book/part-01/index.html",
+      "dist/library/book/part-01/ch-01/index.html",
+      "dist/library/book/part-01/ch-02/index.html",
+      "dist/library/book/part-01/ch-03/index.html",
+      "dist/library/book/part-01/ch-04/index.html",
+      "dist/library/book/part-01/ch-05/index.html",
+      "dist/library/book/part-01/ch-06/index.html",
+      "dist/library/book/part-01/synthesis/index.html",
+      "dist/library/book/glossary/index.html",
+      "dist/library/book/references/index.html",
+      "dist/en/library/book/index.html",
+      "dist/en/library/book/contents/index.html",
+      "dist/en/library/book/part-01/index.html",
+      "dist/en/library/book/part-01/ch-01/index.html",
+      "dist/en/library/book/part-01/ch-02/index.html",
+      "dist/en/library/book/part-01/ch-03/index.html",
+      "dist/en/library/book/part-01/ch-04/index.html",
+      "dist/en/library/book/part-01/ch-05/index.html",
+      "dist/en/library/book/part-01/ch-06/index.html",
+      "dist/en/library/book/part-01/synthesis/index.html",
+      "dist/en/library/book/glossary/index.html",
+      "dist/en/library/book/references/index.html"
+    ],
+    "search": "bilingual Chromium smoke",
+    "sourceRepository": false,
+    "gitBlockedByPath": true
+  },
+  "historical": {
+    "old_count": 376,
+    "new_count": 376,
+    "same_output_hashes": true,
+    "same_entries": true,
+    "old_sha": "38d5dbdbe0b5aa1088a90524e7b3612f17caa1f5"
+  },
+  "test_summary": [
+    "  duration_ms: 1.340898",
+    "  type: 'test'",
+    "  ...",
+    "1..31",
+    "# tests 31",
+    "# suites 0",
+    "# pass 31",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0",
+    "# todo 0",
+    "# duration_ms 749.535672"
+  ],
+  "smoke_log": "\nRunning 2 tests using 1 worker\n\n  ✓  1 [chromium-desktop] › tests/book/e2e.spec.ts:11:3 › Libro · acceso real desde Aprende, índice, búsqueda y cambio de idioma es (2.2s)\n  ✓  2 [chromium-desktop] › tests/book/e2e.spec.ts:11:3 › Libro · acceso real desde Aprende, índice, búsqueda y cambio de idioma en (2.3s)\n\n  2 passed (15.9s)\n",
+  "members": {
+    "apply-1.json": {
+      "bytes": 117624,
+      "sha256": "c2e543c0d65fa4342f3530164b934f25488b0173e488f5dc6fda70389ceb4cb4"
+    },
+    "apply-2.json": {
+      "bytes": 529,
+      "sha256": "7b460b1e190e52b63e0f12823d74d8413350e2902a76bca0e793e2a7f7a35efb"
+    },
+    "autonomous-build.json": {
+      "bytes": 1343,
+      "sha256": "e2803e037de82ed5460212fd26b3ad8953305f9f282693d1460a71e85031d4a8"
+    },
+    "autonomous-smoke.txt": {
+      "bytes": 349,
+      "sha256": "095da6caf4e2cda1146d3c25813986d8fc59f1a77b7f80275afb0458924fc6f1"
+    },
+    "book-sync-tests.txt": {
+      "bytes": 5915,
+      "sha256": "f1f48c4aaef6b23efdd4a8ac9515f50a3403c9081c6de32f0cb271c2b21eb63e"
+    },
+    "generator-manifest-1.json": {
+      "bytes": 583210,
+      "sha256": "46f0ce413ef1f1c5302b721146977070490376c1c6e23604aff1c1746062a7ae"
+    },
+    "generator-manifest-2.json": {
+      "bytes": 583210,
+      "sha256": "46f0ce413ef1f1c5302b721146977070490376c1c6e23604aff1c1746062a7ae"
+    },
+    "maintenance-manifest.json": {
+      "bytes": 299236,
+      "sha256": "24831932ab7d05e44ce26801eac7441f0d1b45f3d5c357fbca6442169d8e7e5f"
+    },
+    "materialization.json": {
+      "bytes": 183,
+      "sha256": "9e64256a2cd128e1f56227b16e5662c7444b12e8b14b244c8620abc569babc31"
+    },
+    "playwright-report/index.html": {
+      "bytes": 521958,
+      "sha256": "924671955b302298b2426dea89549c4b239b8347005530b2e493f1f3e45bdedb"
+    },
+    "preview-1.json": {
+      "bytes": 202,
+      "sha256": "d5b23dee8fd43e305a707bed902ba1767786e9e95e55a58d2f266dc65d00d94e"
+    },
+    "preview-2.json": {
+      "bytes": 202,
+      "sha256": "ae0958bf219aaa4b6396ebce9767ef4b13722fa88e5573b5d239eb97de18fd87"
+    },
+    "state-files-1.sha256": {
+      "bytes": 73220,
+      "sha256": "8b4b38f7c1f9bc2d7aac815a0a3fcc04c797b74c316234e9c35c95c1a90978c7"
+    },
+    "state-files-2.sha256": {
+      "bytes": 73220,
+      "sha256": "8b4b38f7c1f9bc2d7aac815a0a3fcc04c797b74c316234e9c35c95c1a90978c7"
+    },
+    "sync-1.json": {
+      "bytes": 248389,
+      "sha256": "ee7a0ef83e6ecd8b3dbed6a9c3801ecf600cde2df5f935260b843a6eaea2bb30"
+    },
+    "sync-2.json": {
+      "bytes": 248395,
+      "sha256": "b5e80cd4dd9e289b97e9500264ac7c99073b5b01ce6ccd98689061b17b110f38"
+    }
+  }
+}
