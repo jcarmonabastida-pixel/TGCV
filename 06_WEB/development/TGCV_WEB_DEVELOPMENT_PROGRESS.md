@@ -587,3 +587,7 @@ IMP-001 completado: rama web/pt2-6-legal-001 idéntica a base d828da84458d50fe49
 ## PT1.7-CLOSE-001 · Cierre de F1 con reservas · 2026-12-19
 
 Dirección confirma H1–H5, acepta PT1.7 y autoriza cierre F1 con reservas y TRACK. [Acta de cierre](work-packages/EXEC-002/PT1.7-CLOSE-001.md). QA focalizada COR-001 180/180 PASS y COR-002 36/36 PASS, run inicial con 37 fallos recuperados en ámbito corregido; no sumar casos solapados. Candidato [f9dc540a752c38e58d23e603a5d50d0d6d78eb45](https://github.com/jcarmonabastida-pixel/TGCV/commit/f9dc540a752c38e58d23e603a5d50d0d6d78eb45) integrado por fast-forward verificado en web/integration-current-001. F1: 7/7 aceptados; reservas de accesibilidad y producción F5, Libro preview-only, legal dev-only y R02–R09, contacto inactivo, F3/F4 vigentes. Sin main, publicación, activación de funciones pendientes o autorización de nuevos trabajos. TRACK por procedimiento canónico.
+
+## SP2-IE-CLOSE-001 · Cierre de IE.1 e IE.3 (2026-12-19)
+
+Dirección acepta y autoriza el [cierre de SP2-IE.1 y SP2-IE.3 con reservas](work-packages/SP2/SP2-IE-CLOSE-001.md) y sincronización TRACK. Contrato/admisión de Parte I inicial y derivado ES/EN en previsualización aislada; REC-002 acredita 278 entradas y tres manifiestos idénticos, con custodia histórica. IE.2, IE.4 e IE.5 siguen abiertos. Sin promoción, publicación, modificación editorial o main. Siguiente REC-003 según reservas; recepción TRACK se documentará tras verificación.
