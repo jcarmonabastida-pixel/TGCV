@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "auditBase": "d828da84458d50fe493e7ea980727aba5fe25280",
+  "auditReportSha256": "90433c679f71dbd30addd393d61797db150ebf14dc98c203bedb441c29161963",
+  "status": "pending-review",
+  "components": [
+    {
+      "name": "katex",
+      "version": "0.16.22",
+      "license": "MIT",
+      "exactMatches": 59,
+      "noticePath": null,
+      "review": "pending"
+    },
+    {
+      "name": "@fontsource/ibm-plex-sans",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "exactMatches": 48,
+      "noticePath": null,
+      "review": "pending"
+    },
+    {
+      "name": "pagefind",
+      "version": "1.6.0",
+      "license": "MIT",
+      "noticePath": null,
+      "review": "pending"
+    },
+    {
+      "name": "mark.js",
+      "version": "8.11.1",
+      "license": "MIT",
+      "noticePath": null,
+      "review": "pending"
+    }
+  ],
+  "releaseConditions": [
+    "complete distributed bundle inventory",
+    "verified upstream notices",
+    "asset rights review",
+    "F4 dependencies and assets review",
+    "legal approval"
+  ],
+  "ownAssets": {
+    "policy": "explicit identification only",
+    "grant": false
+  }
+}
