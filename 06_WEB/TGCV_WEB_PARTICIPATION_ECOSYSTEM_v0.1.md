@@ -88,3 +88,7 @@ Primero comprobar, con revisión humana y recorridos de usuarios, si cada públi
 - [Conecta Experience v0.3](TGCV_WEB_CONECTA_EXPERIENCE_v0.3.md), [Conecta Copy v0.3](TGCV_WEB_CONECTA_COPY_v0.3.md), [detalle del ecosistema](TGCV_WEB_PARTICIPATION_DETAIL_COPY_v0.1.md) y [guía de contribución](TGCV_WEB_CONTRIBUTION_GUIDE_COPY_v0.1.md): diseño aprobado, candidato pendiente de validación.
 - [Work Packages](development/TGCV_WEB_WORK_PACKAGES.md): PT2.5 guía bilingüe; PT2.6 políticas y condiciones de activación.
 - Integración de referencia: [`web/integration-current-001` en e7c7c333](https://github.com/jcarmonabastida-pixel/TGCV/commit/e7c7c3337795b68ace61e879ecf942b4b6499bc7).
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+Aplicar DEC-05: sin cesión automática; permiso limitado de evaluación, incorporación y licencia expresas, reconocimiento, acuerdos específicos y privacidad. Contacto requiere autorización separada aun tras PT2.6.
+Fuente editorial: [corpus legal aprobado](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Condición de producción DEC-WEB-PT2.6-PROD-F4. Esta adenda prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación.
