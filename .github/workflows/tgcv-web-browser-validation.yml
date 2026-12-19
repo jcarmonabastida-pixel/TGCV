@@ -23,6 +23,7 @@ on:
           - moi
           - book
           - book-maintenance
+          - book-fidelity
           - cta
           - conecta
           - conecta-limites
@@ -37,7 +38,7 @@ permissions:
 
 jobs:
   browser:
-    if: inputs.mode != 'license-audit' && inputs.mode != 'legal' && inputs.mode != 'book-maintenance'
+    if: inputs.mode != 'license-audit' && inputs.mode != 'legal' && inputs.mode != 'book-maintenance' && inputs.mode != 'book-fidelity'
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective') && 60 || 45 }}
     strategy:
@@ -521,5 +522,119 @@ jobs:
         with:
           name: tgcv-book-maintenance-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/tgcv-book-maintenance-evidence
+          retention-days: 7
+          if-no-files-found: warn
+
+  book-fidelity:
+    if: inputs.mode == 'book-fidelity'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Validate authorized candidate inputs
+        env:
+          BRANCH: ${{ inputs.candidate_branch }}
+          SHA: ${{ inputs.candidate_sha }}
+        run: |
+          test "$BRANCH" = web/sp2-ie-rec-004
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$GITHUB_WORKFLOW_SHA" = "$SHA"
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: refs/heads/${{ inputs.candidate_branch }}
+          persist-credentials: false
+      - name: Verify fixed technical revision
+        env:
+          SHA: ${{ inputs.candidate_sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SHA"
+          mkdir -p "$RUNNER_TEMP/tgcv-book-fidelity-evidence"
+          printf 'Technical candidate: %s\nWorkflow: %s\n' "$SHA" "$GITHUB_WORKFLOW_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Install locked dependencies and test synchronization contracts
+        working-directory: web
+        run: |
+          set -euo pipefail
+          test "$(npm --version)" = 10.9.9
+          npm ci --engine-strict --strict-peer-deps --include=optional
+          node --test scripts/book-sync/*.test.mjs | tee "$RUNNER_TEMP/tgcv-book-fidelity-evidence/book-sync-tests.txt"
+      - name: Generate exact admitted corpus and verify editorial fidelity
+        id: fidelity_stage
+        working-directory: web
+        run: |
+          set -euo pipefail
+          editorial=$(node -p "require('./scripts/book-sync/admission.json').editorial_commit")
+          [[ "$editorial" =~ ^[0-9a-f]{40}$ ]]
+          if ! git cat-file -e "$editorial^{commit}"; then git fetch --no-tags --depth=1 origin "$editorial"; fi
+          git cat-file -e "$editorial^{commit}"
+          evidence="$RUNNER_TEMP/tgcv-book-fidelity-evidence"
+          rc=0
+          node scripts/book-sync/sync.mjs --stage > "$evidence/sync.json" || rc=$?
+          test "$rc" = 1
+          stage=$(node --input-type=module - "$evidence/sync.json" <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const r=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          if (r.status!=='STOP'||r.determinism!=='PASS'||r.validation.status!=='PASS'||!r.staging) throw new Error('Rejected staging');
+          console.log(r.staging);
+          NODE
+          )
+          cp "$stage/manifest.json" "$evidence/manifest.json"
+          node scripts/book-sync/fidelity-audit.mjs stage "$stage" "$RUNNER_TEMP/tgcv-fidelity-expectations.json" "$evidence/stage-audit.json"
+          node scripts/book-sync/audit-svg.mjs "$evidence/svg-paint-inventory.json"
+          node scripts/book-sync/preview.mjs "$stage" > "$evidence/preview.json"
+          preview=$(node -p "require('$evidence/preview.json').root")
+          test "$(node -p "require('$evidence/preview.json').status")" = PREVIEW_ONLY
+          printf 'preview=%s\n' "$preview" >> "$GITHUB_OUTPUT"
+      - name: Install locked dependencies in preview
+        env:
+          PREVIEW: ${{ steps.fidelity_stage.outputs.preview }}
+        run: |
+          set -euo pipefail
+          cd "$PREVIEW/web"
+          npm ci --engine-strict --strict-peer-deps --include=optional --prefer-offline
+          npm exec -- playwright install --with-deps --no-shell chromium
+      - name: Prepare approved Chromium sandbox
+        id: fidelity_sandbox
+        working-directory: web
+        run: bash ../.github/scripts/tgcv-chromium-sandbox.sh prepare
+      - name: Build once and verify every chapter in themes and five viewports
+        env:
+          PREVIEW: ${{ steps.fidelity_stage.outputs.preview }}
+          TGCV_BOOK_PREVIEW: '1'
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.fidelity_sandbox.outputs.executable }}
+          TGCV_FIDELITY_EVIDENCE: ${{ runner.temp }}/tgcv-book-fidelity-evidence
+        run: |
+          set -euo pipefail
+          cd "$PREVIEW/web"
+          test -x "$TGCV_CHROMIUM_EXECUTABLE"
+          setpriv --no-new-privs npm exec -- playwright test tests/book/fidelity.spec.ts --project=chromium-desktop --reporter=list --output="$RUNNER_TEMP/tgcv-fidelity-local-results" | tee "$TGCV_FIDELITY_EVIDENCE/render-tests.txt"
+      - name: Verify the built HTML even if interactive checks fail
+        if: always() && steps.fidelity_stage.outcome == 'success'
+        working-directory: web
+        env:
+          PREVIEW: ${{ steps.fidelity_stage.outputs.preview }}
+          TGCV_FIDELITY_EVIDENCE: ${{ runner.temp }}/tgcv-book-fidelity-evidence
+        run: |
+          set -euo pipefail
+          test -d "$PREVIEW/web/dist"
+          node scripts/book-sync/fidelity-audit.mjs html "$PREVIEW/web/dist" "$RUNNER_TEMP/tgcv-fidelity-expectations.json" "$TGCV_FIDELITY_EVIDENCE/html-audit.json"
+      - name: Remove protected Chromium sandbox
+        if: always() && steps.fidelity_sandbox.outputs.directory != ''
+        env:
+          TGCV_CHROMIUM_DIRECTORY: ${{ steps.fidelity_sandbox.outputs.directory }}
+        run: bash .github/scripts/tgcv-chromium-sandbox.sh cleanup "$TGCV_CHROMIUM_DIRECTORY"
+      - name: Preserve fidelity evidence (reports and hashes only)
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: tgcv-book-fidelity-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tgcv-book-fidelity-evidence
           retention-days: 7
           if-no-files-found: warn
