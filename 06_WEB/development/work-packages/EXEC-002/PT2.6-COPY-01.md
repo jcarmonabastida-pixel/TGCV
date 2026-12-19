@@ -57,3 +57,10 @@ Contributing does not automatically transfer rights or imply acceptance. Evaluat
 
 ## Control editorial interno (no publicar)
 Antes de publicación: confirmar titular y facultades, inventario por activo y marcas de licencia, avisos THIRD-PARTY-NOTICES/LICENSES, derechos de imágenes y libro, reservas F3, enlaces ES/EN reales, fecha y versión. No presentar Apache/CC como ya aplicadas a activos no identificados; revisar textos oficiales y jurisdicción con asesoramiento jurídico. Contacto inactivo, libro preview-only, F4 futuro. Reconciliar Blueprint/Copy/Experience tras aprobación. No cambios web, TRACK, main.
+
+## Propuesta visual de licencias · custodia
+[Especificación e inventario de iconos](PT2.6-LICENSING-VISUAL-001/README.md).
+
+![Resumen visual ES](PT2.6-LICENSING-VISUAL-001/summary-es.svg)
+
+[Resumen EN](PT2.6-LICENSING-VISUAL-001/summary-en.svg). Ocho iconos SVG independientes, recreados conceptualmente; pendiente aprobación y validación visual. No implementación.
