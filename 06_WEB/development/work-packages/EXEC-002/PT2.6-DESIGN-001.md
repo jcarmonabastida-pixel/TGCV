@@ -195,3 +195,6 @@ Bloque 4 aceptado y cerrado documentalmente. COPY-05 aceptado. Próximo bloque 5
 
 ## IMP-003 · Integración visual
 [PT2.6-IMP-003](PT2.6-IMP-003.md): resumen visual ES/EN, iconos, anclas y tablas implementados en fuentes, verificados remotamente. Validación visual y build pendientes. Próximo IMP-004.
+
+## IMP-004 · Navegación legal
+[PT2.6-IMP-004](PT2.6-IMP-004.md): integración parcial, pendiente guía contribución y validación de control de disponibilidad. No cierre.
