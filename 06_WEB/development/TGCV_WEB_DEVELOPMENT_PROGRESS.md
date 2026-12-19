@@ -577,3 +577,6 @@ Dirección acepta la guía ES/EN de contribución y Conecta con los tres realces
 
 ## Reconciliación PT2.6-COPY-05 · 2026-12-19
 PT2.6: arquitectura, cinco decisiones y cuatro COPY ES/EN aprobados editorialmente; COPY-05 en curso, 16 maestros específicos/estratégicos reconciliados mediante adendas verificadas, requisitos F4 incorporados documentalmente. Pendientes matriz rutas, contraste final copy, derechos, titular/hosting, auditoría dinámica, revisión jurídica e implementación. Contacto inactivo. TRACK no sincronizado en este bloque.
+
+## Aceptación de Dirección · 2026-12-19
+PT2.6 bloque 4 aceptado y cerrado documentalmente; bloque 5 autorizado, aún no ejecutado. TRACK pendiente de sincronización canónica.
