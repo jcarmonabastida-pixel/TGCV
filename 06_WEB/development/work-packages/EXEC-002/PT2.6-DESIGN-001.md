@@ -201,3 +201,6 @@ Bloque 4 aceptado y cerrado documentalmente. COPY-05 aceptado. Próximo bloque 5
 
 ## Consolidación IMP-004 · 2026-12-19
 IMP-004 completado en fuente tras consolidar disponibilidad y guía contribución; validación pendiente IMP-006. Próximo IMP-005.
+
+## IMP-005 · Infraestructura de licencias
+[PT2.6-IMP-005](PT2.6-IMP-005.md) en curso. Infraestructura y colector de avisos custodiados, ejecución y revisión pendientes. [Diagrama disponibilidad legal](PT2.6-LEGAL-AVAILABILITY-001.svg) custodiado.
