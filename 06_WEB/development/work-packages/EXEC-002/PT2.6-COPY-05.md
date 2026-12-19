@@ -32,3 +32,6 @@ Adendas verificadas por igualdad remota:
 | Mandato PT4 | 8f0cb9401305ecbe8386d16c3066d1eb71a0a0eb |
 | Development Progress | 5105939fd7cc80a7dd89dbbc33ce6ce6451cc101 |
 Total 19 documentos reconciliados mediante adendas. Pendiente matriz rutas ES/EN sobre integración vigente, contraste exhaustivo de copy público y fuentes legales, aceptación COPY-05. No se acredita implementación ni cierre.
+
+## Tercer bloque · Arquitectura de integración
+[PT2.6-ROUTES-001](PT2.6-ROUTES-001.md): propuesta de ocho rutas, seis enlaces footer por idioma, anclas estables, sidebar y enlaces contextuales contrastados con componentes actuales. Pendiente aprobación, comprobación de colisiones y contraste editorial exhaustivo. No cierre.
