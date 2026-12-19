@@ -186,3 +186,6 @@ Aprobado el 2026-12-19. Cuatro documentos editoriales aprobados; reconciliación
 
 ## Aceptación de Dirección · 2026-12-19
 Bloque 4 aceptado y cerrado documentalmente. COPY-05 aceptado. Próximo bloque 5: implementación ES/EN sobre rama candidata derivada de web/integration-current-001. Producción condicionada a F4 operativo y resolución de reservas.
+
+## Bloque 5 · Inicio
+[PT2.6-IMP-001](PT2.6-IMP-001.md): rama web/pt2-6-legal-001 creada y verificada, plan de seis unidades custodiado. Próximo IMP-002.
