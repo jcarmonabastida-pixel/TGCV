@@ -141,3 +141,6 @@ Custodia compartida con [PT2.6-COPY-PLAN-001](PT2.6-COPY-PLAN-001.md). Complemen
 
 ## Aprobación de arquitectura · 2026-12-19
 Dirección aprueba cuatro documentos legales bilingües, footer global y enlaces contextuales, y orden de redacción COPY-PLAN-001. Bloque 1 cerrado; bloque 4 autorizado para redacción condicional. Reservas de auditoría y publicación vigentes.
+
+## COPY-01 · Candidato editorial
+[Licencias y reutilización ES/EN](PT2.6-COPY-01.md), v0.1, pendiente de aprobación y revisión jurídica; no concede licencias ni autoriza publicación.
