@@ -27,3 +27,7 @@ Confirmar titular/responsable y jurisdicción, contacto jurídico y datos public
 ## Siguiente actuación
 
 Completar inventario reproducible del checkout exacto y observación de navegador; después resolver decisiones de Dirección. No modificar TRACK, main ni implementación. La arquitectura sigue pendiente de aprobación explícita; la autorización de avanzar permite inspección, no aprobación legal.
+
+## Bloque 2.2 · Protocolo de inventario reproducible
+
+Inspeccionar mediante git grep y git ls-tree el SHA d828da84458d50fe493e7ea980727aba5fe25280, sin checkout ni modificación. Acotar código a web/src, web/public y configuración; excluir contenido editorial de la búsqueda de APIs cuando proceda y separar enlaces de solicitudes automáticas. Inventariar archivos LICENSE/COPYING/NOTICE/ATTRIBUTION y fuentes en web y documentos de licencias del repositorio; extraer licencias de package-lock con Python, diferenciando dependencias de desarrollo. Conservar resultados como evidencia, revisar falsos positivos y completar observación en navegador limpio (red, almacenamiento, cookies, cabeceras). Estado: protocolo preparado; ejecución local y resultados pendientes. No lanzar Actions ni modificar TRACK. Actualizar este expediente con resultados y verificar remotamente antes de cerrar el bloque.
