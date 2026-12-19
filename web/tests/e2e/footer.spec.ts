@@ -1,6 +1,26 @@
 import { expect, test } from '@playwright/test';
-import { homeRoutes, investigateRoutes, exploreRoutes, learnRoutes, experimentRoutes, connectRoutes } from '../../src/lib/site-navigation';
+import { homeRoutes, investigateRoutes, exploreRoutes, learnRoutes, experimentRoutes, connectRoutes, contributionRoutes, available, sections, site } from '../../src/lib/site-navigation';
 for (const lang of ['es', 'en'] as const) {
+  test('Descubre TGCV — navegación global ' + lang, async ({ page }) => {
+    const group = page.locator('footer.footer .footer__group').first();
+    for (const route of [homeRoutes[lang], ...sections.map((id) => available[id][lang]), contributionRoutes[lang]]) {
+      expect((await page.goto(route))?.status(), route).toBe(200);
+      await expect(group.getByRole('heading')).toHaveText(site[lang].discover);
+      await expect(group.getByRole('link')).toHaveCount(sections.length);
+      for (const id of sections) {
+        const link = group.getByRole('link', { name: site[lang].navigation[id], exact: true });
+        await expect(link).toBeVisible();
+        await expect(link).toHaveAttribute('href', available[id][lang]);
+      }
+    }
+    const explore = group.getByRole('link', { name: site[lang].navigation.explore, exact: true });
+    const destination = new URL(available.explore[lang], page.url()).href;
+    await explore.focus();
+    await expect(explore).toBeFocused();
+    await explore.press('Enter');
+    await expect(page).toHaveURL(destination);
+  });
+
   test('Footer común ' + lang, async ({ page }) => {
     let geometry: number[][] | undefined;
     let reference: Buffer | undefined;
