@@ -151,3 +151,6 @@ Dirección aprueba cuatro documentos legales bilingües, footer global y enlaces
 ![Resumen visual ES](PT2.6-LICENSING-VISUAL-001/summary-es.svg)
 
 [Resumen EN](PT2.6-LICENSING-VISUAL-001/summary-en.svg). Ocho iconos SVG independientes, recreados conceptualmente; pendiente aprobación y validación visual. No implementación.
+
+## COPY-01 · Aprobación
+Dirección aprueba contenido ES/EN, resumen visual e integración posterior el 2026-12-19. Próximo COPY-02. Reconciliación de maestros y reservas de publicación pendientes.
