@@ -5,9 +5,14 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import {
+  remarkBookFidelity,
+  rehypeBookFidelity
+} from './book-fidelity-render.mjs';
+
 
 export default defineConfig({
-  markdown: { remarkPlugins: [remarkMath, remarkLegalAvailability], rehypePlugins: [[rehypeKatex, { output: 'htmlAndMathml', trust: false, throwOnError: true }]] },
+  markdown: { remarkPlugins: [remarkMath, remarkLegalAvailability, remarkBookFidelity], rehypePlugins: [rehypeBookFidelity, [rehypeKatex, { output: 'htmlAndMathml', trust: false, throwOnError: true }]] },
   vite: {
     preview: { strictPort: env.TGCV_PLAYWRIGHT_PREVIEW === '1' },
   },
