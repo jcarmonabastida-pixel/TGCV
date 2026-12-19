@@ -6,11 +6,11 @@ id,control,criterio,estado
 "05","SVG","Inventario y huellas; contraste y significado",parcial
 "06","Matemática y tablas","KaTeX MathML y datos preservados",parcial
 "07","Determinismo","Dos regeneraciones mismas huellas",acreditado_preview
-$1,acreditado_preview
-$1,acreditado_preview
+"08","Idempotencia","Segunda ejecución sin diff",acreditado_preview
+"09","Incremental","Equivalencia completa incluidas bajas y renombrados",acreditado_preview
 "10","Seguridad","Sin escritura editorial ni rutas fuera de ámbito",acreditado_preview
-$1,acreditado_preview
+"11","Build","Autónomo sin acceso editorial",acreditado_preview
 "12","QA","Navegadores temas responsive teclado búsqueda y regresión",acreditado_preview
 "13","STOP","No promoción ante fallo",acreditado_preview
-$1,acreditado_preview
+"14","Restauración","Recuperar versión exacta anterior",acreditado_preview
 "15","Publicación","F5 autorización separada y selección verificable",reservado_F5

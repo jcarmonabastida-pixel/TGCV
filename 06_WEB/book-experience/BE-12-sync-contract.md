@@ -1,6 +1,6 @@
 # BE-12 · Contrato de sincronización v0.1
 
-Estado: alternativa B seleccionada por Dirección; expediente para aceptación integral de diseño. No implementación autorizada.
+Estado: alternativa B seleccionada por Dirección y mandato autorizado en PT2.4-IMPL-001; mecanismo y procedimiento aceptados con reservas en [SP2-IE-CLOSE-002](../development/work-packages/SP2/SP2-IE-CLOSE-002.md). Alcance PREVIEW_ONLY, sin promoción ni publicación; IE.4 pendiente.
 
 ## Entradas y autoridad
 Fuente única strategy/transformational-value-learning, revisión inicial 5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f, raíz 05_ASSETS/TRANSFORMATIONAL_VALUE. Admitir mediante lista explícita de IDs, revisiones y actas; 12 capítulos ES/EN, dos síntesis, 86 términos, 178 SVG; bibliografía sujeta a BE-10. No admitir borradores por presencia en árbol. Contrastar permisos y fuente técnica exacta. PoC excluida como fuente.
@@ -19,4 +19,4 @@ Manifiesto JSON, matriz de validación, informe de diferencias, hashes y commits
 
 ## Procedimiento de mantenimiento · REC-003
 
-[Candidato de procedimiento permanente](BE-12-update-procedure.md) y [expediente REC-003](../development/work-packages/SP2/SP2-IE-REC-003.md). Implementación aislada pendiente QA/aceptación; no modifica las puertas ni certifica los controles pendientes.
+[Procedimiento permanente vigente](BE-12-update-procedure.md), [dictamen REC-003-RESULT](../development/work-packages/SP2/SP2-IE-REC-003-RESULT.md) y [cierre aceptado IE.2/IE.5](../development/work-packages/SP2/SP2-IE-CLOSE-002.md). Implementación validada e integrada al SHA 9411cc0fc454e60a597cbf3abd3ce16976698d6c, con reservas de fixtures, rendimiento y fallback conservador; no modifica las puertas ni certifica los controles pendientes de IE.4.
