@@ -237,3 +237,7 @@ The submission channel is not yet available. For now, you can prepare your propo
 [Return to Connect](/en/connect/)
 
 [Learn about the ecosystem vision](/en/library/guides/participation-ecosystem/)
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+Enlazar Licencias y reutilización / Licensing and reuse y Privacidad / Privacy; aportación no implica cesión automática, aceptación ni coautoría; acordar licencia compatible antes de incorporación. Mantener canal inactivo.
+Fuente editorial: [corpus legal aprobado](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Condición de producción DEC-WEB-PT2.6-PROD-F4. Esta adenda prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación.
