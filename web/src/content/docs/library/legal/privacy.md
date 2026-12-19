@@ -29,3 +29,7 @@ Según la normativa aplicable y sus condiciones, puedes ejercer acceso, rectific
 
 ## Seguridad y cambios
 TGCV aplica un enfoque de seguridad y privacidad proporcional a los tratamientos. Los cambios que incorporen nuevos tratamientos deberán evaluarse antes de su activación. [PENDIENTE: verificar medidas reales y necesidad de información sobre decisiones automatizadas, fuentes indirectas u otros extremos aplicables]. Fecha y versión: [PENDIENTE].
+
+## Información relacionada
+
+- [Cookies y almacenamiento](/library/legal/storage/)
