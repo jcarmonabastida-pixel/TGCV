@@ -1,0 +1,21 @@
+# PT2.6-AUDIT-004 · Integridad acumulativa
+
+Fecha 2026-12-19. Estado: primera pasada de ascendencia verificada; equivalencia de contenido pendiente. Base d828da84458d50fe493e7ea980727aba5fe25280, web/integration-current-001.
+
+| Referencia | Resultado | Commits detrás |
+|---|---|---:|
+| 1681a66245285c8986d2c1c0aca7bb46357a3634 PT1.5 | Ancestro | 68 |
+| 83e44905f52563cae8ac7c6f92c8417a3479df55 CTA | Ancestro | 9 |
+| 87f72ce820c13250579e1ffb3c4acbaa9920f1ed PT2.3 final | Ancestro | 183 |
+| df62fced7b1b48f1cb3ba0bc81266ab5831e740a PT2.4 | Ancestro | 83 |
+| web/pt2-4-f2-f3-integrated | Ancestro | 72 |
+| web/pt3-6-integration | Ancestro | 169 |
+| web/moi-prototype-001 | Ancestro | 23 |
+| b34891fcf06b29f32d3cc5ca3718ad8fdde203bc MOI | Ancestro | 23 |
+| da0bd825df0569191341c118d7c602ac85b03403 Starlight | Ancestro | 328 |
+| 33298f5fb3429af48699f4ab27467a8cac171de4 Starlight correctivo | Ancestro | 53 |
+| web/pt2-5-contribution-001 | Idéntico | 0 |
+| web/pt3-5-lot-04-starlight / 04f14de554ba375c7782974e406df8c1c020a5a6 | Divergente, 15 commits propios, 267 archivos en comparación | 326 |
+| web/pt2-3-search-001; web/pt3-7-validation | 404 | No determinado |
+
+Ascendencia no garantiza ausencia de regresiones posteriores. Contrastar TRACK y expedientes de aceptación, resolver divergencia por equivalencia editorial/funcional y recuperar SHA de PT3.7. No fusionar ramas históricas automáticamente. No modificar implementación, TRACK ni main. Demostrador F4: auditoría prospectiva separada pendiente.
