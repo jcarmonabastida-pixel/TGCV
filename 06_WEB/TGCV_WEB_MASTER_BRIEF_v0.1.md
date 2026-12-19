@@ -2078,3 +2078,7 @@ Candidato temático `web/theme-001` en `0903c7ee020c4d89bb9d79cbf65ed7d9465a7747
 ### DEC-WEB-SCI-001 (2026-12-16)
 
 Dirección aprueba comunicación científica mediante contenidos de Investigación y fichas resumen F3 ES/EN, sin enlaces ni exposición de artefactos internos. Mantener referencias externas, fuentes originales de datos, trazabilidad interna y reservas científicas. No se exige acceso público a originales; STOP materiales y permisos siguen vigentes. Cierre administrativo PT3.4 sujeto a contraste de criterios restantes y TRACK; no equivale a verificación material integral.
+
+## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
+Condición de salida a producción: F4 Demostrador Integrado operativo, guía y aceptación funcional, corpus legal completo y validado. Redacción pública en presente desde versión objetivo; estados internos históricos intactos. DEC-01 a DEC-05 y COPY-01 a COPY-04 aprobados editorialmente; derechos, titular, hosting, auditoría dinámica y revisión jurídica pendientes.
+Fuente: [PT2.6-DESIGN-001](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Esta adenda prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación. DEC-WEB-PT2.6-PROD-F4.
