@@ -56,3 +56,6 @@ Documento sobrio, índice accesible, tabla de tecnologías ES/EN con adaptación
 
 ## Correctivo transversal de Dirección · 2026-12-19
 La salida a producción de TGCV Web requiere el Demostrador Integrado TGCV implementado y operativo. El corpus público ES/EN se redacta en presente desde esa versión objetivo; no describirlo como experiencia futura. Las afirmaciones de funcionamiento, licencias y privacidad quedan condicionadas a la verificación de F4 y del despliegue final. Los estados históricos y controles internos mantienen el estado real de desarrollo. Aplicar también a Blueprint, Copy, Experience, guía y demás contenidos públicos durante reconciliación. No autoriza publicación ni activa contacto.
+
+## Aprobación de Dirección · 2026-12-19
+Aprobado COPY-04 ES/EN, tabla, matriz, presentación y correctivo de producción con Demostrador operativo. Reservas de validación y revisión jurídica vigentes. Sin publicación.
