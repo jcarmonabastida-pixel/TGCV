@@ -166,3 +166,6 @@ Aprobado el 2026-12-19, con reservas institucionales y jurídicas. Próximo COPY
 
 ## COPY-03 · Aprobación
 Aprobado el 2026-12-19, con reservas operativas y jurídicas. Matriz interna custodiada en COPY-03. Próximo COPY-04.
+
+## COPY-04 · Candidato editorial
+[Cookies y almacenamiento ES/EN](PT2.6-COPY-04.md), v0.1, incluye tabla pública y matriz interna; pendiente aprobación, auditoría dinámica y revisión jurídica. Sin publicación.
