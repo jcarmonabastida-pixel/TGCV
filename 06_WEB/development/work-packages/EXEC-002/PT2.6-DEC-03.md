@@ -15,3 +15,6 @@ Hero TGCV-HERO-001: procedencia ImageGen documentada; distinguir condiciones con
 ![Regímenes específicos TGCV](PT2.6-SPECIFIC-RIGHTS-001.svg)
 
 No extender exclusiones a materiales ya válidamente licenciados ni a usos permitidos por ley. Identificar excepciones junto al activo y en Licencias y reutilización. No activar contacto, publicar libro ni aplicar licencias todavía. Sin cambios web, TRACK, F4 ni main.
+
+## Aprobación de Dirección · 2026-12-19
+Dirección aprueba régimen editorial específico del libro compatible con apertura del conocimiento; identidad excluida de licencias generales con usos referenciales legítimos; imágenes IA según derechos efectivos y posible apertura posterior. No concede licencias ni autoriza publicación.
