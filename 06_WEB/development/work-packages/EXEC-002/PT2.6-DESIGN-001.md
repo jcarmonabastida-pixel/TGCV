@@ -127,3 +127,6 @@ DEC-04 aprobada expresamente el 2026-12-19; sustituye estado pendiente. Datos op
 
 ## DEC-05 · Propuesta presentada
 [PT2.6-DEC-05](PT2.6-DEC-05.md) y [modelo gobernanza progresiva](PT2.6-PARTICIPATION-GOVERNANCE-001.svg): condiciones proporcionales, sin cesión automática, contacto inactivo hasta autorización separada. Pendiente aprobación.
+
+## DEC-05 · Aprobación y cierre del bloque estratégico
+DEC-05 aprobada expresamente el 2026-12-19. DEC-01 a DEC-05 aprobadas; bloque estratégico completado. Reservas de auditoría, aprobación sustantiva de arquitectura y datos operativos pendientes. Redacción condicional ES/EN siguiente; no publicación ni contacto.
