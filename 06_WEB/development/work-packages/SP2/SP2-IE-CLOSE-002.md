@@ -24,3 +24,14 @@ Base técnica previa `f9dc540a752c38e58d23e603a5d50d0d6d78eb45`; candidato valid
 Aplicar DEC-WEB-TRACK-007 exclusivamente a IE.2 e IE.5 desde Pendiente de aceptación a Aceptado y cerrado, Con reservas, WP. Corte de partida [9526bb1662cf9b72b9008b12511f74f6e0a84ff3](https://github.com/jcarmonabastida-pixel/TGCV/commit/9526bb1662cf9b72b9008b12511f74f6e0a84ff3), 46 WP / 181 registros / 36 cerrados. Corte esperado tras sincronización 46 WP / 183 registros / 38 cerrados, F2 10/13, 5 pendientes, 3 autorizados, cero en QA o pendiente de aceptación. Verificar los cuatro productos, prefijo histórico, lectura remota y visor; registrar resultado solo tras comprobación.
 
 **Siguiente:** REC-004, IE.4, cotejo integral de fidelidad editorial y visual según controles 02/03/05/06 y QA proporcional, a partir de la nueva rama acumulativa. No cerrar SP2-IE completo aún.
+
+## Recepción y sincronización TRACK · PASS
+
+[Corte atómico fc9f4a7fc22f5383d197da75be7f25f97f5921bf](https://github.com/jcarmonabastida-pixel/TGCV/commit/fc9f4a7fc22f5383d197da75be7f25f97f5921bf), exclusivamente cuatro productos. check (181), apply con SHA-256 de partida fijado y check (183); prefijo histórico idéntico, únicamente IE.2 e IE.5 pasan de Pendiente de aceptación a Aceptado y cerrado, Con reservas, WP. Recuperación independiente por SHA de track.py y cuatro productos, coincidencia byte a byte, check PASS. **46 WP, 183 registros, 38 cerrados (82,6 %), F2 10/13 (76,9 %), 5 pendientes, 3 autorizados, cero en ejecución, QA y pendiente de aceptación.** [Visor público](https://jcarmonabastida-pixel.github.io/TGCV-Tracking/) comprobado sincronizado en revisión exacta fc9f4a7fc22f5383d197da75be7f25f97f5921bf; ambos WP aceptados y cerrados, histórico 183 resultados y ambas transiciones; descarga «Huella verificada · fc9f4a7f». Sin redepliegue del visor. Huellas:
+
+- WP-HISTORY.csv: `9d4800dfa8e4e5ea038e03775706186337100a570415adbe9ac1c80dc62c0f35`
+- WP-STATUS.csv: `4444bbb65fcbba5fa86348f9d8fcc45cc3a10905fc1abed76fb08f1c305d2f72`
+- TGCV-WEB-TRACK-001.xlsx: `53eab749b965ea9ccdf415257fc2dfc9990c66f3fabc0227af5f01b3b2880ee0`
+- TRACK-VIEW.json: `cea82ad7f2660cfe6c99e9964f1345eb6cf4c12c3774f057b620e36da5a37a22`
+
+La revisión del visor corresponde al commit de TRACK-VIEW.json, no al presente registro documental. Cierre parcial completado; IE.4 pendiente. Sin promoción, publicación ni nuevo gasto.
