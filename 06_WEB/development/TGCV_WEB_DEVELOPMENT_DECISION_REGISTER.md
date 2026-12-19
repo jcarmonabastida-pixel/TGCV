@@ -704,3 +704,6 @@ Dirección aprueba [PT2.6-DEC-04](work-packages/EXEC-002/PT2.6-DEC-04.md), alter
 
 ## DEC-WEB-PT2.6-05 · Gobernanza de participación · 2026-12-19
 Dirección aprueba [PT2.6-DEC-05](work-packages/EXEC-002/PT2.6-DEC-05.md), alternativa B: participación progresiva, condiciones proporcionadas, derechos de contribuyentes y activación separada. DEC-01 a 05 aprobadas. No autoriza publicación ni contacto.
+
+## DEC-WEB-PT2.6-ARCH · 2026-12-19
+Dirección aprueba arquitectura de cuatro documentos legales ES/EN, footer global, enlaces contextuales y orden COPY-PLAN-001. Sin autorización de publicación.
