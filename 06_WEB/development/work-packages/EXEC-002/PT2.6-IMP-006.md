@@ -9,3 +9,6 @@ V01/V02: web/scripts/check-legal-isolation.mjs, fbca2e225d76b91d6a04316c27708aeb
 
 ## Ampliación de preview
 Commit b8caa55cae8a2ef9cb7fc80ceec0699411ec1a78: 8 rutas x 5 viewports (1920x1080,1440x900,1152x900,768x1024,390x844) x 2 temas = 80 configuraciones; overflow y axe WCAG 2/2.1 A/AA, primer foco Tab, enlace idioma equivalente, enlaces contextuales Conecta y guía, fieldset disabled, ausencia de form y controles activos. No equivale a revisión visual humana, navegación completa por teclado ni equivalencia semántica editorial. Tema aplicado por atributo, no prueba del selector. Pendiente ejecución e integración workflow.
+
+## Ejecución consolidada preparada
+Candidato c7dfb8fa1e8adc74557a266874271811edc9d77d. Workflow registrado 445678261 modo legal, browser omitido, una compilación ordinaria, aislamiento, integridad y gate, Chromium, servidor dev loopback 4363 con setsid/trap, preview y artefacto tgcv-legal-validation incluso en fallo. No repite colector ni inventario de distribución IMP-005. Pendiente dispatch y revisión de resultados; revisión humana y reservas mantienen vigencia.
