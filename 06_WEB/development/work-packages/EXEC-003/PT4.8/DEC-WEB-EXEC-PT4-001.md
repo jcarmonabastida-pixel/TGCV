@@ -5,3 +5,6 @@
 Base de diseño: d837910d8ca9595d716f7463a21eade5b775f054. Aceptación: 9ba60fb8fa5824b26ea392b8a22eefa219f24c.
 
 Una única entrega integrada; incrementos internos I0–I8 sin autorizaciones intermedias. Validar semántica individual, contratos, dependencias, pruebas y reservas antes de iniciar los requisitos afectados. No ejecutar implementación en esta preparación. No modificar main, publicar ni aceptar los WP de implementación. PT4.11 conserva aceptación funcional. TRACK pendiente de sincronización canónica.
+
+## Reconciliación PT2.6-COPY-05 · 2026-12-19
+Condición de producción DEC-WEB-PT2.6-PROD-F4: PT4.10 montaje real y PT4.11 guía y aceptación funcional necesarios antes de publicación web. Validar requisitos legales de PT2.6 sobre implementación final; no cambia autorización de lanzamiento, presupuesto ni estados WP.
