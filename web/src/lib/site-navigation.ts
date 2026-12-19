@@ -24,7 +24,7 @@ export const site = {
       'Un programa de investigación aplicada e innovación que explora cómo ampliar las posibilidades de transformación de los sistemas puede contribuir a la construcción de valor.',
     discover: 'Descubre TGCV',
     research: 'Investigación abierta y software',
-    legal: ['Términos de uso', 'Política de privacidad', 'Política de cookies'],
+    legal: ['Aviso legal y condiciones de uso', 'Privacidad', 'Cookies y almacenamiento'],
     licenses: [
       'Licencia de contenidos de investigación',
       'Licencias de software',
@@ -50,7 +50,7 @@ export const site = {
       'A programme of applied research and innovation exploring how expanding the transformations available to systems may contribute to value construction.',
     discover: 'Discover TGCV',
     research: 'Open Research & Software',
-    legal: ['Terms of Use', 'Privacy Policy', 'Cookie Policy'],
+    legal: ['Legal notice and terms of use', 'Privacy', 'Cookies and storage'],
     licenses: [
       'Research Content License',
       'Software Licenses',
@@ -74,3 +74,10 @@ export function destination(id: SectionId | 'demo', lang: Locale, pending: strin
 
 export const participationRoutes = { es: '/library/guides/participation-ecosystem/', en: '/en/library/guides/participation-ecosystem/' } as const;
 export const contributionRoutes = { es: '/library/guides/contribution/', en: '/en/library/guides/contribution/' } as const;
+
+// Legal drafts are accessible only in Astro development until production approval.
+export const legalAvailable = import.meta.env.DEV;
+export const legalRoutes = (lang: Locale) => {
+  const base = (lang === 'en' ? '/en' : '') + '/library/legal/';
+  return { terms: base + 'terms/', privacy: base + 'privacy/', storage: base + 'storage/', licensing: base + 'licensing/' };
+};
