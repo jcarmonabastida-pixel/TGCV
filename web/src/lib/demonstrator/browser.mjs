@@ -62,9 +62,11 @@ export async function mountDemo(root, lang) {
     /* Interaction preferences are optional. */
   }
 
-  function message(value, error = false) {
+  function message(value, error = false, code = '') {
+    local.diagnostic = code;
     status.dataset.error = String(error);
     status.textContent = value;
+    panel.querySelector('[data-operation-code]')?.replaceChildren(code);
   }
   function statusText(operation) {
     const labels = {
@@ -106,12 +108,16 @@ export async function mountDemo(root, lang) {
     const focus = globalThis.document.activeElement;
     const hadFocus = panel.contains(focus);
     const focusForm = hadFocus ? focus.closest('form') : null;
-    const focusFormIndex = focusForm ? [...panel.querySelectorAll('form')].indexOf(focusForm) : -1;
     const key = focus?.name;
-    const action = focus?.dataset.action;
-    const index = focus?.dataset.index;
+    const data = focus?.dataset;
+    const region = focus?.closest('[data-region]')?.dataset.region;
     const caseId = context.state?.id ?? '';
     const forms = [...panel.querySelectorAll('form')];
+    const focusFormKey = focusForm ? formKeys(forms)[forms.indexOf(focusForm)] : null;
+    const previousDetails = [...panel.querySelectorAll('details')];
+    const focusDetailKey = focus?.matches('summary')
+      ? detailKeys(previousDetails)[previousDetails.indexOf(focus.parentElement)]
+      : null;
 
     if (activeCase === caseId) {
       const previous = formKeys(forms);
@@ -175,7 +181,10 @@ export async function mountDemo(root, lang) {
       if (!draft) return;
       entry.dataset.dirty = 'true';
       for (const field of draft) {
-        const node = entry.elements.namedItem(field.name);
+        const node = [...entry.elements].find(
+          (input) =>
+            input.name === field.name && (field.type !== 'checkbox' || input.value === field.value),
+        );
         if (!node) continue;
         if (field.type === 'checkbox') node.checked = field.checked;
         else node.value = field.value;
@@ -187,17 +196,28 @@ export async function mountDemo(root, lang) {
       if (openDetails.has(nextDetails[i])) entry.open = openDetails.get(nextDetails[i]);
     });
     if (hadFocus) {
-      const target =
-        focusFormIndex >= 0
-          ? key
-            ? next[focusFormIndex]?.elements.namedItem(key)
-            : next[focusFormIndex]?.querySelector('button')
-          : [...panel.querySelectorAll('select,button')].find(
+      const restoredForm = next[nextKeys.indexOf(focusFormKey)];
+      const target = restoredForm
+        ? [...restoredForm.elements].find((item) =>
+            key
+              ? item.name === key && (focus.type !== 'checkbox' || item.value === focus.value)
+              : item.type === 'submit',
+          )
+        : focusDetailKey
+          ? details[nextDetails.indexOf(focusDetailKey)]?.querySelector(':scope > summary')
+          : [...panel.querySelectorAll('select,button,[data-graph-item],[data-vsm-node]')].find(
               (item) =>
-                (key && item.name === key) ||
-                (action && item.dataset.action === action && item.dataset.index === index),
+                item.closest('[data-region]')?.dataset.region === region &&
+                ((key && item.name === key) ||
+                  (data.action &&
+                    item.dataset.action === data.action &&
+                    item.dataset.index === data.index &&
+                    item.dataset.view === data.view) ||
+                  (data.graphItem && item.dataset.graphItem === data.graphItem) ||
+                  (data.vsmNode && item.dataset.vsmNode === data.vsmNode)),
             );
-      target?.focus({ preventScroll: true });
+      const fallback = panel.querySelector('[data-region="work"] h4');
+      (target?.getClientRects().length ? target : fallback)?.focus({ preventScroll: true });
     }
   }
 
@@ -517,8 +537,36 @@ export async function mountDemo(root, lang) {
         'La huella del paquete no coincide.',
         'The package fingerprint does not match.',
       ),
+      CASE_NOT_FOUND: t('No se encontró el caso guardado.', 'The saved case could not be found.'),
+      CASE_ID_CONFLICT: t(
+        'Ya existe un caso con esa identidad.',
+        'A case with that identity already exists.',
+      ),
+      PACKAGE_SIZE_LIMIT: t(
+        'Selecciona un archivo JSON de hasta 8 MB.',
+        'Choose a JSON file up to 8 MB.',
+      ),
+      LAYOUT_INVALID: t('Revisa las coordenadas del nodo.', 'Review the node coordinates.'),
+      SEQUENCE_INVALID: t(
+        'Revisa los pasos seleccionados de la secuencia.',
+        'Review the selected sequence steps.',
+      ),
+      STALE_RESULT: t(
+        'El contexto cambió. Vuelve a ejecutar la operación.',
+        'The context changed. Run the operation again.',
+      ),
     };
-    message(messages[error.message] ?? error.message, true);
+    const code = error.message;
+    message(
+      messages[code] ??
+        t(
+          'No se pudo completar la operación. Revisa los datos o recupera el último expediente guardado.',
+          'The operation could not be completed. Review the inputs or recover the last saved case.',
+        ),
+      true,
+      code,
+    );
+    display();
   }
 
   panel.addEventListener('input', (event) => {
@@ -536,12 +584,20 @@ export async function mountDemo(root, lang) {
     const key = formKeys([...panel.querySelectorAll('form')])[
       [...panel.querySelectorAll('form')].indexOf(form)
     ];
-    const draft = formDrafts.get(key);
+    const draft = [...form.elements]
+      .filter((input) => input.name && input.type !== 'file' && input.type !== 'hidden')
+      .map((input) => ({
+        name: input.name,
+        type: input.type,
+        value: input.value,
+        checked: input.checked,
+      }));
     formDrafts.delete(key);
     try {
       await submit(form.dataset.command, data);
-      if (store.current().runtime.diagnostic === 'REVISION_CONFLICT')
-        failure(new Error('REVISION_CONFLICT'));
+      const { runtime } = store.current();
+      if (runtime.persistence === 'UNSAVED' && runtime.diagnostic)
+        failure(new Error(runtime.diagnostic));
       else if (
         !form.dataset.command.startsWith('VAPI') &&
         !['compare', 'sequence', 'evaluate', 'rank', 'exportRun', 'renew'].includes(

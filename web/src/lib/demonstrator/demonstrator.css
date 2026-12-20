@@ -112,8 +112,8 @@
   min-inline-size: 0;
 }
 .pt4-demo input[type='checkbox'] {
-  min-block-size: 1.4rem;
-  min-inline-size: 1.4rem;
+  min-block-size: max(24px, 1.5rem);
+  min-inline-size: max(24px, 1.5rem);
 }
 .pt4-demo label.pt4-inline {
   display: flex;
@@ -412,4 +412,35 @@ main:has(.pt4-active) > .hero,
   gap: 0.35rem;
   padding: 0.55rem;
   border: 1px solid color-mix(in srgb, var(--color-text-secondary) 40%, transparent);
+}
+
+.pt4-demo .pt4-activities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.4rem 1rem;
+  padding-inline-start: 1.6rem;
+}
+.pt4-activities button {
+  text-align: start;
+}
+.pt4-activities span {
+  display: block;
+  font-size: 0.82rem;
+}
+@media (max-width: 479px) {
+  .pt4-pair {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 0.2rem;
+  }
+  .pt4-pair > section {
+    flex: 0 0 min(90%, 18rem);
+    scroll-snap-align: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt4-pair {
+    scroll-snap-type: none;
+  }
 }

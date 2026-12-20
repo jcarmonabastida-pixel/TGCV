@@ -1813,7 +1813,7 @@ export function presenter(lang) {
       ${chainStages(state, i, local)}
       </details>
         <section class="pt4-instrument" data-region="work" aria-label="${localized(instruments)[i.instrument]}">
-          <h4>${localized(instruments)[i.instrument]}</h4><p>${instrumentPurposes[i.instrument][languageIndex]}</p>
+          <h4 tabindex="-1">${localized(instruments)[i.instrument]}</h4><p>${instrumentPurposes[i.instrument][languageIndex]}</p>
           ${content}
           ${caseReading(state, i)}
         </section>
@@ -1840,7 +1840,7 @@ export function presenter(lang) {
           ${state.packages.length ? detail(t('Paquetes inspeccionados', 'Inspected packages'), state.packages.map(packageSummary).join('')) : ''}
         </aside>
         </details>
-      </div>${importPrompt(local)}`;
+      </div>${i.depth === 'detail' ? `<p data-operation-code>${escape(local.diagnostic ?? '')}</p>` : ''}${importPrompt(local)}`;
   }
 
   function importPrompt(local) {
