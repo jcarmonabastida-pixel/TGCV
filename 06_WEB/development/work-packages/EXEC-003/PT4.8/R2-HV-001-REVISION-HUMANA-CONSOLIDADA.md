@@ -1,6 +1,6 @@
 # R2-HV-001 — Revisión humana consolidada de R2-FID-002 v0.2
 
-**Versión:** 0.1 · 2026-12-20  
+**Versión:** 0.2 · 2026-12-20  
 **Dictamen:** revisión visual exploratoria concluida; aceptación del demostrador pendiente. Consolidación documental autorizada por Dirección. Propuesta de siguiente intervención, **no autorización de ejecución, compra, publicación, merge ni cierre WP**.  
 **Ámbito:** PT4.7 / PT4.9 / PT4.10; aceptación final PT4.11.
 
@@ -69,7 +69,7 @@ No basta el número de tests. Cada hallazgo observable debe tener captura/tarea 
 
 ## 4. Presupuesto y planificación
 
-Referencia comunicada por Dirección antes de esta ronda: 277 créditos restantes. No es el saldo actual. Chat y Codex comparten allowance; no se observa consumo de este chat en configuración GPT Sol Medida ni del candidato de forma separada. No restar consumos hipotéticos. Solicitar saldo visible actualizado antes de autorizar ejecución; delta respecto de 277 solo mide consumo combinado en el intervalo si no hubo recargas ni reinicios.
+Dirección comunica 270 créditos restantes después de la ronda de revisión (2026-12-20), frente a los 277 comunicados anteriormente. Diferencia de saldo: 7 créditos; no es una medición desglosada de consumo por tarea o modelo y solo equivale a consumo neto del intervalo si no hubo recargas ni reinicios. Es el último saldo comunicado, no una lectura automática en tiempo real. Chat y Codex comparten allowance; no se observa consumo de este chat en configuración GPT Sol Medida ni del candidato de forma separada. No restar consumos hipotéticos. Solicitar saldo visible actualizado antes de autorizar ejecución; delta respecto de 277 solo mide consumo combinado en el intervalo si no hubo recargas ni reinicios.
 - Carga relativa propuesta: A media-alta, B alta, C alta, D alta, E media-alta (validación transversal); no equivalen a créditos. No hay tasa de consumo por bloque ni telemetría que permita una estimación numérica defendible. Calibrar primer checkpoint con saldo anterior/posterior, trabajo y QA reales; reevaluar proyección y parar si no queda capacidad. No contratar créditos adicionales ni trasladar presupuesto de otro WP.
 - Configuración de esfuerzo/velocidad pendiente de confirmación de Dirección; conservar el régimen acordado anteriormente si no se autoriza cambio. No generar nuevas ejecuciones Codex ni GH Actions por esta consolidación documental.
 - Decisión pendiente: autorizar el mandato siguiente, definir copy alternativo a Full Chain (o suprimir rótulo redundante), decidir custodia binaria privada de capturas y confirmar saldo observable. La revisión humana exploratoria está concluida; la aceptación de fidelidad final y las ocho comprobaciones humanas integrales siguen pendientes.
@@ -77,3 +77,5 @@ Referencia comunicada por Dirección antes de esta ronda: 277 créditos restante
 ## 5. Historial
 
 2026-12-20 v0.1: consolidación de 113 observaciones en 18 grupos, reconciliación temática con 63 FID y 13 bloques, índice de capturas conversacionales y borrador de incrementos. Se preserva el candidato y expediente técnico. No implica certificación visual, QA nuevo, modificación de Experience/Copy, cierre de WP o nueva autorización de gasto.
+
+2026-12-20 v0.2: incorporado saldo comunicado de 270 créditos y diferencia neta de 7 respecto de 277. Sin nueva autorización de gasto ni ejecución.
