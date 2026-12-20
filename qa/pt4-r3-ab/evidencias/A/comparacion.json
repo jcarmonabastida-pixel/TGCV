@@ -1,0 +1,390 @@
+[
+  {
+    "label": "base",
+    "capture": "A-diamond-sistema-base.png",
+    "scenario": {
+      "id": "diamond-sistema",
+      "fixture": "diamond",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "representation": "state"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 595,
+      "graphTop": 790,
+      "graphHeight": 483,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 1,
+      "exposesTechnicalName": true
+    }
+  },
+  {
+    "label": "base",
+    "capture": "A-diamond-comparacion-base.png",
+    "scenario": {
+      "id": "diamond-comparacion",
+      "fixture": "diamond",
+      "width": 1920,
+      "lang": "en",
+      "theme": "dark",
+      "tool": 1
+    },
+    "metrics": {
+      "composition": "comparison",
+      "workTop": 595,
+      "graphTop": 845,
+      "graphHeight": 328,
+      "width": 1920,
+      "reflow": true,
+      "theme": "dark",
+      "internalLinks": 1,
+      "exposesTechnicalName": true
+    }
+  },
+  {
+    "label": "base",
+    "capture": "A-diamond-libre-base.png",
+    "scenario": {
+      "id": "diamond-libre",
+      "fixture": "diamond",
+      "width": 390,
+      "lang": "es",
+      "theme": "dark",
+      "tool": 2,
+      "free": true
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 565,
+      "graphTop": 776,
+      "graphHeight": 237,
+      "width": 390,
+      "reflow": true,
+      "theme": "dark",
+      "internalLinks": 1,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "base",
+    "capture": "A-clinic-documental-base.png",
+    "scenario": {
+      "id": "clinic-documental",
+      "fixture": "clinic",
+      "width": 768,
+      "lang": "en",
+      "theme": "light",
+      "tool": 5,
+      "phase": "LEARN"
+    },
+    "metrics": {
+      "composition": "documentary",
+      "workTop": 619,
+      "graphTop": null,
+      "graphHeight": null,
+      "width": 768,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 1,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "base",
+    "capture": "A-clinic-vsm-esencial-base.png",
+    "scenario": {
+      "id": "clinic-vsm-esencial",
+      "fixture": "clinic",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "phase": "CONNECT"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 549,
+      "graphTop": 975,
+      "graphHeight": 512,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 1,
+      "exposesTechnicalName": true
+    }
+  },
+  {
+    "label": "base",
+    "capture": "A-clinic-vsm-ampliado-base.png",
+    "scenario": {
+      "id": "clinic-vsm-ampliado",
+      "fixture": "clinic",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "phase": "CONNECT",
+      "depth": "expanded"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 575,
+      "graphTop": 1001,
+      "graphHeight": 512,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 1,
+      "exposesTechnicalName": true
+    }
+  },
+  {
+    "label": "base",
+    "capture": "A-clinic-vsm-tecnico-base.png",
+    "scenario": {
+      "id": "clinic-vsm-tecnico",
+      "fixture": "clinic",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "phase": "CONNECT",
+      "depth": "detail"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 575,
+      "graphTop": 1001,
+      "graphHeight": 512,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 1,
+      "exposesTechnicalName": true
+    }
+  },
+  {
+    "label": "base",
+    "capture": "A-clinic-act-a7-base.png",
+    "scenario": {
+      "id": "clinic-act-a7",
+      "fixture": "clinic",
+      "width": 1920,
+      "lang": "en",
+      "theme": "dark",
+      "tool": 4,
+      "phase": "ACT",
+      "artifact": "A7"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 549,
+      "graphTop": null,
+      "graphHeight": null,
+      "width": 1920,
+      "reflow": true,
+      "theme": "dark",
+      "internalLinks": 1,
+      "exposesTechnicalName": true
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-diamond-sistema-candidato.png",
+    "scenario": {
+      "id": "diamond-sistema",
+      "fixture": "diamond",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "representation": "state"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 495,
+      "graphTop": 663,
+      "graphHeight": 483,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-diamond-comparacion-candidato.png",
+    "scenario": {
+      "id": "diamond-comparacion",
+      "fixture": "diamond",
+      "width": 1920,
+      "lang": "en",
+      "theme": "dark",
+      "tool": 1
+    },
+    "metrics": {
+      "composition": "comparison",
+      "workTop": 495,
+      "graphTop": 718,
+      "graphHeight": 328,
+      "width": 1920,
+      "reflow": true,
+      "theme": "dark",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-diamond-libre-candidato.png",
+    "scenario": {
+      "id": "diamond-libre",
+      "fixture": "diamond",
+      "width": 390,
+      "lang": "es",
+      "theme": "dark",
+      "tool": 2,
+      "free": true
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 554,
+      "graphTop": 766,
+      "graphHeight": 237,
+      "width": 390,
+      "reflow": true,
+      "theme": "dark",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-clinic-documental-candidato.png",
+    "scenario": {
+      "id": "clinic-documental",
+      "fixture": "clinic",
+      "width": 768,
+      "lang": "en",
+      "theme": "light",
+      "tool": 5,
+      "phase": "LEARN"
+    },
+    "metrics": {
+      "composition": "documentary",
+      "workTop": 550,
+      "graphTop": null,
+      "graphHeight": null,
+      "width": 768,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-clinic-vsm-esencial-candidato.png",
+    "scenario": {
+      "id": "clinic-vsm-esencial",
+      "fixture": "clinic",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "phase": "CONNECT"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 449,
+      "graphTop": 848,
+      "graphHeight": 512,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-clinic-vsm-ampliado-candidato.png",
+    "scenario": {
+      "id": "clinic-vsm-ampliado",
+      "fixture": "clinic",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "phase": "CONNECT",
+      "depth": "expanded"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 475,
+      "graphTop": 874,
+      "graphHeight": 512,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-clinic-vsm-tecnico-candidato.png",
+    "scenario": {
+      "id": "clinic-vsm-tecnico",
+      "fixture": "clinic",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "phase": "CONNECT",
+      "depth": "detail"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 475,
+      "graphTop": 874,
+      "graphHeight": 512,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-clinic-act-a7-candidato.png",
+    "scenario": {
+      "id": "clinic-act-a7",
+      "fixture": "clinic",
+      "width": 1920,
+      "lang": "en",
+      "theme": "dark",
+      "tool": 4,
+      "phase": "ACT",
+      "artifact": "A7"
+    },
+    "metrics": {
+      "composition": "documentary",
+      "workTop": 459,
+      "graphTop": null,
+      "graphHeight": null,
+      "width": 1920,
+      "reflow": true,
+      "theme": "dark",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  }
+]
