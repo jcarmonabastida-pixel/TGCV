@@ -80,7 +80,10 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           if [[ "$MODE" == pt4 ]]; then
-            test "$CANDIDATE_BRANCH" = "web/pt4-demostrador-integrado-v06"
+            case "$CANDIDATE_BRANCH" in
+              web/pt4-demostrador-integrado-v06|web/pt4-demostrador-integrado-r2-fid) ;;
+              *) exit 1 ;;
+            esac
             test "$GITHUB_WORKFLOW_SHA" = "$CANDIDATE_SHA"
           fi
           if [[ "$MODE" == moi ]]; then
@@ -132,13 +135,22 @@ jobs:
           node ../qa/pt4-i0/candidate-concordance.mjs
           node ../qa/pt4-i0/browser-fixtures.mjs
 
+      - name: Verificar la web integrada y las referencias R2
+        if: inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' && matrix.browser == 'chromium'
+        working-directory: web
+        run: |
+          npm run check
+          npm run test
+          npm run test:moi
+          node --test scripts/book-sync/*.test.mjs
+
       - name: Verificar contrato unitario de los destinos de Conecta (una vez)
         if: inputs.mode == 'conecta' && matrix.browser == 'chromium'
         working-directory: web
         run: npm run test -- src/lib/explore.test.ts
 
       - name: Generar previsualización aislada del libro
-        if: inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective'
+        if: inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid')
         id: book
         working-directory: web
         env:
@@ -181,7 +193,7 @@ jobs:
           npm ci --engine-strict --strict-peer-deps --include=optional
 
       - name: Conservar evidencia de generación del libro
-        if: ${{ !cancelled() && (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective') }}
+        if: ${{ !cancelled() && (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid')) }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: book-generation-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -205,6 +217,7 @@ jobs:
         working-directory: ${{ steps.book.outputs.web || 'web' }}
         env:
           MODE: ${{ inputs.mode }}
+          CANDIDATE_BRANCH: ${{ inputs.candidate_branch }}
           BROWSER: ${{ matrix.browser }}
           PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/e2e
           TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
@@ -213,6 +226,12 @@ jobs:
           projects=(--project="$BROWSER-desktop" --project="$BROWSER-tablet" --project="$BROWSER-mobile")
           if [[ "$MODE" == book ]]; then
             TGCV_BOOK_PREVIEW=1 setpriv --no-new-privs npm exec -- playwright test tests/e2e tests/book/e2e.spec.ts "${projects[@]}" --output=test-results/e2e
+          elif [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r2-fid ]]; then
+            TGCV_BOOK_PREVIEW=1 setpriv --no-new-privs npm exec -- playwright test \
+              tests/e2e/pt4-demonstrator.spec.ts tests/a11y/pt4-demonstrator.spec.ts \
+              tests/e2e/experiment.spec.ts tests/e2e/home-bilingual.spec.ts tests/e2e/playground.spec.ts \
+              tests/book/e2e.spec.ts tests/book/a11y.spec.ts \
+              "${projects[@]}" --output=test-results/e2e
           elif [[ "$MODE" == pt4 ]]; then
             setpriv --no-new-privs npm exec -- playwright test \
               tests/e2e/pt4-demonstrator.spec.ts tests/a11y/pt4-demonstrator.spec.ts \
