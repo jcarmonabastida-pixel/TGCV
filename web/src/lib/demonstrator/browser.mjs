@@ -2,6 +2,7 @@ import { createCoordinator } from './coordinator.mjs';
 import { caseTemplate } from './fixtures/cases.mjs';
 import { parseGraphText, parseNaturalLanguageSystem } from './graph-import.mjs';
 import { indexedPersistence } from './persistence.mjs';
+import { displaysResult, resultContext } from './result-context.mjs';
 import { presenter } from './presentation.mjs';
 import { createStore, newCase } from './store.mjs';
 import { newId } from './value.mjs';
@@ -23,7 +24,11 @@ export async function mountDemo(root, lang) {
   const panel = root.querySelector('[data-workspace]');
   const status = root.querySelector('[data-demo-status]');
   const { render, t } = presenter(lang);
-  const local = { results: {}, imported: null, draft: null, graph: null };
+  const panelMode = globalThis.matchMedia('(min-width: 1280px)');
+  const local = { results: {}, imported: null, draft: null, graph: null, wide: panelMode.matches };
+  const observations = new Map();
+  let activeRequest = 0;
+  let showEntrance = false;
   const store = createStore(indexedPersistence(globalThis.indexedDB));
   const coordinator = createCoordinator(store);
   const formDrafts = new Map();
@@ -125,6 +130,18 @@ export async function mountDemo(root, lang) {
     }
 
     panel.hidden = false;
+    root.dataset.activeCase = String(Boolean(context.state) && !showEntrance);
+    root
+      .closest('.demo-section')
+      ?.classList.toggle('pt4-active', Boolean(context.state) && !showEntrance);
+    local.results = Object.fromEntries(
+      [...observations.values()]
+        .filter((entry) => displaysResult(entry, context.state, context.interaction.scenario))
+        .map((entry) => [entry.instrument, entry.result]),
+    );
+    local.graph =
+      Object.values(local.results).find((item) => item.operationId === 'FCAPI08')?.output?.graph ??
+      null;
     panel.innerHTML = render(context, local);
     const next = [...panel.querySelectorAll('form')];
     const nextKeys = formKeys(next);
@@ -167,27 +184,52 @@ export async function mountDemo(root, lang) {
 
   async function operation(id, input = {}) {
     const requested = store.current();
+    const scenario = input.scenarioId ?? requested.interaction.scenario;
+    const context = resultContext(requested.state, id, scenario, input);
+    const request = ++activeRequest;
+    if (['FCAPI08', 'FCAPI09', 'FCAPI10', 'FCAPI11', 'FCAPI12', 'FCAPI16'].includes(id)) {
+      message(t('Procesando la operación…', 'Processing the operation…'));
+    }
     const result = await coordinator.execute(id, input);
     const current = store.current();
-    if (
-      current.state?.id === requested.state?.id &&
-      result.status !== 'NOT_RUN' &&
-      current.interaction.scenario === requested.interaction.scenario
-    ) {
-      local.results[requested.interaction.instrument] = result;
-      if (result.output?.graph) local.graph = result.output.graph;
+    const mutates =
+      /^VAPI/.test(id) || ['FCAPI03', 'FCAPI04', 'FCAPI05', 'FCAPI06', 'FCAPI13'].includes(id);
+    const entry = {
+      result,
+      input,
+      instrument: requested.interaction.instrument,
+      context: mutates ? resultContext(current.state, id, scenario, input) : context,
+    };
+    const accepted = displaysResult(entry, current.state, current.interaction.scenario);
+    if (accepted && request === activeRequest) {
+      observations.set([result.caseId, scenario, id].join('|'), entry);
       display();
     }
-    message(statusText(result));
+    if (request === activeRequest) {
+      message(
+        accepted || mutates
+          ? statusText(result)
+          : t(
+              'Resultado de una revisión anterior. Vuelve a calcular para el contexto actual.',
+              'Result for an earlier revision. Recalculate for the current context.',
+            ),
+      );
+    }
     return result;
   }
 
   async function updateModel(model, archiveBaseline = false) {
+    const current = store.state();
     const validated = (await coordinator.execute('FCAPI02', { model })).output;
-    const result = await store.command('model', {
-      model: validated,
-      replaceBaseline: archiveBaseline,
-    });
+    const result = await store.command(
+      'model',
+      {
+        model: validated,
+        replaceBaseline: archiveBaseline,
+      },
+      { id: current.id, revision: current.revision },
+    );
+    if (!result) throw new Error('STALE_RESULT');
     resetResults();
     store.navigate({
       scenario: result.scenarios.some((s) => s.id === store.current().interaction.scenario)
@@ -213,6 +255,7 @@ export async function mountDemo(root, lang) {
   }
   async function create(id, name) {
     resetResults();
+    showEntrance = false;
     local.imported = null;
     await store.addCase(newCase(caseTemplate(id, lang, name)));
     if (id === 'diamond') {
@@ -511,6 +554,11 @@ export async function mountDemo(root, lang) {
         return;
       }
       switch (button.dataset.action) {
+        case 'casePicker':
+          showEntrance = !showEntrance;
+          display();
+          if (showEntrance) root.querySelector('.pt4-entrance button')?.focus();
+          return;
         case 'phase':
           return store.navigate({ phase: Number(button.dataset.index) });
         case 'instrument':
@@ -550,6 +598,11 @@ export async function mountDemo(root, lang) {
     }
   });
 
+  panelMode.addEventListener('change', (event) => {
+    local.wide = event.matches;
+    openDetails.delete((lang === 'es' ? 'Instrumentos' : 'Instruments') + ':1');
+    display();
+  });
   store.subscribe(display);
   await store.load();
   recovering = false;

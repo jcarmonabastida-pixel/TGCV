@@ -1202,12 +1202,14 @@ export function presenter(lang) {
           ? paths[i.instrument](state, i, result)
           : paths[i.instrument](state, result);
     const artifact = primaryArtifacts[i.phase];
+    const composition = ['visual', 'comparison', 'visual', 'comparison', 'visual', 'documentary'][
+      i.instrument
+    ];
     return `
-      <div class="pt4-context"><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
+      <div class="pt4-context" data-region="session"><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
       ${runtime.persistence === 'SAVED' ? t('· Guardado local', '· Saved locally') : t('· Cambios en memoria', '· Changes in memory')}</p>
-      ${state.source?.url?.startsWith('https://github.com/jcarmonabastida-pixel/TGCV/blob/') ? `<p><a href="${escape(state.source.url)}">${escape(state.source.description)} · ${escape(String(state.source.revision ?? '').slice(0, 8))}</a></p>` : ''}
-      ${state.templateId === 'CLINIC-001' ? `<p>${t('Caso ficticio. Formalización computacional pendiente de revisión.', 'Fictional case. Computational formalisation is pending review.')}</p>` : ''}
       </div>
+      ${button(t('Cambiar caso', 'Switch case'), 'casePicker')}
       ${
         state.model
           ? select(
@@ -1240,10 +1242,9 @@ export function presenter(lang) {
       </div>
       ${
         i.mode === 'guided'
-          ? `<section class="pt4-journey" aria-label="VALUE">
+          ? `<section class="pt4-journey" data-region="value" aria-label="VALUE">
         <nav aria-label="${t('Fases VALUE', 'VALUE phases')}">${phases.map((phase, j) => button(phase, 'phase', `data-index="${j}" aria-pressed="${j === i.phase}"`)).join('')}</nav>
         <h4>${phaseTitles[i.phase][languageIndex]}</h4><p>${phaseQuestions[i.phase][languageIndex]}</p>
-        ${artifactEditor(cycle, artifact)}
         ${detail(
           `${gate.id} · ${gateTitles[i.phase][languageIndex]} · ${displayCode(gate.status)}`,
           form(
@@ -1264,6 +1265,9 @@ export function presenter(lang) {
       </section>`
           : ''
       }
+      <div class="pt4-main" data-composition="${composition}" data-depth="${escape(i.depth)}">
+      <details class="pt4-instrument-picker" data-region="instruments"${local.wide ? ' open' : ''}>
+      <summary>${t('Instrumentos', 'Instruments')} · ${localized(instruments)[i.instrument]}</summary>
       <nav class="pt4-tools" aria-label="${t('Instrumentos', 'Instruments')}">${localized(
         instruments,
       )
@@ -1272,12 +1276,17 @@ export function presenter(lang) {
         )
         .join('')}</nav>
       ${chainStages(state, i, snapshot, local)}
-      <div class="pt4-main" data-composition="${escape(i.depth)}">
-        <section class="pt4-instrument" aria-label="${localized(instruments)[i.instrument]}">
+      </details>
+        <section class="pt4-instrument" data-region="work" aria-label="${localized(instruments)[i.instrument]}">
           <h4>${localized(instruments)[i.instrument]}</h4><p>${instrumentPurposes[i.instrument][languageIndex]}</p>
           ${content}
         </section>
+        <details class="pt4-side" data-region="context" ${local.wide ? 'open' : ''}>
+        <summary>${t('Contexto y expediente', 'Context and case records')}</summary>
         <aside aria-label="${t('Expediente y contexto', 'Case records and context')}">
+          ${state.source?.url?.startsWith('https://github.com/jcarmonabastida-pixel/TGCV/blob/') ? `<p><a href="${escape(state.source.url)}">${escape(state.source.description)} · ${escape(String(state.source.revision ?? '').slice(0, 8))}</a></p>` : ''}
+          ${state.templateId === 'CLINIC-001' ? `<p>${t('Caso ficticio. Formalización computacional pendiente de revisión.', 'Fictional case. Computational formalisation is pending review.')}</p>` : ''}
+          ${i.mode === 'guided' ? artifactEditor(cycle, artifact) : ''}
           ${detail(t('Expediente A1–A8', 'Case records A1–A8'), artifactIds.map((code) => artifactEditor(cycle, code)).join(''), i.depth !== 'essential')}
           ${detail(
             'A5 · ' + t('Evidencia transversal', 'Shared evidence'),
@@ -1293,6 +1302,7 @@ export function presenter(lang) {
           ${detail(t('Sesión y recuperación', 'Session and recovery'), sessions, false)}
           ${state.packages.length ? detail(t('Paquetes inspeccionados', 'Inspected packages'), list(state.packages.map((pkg) => `${pkg.status} · ${pkg.adapter ?? pkg.reason}`))) : ''}
         </aside>
+        </details>
       </div>${importPrompt(local)}`;
   }
 
