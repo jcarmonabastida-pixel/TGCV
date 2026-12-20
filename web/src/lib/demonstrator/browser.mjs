@@ -44,7 +44,15 @@ export async function mountDemo(root, lang) {
   const status = root.querySelector('[data-demo-status]');
   const { render, t } = presenter(lang);
   const panelMode = globalThis.matchMedia('(min-width: 1280px)');
-  const local = { results: {}, imported: null, draft: null, graph: null, wide: panelMode.matches };
+  const narrowMode = globalThis.matchMedia('(max-width: 767px)');
+  const local = {
+    results: {},
+    imported: null,
+    draft: null,
+    graph: null,
+    wide: panelMode.matches,
+    narrow: narrowMode.matches,
+  };
   const observations = new Map();
   let activeRequest = 0;
   let showEntrance = false;
@@ -770,7 +778,16 @@ export async function mountDemo(root, lang) {
 
   panelMode.addEventListener('change', (event) => {
     local.wide = event.matches;
-    for (const node of panel.querySelectorAll('details[data-region]')) node.open = local.wide;
+    for (const node of panel.querySelectorAll(
+      'details[data-region=instruments], details[data-region=context]',
+    ))
+      node.open = local.wide;
+    display();
+  });
+  narrowMode.addEventListener('change', (event) => {
+    local.narrow = event.matches;
+    const orientation = panel.querySelector('details[data-region="value-instructions"]');
+    if (orientation) orientation.open = !local.narrow;
     display();
   });
   store.subscribe(display);

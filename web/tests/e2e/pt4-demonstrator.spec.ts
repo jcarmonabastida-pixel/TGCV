@@ -39,7 +39,7 @@ for (const locale of locales) {
     await workspace.locator('button[data-action="explore"]').click();
     await expect(workspace.getByText('A, B, C, D', { exact: false }).first()).toBeVisible();
     await workspace.locator('select[name="mode"]').selectOption('free');
-    await expect(workspace.getByRole('navigation', { name: 'VALUE' })).toHaveCount(0);
+    await expect(workspace.locator('[data-region=value]')).toHaveCount(0);
     await expect(workspace.getByText('A, B, C, D', { exact: false }).first()).toBeVisible();
     await page.reload();
     await expect(workspace.getByRole('heading', { name: 'Diamond', exact: true })).toBeVisible();
@@ -59,6 +59,9 @@ for (const locale of locales) {
         await button.click();
         await expect(button).toHaveAttribute('aria-pressed', 'true');
       }
+      const orientation = workspace.locator('details[data-region=value-instructions]');
+      if ((await orientation.getAttribute('open')) === null)
+        await orientation.locator(':scope > summary').click();
       await expect(workspace.locator('input[name=gate][value=G6]')).toHaveAttribute(
         'data-gate-status',
         'NOT_REVIEWED',

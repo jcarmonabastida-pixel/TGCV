@@ -1793,7 +1793,9 @@ export function presenter(lang) {
         i.mode === 'guided'
           ? `<section class="pt4-journey" data-region="value" aria-label="VALUE">
         <nav aria-label="${t('Fases VALUE', 'VALUE phases')}">${phases.map((phase, j) => button(phase, 'phase', `data-index="${j}" aria-pressed="${j === i.phase}"`)).join('')}</nav>
-        <h4>${phaseTitles[i.phase][languageIndex]}</h4><p>${phaseQuestions[i.phase][languageIndex]}</p>
+        <details data-region="value-instructions"${local.narrow ? '' : ' open'}>
+        <summary>${phaseTitles[i.phase][languageIndex]}</summary>
+        <p>${phaseQuestions[i.phase][languageIndex]}</p>
         <p>${orientation[i.phase].activity[languageIndex]}</p>
         <div class="pt4-buttons">${orientation[i.phase].instruments
           .slice(0, i.depth === 'essential' ? 1 : undefined)
@@ -1819,6 +1821,7 @@ export function presenter(lang) {
             t('Registrar revisión humana', 'Record human review'),
           ),
         )}
+        </details>
       </section>`
           : ''
       }
