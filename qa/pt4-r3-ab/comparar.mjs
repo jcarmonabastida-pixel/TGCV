@@ -109,7 +109,10 @@ async function inspect(page, config, improved) {
   if (config.tool === 1) {
     await workspace.locator("select[name=scenario]").selectOption("block_ac");
     await workspace.locator("[data-action=diamondToggle]").click();
-    await workspace.getByText("C", { exact: true }).first().waitFor();
+    await workspace
+      .getByRole("cell", { name: "C", exact: true })
+      .first()
+      .waitFor();
     assert.equal(await workspace.locator("[data-compare-pair] svg").count(), 2);
   }
   if (config.free) {

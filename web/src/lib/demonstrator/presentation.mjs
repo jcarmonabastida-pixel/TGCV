@@ -678,7 +678,7 @@ export function presenter(lang) {
           ),
       )}
       </section>
-      <section ${representation === 'state' ? '' : 'hidden'}><h4>${t('Grafo del sistema', 'System graph')}</h4>${detailSystem}
+      <section ${representation === 'state' ? '' : 'hidden'}><h4>${t('Grafo del sistema', 'System graph')}</h4>${detailSystem || `<p class="pt4-empty">${modelRequired}</p>`}
       ${model ? select('graphItem', t('Inspeccionar estado', 'Inspect state'), [['', '—'], ...model.states], i.graphItem) : ''}
       ${selectedState ? `<p class="pt4-graph-inspector">${t('Estado seleccionado', 'Selected state')} <strong>${escape(selectedState)}</strong>${selectedState === model.initial_state ? ' · ' + t('Estado inicial', 'Initial state') : ''}</p>` : ''}
       ${model ? select('transition', t('Inspeccionar transición', 'Inspect transition'), [['', '—'], ...model.transitions.map((item) => [item.id, `${item.source} → ${item.target} · ${item.id}`])], i.transition) : ''}
