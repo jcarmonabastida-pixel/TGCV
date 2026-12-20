@@ -5,8 +5,20 @@ const { lang } = Astro.props as { lang: Locale };
 const t = experiment[lang];
 const labels =
   lang === 'es'
-    ? ['Abrir Diamond', 'Abrir CLINIC-001', 'Crear o recuperar un caso', 'Espacio de trabajo']
-    : ['Open Diamond', 'Open CLINIC-001', 'Create or recover a case', 'Workspace'];
+    ? [
+        'Abrir Diamond',
+        'Abrir CLINIC-001',
+        'Crear caso propio',
+        'Espacio de trabajo',
+        'Recuperar caso o paquete',
+      ]
+    : [
+        'Open Diamond',
+        'Open CLINIC-001',
+        'Create a case',
+        'Workspace',
+        'Recover a case or package',
+      ];
 ---
 
 <div class="pt4-demo" data-pt4-demo data-language={lang}>
@@ -21,6 +33,11 @@ const labels =
           <button type="button" data-case={['diamond', 'clinic', 'workspace'][index]}>
             {labels[index]}
           </button>
+          {index === 2 && (
+            <button type="button" data-case="recover">
+              {labels[4]}
+            </button>
+          )}
         </article>
       ))}
     </div>
@@ -66,8 +83,7 @@ const labels =
         } catch {
           /* Local storage may be unavailable. */
         }
-        if (trigger.dataset.case !== 'workspace') await app.create(trigger.dataset.case, '');
-        root.querySelector<HTMLElement>('[data-workspace]')?.focus();
+        await app.openEntry(trigger.dataset.case);
       } catch {
         if (status)
           status.textContent =

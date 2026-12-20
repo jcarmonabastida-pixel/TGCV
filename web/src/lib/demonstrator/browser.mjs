@@ -1,3 +1,4 @@
+import { diamondActivities } from './case-activities.mjs';
 import { createCoordinator } from './coordinator.mjs';
 import { caseTemplate } from './fixtures/cases.mjs';
 import { parseGraphText, parseNaturalLanguageSystem } from './graph-import.mjs';
@@ -22,6 +23,9 @@ const mapInputs = new Set([
   'candidate',
   'localState',
   'compareView',
+  'targetState',
+  'sequenceSource',
+  'perspective',
 ]);
 const split = (value) =>
   String(value ?? '')
@@ -96,7 +100,7 @@ export async function mountDemo(root, lang) {
   }
   const formKeys = (values) => keys(values, (entry) => entry.dataset.command);
   const detailKeys = (values) =>
-    keys(values, (entry) => entry.querySelector('summary').textContent);
+    keys(values, (entry) => entry.dataset.region ?? entry.querySelector('summary').textContent);
 
   function display(context = store.current()) {
     const focus = globalThis.document.activeElement;
@@ -223,7 +227,9 @@ export async function mountDemo(root, lang) {
     };
     const accepted = displaysResult(entry, current.state, current.interaction.scenario);
     if (accepted && request === activeRequest) {
-      observations.set([result.caseId, scenario, id].join('|'), entry);
+      const cacheKey = [result.caseId, scenario, id].join('|');
+      observations.delete(cacheKey);
+      observations.set(cacheKey, entry);
       display();
     }
     if (request === activeRequest) {
@@ -280,11 +286,25 @@ export async function mountDemo(root, lang) {
     local.imported = null;
     await store.addCase(newCase(caseTemplate(id, lang, name)));
     if (id === 'diamond') {
-      store.navigate({ phase: 2, instrument: 2 });
+      store.navigate({ phase: 2, instrument: 2, caseActivity: 0 });
       await operation('FCAPI08');
     }
     if (id === 'clinic') store.navigate({ phase: 0, instrument: 0 });
     panel.focus();
+  }
+
+  async function openEntry(kind) {
+    if (kind === 'diamond' || kind === 'clinic') return create(kind);
+    showEntrance = false;
+    display();
+    const target =
+      kind === 'recover'
+        ? panel.querySelector('[name="activeCase"], form[data-command="import"] input')
+        : panel.querySelector('form[data-command="createOwn"] input');
+    for (let node = target?.parentElement; node && node !== panel; node = node.parentElement) {
+      if (node.matches('details')) node.open = true;
+    }
+    (target ?? panel).focus();
   }
 
   async function submit(action, data) {
@@ -550,8 +570,10 @@ export async function mountDemo(root, lang) {
         await store.activate(value);
       } else {
         if (name === 'scenario') resetResults();
-        if (name === 'sequenceSource') store.navigate({ sequenceSteps: [] });
-        store.navigate({ [name]: name === 'view' ? Number(value) : value });
+        store.navigate({
+          [name]: name === 'view' ? Number(value) : value,
+          ...(name === 'sequenceSource' ? { sequenceSteps: [] } : {}),
+        });
       }
     } catch (error) {
       failure(error);
@@ -585,13 +607,43 @@ export async function mountDemo(root, lang) {
     if (!button) return;
     try {
       if (button.dataset.case) {
-        if (button.dataset.case === 'workspace') panel.focus();
-        else await create(button.dataset.case);
-        return;
+        return await openEntry(button.dataset.case);
       }
       switch (button.dataset.action) {
+        case 'activity': {
+          const index = Number(button.dataset.index);
+          const activity = diamondActivities[index];
+          return store.navigate({
+            caseActivity: index,
+            phase: activity.phase,
+            instrument: activity.instrument,
+            ...(activity.representation ? { representation: activity.representation } : {}),
+            ...(activity.exploreView ? { exploreView: activity.exploreView } : {}),
+          });
+        }
+        case 'diamondToggle': {
+          const state = store.state();
+          const source = state.model.scenarios.find((scenario) => scenario.id === 'block_ac');
+          const id = 'diamond-restored';
+          if (!state.model.scenarios.some((scenario) => scenario.id === id)) {
+            await operation('FCAPI06', {
+              id,
+              parentId: source.id,
+              changes: {
+                disabled_transitions: source.disabled_transitions.filter(
+                  (transition) => transition !== 't_ac',
+                ),
+              },
+            });
+          }
+          store.navigate({ scenario: id, compareView: 'parallel' });
+          return await operation('FCAPI10', { referenceId: source.id });
+        }
         case 'chain':
           return store.navigate({
+            ...(Number(button.dataset.index) === 0 && button.dataset.view === 'tgcv'
+              ? { representation: 'tgcv' }
+              : {}),
             instrument: Number(button.dataset.index),
             ...(button.dataset.view ? { exploreView: button.dataset.view } : {}),
           });
@@ -657,7 +709,7 @@ export async function mountDemo(root, lang) {
 
   panelMode.addEventListener('change', (event) => {
     local.wide = event.matches;
-    openDetails.delete((lang === 'es' ? 'Instrumentos' : 'Instruments') + ':1');
+    for (const node of panel.querySelectorAll('details[data-region]')) node.open = local.wide;
     display();
   });
   store.subscribe(display);
@@ -682,5 +734,5 @@ export async function mountDemo(root, lang) {
       }
     }
   }
-  return { create, store };
+  return { openEntry, store };
 }

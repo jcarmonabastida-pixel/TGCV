@@ -55,7 +55,12 @@ export function newCase(template) {
     traces: [],
     packages: [],
     ...Object.fromEntries(collections.map((name) => [name, []])),
-    ...clone(template.records ?? {}),
+    ...Object.fromEntries(
+      Object.entries(template.records ?? {}).map(([name, records]) => [
+        name,
+        clone(records).map((item) => ({ ...item, cycleId: cycle.id, revision: 1 })),
+      ]),
+    ),
   };
 }
 const clone = (value) => globalThis.structuredClone(value);
@@ -216,6 +221,7 @@ export function createStore(persistence) {
     filter: '',
     layer: 'current',
     selected: null,
+    sequenceSteps: [],
   });
   let runtime = { persistence: 'UNSAVED', diagnostic: null };
   let savedToken = null;
@@ -271,6 +277,10 @@ export function createStore(persistence) {
         scenario: 'baseline',
         selected: null,
         sequenceSteps: [],
+        caseActivity: null,
+        representation: 'vsm',
+        exploreView: 'access',
+        targetState: '',
         graphItem: null,
         transition: null,
       });
@@ -288,6 +298,10 @@ export function createStore(persistence) {
         scenario: 'baseline',
         selected: null,
         sequenceSteps: [],
+        caseActivity: null,
+        representation: 'vsm',
+        exploreView: 'access',
+        targetState: '',
         graphItem: null,
         transition: null,
       });

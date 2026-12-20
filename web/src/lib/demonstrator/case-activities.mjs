@@ -1,0 +1,102 @@
+// Activities and discoveries from PT4.8 §§51–53. Commands reuse existing instruments.
+export const diamondActivities = [
+  {
+    title: ['Comprende el sistema', 'Understand the system'],
+    phase: 2,
+    instrument: 0,
+    representation: 'state',
+    discoveries: ['D01', 'D03'],
+    operation: 'FCAPI08',
+    artifact: 'A3',
+    task: [
+      'Identifica los estados y las relaciones, y contrasta el sistema con el grafo TGCV.',
+      'Identify the states and relations and contrast the system with the TGCV graph.',
+    ],
+  },
+  {
+    title: ['Descubre las restricciones', 'Discover restrictions'],
+    phase: 2,
+    instrument: 2,
+    exploreView: 'access',
+    discoveries: ['D02'],
+    operation: 'FCAPI08',
+    artifact: 'A3',
+    task: [
+      'Selecciona block_ac y consulta por qué no puedes aplicar t_ac desde A.',
+      'Select block_ac and inspect why t_ac cannot be applied from A.',
+    ],
+  },
+  {
+    title: ['Introduce un cambio', 'Make a change'],
+    phase: 3,
+    instrument: 1,
+    discoveries: ['D04'],
+    operation: 'FCAPI06',
+    artifact: 'A4',
+    task: [
+      'Crea una variante que restaure A → C. Conserva block_ac como referencia de comparación.',
+      'Create a variant that restores A → C. Keep block_ac as the comparison reference.',
+    ],
+  },
+  {
+    title: ['Abre posibilidades', 'Open possibilities'],
+    phase: 3,
+    instrument: 1,
+    discoveries: ['D05'],
+    operation: 'FCAPI10',
+    artifact: 'A4',
+    task: [
+      'Compara qué transformaciones se habilitan y qué estados se alcanzan. Examina la ruta por B aunque falte A → C.',
+      'Compare which transformations become enabled and which states are reachable. Inspect the route through B even when A → C is unavailable.',
+    ],
+  },
+  {
+    title: ['Explora trayectorias', 'Explore trajectories'],
+    phase: 3,
+    instrument: 2,
+    exploreView: 'paths',
+    discoveries: ['D06'],
+    operation: 'FCAPI11',
+    artifact: 'A4',
+    task: [
+      'Busca rutas diferentes hacia D. Filtra por destino y revisa los límites de enumeración.',
+      'Find different paths to D. Filter by destination and check the enumeration bounds.',
+    ],
+  },
+  {
+    title: ['Simula una secuencia', 'Simulate a sequence'],
+    phase: 5,
+    instrument: 4,
+    discoveries: ['D07'],
+    operation: 'FCAPI13',
+    artifact: 'A7',
+    task: [
+      'Construye una secuencia y localiza el paso que se completa o se bloquea.',
+      'Build a sequence and identify where it completes or becomes blocked.',
+    ],
+  },
+  {
+    title: ['Interpreta el valor', 'Interpret value'],
+    phase: 4,
+    instrument: 3,
+    discoveries: ['D08'],
+    operation: 'VAPI08',
+    artifact: 'A6',
+    task: [
+      'Propón un criterio y una perspectiva que permitan interpretar lo obtenido. Abrir una ruta no demuestra valor.',
+      'Propose a criterion and perspective for interpreting the result. Opening a route does not establish value.',
+    ],
+  },
+  {
+    title: ['Conserva lo aprendido', 'Preserve what you learned'],
+    phase: 6,
+    instrument: 4,
+    discoveries: ['D09'],
+    operation: 'FCAPI16',
+    artifact: 'A8',
+    task: [
+      'Exporta el paquete del modelo y la secuencia. Recupera sus referencias al volver al caso.',
+      'Export the model and sequence package. Recover its references when returning to the case.',
+    ],
+  },
+];

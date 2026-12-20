@@ -1,3 +1,4 @@
+import { clinicRecords } from './clinic-reference.mjs';
 import diamondReference from './diamond-reference.json';
 
 const historical = 'd717c36831c7a203ec7cdc15c79bc23351f36e63';
@@ -63,7 +64,15 @@ const clinicRelations = [
   ['R10', 'F01', 'FR01', 'friction'],
   ['R11', 'C01', 'RE01', 'restriction'],
   ['R12', 'E04', 'F02', 'proposal'],
-].map(([id, from, to, type]) => ({ id, from, to, type }));
+].map(([id, from, to, type]) => ({
+  id,
+  from,
+  to,
+  type,
+  bidirectional: ['R03', 'R04', 'R05'].includes(id),
+  reference: id.replace(/[ab]$/, ''),
+  derivation: /[ab]$/.test(id) ? 'projection' : Number(id.slice(1)) > 7 ? 'extension' : 'canonical',
+}));
 
 const clinicNotes = [
   [
@@ -135,8 +144,23 @@ export function caseTemplate(id, lang, name) {
         description: 'VALUE-CASE-CLINIC-001 · v1.1',
       },
       vsm: { elements: clinicElements, relations: clinicRelations },
+      records: clinicRecords,
       artifacts: Object.fromEntries(
-        clinicNotes.map((texts, i) => [`A${i + 1}`, { text: texts[lang === 'es' ? 0 : 1] }]),
+        clinicNotes.map(([es, en], i) => [
+          `A${i + 1}`,
+          {
+            text: bilingual(es, en),
+            ...(i === 4
+              ? { references: clinicRecords.evidence.map((item) => item.id) }
+              : i === 3
+                ? {
+                    references: [...clinicRecords.alternatives, ...clinicRecords.hypotheses].map(
+                      (item) => item.id,
+                    ),
+                  }
+                : {}),
+          },
+        ]),
       ),
     };
   }

@@ -1,3 +1,4 @@
+import { diamondActivities } from './case-activities.mjs';
 import { orientation } from './value-orientation.mjs';
 import { resultContext } from './result-context.mjs';
 import { artifactIds, epistemic, phases, primaryArtifacts, views, vsmView } from './value.mjs';
@@ -31,8 +32,6 @@ const table = (heads, rows) =>
 const detail = (title, body, open = false) =>
   `<details${open ? ' open' : ''}><summary>${escape(title)}</summary>${body}</details>`;
 const dump = (value) => `<pre tabindex="0">${escape(JSON.stringify(value, null, 2))}</pre>`;
-const refOptions = (items, label = 'title') =>
-  items.map((item) => [item.id, item[label] ?? item.id]);
 const phaseQuestions = [
   ['¿Qué queremos conseguir y para quién?', 'What are we trying to achieve, and for whom?'],
   ['¿Qué oportunidad merece atención?', 'Which opportunity needs attention?'],
@@ -219,6 +218,24 @@ export function presenter(lang) {
   const languageIndex = lang === 'es' ? 0 : 1;
   const t = (es, en) => (lang === 'es' ? es : en);
   const vocabulary = {
+    canonical: ['Canónica', 'Canonical'],
+    projection: ['Proyección', 'Projection'],
+    extension: ['Extensión', 'Extension'],
+    flow: ['Flujo', 'Flow'],
+    information: ['Información', 'Information'],
+    coordination: ['Coordinación', 'Coordination'],
+    referral: ['Derivación', 'Referral'],
+    communication: ['Comunicación', 'Communication'],
+    resources: ['Recursos', 'Resources'],
+    resource: ['Recurso', 'Resource'],
+    capacity: ['Capacidad', 'Capacity'],
+    capability: ['Capacidad', 'Capability'],
+    knowledge: ['Conocimiento', 'Knowledge'],
+    friction: ['Fricción', 'Friction'],
+    restriction: ['Restricción', 'Restriction'],
+    proposal: ['Propuesta', 'Proposal'],
+    actor: ['Actor', 'Actor'],
+
     calculation: ['Cálculo sintético', 'Synthetic calculation'],
     fiction: ['Ficción', 'Fiction'],
     reported: ['Información aportada', 'Reported information'],
@@ -281,6 +298,8 @@ export function presenter(lang) {
     typeof value === 'object' && value !== null
       ? (value[lang] ?? value.es ?? value.en ?? '')
       : value;
+  const refOptions = (items, label = 'title') =>
+    items.map((item) => [item.id, l(item[label]) ?? item.id]);
   const localized = (pairs) => pairs.map((pair) => pair[languageIndex]);
   const save = t('Guardar', 'Save');
   const modelRequired = t(
@@ -309,7 +328,7 @@ export function presenter(lang) {
         form(
           'artifact',
           `<input type="hidden" name="code" value="${code}">` +
-            text('text', t('Contenido', 'Content'), artifact.text) +
+            text('text', t('Contenido', 'Content'), l(artifact.text)) +
             select(
               'status',
               t('Estado documental', 'Document status'),
@@ -396,16 +415,37 @@ export function presenter(lang) {
         ],
         i.layer,
       )}
-      ${svgGraph(vsmElements, vsm.relations, state.layout, viewLabels[i.view], t('Nodos: elementos contextuales. Flechas: relaciones tipadas.', 'Nodes: contextual elements. Arrows: typed relationships.'), 'vsm', i.selected)}
+      ${svgGraph(
+        vsmElements,
+        vsm.relations.map((link) => ({ ...link, type: displayCode(link.type) })),
+        state.layout,
+        viewLabels[i.view],
+        t(
+          'Nodos: elementos contextuales. Flechas: relaciones tipadas.',
+          'Nodes: contextual elements. Arrows: typed relationships.',
+        ),
+        'vsm',
+        i.selected,
+      )}
       ${table(
         [t('Elemento', 'Element'), t('Tipo', 'Type'), t('Nombre', 'Name')],
-        vsmElements.map((item) => [item.id, item.type, item.label]),
+        vsmElements.map((item) => [item.id, displayCode(item.type), item.label]),
       )}
       ${
         vsm.relations.length
           ? table(
-              [t('Origen', 'Source'), t('Relación', 'Relationship'), t('Destino', 'Target')],
-              vsm.relations.map((link) => [link.from, link.type, link.to]),
+              [
+                t('Origen', 'Source'),
+                t('Relación', 'Relationship'),
+                t('Destino', 'Target'),
+                t('Referencia', 'Reference'),
+              ],
+              vsm.relations.map((link) => [
+                link.from,
+                (link.bidirectional ? '↔ ' : '→ ') + displayCode(link.type),
+                link.to,
+                link.reference ? link.reference + ' · ' + displayCode(link.derivation) : '—',
+              ]),
             )
           : ''
       }
@@ -718,6 +758,17 @@ export function presenter(lang) {
         )
       : `<p>${t('Calcula la comparación para obtener los cambios del motor.', 'Run the comparison to obtain the engine deltas.')}</p>`;
     return `
+      ${
+        state.templateId === 'Diamond' && ['block_ac', 'diamond-restored'].includes(scenario.id)
+          ? button(
+              t(
+                'Restaurar A → C y comparar con block_ac',
+                'Restore A → C and compare with block_ac',
+              ),
+              'diamondToggle',
+            )
+          : ''
+      }
       ${select(
         'compareView',
         t('Perspectiva', 'Perspective'),
@@ -1515,6 +1566,7 @@ export function presenter(lang) {
         t('Transformaciones y relaciones', 'Transformations and relations'),
         local.graph?.mappings.length || exploration?.tgcv ? 'AVAILABLE' : 'NOT_RUN',
         0,
+        'tgcv',
       ],
       [
         t('Accesibilidad operativa', 'Operational accessibility'),
@@ -1583,6 +1635,71 @@ export function presenter(lang) {
         [t('Diagnóstico', 'Diagnostic'), displayCode(entry.reason ?? entry.diagnostics ?? '—')],
         [t('Fuente histórica', 'Historical source'), entry.reference ?? '—'],
       ],
+    );
+  }
+
+  function caseReading(state, i) {
+    if (state.templateId === 'Diamond') {
+      const current = diamondActivities[i.caseActivity ?? 0];
+      return detail(
+        t('Actividades Diamond', 'Diamond activities'),
+        `<ol class="pt4-activities">${diamondActivities.map((activity, index) => `<li>${button(activity.title[languageIndex], 'activity', `data-index="${index}" aria-pressed="${index === (i.caseActivity ?? 0)}"`)} <span>${activity.discoveries.join(' · ')}</span></li>`).join('')}</ol>
+        <p>${current.task[languageIndex]}</p>
+        ${i.depth === 'detail' ? `<p>${current.operation} · ${current.artifact}</p>` : ''}`,
+        i.mode === 'guided' && i.depth !== 'essential',
+      );
+    }
+    if (state.templateId !== 'CLINIC-001') return '';
+    const options = table(
+      [t('Alternativa', 'Option'), t('Propuesta', 'Proposal'), t('Límite', 'Limitation')],
+      state.alternatives
+        .filter((item) => item.nature === 'fiction')
+        .map((item) => [item.id + ' · ' + l(item.title), l(item.description), l(item.risk)]),
+    );
+    const measures = table(
+      [
+        t('Indicador ficticio', 'Fictional indicator'),
+        t('Referencia', 'Baseline'),
+        t('Seguimiento', 'Follow-up'),
+        t('Diferencia', 'Difference'),
+      ],
+      [
+        [t('Demoras', 'Delays'), '56/200 · 28%', '36/200 · 18%', '−10 pp'],
+        [t('Prioridad a tiempo', 'Priority on time'), '48/50 · 96%', '48/50 · 96%', '0 pp'],
+        [t('Devoluciones', 'Returns'), '30/200 · 15%', '24/200 · 12%', '−3 pp'],
+      ],
+    );
+    return detail(
+      t('Recorrido CLINIC-001', 'CLINIC-001 walkthrough'),
+      `<p>${escape(l(currentCycle(state).artifacts[primaryArtifacts[i.phase]].text))}</p>` +
+        ([3, 4].includes(i.phase)
+          ? options +
+            recordList(state.hypotheses, [
+              ['id', 'ID'],
+              ['statement', t('Hipótesis', 'Hypothesis')],
+              ['test', t('Prueba', 'Test')],
+            ])
+          : '') +
+        (i.phase === 1
+          ? recordList(
+              state.hypotheses.filter((item) => item.phase === 'SENSE'),
+              [
+                ['id', 'ID'],
+                ['statement', t('Hipótesis', 'Hypothesis')],
+              ],
+            )
+          : '') +
+        (i.phase >= 4
+          ? measures +
+            recordList(state.evidence, [
+              ['statement', t('Observación', 'Observation')],
+              ['limitations', t('Límite', 'Limitation')],
+            ])
+          : '') +
+        (i.phase >= 4
+          ? `<p>${t('Datos ficticios y descriptivos de dos ventanas de cuatro semanas. El denominador de prioridad es supuesto. Falta una medida comparable de carga y no hay atribución causal ni autorización operativa.', 'Fictional descriptive data from two four-week periods. The priority denominator is assumed. A comparable workload measure, causal attribution and operational authorisation are unavailable.')}</p>`
+          : ''),
+      i.mode === 'guided',
     );
   }
 
@@ -1698,6 +1815,7 @@ export function presenter(lang) {
         <section class="pt4-instrument" data-region="work" aria-label="${localized(instruments)[i.instrument]}">
           <h4>${localized(instruments)[i.instrument]}</h4><p>${instrumentPurposes[i.instrument][languageIndex]}</p>
           ${content}
+          ${caseReading(state, i)}
         </section>
         <details class="pt4-side" data-region="context" ${local.wide ? 'open' : ''}>
         <summary>${t('Contexto y expediente', 'Context and case records')}</summary>
@@ -1705,6 +1823,7 @@ export function presenter(lang) {
           ${state.source?.url?.startsWith('https://github.com/jcarmonabastida-pixel/TGCV/blob/') ? `<p><a href="${escape(state.source.url)}">${escape(state.source.description)} · ${escape(String(state.source.revision ?? '').slice(0, 8))}</a></p>` : ''}
           ${state.templateId === 'CLINIC-001' ? `<p>${t('Caso ficticio. Formalización computacional pendiente de revisión.', 'Fictional case. Computational formalisation is pending review.')}</p>` : ''}
           ${i.mode === 'guided' ? artifactEditor(cycle, artifact) : ''}
+          <nav aria-label="${t('Continuar en la web integrada', 'Continue in the integrated site')}"><a href="${t('/aprende/', '/en/learn/')}">${t('Aprende', 'Learn')}</a> · <a href="${t('/investiga/', '/en/investigate/')}">${t('Investiga', 'Investigate')}</a></nav>
           ${detail(t('Expediente A1–A8', 'Case records A1–A8'), artifactIds.map((code) => artifactEditor(cycle, code)).join(''), i.depth !== 'essential')}
           ${detail(
             'A5 · ' + t('Evidencia transversal', 'Shared evidence'),
