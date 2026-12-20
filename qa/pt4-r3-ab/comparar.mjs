@@ -113,11 +113,11 @@ async function inspect(page, config, improved) {
     assert.equal(await workspace.locator("[data-compare-pair] svg").count(), 2);
   }
   if (config.free) {
+    await workspace.locator("[data-action=explore]").click();
+    await workspace.getByText("A, B, C, D", { exact: false }).first().waitFor();
     const revision = await workspace
       .locator("[data-region=session] p")
       .textContent();
-    await workspace.locator("[data-action=explore]").click();
-    await workspace.getByText("A, B, C, D", { exact: false }).first().waitFor();
     await workspace.locator("[name=depth]").selectOption("detail");
     await workspace.locator("[name=mode]").selectOption("free");
     await workspace.locator("[name=depth]").selectOption("essential");
