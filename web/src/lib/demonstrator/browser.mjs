@@ -185,9 +185,11 @@ export async function mountDemo(root, lang) {
         )
         .map((entry) => [entry.instrument, entry.result]),
     );
-    local.access = visibleObservations.findLast(
+    const accessObservation = visibleObservations.findLast(
       (entry) => entry.result.operationId === 'FCAPI08',
-    )?.result.output;
+    );
+    local.access = accessObservation?.result.output;
+    local.accessInput = accessObservation?.input;
     local.graph = local.access?.graph ?? null;
     local.exploreRanking = visibleObservations.findLast(
       (entry) => entry.instrument === 2 && entry.result.operationId === 'FCAPI12',
@@ -639,6 +641,7 @@ export async function mountDemo(root, lang) {
       selectNode(value, false);
       return;
     }
+    if (name === 'vsmSelection') return selectNode(value, true);
     if (event.target.form || !mapInputs.has(name)) return;
     try {
       if (name === 'activeCase') {
@@ -753,6 +756,13 @@ export async function mountDemo(root, lang) {
             (item) => item.dataset.code === code && item.getClientRects().length,
           );
           (source ?? panel.querySelector('[data-region="work"] h4'))?.focus();
+          return;
+        }
+        case 'graphZoom': {
+          const figure = button.closest('[data-zoom]');
+          figure.dataset.zoom = button.dataset.view;
+          for (const control of figure.querySelectorAll('button[data-action="graphZoom"]'))
+            control.setAttribute('aria-pressed', String(control === button));
           return;
         }
         case 'casePicker':

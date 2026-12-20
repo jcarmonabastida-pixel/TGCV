@@ -597,3 +597,65 @@ main:has(.pt4-active) > .hero,
     display: none;
   }
 }
+
+.pt4-demo .pt4-graph-controls,
+.pt4-demo .pt4-graph-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  align-items: end;
+}
+.pt4-demo .pt4-graph-controls {
+  justify-content: flex-end;
+  margin-block-end: 0.25rem;
+}
+.pt4-demo .pt4-graph-controls button {
+  min-block-size: 1.9rem;
+  padding: 0.16rem 0.55rem;
+  font-size: 0.875rem;
+}
+.pt4-demo .pt4-graph-toolbar label {
+  flex: 1 1 9rem;
+}
+.pt4-demo .pt4-graph-scroll {
+  background: var(--color-paper);
+}
+.pt4-demo .pt4-graph svg {
+  display: block;
+  inline-size: min(100%, var(--pt4-natural));
+  min-inline-size: min(340px, var(--pt4-natural));
+  max-block-size: none;
+  margin-inline: auto;
+}
+.pt4-demo .pt4-graph[data-zoom='zoom'] svg {
+  inline-size: max(115%, var(--pt4-natural));
+}
+.pt4-demo svg .pt4-node-label {
+  font-size: 14px;
+}
+.pt4-demo svg .pt4-node-id {
+  fill: var(--color-text-secondary);
+}
+.pt4-demo svg .pt4-edge-leader {
+  stroke-dasharray: 2 3;
+  stroke-width: 1;
+}
+.pt4-demo svg [data-initial='true'] circle,
+.pt4-demo svg [data-edge-state='accessible'] > path:first-of-type {
+  stroke: var(--color-tg);
+  stroke-width: 3;
+}
+.pt4-demo svg [data-delta='added'] :is(circle, rect) {
+  stroke: var(--color-cv);
+  stroke-width: 3;
+  fill: var(--color-sand);
+}
+.pt4-demo svg [data-delta='removed'] :is(circle, rect),
+.pt4-demo svg [data-edge-state='removed'] > path:first-of-type {
+  stroke-dasharray: 6 4;
+}
+.pt4-demo .pt4-graph-inspector {
+  padding: 0.55rem 0.75rem;
+  border-inline-start: 2px solid var(--color-cv);
+  background: var(--color-sand);
+}

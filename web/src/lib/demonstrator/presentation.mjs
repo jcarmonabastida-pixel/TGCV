@@ -1,4 +1,5 @@
 import { diamondActivities } from './case-activities.mjs';
+import { graphLayout } from './graph-layout.mjs';
 import { orientation } from './value-orientation.mjs';
 import { resultContext } from './result-context.mjs';
 import { artifactIds, epistemic, phases, primaryArtifacts, views, vsmView } from './value.mjs';
@@ -135,90 +136,87 @@ const graphLabels = [
   ['Resultado', 'Outcome'],
 ];
 
-function svgGraph(elements, links, layout, title, legend, kind = '', selected = null) {
+function renderGraph(elements, links, layout, title, legend, kind, selected, graph) {
   if (!elements.length) return '';
-  const incoming = new Set(
-    links.filter((edge) => edge.from !== edge.to && !edge.bidirectional).map((edge) => edge.to),
-  );
-  const levels = new Map();
-  const outgoing = new Map();
-  for (const edge of links) {
-    if (!outgoing.has(edge.from)) outgoing.set(edge.from, []);
-    outgoing.get(edge.from).push(edge.to);
-  }
-  const roots = elements.filter((node) => !incoming.has(node.id)).map((node) => node.id);
-  if (!roots.length) roots.push(elements[0].id);
-  for (const id of roots) levels.set(id, 0);
-  for (const id of roots) {
-    for (const target of outgoing.get(id) ?? []) {
-      if (levels.has(target)) continue;
-      levels.set(target, levels.get(id) + 1);
-      roots.push(target);
-    }
-  }
-  const bands = new Map();
-  elements.forEach((node, index) => {
-    const layer = Math.min(7, levels.get(node.id) ?? index % 4);
-    if (!bands.has(layer)) bands.set(layer, []);
-    bands.get(layer).push(node.id);
-  });
-  const canvasHeight = Math.max(240, ...[...bands.values()].map((ids) => 110 * ids.length + 36));
-  const position = new Map();
-  for (const [layer, ids] of bands)
-    ids.forEach((id, index) => {
-      const override = Object.hasOwn(layout, id) ? layout[id] : null;
-      position.set(id, {
-        x: Number.isSafeInteger(override?.x) ? Math.max(48, override.x) : 72 + layer * 170,
-        y: Number.isSafeInteger(override?.y)
-          ? Math.max(46, override.y)
-          : ((index + 1) * canvasHeight) / (ids.length + 1),
-      });
-    });
-  const width = Math.max(230, ...[...position.values()].map((item) => item.x + 82));
-  const height = Math.max(canvasHeight, ...[...position.values()].map((item) => item.y + 55));
+  const { nodes, edges, width, height } = graphLayout(elements, links, layout, graph);
   const marker = 'pt4-arrow-' + title.replace(/[^a-zA-Z0-9]/g, '');
-  const edges = links
-    .filter((link) => position.has(link.from) && position.has(link.to))
-    .map((link, index) => {
-      const from = position.get(link.from);
-      const to = position.get(link.to);
-      const angle = Math.atan2(to.y - from.y, to.x - from.x);
-      const dx = Math.cos(angle) * 34,
-        dy = Math.sin(angle) * 34;
-      const loop = link.from === link.to;
-      const d = loop
-        ? `M${from.x - 20} ${from.y - 20} C${from.x - 60} ${from.y - 78} ${from.x + 60} ${from.y - 78} ${from.x + 20} ${from.y - 20}`
-        : `M${from.x + dx} ${from.y + dy} L${to.x - dx} ${to.y - dy}`;
-      const status = ['blocked', 'added', 'path', 'candidate'].includes(link.status)
-        ? link.status
-        : '';
-      const symbol = status === 'blocked' ? '× ' : status === 'added' ? '+ ' : '';
-      return `<g data-edge-state="${status}"><path d="${d}" marker-end="url(#${marker})" ${link.bidirectional ? `marker-start="url(#${marker})"` : ''}><title>${escape(link.type)} · ${escape(link.from)} ${link.bidirectional ? '↔' : '→'} ${escape(link.to)}</title></path>
-      <text class="pt4-edge-label" x="${(from.x + to.x) / 2}" y="${loop ? from.y - 65 : (from.y + to.y) / 2 - 9 - (index % 2) * 7}" text-anchor="middle">${symbol}${escape(link.type)}</text></g>`;
-    })
-    .join('');
-  return `<figure class="pt4-graph"><div class="pt4-graph-scroll"><svg role="${kind ? 'group' : 'img'}" aria-label="${escape(title)}" viewBox="0 0 ${width} ${height}"><defs><marker id="${marker}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>${edges}${elements
-    .map((node) => {
-      const { x, y } = position.get(node.id);
-      const label = node.label ?? node.id;
-      const attr = kind === 'vsm' ? 'data-vsm-node' : 'data-graph-item';
-      const control = kind
-        ? ` ${attr}="${escape(node.id)}" data-graph-kind="${kind}" role="button" tabindex="0" aria-label="${escape(label)}" aria-pressed="${selected === node.id}"`
-        : '';
-      const shape =
-        node.type === 'state'
-          ? `<circle cx="${x}" cy="${y}" r="29"/>`
-          : `<rect x="${x - 46}" y="${y - 22}" width="92" height="44" rx="8"/>`;
-      return `<g${control} data-node-kind="${escape(node.type)}" data-selected="${selected === node.id}" data-reached="${node.reached === true}"><title>${escape(label)} · ${escape(node.id)}</title>${shape}
-      <text x="${x}" y="${y + 4}" text-anchor="middle">${escape(String(label).length > 19 ? node.id : label)}</text>
-      ${label === node.id ? '' : `<text class="pt4-node-id" x="${x}" y="${y + 38}" text-anchor="middle">${escape(node.id)}</text>`}</g>`;
-    })
-    .join('')}</svg></div><figcaption>${escape(legend)}</figcaption></figure>`;
+  const lines = (rows, x, middle, spacing) =>
+    rows
+      .map(
+        (line, index) =>
+          `<tspan x="${x}" y="${middle + (index - (rows.length - 1) / 2) * spacing}">${escape(line)}</tspan>`,
+      )
+      .join('');
+  return `<figure class="pt4-graph" data-zoom="fit">
+    <div class="pt4-graph-controls" role="group" aria-label="${escape(graph.caption)}">
+      ${button(graph.fit, 'graphZoom', 'data-view="fit" aria-pressed="true"')}
+      ${button(graph.zoom, 'graphZoom', 'data-view="zoom" aria-pressed="false"')}
+    </div>
+    <div class="pt4-graph-scroll" tabindex="0" role="region" aria-label="${escape(title)}">
+    <svg role="${kind ? 'group' : 'img'}" aria-label="${escape(title)}" viewBox="0 0 ${width} ${height}" style="--pt4-natural:${Math.ceil(width)}px">
+    <defs><marker id="${marker}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+    ${edges
+      .map((link) => {
+        const { x, y } = link.labelBox;
+        const status = ['blocked', 'accessible', 'added', 'removed', 'path', 'candidate'].includes(
+          link.status,
+        )
+          ? link.status
+          : '';
+        const shift = Math.hypot(x - link.labelPoint.x, y - link.labelPoint.y);
+        const note = [
+          link.type,
+          link.from + (link.bidirectional ? ' ↔ ' : ' → ') + link.to,
+          link.diagnostic,
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        return `<g data-edge-state="${status}" data-link-id="${escape(link.id ?? '')}"><title>${escape(note)}</title>
+        <path d="${link.path}" marker-end="url(#${marker})" ${link.bidirectional ? `marker-start="url(#${marker})"` : ''}/>
+        ${shift > 39 ? `<path class="pt4-edge-leader" d="M${link.labelPoint.x},${link.labelPoint.y} L${x},${y}"/>` : ''}
+        <text class="pt4-edge-label" text-anchor="middle">${lines(link.lines, x, y, 15)}</text></g>`;
+      })
+      .join('')}
+    ${[...nodes.values()]
+      .map((node) => {
+        const { x, y, width: w, height: h, radius, label } = node;
+        const attr = kind === 'vsm' ? 'data-vsm-node' : 'data-graph-item';
+        const control = kind
+          ? ` ${attr}="${escape(node.id)}" data-graph-kind="${kind}" role="button" tabindex="0" aria-label="${escape(label)}" aria-pressed="${selected === node.id}"`
+          : '';
+        const secondary = node.id !== label && !radius;
+        const shape = radius
+          ? `<circle cx="${x}" cy="${y}" r="${radius}"/>`
+          : `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="9"/>`;
+        return `<g${control} data-node-id="${escape(node.id)}" data-node-kind="${escape(node.type)}" data-selected="${selected === node.id}" data-reached="${node.reached === true}" data-initial="${node.initial === true}" data-delta="${escape(node.delta ?? '')}"><title>${escape(node.id === label ? label : label + ' · ' + node.id)}</title>${shape}
+        <text class="pt4-node-label" text-anchor="middle">${lines(node.lines, x, y + (secondary ? -3 : 5), 18)}</text>
+        ${secondary ? `<text class="pt4-node-id" x="${x}" y="${y + h / 2 - 9}" text-anchor="middle">${escape(node.id)}</text>` : ''}
+        ${node.delta ? `<text class="pt4-node-status" x="${x + w / 2 - 16}" y="${y - h / 2 + 19}" text-anchor="middle">${node.delta === 'added' ? '+' : '−'}</text>` : ''}
+      </g>`;
+      })
+      .join('')}</svg>
+    </div><figcaption>${escape(legend)}</figcaption></figure>`;
 }
 
 export function presenter(lang) {
   const languageIndex = lang === 'es' ? 0 : 1;
   const t = (es, en) => (lang === 'es' ? es : en);
+  const svgGraph = (
+    elements,
+    links,
+    layout,
+    title,
+    legend,
+    kind = '',
+    selected = null,
+    graph = {},
+  ) =>
+    renderGraph(elements, links, layout, title, legend, kind, selected, {
+      ...graph,
+      caption: t('Escala del grafo', 'Graph scale'),
+      fit: t('Ajustar', 'Fit'),
+      zoom: t('Ampliar', 'Zoom in'),
+    });
   const vocabulary = {
     canonical: ['Canónica', 'Canonical'],
     projection: ['Proyección', 'Projection'],
@@ -263,6 +261,9 @@ export function presenter(lang) {
     PROPOSED: ['Propuesto', 'Proposed'],
     ACCEPTED: ['Aceptada', 'Accepted'],
     NEEDS_REVIEW: ['Requiere revisión', 'Needs review'],
+    current: ['Actual', 'Current'],
+    desired: ['Deseada', 'Desired'],
+    both: ['Ambas configuraciones', 'Both configurations'],
     declared: ['Declarada', 'Declared'],
     illustrative: ['Ilustrativa', 'Illustrative'],
     effective: ['Efectiva', 'Effective'],
@@ -380,8 +381,37 @@ export function presenter(lang) {
 
   function modeling(state, i, result, local) {
     const model = state.model;
-    const vsm = vsmView(state.vsm, i.view, i.filter, i.layer);
-    const vsmElements = vsm.elements.map((item) => ({ ...item, label: l(item.label) }));
+    const actual = vsmView(state.vsm, i.view, i.filter, 'current');
+    const desired = vsmView(state.vsm, i.view, i.filter, 'desired');
+    const vsm = i.layer === 'desired' ? desired : actual;
+    const named = (items) => items.map((item) => ({ ...item, label: l(item.label) }));
+    const typed = (items) => items.map((link) => ({ ...link, type: displayCode(link.type) }));
+    const semanticGroups = [
+      null,
+      [['actor'], ['resource'], ['friction', 'restriction']],
+      [['actor'], ['knowledge', 'hypothesis'], ['restriction']],
+      [['actor', 'resource'], ['capability'], ['friction', 'restriction']],
+      [['actor'], ['flow', 'resource'], ['friction', 'restriction']],
+    ][i.view];
+    const layout = {
+      universe: named([
+        ...new Map(
+          [...actual.elements, ...desired.elements].map((node) => [node.id, node]),
+        ).values(),
+      ]),
+      universeLinks: [
+        ...new Map(
+          [...actual.relations, ...desired.relations].map((link) => [link.id, link]),
+        ).values(),
+      ],
+      typeOrder: semanticGroups,
+    };
+    const differences = (left, right) =>
+      left.filter((item) => !right.some((candidate) => candidate.id === item.id));
+    const included = differences(desired.elements, actual.elements);
+    const removed = differences(actual.elements, desired.elements);
+    const includedRelations = differences(desired.relations, actual.relations);
+    const removedRelations = differences(actual.relations, desired.relations);
     const selected = state.vsm.elements.find((item) => item.id === i.selected);
     const graph = result?.graph ?? local.graph;
     const viewLabels = t(
@@ -394,10 +424,67 @@ export function presenter(lang) {
       ],
       views,
     );
+    const viewGuidance = t(
+      [
+        'Elementos del sistema y sus relaciones en contexto.',
+        'Actores y recursos conectados, con fricciones y restricciones.',
+        'Actores, conocimiento e hipótesis para comprender cómo se comparte información.',
+        'Actores y recursos relacionados con capacidades, fricciones y restricciones.',
+        'Actores, recursos y flujos que atraviesan el sistema.',
+      ],
+      [
+        'System elements and their relationships in context.',
+        'Connected actors and resources, including frictions and constraints.',
+        'Actors, knowledge and hypotheses for understanding how information is shared.',
+        'Actors and resources associated with capabilities, frictions and constraints.',
+        'Actors, resources and flows through the system.',
+      ],
+    );
+    const drawVsm = (projection, title, comparison) => {
+      const proposed = comparison === 'desired';
+      const deltaNodes = proposed ? included : removed;
+      const deltaLinks = proposed ? includedRelations : removedRelations;
+      const status = proposed ? 'added' : 'removed';
+      return svgGraph(
+        named(projection.elements).map((node) => ({
+          ...node,
+          delta: comparison && deltaNodes.some((item) => item.id === node.id) ? status : '',
+        })),
+        typed(projection.relations).map((link) => ({
+          ...link,
+          status: comparison && deltaLinks.some((item) => item.id === link.id) ? status : '',
+          label:
+            comparison && deltaLinks.some((item) => item.id === link.id)
+              ? (proposed ? '+ ' : '− ') + link.type
+              : link.type,
+        })),
+        state.layout,
+        title,
+        t(
+          'Nodos: elementos contextuales. Flechas: relaciones tipadas.',
+          'Nodes: contextual elements. Arrows: typed relationships.',
+        ),
+        'vsm',
+        i.selected,
+        layout,
+      );
+    };
+    const vsmElements = named(vsm.elements);
     const detailSystem = model
       ? svgGraph(
-          model.states.map((id) => ({ id, label: id, type: 'state' })),
-          model.transitions.map((tr) => ({ from: tr.source, to: tr.target, type: tr.id })),
+          model.states.map((id) => ({
+            id,
+            label: id,
+            type: 'state',
+            initial: id === model.initial_state,
+          })),
+          model.transitions.map((tr) => ({
+            id: tr.id,
+            from: tr.source,
+            to: tr.target,
+            type: tr.id,
+            diagnostic: tr.condition,
+          })),
           state.layout,
           t('Grafo del sistema', 'System graph'),
           t(
@@ -430,12 +517,13 @@ export function presenter(lang) {
       ],
       representation,
     )}
-    <section ${representation === 'vsm' ? '' : 'hidden'}><h4>VSM</h4>${select(
-      'view',
-      t('Vista VSM', 'VSM view'),
-      viewLabels.map((label, j) => [String(j), label]),
-      String(i.view),
-    )}
+    <section ${representation === 'vsm' ? '' : 'hidden'}><h4>VSM</h4>
+      <div class="pt4-graph-toolbar">${select(
+        'view',
+        t('Vista VSM', 'VSM view'),
+        viewLabels.map((label, j) => [String(j), label]),
+        String(i.view),
+      )}
       ${select('filter', t('Mostrar elementos', 'Show elements'), [['', t('Todos', 'All')], ...graphTypes.map((key, j) => [key, graphLabels[j][languageIndex]])], i.filter)}
       ${select(
         'layer',
@@ -443,21 +531,68 @@ export function presenter(lang) {
         [
           ['current', t('Actual', 'Current')],
           ['desired', t('Deseada', 'Desired')],
+          ['compare', t('Comparar actual y deseada', 'Compare current and desired')],
         ],
         i.layer,
-      )}
-      ${svgGraph(
-        vsmElements,
-        vsm.relations.map((link) => ({ ...link, type: displayCode(link.type) })),
-        state.layout,
-        viewLabels[i.view],
-        t(
-          'Nodos: elementos contextuales. Flechas: relaciones tipadas.',
-          'Nodes: contextual elements. Arrows: typed relationships.',
-        ),
-        'vsm',
-        i.selected,
-      )}
+      )}</div>
+      <p>${viewGuidance[i.view]}</p>
+      ${
+        i.layer === 'compare'
+          ? `<div class="pt4-pair" data-vsm-pair>
+        <section><h5>${t('Actual', 'Current')}</h5>${drawVsm(actual, t('Configuración actual', 'Current configuration'), 'current')}</section>
+        <section><h5>${t('Deseada', 'Desired')}</h5>${drawVsm(desired, t('Configuración deseada', 'Desired configuration'), 'desired')}</section></div>
+        <p>${t('Las posiciones comunes se conservan. + incorpora; − retira. La configuración deseada describe una propuesta.', 'Shared positions are retained. + adds; − removes. The desired configuration describes a proposal.')}</p>
+        ${table(
+          [t('Cambio', 'Change'), t('Elementos', 'Elements'), t('Relaciones', 'Relationships')],
+          [
+            [
+              t('Incorporado', 'Added'),
+              included.map((item) => l(item.label)).join(', ') || '—',
+              includedRelations.map((item) => displayCode(item.type)).join(', ') || '—',
+            ],
+            [
+              t('Retirado', 'Removed'),
+              removed.map((item) => l(item.label)).join(', ') || '—',
+              removedRelations.map((item) => displayCode(item.type)).join(', ') || '—',
+            ],
+          ],
+        )}`
+          : drawVsm(vsm, viewLabels[i.view])
+      }
+      ${
+        vsm.elements.length
+          ? select(
+              'vsmSelection',
+              t('Inspeccionar elemento', 'Inspect element'),
+              [
+                ['', '—'],
+                ...named(i.layer === 'compare' ? layout.universe : vsm.elements).map((item) => [
+                  item.id,
+                  item.label,
+                ]),
+              ],
+              i.selected,
+            )
+          : `<p>${t('No hay elementos en esta vista. Cambia la vista o el filtro.', 'There are no elements in this view. Change the view or filter.')}</p>`
+      }
+      ${
+        selected
+          ? `<div class="pt4-graph-inspector"><strong>${escape(l(selected.label))}</strong>
+       <p>${escape(selected.id)} · ${escape(displayCode(selected.type))} · ${escape(displayCode(selected.nature))} · ${escape(displayCode(selected.mode))}</p>
+       ${list(
+         layout.universeLinks
+           .filter((link) => link.from === selected.id || link.to === selected.id)
+           .map(
+             (link) =>
+               (l(state.vsm.elements.find((node) => node.id === link.from)?.label) ?? link.from) +
+               (link.bidirectional ? ' ↔ ' : ' → ') +
+               (l(state.vsm.elements.find((node) => node.id === link.to)?.label) ?? link.to) +
+               ' · ' +
+               displayCode(link.type),
+           ),
+       )}</div>`
+          : ''
+      }
       ${table(
         [t('Elemento', 'Element'), t('Tipo', 'Type'), t('Nombre', 'Name')],
         vsmElements.map((item) => [item.id, displayCode(item.type), item.label]),
@@ -544,7 +679,8 @@ export function presenter(lang) {
       )}
       </section>
       <section ${representation === 'state' ? '' : 'hidden'}><h4>${t('Grafo del sistema', 'System graph')}</h4>${detailSystem}
-      ${selectedState ? `<p>${t('Estado seleccionado', 'Selected state')} <strong>${escape(selectedState)}</strong></p>` : ''}
+      ${model ? select('graphItem', t('Inspeccionar estado', 'Inspect state'), [['', '—'], ...model.states], i.graphItem) : ''}
+      ${selectedState ? `<p class="pt4-graph-inspector">${t('Estado seleccionado', 'Selected state')} <strong>${escape(selectedState)}</strong>${selectedState === model.initial_state ? ' · ' + t('Estado inicial', 'Initial state') : ''}</p>` : ''}
       ${model ? select('transition', t('Inspeccionar transición', 'Inspect transition'), [['', '—'], ...model.transitions.map((item) => [item.id, `${item.source} → ${item.target} · ${item.id}`])], i.transition) : ''}
       ${detail(
         t('Editar transición', 'Edit transition'),
@@ -577,7 +713,11 @@ export function presenter(lang) {
         graph
           ? svgGraph(
               graph.mappings.map((m) => ({ id: m.tgcv_transformation_id, type: 'transformation' })),
-              graph.relations.map(([from, to]) => ({ from, to, type: 'TGCV' })),
+              graph.relations.map(([from, to]) => ({
+                from,
+                to,
+                type: t('Relación TGCV', 'TGCV relation'),
+              })),
               state.layout,
               'TGCV',
               t(
@@ -623,9 +763,29 @@ export function presenter(lang) {
           .filter((m) => m.tgcv_transformation_id === i.graphItem)
           .map(
             (m) =>
-              `<p>${escape(m.tgcv_transformation_id)} → ${escape(m.system_transition_id)} · ${escape(displayCode(m.provenance))}</p>`,
+              `<p>${escape(m.tgcv_transformation_id)} → ${escape(m.system_transition_id)} · ${escape(displayCode(m.provenance))}${
+                model?.transitions.find((item) => item.id === m.system_transition_id)?.condition
+                  ? ' · ' +
+                    escape(
+                      model.transitions.find((item) => item.id === m.system_transition_id)
+                        .condition,
+                    )
+                  : ''
+              }</p>`,
           )
           .join('') ?? ''
+      }
+      ${
+        !graph
+          ? `<p class="pt4-empty">${
+              model
+                ? t(
+                    'Consulta las transformaciones y relaciones del escenario seleccionado.',
+                    'Inspect the transformations and relationships in the selected scenario.',
+                  )
+                : modelRequired
+            }</p>`
+          : ''
       }
       ${button(t('Consultar grafo y accesibilidad', 'Inspect graph and accessibility'), 'inspect')}
       ${detail(
@@ -735,31 +895,69 @@ export function presenter(lang) {
     const model = state.model;
     if (!model) return '';
     const scenario = model.scenarios.find((item) => item.id === scenarioId);
-    const other = model.scenarios.find((item) => item.id === options.referenceId);
-    const status = (tr) => {
-      if (options.path?.includes(tr.id)) return 'path';
-      if (
-        scenario?.disabled_transitions?.includes(tr.id) ||
-        (tr.condition && scenario?.condition_evaluations?.[tr.id]?.result !== 'TRUE')
-      )
-        return 'blocked';
-      if (other?.disabled_transitions?.includes(tr.id)) return 'added';
-      return '';
+    const reference = model.scenarios.find((item) => item.id === options.referenceId);
+    const localStatus = new Map((options.diagnostics ?? []).map((item) => [item.id, item]));
+    const staticStatus = (tr, configuration) => {
+      if (configuration?.disabled_transitions?.includes(tr.id)) return 'blocked';
+      if (!tr.condition) return '';
+      const evaluation = configuration?.condition_evaluations?.[tr.id];
+      return evaluation?.condition === tr.condition && evaluation.result === 'TRUE'
+        ? ''
+        : 'blocked';
     };
+    const status = (tr) => {
+      if (localStatus.has(tr.id)) return localStatus.get(tr.id).reason ? 'blocked' : 'accessible';
+      if (options.candidate?.includes(tr.id)) return 'candidate';
+      if (options.path?.includes(tr.id)) return 'path';
+      if (options.changes?.removed.includes(tr.id)) return 'removed';
+      if (options.changes?.added.includes(tr.id)) return 'added';
+      const current = staticStatus(tr, scenario);
+      return reference && !current && staticStatus(tr, reference) ? 'added' : current;
+    };
+    const emphasis = (id) =>
+      options.delta?.added.includes(id)
+        ? 'added'
+        : options.delta?.removed.includes(id)
+          ? 'removed'
+          : '';
     return svgGraph(
-      model.states.map((id) => ({ id, type: 'state', reached: options.reached?.includes(id) })),
-      model.transitions.map((tr) => ({
-        from: tr.source,
-        to: tr.target,
-        type: tr.id,
-        status: status(tr),
+      model.states.map((id) => ({
+        id,
+        type: 'state',
+        initial: id === (options.origin ?? model.initial_state),
+        reached: options.reached?.includes(id),
+        delta: emphasis(id),
       })),
+      model.transitions.map((tr) => {
+        const marker = status(tr);
+        const symbol =
+          { blocked: '× ', accessible: '✓ ', added: '+ ', removed: '− ', candidate: '◇ ' }[
+            marker
+          ] ?? '';
+        const reason = localStatus.get(tr.id)?.reason;
+        return {
+          id: tr.id,
+          from: tr.source,
+          to: tr.target,
+          type: tr.id,
+          label: symbol + tr.id,
+          status: marker,
+          diagnostic: reason ? displayCode(reason) : tr.condition,
+        };
+      }),
       state.layout,
       title,
-      t(
-        'Círculo: estado. Línea discontinua con ×: transición deshabilitada o condición sin confirmar.',
-        'Circle: state. Dashed line with ×: disabled transition or unconfirmed condition.',
-      ),
+      options.diagnostics
+        ? t(
+            'Diagnóstico local con el estado e historial consultados. ✓ habilitada, × bloqueada.',
+            'Local diagnostics for the state and history queried. ✓ enabled, × blocked.',
+          )
+        : t(
+            'Círculo: estado. ×: transición deshabilitada o condición sin confirmar. + y −: diferencias. ◇: ruta candidata, no ejecución.',
+            'Circle: state. ×: disabled transition or unconfirmed condition. + and −: changes. ◇: candidate path, not a run.',
+          ),
+      options.interactive ? 'state' : '',
+      options.selected,
     );
   }
 
@@ -819,10 +1017,10 @@ export function presenter(lang) {
         comparison === 'parallel'
           ? `<div class="pt4-pair" data-compare-pair><section><h5>${t('Referencia', 'Reference')} · ${escape(scenarioName(reference))}</h5>
       ${stateGraph(state, t('Grafo de referencia', 'Reference graph'), reference)}</section><section><h5>${t('Alternativa', 'Alternative')} · ${escape(scenarioName(active))}</h5>
-      ${stateGraph(state, t('Grafo alternativo', 'Alternative graph'), active, { referenceId: reference })}</section></div>`
+      ${stateGraph(state, t('Grafo alternativo', 'Alternative graph'), active, { referenceId: reference, delta: result?.reachability, changes: result?.initial_transitions })}</section></div>`
           : ''
       }
-      ${comparison === 'difference' ? stateGraph(state, t('Diferencias de intervención', 'Intervention differences'), active, { referenceId: reference }) : ''}
+      ${comparison === 'difference' ? stateGraph(state, t('Diferencias de intervención', 'Intervention differences'), active, { referenceId: reference, delta: result?.reachability, changes: result?.initial_transitions }) : ''}
       ${differences}
       ${detail(
         t('Intervención y condiciones', 'Intervention and conditions'),
@@ -868,10 +1066,13 @@ export function presenter(lang) {
       ${resultOr(result, t('Referencias de la comparación', 'Comparison references'))}`;
   }
 
-  function exploration(state, result, i, access = null, ranked = null) {
+  function exploration(state, result, i, access = null, ranked = null, accessInput = null) {
     if (!state.model) return `<p>${modelRequired}</p>`;
     const view = i.exploreView ?? 'access';
     const resultAccess = result?.transitions ? result : access;
+    const diagnostics = view === 'access' ? resultAccess?.transitions : null;
+    const origin = accessInput?.state ?? state.model.initial_state;
+    const graph = resultAccess?.graph;
     const candidates =
       result?.snapshot?.candidates?.filter(
         (item) => !i.targetState || item.steps.at(-1)?.target_state === i.targetState,
@@ -890,7 +1091,12 @@ export function presenter(lang) {
     )}
     ${stateGraph(state, t('Sistema explorado', 'System under exploration'), i.scenario, {
       reached: view === 'reach' ? result?.scenario?.reachable_states : undefined,
-      path: view === 'paths' ? selected?.steps.map((step) => step.system_transition_id) : undefined,
+      candidate:
+        view === 'paths' ? selected?.steps.map((step) => step.system_transition_id) : undefined,
+      diagnostics,
+      origin: view === 'access' ? origin : undefined,
+      interactive: view === 'access',
+      selected: i.graphItem ?? i.localState,
     })}
     <div class="pt4-buttons">${button(t('Calcular accesibilidad', 'Compute accessibility'), 'inspect')}
     ${button(t('Explorar trayectorias', 'Explore trajectories'), 'explore')}</div>
@@ -900,7 +1106,9 @@ export function presenter(lang) {
         'state',
         t('Estado de partida para diagnóstico local', 'State for local diagnostics'),
         state.model.states,
-        i.localState ?? state.model.initial_state,
+        state.model.states.includes(i.graphItem)
+          ? i.graphItem
+          : (i.localState ?? state.model.initial_state),
       ) +
         field(
           'history',
@@ -909,6 +1117,41 @@ export function presenter(lang) {
       t('Consultar diagnóstico local', 'Inspect local diagnostics'),
     )}
     <p>${t('El conjunto TGCV operativo corresponde al escenario. El diagnóstico local usa estado e historial.', 'The operational TGCV set belongs to the scenario. Local diagnostics use state and history.')}</p>
+    ${
+      diagnostics
+        ? `<p><strong>${t('Estado consultado', 'State queried')}</strong> ${escape(origin)} ·
+      <strong>${t('Historial consultado', 'History queried')}</strong> ${escape(accessInput?.history?.join(' → ') || t('Sin transiciones anteriores', 'No previous transitions'))}</p>`
+        : ''
+    }
+    ${
+      graph?.mappings.length
+        ? detail(
+            t('Grafo TGCV del escenario', 'Scenario TGCV graph'),
+            svgGraph(
+              graph.mappings.map((mapping) => ({
+                id: mapping.tgcv_transformation_id,
+                type: 'transformation',
+                reached: graph.current.transformations.includes(mapping.tgcv_transformation_id),
+              })),
+              graph.relations.map(([from, to]) => ({
+                from,
+                to,
+                type: t('Relación TGCV', 'TGCV relation'),
+              })),
+              state.layout,
+              t(
+                'Accesibilidad operativa del escenario',
+                'Operational accessibility for the scenario',
+              ),
+              t(
+                'Resaltado: transformación accesible en el escenario.',
+                'Highlight: transformation accessible in the scenario.',
+              ),
+            ),
+          )
+        : ''
+    }
+
       ${
         resultAccess?.transitions
           ? table(
@@ -1778,7 +2021,7 @@ export function presenter(lang) {
         : i.instrument === 1
           ? paths[i.instrument](state, i, result)
           : i.instrument === 2
-            ? exploration(state, result, i, local.access, local.exploreRanking)
+            ? exploration(state, result, i, local.access, local.exploreRanking, local.accessInput)
             : i.instrument === 4
               ? realization(state, result, i, local)
               : i.instrument === 5
