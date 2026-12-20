@@ -1309,6 +1309,9 @@ export function presenter(lang) {
             `${item.source} → ${item.target} · ${item.id}`,
           ]);
     const staged = i.sequenceSteps ?? [];
+    const executionPermissions = state.authorizations.filter(
+      (item) => item.permission === 'execute',
+    );
     return (
       comparison +
       (trace && state.model
@@ -1380,6 +1383,7 @@ export function presenter(lang) {
                   item.execution_id,
                   `${displayCode(item.status)} · ${item.submitted_transition_ids.join(' → ')}`,
                 ]),
+                state.traces[1]?.execution_id,
               ),
             t('Comparar ejecuciones', 'Compare executions'),
             state.traces.length >= 2,
@@ -1416,16 +1420,16 @@ export function presenter(lang) {
             ),
           t('Guardar propuesta de plan', 'Save proposed plan'),
         ) +
+          (!state.plans.length || !executionPermissions.length
+            ? `<p class="pt4-empty">${t('Registra un plan y una autorización explícita de ejecución para documentar una realización efectiva.', 'Record a plan and explicit permission to document actual delivery.')}</p>`
+            : '') +
           form(
             'VAPI12',
             select('planId', t('Plan', 'Plan'), refOptions(state.plans, 'scope')) +
               select(
                 'authorizationId',
                 t('Autorización de ejecución', 'Execution authorisation'),
-                refOptions(
-                  state.authorizations.filter((item) => item.permission === 'execute'),
-                  'scope',
-                ),
+                refOptions(executionPermissions, 'scope'),
               ) +
               field('scope', t('Alcance ejecutado', 'Implemented scope'), '', 'text', true) +
               field('responsible', t('Responsable', 'Owner'), '', 'text', true) +
@@ -1437,6 +1441,7 @@ export function presenter(lang) {
                 true,
               ),
             t('Registrar realización efectiva', 'Record actual delivery'),
+            state.plans.length > 0 && executionPermissions.length > 0,
           ) +
           recordList(state.plans, [
             ['scope', t('Alcance', 'Scope')],

@@ -108,7 +108,13 @@ export async function mountDemo(root, lang) {
       return type + ':' + occurrence;
     });
   }
-  const formKeys = (values) => keys(values, (entry) => entry.dataset.command);
+  const formKeys = (values) =>
+    keys(values, (entry) => {
+      const command = entry.dataset.command;
+      return command === 'artifact'
+        ? command + ':' + entry.elements.namedItem('code').value
+        : command;
+    });
   const detailKeys = (values) =>
     keys(values, (entry) => entry.dataset.region ?? entry.querySelector('summary').textContent);
 

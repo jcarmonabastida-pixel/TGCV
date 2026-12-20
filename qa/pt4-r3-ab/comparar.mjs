@@ -183,6 +183,17 @@ async function inspect(page, config, improved) {
       assert.equal(result.composition, "documentary");
       const heading = workspace.locator("[data-region=work] h4");
       assert(await heading.evaluate((item) => item === document.activeElement));
+      const input = workspace.locator("[data-region=work] textarea[name=text]");
+      const original = await input.inputValue();
+      await input.fill(original + " R3 draft A7.");
+      const other = workspace.locator("button[data-code=A8]");
+      await other.locator("xpath=../..").locator(":scope > summary").click();
+      await other.click();
+      assert(!(await input.inputValue()).includes("R3 draft A7."));
+      await workspace.locator("button[data-code=A7]").first().click();
+      assert((await input.inputValue()).endsWith(" R3 draft A7."));
+      await input.fill(original);
+      await heading.focus();
     }
     if (config.id.startsWith("clinic-vsm")) {
       const technicalImport = workspace
