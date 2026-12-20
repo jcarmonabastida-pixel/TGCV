@@ -320,3 +320,66 @@ main:has(.pt4-active) > .hero,
     grid-template-columns: 1fr;
   }
 }
+
+.pt4-graph svg :is(circle, rect) {
+  fill: var(--color-paper);
+  stroke: var(--color-tg);
+  stroke-width: 2;
+}
+
+.pt4-graph svg [data-node-kind='transformation'] rect {
+  stroke: var(--color-cv);
+}
+
+.pt4-graph svg [data-reached='true'] :is(circle, rect) {
+  fill: var(--color-mist);
+  stroke-width: 3;
+}
+
+.pt4-graph [data-selected='true'] :is(circle, rect),
+.pt4-graph [role='button']:focus-visible :is(circle, rect) {
+  stroke-width: 4;
+}
+
+.pt4-graph [role='button'] {
+  cursor: pointer;
+}
+.pt4-graph [data-edge-state='blocked'] path,
+.pt4-graph [data-edge-state='candidate'] path {
+  stroke-dasharray: 6 4;
+}
+.pt4-graph [data-edge-state='added'] path,
+.pt4-graph [data-edge-state='path'] path {
+  stroke: var(--color-tg);
+  stroke-width: 3;
+}
+.pt4-graph .pt4-edge-label {
+  font-size: 11px;
+  paint-order: stroke;
+  stroke: var(--color-paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.pt4-graph .pt4-node-id {
+  font-size: 10px;
+}
+.pt4-graph-scroll {
+  overflow: auto;
+}
+
+.pt4-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-block: 0.75rem;
+}
+.pt4-pair > section {
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--color-text-secondary) 40%, transparent);
+  border-radius: 0.4rem;
+  padding: clamp(0.25rem, 1vw, 0.8rem);
+}
+.pt4-pair h5 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

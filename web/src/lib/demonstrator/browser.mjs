@@ -7,7 +7,22 @@ import { presenter } from './presentation.mjs';
 import { createStore, newCase } from './store.mjs';
 import { newId } from './value.mjs';
 
-const mapInputs = new Set(['scenario', 'mode', 'depth', 'view', 'filter', 'layer', 'activeCase']);
+const mapInputs = new Set([
+  'scenario',
+  'mode',
+  'depth',
+  'view',
+  'filter',
+  'layer',
+  'activeCase',
+  'representation',
+  'transition',
+  'graphItem',
+  'exploreView',
+  'candidate',
+  'localState',
+  'compareView',
+]);
 const split = (value) =>
   String(value ?? '')
     .split(',')
@@ -142,6 +157,12 @@ export async function mountDemo(root, lang) {
     local.graph =
       Object.values(local.results).find((item) => item.operationId === 'FCAPI08')?.output?.graph ??
       null;
+    local.access = [...observations.values()].findLast(
+      (entry) =>
+        entry.result.operationId === 'FCAPI08' &&
+        displaysResult(entry, context.state, context.interaction.scenario),
+    )?.result.output;
+    local.graph = local.access?.graph ?? null;
     panel.innerHTML = render(context, local);
     const next = [...panel.querySelectorAll('form')];
     const nextKeys = formKeys(next);
@@ -361,7 +382,7 @@ export async function mountDemo(root, lang) {
         });
       case 'variant': {
         const parent = model.scenarios.find((s) => s.id === current.scenario);
-        const changes = { disabled_transitions: split(data.disabled) };
+        const changes = { disabled_transitions: data.disabled ?? [] };
         if (data.transition) {
           const transition = model.transitions.find((item) => item.id === data.transition);
           changes.condition_evaluations = {
@@ -373,6 +394,9 @@ export async function mountDemo(root, lang) {
         resetResults();
         return store.navigate({ scenario: data.id });
       }
+      case 'localAccess':
+        store.navigate({ localState: data.state, exploreView: 'access' });
+        return operation('FCAPI08', { state: data.state, history: split(data.history) });
       case 'compare':
         return operation('FCAPI10', data);
       case 'bounds':
@@ -478,7 +502,9 @@ export async function mountDemo(root, lang) {
     const form = event.target.closest('form[data-command]');
     if (!form) return;
     event.preventDefault();
-    const data = Object.fromEntries(new globalThis.FormData(form));
+    const fields = new globalThis.FormData(form);
+    const data = Object.fromEntries(fields);
+    if (form.dataset.command === 'variant') data.disabled = fields.getAll('disabled');
     form.dataset.dirty = 'false';
     const key = formKeys([...panel.querySelectorAll('form')])[
       [...panel.querySelectorAll('form')].indexOf(form)
@@ -535,16 +561,18 @@ export async function mountDemo(root, lang) {
     (focusInput ? form.elements.namedItem('label') : form.elements.namedItem('id'))?.focus();
   }
   panel.addEventListener('keydown', (event) => {
-    const node = event.target.closest('[data-vsm-node]');
+    const node = event.target.closest('[data-vsm-node], [data-graph-item]');
     if (node && ['Enter', ' '].includes(event.key)) {
       event.preventDefault();
-      selectNode(node.dataset.vsmNode, true);
+      if (node.dataset.vsmNode) selectNode(node.dataset.vsmNode, true);
+      else store.navigate({ graphItem: node.dataset.graphItem });
     }
   });
 
   root.addEventListener('click', async (event) => {
-    const node = event.target.closest('[data-vsm-node]');
-    if (node) return selectNode(node.dataset.vsmNode, true);
+    const node = event.target.closest('[data-vsm-node], [data-graph-item]');
+    if (node?.dataset.vsmNode) return selectNode(node.dataset.vsmNode, true);
+    if (node?.dataset.graphItem) return store.navigate({ graphItem: node.dataset.graphItem });
     const button = event.target.closest('button');
     if (!button) return;
     try {
@@ -566,6 +594,7 @@ export async function mountDemo(root, lang) {
         case 'inspect':
           return await operation('FCAPI08');
         case 'explore':
+          store.navigate({ exploreView: 'reach' });
           return await operation('FCAPI11');
         case 'applyMappings': {
           const result = await operation('FCAPI05');

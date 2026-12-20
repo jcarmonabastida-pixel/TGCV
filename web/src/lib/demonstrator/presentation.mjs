@@ -132,45 +132,85 @@ const graphLabels = [
   ['Resultado', 'Outcome'],
 ];
 
-function svgGraph(elements, links, layout, title, legend, interactive = false) {
+function svgGraph(elements, links, layout, title, legend, kind = '', selected = null) {
   if (!elements.length) return '';
-  const position = new Map(
-    elements.map((node, index) => {
-      const override = Object.hasOwn(layout, node.id) ? layout[node.id] : null;
-      const columns = Math.min(4, Math.max(1, Math.ceil(Math.sqrt(elements.length))));
-      return [
-        node.id,
-        {
-          x: Number.isSafeInteger(override?.x) ? override.x : 90 + (index % columns) * 135,
-          y: Number.isSafeInteger(override?.y) ? override.y : 55 + Math.floor(index / columns) * 80,
-        },
-      ];
-    }),
+  const incoming = new Set(
+    links.filter((edge) => edge.from !== edge.to && !edge.bidirectional).map((edge) => edge.to),
   );
-  const coords = [...position.values()];
-  const width = Math.max(200, ...coords.map((item) => item.x + 83));
-  const height = Math.max(110, ...coords.map((item) => item.y + 50));
+  const levels = new Map();
+  const outgoing = new Map();
+  for (const edge of links) {
+    if (!outgoing.has(edge.from)) outgoing.set(edge.from, []);
+    outgoing.get(edge.from).push(edge.to);
+  }
+  const roots = elements.filter((node) => !incoming.has(node.id)).map((node) => node.id);
+  if (!roots.length) roots.push(elements[0].id);
+  for (const id of roots) levels.set(id, 0);
+  for (const id of roots) {
+    for (const target of outgoing.get(id) ?? []) {
+      if (levels.has(target)) continue;
+      levels.set(target, levels.get(id) + 1);
+      roots.push(target);
+    }
+  }
+  const bands = new Map();
+  elements.forEach((node, index) => {
+    const layer = Math.min(7, levels.get(node.id) ?? index % 4);
+    if (!bands.has(layer)) bands.set(layer, []);
+    bands.get(layer).push(node.id);
+  });
+  const canvasHeight = Math.max(240, ...[...bands.values()].map((ids) => 110 * ids.length + 36));
+  const position = new Map();
+  for (const [layer, ids] of bands)
+    ids.forEach((id, index) => {
+      const override = Object.hasOwn(layout, id) ? layout[id] : null;
+      position.set(id, {
+        x: Number.isSafeInteger(override?.x) ? Math.max(48, override.x) : 72 + layer * 170,
+        y: Number.isSafeInteger(override?.y)
+          ? Math.max(46, override.y)
+          : ((index + 1) * canvasHeight) / (ids.length + 1),
+      });
+    });
+  const width = Math.max(230, ...[...position.values()].map((item) => item.x + 82));
+  const height = Math.max(canvasHeight, ...[...position.values()].map((item) => item.y + 55));
+  const marker = 'pt4-arrow-' + title.replace(/[^a-zA-Z0-9]/g, '');
   const edges = links
     .filter((link) => position.has(link.from) && position.has(link.to))
     .map((link, index) => {
-      const a = position.get(link.from),
-        b = position.get(link.to);
-      return `<path d="M${a.x} ${a.y - 15} Q${(a.x + b.x) / 2} ${Math.min(a.y, b.y) - 36 - (index % 3) * 9} ${b.x} ${b.y - 15}" marker-end="url(#pt4-arrow-${escape(title.replace(/\W/g, ''))})"><title>${escape(link.type)} · ${escape(link.from)} → ${escape(link.to)}</title></path>`;
+      const from = position.get(link.from);
+      const to = position.get(link.to);
+      const angle = Math.atan2(to.y - from.y, to.x - from.x);
+      const dx = Math.cos(angle) * 34,
+        dy = Math.sin(angle) * 34;
+      const loop = link.from === link.to;
+      const d = loop
+        ? `M${from.x - 20} ${from.y - 20} C${from.x - 60} ${from.y - 78} ${from.x + 60} ${from.y - 78} ${from.x + 20} ${from.y - 20}`
+        : `M${from.x + dx} ${from.y + dy} L${to.x - dx} ${to.y - dy}`;
+      const status = ['blocked', 'added', 'path', 'candidate'].includes(link.status)
+        ? link.status
+        : '';
+      const symbol = status === 'blocked' ? '× ' : status === 'added' ? '+ ' : '';
+      return `<g data-edge-state="${status}"><path d="${d}" marker-end="url(#${marker})" ${link.bidirectional ? `marker-start="url(#${marker})"` : ''}><title>${escape(link.type)} · ${escape(link.from)} ${link.bidirectional ? '↔' : '→'} ${escape(link.to)}</title></path>
+      <text class="pt4-edge-label" x="${(from.x + to.x) / 2}" y="${loop ? from.y - 65 : (from.y + to.y) / 2 - 9 - (index % 2) * 7}" text-anchor="middle">${symbol}${escape(link.type)}</text></g>`;
     })
     .join('');
-  return `<figure class="pt4-graph"><svg role="${interactive ? 'group' : 'img'}" aria-label="${escape(title)}" viewBox="0 0 ${width} ${height}"><defs><marker id="pt4-arrow-${escape(title.replace(/\W/g, ''))}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>${edges}${elements
+  return `<figure class="pt4-graph"><div class="pt4-graph-scroll"><svg role="${kind ? 'group' : 'img'}" aria-label="${escape(title)}" viewBox="0 0 ${width} ${height}"><defs><marker id="${marker}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>${edges}${elements
     .map((node) => {
       const { x, y } = position.get(node.id);
-      const control = interactive
-        ? ' data-vsm-node="' +
-          escape(node.id) +
-          '" role="button" tabindex="0" aria-label="' +
-          escape(node.label ?? node.id) +
-          '"'
+      const label = node.label ?? node.id;
+      const attr = kind === 'vsm' ? 'data-vsm-node' : 'data-graph-item';
+      const control = kind
+        ? ` ${attr}="${escape(node.id)}" data-graph-kind="${kind}" role="button" tabindex="0" aria-label="${escape(label)}" aria-pressed="${selected === node.id}"`
         : '';
-      return `<g${control}><title>${escape(node.label ?? node.id)}</title>${node.type === 'transformation' ? `<ellipse cx="${x}" cy="${y}" rx="50" ry="15"/>` : `<rect x="${x - 50}" y="${y - 15}" width="100" height="30" rx="4"/>`}<text x="${x}" y="${y + 4}" text-anchor="middle">${escape(node.id.slice(0, 14))}</text></g>`;
+      const shape =
+        node.type === 'state'
+          ? `<circle cx="${x}" cy="${y}" r="29"/>`
+          : `<rect x="${x - 46}" y="${y - 22}" width="92" height="44" rx="8"/>`;
+      return `<g${control} data-node-kind="${escape(node.type)}" data-selected="${selected === node.id}" data-reached="${node.reached === true}"><title>${escape(label)} · ${escape(node.id)}</title>${shape}
+      <text x="${x}" y="${y + 4}" text-anchor="middle">${escape(String(label).length > 19 ? node.id : label)}</text>
+      ${label === node.id ? '' : `<text class="pt4-node-id" x="${x}" y="${y + 38}" text-anchor="middle">${escape(node.id)}</text>`}</g>`;
     })
-    .join('')}</svg><figcaption>${escape(legend)}</figcaption></figure>`;
+    .join('')}</svg></div><figcaption>${escape(legend)}</figcaption></figure>`;
 }
 
 export function presenter(lang) {
@@ -303,9 +343,11 @@ export function presenter(lang) {
           state.layout,
           t('Grafo del sistema', 'System graph'),
           t(
-            'Rectángulo: estado. Flecha: transición dirigida.',
-            'Rectangle: state. Arrow: directed transition.',
+            'Círculo: estado. Flecha: transición dirigida.',
+            'Circle: state. Arrow: directed transition.',
           ),
+          'state',
+          i.graphItem,
         ) +
         table(
           [
@@ -317,7 +359,20 @@ export function presenter(lang) {
           model.transitions.map((tr) => [tr.id, tr.source, tr.target, tr.condition ?? '']),
         )
       : '';
-    return `<section><h4>VSM</h4>${select(
+    const representation = i.representation ?? 'vsm';
+    const selectedState = model?.states.find((id) => id === i.graphItem);
+    const transition = model?.transitions.find((item) => item.id === i.transition);
+    return `${select(
+      'representation',
+      t('Representación', 'Representation'),
+      [
+        ['vsm', 'VSM'],
+        ['state', t('Sistema', 'System')],
+        ['tgcv', 'TGCV'],
+      ],
+      representation,
+    )}
+    <section ${representation === 'vsm' ? '' : 'hidden'}><h4>VSM</h4>${select(
       'view',
       t('Vista VSM', 'VSM view'),
       viewLabels.map((label, j) => [String(j), label]),
@@ -333,7 +388,7 @@ export function presenter(lang) {
         ],
         i.layer,
       )}
-      ${svgGraph(vsmElements, vsm.relations, state.layout, viewLabels[i.view], t('Nodos: elementos contextuales. Flechas: relaciones tipadas.', 'Nodes: contextual elements. Arrows: typed relationships.'), true)}
+      ${svgGraph(vsmElements, vsm.relations, state.layout, viewLabels[i.view], t('Nodos: elementos contextuales. Flechas: relaciones tipadas.', 'Nodes: contextual elements. Arrows: typed relationships.'), 'vsm', i.selected)}
       ${table(
         [t('Elemento', 'Element'), t('Tipo', 'Type'), t('Nombre', 'Name')],
         vsmElements.map((item) => [item.id, item.type, item.label]),
@@ -386,8 +441,17 @@ export function presenter(lang) {
         ) +
           form(
             'vsmLink',
-            field('from', t('ID origen', 'Source ID'), '', 'text', true) +
-              field('to', t('ID destino', 'Target ID'), '', 'text', true) +
+            select(
+              'from',
+              t('Origen', 'Source'),
+              state.vsm.elements.map((item) => [item.id, l(item.label)]),
+              selected?.id,
+            ) +
+              select(
+                'to',
+                t('Destino', 'Target'),
+                state.vsm.elements.map((item) => [item.id, l(item.label)]),
+              ) +
               field('type', t('Relación', 'Relationship'), '', 'text', true),
             t('Añadir relación', 'Add relationship'),
           ) +
@@ -400,39 +464,36 @@ export function presenter(lang) {
           ),
       )}
       </section>
-      <section><h4>${t('Grafo del sistema', 'System graph')}</h4>${detailSystem}
-      ${form('transition', field('id', t('ID de transición', 'Transition ID'), '', 'text', true) + field('source', t('Estado origen', 'Source state'), '', 'text', true) + field('target', t('Estado destino', 'Target state'), '', 'text', true) + field('condition', t('Condición', 'Condition')), t('Guardar transición', 'Save transition'))}
+      <section ${representation === 'state' ? '' : 'hidden'}><h4>${t('Grafo del sistema', 'System graph')}</h4>${detailSystem}
+      ${selectedState ? `<p>${t('Estado seleccionado', 'Selected state')} <strong>${escape(selectedState)}</strong></p>` : ''}
+      ${model ? select('transition', t('Inspeccionar transición', 'Inspect transition'), [['', '—'], ...model.transitions.map((item) => [item.id, `${item.source} → ${item.target} · ${item.id}`])], i.transition) : ''}
       ${detail(
-        t('Modelo JSON y archivos de grafo', 'JSON model and graph files'),
+        t('Editar transición', 'Edit transition'),
         form(
-          'modelJson',
-          text('model', 'JSON', model ? JSON.stringify(model, null, 2) : '', true),
-          t('Validar e importar', 'Validate and import'),
-        ) +
-          form(
-            'graphFile',
-            `<label>${t('Archivo JSON, DOT, Mermaid o GraphML', 'JSON, DOT, Mermaid or GraphML file')}<input name="file" type="file" accept=".json,.dot,.gv,.mmd,.mermaid,.graphml" required></label>`,
-            t('Importar archivo', 'Import file'),
-          ) +
-          form(
-            'transcribe',
-            text(
-              'description',
-              t(
-                'Transiciones o descripción acotada, por ejemplo S0 → S1',
-                'Transitions or bounded description, for example S0 → S1',
-              ),
-              '',
+          'transition',
+          field('id', t('ID de transición', 'Transition ID'), transition?.id ?? '', 'text', true) +
+            field(
+              'source',
+              t('Estado origen', 'Source state'),
+              transition?.source ?? selectedState ?? '',
+              'text',
               true,
-            ),
-            t('Proponer borrador', 'Propose draft'),
-          ) +
-          (local.draft
-            ? `<p>${t('Borrador por revisar', 'Draft for review')}</p>${list(local.draft.unparsed ?? [])}${dump(local.draft.model)}${button(t('Aplicar borrador', 'Apply draft'), 'applyDraft')}`
-            : ''),
+            ) +
+            field(
+              'target',
+              t('Estado destino', 'Target state'),
+              transition?.target ?? '',
+              'text',
+              true,
+            ) +
+            field('condition', t('Condición', 'Condition'), transition?.condition ?? ''),
+          t('Guardar transición', 'Save transition'),
+        ),
+        Boolean(transition),
       )}
+
       </section>
-      <section><h4>${t('Grafo de transformaciones TGCV', 'TGCV transformation graph')}</h4>
+      <section ${representation === 'tgcv' ? '' : 'hidden'}><h4>${t('Grafo de transformaciones TGCV', 'TGCV transformation graph')}</h4>
       ${
         graph
           ? svgGraph(
@@ -441,9 +502,11 @@ export function presenter(lang) {
               state.layout,
               'TGCV',
               t(
-                'Óvalo: transformación. Flecha: relación TGCV.',
-                'Oval: transformation. Arrow: TGCV relation.',
+                'Rectángulo redondeado: transformación. Flecha: relación TGCV.',
+                'Rounded rectangle: transformation. Arrow: TGCV relation.',
               ),
+              'transformation',
+              i.graphItem,
             )
           : ''
       }
@@ -462,6 +525,28 @@ export function presenter(lang) {
               ]),
             )
           : ''
+      }
+      ${
+        (graph &&
+          select(
+            'graphItem',
+            t('Inspeccionar transformación', 'Inspect transformation'),
+            [
+              ['', '—'],
+              ...graph.mappings.map((m) => [m.tgcv_transformation_id, m.tgcv_transformation_id]),
+            ],
+            i.graphItem,
+          )) ||
+        ''
+      }
+      ${
+        graph?.mappings
+          .filter((m) => m.tgcv_transformation_id === i.graphItem)
+          .map(
+            (m) =>
+              `<p>${escape(m.tgcv_transformation_id)} → ${escape(m.system_transition_id)} · ${escape(displayCode(m.provenance))}</p>`,
+          )
+          .join('') ?? ''
       }
       ${button(t('Consultar grafo y accesibilidad', 'Inspect graph and accessibility'), 'inspect')}
       ${detail(
@@ -501,6 +586,35 @@ export function presenter(lang) {
       )}
       </section>
       ${detail(
+        t('Modelo JSON y archivos de grafo', 'JSON model and graph files'),
+        form(
+          'modelJson',
+          text('model', 'JSON', model ? JSON.stringify(model, null, 2) : '', true),
+          t('Validar e importar', 'Validate and import'),
+        ) +
+          form(
+            'graphFile',
+            `<label>${t('Archivo JSON, DOT, Mermaid o GraphML', 'JSON, DOT, Mermaid or GraphML file')}<input name="file" type="file" accept=".json,.dot,.gv,.mmd,.mermaid,.graphml" required></label>`,
+            t('Importar archivo', 'Import file'),
+          ) +
+          form(
+            'transcribe',
+            text(
+              'description',
+              t(
+                'Transiciones o descripción acotada, por ejemplo S0 → S1',
+                'Transitions or bounded description, for example S0 → S1',
+              ),
+              '',
+              true,
+            ),
+            t('Proponer borrador', 'Propose draft'),
+          ) +
+          (local.draft
+            ? `<p>${t('Borrador por revisar', 'Draft for review')}</p>${list(local.draft.unparsed ?? [])}${dump(local.draft.model)}${button(t('Aplicar borrador', 'Apply draft'), 'applyDraft')}`
+            : ''),
+      )}
+      ${detail(
         t('Formalización contextual', 'Contextual formalisation'),
         form(
           'formalization',
@@ -533,40 +647,117 @@ export function presenter(lang) {
       )}`;
   }
 
+  function stateGraph(state, title, scenarioId, options = {}) {
+    const model = state.model;
+    if (!model) return '';
+    const scenario = model.scenarios.find((item) => item.id === scenarioId);
+    const other = model.scenarios.find((item) => item.id === options.referenceId);
+    const status = (tr) => {
+      if (options.path?.includes(tr.id)) return 'path';
+      if (
+        scenario?.disabled_transitions?.includes(tr.id) ||
+        (tr.condition && scenario?.condition_evaluations?.[tr.id]?.result !== 'TRUE')
+      )
+        return 'blocked';
+      if (other?.disabled_transitions?.includes(tr.id)) return 'added';
+      return '';
+    };
+    return svgGraph(
+      model.states.map((id) => ({ id, type: 'state', reached: options.reached?.includes(id) })),
+      model.transitions.map((tr) => ({
+        from: tr.source,
+        to: tr.target,
+        type: tr.id,
+        status: status(tr),
+      })),
+      state.layout,
+      title,
+      t(
+        'Círculo: estado. Línea discontinua con ×: transición deshabilitada o condición sin confirmar.',
+        'Circle: state. Dashed line with ×: disabled transition or unconfirmed condition.',
+      ),
+    );
+  }
+
   function experiment(state, i, result) {
     if (!state.model) return `<p>${modelRequired}</p>`;
     const scenario =
       state.model.scenarios.find((s) => s.id === i.scenario) ?? state.model.scenarios[0];
     const conditionTransitions = state.model.transitions.filter((tr) => tr.condition);
+    const comparison = i.compareView ?? 'parallel';
+    const reference = result?.scenario_refs?.[0]?.id ?? 'baseline';
+    const active = result?.scenario_refs?.[1]?.id ?? scenario.id;
+    const differences = result?.reachability
+      ? table(
+          [t('Medida', 'Measure'), t('Añadidos', 'Added'), t('Retirados', 'Removed')],
+          [
+            [
+              t('Transformaciones accesibles', 'Accessible transformations'),
+              result.accessibility.added.join(', '),
+              result.accessibility.removed.join(', '),
+            ],
+            [
+              t('Estados alcanzables', 'Reachable states'),
+              result.reachability.added.join(', '),
+              result.reachability.removed.join(', '),
+            ],
+            [
+              t('Transiciones habilitadas al inicio', 'Initially enabled transitions'),
+              result.initial_transitions.added.join(', '),
+              result.initial_transitions.removed.join(', '),
+            ],
+          ],
+        )
+      : `<p>${t('Calcula la comparación para obtener los cambios del motor.', 'Run the comparison to obtain the engine deltas.')}</p>`;
     return `
-      ${form(
-        'variant',
-        field('id', t('ID de variante', 'Variant ID'), '', 'text', true) +
-          field(
-            'disabled',
-            t(
-              'Transiciones deshabilitadas (IDs separados por coma)',
-              'Disabled transitions (comma-separated IDs)',
-            ),
-            (scenario.disabled_transitions ?? []).join(', '),
-          ) +
-          (conditionTransitions.length
-            ? select('transition', t('Condición a evaluar', 'Condition to evaluate'), [
-                ['', '—'],
-                ...conditionTransitions.map((tr) => [tr.id, `${tr.id} · ${tr.condition}`]),
-              ]) +
-              select(
-                'condition',
-                t('Evaluación explícita de la condición', 'Explicit condition evaluation'),
-                [
-                  ['TRUE', t('Verdadera', 'True')],
-                  ['FALSE', t('Falsa', 'False')],
-                  ['UNKNOWN', t('Desconocida', 'Unknown')],
-                ],
-                'UNKNOWN',
+      ${select(
+        'compareView',
+        t('Perspectiva', 'Perspective'),
+        [
+          ['parallel', t('Simultánea', 'Side by side')],
+          ['difference', t('Diferencias', 'Differences')],
+          ['table', t('Tabla', 'Table')],
+        ],
+        comparison,
+      )}
+      ${
+        comparison === 'parallel'
+          ? `<div class="pt4-pair" data-compare-pair><section><h5>${t('Referencia', 'Reference')} · ${escape(reference)}</h5>
+      ${stateGraph(state, t('Grafo de referencia', 'Reference graph'), reference)}</section><section><h5>${t('Alternativa', 'Alternative')} · ${escape(active)}</h5>
+      ${stateGraph(state, t('Grafo alternativo', 'Alternative graph'), active, { referenceId: reference })}</section></div>`
+          : ''
+      }
+      ${comparison === 'difference' ? stateGraph(state, t('Diferencias de intervención', 'Intervention differences'), active, { referenceId: reference }) : ''}
+      ${differences}
+      ${detail(
+        t('Intervención y condiciones', 'Intervention and conditions'),
+        form(
+          'variant',
+          field('id', t('ID de variante', 'Variant ID'), '', 'text', true) +
+            `<fieldset><legend>${t('Transiciones deshabilitadas', 'Disabled transitions')}</legend>${state.model.transitions
+              .map(
+                (tr) =>
+                  `<label class="pt4-inline"><input type="checkbox" name="disabled" value="${escape(tr.id)}" ${scenario.disabled_transitions?.includes(tr.id) ? 'checked' : ''}> ${escape(tr.source + ' → ' + tr.target + ' · ' + tr.id)}</label>`,
               )
-            : ''),
-        t('Crear variante desde el escenario actual', 'Create variant from current scenario'),
+              .join('')}</fieldset>` +
+            (conditionTransitions.length
+              ? select('transition', t('Condición a evaluar', 'Condition to evaluate'), [
+                  ['', '—'],
+                  ...conditionTransitions.map((tr) => [tr.id, `${tr.id} · ${tr.condition}`]),
+                ]) +
+                select(
+                  'condition',
+                  t('Evaluación explícita de la condición', 'Explicit condition evaluation'),
+                  [
+                    ['TRUE', t('Verdadera', 'True')],
+                    ['FALSE', t('Falsa', 'False')],
+                    ['UNKNOWN', t('Desconocida', 'Unknown')],
+                  ],
+                  'UNKNOWN',
+                )
+              : ''),
+          t('Crear variante desde el escenario actual', 'Create variant from current scenario'),
+        ),
       )}
       ${form(
         'compare',
@@ -578,74 +769,71 @@ export function presenter(lang) {
         ),
         t('Comparar escenarios', 'Compare scenarios'),
       )}
-      ${
-        result?.reachability
-          ? table(
-              [t('Medida', 'Measure'), t('Añadidos', 'Added'), t('Retirados', 'Removed')],
-              [
-                [
-                  t('Transformaciones accesibles', 'Accessible transformations'),
-                  result.accessibility.added.join(', '),
-                  result.accessibility.removed.join(', '),
-                ],
-                [
-                  t('Estados alcanzables', 'Reachable states'),
-                  result.reachability.added.join(', '),
-                  result.reachability.removed.join(', '),
-                ],
-                [
-                  t('Transiciones habilitadas al inicio', 'Initially enabled transitions'),
-                  result.initial_transitions.added.join(', '),
-                  result.initial_transitions.removed.join(', '),
-                ],
-              ],
-            )
-          : ''
-      }
       ${result?.enumeration_truncated ? `<p>${t('La enumeración está truncada. Los estados alcanzables se calcularon de forma exhaustiva.', 'Enumeration was truncated. Reachable states were computed exhaustively.')}</p>` : ''}
       ${resultOr(result, t('Referencias de la comparación', 'Comparison references'))}`;
   }
 
-  function exploration(state, result) {
+  function exploration(state, result, i, access = null) {
     if (!state.model) return `<p>${modelRequired}</p>`;
-    return `
-      ${form(
-        'bounds',
+    const view = i.exploreView ?? 'access';
+    const resultAccess = result?.transitions ? result : access;
+    const candidates =
+      result?.snapshot?.candidates?.filter(
+        (item) => !i.targetState || item.steps.at(-1)?.target_state === i.targetState,
+      ) ?? [];
+    const selected = candidates.find((item) => item.candidate_id === i.candidate) ?? candidates[0];
+    const visible = (part) => (view === part ? '' : 'hidden');
+    return `${select(
+      'exploreView',
+      t('Perspectiva', 'Perspective'),
+      [
+        ['access', t('Accesibilidad local', 'Local accessibility')],
+        ['reach', t('Alcanzabilidad', 'Reachability')],
+        ['paths', t('Trayectorias', 'Trajectories')],
+      ],
+      view,
+    )}
+    ${stateGraph(state, t('Sistema explorado', 'System under exploration'), i.scenario, {
+      reached: view === 'reach' ? result?.scenario?.reachable_states : undefined,
+      path: view === 'paths' ? selected?.steps.map((step) => step.system_transition_id) : undefined,
+    })}
+    <div class="pt4-buttons">${button(t('Calcular accesibilidad', 'Compute accessibility'), 'inspect')}
+    ${button(t('Explorar trayectorias', 'Explore trajectories'), 'explore')}</div>
+    <section ${visible('access')}>${form(
+      'localAccess',
+      select(
+        'state',
+        t('Estado de partida para diagnóstico local', 'State for local diagnostics'),
+        state.model.states,
+        i.localState ?? state.model.initial_state,
+      ) +
         field(
-          'max_depth',
-          t('Profundidad máxima', 'Maximum depth'),
-          state.model.exploration.max_depth,
-          'number',
-          true,
-        ) +
-          field(
-            'max_trajectories',
-            t('Número máximo de trayectorias', 'Maximum trajectories'),
-            state.model.exploration.max_trajectories,
-            'number',
-            true,
-          ),
-        t('Guardar límites', 'Save limits'),
-      )}
-      <div class="pt4-buttons">${button(t('Calcular accesibilidad', 'Compute accessibility'), 'inspect')}
-      ${button(t('Explorar trayectorias', 'Explore trajectories'), 'explore')}</div>
+          'history',
+          t('Historial explícito de transiciones (IDs)', 'Explicit transition history (IDs)'),
+        ),
+      t('Consultar diagnóstico local', 'Inspect local diagnostics'),
+    )}
+    <p>${t('El conjunto TGCV operativo corresponde al escenario. El diagnóstico local usa estado e historial.', 'The operational TGCV set belongs to the scenario. Local diagnostics use state and history.')}</p>
       ${
-        result?.transitions
+        resultAccess?.transitions
           ? table(
               [t('Transición', 'Transition'), t('Diagnóstico inicial', 'Initial diagnostic')],
-              result.transitions.map((item) => [item.id, displayCode(item.reason ?? 'ACCESSIBLE')]),
+              resultAccess.transitions.map((item) => [
+                item.id,
+                displayCode(item.reason ?? 'ACCESSIBLE'),
+              ]),
             )
           : ''
       }
       ${
-        result?.transformations?.length
+        resultAccess?.transformations?.length
           ? table(
               [
                 t('Transformación', 'Transformation'),
                 t('Accesibilidad operativa', 'Operational accessibility'),
                 t('Motivo', 'Reason'),
               ],
-              result.transformations.map((item) => [
+              resultAccess.transformations.map((item) => [
                 item.id,
                 displayCode(item.status),
                 displayCode(item.reason ?? ''),
@@ -653,10 +841,38 @@ export function presenter(lang) {
             )
           : ''
       }
+    </section>
+      ${!result?.scenario && view !== 'access' ? `<p>${t('Ejecuta la exploración para obtener resultados.', 'Run the exploration to obtain results.')}</p>` : ''}
       ${
         result?.scenario
-          ? `<p><strong>${t('Estados alcanzables', 'Reachable states')}</strong> ${escape(result.scenario.reachable_states.join(', '))}</p>
+          ? `<section ${visible('reach')}><p><strong>${t('Estados alcanzables', 'Reachable states')}</strong> ${escape(result.scenario.reachable_states.join(', '))}</p>
         <p>${result.scenario.truncated || result.trajectories?.truncated ? t('Enumeración truncada', 'Truncated enumeration') : t('Enumeración completa en este escenario', 'Complete enumeration in this scenario')}</p>
+        </section><section ${visible('paths')}>
+        ${select('targetState', t('Filtrar candidatas observadas por destino', 'Filter observed candidates by destination'), [['', '—'], ...state.model.states], i.targetState ?? '')}
+        ${select(
+          'candidate',
+          t('Inspeccionar candidata', 'Inspect candidate'),
+          candidates.map((item) => [item.candidate_id, item.transformation_ids.join(' → ')]),
+          selected?.candidate_id,
+        )}
+        ${
+          selected
+            ? table(
+                [
+                  t('Transformación', 'Transformation'),
+                  t('Estado de origen', 'Source state'),
+                  t('Estado de destino', 'Target state'),
+                  t('Condición', 'Condition'),
+                ],
+                selected.steps.map((step) => [
+                  step.transformation_id,
+                  step.source_state,
+                  step.target_state,
+                  step.condition ?? '',
+                ]),
+              )
+            : ''
+        }
         ${detail(t('Trayectorias del grafo de estados', 'State graph trajectories'), list(result.scenario.trajectories.map((path) => path.map((item) => item.state).join(' → '))), true)}
         ${
           result.snapshot?.candidates?.length
@@ -677,9 +893,31 @@ export function presenter(lang) {
                 true,
               )
             : ''
-        }`
+        }</section>`
           : ''
       }
+      ${detail(
+        t('Límites de enumeración', 'Enumeration bounds'),
+        `      ${form(
+          'bounds',
+          field(
+            'max_depth',
+            t('Profundidad máxima', 'Maximum depth'),
+            state.model.exploration.max_depth,
+            'number',
+            true,
+          ) +
+            field(
+              'max_trajectories',
+              t('Número máximo de trayectorias', 'Maximum trajectories'),
+              state.model.exploration.max_trajectories,
+              'number',
+              true,
+            ),
+          t('Guardar límites', 'Save limits'),
+        )}
+`,
+      )}
       ${resultOr(result, t('Datos y procedencia', 'Data and provenance'))}`;
   }
 
@@ -1200,7 +1438,9 @@ export function presenter(lang) {
         ? modeling(state, i, result, local)
         : i.instrument === 1
           ? paths[i.instrument](state, i, result)
-          : paths[i.instrument](state, result);
+          : i.instrument === 2
+            ? exploration(state, result, i, local.access)
+            : paths[i.instrument](state, result);
     const artifact = primaryArtifacts[i.phase];
     const composition = ['visual', 'comparison', 'visual', 'comparison', 'visual', 'documentary'][
       i.instrument
