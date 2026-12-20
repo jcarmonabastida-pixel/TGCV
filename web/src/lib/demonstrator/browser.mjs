@@ -149,6 +149,7 @@ export async function mountDemo(root, lang) {
     } else {
       formDrafts.clear();
       openDetails.clear();
+      local.artifactOpen = null;
     }
     activeCase = caseId;
     if (!recovering && caseId) {
@@ -224,7 +225,8 @@ export async function mountDemo(root, lang) {
                   (data.action &&
                     item.dataset.action === data.action &&
                     item.dataset.index === data.index &&
-                    item.dataset.view === data.view) ||
+                    item.dataset.view === data.view &&
+                    item.dataset.code === data.code) ||
                   (data.graphItem && item.dataset.graphItem === data.graphItem) ||
                   (data.vsmNode && item.dataset.vsmNode === data.vsmNode)),
             );
@@ -679,6 +681,7 @@ export async function mountDemo(root, lang) {
       }
       switch (button.dataset.action) {
         case 'activity': {
+          local.artifactOpen = null;
           const index = Number(button.dataset.index);
           const activity = diamondActivities[index];
           return store.navigate({
@@ -708,6 +711,7 @@ export async function mountDemo(root, lang) {
           return await operation('FCAPI10', { referenceId: source.id });
         }
         case 'chain':
+          local.artifactOpen = null;
           return store.navigate({
             ...(Number(button.dataset.index) === 0 && button.dataset.view === 'tgcv'
               ? { representation: 'tgcv' }
@@ -730,6 +734,21 @@ export async function mountDemo(root, lang) {
             sequence: ui.sequenceSteps,
           });
         }
+        case 'artifactOpen':
+          local.artifactOpen = button.dataset.code;
+          display();
+          panel.querySelector('[data-region="work"] h4')?.focus();
+          return;
+        case 'closeArtifact': {
+          const code = local.artifactOpen;
+          local.artifactOpen = null;
+          display();
+          const source = [...panel.querySelectorAll('button[data-action="artifactOpen"]')].find(
+            (item) => item.dataset.code === code && item.getClientRects().length,
+          );
+          (source ?? panel.querySelector('[data-region="work"] h4'))?.focus();
+          return;
+        }
         case 'casePicker':
           showEntrance = !showEntrance;
           display();
@@ -738,6 +757,7 @@ export async function mountDemo(root, lang) {
         case 'phase':
           return store.navigate({ phase: Number(button.dataset.index) });
         case 'instrument':
+          local.artifactOpen = null;
           return store.navigate({ instrument: Number(button.dataset.index) });
         case 'inspect':
           return await operation('FCAPI08');

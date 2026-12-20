@@ -25,10 +25,12 @@ const button = (label, action, attrs = '') =>
   `<button type="button" data-action="${action}" ${attrs}>${escape(label)}</button>`;
 const list = (entries) =>
   entries.length ? `<ul>${entries.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>` : '';
-const form = (action, body, label) =>
-  `<form data-command="${action}">${body}<button type="submit">${escape(label)}</button></form>`;
+const form = (action, body, label, enabled = true) =>
+  `<form data-command="${action}">${body}<button type="submit"${enabled ? '' : ' disabled'}>${escape(label)}</button></form>`;
 const table = (heads, rows) =>
-  `<div class="table-wrap"><table><thead><tr>${heads.map((head) => `<th scope="col">${escape(head)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  rows.length
+    ? `<div class="table-wrap"><table><thead><tr>${heads.map((head) => `<th scope="col">${escape(head)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+    : '';
 const detail = (title, body, open = false) =>
   `<details${open ? ' open' : ''}><summary>${escape(title)}</summary>${body}</details>`;
 const dump = (value) => `<pre tabindex="0">${escape(JSON.stringify(value, null, 2))}</pre>`;
@@ -262,6 +264,20 @@ export function presenter(lang) {
     ACCEPTED: ['Aceptada', 'Accepted'],
     NEEDS_REVIEW: ['Requiere revisión', 'Needs review'],
     declared: ['Declarada', 'Declared'],
+    illustrative: ['Ilustrativa', 'Illustrative'],
+    effective: ['Efectiva', 'Effective'],
+    design: ['Diseñar', 'Design'],
+    prepare: ['Preparar', 'Prepare'],
+    execute: ['Ejecutar', 'Execute'],
+    revoke: ['Revocación', 'Revocation'],
+    advance: ['Avanzar con fundamento', 'Advance with rationale'],
+    revise: ['Revisar', 'Review'],
+    insufficient: ['Evidencia insuficiente', 'Insufficient evidence'],
+    defer: ['Aplazar', 'Defer'],
+    stop: ['No continuar', 'Stop'],
+    reported_deployment: ['Realización registrada', 'Recorded delivery'],
+    'not-required': ['No requerida', 'Not required'],
+    NOT_REQUIRED: ['No requerida', 'Not required'],
     provisional: ['Provisional', 'Provisional'],
     'derived-and-accepted': ['Derivada y aceptada', 'Derived and accepted'],
     supports: ['Respalda', 'Supports'],
@@ -302,6 +318,8 @@ export function presenter(lang) {
     ],
   };
   const displayCode = (code) => vocabulary[code]?.[languageIndex] ?? code;
+  const scenarioName = (id) => (id === 'baseline' ? t('Referencia', 'Baseline') : id);
+  const technical = (content) => `<div data-technical>${content}</div>`;
   const l = (value) =>
     typeof value === 'object' && value !== null
       ? (value[lang] ?? value.es ?? value.en ?? '')
@@ -337,28 +355,26 @@ export function presenter(lang) {
 
   function artifactEditor(cycle, code) {
     const artifact = cycle.artifacts[code];
-    return detail(
-      `${code} · ${titleOfArtifact(code)}`,
-      `<p><code>${escape(artifact.code)}</code> · ${escape(displayCode(artifact.status))} · ${t('revisión', 'revision')} ${escape(artifact.revision)}</p>` +
-        form(
-          'artifact',
-          `<input type="hidden" name="code" value="${code}">` +
-            text('text', t('Contenido', 'Content'), l(artifact.text)) +
-            select(
-              'status',
-              t('Estado documental', 'Document status'),
-              [
-                ['DRAFT', t('Borrador', 'Draft')],
-                ['REVIEWED', t('Revisado', 'Reviewed')],
-              ],
-              artifact.status,
-            ),
-          save,
-        ) +
-        (artifact.references.length
-          ? detail(t('Referencias', 'References'), list(artifact.references))
-          : ''),
-      false,
+    return (
+      `<p class="pt4-artifact-state">${escape(displayCode(artifact.status))} · ${t('Revisión documental', 'Document revision')} ${escape(artifact.revision)}</p>` +
+      form(
+        'artifact',
+        `<input type="hidden" name="code" value="${code}">` +
+          text('text', t('Contenido', 'Content'), l(artifact.text)) +
+          select(
+            'status',
+            t('Estado documental', 'Document status'),
+            [
+              ['DRAFT', t('Borrador', 'Draft')],
+              ['REVIEWED', t('Revisado', 'Reviewed')],
+            ],
+            artifact.status,
+          ),
+        save,
+      ) +
+      (artifact.references.length
+        ? detail(t('Referencias', 'References'), list(artifact.references))
+        : '')
     );
   }
 
@@ -649,65 +665,69 @@ export function presenter(lang) {
             : ''),
       )}
       </section>
-      ${detail(
-        t('Modelo JSON y archivos de grafo', 'JSON model and graph files'),
-        form(
-          'modelJson',
-          text('model', 'JSON', model ? JSON.stringify(model, null, 2) : '', true),
-          t('Validar e importar', 'Validate and import'),
-        ) +
+      ${technical(
+        detail(
+          t('Modelo JSON y archivos de grafo', 'JSON model and graph files'),
           form(
-            'graphFile',
-            `<label>${t('Archivo JSON, DOT, Mermaid o GraphML', 'JSON, DOT, Mermaid or GraphML file')}<input name="file" type="file" accept=".json,.dot,.gv,.mmd,.mermaid,.graphml" required></label>`,
-            t('Importar archivo', 'Import file'),
+            'modelJson',
+            text('model', 'JSON', model ? JSON.stringify(model, null, 2) : '', true),
+            t('Validar e importar', 'Validate and import'),
           ) +
-          form(
-            'transcribe',
-            text(
-              'description',
-              t(
-                'Transiciones o descripción acotada, por ejemplo S0 → S1',
-                'Transitions or bounded description, for example S0 → S1',
-              ),
-              '',
-              true,
-            ),
-            t('Proponer borrador', 'Propose draft'),
-          ) +
-          (local.draft
-            ? `<p>${t('Borrador por revisar', 'Draft for review')}</p>${list(local.draft.unparsed ?? [])}${dump(local.draft.model)}${button(t('Aplicar borrador', 'Apply draft'), 'applyDraft')}`
-            : ''),
-      )}
-      ${detail(
-        t('Formalización contextual', 'Contextual formalisation'),
-        form(
-          'formalization',
-          field('selection', t('Selección', 'Selection'), '', 'text', true) +
-            field('abstraction', t('Abstracción', 'Abstraction'), '', 'text', true) +
-            text('assumptions', t('Supuestos', 'Assumptions'), '', true) +
-            field(
-              'basis',
-              t('Correspondencias y fundamento', 'Correspondences and rationale'),
-              '',
-              'text',
-              true,
+            form(
+              'graphFile',
+              `<label>${t('Archivo JSON, DOT, Mermaid o GraphML', 'JSON, DOT, Mermaid or GraphML file')}<input name="file" type="file" accept=".json,.dot,.gv,.mmd,.mermaid,.graphml" required></label>`,
+              t('Importar archivo', 'Import file'),
             ) +
-            field('reviewer', t('Revisor', 'Reviewer'), '', 'text', true) +
-            select('status', t('Estado', 'Status'), [
-              ['PROPOSED', t('Proponer', 'Propose')],
-              ['CONFIRMED', t('Confirmar', 'Confirm')],
-              ['REJECTED', t('Rechazar', 'Reject')],
-            ]) +
-            select('proposalId', t('Propuesta revisada', 'Proposal under review'), [
-              ['', '—'],
-              ...refOptions(state.formalizations, 'selection'),
+            form(
+              'transcribe',
+              text(
+                'description',
+                t(
+                  'Transiciones o descripción acotada, por ejemplo S0 → S1',
+                  'Transitions or bounded description, for example S0 → S1',
+                ),
+                '',
+                true,
+              ),
+              t('Proponer borrador', 'Propose draft'),
+            ) +
+            (local.draft
+              ? `<p>${t('Borrador por revisar', 'Draft for review')}</p>${list(local.draft.unparsed ?? [])}${dump(local.draft.model)}${button(t('Aplicar borrador', 'Apply draft'), 'applyDraft')}`
+              : ''),
+        ),
+      )}
+      ${technical(
+        detail(
+          t('Formalización contextual', 'Contextual formalisation'),
+          form(
+            'formalization',
+            field('selection', t('Selección', 'Selection'), '', 'text', true) +
+              field('abstraction', t('Abstracción', 'Abstraction'), '', 'text', true) +
+              text('assumptions', t('Supuestos', 'Assumptions'), '', true) +
+              field(
+                'basis',
+                t('Correspondencias y fundamento', 'Correspondences and rationale'),
+                '',
+                'text',
+                true,
+              ) +
+              field('reviewer', t('Revisor', 'Reviewer'), '', 'text', true) +
+              select('status', t('Estado', 'Status'), [
+                ['PROPOSED', t('Proponer', 'Propose')],
+                ['CONFIRMED', t('Confirmar', 'Confirm')],
+                ['REJECTED', t('Rechazar', 'Reject')],
+              ]) +
+              select('proposalId', t('Propuesta revisada', 'Proposal under review'), [
+                ['', '—'],
+                ...refOptions(state.formalizations, 'selection'),
+              ]),
+            save,
+          ) +
+            recordList(state.formalizations, [
+              ['selection', t('Selección', 'Selection')],
+              ['status', t('Estado', 'Status')],
             ]),
-          save,
-        ) +
-          recordList(state.formalizations, [
-            ['selection', t('Selección', 'Selection')],
-            ['status', t('Estado', 'Status')],
-          ]),
+        ),
       )}`;
   }
 
@@ -797,8 +817,8 @@ export function presenter(lang) {
       )}
       ${
         comparison === 'parallel'
-          ? `<div class="pt4-pair" data-compare-pair><section><h5>${t('Referencia', 'Reference')} · ${escape(reference)}</h5>
-      ${stateGraph(state, t('Grafo de referencia', 'Reference graph'), reference)}</section><section><h5>${t('Alternativa', 'Alternative')} · ${escape(active)}</h5>
+          ? `<div class="pt4-pair" data-compare-pair><section><h5>${t('Referencia', 'Reference')} · ${escape(scenarioName(reference))}</h5>
+      ${stateGraph(state, t('Grafo de referencia', 'Reference graph'), reference)}</section><section><h5>${t('Alternativa', 'Alternative')} · ${escape(scenarioName(active))}</h5>
       ${stateGraph(state, t('Grafo alternativo', 'Alternative graph'), active, { referenceId: reference })}</section></div>`
           : ''
       }
@@ -839,7 +859,7 @@ export function presenter(lang) {
         select(
           'referenceId',
           t('Escenario de referencia', 'Reference scenario'),
-          state.model.scenarios.map((s) => s.id),
+          state.model.scenarios.map((s) => [s.id, scenarioName(s.id)]),
           'baseline',
         ),
         t('Comparar escenarios', 'Compare scenarios'),
@@ -1340,6 +1360,9 @@ export function presenter(lang) {
               )
             : '') +
           resultOr(result, t('Traza y procedencia', 'Trace and provenance')) +
+          (!state.traces.length
+            ? `<p class="pt4-empty">${t('Aún no hay ejecuciones. Simula una secuencia sobre un modelo válido para obtener una traza.', 'There are no runs yet. Simulate a sequence on a valid model to obtain a trace.')}</p>`
+            : '') +
           form(
             'compareTraces',
             select(
@@ -1347,7 +1370,7 @@ export function presenter(lang) {
               t('Primera ejecución', 'First execution'),
               state.traces.map((item) => [
                 item.execution_id,
-                `${item.status} · ${item.submitted_transition_ids.join(' → ')}`,
+                `${displayCode(item.status)} · ${item.submitted_transition_ids.join(' → ')}`,
               ]),
             ) +
               select(
@@ -1355,10 +1378,11 @@ export function presenter(lang) {
                 t('Segunda ejecución', 'Second execution'),
                 state.traces.map((item) => [
                   item.execution_id,
-                  `${item.status} · ${item.submitted_transition_ids.join(' → ')}`,
+                  `${displayCode(item.status)} · ${item.submitted_transition_ids.join(' → ')}`,
                 ]),
               ),
             t('Comparar ejecuciones', 'Compare executions'),
+            state.traces.length >= 2,
           ) +
           form(
             'exportRun',
@@ -1366,10 +1390,10 @@ export function presenter(lang) {
               ['', '—'],
               ...state.traces.map((item) => [
                 item.execution_id,
-                `${item.status} · ${item.submitted_transition_ids.join(' → ')}`,
+                `${displayCode(item.status)} · ${item.submitted_transition_ids.join(' → ')}`,
               ]),
             ]),
-            t('Exportar paquete Full Chain', 'Export Full Chain run'),
+            t('Exportar paquete de ejecución', 'Export run package'),
           ),
         true,
       ) +
@@ -1443,12 +1467,17 @@ export function presenter(lang) {
       ...refOptions(state.realizations, 'description'),
     ];
     return (
-      select(
-        'perspective',
-        t('Perspectiva', 'Perspective'),
-        [['', t('Todos los observadores', 'All observers')], ...observerNames],
-        perspective,
-      ) +
+      (!state.outcomes.length
+        ? `<p class="pt4-empty">${t('No hay resultados registrados. Registra el resultado de una simulación completada o una realización autorizada para poder valorarlo.', 'There are no recorded outcomes. Record the outcome of a completed simulation or authorised delivery to assess it.')}</p>`
+        : '') +
+      (observerNames.length
+        ? select(
+            'perspective',
+            t('Perspectiva', 'Perspective'),
+            [['', t('Todos los observadores', 'All observers')], ...observerNames],
+            perspective,
+          )
+        : '') +
       table(
         [
           t('Resultado', 'Outcome'),
@@ -1485,6 +1514,7 @@ export function presenter(lang) {
             field('source', t('Fuente', 'Source'), '', 'text', true) +
             text('uncertainty', t('Incertidumbre', 'Uncertainty'), '', true),
           t('Registrar resultado', 'Record outcome'),
+          executions.length > 0,
         ) +
           (state.assessments.length
             ? ''
@@ -1507,6 +1537,7 @@ export function presenter(lang) {
                 true,
               ),
             t('Registrar valoración', 'Record assessment'),
+            state.outcomes.length > 0,
           ) +
           recordList(state.outcomes, [
             ['value', t('Resultado', 'Outcome')],
@@ -1628,7 +1659,7 @@ export function presenter(lang) {
       [t('Auditoría y exportación', 'Audit and export'), audit ? 'EXPORTED' : 'NOT_RUN', 4],
     ];
     return detail(
-      t('Etapas Full Chain', 'Full Chain stages'),
+      t('Etapas computacionales', 'Computational stages'),
       `<ol data-chain-stages class="pt4-chain">${evidence
         .map(
           ([label, code, instrument, view]) =>
@@ -1749,14 +1780,15 @@ export function presenter(lang) {
                 ? valuation(state, i)
                 : paths[i.instrument](state, result);
     const artifact = primaryArtifacts[i.phase];
-    const composition = ['visual', 'comparison', 'visual', 'comparison', 'visual', 'documentary'][
-      i.instrument
-    ];
+    const openArtifact = local.artifactOpen;
+    const composition = openArtifact
+      ? 'documentary'
+      : ['visual', 'comparison', 'visual', 'comparison', 'visual', 'documentary'][i.instrument];
     const reading = caseReading(state, i);
     const readingFirst = state.templateId === 'CLINIC-001' && (i.phase === 0 || i.instrument === 5);
     return `
       <div class="pt4-context" data-region="session"><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
-      ${runtime.persistence === 'SAVED' ? t('· Guardado local', '· Saved locally') : t('· Cambios en memoria', '· Changes in memory')}</p>
+      <span class="pt4-save-state">${runtime.persistence === 'SAVED' ? t('Guardado local', 'Saved locally') : t('Cambios en memoria', 'Changes in memory')}</span></p>
       </div>
       ${button(t('Cambiar caso', 'Switch case'), 'casePicker')}
       ${
@@ -1764,7 +1796,7 @@ export function presenter(lang) {
           ? select(
               'scenario',
               t('Escenario', 'Scenario'),
-              state.model.scenarios.map((s) => s.id),
+              state.model.scenarios.map((s) => [s.id, scenarioName(s.id)]),
               i.scenario,
             )
           : ''
@@ -1794,15 +1826,15 @@ export function presenter(lang) {
           ? `<section class="pt4-journey" data-region="value" aria-label="VALUE">
         <nav aria-label="${t('Fases VALUE', 'VALUE phases')}">${phases.map((phase, j) => button(phase, 'phase', `data-index="${j}" aria-pressed="${j === i.phase}"`)).join('')}</nav>
         <details data-region="value-instructions"${local.narrow ? '' : ' open'}>
-        <summary>${phaseTitles[i.phase][languageIndex]}</summary>
-        <p>${phaseQuestions[i.phase][languageIndex]}</p>
+        <summary>${phaseTitles[i.phase][languageIndex]} <span>${phaseQuestions[i.phase][languageIndex]}</span></summary>
+        <div class="pt4-phase-task">
         <p>${orientation[i.phase].activity[languageIndex]}</p>
         <div class="pt4-buttons">${orientation[i.phase].instruments
           .slice(0, i.depth === 'essential' ? 1 : undefined)
           .map((index) =>
             button(localized(instruments)[index], 'instrument', `data-index="${index}"`),
           )
-          .join('')}</div>
+          .join('')}</div></div>
         ${i.depth === 'essential' ? '' : `<p>${orientation[i.phase].outcome[languageIndex]}</p>`}
         ${detail(
           `${gate.id} · ${gateTitles[i.phase][languageIndex]} · ${displayCode(gate.status)}`,
@@ -1825,7 +1857,7 @@ export function presenter(lang) {
       </section>`
           : ''
       }
-      <div class="pt4-main" data-composition="${composition}" data-depth="${escape(i.depth)}">
+      <div class="pt4-main" data-composition="${composition}" data-depth="${escape(i.depth)}" data-mode="${escape(i.mode)}">
       <details class="pt4-instrument-picker" data-region="instruments"${local.wide ? ' open' : ''}>
       <summary>${t('Instrumentos', 'Instruments')} · ${localized(instruments)[i.instrument]}</summary>
       <nav class="pt4-tools" aria-label="${t('Instrumentos', 'Instruments')}">${localized(
@@ -1837,21 +1869,26 @@ export function presenter(lang) {
         .join('')}</nav>
       ${chainStages(state, i, local)}
       </details>
-        <section class="pt4-instrument" data-region="work" aria-label="${localized(instruments)[i.instrument]}">
-          <h4 tabindex="-1">${localized(instruments)[i.instrument]}</h4><p>${instrumentPurposes[i.instrument][languageIndex]}</p>
+        <section class="pt4-instrument" data-region="work" aria-label="${openArtifact ? t('Expediente', 'Case records') : localized(instruments)[i.instrument]}">
+          ${
+            openArtifact
+              ? `<header class="pt4-work-title"><h4 tabindex="-1">${openArtifact} · ${titleOfArtifact(openArtifact)}</h4>${button(t('Volver al instrumento', 'Back to instrument'), 'closeArtifact')}</header>${artifactEditor(cycle, openArtifact)}`
+              : `
+          <header class="pt4-work-title"><h4 tabindex="-1">${localized(instruments)[i.instrument]}</h4><p>${instrumentPurposes[i.instrument][languageIndex]}</p></header>
           ${readingFirst ? reading : ''}
           ${content}
-          ${readingFirst ? '' : reading}
+          ${readingFirst ? '' : reading}`
+          }
         </section>
         <details class="pt4-side" data-region="context" ${local.wide ? 'open' : ''}>
         <summary>${t('Contexto y expediente', 'Context and case records')}</summary>
         <aside aria-label="${t('Expediente y contexto', 'Case records and context')}">
-          ${state.source?.url?.startsWith('https://github.com/jcarmonabastida-pixel/TGCV/blob/') ? `<p><a href="${escape(state.source.url)}">${escape(state.source.description)} · ${escape(String(state.source.revision ?? '').slice(0, 8))}</a></p>` : ''}
+          ${i.depth === 'detail' && state.source ? `<p>${t('Procedencia', 'Provenance')} · ${escape(state.source.description)} ${escape(String(state.source.revision ?? '').slice(0, 8))}</p>` : ''}
           ${state.templateId === 'CLINIC-001' ? `<p>${t('Caso ficticio. Formalización computacional pendiente de revisión.', 'Fictional case. Computational formalisation is pending review.')}</p>` : ''}
-          ${i.mode === 'guided' ? artifactEditor(cycle, artifact) : ''}
+          ${i.mode === 'guided' ? button(`${artifact} · ${titleOfArtifact(artifact)}`, 'artifactOpen', `data-code="${artifact}" aria-pressed="${openArtifact === artifact}"`) : ''}
           ${state.templateId === 'Diamond' || state.templateId === 'CLINIC-001' ? detail(t('De posibilidades a valor', 'From possibilities to value'), `<p>${t('Diamond permite comprobar qué posibilidades abre un cambio. En CLINIC-001 el propósito, los criterios, la evidencia y las perspectivas orientan una decisión revisable. Los dos casos permiten examinar qué se aprende al comparar una referencia con una alternativa.', 'Diamond shows which possibilities a change opens. In CLINIC-001, purpose, criteria, evidence and perspectives guide a decision that can be revisited. Both cases let you examine what you learn by comparing a baseline with an alternative.')}</p>`) : ''}
           <nav aria-label="${t('Continuar en la web integrada', 'Continue in the integrated site')}"><a href="${t('/aprende/', '/en/learn/')}">${t('Aprende', 'Learn')}</a> · <a href="${t('/investiga/', '/en/investigate/')}">${t('Investiga', 'Investigate')}</a> · <a href="${t('/library/foundations/', '/en/library/foundations/')}">${t('Fundamentos', 'Foundations')}</a></nav>
-          ${detail(t('Expediente A1–A8', 'Case records A1–A8'), artifactIds.map((code) => artifactEditor(cycle, code)).join(''), i.depth !== 'essential')}
+          ${detail(t('Expediente A1–A8', 'Case records A1–A8'), `<div class="pt4-record-links">${artifactIds.map((code) => button(`${code} · ${titleOfArtifact(code)}`, 'artifactOpen', `data-code="${code}" aria-pressed="${openArtifact === code}"`)).join('')}</div>`, i.depth !== 'essential')}
           ${detail(
             'A5 · ' + t('Evidencia transversal', 'Shared evidence'),
             recordList(state.evidence, [
