@@ -22,6 +22,21 @@ for (const [path, lang, label] of [
     await button.focus();
     await button.press('Enter');
     await expect(page.locator('[data-demo-status]')).not.toBeEmpty();
+    const tools = workspace.locator('details[data-region=instruments]');
+    const summary = tools.locator(':scope > summary');
+    await summary.focus();
+    if ((await tools.getAttribute('open')) === null) await summary.press('Enter');
+    await expect(summary).toBeFocused();
+    const composition = info.project.name.endsWith('tablet')
+      ? 1
+      : info.project.name.endsWith('mobile')
+        ? 5
+        : 2;
+    const instrument = tools.locator(`nav button[data-index="${composition}"]`);
+    await instrument.focus();
+    await instrument.press('Enter');
+    await expect(instrument).toBeFocused();
+    await expect(instrument).toHaveAttribute('aria-pressed', 'true');
     const report = await new AxeBuilder({ page })
       .include('[data-pt4-demo]')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

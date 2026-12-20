@@ -159,20 +159,24 @@ export async function mountDemo(root, lang) {
     root
       .closest('.demo-section')
       ?.classList.toggle('pt4-active', Boolean(context.state) && !showEntrance);
+    const visibleObservations = [...observations.values()].filter((entry) =>
+      displaysResult(entry, context.state, context.interaction.scenario),
+    );
     local.results = Object.fromEntries(
-      [...observations.values()]
-        .filter((entry) => displaysResult(entry, context.state, context.interaction.scenario))
+      visibleObservations
+        .filter(
+          (entry) =>
+            entry.instrument !== 2 || !['FCAPI08', 'FCAPI12'].includes(entry.result.operationId),
+        )
         .map((entry) => [entry.instrument, entry.result]),
     );
-    local.graph =
-      Object.values(local.results).find((item) => item.operationId === 'FCAPI08')?.output?.graph ??
-      null;
-    local.access = [...observations.values()].findLast(
-      (entry) =>
-        entry.result.operationId === 'FCAPI08' &&
-        displaysResult(entry, context.state, context.interaction.scenario),
+    local.access = visibleObservations.findLast(
+      (entry) => entry.result.operationId === 'FCAPI08',
     )?.result.output;
     local.graph = local.access?.graph ?? null;
+    local.exploreRanking = visibleObservations.findLast(
+      (entry) => entry.instrument === 2 && entry.result.operationId === 'FCAPI12',
+    )?.result.output;
     panel.innerHTML = render(context, local);
     const next = [...panel.querySelectorAll('form')];
     const nextKeys = formKeys(next);
@@ -730,7 +734,8 @@ export async function mountDemo(root, lang) {
         case 'inspect':
           return await operation('FCAPI08');
         case 'explore':
-          store.navigate({ exploreView: 'reach' });
+          if (store.current().interaction.exploreView !== 'paths')
+            store.navigate({ exploreView: 'reach' });
           return await operation('FCAPI11');
         case 'applyMappings': {
           const result = await operation('FCAPI05');

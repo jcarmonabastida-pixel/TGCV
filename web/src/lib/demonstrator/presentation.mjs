@@ -259,6 +259,14 @@ export function presenter(lang) {
     COMPLETED: ['Completado', 'Completed'],
     TRUNCATED: ['Truncado', 'Truncated'],
     PROPOSED: ['Propuesto', 'Proposed'],
+    ACCEPTED: ['Aceptada', 'Accepted'],
+    NEEDS_REVIEW: ['Requiere revisión', 'Needs review'],
+    declared: ['Declarada', 'Declared'],
+    provisional: ['Provisional', 'Provisional'],
+    'derived-and-accepted': ['Derivada y aceptada', 'Derived and accepted'],
+    supports: ['Respalda', 'Supports'],
+    contradicts: ['Contradice', 'Contradicts'],
+    uncertain: ['Incierta', 'Uncertain'],
     CONFIRMED: ['Confirmado', 'Confirmed'],
     REJECTED: ['Rechazado', 'Rejected'],
     MAPPED: ['Correspondencia válida', 'Valid mapping'],
@@ -311,7 +319,14 @@ export function presenter(lang) {
   const recordList = (collection, fields) =>
     table(
       fields.map(([, label]) => label),
-      collection.map((record) => fields.map(([key]) => l(record[key]) ?? '')),
+      collection.map((record) =>
+        fields.map(([key]) => {
+          const value = l(record[key]) ?? '';
+          return ['nature', 'direction', 'status', 'permission', 'conclusion'].includes(key)
+            ? displayCode(value)
+            : value;
+        }),
+      ),
     );
   const currentCycle = (state) => state.cycles.find((item) => item.id === state.activeCycle);
   const titleOfArtifact = (code) => artifactTitles[artifactIds.indexOf(code)][languageIndex];
@@ -569,7 +584,7 @@ export function presenter(lang) {
               graph.mappings.map((m) => [
                 m.tgcv_transformation_id,
                 m.system_transition_id,
-                m.provenance,
+                displayCode(m.provenance),
               ]),
             )
           : ''
@@ -619,7 +634,8 @@ export function presenter(lang) {
             .map((candidate) =>
               form(
                 'reviewMapping',
-                `<p>${escape(candidate.system_transition_id)} → ${escape(candidate.tgcv_transformation_id)} · ${escape(candidate.status)} · ${escape(candidate.decision ?? 'NOT_REVIEWED')}</p><input type="hidden" name="id" value="${escape(candidate.candidate_id)}">` +
+                `<p>${escape(candidate.system_transition_id)} → ${escape(candidate.tgcv_transformation_id)} · ${escape(displayCode(candidate.status))} · ${escape(displayCode(candidate.decision?.status ?? candidate.decision ?? 'NOT_REVIEWED'))}</p>` +
+                  `<p>${candidate.status === 'NEEDS_REVIEW' ? t('El catálogo contiene varias transformaciones con los mismos estados de origen y destino.', 'Several catalogue transformations share the source and target states.') : t('Coincidencia exacta de origen y destino con una transformación del catálogo declarado.', 'Exact source and target match with one transformation in the declared catalogue.')} ${t('Versión del catálogo', 'Catalogue version')} ${escape(candidate.catalogue_version)} · ${escape(candidate.evidence.system_source_state)} → ${escape(candidate.evidence.system_target_state)}${candidate.evidence.condition ? ` · ${t('Condición', 'Condition')} ${escape(candidate.evidence.condition)}` : ''}</p><input type="hidden" name="id" value="${escape(candidate.candidate_id)}">` +
                   select('decision', t('Revisión', 'Review'), [
                     ['ACCEPTED', t('Aceptar explícitamente', 'Accept explicitly')],
                     ['REJECTED', t('Rechazar', 'Reject')],
@@ -832,7 +848,7 @@ export function presenter(lang) {
       ${resultOr(result, t('Referencias de la comparación', 'Comparison references'))}`;
   }
 
-  function exploration(state, result, i, access = null) {
+  function exploration(state, result, i, access = null, ranked = null) {
     if (!state.model) return `<p>${modelRequired}</p>`;
     const view = i.exploreView ?? 'access';
     const resultAccess = result?.transitions ? result : access;
@@ -977,7 +993,65 @@ export function presenter(lang) {
         )}
 `,
       )}
+      ${ranking(ranked)}
       ${resultOr(result, t('Datos y procedencia', 'Data and provenance'))}`;
+  }
+
+  function ranking(result, open = false) {
+    return detail(
+      t(
+        'Preferencias y restricciones computacionales',
+        'Computational preferences and constraints',
+      ),
+      form(
+        'rank',
+        select('criterion', t('Preferencia', 'Preference'), [
+          ['minimize_steps', t('Minimizar pasos', 'Minimise steps')],
+          ['maximize_steps', t('Maximizar pasos', 'Maximise steps')],
+          ['prefer_transformation', t('Preferir transformación', 'Prefer transformation')],
+          ['avoid_transformation', t('Evitar transformación', 'Avoid transformation')],
+        ]) +
+          field(
+            'preferred',
+            t('ID de transformación para la preferencia', 'Transformation ID for preference'),
+          ) +
+          select('constraint', t('Restricción', 'Constraint'), [
+            ['', '—'],
+            ['require_transformation', t('Exigir transformación', 'Require transformation')],
+            ['forbid_transformation', t('Excluir transformación', 'Exclude transformation')],
+          ]) +
+          field(
+            'restricted',
+            t('ID de transformación restringida', 'Constrained transformation ID'),
+          ),
+        t('Ordenar candidatas admisibles', 'Rank admissible candidates'),
+      ) +
+        (result?.results
+          ? table(
+              [
+                t('Candidata', 'Candidate'),
+                t('Admisibilidad', 'Eligibility'),
+                t('Posición', 'Rank'),
+                t('Fundamento', 'Rationale'),
+              ],
+              result.results.map((item) => [
+                item.candidate_id,
+                displayCode(item.eligibility),
+                item.rank ?? '—',
+                item.explanation ?? item.violated_constraints.join(', '),
+              ]),
+            )
+          : '') +
+        (result?.ties?.length
+          ? list(
+              result.ties.map(
+                (group) => `${t('Empate', 'Tie')} ${group.rank}: ${group.candidate_ids.join(', ')}`,
+              ),
+            )
+          : '') +
+        resultOr(result, t('Configuración y resultados', 'Configuration and results')),
+      open,
+    );
   }
 
   function evaluation(state, result) {
@@ -1014,61 +1088,7 @@ export function presenter(lang) {
       : `<p>${t('Registra criterios y evidencia para comparar alternativas.', 'Record criteria and evidence to compare alternatives.')}</p>`;
     return (
       comparison +
-      detail(
-        t(
-          'Preferencias y restricciones computacionales',
-          'Computational preferences and constraints',
-        ),
-        form(
-          'rank',
-          select('criterion', t('Preferencia', 'Preference'), [
-            ['minimize_steps', t('Minimizar pasos', 'Minimise steps')],
-            ['maximize_steps', t('Maximizar pasos', 'Maximise steps')],
-            ['prefer_transformation', t('Preferir transformación', 'Prefer transformation')],
-            ['avoid_transformation', t('Evitar transformación', 'Avoid transformation')],
-          ]) +
-            field(
-              'preferred',
-              t('ID de transformación para la preferencia', 'Transformation ID for preference'),
-            ) +
-            select('constraint', t('Restricción', 'Constraint'), [
-              ['', '—'],
-              ['require_transformation', t('Exigir transformación', 'Require transformation')],
-              ['forbid_transformation', t('Excluir transformación', 'Exclude transformation')],
-            ]) +
-            field(
-              'restricted',
-              t('ID de transformación restringida', 'Constrained transformation ID'),
-            ),
-          t('Ordenar candidatas admisibles', 'Rank admissible candidates'),
-        ) +
-          (result?.results
-            ? table(
-                [
-                  t('Candidata', 'Candidate'),
-                  t('Admisibilidad', 'Eligibility'),
-                  t('Posición', 'Rank'),
-                  t('Fundamento', 'Rationale'),
-                ],
-                result.results.map((item) => [
-                  item.candidate_id,
-                  displayCode(item.eligibility),
-                  item.rank ?? '—',
-                  item.explanation ?? item.violated_constraints.join(', '),
-                ]),
-              )
-            : '') +
-          (result?.ties?.length
-            ? list(
-                result.ties.map(
-                  (group) =>
-                    `${t('Empate', 'Tie')} ${group.rank}: ${group.candidate_ids.join(', ')}`,
-                ),
-              )
-            : '') +
-          resultOr(result, t('Configuración y resultados', 'Configuration and results')),
-        true,
-      ) +
+      ranking(result, true) +
       detail(
         t('Alternativas, hipótesis y evidencia', 'Alternatives, hypotheses and evidence'),
         form(
@@ -1722,7 +1742,7 @@ export function presenter(lang) {
         : i.instrument === 1
           ? paths[i.instrument](state, i, result)
           : i.instrument === 2
-            ? exploration(state, result, i, local.access)
+            ? exploration(state, result, i, local.access, local.exploreRanking)
             : i.instrument === 4
               ? realization(state, result, i, local)
               : i.instrument === 5
@@ -1823,7 +1843,8 @@ export function presenter(lang) {
           ${state.source?.url?.startsWith('https://github.com/jcarmonabastida-pixel/TGCV/blob/') ? `<p><a href="${escape(state.source.url)}">${escape(state.source.description)} · ${escape(String(state.source.revision ?? '').slice(0, 8))}</a></p>` : ''}
           ${state.templateId === 'CLINIC-001' ? `<p>${t('Caso ficticio. Formalización computacional pendiente de revisión.', 'Fictional case. Computational formalisation is pending review.')}</p>` : ''}
           ${i.mode === 'guided' ? artifactEditor(cycle, artifact) : ''}
-          <nav aria-label="${t('Continuar en la web integrada', 'Continue in the integrated site')}"><a href="${t('/aprende/', '/en/learn/')}">${t('Aprende', 'Learn')}</a> · <a href="${t('/investiga/', '/en/investigate/')}">${t('Investiga', 'Investigate')}</a></nav>
+          ${state.templateId === 'Diamond' || state.templateId === 'CLINIC-001' ? detail(t('De posibilidades a valor', 'From possibilities to value'), `<p>${t('Diamond permite comprobar qué posibilidades abre un cambio. En CLINIC-001 el propósito, los criterios, la evidencia y las perspectivas orientan una decisión revisable. Los dos casos permiten examinar qué se aprende al comparar una referencia con una alternativa.', 'Diamond shows which possibilities a change opens. In CLINIC-001, purpose, criteria, evidence and perspectives guide a decision that can be revisited. Both cases let you examine what you learn by comparing a baseline with an alternative.')}</p>`) : ''}
+          <nav aria-label="${t('Continuar en la web integrada', 'Continue in the integrated site')}"><a href="${t('/aprende/', '/en/learn/')}">${t('Aprende', 'Learn')}</a> · <a href="${t('/investiga/', '/en/investigate/')}">${t('Investiga', 'Investigate')}</a> · <a href="${t('/library/foundations/', '/en/library/foundations/')}">${t('Fundamentos', 'Foundations')}</a></nav>
           ${detail(t('Expediente A1–A8', 'Case records A1–A8'), artifactIds.map((code) => artifactEditor(cycle, code)).join(''), i.depth !== 'essential')}
           ${detail(
             'A5 · ' + t('Evidencia transversal', 'Shared evidence'),

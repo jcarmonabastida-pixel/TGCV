@@ -297,6 +297,43 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+      - name: Comparar carga y operaciones R2 con la base
+        if: inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' && matrix.browser == 'chromium'
+        working-directory: web
+        env:
+          R2_BROWSER: chromium
+          TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
+        run: |
+          baseline=34f9af293c731b0afbe52075dbf9a15663e7344a
+          evidence="$RUNNER_TEMP/r2-comparison"
+          mkdir -p "$evidence"
+          git fetch --no-tags --depth=1 origin "$baseline"
+          git worktree add --detach "$RUNNER_TEMP/r2-baseline" "$baseline"
+          base="$RUNNER_TEMP/r2-baseline/web"
+          npm --prefix "$base" ci --engine-strict --strict-peer-deps --include=optional
+          (cd "$base" && npm run build)
+          npm run build
+          cmp "$base/dist/index.html" dist/index.html
+          cmp "$base/dist/en/index.html" dist/en/index.html
+          node scripts/check-legal-isolation.mjs > "$evidence/legal-isolation.json"
+          python3 -m http.server 4371 --bind 127.0.0.1 --directory "$base/dist" > "$evidence/base-server.log" 2>&1 &
+          base_pid=$!
+          python3 -m http.server 4372 --bind 127.0.0.1 --directory dist > "$evidence/r2-server.log" 2>&1 &
+          candidate_pid=$!
+          trap 'kill "$base_pid" "$candidate_pid"; git worktree remove --force "$RUNNER_TEMP/r2-baseline"' EXIT
+          curl --retry 5 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4371/ -o /dev/null
+          curl --retry 5 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4372/ -o /dev/null
+          setpriv --no-new-privs node ../qa/pt4-r2/performance.mjs http://127.0.0.1:4371/ http://127.0.0.1:4372/ > "$evidence/comparison.json"
+
+      - name: Conservar comparación con la base R2
+        if: ${{ !cancelled() && inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' && matrix.browser == 'chromium' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: r2-comparison-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r2-comparison/
+          retention-days: 7
+          if-no-files-found: warn
+
       - name: Ejecutar accesibilidad
         id: a11y
         timeout-minutes: ${{ (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta') && 15 || 6 }}

@@ -185,7 +185,8 @@
   font-size: 12px;
 }
 .pt4-demo [data-demo-status][data-error='true'] {
-  color: var(--color-cv);
+  border-inline-start: 3px solid currentColor;
+  padding-inline-start: 0.6rem;
   font-weight: 600;
 }
 .pt4-demo [hidden] {

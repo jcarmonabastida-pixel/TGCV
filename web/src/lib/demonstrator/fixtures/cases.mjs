@@ -122,13 +122,13 @@ export function caseTemplate(id, lang, name) {
           text: bilingual(
             'Comprender cómo cambian las posibilidades de transformación.',
             'Understand how transformation possibilities change.',
-          )[lang],
+          ),
         },
         A2: {
           text: bilingual(
             'Comparar la referencia con el escenario que deshabilita t_ac.',
             'Compare the reference with the scenario where t_ac is disabled.',
-          )[lang],
+          ),
         },
       },
     };
