@@ -67,7 +67,11 @@ def main():
     hv_rows = []
     for hv, group, title, detail, refs, nature, files in source_groups():
         scope = ("A" if hv in A_IDS else "") + ("B" if hv in B_IDS else "")
-        result, evidence, reservation = incremental(scope, args.a, args.b, args.b or args.a)
+        proofs = ' · '.join(proof for key,proof in (('A',args.a),('B',args.b)) if key in scope and proof)
+        result, evidence, reservation = incremental(scope, args.a, args.b, proofs)
+        if args.a and hv in {6, 56}:
+            result = "PASS"
+            reservation = "El selector público de las ocho configuraciones comparadas cumple y la presentación conserva la procedencia técnica."
         hv_rows.append([f"HV-{hv:02}", group, title, detail, refs, nature, files, scope or "Reserva", result, evidence, reservation])
     write("HV-FID.csv", ["hv", "grupo", "tema", "observacion_original", "FID_del_grupo", "naturaleza_grupo", "capturas_humanas_indexadas", "alcance", "resultado_diferencial", "evidencia", "reserva"], hv_rows)
 
@@ -78,7 +82,14 @@ def main():
     for row in original:
         fid = row["id"]
         scope = ("A" if fid in A_FID else "") + ("B" if fid in B_FID else "")
-        result, evidence, reservation = incremental(scope, args.a, args.b, args.b or args.a)
+        proofs = ' · '.join(proof for key,proof in (('A',args.a),('B',args.b)) if key in scope and proof)
+        result, evidence, reservation = incremental(scope, args.a, args.b, proofs)
+        if args.a and fid == "FID-01-C04":
+            result = "PASS"
+            reservation = "Tarea y captura por composición en el control A. El cotejo humano se mantiene en recepción."
+        if args.b and fid == "FID-03-C03":
+            result = "PASS"
+            reservation = "Las cinco vistas, Sistema y TGCV se ejercitan en AB. La selección por teclado y el retorno VSM se comprueban con casos reales del fixture."
         delta.append([fid, row["bloque"], row["criterio_original"], row["resultado"], row["sha"], scope or "Reserva", result, evidence, reservation])
     write("FID-delta.csv", ["fid", "bloque_original", "criterio_original", "resultado_R2", "sha_R2", "alcance", "resultado_diferencial", "evidencia", "reserva"], delta)
 

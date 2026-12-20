@@ -1,0 +1,200 @@
+[
+  {
+    "project": "chromium-desktop",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          [
+            "tspan[x=\"132\"][y=\"115.5\"]"
+          ],
+          [
+            "tspan[x=\"132\"][y=\"158.5\"]"
+          ],
+          [
+            "tspan[x=\"264\"][y=\"115.5\"]"
+          ],
+          [
+            "tspan[x=\"264\"][y=\"158.5\"]"
+          ],
+          [
+            "tspan[x=\"66\"]"
+          ],
+          [
+            "tspan[y=\"111\"]"
+          ],
+          [
+            "tspan[y=\"197\"]"
+          ],
+          [
+            "tspan[x=\"330\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "project": "chromium-desktop",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          [
+            "tspan[x=\"132\"][y=\"115.5\"]"
+          ],
+          [
+            "tspan[x=\"132\"][y=\"158.5\"]"
+          ],
+          [
+            "tspan[x=\"264\"][y=\"115.5\"]"
+          ],
+          [
+            "tspan[x=\"264\"][y=\"158.5\"]"
+          ],
+          [
+            "tspan[x=\"66\"]"
+          ],
+          [
+            "tspan[y=\"111\"]"
+          ],
+          [
+            "tspan[y=\"197\"]"
+          ],
+          [
+            "tspan[x=\"330\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "project": "chromium-tablet",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"132\"][y=\"115.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"132\"][y=\"158.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"264\"][y=\"115.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"264\"][y=\"158.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"132\"][y=\"115.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"132\"][y=\"158.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"264\"][y=\"115.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"264\"][y=\"158.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "project": "chromium-tablet",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"132\"][y=\"115.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"132\"][y=\"158.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"264\"][y=\"115.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"264\"][y=\"158.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"132\"][y=\"115.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"132\"][y=\"158.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"264\"][y=\"115.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"264\"][y=\"158.5\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "project": "chromium-mobile",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "chromium-mobile",
+    "violations": [],
+    "incomplete": []
+  }
+]

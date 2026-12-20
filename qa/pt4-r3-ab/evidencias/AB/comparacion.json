@@ -1,0 +1,4384 @@
+[
+  {
+    "label": "base",
+    "capture": "A-diamond-sistema-base.png",
+    "scenario": {
+      "id": "diamond-sistema",
+      "fixture": "diamond",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "representation": "state"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 595,
+      "graphTop": 790,
+      "graphHeight": 483,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 1,
+      "exposesTechnicalName": true
+    }
+  },
+  {
+    "label": "base",
+    "capture": "A-diamond-comparacion-base.png",
+    "scenario": {
+      "id": "diamond-comparacion",
+      "fixture": "diamond",
+      "width": 1920,
+      "lang": "en",
+      "theme": "dark",
+      "tool": 1
+    },
+    "metrics": {
+      "composition": "comparison",
+      "workTop": 595,
+      "graphTop": 845,
+      "graphHeight": 328,
+      "width": 1920,
+      "reflow": true,
+      "theme": "dark",
+      "internalLinks": 1,
+      "exposesTechnicalName": true
+    }
+  },
+  {
+    "label": "base",
+    "capture": "A-diamond-libre-base.png",
+    "scenario": {
+      "id": "diamond-libre",
+      "fixture": "diamond",
+      "width": 390,
+      "lang": "es",
+      "theme": "dark",
+      "tool": 2,
+      "free": true
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 565,
+      "graphTop": 776,
+      "graphHeight": 237,
+      "width": 390,
+      "reflow": true,
+      "theme": "dark",
+      "internalLinks": 1,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "base",
+    "capture": "A-clinic-documental-base.png",
+    "scenario": {
+      "id": "clinic-documental",
+      "fixture": "clinic",
+      "width": 768,
+      "lang": "en",
+      "theme": "light",
+      "tool": 5,
+      "phase": "LEARN"
+    },
+    "metrics": {
+      "composition": "documentary",
+      "workTop": 619,
+      "graphTop": null,
+      "graphHeight": null,
+      "width": 768,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 1,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "base",
+    "capture": "A-clinic-vsm-esencial-base.png",
+    "scenario": {
+      "id": "clinic-vsm-esencial",
+      "fixture": "clinic",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "phase": "CONNECT"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 549,
+      "graphTop": 975,
+      "graphHeight": 512,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 1,
+      "exposesTechnicalName": true
+    }
+  },
+  {
+    "label": "base",
+    "capture": "A-clinic-vsm-ampliado-base.png",
+    "scenario": {
+      "id": "clinic-vsm-ampliado",
+      "fixture": "clinic",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "phase": "CONNECT",
+      "depth": "expanded"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 575,
+      "graphTop": 1001,
+      "graphHeight": 512,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 1,
+      "exposesTechnicalName": true
+    }
+  },
+  {
+    "label": "base",
+    "capture": "A-clinic-vsm-tecnico-base.png",
+    "scenario": {
+      "id": "clinic-vsm-tecnico",
+      "fixture": "clinic",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "phase": "CONNECT",
+      "depth": "detail"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 575,
+      "graphTop": 1001,
+      "graphHeight": 512,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 1,
+      "exposesTechnicalName": true
+    }
+  },
+  {
+    "label": "base",
+    "capture": "A-clinic-act-a7-base.png",
+    "scenario": {
+      "id": "clinic-act-a7",
+      "fixture": "clinic",
+      "width": 1920,
+      "lang": "en",
+      "theme": "dark",
+      "tool": 4,
+      "phase": "ACT",
+      "artifact": "A7"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 549,
+      "graphTop": null,
+      "graphHeight": null,
+      "width": 1920,
+      "reflow": true,
+      "theme": "dark",
+      "internalLinks": 1,
+      "exposesTechnicalName": true
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-diamond-sistema-candidato.png",
+    "scenario": {
+      "id": "diamond-sistema",
+      "fixture": "diamond",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "representation": "state"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 495,
+      "graphTop": 663,
+      "graphHeight": 359,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-diamond-comparacion-candidato.png",
+    "scenario": {
+      "id": "diamond-comparacion",
+      "fixture": "diamond",
+      "width": 1920,
+      "lang": "en",
+      "theme": "dark",
+      "tool": 1
+    },
+    "metrics": {
+      "composition": "comparison",
+      "workTop": 495,
+      "graphTop": 718,
+      "graphHeight": 385,
+      "width": 1920,
+      "reflow": true,
+      "theme": "dark",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-diamond-libre-candidato.png",
+    "scenario": {
+      "id": "diamond-libre",
+      "fixture": "diamond",
+      "width": 390,
+      "lang": "es",
+      "theme": "dark",
+      "tool": 2,
+      "free": true
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 554,
+      "graphTop": 766,
+      "graphHeight": 387,
+      "width": 390,
+      "reflow": true,
+      "theme": "dark",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-clinic-documental-candidato.png",
+    "scenario": {
+      "id": "clinic-documental",
+      "fixture": "clinic",
+      "width": 768,
+      "lang": "en",
+      "theme": "light",
+      "tool": 5,
+      "phase": "LEARN"
+    },
+    "metrics": {
+      "composition": "documentary",
+      "workTop": 550,
+      "graphTop": null,
+      "graphHeight": null,
+      "width": 768,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-clinic-vsm-esencial-candidato.png",
+    "scenario": {
+      "id": "clinic-vsm-esencial",
+      "fixture": "clinic",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "phase": "CONNECT"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 449,
+      "graphTop": 735,
+      "graphHeight": 425,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-clinic-vsm-ampliado-candidato.png",
+    "scenario": {
+      "id": "clinic-vsm-ampliado",
+      "fixture": "clinic",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "phase": "CONNECT",
+      "depth": "expanded"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 475,
+      "graphTop": 761,
+      "graphHeight": 425,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-clinic-vsm-tecnico-candidato.png",
+    "scenario": {
+      "id": "clinic-vsm-tecnico",
+      "fixture": "clinic",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "tool": 0,
+      "phase": "CONNECT",
+      "depth": "detail"
+    },
+    "metrics": {
+      "composition": "visual",
+      "workTop": 475,
+      "graphTop": 761,
+      "graphHeight": 425,
+      "width": 1440,
+      "reflow": true,
+      "theme": "light",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "A-clinic-act-a7-candidato.png",
+    "scenario": {
+      "id": "clinic-act-a7",
+      "fixture": "clinic",
+      "width": 1920,
+      "lang": "en",
+      "theme": "dark",
+      "tool": 4,
+      "phase": "ACT",
+      "artifact": "A7"
+    },
+    "metrics": {
+      "composition": "documentary",
+      "workTop": 459,
+      "graphTop": null,
+      "graphHeight": null,
+      "width": 1920,
+      "reflow": true,
+      "theme": "dark",
+      "internalLinks": 0,
+      "exposesTechnicalName": false
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-clinic-es-vista-0-base.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "es",
+      "width": 1440,
+      "theme": "light",
+      "id": "vista-0"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 366,
+            "y": 69.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Paciente o cuidador"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 536,
+            "y": 69.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Recepción"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 196,
+            "y": 69.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Administración de citas"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 196,
+            "y": 161,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Coordinación de citas"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 26,
+            "y": 69.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Profesional sanitario"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 366,
+            "y": 161,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Sistema de registro"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 26,
+            "y": 161,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Dirección de operaciones"
+        },
+        {
+          "id": "K01",
+          "outer": {
+            "x": 536,
+            "y": 161,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Estado y fecha de cada solicitud"
+        },
+        {
+          "id": "F01",
+          "outer": {
+            "x": 26,
+            "y": 252.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Recepción, clasificación, asignación, seguimiento"
+        },
+        {
+          "id": "C01",
+          "outer": {
+            "x": 366,
+            "y": 252.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Revisión y escalado de excepciones"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 196,
+            "y": 252.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Pendientes sin seguimiento visible"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 536,
+            "y": 252.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "No cambiar reglas clínicas de priorización"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 13,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-clinic-es-vista-1-base.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "es",
+      "width": 1440,
+      "theme": "light",
+      "id": "vista-1"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 366,
+            "y": 136.6666717529297,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Paciente o cuidador"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 536,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Recepción"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 196,
+            "y": 136.6666717529297,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Administración de citas"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 196,
+            "y": 295.3333435058594,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Coordinación de citas"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 26,
+            "y": 73.19999694824219,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Profesional sanitario"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 366,
+            "y": 295.3333435058594,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Sistema de registro"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 26,
+            "y": 168.39999389648438,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Dirección de operaciones"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 26,
+            "y": 263.6000061035156,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Pendientes sin seguimiento visible"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 26,
+            "y": 358.79998779296875,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "No cambiar reglas clínicas de priorización"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 9,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-clinic-es-vista-2-base.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "es",
+      "width": 1440,
+      "theme": "light",
+      "id": "vista-2"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 366,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Paciente o cuidador"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 536,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Recepción"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 196,
+            "y": 136.6666717529297,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Administración de citas"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 196,
+            "y": 295.3333435058594,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Coordinación de citas"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 26,
+            "y": 73.19999694824219,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Profesional sanitario"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 26,
+            "y": 168.39999389648438,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Dirección de operaciones"
+        },
+        {
+          "id": "K01",
+          "outer": {
+            "x": 26,
+            "y": 263.6000061035156,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Estado y fecha de cada solicitud"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 26,
+            "y": 358.79998779296875,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "No cambiar reglas clínicas de priorización"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 6,
+      "bidirectional": 2
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-clinic-es-vista-3-base.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "es",
+      "width": 1440,
+      "theme": "light",
+      "id": "vista-3"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 366,
+            "y": 69.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Paciente o cuidador"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 536,
+            "y": 100,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Recepción"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 196,
+            "y": 100,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Administración de citas"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 196,
+            "y": 222,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Coordinación de citas"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 26,
+            "y": 69.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Profesional sanitario"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 366,
+            "y": 161,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Sistema de registro"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 26,
+            "y": 161,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Dirección de operaciones"
+        },
+        {
+          "id": "C01",
+          "outer": {
+            "x": 366,
+            "y": 252.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Revisión y escalado de excepciones"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 26,
+            "y": 252.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Pendientes sin seguimiento visible"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 536,
+            "y": 222,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "No cambiar reglas clínicas de priorización"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 11,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-clinic-es-vista-4-base.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "es",
+      "width": 1440,
+      "theme": "light",
+      "id": "vista-4"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 366,
+            "y": 136.6666717529297,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Paciente o cuidador"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 536,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Recepción"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 196,
+            "y": 97,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Administración de citas"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 196,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Coordinación de citas"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 26,
+            "y": 73.19999694824219,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Profesional sanitario"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 366,
+            "y": 295.3333435058594,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Sistema de registro"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 26,
+            "y": 168.39999389648438,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Dirección de operaciones"
+        },
+        {
+          "id": "F01",
+          "outer": {
+            "x": 26,
+            "y": 263.6000061035156,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Recepción, clasificación, asignación, seguimiento"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 196,
+            "y": 335,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Pendientes sin seguimiento visible"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 26,
+            "y": 358.79998779296875,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "No cambiar reglas clínicas de priorización"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 10,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-clinic-es-deseada-base.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "es",
+      "width": 1440,
+      "theme": "light",
+      "id": "deseada"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 366,
+            "y": 73.19999694824219,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Paciente o cuidador"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 536,
+            "y": 97,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Recepción"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 196,
+            "y": 97,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Administración de citas"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 196,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Coordinación de citas"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 26,
+            "y": 97,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Profesional sanitario"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 366,
+            "y": 168.39999389648438,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Sistema de registro"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 26,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Dirección de operaciones"
+        },
+        {
+          "id": "K01",
+          "outer": {
+            "x": 536,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Estado y fecha de cada solicitud"
+        },
+        {
+          "id": "F01",
+          "outer": {
+            "x": 26,
+            "y": 335,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Recepción, clasificación, asignación, seguimiento"
+        },
+        {
+          "id": "C01",
+          "outer": {
+            "x": 366,
+            "y": 263.6000061035156,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Revisión y escalado de excepciones"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 196,
+            "y": 335,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Pendientes sin seguimiento visible"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 536,
+            "y": 335,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "No cambiar reglas clínicas de priorización"
+        },
+        {
+          "id": "F02",
+          "outer": {
+            "x": 366,
+            "y": 358.79998779296875,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Seguimiento diario propuesto"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 14,
+      "bidirectional": 3,
+      "common": 12,
+      "stable": 0
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-clinic-en-vista-0-base.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "en",
+      "width": 768,
+      "theme": "dark",
+      "id": "vista-0"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 366,
+            "y": 69.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Patient or carer"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 536,
+            "y": 69.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Reception"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 196,
+            "y": 69.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Appointments administration"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 196,
+            "y": 161,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Appointments coordination"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 26,
+            "y": 69.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Healthcare professional"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 366,
+            "y": 161,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Records system"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 26,
+            "y": 161,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Operations management"
+        },
+        {
+          "id": "K01",
+          "outer": {
+            "x": 536,
+            "y": 161,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Request status and date"
+        },
+        {
+          "id": "F01",
+          "outer": {
+            "x": 26,
+            "y": 252.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Intake, classification, allocation, follow-up"
+        },
+        {
+          "id": "C01",
+          "outer": {
+            "x": 366,
+            "y": 252.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Review and escalation of exceptions"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 196,
+            "y": 252.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Pending requests with no visible follow-up"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 536,
+            "y": 252.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Keep the clinical prioritisation rules"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 1,
+      "directed": 13,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-clinic-en-vista-1-base.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "en",
+      "width": 768,
+      "theme": "dark",
+      "id": "vista-1"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 366,
+            "y": 136.6666717529297,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Patient or carer"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 536,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Reception"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 196,
+            "y": 136.6666717529297,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Appointments administration"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 196,
+            "y": 295.3333435058594,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Appointments coordination"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 26,
+            "y": 73.19999694824219,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Healthcare professional"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 366,
+            "y": 295.3333435058594,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Records system"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 26,
+            "y": 168.39999389648438,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Operations management"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 26,
+            "y": 263.6000061035156,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Pending requests with no visible follow-up"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 26,
+            "y": 358.79998779296875,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Keep the clinical prioritisation rules"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 1,
+      "directed": 9,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-clinic-en-vista-2-base.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "en",
+      "width": 768,
+      "theme": "dark",
+      "id": "vista-2"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 366,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Patient or carer"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 536,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Reception"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 196,
+            "y": 136.6666717529297,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Appointments administration"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 196,
+            "y": 295.3333435058594,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Appointments coordination"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 26,
+            "y": 73.19999694824219,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Healthcare professional"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 26,
+            "y": 168.39999389648438,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Operations management"
+        },
+        {
+          "id": "K01",
+          "outer": {
+            "x": 26,
+            "y": 263.6000061035156,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Request status and date"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 26,
+            "y": 358.79998779296875,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Keep the clinical prioritisation rules"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 1,
+      "directed": 6,
+      "bidirectional": 2
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-clinic-en-vista-3-base.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "en",
+      "width": 768,
+      "theme": "dark",
+      "id": "vista-3"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 366,
+            "y": 69.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Patient or carer"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 536,
+            "y": 100,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Reception"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 196,
+            "y": 100,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Appointments administration"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 196,
+            "y": 222,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Appointments coordination"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 26,
+            "y": 69.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Healthcare professional"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 366,
+            "y": 161,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Records system"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 26,
+            "y": 161,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Operations management"
+        },
+        {
+          "id": "C01",
+          "outer": {
+            "x": 366,
+            "y": 252.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Review and escalation of exceptions"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 26,
+            "y": 252.5,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Pending requests with no visible follow-up"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 536,
+            "y": 222,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Keep the clinical prioritisation rules"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 1,
+      "directed": 11,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-clinic-en-vista-4-base.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "en",
+      "width": 768,
+      "theme": "dark",
+      "id": "vista-4"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 366,
+            "y": 136.6666717529297,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Patient or carer"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 536,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Reception"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 196,
+            "y": 97,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Appointments administration"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 196,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Appointments coordination"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 26,
+            "y": 73.19999694824219,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Healthcare professional"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 366,
+            "y": 295.3333435058594,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Records system"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 26,
+            "y": 168.39999389648438,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Operations management"
+        },
+        {
+          "id": "F01",
+          "outer": {
+            "x": 26,
+            "y": 263.6000061035156,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Intake, classification, allocation, follow-up"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 196,
+            "y": 335,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Pending requests with no visible follow-up"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 26,
+            "y": 358.79998779296875,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Keep the clinical prioritisation rules"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 1,
+      "directed": 10,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-clinic-en-deseada-base.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "en",
+      "width": 768,
+      "theme": "dark",
+      "id": "deseada"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 366,
+            "y": 73.19999694824219,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Patient or carer"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 536,
+            "y": 97,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Reception"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 196,
+            "y": 97,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Appointments administration"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 196,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Appointments coordination"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 26,
+            "y": 97,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Healthcare professional"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 366,
+            "y": 168.39999389648438,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Records system"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 26,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Operations management"
+        },
+        {
+          "id": "K01",
+          "outer": {
+            "x": 536,
+            "y": 216,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Request status and date"
+        },
+        {
+          "id": "F01",
+          "outer": {
+            "x": 26,
+            "y": 335,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Intake, classification, allocation, follow-up"
+        },
+        {
+          "id": "C01",
+          "outer": {
+            "x": 366,
+            "y": 263.6000061035156,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Review and escalation of exceptions"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 196,
+            "y": 335,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Pending requests with no visible follow-up"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 536,
+            "y": 335,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Keep the clinical prioritisation rules"
+        },
+        {
+          "id": "F02",
+          "outer": {
+            "x": 366,
+            "y": 358.79998779296875,
+            "w": 92,
+            "h": 44
+          },
+          "label": null,
+          "name": "Proposed daily follow-up"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 1,
+      "directed": 14,
+      "bidirectional": 3,
+      "common": 12,
+      "stable": 0
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-diamond-tgcv-base.png",
+    "scenario": {
+      "fixture": "diamond",
+      "lang": "es",
+      "width": 1440,
+      "theme": "dark",
+      "id": "tgcv"
+    },
+    "metrics": {
+      "transformations": 4
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-diamond-diferencias-base.png",
+    "scenario": {
+      "fixture": "diamond",
+      "lang": "es",
+      "width": 1440,
+      "theme": "dark",
+      "id": "diferencias"
+    },
+    "metrics": {
+      "restored": "t_ac"
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-diamond-accesibilidad-base.png",
+    "scenario": {
+      "fixture": "diamond",
+      "lang": "es",
+      "width": 1440,
+      "theme": "dark",
+      "id": "accesibilidad"
+    },
+    "metrics": {
+      "scenario": "block_ac",
+      "state": "A"
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-diamond-alcanzabilidad-base.png",
+    "scenario": {
+      "fixture": "diamond",
+      "lang": "es",
+      "width": 1440,
+      "theme": "dark",
+      "id": "alcanzabilidad"
+    },
+    "metrics": {
+      "reached": [
+        "A",
+        "B",
+        "D"
+      ]
+    }
+  },
+  {
+    "label": "base",
+    "capture": "B-diamond-trayectorias-base.png",
+    "scenario": {
+      "fixture": "diamond",
+      "lang": "es",
+      "width": 1440,
+      "theme": "dark",
+      "id": "trayectorias"
+    },
+    "metrics": {
+      "kind": "candidate"
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-clinic-es-vista-0-candidato.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "es",
+      "width": 1440,
+      "theme": "light",
+      "id": "vista-0"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 660.1199951171875,
+            "y": 39,
+            "w": 208.8800048828125,
+            "h": 55
+          },
+          "label": {
+            "x": 701.0751953125,
+            "y": 49.39225387573242,
+            "w": 126.96973419189453,
+            "h": 18.340072631835938
+          },
+          "name": "Paciente o cuidador"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 1019,
+            "y": 72.5,
+            "w": 118,
+            "h": 55
+          },
+          "label": {
+            "x": 1044.8468017578125,
+            "y": 82.89225769042969,
+            "w": 66.3064193725586,
+            "h": 18.340072631835938
+          },
+          "name": "Recepción"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 360.9599914550781,
+            "y": 81.5,
+            "w": 189.83999633789062,
+            "h": 73
+          },
+          "label": {
+            "x": 396.62750244140625,
+            "y": 91.89225006103516,
+            "w": 119.91583251953125,
+            "h": 36.34008026123047
+          },
+          "name": "Administración de citas"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 341.9200134277344,
+            "y": 184.5,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 386.04669189453125,
+            "y": 194.89224243164062,
+            "w": 139.6667022705078,
+            "h": 18.340072631835938
+          },
+          "name": "Coordinación de citas"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 38,
+            "y": 63.5,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 84.94821166992188,
+            "y": 73.89225006103516,
+            "w": 134.0236053466797,
+            "h": 18.340078353881836
+          },
+          "name": "Profesional sanitario"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 660.1199951171875,
+            "y": 124,
+            "w": 208.8800048828125,
+            "h": 55
+          },
+          "label": {
+            "x": 702.4859619140625,
+            "y": 134.3922576904297,
+            "w": 124.14818572998047,
+            "h": 18.340072631835938
+          },
+          "name": "Sistema de registro"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 148.5,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 111.7529296875,
+            "y": 158.8922576904297,
+            "w": 81.824951171875,
+            "h": 36.34007263183594
+          },
+          "name": "Dirección de operaciones"
+        },
+        {
+          "id": "K01",
+          "outer": {
+            "x": 959.280029296875,
+            "y": 157.5,
+            "w": 237.44000244140625,
+            "h": 73
+          },
+          "label": {
+            "x": 1006.7559204101562,
+            "y": 167.8922576904297,
+            "w": 143.89898681640625,
+            "h": 36.34007263183594
+          },
+          "name": "Estado y fecha de cada solicitud"
+        },
+        {
+          "id": "F01",
+          "outer": {
+            "x": 71.31999969482422,
+            "y": 251.5,
+            "w": 161.27999877929688,
+            "h": 109
+          },
+          "label": {
+            "x": 109.63676452636719,
+            "y": 261.8922424316406,
+            "w": 84.64649963378906,
+            "h": 72.34011840820312
+          },
+          "name": "Recepción, clasificación, asignación, seguimiento"
+        },
+        {
+          "id": "C01",
+          "outer": {
+            "x": 645.8400268554688,
+            "y": 209,
+            "w": 237.44000244140625,
+            "h": 73
+          },
+          "label": {
+            "x": 693.31591796875,
+            "y": 219.3922576904297,
+            "w": 143.8990478515625,
+            "h": 36.340057373046875
+          },
+          "name": "Revisión y escalado de excepciones"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 351.44000244140625,
+            "y": 269.5,
+            "w": 208.8800048828125,
+            "h": 73
+          },
+          "label": {
+            "x": 393.1005554199219,
+            "y": 279.8922424316406,
+            "w": 126.96975708007812,
+            "h": 36.340118408203125
+          },
+          "name": "Pendientes sin seguimiento visible"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 983.0800170898438,
+            "y": 260.5,
+            "w": 189.83999633789062,
+            "h": 91
+          },
+          "label": {
+            "x": 1020.8636474609375,
+            "y": 270.8922424316406,
+            "w": 114.272705078125,
+            "h": 54.340118408203125
+          },
+          "name": "No cambiar reglas clínicas de priorización"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 13,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-clinic-es-vista-1-candidato.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "es",
+      "width": 1440,
+      "theme": "light",
+      "id": "vista-1"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 47.52000045776367,
+            "y": 39,
+            "w": 208.8800048828125,
+            "h": 55
+          },
+          "label": {
+            "x": 89.86254119873047,
+            "y": 49.47799301147461,
+            "w": 124.19493103027344,
+            "h": 18.028291702270508
+          },
+          "name": "Paciente o cuidador"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 92.95999908447266,
+            "y": 124,
+            "w": 118,
+            "h": 55
+          },
+          "label": {
+            "x": 118.40734100341797,
+            "y": 134.47799682617188,
+            "w": 67.1053237915039,
+            "h": 18.028295516967773
+          },
+          "name": "Recepción"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 57.040000915527344,
+            "y": 209,
+            "w": 189.83999633789062,
+            "h": 73
+          },
+          "label": {
+            "x": 94.36961364746094,
+            "y": 219.4779815673828,
+            "w": 115.18077087402344,
+            "h": 36.028289794921875
+          },
+          "name": "Administración de citas"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 38,
+            "y": 312,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 83.85311126708984,
+            "y": 322.47796630859375,
+            "w": 136.2137908935547,
+            "h": 18.028295516967773
+          },
+          "name": "Coordinación de citas"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 38,
+            "y": 397,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 86.85782623291016,
+            "y": 407.4779968261719,
+            "w": 130.20436096191406,
+            "h": 18.028295516967773
+          },
+          "name": "Profesional sanitario"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 341.9200134277344,
+            "y": 269.5,
+            "w": 208.8800048828125,
+            "h": 55
+          },
+          "label": {
+            "x": 385.2640380859375,
+            "y": 279.9779968261719,
+            "w": 122.19178771972656,
+            "h": 18.028295516967773
+          },
+          "name": "Sistema de registro"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 482,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 112.39791107177734,
+            "y": 492.4779968261719,
+            "w": 79.12418365478516,
+            "h": 36.028289794921875
+          },
+          "name": "Dirección de operaciones"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 626.7999877929688,
+            "y": 200,
+            "w": 208.8800048828125,
+            "h": 73
+          },
+          "label": {
+            "x": 669.1425170898438,
+            "y": 210.4779815673828,
+            "w": 124.1949462890625,
+            "h": 36.02830505371094
+          },
+          "name": "Pendientes sin seguimiento visible"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 636.3200073242188,
+            "y": 303,
+            "w": 189.83999633789062,
+            "h": 91
+          },
+          "label": {
+            "x": 675.1519775390625,
+            "y": 313.47796630859375,
+            "w": 112.17608642578125,
+            "h": 54.0283203125
+          },
+          "name": "No cambiar reglas clínicas de priorización"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 9,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-clinic-es-vista-2-candidato.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "es",
+      "width": 1440,
+      "theme": "light",
+      "id": "vista-2"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 47.52000045776367,
+            "y": 39,
+            "w": 208.8800048828125,
+            "h": 55
+          },
+          "label": {
+            "x": 89.1933364868164,
+            "y": 49.32688522338867,
+            "w": 125.53328704833984,
+            "h": 18.22257423400879
+          },
+          "name": "Paciente o cuidador"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 92.95999908447266,
+            "y": 124,
+            "w": 118,
+            "h": 55
+          },
+          "label": {
+            "x": 118.04576110839844,
+            "y": 134.32688903808594,
+            "w": 67.8284683227539,
+            "h": 18.22257423400879
+          },
+          "name": "Recepción"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 57.040000915527344,
+            "y": 209,
+            "w": 189.83999633789062,
+            "h": 73
+          },
+          "label": {
+            "x": 93.74897766113281,
+            "y": 219.32687377929688,
+            "w": 116.4219970703125,
+            "h": 36.22257995605469
+          },
+          "name": "Administración de citas"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 38,
+            "y": 312,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 83.11914825439453,
+            "y": 322.32684326171875,
+            "w": 137.68167114257812,
+            "h": 18.22257423400879
+          },
+          "name": "Coordinación de citas"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 38,
+            "y": 397,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 86.15624237060547,
+            "y": 407.32684326171875,
+            "w": 131.60748291015625,
+            "h": 18.22257423400879
+          },
+          "name": "Profesional sanitario"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 482,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 111.97157287597656,
+            "y": 492.32684326171875,
+            "w": 79.97685241699219,
+            "h": 36.22259521484375
+          },
+          "name": "Dirección de operaciones"
+        },
+        {
+          "id": "K01",
+          "outer": {
+            "x": 341.9200134277344,
+            "y": 260.5,
+            "w": 237.44000244140625,
+            "h": 73
+          },
+          "label": {
+            "x": 388.76202392578125,
+            "y": 270.8268737792969,
+            "w": 144.76824951171875,
+            "h": 36.222564697265625
+          },
+          "name": "Estado y fecha de cada solicitud"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 655.3599853515625,
+            "y": 251.5,
+            "w": 189.83999633789062,
+            "h": 91
+          },
+          "label": {
+            "x": 693.5875244140625,
+            "y": 261.8268737792969,
+            "w": 113.3848876953125,
+            "h": 54.222564697265625
+          },
+          "name": "No cambiar reglas clínicas de priorización"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 6,
+      "bidirectional": 2
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-clinic-es-vista-3-candidato.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "es",
+      "width": 1440,
+      "theme": "light",
+      "id": "vista-3"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 47.52000045776367,
+            "y": 39,
+            "w": 208.8800048828125,
+            "h": 55
+          },
+          "label": {
+            "x": 87.85494232177734,
+            "y": 49.024662017822266,
+            "w": 128.21014404296875,
+            "h": 18.61115074157715
+          },
+          "name": "Paciente o cuidador"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 92.95999908447266,
+            "y": 124,
+            "w": 118,
+            "h": 55
+          },
+          "label": {
+            "x": 117.32260131835938,
+            "y": 134.02467346191406,
+            "w": 69.27484130859375,
+            "h": 18.61115074157715
+          },
+          "name": "Recepción"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 57.040000915527344,
+            "y": 209,
+            "w": 189.83999633789062,
+            "h": 73
+          },
+          "label": {
+            "x": 92.50772857666016,
+            "y": 219.024658203125,
+            "w": 118.90457916259766,
+            "h": 36.61114501953125
+          },
+          "name": "Administración de citas"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 38,
+            "y": 312,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 81.6512222290039,
+            "y": 322.024658203125,
+            "w": 140.61758422851562,
+            "h": 18.61115074157715
+          },
+          "name": "Coordinación de citas"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 38,
+            "y": 397,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 84.75308227539062,
+            "y": 407.0246887207031,
+            "w": 134.4138641357422,
+            "h": 18.61115074157715
+          },
+          "name": "Profesional sanitario"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 47.52000045776367,
+            "y": 482,
+            "w": 208.8800048828125,
+            "h": 55
+          },
+          "label": {
+            "x": 88.8888931274414,
+            "y": 492.024658203125,
+            "w": 126.14224243164062,
+            "h": 18.61115074157715
+          },
+          "name": "Sistema de registro"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 567,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 111.11888122558594,
+            "y": 577.0247192382812,
+            "w": 81.68226623535156,
+            "h": 36.611083984375
+          },
+          "name": "Dirección de operaciones"
+        },
+        {
+          "id": "C01",
+          "outer": {
+            "x": 341.9200134277344,
+            "y": 303,
+            "w": 237.44000244140625,
+            "h": 73
+          },
+          "label": {
+            "x": 386.7124328613281,
+            "y": 313.0246887207031,
+            "w": 147.85525512695312,
+            "h": 36.611114501953125
+          },
+          "name": "Revisión y escalado de excepciones"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 655.3599853515625,
+            "y": 242.5,
+            "w": 208.8800048828125,
+            "h": 73
+          },
+          "label": {
+            "x": 695.6949462890625,
+            "y": 252.52467346191406,
+            "w": 128.21014404296875,
+            "h": 36.61112976074219
+          },
+          "name": "Pendientes sin seguimiento visible"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 664.8800048828125,
+            "y": 345.5,
+            "w": 189.83999633789062,
+            "h": 91
+          },
+          "label": {
+            "x": 701.898681640625,
+            "y": 355.524658203125,
+            "w": 115.802734375,
+            "h": 54.61114501953125
+          },
+          "name": "No cambiar reglas clínicas de priorización"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 11,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-clinic-es-vista-4-candidato.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "es",
+      "width": 1440,
+      "theme": "light",
+      "id": "vista-4"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 47.52000045776367,
+            "y": 39,
+            "w": 208.8800048828125,
+            "h": 55
+          },
+          "label": {
+            "x": 89.86254119873047,
+            "y": 49.47799301147461,
+            "w": 124.19493103027344,
+            "h": 18.028291702270508
+          },
+          "name": "Paciente o cuidador"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 92.95999908447266,
+            "y": 124,
+            "w": 118,
+            "h": 55
+          },
+          "label": {
+            "x": 118.40734100341797,
+            "y": 134.47799682617188,
+            "w": 67.1053237915039,
+            "h": 18.028295516967773
+          },
+          "name": "Recepción"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 57.040000915527344,
+            "y": 209,
+            "w": 189.83999633789062,
+            "h": 73
+          },
+          "label": {
+            "x": 94.36961364746094,
+            "y": 219.4779815673828,
+            "w": 115.18077087402344,
+            "h": 36.028289794921875
+          },
+          "name": "Administración de citas"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 38,
+            "y": 312,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 83.85311126708984,
+            "y": 322.47796630859375,
+            "w": 136.2137908935547,
+            "h": 18.028295516967773
+          },
+          "name": "Coordinación de citas"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 38,
+            "y": 397,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 86.85782623291016,
+            "y": 407.4779968261719,
+            "w": 130.20436096191406,
+            "h": 18.028295516967773
+          },
+          "name": "Profesional sanitario"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 341.9200134277344,
+            "y": 148.5,
+            "w": 208.8800048828125,
+            "h": 55
+          },
+          "label": {
+            "x": 385.2640380859375,
+            "y": 158.97799682617188,
+            "w": 122.19178771972656,
+            "h": 18.028295516967773
+          },
+          "name": "Sistema de registro"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 482,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 112.39791107177734,
+            "y": 492.4779968261719,
+            "w": 79.12418365478516,
+            "h": 36.028289794921875
+          },
+          "name": "Dirección de operaciones"
+        },
+        {
+          "id": "F01",
+          "outer": {
+            "x": 365.7200012207031,
+            "y": 233.5,
+            "w": 161.27999877929688,
+            "h": 109
+          },
+          "label": {
+            "x": 405.2955017089844,
+            "y": 243.97799682617188,
+            "w": 82.12890625,
+            "h": 72.02825927734375
+          },
+          "name": "Recepción, clasificación, asignación, seguimiento"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 626.7999877929688,
+            "y": 200,
+            "w": 208.8800048828125,
+            "h": 73
+          },
+          "label": {
+            "x": 669.1425170898438,
+            "y": 210.4779815673828,
+            "w": 124.1949462890625,
+            "h": 36.02830505371094
+          },
+          "name": "Pendientes sin seguimiento visible"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 636.3200073242188,
+            "y": 303,
+            "w": 189.83999633789062,
+            "h": 91
+          },
+          "label": {
+            "x": 675.1519775390625,
+            "y": 313.47796630859375,
+            "w": 112.17608642578125,
+            "h": 54.0283203125
+          },
+          "name": "No cambiar reglas clínicas de priorización"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 10,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-clinic-es-deseada-candidato.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "es",
+      "width": 1440,
+      "theme": "light",
+      "id": "deseada"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 660.1199951171875,
+            "y": 39,
+            "w": 208.8800048828125,
+            "h": 55
+          },
+          "label": {
+            "x": 701.0743408203125,
+            "y": 49.392066955566406,
+            "w": 126.97137451171875,
+            "h": 18.340309143066406
+          },
+          "name": "Paciente o cuidador"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 1019,
+            "y": 72.5,
+            "w": 118,
+            "h": 55
+          },
+          "label": {
+            "x": 1044.846435546875,
+            "y": 82.8920669555664,
+            "w": 66.3072738647461,
+            "h": 18.340309143066406
+          },
+          "name": "Recepción"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 360.9599914550781,
+            "y": 81.5,
+            "w": 189.83999633789062,
+            "h": 73
+          },
+          "label": {
+            "x": 396.6266784667969,
+            "y": 91.89207458496094,
+            "w": 119.91738891601562,
+            "h": 36.34031677246094
+          },
+          "name": "Administración de citas"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 341.9200134277344,
+            "y": 184.5,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 386.0457458496094,
+            "y": 194.89207458496094,
+            "w": 139.66851806640625,
+            "h": 18.340309143066406
+          },
+          "name": "Coordinación de citas"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 38,
+            "y": 63.5,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 84.94734954833984,
+            "y": 73.8920669555664,
+            "w": 134.0253448486328,
+            "h": 18.340314865112305
+          },
+          "name": "Profesional sanitario"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 660.1199951171875,
+            "y": 124,
+            "w": 208.8800048828125,
+            "h": 55
+          },
+          "label": {
+            "x": 702.485107421875,
+            "y": 134.39205932617188,
+            "w": 124.14978790283203,
+            "h": 18.340309143066406
+          },
+          "name": "Sistema de registro"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 148.5,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 111.7524185180664,
+            "y": 158.89205932617188,
+            "w": 81.82599639892578,
+            "h": 36.340301513671875
+          },
+          "name": "Dirección de operaciones"
+        },
+        {
+          "id": "K01",
+          "outer": {
+            "x": 959.280029296875,
+            "y": 157.5,
+            "w": 237.44000244140625,
+            "h": 73
+          },
+          "label": {
+            "x": 1006.7550048828125,
+            "y": 167.89205932617188,
+            "w": 143.90087890625,
+            "h": 36.34033203125
+          },
+          "name": "Estado y fecha de cada solicitud"
+        },
+        {
+          "id": "F01",
+          "outer": {
+            "x": 71.31999969482422,
+            "y": 251.5,
+            "w": 161.27999877929688,
+            "h": 109
+          },
+          "label": {
+            "x": 109.63622283935547,
+            "y": 261.8920593261719,
+            "w": 84.64759063720703,
+            "h": 72.34033203125
+          },
+          "name": "Recepción, clasificación, asignación, seguimiento"
+        },
+        {
+          "id": "C01",
+          "outer": {
+            "x": 645.8400268554688,
+            "y": 209,
+            "w": 237.44000244140625,
+            "h": 73
+          },
+          "label": {
+            "x": 693.3150024414062,
+            "y": 219.39207458496094,
+            "w": 143.90087890625,
+            "h": 36.34031677246094
+          },
+          "name": "Revisión y escalado de excepciones"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 351.44000244140625,
+            "y": 269.5,
+            "w": 208.8800048828125,
+            "h": 73
+          },
+          "label": {
+            "x": 393.0997009277344,
+            "y": 279.89208984375,
+            "w": 126.97134399414062,
+            "h": 36.34027099609375
+          },
+          "name": "Pendientes sin seguimiento visible"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 983.0800170898438,
+            "y": 260.5,
+            "w": 189.83999633789062,
+            "h": 91
+          },
+          "label": {
+            "x": 1020.8629150390625,
+            "y": 270.8920593261719,
+            "w": 114.2742919921875,
+            "h": 54.340301513671875
+          },
+          "name": "No cambiar reglas clínicas de priorización"
+        },
+        {
+          "id": "F02",
+          "outer": {
+            "x": 664.8800048828125,
+            "y": 312,
+            "w": 199.36000061035156,
+            "h": 73
+          },
+          "label": {
+            "x": 703.1905517578125,
+            "y": 322.3920593261719,
+            "w": 122.739013671875,
+            "h": 36.34033203125
+          },
+          "name": "Seguimiento diario propuesto"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 14,
+      "bidirectional": 3,
+      "common": 12,
+      "stable": 12
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-clinic-es-actual-deseada-candidato.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "es",
+      "width": 1440,
+      "theme": "light",
+      "id": "actual-deseada"
+    },
+    "metrics": {
+      "common": 12,
+      "stable": 12,
+      "proposed": "F02"
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-clinic-en-vista-0-candidato.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "en",
+      "width": 768,
+      "theme": "dark",
+      "id": "vista-0"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 669.6400146484375,
+            "y": 39,
+            "w": 180.32000732421875,
+            "h": 55
+          },
+          "label": {
+            "x": 708.7356567382812,
+            "y": 48.64491653442383,
+            "w": 102.1286849975586,
+            "h": 18.568851470947266
+          },
+          "name": "Patient or carer"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 999.9600219726562,
+            "y": 81.5,
+            "w": 118,
+            "h": 55
+          },
+          "label": {
+            "x": 1025.5360107421875,
+            "y": 91.1449203491211,
+            "w": 66.84786987304688,
+            "h": 18.568851470947266
+          },
+          "name": "Reception"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 375.239990234375,
+            "y": 72.5,
+            "w": 161.27999877929688,
+            "h": 73
+          },
+          "label": {
+            "x": 406.67254638671875,
+            "y": 82.1449203491211,
+            "w": 98.4149169921875,
+            "h": 36.56884002685547
+          },
+          "name": "Appointments administration"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 384.760009765625,
+            "y": 175.5,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 407.6009826660156,
+            "y": 185.14492797851562,
+            "w": 96.55801391601562,
+            "h": 36.56883239746094
+          },
+          "name": "Appointments coordination"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 72.5,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 111.10853576660156,
+            "y": 82.1449203491211,
+            "w": 81.70295715332031,
+            "h": 36.56884002685547
+          },
+          "name": "Healthcare professional"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 679.1599731445312,
+            "y": 124,
+            "w": 161.27999877929688,
+            "h": 55
+          },
+          "label": {
+            "x": 706.8787841796875,
+            "y": 133.64491271972656,
+            "w": 105.84245300292969,
+            "h": 18.568851470947266
+          },
+          "name": "Records system"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 38,
+            "y": 175.5,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 69.3286361694336,
+            "y": 185.14492797851562,
+            "w": 165.26278686523438,
+            "h": 18.568851470947266
+          },
+          "name": "Operations management"
+        },
+        {
+          "id": "K01",
+          "outer": {
+            "x": 959.280029296875,
+            "y": 166.5,
+            "w": 199.36000061035156,
+            "h": 73
+          },
+          "label": {
+            "x": 993.04052734375,
+            "y": 176.14491271972656,
+            "w": 131.8388671875,
+            "h": 36.56884765625
+          },
+          "name": "Request status and date"
+        },
+        {
+          "id": "F01",
+          "outer": {
+            "x": 38,
+            "y": 260.5,
+            "w": 227.9199981689453,
+            "h": 91
+          },
+          "label": {
+            "x": 85.1121597290039,
+            "y": 270.1449279785156,
+            "w": 133.69573974609375,
+            "h": 54.568817138671875
+          },
+          "name": "Intake, classification, allocation, follow-up"
+        },
+        {
+          "id": "C01",
+          "outer": {
+            "x": 645.8400268554688,
+            "y": 209,
+            "w": 227.9199981689453,
+            "h": 73
+          },
+          "label": {
+            "x": 686.4530029296875,
+            "y": 218.64491271972656,
+            "w": 146.69390869140625,
+            "h": 36.56884765625
+          },
+          "name": "Review and escalation of exceptions"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 341.9200134277344,
+            "y": 278.5,
+            "w": 227.9199981689453,
+            "h": 73
+          },
+          "label": {
+            "x": 379.7477111816406,
+            "y": 288.1449279785156,
+            "w": 152.26461791992188,
+            "h": 36.568817138671875
+          },
+          "name": "Pending requests with no visible follow-up"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 949.760009765625,
+            "y": 269.5,
+            "w": 218.39999389648438,
+            "h": 73
+          },
+          "label": {
+            "x": 997.6827392578125,
+            "y": 279.1448974609375,
+            "w": 122.554443359375,
+            "h": 36.568878173828125
+          },
+          "name": "Keep the clinical prioritisation rules"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 13,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-clinic-en-vista-1-candidato.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "en",
+      "width": 768,
+      "theme": "dark",
+      "id": "vista-1"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 61.79999923706055,
+            "y": 39,
+            "w": 180.32000732421875,
+            "h": 55
+          },
+          "label": {
+            "x": 101.04150390625,
+            "y": 49.138370513916016,
+            "w": 101.83700561523438,
+            "h": 18.2784366607666
+          },
+          "name": "Patient or carer"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 92.95999908447266,
+            "y": 124,
+            "w": 118,
+            "h": 55
+          },
+          "label": {
+            "x": 119.3199462890625,
+            "y": 134.13836669921875,
+            "w": 65.28013610839844,
+            "h": 18.2784366607666
+          },
+          "name": "Reception"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 71.31999969482422,
+            "y": 209,
+            "w": 161.27999877929688,
+            "h": 73
+          },
+          "label": {
+            "x": 104.95831298828125,
+            "y": 219.1383819580078,
+            "w": 94.00338745117188,
+            "h": 36.27842712402344
+          },
+          "name": "Appointments administration"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 312,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 106.91671752929688,
+            "y": 322.13836669921875,
+            "w": 90.08657836914062,
+            "h": 36.278472900390625
+          },
+          "name": "Appointments coordination"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 415,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 112.79193115234375,
+            "y": 425.1383972167969,
+            "w": 78.33615112304688,
+            "h": 36.2784423828125
+          },
+          "name": "Healthcare professional"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 341.9200134277344,
+            "y": 278.5,
+            "w": 161.27999877929688,
+            "h": 55
+          },
+          "label": {
+            "x": 371.6415100097656,
+            "y": 288.63836669921875,
+            "w": 101.83700561523438,
+            "h": 18.2784366607666
+          },
+          "name": "Records system"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 38,
+            "y": 518,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 71.66544342041016,
+            "y": 528.1383666992188,
+            "w": 160.58912658691406,
+            "h": 18.2784366607666
+          },
+          "name": "Operations management"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 579.2000122070312,
+            "y": 218,
+            "w": 227.9199981689453,
+            "h": 73
+          },
+          "label": {
+            "x": 622.0045776367188,
+            "y": 228.13836669921875,
+            "w": 142.3106689453125,
+            "h": 36.2784423828125
+          },
+          "name": "Pending requests with no visible follow-up"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 583.9600219726562,
+            "y": 321,
+            "w": 218.39999389648438,
+            "h": 73
+          },
+          "label": {
+            "x": 634.4078369140625,
+            "y": 331.13836669921875,
+            "w": 117.5042724609375,
+            "h": 36.278472900390625
+          },
+          "name": "Keep the clinical prioritisation rules"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 9,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-clinic-en-vista-2-candidato.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "en",
+      "width": 768,
+      "theme": "dark",
+      "id": "vista-2"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 61.79999923706055,
+            "y": 39,
+            "w": 180.32000732421875,
+            "h": 55
+          },
+          "label": {
+            "x": 104.73735809326172,
+            "y": 48.65859603881836,
+            "w": 94.44530487060547,
+            "h": 18.889060974121094
+          },
+          "name": "Patient or carer"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 92.95999908447266,
+            "y": 124,
+            "w": 118,
+            "h": 55
+          },
+          "label": {
+            "x": 120.927978515625,
+            "y": 133.65859985351562,
+            "w": 62.064056396484375,
+            "h": 18.889060974121094
+          },
+          "name": "Reception"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 71.31999969482422,
+            "y": 209,
+            "w": 161.27999877929688,
+            "h": 73
+          },
+          "label": {
+            "x": 105.4119644165039,
+            "y": 218.65859985351562,
+            "w": 93.0960922241211,
+            "h": 36.889068603515625
+          },
+          "name": "Appointments administration"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 312,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 107.435791015625,
+            "y": 321.6585998535156,
+            "w": 89.04843139648438,
+            "h": 36.88909912109375
+          },
+          "name": "Appointments coordination"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 415,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 113.50727844238281,
+            "y": 424.6585998535156,
+            "w": 76.90547180175781,
+            "h": 36.88909912109375
+          },
+          "name": "Healthcare professional"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 38,
+            "y": 518,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 76.40376281738281,
+            "y": 527.6586303710938,
+            "w": 151.11248779296875,
+            "h": 18.889060974121094
+          },
+          "name": "Operations management"
+        },
+        {
+          "id": "K01",
+          "outer": {
+            "x": 341.9200134277344,
+            "y": 269.5,
+            "w": 199.36000061035156,
+            "h": 73
+          },
+          "label": {
+            "x": 382.90899658203125,
+            "y": 279.1585998535156,
+            "w": 117.38201904296875,
+            "h": 36.889068603515625
+          },
+          "name": "Request status and date"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 617.280029296875,
+            "y": 269.5,
+            "w": 218.39999389648438,
+            "h": 73
+          },
+          "label": {
+            "x": 667.7890014648438,
+            "y": 279.1585998535156,
+            "w": 117.38201904296875,
+            "h": 36.889068603515625
+          },
+          "name": "Keep the clinical prioritisation rules"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 6,
+      "bidirectional": 2
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-clinic-en-vista-3-candidato.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "en",
+      "width": 768,
+      "theme": "dark",
+      "id": "vista-3"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 61.79999923706055,
+            "y": 39,
+            "w": 180.32000732421875,
+            "h": 55
+          },
+          "label": {
+            "x": 102.70281219482422,
+            "y": 49.426509857177734,
+            "w": 98.51441192626953,
+            "h": 18.295534133911133
+          },
+          "name": "Patient or carer"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 92.95999908447266,
+            "y": 124,
+            "w": 118,
+            "h": 55
+          },
+          "label": {
+            "x": 119.59099578857422,
+            "y": 134.426513671875,
+            "w": 64.73804473876953,
+            "h": 18.295534133911133
+          },
+          "name": "Reception"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 71.31999969482422,
+            "y": 209,
+            "w": 161.27999877929688,
+            "h": 73
+          },
+          "label": {
+            "x": 103.40648651123047,
+            "y": 219.426513671875,
+            "w": 97.10706329345703,
+            "h": 36.2955322265625
+          },
+          "name": "Appointments administration"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 312,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 105.51750946044922,
+            "y": 322.426513671875,
+            "w": 92.88501739501953,
+            "h": 36.2955322265625
+          },
+          "name": "Appointments coordination"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 415,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 111.85057830810547,
+            "y": 425.426513671875,
+            "w": 80.21887969970703,
+            "h": 36.295501708984375
+          },
+          "name": "Healthcare professional"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 71.31999969482422,
+            "y": 518,
+            "w": 161.27999877929688,
+            "h": 55
+          },
+          "label": {
+            "x": 101.29545593261719,
+            "y": 528.426513671875,
+            "w": 101.32910919189453,
+            "h": 18.295534133911133
+          },
+          "name": "Records system"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 38,
+            "y": 603,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 73.14848327636719,
+            "y": 613.426513671875,
+            "w": 157.62306213378906,
+            "h": 18.295534133911133
+          },
+          "name": "Operations management"
+        },
+        {
+          "id": "C01",
+          "outer": {
+            "x": 341.9200134277344,
+            "y": 312,
+            "w": 227.9199981689453,
+            "h": 73
+          },
+          "label": {
+            "x": 385.5125427246094,
+            "y": 322.426513671875,
+            "w": 140.73489379882812,
+            "h": 36.2955322265625
+          },
+          "name": "Review and escalation of exceptions"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 645.8400268554688,
+            "y": 260.5,
+            "w": 227.9199981689453,
+            "h": 73
+          },
+          "label": {
+            "x": 688.0252075195312,
+            "y": 270.926513671875,
+            "w": 143.549560546875,
+            "h": 36.2955322265625
+          },
+          "name": "Pending requests with no visible follow-up"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 650.5999755859375,
+            "y": 363.5,
+            "w": 218.39999389648438,
+            "h": 73
+          },
+          "label": {
+            "x": 698.580322265625,
+            "y": 373.9264831542969,
+            "w": 122.4393310546875,
+            "h": 36.2955322265625
+          },
+          "name": "Keep the clinical prioritisation rules"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 11,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-clinic-en-vista-4-candidato.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "en",
+      "width": 768,
+      "theme": "dark",
+      "id": "vista-4"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 61.79999923706055,
+            "y": 39,
+            "w": 180.32000732421875,
+            "h": 55
+          },
+          "label": {
+            "x": 102.70233154296875,
+            "y": 49.42637634277344,
+            "w": 98.5153579711914,
+            "h": 18.29570960998535
+          },
+          "name": "Patient or carer"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 92.95999908447266,
+            "y": 124,
+            "w": 118,
+            "h": 55
+          },
+          "label": {
+            "x": 119.5906753540039,
+            "y": 134.42637634277344,
+            "w": 64.73866271972656,
+            "h": 18.29570960998535
+          },
+          "name": "Reception"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 71.31999969482422,
+            "y": 209,
+            "w": 161.27999877929688,
+            "h": 73
+          },
+          "label": {
+            "x": 103.40601348876953,
+            "y": 219.42637634277344,
+            "w": 97.10799407958984,
+            "h": 36.29571533203125
+          },
+          "name": "Appointments administration"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 312,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 105.51705932617188,
+            "y": 322.4263610839844,
+            "w": 92.88591003417969,
+            "h": 36.29571533203125
+          },
+          "name": "Appointments coordination"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 415,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 111.85018920898438,
+            "y": 425.4263916015625,
+            "w": 80.21965026855469,
+            "h": 36.29571533203125
+          },
+          "name": "Healthcare professional"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 375.239990234375,
+            "y": 166.5,
+            "w": 161.27999877929688,
+            "h": 55
+          },
+          "label": {
+            "x": 405.2149658203125,
+            "y": 176.92636108398438,
+            "w": 101.330078125,
+            "h": 18.29570960998535
+          },
+          "name": "Records system"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 38,
+            "y": 518,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 73.1477279663086,
+            "y": 528.4263916015625,
+            "w": 157.62457275390625,
+            "h": 18.29570960998535
+          },
+          "name": "Operations management"
+        },
+        {
+          "id": "F01",
+          "outer": {
+            "x": 341.9200134277344,
+            "y": 251.5,
+            "w": 227.9199981689453,
+            "h": 91
+          },
+          "label": {
+            "x": 388.3266296386719,
+            "y": 261.9263610839844,
+            "w": 135.10678100585938,
+            "h": 54.295745849609375
+          },
+          "name": "Intake, classification, allocation, follow-up"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 645.8400268554688,
+            "y": 218,
+            "w": 227.9199981689453,
+            "h": 73
+          },
+          "label": {
+            "x": 688.0244750976562,
+            "y": 228.42637634277344,
+            "w": 143.55096435546875,
+            "h": 36.29570007324219
+          },
+          "name": "Pending requests with no visible follow-up"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 650.5999755859375,
+            "y": 321,
+            "w": 218.39999389648438,
+            "h": 73
+          },
+          "label": {
+            "x": 698.5796508789062,
+            "y": 331.4263610839844,
+            "w": 122.44049072265625,
+            "h": 36.29571533203125
+          },
+          "name": "Keep the clinical prioritisation rules"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 10,
+      "bidirectional": 3
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-clinic-en-deseada-candidato.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "en",
+      "width": 768,
+      "theme": "dark",
+      "id": "deseada"
+    },
+    "metrics": {
+      "nodes": [
+        {
+          "id": "E01",
+          "outer": {
+            "x": 669.6400146484375,
+            "y": 39,
+            "w": 180.32000732421875,
+            "h": 55
+          },
+          "label": {
+            "x": 708.7371826171875,
+            "y": 48.64537811279297,
+            "w": 102.12554168701172,
+            "h": 18.568281173706055
+          },
+          "name": "Patient or carer"
+        },
+        {
+          "id": "E02",
+          "outer": {
+            "x": 999.9600219726562,
+            "y": 81.5,
+            "w": 118,
+            "h": 55
+          },
+          "label": {
+            "x": 1025.5369873046875,
+            "y": 91.14537048339844,
+            "w": 66.84580993652344,
+            "h": 18.568281173706055
+          },
+          "name": "Reception"
+        },
+        {
+          "id": "E03",
+          "outer": {
+            "x": 375.239990234375,
+            "y": 72.5,
+            "w": 161.27999877929688,
+            "h": 73
+          },
+          "label": {
+            "x": 406.674072265625,
+            "y": 82.14537811279297,
+            "w": 98.41189575195312,
+            "h": 36.56828308105469
+          },
+          "name": "Appointments administration"
+        },
+        {
+          "id": "E04",
+          "outer": {
+            "x": 384.760009765625,
+            "y": 175.5,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 407.6025085449219,
+            "y": 185.14537048339844,
+            "w": 96.5550537109375,
+            "h": 36.56829833984375
+          },
+          "name": "Appointments coordination"
+        },
+        {
+          "id": "E05",
+          "outer": {
+            "x": 80.83999633789062,
+            "y": 72.5,
+            "w": 142.24000549316406,
+            "h": 73
+          },
+          "label": {
+            "x": 111.10979461669922,
+            "y": 82.14537811279297,
+            "w": 81.70044708251953,
+            "h": 36.56828308105469
+          },
+          "name": "Healthcare professional"
+        },
+        {
+          "id": "E06",
+          "outer": {
+            "x": 679.1599731445312,
+            "y": 124,
+            "w": 161.27999877929688,
+            "h": 55
+          },
+          "label": {
+            "x": 706.88037109375,
+            "y": 133.6453857421875,
+            "w": 105.83920288085938,
+            "h": 18.568281173706055
+          },
+          "name": "Records system"
+        },
+        {
+          "id": "E07",
+          "outer": {
+            "x": 38,
+            "y": 175.5,
+            "w": 227.9199981689453,
+            "h": 55
+          },
+          "label": {
+            "x": 69.33114624023438,
+            "y": 185.14537048339844,
+            "w": 165.25770568847656,
+            "h": 18.568281173706055
+          },
+          "name": "Operations management"
+        },
+        {
+          "id": "K01",
+          "outer": {
+            "x": 959.280029296875,
+            "y": 166.5,
+            "w": 199.36000061035156,
+            "h": 73
+          },
+          "label": {
+            "x": 993.0425415039062,
+            "y": 176.14537048339844,
+            "w": 131.83477783203125,
+            "h": 36.56829833984375
+          },
+          "name": "Request status and date"
+        },
+        {
+          "id": "F01",
+          "outer": {
+            "x": 38,
+            "y": 260.5,
+            "w": 227.9199981689453,
+            "h": 91
+          },
+          "label": {
+            "x": 85.11418914794922,
+            "y": 270.1453552246094,
+            "w": 133.69161987304688,
+            "h": 54.56829833984375
+          },
+          "name": "Intake, classification, allocation, follow-up"
+        },
+        {
+          "id": "C01",
+          "outer": {
+            "x": 645.8400268554688,
+            "y": 209,
+            "w": 227.9199981689453,
+            "h": 73
+          },
+          "label": {
+            "x": 686.4552612304688,
+            "y": 218.64537048339844,
+            "w": 146.68939208984375,
+            "h": 36.56828308105469
+          },
+          "name": "Review and escalation of exceptions"
+        },
+        {
+          "id": "FR01",
+          "outer": {
+            "x": 341.9200134277344,
+            "y": 278.5,
+            "w": 227.9199981689453,
+            "h": 73
+          },
+          "label": {
+            "x": 379.75006103515625,
+            "y": 288.1453857421875,
+            "w": 152.2598876953125,
+            "h": 36.568267822265625
+          },
+          "name": "Pending requests with no visible follow-up"
+        },
+        {
+          "id": "RE01",
+          "outer": {
+            "x": 949.760009765625,
+            "y": 269.5,
+            "w": 218.39999389648438,
+            "h": 73
+          },
+          "label": {
+            "x": 997.6845703125,
+            "y": 279.1453857421875,
+            "w": 122.5506591796875,
+            "h": 36.5682373046875
+          },
+          "name": "Keep the clinical prioritisation rules"
+        },
+        {
+          "id": "F02",
+          "outer": {
+            "x": 679.1599731445312,
+            "y": 312,
+            "w": 161.27999877929688,
+            "h": 73
+          },
+          "label": {
+            "x": 710.593994140625,
+            "y": 321.6453857421875,
+            "w": 98.411865234375,
+            "h": 36.568267822265625
+          },
+          "name": "Proposed daily follow-up"
+        }
+      ],
+      "overflowing": [],
+      "labelNodeCollisions": 0,
+      "directed": 14,
+      "bidirectional": 3,
+      "common": 12,
+      "stable": 12
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-clinic-en-actual-deseada-candidato.png",
+    "scenario": {
+      "fixture": "clinic",
+      "lang": "en",
+      "width": 768,
+      "theme": "dark",
+      "id": "actual-deseada"
+    },
+    "metrics": {
+      "common": 12,
+      "stable": 12,
+      "proposed": "F02"
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-diamond-tgcv-candidato.png",
+    "scenario": {
+      "fixture": "diamond",
+      "lang": "es",
+      "width": 1440,
+      "theme": "dark",
+      "id": "tgcv"
+    },
+    "metrics": {
+      "transformations": 4
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-diamond-diferencias-candidato.png",
+    "scenario": {
+      "fixture": "diamond",
+      "lang": "es",
+      "width": 1440,
+      "theme": "dark",
+      "id": "diferencias"
+    },
+    "metrics": {
+      "restored": "t_ac"
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-diamond-accesibilidad-candidato.png",
+    "scenario": {
+      "fixture": "diamond",
+      "lang": "es",
+      "width": 1440,
+      "theme": "dark",
+      "id": "accesibilidad"
+    },
+    "metrics": {
+      "scenario": "block_ac",
+      "state": "A"
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-diamond-alcanzabilidad-candidato.png",
+    "scenario": {
+      "fixture": "diamond",
+      "lang": "es",
+      "width": 1440,
+      "theme": "dark",
+      "id": "alcanzabilidad"
+    },
+    "metrics": {
+      "reached": [
+        "A",
+        "B",
+        "D"
+      ]
+    }
+  },
+  {
+    "label": "candidato",
+    "capture": "B-diamond-trayectorias-candidato.png",
+    "scenario": {
+      "fixture": "diamond",
+      "lang": "es",
+      "width": 1440,
+      "theme": "dark",
+      "id": "trayectorias"
+    },
+    "metrics": {
+      "kind": "candidate"
+    }
+  }
+]

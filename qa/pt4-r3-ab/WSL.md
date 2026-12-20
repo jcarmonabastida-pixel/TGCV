@@ -3,7 +3,7 @@
 Usar WSL 2 con Git, Node.js 22.23.5 y npm 10.9.9. Ejecutar desde el sistema de archivos de Linux, con permisos de lectura en GitHub. El SHA técnico se fija en [el acta de recepción](README.md). La Parte I del libro ES/EN se materializa en un worktree temporal y conserva el régimen PREVIEW_ONLY.
 
 ```bash
-candidate=SHA_TECNICO_DEL_ACTA
+candidate=6e2b6b29d2ecbcc67ac9ffa8771d3f0c1fe6b068
 branch=web/pt4-demostrador-integrado-r3-ab
 git clone --branch "$branch" --single-branch https://github.com/jcarmonabastida-pixel/TGCV.git TGCV-R3-AB
 cd TGCV-R3-AB

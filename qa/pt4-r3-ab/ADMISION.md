@@ -12,3 +12,4 @@ Se reutilizan los renderizadores, operaciones, Store, coordinador, contrato de l
 |---|---:|---:|---:|---|
 | Admisión | 270 | 100 | 170 | Saldo comprobado directamente por Dirección y comunicado al autorizar el inicio. La telemetría por tarea no es observable. Referencias A 45 y B 55. |
 | Cierre A y control previo a B | 270 | 100 disponibles en la referencia conjunta | 170 | Dirección volvió a comprobar el saldo mostrado. Diferencia neta mostrada 0 frente a admisión. La asignación orientativa autorizada para B es 55, condicionada al resultado de la comprobación de borradores A7/A8. |
+| Control posterior a B | 270 | 100 en la referencia conjunta según saldo mostrado | 170 | Dirección comprobó el mismo saldo tras implementar A+B. Diferencia neta mostrada 0 respecto a los controles anteriores. Esto no acredita consumo real nulo. La validación y la custodia siguen dentro de A+B. |

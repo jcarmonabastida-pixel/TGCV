@@ -1,0 +1,6 @@
+M	.github/workflows/tgcv-web-browser-validation.yml
+M	web/src/lib/demonstrator/browser.mjs
+M	web/src/lib/demonstrator/demonstrator.css
+A	web/src/lib/demonstrator/graph-layout.mjs
+A	web/src/lib/demonstrator/graph-layout.test.js
+M	web/src/lib/demonstrator/presentation.mjs

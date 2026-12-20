@@ -1,0 +1,18 @@
+{
+  "HV-FID": {
+    "total": 113,
+    "estados": {
+      "PARTIAL": 63,
+      "PASS": 2,
+      "NOT RUN": 48
+    }
+  },
+  "FID-delta": {
+    "total": 63,
+    "estados": {
+      "PARTIAL": 32,
+      "PASS": 2,
+      "NOT RUN": 29
+    }
+  }
+}

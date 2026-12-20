@@ -1,0 +1,23 @@
+[
+  {
+    "change": "model",
+    "initialRevision": 1,
+    "revision": 2,
+    "staleRejected": true,
+    "historicRevisionPersisted": true
+  },
+  {
+    "change": "mapping",
+    "initialRevision": 3,
+    "revision": 4,
+    "staleRejected": true,
+    "historicRevisionPersisted": true
+  },
+  {
+    "change": "scenario",
+    "initialRevision": 1,
+    "revision": 2,
+    "staleRejected": true,
+    "historicRevisionPersisted": true
+  }
+]

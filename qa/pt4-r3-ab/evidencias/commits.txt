@@ -1,0 +1,7 @@
+6e2b6b29d2ecbcc67ac9ffa8771d3f0c1fe6b068 fix(pt4): explain unavailable system graph and verify calculated deltas [skip ci]
+94a2e2c2f0dc439cce9270fce8d72fbf31e5e088 feat(pt4): improve model graphs, visual inspection and scenario comparison [skip ci]
+ba3869bcf18ef0067678848a60e3718005abbc02 docs(pt4): preserve the verified A checkpoint and budget control [skip ci]
+b124898c5378f79736a1fbbc054d56a9c422b0c6 fix(pt4): keep document drafts isolated and guard empty actions [skip ci]
+b8475b315dab521a218274af306b443002d95ecb test(pt4): measure mode continuity after the exploration is recorded [skip ci]
+e0a7d5ef2dbb628295bd852f7a6ef34b609008b4 test(pt4): add same-state A checkpoint and full AB validation [skip ci]
+a8c2d3b92b53d18b2beddf0764660b9fe3fcb924 feat(pt4): restore canonical workspace composition and presentation depth [skip ci]
