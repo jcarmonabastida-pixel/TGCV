@@ -428,19 +428,19 @@ export async function mountDemo(root, lang) {
           alternativeId: data.alternativeId,
           rationale: data.rationale,
           abstain: data.abstain === 'on',
-          criteria: fieldLines(data.criteria).map((line) => {
-            const [criterion, observation, unit, context, observer] = line
-              .split('|')
-              .map((item) => item.trim());
-            return {
-              criterion: criterion ?? '',
-              observation: observation ?? '',
-              unit: unit ?? '',
-              context: context ?? '',
-              observer: observer ?? '',
-            };
-          }),
+          criteria: [0, 1, 2]
+            .filter((index) => data['criterion' + index]?.trim())
+            .map((index) =>
+              Object.fromEntries(
+                ['criterion', 'observation', 'unit', 'context', 'observer'].map((key) => [
+                  key,
+                  data[key + index]?.trim() ?? '',
+                ]),
+              ),
+            ),
         });
+      case 'appendStep':
+        return store.navigate({ sequenceSteps: [...(current.sequenceSteps ?? []), data.step] });
       case 'sequence':
         return operation('FCAPI13', { ...data, sequence: split(data.sequence) });
       case 'compareTraces':
@@ -450,6 +450,13 @@ export async function mountDemo(root, lang) {
         const result = await operation('FCAPI16', {
           ...data,
           scenarioId: trace?.scenario_id ?? current.scenario,
+        });
+        if (!result.output) return;
+        await store.command('package', {
+          status: 'EXPORTED',
+          adapter: result.engineVersion,
+          package: result.output,
+          context: resultContext(store.state(), 'FCAPI16', result.output.scenario_id),
         });
         return fileDownload('tgcv-full-chain.json', result.output);
       }
@@ -543,6 +550,7 @@ export async function mountDemo(root, lang) {
         await store.activate(value);
       } else {
         if (name === 'scenario') resetResults();
+        if (name === 'sequenceSource') store.navigate({ sequenceSteps: [] });
         store.navigate({ [name]: name === 'view' ? Number(value) : value });
       }
     } catch (error) {
@@ -582,6 +590,26 @@ export async function mountDemo(root, lang) {
         return;
       }
       switch (button.dataset.action) {
+        case 'chain':
+          return store.navigate({
+            instrument: Number(button.dataset.index),
+            ...(button.dataset.view ? { exploreView: button.dataset.view } : {}),
+          });
+        case 'removeStep':
+          return store.navigate({
+            sequenceSteps: store
+              .current()
+              .interaction.sequenceSteps.filter(
+                (_, index) => index !== Number(button.dataset.index),
+              ),
+          });
+        case 'simulateSteps': {
+          const ui = store.current().interaction;
+          return await operation('FCAPI13', {
+            source: ui.sequenceSource ?? 'STATE_TRANSITION_GRAPH',
+            sequence: ui.sequenceSteps,
+          });
+        }
         case 'casePicker':
           showEntrance = !showEntrance;
           display();

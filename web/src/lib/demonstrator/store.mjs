@@ -1,3 +1,4 @@
+import { resultContext } from './result-context.mjs';
 import { assert, canonical, freezeDeep, hash } from './full-chain/identity.mjs';
 import { normalizeModel } from './full-chain/operations.mjs';
 import { parsePackage } from './full-chain/packages.mjs';
@@ -185,6 +186,10 @@ function applyCommand(state, type, input) {
       return record;
     }
     case 'trace':
+      state.traceContexts = {
+        ...state.traceContexts,
+        [input.execution_id]: resultContext(state, 'FCAPI13', input.scenario_id),
+      };
       state.traces.push(input);
       return input;
     case 'package':
@@ -265,6 +270,9 @@ export function createStore(persistence) {
         instrument: 0,
         scenario: 'baseline',
         selected: null,
+        sequenceSteps: [],
+        graphItem: null,
+        transition: null,
       });
       await save({ ...snapshot, active: caseId });
       return state();
@@ -279,6 +287,9 @@ export function createStore(persistence) {
         instrument: 0,
         scenario: 'baseline',
         selected: null,
+        sequenceSteps: [],
+        graphItem: null,
+        transition: null,
       });
       await save({
         ...snapshot,

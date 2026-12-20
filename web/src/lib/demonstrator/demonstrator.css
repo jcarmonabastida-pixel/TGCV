@@ -383,3 +383,33 @@ main:has(.pt4-active) > .hero,
   margin: 0;
   overflow-wrap: anywhere;
 }
+
+.pt4-demo [data-depth='essential'] [data-technical],
+.pt4-demo [data-depth='expanded'] [data-technical] {
+  display: none;
+}
+.pt4-chain {
+  padding-inline-start: 1.4rem;
+  margin-block: 0.4rem;
+}
+.pt4-chain > li {
+  margin-block: 0.4rem;
+}
+.pt4-chain button {
+  text-align: start;
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 0.2rem;
+  text-decoration: underline;
+}
+.pt4-chain span {
+  display: block;
+  font-size: 0.82rem;
+}
+.pt4-demo fieldset {
+  min-inline-size: 0;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--color-text-secondary) 40%, transparent);
+}

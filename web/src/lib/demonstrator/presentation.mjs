@@ -1,3 +1,5 @@
+import { orientation } from './value-orientation.mjs';
+import { resultContext } from './result-context.mjs';
 import { artifactIds, epistemic, phases, primaryArtifacts, views, vsmView } from './value.mjs';
 
 export const escape = (value) =>
@@ -230,6 +232,11 @@ export function presenter(lang) {
     NOT_REVIEWED: ['Pendiente de revisión', 'Awaiting review'],
     NOT_ASSESSED: ['Sin valorar', 'Not assessed'],
     NOT_RUN: ['Sin ejecutar', 'Not run'],
+    AVAILABLE: ['Disponible', 'Available'],
+    HISTORICAL: ['Histórica', 'Historical'],
+    EXPORTED: ['Exportado', 'Exported'],
+    REPLAY_VERIFIED: ['Replay verificado', 'Replay verified'],
+    INSPECT_ONLY: ['Solo inspección', 'Inspection only'],
     ACCESSIBLE: ['Accesible', 'Accessible'],
     BLOCKED: ['Bloqueado', 'Blocked'],
     COMPLETED: ['Completado', 'Completed'],
@@ -280,7 +287,8 @@ export function presenter(lang) {
     'Se requiere un modelo válido. CLINIC-001 conserva su formalización pendiente.',
     'A valid model is required. CLINIC-001 remains unformalised.',
   );
-  const resultOr = (result, label) => (result ? detail(label, dump(result)) : '');
+  const resultOr = (result, label) =>
+    result ? `<div data-technical>${detail(label, dump(result))}</div>` : '';
   const recordList = (collection, fields) =>
     table(
       fields.map(([, label]) => label),
@@ -923,7 +931,38 @@ export function presenter(lang) {
 
   function evaluation(state, result) {
     const alternatives = refOptions(state.alternatives);
+    const current = state.evaluations.filter((row) => row.cycleId === state.activeCycle);
+    const comparison = current.length
+      ? `<div class="pt4-pair pt4-alternatives">${state.alternatives
+          .map((option) => {
+            const assessments = current.filter((row) => row.alternativeId === option.id);
+            if (!assessments.length) return '';
+            return `<section><h5>${escape(l(option.title))}</h5><p>${escape(l(option.description))}</p>
+        ${assessments
+          .map(
+            (row) =>
+              `<p><strong>${escape(displayCode(state.validity[row.id] ?? row.status))}</strong> · ${escape(row.rationale)}</p>` +
+              table(
+                [
+                  t('Criterio', 'Criterion'),
+                  t('Observación', 'Observation'),
+                  t('Unidad', 'Unit'),
+                  t('Perspectiva', 'Perspective'),
+                ],
+                row.criteria.map((item) => [
+                  item.criterion,
+                  item.observation,
+                  item.unit,
+                  `${item.observer} · ${item.context}`,
+                ]),
+              ),
+          )
+          .join('')}</section>`;
+          })
+          .join('')}</div>`
+      : `<p>${t('Registra criterios y evidencia para comparar alternativas.', 'Record criteria and evidence to compare alternatives.')}</p>`;
     return (
+      comparison +
       detail(
         t(
           'Preferencias y restricciones computacionales',
@@ -1038,15 +1077,24 @@ export function presenter(lang) {
         form(
           'evaluate',
           select('alternativeId', t('Alternativa', 'Alternative'), alternatives) +
-            text(
-              'criteria',
-              t(
-                'Un criterio por línea: criterio | observación | unidad | contexto | observador',
-                'One criterion per line: criterion | observation | unit | context | observer',
-              ),
-              '',
-              true,
-            ) +
+            [0, 1, 2]
+              .map(
+                (index) =>
+                  `<fieldset><legend>${t('Criterio', 'Criterion')} ${index + 1}</legend>` +
+                  field('criterion' + index, t('Criterio', 'Criterion'), '', 'text', index === 0) +
+                  field(
+                    'observation' + index,
+                    t('Observación', 'Observation'),
+                    '',
+                    'text',
+                    index === 0,
+                  ) +
+                  field('unit' + index, t('Unidad', 'Unit'), '', 'text', index === 0) +
+                  field('context' + index, t('Contexto', 'Context'), '', 'text', index === 0) +
+                  field('observer' + index, t('Observador', 'Observer'), '', 'text', index === 0) +
+                  '</fieldset>',
+              )
+              .join('') +
             text('rationale', t('Fundamento y límites', 'Rationale and limits'), '', true) +
             `<label class="pt4-inline"><input type="checkbox" name="abstain"> ${t('Abstenerse', 'Abstain')}</label>`,
           t('Registrar evaluación', 'Record evaluation'),
@@ -1133,27 +1181,76 @@ export function presenter(lang) {
     );
   }
 
-  function realization(state, result) {
+  function realization(state, result, i, local) {
     const trace = result?.trace_schema ? result : null;
+    const comparison = Array.isArray(result)
+      ? `<div class="pt4-pair" data-trace-comparison>${result
+          .map(
+            (item) =>
+              `<section><h5>${escape(displayCode(item.trace.status))}</h5><p>${escape(item.trace.submitted_transition_ids.join(' → '))}</p>
+      <p>${t('Estado final', 'Final state')} ${escape(item.trace.final_state)}</p>
+      ${item.trace.blocked_step ? `<p>${escape(displayCode(item.trace.blocked_step.reason))} · ${escape(item.trace.blocked_step.transition_id)}</p>` : ''}
+      ${
+        item.outcomes.length
+          ? recordList(item.outcomes, [
+              ['value', t('Resultado', 'Outcome')],
+              ['unit', t('Unidad', 'Unit')],
+              ['source', t('Fuente', 'Source')],
+            ])
+          : `<p>${t('Sin resultado registrado', 'No outcome recorded')}</p>`
+      }
+      ${recordList(item.assessments, [
+        ['observer', t('Observador', 'Observer')],
+        ['context', t('Contexto', 'Context')],
+        ['criterion', t('Criterio', 'Criterion')],
+      ])}</section>`,
+          )
+          .join('')}</div>`
+      : '';
+    const availableSteps =
+      i.sequenceSource === 'TGCV_TRANSFORMATION_GRAPH'
+        ? (local.graph?.mappings ?? []).map((item) => [
+            item.tgcv_transformation_id,
+            item.tgcv_transformation_id,
+          ])
+        : (state.model?.transitions ?? []).map((item) => [
+            item.id,
+            `${item.source} → ${item.target} · ${item.id}`,
+          ]);
+    const staged = i.sequenceSteps ?? [];
     return (
+      comparison +
+      (trace && state.model
+        ? stateGraph(state, t('Traza simulada', 'Simulated trace'), trace.scenario_id, {
+            path: trace.steps.map((item) => item.transition_id),
+          })
+        : '') +
       detail(
         t('Simulación computacional', 'Computational simulation'),
         `<p>${t('Las secuencias se ejecutan sobre el modelo seleccionado.', 'Sequences run against the selected model.')}</p>` +
-          form(
-            'sequence',
-            select('source', t('Grafo de origen', 'Source graph'), [
+          select(
+            'sequenceSource',
+            t('Origen de la secuencia', 'Sequence source'),
+            [
               ['STATE_TRANSITION_GRAPH', t('Estados y transiciones', 'States and transitions')],
               ['TGCV_TRANSFORMATION_GRAPH', t('Transformaciones TGCV', 'TGCV transformations')],
-            ]) +
-              field(
-                'sequence',
-                t('IDs en orden, separados por coma', 'Ordered IDs, separated by commas'),
-                '',
-                'text',
-                true,
-              ),
-            t('Simular secuencia', 'Simulate sequence'),
+            ],
+            i.sequenceSource ?? 'STATE_TRANSITION_GRAPH',
           ) +
+          (availableSteps.length
+            ? form(
+                'appendStep',
+                select('step', t('Siguiente paso', 'Next step'), availableSteps),
+                t('Añadir paso', 'Add step'),
+              )
+            : '') +
+          `<ol>${staged.map((id, index) => `<li>${escape(id)} ${button(t('Retirar', 'Remove'), 'removeStep', `data-index="${index}" aria-label="${t('Retirar paso', 'Remove step')} ${index + 1}"`)}</li>`).join('')}</ol>` +
+          (staged.length
+            ? button(t('Simular secuencia', 'Simulate sequence'), 'simulateSteps')
+            : '') +
+          (i.sequenceSource === 'TGCV_TRANSFORMATION_GRAPH' && !availableSteps.length
+            ? button(t('Consultar transformaciones', 'Inspect transformations'), 'inspect')
+            : '') +
           (trace
             ? `<p role="status">${escape(displayCode(trace.status))} · ${t('Estado final', 'Final state')} ${escape(trace.final_state)} ${escape(displayCode(trace.blocked_step?.reason ?? ''))}</p>` +
               table(
@@ -1217,7 +1314,11 @@ export function presenter(lang) {
             field('responsible', t('Responsable', 'Owner'), '', 'text', true) +
             field('resources', t('Recursos', 'Resources'), '', 'text', true) +
             field('safeguards', t('Salvaguardas', 'Safeguards'), '', 'text', true) +
-            text('actions', t('Acciones del plan', 'Planned actions'), '', true),
+            text('actions', t('Acciones del plan', 'Planned actions'), '', true) +
+            field(
+              'dependencies',
+              t('Dependencias entre actuaciones', 'Dependencies between actions'),
+            ),
           t('Guardar propuesta de plan', 'Save proposed plan'),
         ) +
           form(
@@ -1242,6 +1343,14 @@ export function presenter(lang) {
               ),
             t('Registrar realización efectiva', 'Record actual delivery'),
           ) +
+          recordList(state.plans, [
+            ['scope', t('Alcance', 'Scope')],
+            ['actions', t('Actuaciones', 'Actions')],
+            ['responsible', t('Responsable', 'Owner')],
+            ['resources', t('Recursos', 'Resources')],
+            ['dependencies', t('Dependencias', 'Dependencies')],
+            ['status', t('Estado', 'Status')],
+          ]) +
           recordList(state.realizations, [
             ['description', t('Realización', 'Delivery')],
             ['executionDate', t('Fecha', 'Date')],
@@ -1250,7 +1359,12 @@ export function presenter(lang) {
     );
   }
 
-  function valuation(state) {
+  function valuation(state, i) {
+    const observerNames = [...new Set(state.assessments.map((item) => item.observer))];
+    const perspective = i.perspective ?? '';
+    const assessments = perspective
+      ? state.assessments.filter((item) => item.observer === perspective)
+      : state.assessments;
     const executions = [
       ...state.traces
         .filter((item) => item.status === 'COMPLETED')
@@ -1258,6 +1372,33 @@ export function presenter(lang) {
       ...refOptions(state.realizations, 'description'),
     ];
     return (
+      select(
+        'perspective',
+        t('Perspectiva', 'Perspective'),
+        [['', t('Todos los observadores', 'All observers')], ...observerNames],
+        perspective,
+      ) +
+      table(
+        [
+          t('Resultado', 'Outcome'),
+          t('Criterio', 'Criterion'),
+          t('Unidad', 'Unit'),
+          t('Observador', 'Observer'),
+          t('Contexto', 'Context'),
+          t('Incertidumbre', 'Uncertainty'),
+        ],
+        assessments.map((item) => {
+          const outcome = state.outcomes.find((record) => record.id === item.outcome_id);
+          return [
+            outcome?.value,
+            item.criterion,
+            outcome?.unit,
+            item.observer,
+            item.context,
+            outcome?.uncertainty,
+          ];
+        }),
+      ) +
       detail(
         t('Resultados y valor contextual', 'Outcomes and contextual value'),
         form(
@@ -1341,82 +1482,107 @@ export function presenter(lang) {
     );
   }
 
-  function chainStages(state, interaction, snapshot, local) {
+  function chainStages(state, interaction, local) {
     const scenario = interaction.scenario;
     const valid = Object.values(state.computations).filter(
       (item) => item.scenario === scenario && state.validity[item.id] !== 'STALE',
     );
-    const recorded = (id) => valid.findLast((item) => item.kind === id)?.output;
-    const exploration = recorded('FCAPI11');
-    const activeGraph =
-      Object.values(local.results).find(
-        (item) => item.scenarioId === scenario && item.output?.graph,
-      )?.output.graph ?? exploration?.tgcv;
-    const reference = state.model?.scenarios.find((item) => item.id === 'baseline');
-    const variant = state.model?.scenarios.find((item) => item.id === scenario);
-    const traceRecords = snapshot.records.filter(
-      (item) => item.caseId === state.id && item.type === 'trace',
-    );
-    const modelRevision = JSON.stringify(state.model);
+    const data = (id) => valid.findLast((item) => item.kind === id)?.output;
+    const exploration = data('FCAPI11');
     const trace = state.traces.findLast(
-      (item, index) =>
+      (item) =>
         item.scenario_id === scenario &&
-        JSON.stringify(traceRecords[index]?.snapshot.model) === modelRevision,
+        state.traceContexts?.[item.execution_id] === resultContext(state, 'FCAPI13', scenario),
     );
+    const historical = state.traces.some((item) => item.scenario_id === scenario);
     const outcome =
       trace && state.outcomes.findLast((item) => item.execution_id === trace.execution_id);
     const assessment =
       outcome && state.assessments.findLast((item) => item.outcome_id === outcome.id);
-    const packageReady = Object.values(local.results).some(
-      (item) => item.operationId === 'FCAPI16' && item.scenarioId === scenario && item.output,
+    const audit = state.packages.findLast(
+      (item) =>
+        item.status === 'EXPORTED' &&
+        item.package?.scenario_id === scenario &&
+        item.context === resultContext(state, 'FCAPI16', scenario),
     );
-    const stages = [
-      [t('Sistema y contexto', 'System and context'), state.model ? 'PASS' : 'NOT_RUN'],
+    const evidence = [
+      [
+        t('Sistema y contexto', 'System and context'),
+        state.model && state.modelRevision ? 'AVAILABLE' : 'NOT_RUN',
+        0,
+      ],
       [
         t('Transformaciones y relaciones', 'Transformations and relations'),
-        activeGraph ? 'PASS' : 'NOT_RUN',
+        local.graph?.mappings.length || exploration?.tgcv ? 'AVAILABLE' : 'NOT_RUN',
+        0,
       ],
       [
         t('Accesibilidad operativa', 'Operational accessibility'),
-        activeGraph?.current ? 'PASS' : 'NOT_RUN',
+        local.access ? 'COMPLETED' : 'NOT_RUN',
+        2,
+        'access',
       ],
       [
         t('Referencia e intervención', 'Baseline and intervention'),
-        reference && variant && scenario !== 'baseline' ? 'PASS' : 'NOT_RUN',
+        state.scenarioParents[scenario] ? 'AVAILABLE' : 'NOT_RUN',
+        1,
       ],
       [
         t('Cambio de alcanzabilidad', 'Reachability change'),
-        recorded('FCAPI10') ? 'PASS' : 'NOT_RUN',
+        data('FCAPI10') ? 'COMPLETED' : 'NOT_RUN',
+        1,
       ],
       [
         t('Trayectorias posibles', 'Possible trajectories'),
         exploration?.trajectories
           ? exploration.trajectories.truncated
             ? 'TRUNCATED'
-            : 'PASS'
+            : 'COMPLETED'
           : 'NOT_RUN',
+        2,
+        'paths',
       ],
       [
         t('Ejecución de secuencia', 'Sequence execution'),
-        trace?.status === 'COMPLETED' ? 'PASS' : (trace?.status ?? 'NOT_RUN'),
+        trace?.status ?? (historical ? 'HISTORICAL' : 'NOT_RUN'),
+        4,
       ],
-      [t('Resultados', 'Outcomes'), outcome ? 'PASS' : 'NOT_RUN'],
+      [t('Resultados', 'Outcomes'), outcome ? 'AVAILABLE' : 'NOT_RUN', 5],
       [
         t('Valoración por observador y contexto', 'Observer-contextual assessment'),
-        assessment ? 'PASS' : 'NOT_ASSESSED',
+        assessment ? 'ASSESSED' : 'NOT_ASSESSED',
+        5,
       ],
-      [t('Auditoría y exportación', 'Audit and export'), packageReady ? 'PASS' : 'NOT_RUN'],
+      [t('Auditoría y exportación', 'Audit and export'), audit ? 'EXPORTED' : 'NOT_RUN', 4],
     ];
-    const tableRows = stages.map(([label, code], index) => [
-      String(index + 1),
-      label,
-      displayCode(code === 'PASS' ? 'COMPLETED' : code),
-    ]);
     return detail(
       t('Etapas Full Chain', 'Full Chain stages'),
-      '<div data-chain-stages>' +
-        table([t('Etapa', 'Stage'), t('Artefacto', 'Artifact'), t('Estado', 'Status')], tableRows) +
-        '</div>',
+      `<ol data-chain-stages class="pt4-chain">${evidence
+        .map(
+          ([label, code, instrument, view]) =>
+            `<li>${button(label, 'chain', `data-index="${instrument}" ${view ? `data-view="${view}"` : ''}`)}<span>${escape(displayCode(code))}</span></li>`,
+        )
+        .join('')}</ol>`,
+    );
+  }
+
+  function packageSummary(entry) {
+    const pkg = entry.package ?? entry;
+    return table(
+      [t('Campo', 'Field'), t('Valor', 'Value')],
+      [
+        [t('Estado', 'Status'), displayCode(entry.status ?? 'AVAILABLE')],
+        [t('Formato', 'Format'), pkg.package_version ?? '—'],
+        [t('Etapa', 'Stage'), displayCode(pkg.package_stage ?? '—')],
+        [t('Perfil', 'Profile'), pkg.input?.rule_profile?.type ?? '—'],
+        [
+          t('Motor o adaptador', 'Engine or adapter'),
+          entry.adapter ?? pkg.result?.engine_version ?? '—',
+        ],
+        [t('Huella del paquete', 'Package fingerprint'), pkg.package_sha256 ?? '—'],
+        [t('Diagnóstico', 'Diagnostic'), displayCode(entry.reason ?? entry.diagnostics ?? '—')],
+        [t('Fuente histórica', 'Historical source'), entry.reference ?? '—'],
+      ],
     );
   }
 
@@ -1440,7 +1606,11 @@ export function presenter(lang) {
           ? paths[i.instrument](state, i, result)
           : i.instrument === 2
             ? exploration(state, result, i, local.access)
-            : paths[i.instrument](state, result);
+            : i.instrument === 4
+              ? realization(state, result, i, local)
+              : i.instrument === 5
+                ? valuation(state, i)
+                : paths[i.instrument](state, result);
     const artifact = primaryArtifacts[i.phase];
     const composition = ['visual', 'comparison', 'visual', 'comparison', 'visual', 'documentary'][
       i.instrument
@@ -1475,7 +1645,7 @@ export function presenter(lang) {
         [
           ['essential', t('Esencial', 'Essential')],
           ['expanded', t('Ampliado', 'Expanded')],
-          ['detail', t('Detalle', 'Detail')],
+          ['detail', t('Técnico', 'Technical')],
         ],
         i.depth,
       )}
@@ -1485,6 +1655,14 @@ export function presenter(lang) {
           ? `<section class="pt4-journey" data-region="value" aria-label="VALUE">
         <nav aria-label="${t('Fases VALUE', 'VALUE phases')}">${phases.map((phase, j) => button(phase, 'phase', `data-index="${j}" aria-pressed="${j === i.phase}"`)).join('')}</nav>
         <h4>${phaseTitles[i.phase][languageIndex]}</h4><p>${phaseQuestions[i.phase][languageIndex]}</p>
+        <p>${orientation[i.phase].activity[languageIndex]}</p>
+        <div class="pt4-buttons">${orientation[i.phase].instruments
+          .slice(0, i.depth === 'essential' ? 1 : undefined)
+          .map((index) =>
+            button(localized(instruments)[index], 'instrument', `data-index="${index}"`),
+          )
+          .join('')}</div>
+        ${i.depth === 'essential' ? '' : `<p>${orientation[i.phase].outcome[languageIndex]}</p>`}
         ${detail(
           `${gate.id} · ${gateTitles[i.phase][languageIndex]} · ${displayCode(gate.status)}`,
           form(
@@ -1515,7 +1693,7 @@ export function presenter(lang) {
           button(label, 'instrument', `data-index="${j}" aria-pressed="${j === i.instrument}"`),
         )
         .join('')}</nav>
-      ${chainStages(state, i, snapshot, local)}
+      ${chainStages(state, i, local)}
       </details>
         <section class="pt4-instrument" data-region="work" aria-label="${localized(instruments)[i.instrument]}">
           <h4>${localized(instruments)[i.instrument]}</h4><p>${instrumentPurposes[i.instrument][languageIndex]}</p>
@@ -1540,7 +1718,7 @@ export function presenter(lang) {
           )}
           ${i.depth === 'detail' ? detail(t('Historial y vigencia', 'History and validity'), list(snapshot.records.filter((item) => item.caseId === state.id).map((item) => `${item.revision} · ${item.type} · ${item.sha256.slice(0, 10)}`)) + dump(state.validity), true) : ''}
           ${detail(t('Sesión y recuperación', 'Session and recovery'), sessions, false)}
-          ${state.packages.length ? detail(t('Paquetes inspeccionados', 'Inspected packages'), list(state.packages.map((pkg) => `${pkg.status} · ${pkg.adapter ?? pkg.reason}`))) : ''}
+          ${state.packages.length ? detail(t('Paquetes inspeccionados', 'Inspected packages'), state.packages.map(packageSummary).join('')) : ''}
         </aside>
         </details>
       </div>${importPrompt(local)}`;
@@ -1552,7 +1730,7 @@ export function presenter(lang) {
       local.imported.type === 'case'
         ? local.imported.evidence.case.name
         : local.imported.evidence.status;
-    return `<section class="pt4-import" aria-label="${t('Confirmar importación', 'Confirm import')}"><p>${escape(status)}</p>
+    return `<section class="pt4-import" aria-label="${t('Confirmar importación', 'Confirm import')}"><p>${escape(displayCode(status))}</p>${local.imported.type === 'run' ? packageSummary(local.imported.evidence) : ''}
       ${button(t('Confirmar importación', 'Confirm import'), 'confirmImport')}${button(t('Cancelar', 'Cancel'), 'cancelImport')}</section>`;
   }
   return { render, t };
