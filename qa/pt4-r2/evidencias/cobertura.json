@@ -1,0 +1,57 @@
+{
+  "correctivos": {
+    "total": 63,
+    "estados": {
+      "NOT RUN": 56,
+      "PASS": 7
+    }
+  },
+  "requisitos": {
+    "total": 254,
+    "estados": {
+      "NOT RUN": 227,
+      "PASS": 27
+    }
+  },
+  "capacidades": {
+    "total": 40,
+    "estados": {
+      "PASS": 20,
+      "NOT RUN": 19,
+      "DEFERRED": 1
+    }
+  },
+  "grupos-qa": {
+    "total": 32,
+    "estados": {
+      "NOT RUN": 10,
+      "PASS": 22
+    }
+  },
+  "CAS": {
+    "total": 16,
+    "estados": {
+      "NOT RUN": 13,
+      "PASS": 3
+    }
+  },
+  "VIS": {
+    "total": 18,
+    "estados": {
+      "NOT RUN": 15,
+      "PASS": 3
+    }
+  },
+  "ACC-D": {
+    "total": 12,
+    "estados": {
+      "NOT RUN": 12
+    }
+  },
+  "ACC-humana": {
+    "total": 8,
+    "estados": {
+      "NOT RUN": 8
+    }
+  }
+}

@@ -1,0 +1,9 @@
+id,fuente,precondicion,tarea,oraculo,resultado,reserva
+H1,DEC-WEB-ACC-001,Web completa ES/EN claro/oscuro,Leer el caso y sus estados incluidos resultados y avisos,Legibilidad de texto y controles en sus contextos,NOT RUN,Contrastar con ACC-D06/07/09
+H2,DEC-WEB-ACC-001,Entrada y caso abierto,Recorrer todo con Tab y Mayús+Tab,Orden lógico y navegación en ambas direcciones sin trampas,NOT RUN,Q28 solo cubre recorridos automatizados
+H3,DEC-WEB-ACC-001,Paneles abiertos y cerrados,Activar controles y volver desde diálogos y detalles,Foco visible y nunca oculto,NOT RUN,Medir también foco de grafos y foco tras error
+H4,DEC-WEB-ACC-001,Web integrada local,Ir a Aprende/Learn y volver,Destino correcto y retorno por teclado con la sesión conservada,NOT RUN,Comprobar enlaces al libro en PREVIEW_ONLY
+H5,DEC-WEB-ACC-001,Viewport estrecho,Usar menú global compacto y cerrarlo con Escape,Estado del menú anunciado y foco devuelto,NOT RUN,Repetir tras abrir espacio de trabajo
+H6,DEC-WEB-ACC-001,Caso con escenario y selección guardados,Pasar de ES a EN y regresar,Paridad de rutas y conservación de identidad y selección,NOT RUN,CAS05 cubre una variante automatizada
+H7,DEC-WEB-ACC-001,Zoom de navegador al 200 %,Completar tareas y comparar con reflujo a 320 px,Controles y representaciones utilizables; sin pérdida de contenido o función,NOT RUN,Q27 mide anchura CSS; zoom necesita comprobación independiente
+H8,DEC-WEB-ACC-001,Dispositivo táctil,Crear abrir un panel seleccionar un nodo y guardar,Controles operables y separados con alternativa a gestos,NOT RUN,Revisar objetivos y excepciones con ACC-D12

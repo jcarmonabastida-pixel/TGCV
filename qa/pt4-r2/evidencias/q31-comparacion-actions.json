@@ -1,0 +1,109 @@
+{
+  "engine": "159.0.8154.6",
+  "runs": [
+    {
+      "name": "baseline",
+      "route": "/",
+      "load": {
+        "responseEnd": 4.5,
+        "loadEventEnd": 129,
+        "transferred": 783937,
+        "deferredBeforeOpen": true
+      },
+      "timings": null
+    },
+    {
+      "name": "baseline",
+      "route": "/en/",
+      "load": {
+        "responseEnd": 5.7000000000116415,
+        "loadEventEnd": 143.59999999997672,
+        "transferred": 783599,
+        "deferredBeforeOpen": true
+      },
+      "timings": null
+    },
+    {
+      "name": "baseline",
+      "route": "/experimenta/",
+      "load": {
+        "responseEnd": 1.900000000023283,
+        "loadEventEnd": 37.600000000034925,
+        "transferred": 209563,
+        "deferredBeforeOpen": true
+      },
+      "timings": {
+        "openingMs": 110.540253,
+        "explorationMs": 414.5656859999999
+      }
+    },
+    {
+      "name": "baseline",
+      "route": "/en/experiment/",
+      "load": {
+        "responseEnd": 1.7000000000116415,
+        "loadEventEnd": 41.5,
+        "transferred": 209344,
+        "deferredBeforeOpen": true
+      },
+      "timings": {
+        "openingMs": 87.99459999999999,
+        "explorationMs": 413.381032
+      }
+    },
+    {
+      "name": "candidate",
+      "route": "/",
+      "load": {
+        "responseEnd": 2.7999999999883585,
+        "loadEventEnd": 58.5,
+        "transferred": 783937,
+        "deferredBeforeOpen": true
+      },
+      "timings": null
+    },
+    {
+      "name": "candidate",
+      "route": "/en/",
+      "load": {
+        "responseEnd": 2.2000000000116415,
+        "loadEventEnd": 54.29999999998836,
+        "transferred": 783599,
+        "deferredBeforeOpen": true
+      },
+      "timings": null
+    },
+    {
+      "name": "candidate",
+      "route": "/experimenta/",
+      "load": {
+        "responseEnd": 1.8000000000465661,
+        "loadEventEnd": 37.5,
+        "transferred": 214388,
+        "deferredBeforeOpen": true
+      },
+      "timings": {
+        "openingMs": 101.70126399999981,
+        "explorationMs": 63.72244600000022
+      }
+    },
+    {
+      "name": "candidate",
+      "route": "/en/experiment/",
+      "load": {
+        "responseEnd": 2.400000000023283,
+        "loadEventEnd": 37.90000000002328,
+        "transferred": 214167,
+        "deferredBeforeOpen": true
+      },
+      "timings": {
+        "openingMs": 91.39278399999966,
+        "explorationMs": 62.998629000000165
+      }
+    }
+  ],
+  "artifact": 17340957135,
+  "archive_sha256": "1d3b09584c58b5a4701407dc03debbc82d1c9ef612a27b9025e3a341ef9bccb8",
+  "baseline": "34f9af293c731b0afbe52075dbf9a15663e7344a",
+  "candidate": "38128d4bfae2da6c894e62321a277dba56e1af81"
+}

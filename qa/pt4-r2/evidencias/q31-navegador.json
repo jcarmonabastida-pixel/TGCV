@@ -1,0 +1,155 @@
+[
+  {
+    "project": "chromium-desktop",
+    "routes": [
+      {
+        "path": "/",
+        "responseMs": 3.1000000000058208,
+        "loadMs": 85.5,
+        "transferBytes": 663488,
+        "scripts": [
+          "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+          "http://127.0.0.1:4322/_astro/Playground.astro_astro_type_script_index_0_lang.apkRJq3l.js",
+          "http://127.0.0.1:4322/_astro/MoiConstellation.astro_astro_type_script_index_0_lang.B5bfFEYF.js",
+          "http://127.0.0.1:4322/_astro/opportunity-cards.Be-pApf5.js"
+        ]
+      },
+      {
+        "path": "/en/",
+        "responseMs": 5.7000000000116415,
+        "loadMs": 47.70000000001164,
+        "transferBytes": 11705,
+        "scripts": [
+          "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+          "http://127.0.0.1:4322/_astro/Playground.astro_astro_type_script_index_0_lang.apkRJq3l.js",
+          "http://127.0.0.1:4322/_astro/MoiConstellation.astro_astro_type_script_index_0_lang.B5bfFEYF.js",
+          "http://127.0.0.1:4322/_astro/opportunity-cards.Be-pApf5.js"
+        ]
+      },
+      {
+        "path": "/experimenta/",
+        "responseMs": 2.6999999999825377,
+        "loadMs": 37.09999999997672,
+        "transferBytes": 100652,
+        "scripts": [
+          "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+          "http://127.0.0.1:4322/_astro/IntegratedDemonstrator.astro_astro_type_script_index_0_lang.Bs0o_JWA.js",
+          "http://127.0.0.1:4322/_astro/preload-helper.C_TS3VOc.js"
+        ]
+      },
+      {
+        "path": "/en/experiment/",
+        "responseMs": 2.7999999999883585,
+        "loadMs": 27.599999999976717,
+        "transferBytes": 8153,
+        "scripts": [
+          "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+          "http://127.0.0.1:4322/_astro/IntegratedDemonstrator.astro_astro_type_script_index_0_lang.Bs0o_JWA.js",
+          "http://127.0.0.1:4322/_astro/preload-helper.C_TS3VOc.js"
+        ]
+      }
+    ]
+  },
+  {
+    "project": "chromium-tablet",
+    "routes": [
+      {
+        "path": "/",
+        "responseMs": 3.3999999999650754,
+        "loadMs": 93.59999999997672,
+        "transferBytes": 663488,
+        "scripts": [
+          "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+          "http://127.0.0.1:4322/_astro/Playground.astro_astro_type_script_index_0_lang.apkRJq3l.js",
+          "http://127.0.0.1:4322/_astro/MoiConstellation.astro_astro_type_script_index_0_lang.B5bfFEYF.js",
+          "http://127.0.0.1:4322/_astro/opportunity-cards.Be-pApf5.js"
+        ]
+      },
+      {
+        "path": "/en/",
+        "responseMs": 3.199999999953434,
+        "loadMs": 47.29999999998836,
+        "transferBytes": 11705,
+        "scripts": [
+          "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+          "http://127.0.0.1:4322/_astro/Playground.astro_astro_type_script_index_0_lang.apkRJq3l.js",
+          "http://127.0.0.1:4322/_astro/MoiConstellation.astro_astro_type_script_index_0_lang.B5bfFEYF.js",
+          "http://127.0.0.1:4322/_astro/opportunity-cards.Be-pApf5.js"
+        ]
+      },
+      {
+        "path": "/experimenta/",
+        "responseMs": 3.2999999999883585,
+        "loadMs": 35.90000000002328,
+        "transferBytes": 100652,
+        "scripts": [
+          "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+          "http://127.0.0.1:4322/_astro/IntegratedDemonstrator.astro_astro_type_script_index_0_lang.Bs0o_JWA.js",
+          "http://127.0.0.1:4322/_astro/preload-helper.C_TS3VOc.js"
+        ]
+      },
+      {
+        "path": "/en/experiment/",
+        "responseMs": 2.900000000023283,
+        "loadMs": 21.400000000023283,
+        "transferBytes": 8153,
+        "scripts": [
+          "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+          "http://127.0.0.1:4322/_astro/IntegratedDemonstrator.astro_astro_type_script_index_0_lang.Bs0o_JWA.js",
+          "http://127.0.0.1:4322/_astro/preload-helper.C_TS3VOc.js"
+        ]
+      }
+    ]
+  },
+  {
+    "project": "chromium-mobile",
+    "routes": [
+      {
+        "path": "/",
+        "responseMs": 2.3999999999650754,
+        "loadMs": 88.59999999997672,
+        "transferBytes": 663488,
+        "scripts": [
+          "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+          "http://127.0.0.1:4322/_astro/Playground.astro_astro_type_script_index_0_lang.apkRJq3l.js",
+          "http://127.0.0.1:4322/_astro/MoiConstellation.astro_astro_type_script_index_0_lang.B5bfFEYF.js",
+          "http://127.0.0.1:4322/_astro/opportunity-cards.Be-pApf5.js"
+        ]
+      },
+      {
+        "path": "/en/",
+        "responseMs": 2.2000000000116415,
+        "loadMs": 34,
+        "transferBytes": 11705,
+        "scripts": [
+          "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+          "http://127.0.0.1:4322/_astro/Playground.astro_astro_type_script_index_0_lang.apkRJq3l.js",
+          "http://127.0.0.1:4322/_astro/MoiConstellation.astro_astro_type_script_index_0_lang.B5bfFEYF.js",
+          "http://127.0.0.1:4322/_astro/opportunity-cards.Be-pApf5.js"
+        ]
+      },
+      {
+        "path": "/experimenta/",
+        "responseMs": 2.2000000000116415,
+        "loadMs": 33.90000000002328,
+        "transferBytes": 100652,
+        "scripts": [
+          "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+          "http://127.0.0.1:4322/_astro/IntegratedDemonstrator.astro_astro_type_script_index_0_lang.Bs0o_JWA.js",
+          "http://127.0.0.1:4322/_astro/preload-helper.C_TS3VOc.js"
+        ]
+      },
+      {
+        "path": "/en/experiment/",
+        "responseMs": 2.7999999999883585,
+        "loadMs": 20.400000000023283,
+        "transferBytes": 8153,
+        "scripts": [
+          "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+          "http://127.0.0.1:4322/_astro/IntegratedDemonstrator.astro_astro_type_script_index_0_lang.Bs0o_JWA.js",
+          "http://127.0.0.1:4322/_astro/preload-helper.C_TS3VOc.js"
+        ]
+      }
+    ]
+  }
+]

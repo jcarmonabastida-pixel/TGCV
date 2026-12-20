@@ -1,0 +1,114 @@
+{
+  "baseline": "34f9af293c731b0afbe52075dbf9a15663e7344a",
+  "candidate": "38128d4bfae2da6c894e62321a277dba56e1af81",
+  "routes": [
+    {
+      "route": "index.html",
+      "baseline": {
+        "bytes": 27888,
+        "gzipBytes": 6700,
+        "sha256": "68a6228d6d222ce3c22c1d9e8b0ab48684980d44cba9ec7e9a712f478b331c26"
+      },
+      "candidate": {
+        "bytes": 27888,
+        "gzipBytes": 6700,
+        "sha256": "68a6228d6d222ce3c22c1d9e8b0ab48684980d44cba9ec7e9a712f478b331c26"
+      },
+      "sameBytes": true
+    },
+    {
+      "route": "en/index.html",
+      "baseline": {
+        "bytes": 27550,
+        "gzipBytes": 6558,
+        "sha256": "1bd5e2aa1d63373dec340097e77ab8b4b081982170ce0b2e9348b0d15f546258"
+      },
+      "candidate": {
+        "bytes": 27550,
+        "gzipBytes": 6558,
+        "sha256": "1bd5e2aa1d63373dec340097e77ab8b4b081982170ce0b2e9348b0d15f546258"
+      },
+      "sameBytes": true
+    },
+    {
+      "route": "experimenta/index.html",
+      "baseline": {
+        "bytes": 19693,
+        "gzipBytes": 5344,
+        "sha256": "88c7f33b2db0fc151323f6882bf3171c004f1d51a3103e1bb418a89b1e571bbe"
+      },
+      "candidate": {
+        "bytes": 15996,
+        "gzipBytes": 4351,
+        "sha256": "1b905ac8b0cf0f68ddddd5e5e0a93929060bf4ccd4316aeee43b8bc87d975c3c"
+      },
+      "sameBytes": false
+    },
+    {
+      "route": "en/experiment/index.html",
+      "baseline": {
+        "bytes": 19474,
+        "gzipBytes": 5233,
+        "sha256": "c7488e14e23261939b6b61779655547fc955ed5f007abd67d00424bfb9e7cc69"
+      },
+      "candidate": {
+        "bytes": 15775,
+        "gzipBytes": 4240,
+        "sha256": "f459dd042cce41034d8130abf4e52e54b202580c2acc1ead336dc50083d32e30"
+      },
+      "sameBytes": false
+    }
+  ],
+  "baselineChunks": [
+    {
+      "file": "IntegratedDemonstrator.astro_astro_type_script_index_0_lang.D2BRUwde.js",
+      "bytes": 1294,
+      "gzipBytes": 667,
+      "sha256": "99f0b99e94bb1db8b6fdacbcc5106b1a4091e11b08165a52d3b380262f4a08f0"
+    },
+    {
+      "file": "browser.CQJkJ97H.js",
+      "bytes": 126700,
+      "gzipBytes": 40197,
+      "sha256": "0b4b842e04d3f08d67359643dbd1a102a028cdc76728a2386f182972d36b876c"
+    },
+    {
+      "file": "historical-browser-replay.DWL-Bzzc.js",
+      "bytes": 41361,
+      "gzipBytes": 8854,
+      "sha256": "53b25a9bf543f509935e506f283ca3464476ade2c47730d053dc047cc004a3f6"
+    },
+    {
+      "file": "legacy-graph-replay.B3KukFcs.js",
+      "bytes": 9025,
+      "gzipBytes": 2758,
+      "sha256": "dec3e54580b98e18b7467285fb71a2bd143887d22dc0161a81255dc168a55abe"
+    }
+  ],
+  "candidateChunks": [
+    {
+      "file": "IntegratedDemonstrator.astro_astro_type_script_index_0_lang.Bs0o_JWA.js",
+      "bytes": 1219,
+      "gzipBytes": 640,
+      "sha256": "31b4c1668893ae501a788c86910030dd61636cbd3e8b8f8a1f1f7a823416e890"
+    },
+    {
+      "file": "browser.DcITWUsg.js",
+      "bytes": 160623,
+      "gzipBytes": 51233,
+      "sha256": "acd0a8ba71c988b77b006cccc2285211097bee7d90a08882238564b77e74de0b"
+    },
+    {
+      "file": "historical-browser-replay.B6aYQzEM.js",
+      "bytes": 41361,
+      "gzipBytes": 8852,
+      "sha256": "8aabdb37ee0293b6e6e492a5f23624028bdb6853a4a48115c1469aa9da654db7"
+    },
+    {
+      "file": "legacy-graph-replay.VEB5TBZs.js",
+      "bytes": 9025,
+      "gzipBytes": 2757,
+      "sha256": "648908a8641bfdfcfcd00958e4da0391f4bc9dceb4199fb716ec340c64088e95"
+    }
+  ]
+}

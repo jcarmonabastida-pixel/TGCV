@@ -1,0 +1,171 @@
+{
+  "fuentes": [
+    "web/src/styles/tokens.css",
+    "web/src/lib/demonstrator/demonstrator.css"
+  ],
+  "método": "Relación de luminancia sRGB según WCAG para pares opacos; la equivalencia del foco efectivo y la legibilidad se revisan aparte.",
+  "resultados": [
+    {
+      "theme": "light",
+      "elemento": "texto del instrumento",
+      "texto": "#242b31",
+      "fondo": "#fff",
+      "ratio": 14.335,
+      "mínimo": 4.5,
+      "cumple": true
+    },
+    {
+      "theme": "light",
+      "elemento": "texto de panel",
+      "texto": "#242b31",
+      "fondo": "#e9ece9",
+      "ratio": 12.041,
+      "mínimo": 4.5,
+      "cumple": true
+    },
+    {
+      "theme": "light",
+      "elemento": "texto en estado alcanzado",
+      "texto": "#242b31",
+      "fondo": "#eef4f3",
+      "ratio": 12.881,
+      "mínimo": 4.5,
+      "cumple": true
+    },
+    {
+      "theme": "light",
+      "elemento": "título y foco",
+      "texto": "#176b78",
+      "fondo": "#fff",
+      "ratio": 6.157,
+      "mínimo": 4.5,
+      "cumple": true
+    },
+    {
+      "theme": "light",
+      "elemento": "foco sobre panel",
+      "texto": "#176b78",
+      "fondo": "#e9ece9",
+      "ratio": 5.172,
+      "mínimo": 3,
+      "cumple": true
+    },
+    {
+      "theme": "light",
+      "elemento": "estado alcanzado",
+      "texto": "#176b78",
+      "fondo": "#eef4f3",
+      "ratio": 5.533,
+      "mínimo": 3,
+      "cumple": true
+    },
+    {
+      "theme": "light",
+      "elemento": "transformación",
+      "texto": "#9c542f",
+      "fondo": "#fff",
+      "ratio": 5.641,
+      "mínimo": 3,
+      "cumple": true
+    },
+    {
+      "theme": "light",
+      "elemento": "transformación alcanzada",
+      "texto": "#9c542f",
+      "fondo": "#eef4f3",
+      "ratio": 5.069,
+      "mínimo": 3,
+      "cumple": true
+    },
+    {
+      "theme": "light",
+      "elemento": "arista y borde de control",
+      "texto": "#59636b",
+      "fondo": "#fff",
+      "ratio": 6.137,
+      "mínimo": 3,
+      "cumple": true
+    },
+    {
+      "theme": "dark",
+      "elemento": "texto del instrumento",
+      "texto": "#e6e9ec",
+      "fondo": "#20262c",
+      "ratio": 12.532,
+      "mínimo": 4.5,
+      "cumple": true
+    },
+    {
+      "theme": "dark",
+      "elemento": "texto de panel",
+      "texto": "#e6e9ec",
+      "fondo": "#262c31",
+      "ratio": 11.588,
+      "mínimo": 4.5,
+      "cumple": true
+    },
+    {
+      "theme": "dark",
+      "elemento": "texto en estado alcanzado",
+      "texto": "#e6e9ec",
+      "fondo": "#20363b",
+      "ratio": 10.429,
+      "mínimo": 4.5,
+      "cumple": true
+    },
+    {
+      "theme": "dark",
+      "elemento": "título y foco",
+      "texto": "#83c9d0",
+      "fondo": "#20262c",
+      "ratio": 8.167,
+      "mínimo": 4.5,
+      "cumple": true
+    },
+    {
+      "theme": "dark",
+      "elemento": "foco sobre panel",
+      "texto": "#83c9d0",
+      "fondo": "#262c31",
+      "ratio": 7.552,
+      "mínimo": 3,
+      "cumple": true
+    },
+    {
+      "theme": "dark",
+      "elemento": "estado alcanzado",
+      "texto": "#83c9d0",
+      "fondo": "#20363b",
+      "ratio": 6.797,
+      "mínimo": 3,
+      "cumple": true
+    },
+    {
+      "theme": "dark",
+      "elemento": "transformación",
+      "texto": "#e6ad89",
+      "fondo": "#20262c",
+      "ratio": 7.784,
+      "mínimo": 3,
+      "cumple": true
+    },
+    {
+      "theme": "dark",
+      "elemento": "transformación alcanzada",
+      "texto": "#e6ad89",
+      "fondo": "#20363b",
+      "ratio": 6.478,
+      "mínimo": 3,
+      "cumple": true
+    },
+    {
+      "theme": "dark",
+      "elemento": "arista y borde de control",
+      "texto": "#c4cbd1",
+      "fondo": "#20262c",
+      "ratio": 9.316,
+      "mínimo": 3,
+      "cumple": true
+    }
+  ]
+}

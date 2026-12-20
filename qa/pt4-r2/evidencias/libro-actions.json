@@ -1,0 +1,12 @@
+{
+  "artifact": 17340063761,
+  "archive_sha256": "31094aa515f83e488bf87047706a1acebf7a180baefde7f6b0121ba9f3d7ba25",
+  "technical_commit": "38128d4bfae2da6c894e62321a277dba56e1af81",
+  "editorial_commit": "5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f",
+  "entries": 472,
+  "outputs": 376,
+  "stage_status": "STOP",
+  "determinism": "PASS",
+  "validation": "PASS",
+  "preview_status": "PREVIEW_ONLY"
+}

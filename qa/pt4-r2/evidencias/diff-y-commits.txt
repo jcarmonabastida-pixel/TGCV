@@ -1,0 +1,33 @@
+M	.github/workflows/tgcv-web-browser-validation.yml
+A	qa/pt4-r2/R0.md
+A	qa/pt4-r2/checkpoints.md
+A	qa/pt4-r2/correctivos.csv
+A	qa/pt4-r2/performance.mjs
+A	qa/pt4-r2/q20-baseline.log
+A	qa/pt4-r2/r0.log
+A	qa/pt4-r2/reproduce-q20.mjs
+A	qa/pt4-r2/traceability.py
+M	web/src/components/demonstrator/IntegratedDemonstrator.astro
+M	web/src/lib/demonstrator/browser.mjs
+A	web/src/lib/demonstrator/case-activities.mjs
+A	web/src/lib/demonstrator/case-activities.test.js
+M	web/src/lib/demonstrator/demonstrator.css
+M	web/src/lib/demonstrator/fixtures/cases.mjs
+A	web/src/lib/demonstrator/fixtures/clinic-reference.mjs
+M	web/src/lib/demonstrator/presentation.mjs
+A	web/src/lib/demonstrator/result-context.mjs
+A	web/src/lib/demonstrator/result-context.test.js
+M	web/src/lib/demonstrator/store.mjs
+A	web/src/lib/demonstrator/value-orientation.mjs
+M	web/tests/a11y/pt4-demonstrator.spec.ts
+M	web/tests/e2e/pt4-demonstrator.spec.ts
+38128d4bfae2da6c894e62321a277dba56e1af81 fix(pt4): keep the mobile workspace visible above the fold [skip ci]
+2ee7dd69f9a101cc99e0ffc380df52b9f623e686 fix(pt4): prioritize the active workspace and case evidence [skip ci]
+8cb80a7e782220ddf3bdf8ddece2fdbad6b92595 fix(pt4): preserve exploration context and verify cross-view parity [skip ci]
+11a4f4f3d9574b2ce11c7b4875051168a5468719 test(pt4): validate the R2 compositions, cases and whole-site preview [skip ci]
+dad19e75b474639e3f40fbe2b84e4e80f0d1b6cf fix(pt4): improve bilingual feedback, focus and narrow-screen controls [skip ci]
+6cdcf1b9444b17c433d7e1367e4900c17499cf68 feat(pt4): restore guided Diamond, CLINIC and case entry [skip ci]
+3d4740325cf76932d6e6a5f1abb161b9add443cf feat(pt4): reconnect VALUE, evaluation, simulation and Full Chain audit [skip ci]
+8f7001fb270a577d52e9fcd7c19c7ab1e5a8654a feat(pt4): restore model, comparison and exploration compositions [skip ci]
+6d4287e4562f783ed5205a0f2011e5c4d1ca80d7 feat(pt4): prioritize the workspace and bind results to their inputs [skip ci]
+70fe197ab87c19af1fe37525dc9d71a0b0aec21f docs(pt4): admit fixed R2 design and reproduce stale query risk [skip ci]

@@ -1,0 +1,218 @@
+[
+  {
+    "project": "chromium-desktop",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          [
+            ".pt4-edge-label[x=\"157\"][y=\"97.66666666666666\"]"
+          ],
+          [
+            ".pt4-edge-label[x=\"157\"][y=\"133.33333333333331\"]"
+          ],
+          [
+            ".pt4-edge-label[x=\"327\"][y=\"97.66666666666666\"]"
+          ],
+          [
+            ".pt4-edge-label[x=\"327\"][y=\"133.33333333333331\"]"
+          ],
+          [
+            "text[x=\"72\"]"
+          ],
+          [
+            "text[y=\"89.33333333333333\"]"
+          ],
+          [
+            "text[y=\"174.66666666666666\"]"
+          ],
+          [
+            "text[x=\"412\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "project": "chromium-desktop",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          [
+            ".pt4-edge-label[x=\"157\"][y=\"97.66666666666666\"]"
+          ],
+          [
+            ".pt4-edge-label[x=\"157\"][y=\"133.33333333333331\"]"
+          ],
+          [
+            ".pt4-edge-label[x=\"327\"][y=\"97.66666666666666\"]"
+          ],
+          [
+            ".pt4-edge-label[x=\"327\"][y=\"133.33333333333331\"]"
+          ],
+          [
+            "text[x=\"72\"]"
+          ],
+          [
+            "text[y=\"89.33333333333333\"]"
+          ],
+          [
+            "text[y=\"174.66666666666666\"]"
+          ],
+          [
+            "text[x=\"412\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "project": "chromium-tablet",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          [
+            "svg[aria-label=\"Grafo de referencia\"] > g[data-edge-state=\"\"]:nth-child(2) > .pt4-edge-label[x=\"157\"][y=\"97.66666666666666\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo de referencia\"] > g[data-edge-state=\"\"]:nth-child(3) > .pt4-edge-label[x=\"157\"][y=\"133.33333333333331\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo de referencia\"] > g[data-edge-state=\"\"]:nth-child(4) > .pt4-edge-label[x=\"327\"][y=\"97.66666666666666\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo de referencia\"] > g[data-edge-state=\"\"]:nth-child(5) > .pt4-edge-label[x=\"327\"][y=\"133.33333333333331\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo de referencia\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(6) > text[x=\"72\"][y=\"132\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo de referencia\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(7) > text[y=\"89.33333333333333\"][x=\"242\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo de referencia\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(8) > text[y=\"174.66666666666666\"][x=\"242\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo de referencia\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(9) > text[x=\"412\"][y=\"132\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo alternativo\"] > g[data-edge-state=\"\"]:nth-child(2) > .pt4-edge-label[x=\"157\"][y=\"97.66666666666666\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo alternativo\"] > g[data-edge-state=\"\"]:nth-child(3) > .pt4-edge-label[x=\"157\"][y=\"133.33333333333331\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo alternativo\"] > g[data-edge-state=\"\"]:nth-child(4) > .pt4-edge-label[x=\"327\"][y=\"97.66666666666666\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo alternativo\"] > g[data-edge-state=\"\"]:nth-child(5) > .pt4-edge-label[x=\"327\"][y=\"133.33333333333331\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo alternativo\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(6) > text[x=\"72\"][y=\"132\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo alternativo\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(7) > text[y=\"89.33333333333333\"][x=\"242\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo alternativo\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(8) > text[y=\"174.66666666666666\"][x=\"242\"]"
+          ],
+          [
+            "svg[aria-label=\"Grafo alternativo\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(9) > text[x=\"412\"][y=\"132\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "project": "chromium-tablet",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          [
+            "svg[aria-label=\"Reference graph\"] > g[data-edge-state=\"\"]:nth-child(2) > .pt4-edge-label[x=\"157\"][y=\"97.66666666666666\"]"
+          ],
+          [
+            "svg[aria-label=\"Reference graph\"] > g[data-edge-state=\"\"]:nth-child(3) > .pt4-edge-label[x=\"157\"][y=\"133.33333333333331\"]"
+          ],
+          [
+            "svg[aria-label=\"Reference graph\"] > g[data-edge-state=\"\"]:nth-child(4) > .pt4-edge-label[x=\"327\"][y=\"97.66666666666666\"]"
+          ],
+          [
+            "svg[aria-label=\"Reference graph\"] > g[data-edge-state=\"\"]:nth-child(5) > .pt4-edge-label[x=\"327\"][y=\"133.33333333333331\"]"
+          ],
+          [
+            "svg[aria-label=\"Reference graph\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(6) > text[x=\"72\"][y=\"132\"]"
+          ],
+          [
+            "svg[aria-label=\"Reference graph\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(7) > text[y=\"89.33333333333333\"][x=\"242\"]"
+          ],
+          [
+            "svg[aria-label=\"Reference graph\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(8) > text[y=\"174.66666666666666\"][x=\"242\"]"
+          ],
+          [
+            "svg[aria-label=\"Reference graph\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(9) > text[x=\"412\"][y=\"132\"]"
+          ],
+          [
+            "svg[aria-label=\"Alternative graph\"] > g[data-edge-state=\"\"]:nth-child(2) > .pt4-edge-label[x=\"157\"][y=\"97.66666666666666\"]"
+          ],
+          [
+            "svg[aria-label=\"Alternative graph\"] > g[data-edge-state=\"\"]:nth-child(3) > .pt4-edge-label[x=\"157\"][y=\"133.33333333333331\"]"
+          ],
+          [
+            "svg[aria-label=\"Alternative graph\"] > g[data-edge-state=\"\"]:nth-child(4) > .pt4-edge-label[x=\"327\"][y=\"97.66666666666666\"]"
+          ],
+          [
+            "svg[aria-label=\"Alternative graph\"] > g[data-edge-state=\"\"]:nth-child(5) > .pt4-edge-label[x=\"327\"][y=\"133.33333333333331\"]"
+          ],
+          [
+            "svg[aria-label=\"Alternative graph\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(6) > text[x=\"72\"][y=\"132\"]"
+          ],
+          [
+            "svg[aria-label=\"Alternative graph\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(7) > text[y=\"89.33333333333333\"][x=\"242\"]"
+          ],
+          [
+            "svg[aria-label=\"Alternative graph\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(8) > text[y=\"174.66666666666666\"][x=\"242\"]"
+          ],
+          [
+            "svg[aria-label=\"Alternative graph\"] > g[data-node-kind=\"state\"][data-selected=\"false\"][data-reached=\"false\"]:nth-child(9) > text[x=\"412\"][y=\"132\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "project": "chromium-mobile",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "th-has-data-cells",
+        "nodes": [
+          [
+            ".pt4-instrument > .table-wrap > table"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "project": "chromium-mobile",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "th-has-data-cells",
+        "nodes": [
+          [
+            ".pt4-instrument > .table-wrap > table"
+          ]
+        ]
+      }
+    ]
+  }
+]

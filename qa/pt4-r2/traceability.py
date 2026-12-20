@@ -62,13 +62,23 @@ def main():
             assigned[key] = (block, increment)
     rows = re.findall(r"^\| (FID-\d\d-C\d\d) \| (.+?) \| (.+?) \|$", register.decode(), re.M)
     assert len(rows) == len(assigned) == 63 and len({row[0] for row in rows}) == 63
-    with (OUTPUT / "correctivos.csv").open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.writer(stream, lineterminator="\n")
-        writer.writerow(["id", "bloque", "incremento", "correctivo_original", "criterio_original",
-                         "implementacion", "prueba_tarea", "resultado", "sha", "evidencia", "reserva"])
-        for key, finding, criterion in rows:
-            writer.writerow([key, *assigned[key], finding, criterion, "", "", "NOT RUN", "", "",
-                             "Criterio íntegro pendiente de verificación individual."])
+    matrix = OUTPUT / "correctivos.csv"
+    canonical_rows = {key: (*assigned[key], finding, criterion) for key, finding, criterion in rows}
+    if matrix.exists():
+        with matrix.open(encoding="utf-8", newline="") as stream:
+            stored = {
+                row["id"]: (row["bloque"], row["incremento"], row["correctivo_original"], row["criterio_original"])
+                for row in csv.DictReader(stream)
+            }
+        assert stored == canonical_rows
+    else:
+        with matrix.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            writer.writerow(["id", "bloque", "incremento", "correctivo_original", "criterio_original",
+                             "implementacion", "prueba_tarea", "resultado", "sha", "evidencia", "reserva"])
+            for key, values in canonical_rows.items():
+                writer.writerow([key, *values, "", "", "NOT RUN", "", "",
+                                 "Criterio íntegro pendiente de verificación individual."])
     print("Correctivos", len(rows), "bloques", len({block for block, _ in assigned.values()}))
 
 

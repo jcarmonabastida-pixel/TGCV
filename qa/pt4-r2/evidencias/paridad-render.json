@@ -1,0 +1,51 @@
+{
+  "cases": [
+    {
+      "fixture": "diamond",
+      "renders": 504,
+      "languageActionParity": true,
+      "valueOrientation": true,
+      "caseIdentity": true
+    },
+    {
+      "fixture": "clinic",
+      "renders": 504,
+      "languageActionParity": true,
+      "valueOrientation": true,
+      "caseIdentity": true
+    },
+    {
+      "fixture": "own",
+      "renders": 504,
+      "languageActionParity": true,
+      "valueOrientation": true,
+      "caseIdentity": true
+    }
+  ],
+  "mutationProof": [
+    {
+      "fixture": "diamond",
+      "editOnlyOnFirstCopy": true,
+      "sourcePreserved": true,
+      "recoveryExact": true,
+      "recoveredCaseContinues": true,
+      "rejectedCorruptPackage": true
+    },
+    {
+      "fixture": "clinic",
+      "editOnlyOnFirstCopy": true,
+      "sourcePreserved": true,
+      "recoveryExact": true,
+      "recoveredCaseContinues": true,
+      "rejectedCorruptPackage": true
+    },
+    {
+      "fixture": "own",
+      "editOnlyOnFirstCopy": true,
+      "sourcePreserved": true,
+      "recoveryExact": true,
+      "recoveredCaseContinues": true,
+      "rejectedCorruptPackage": true
+    }
+  ]
+}

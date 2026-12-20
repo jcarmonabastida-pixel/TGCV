@@ -1,0 +1,13 @@
+{
+  "stage": {
+    "status": "STOP",
+    "determinism": "PASS",
+    "validation": "PASS"
+  },
+  "preview": {
+    "status": "PREVIEW_ONLY",
+    "head": "38128d4bfae2da6c894e62321a277dba56e1af81",
+    "source": "38128d4bfae2da6c894e62321a277dba56e1af81",
+    "outputs": 376
+  }
+}
