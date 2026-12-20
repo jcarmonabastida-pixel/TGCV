@@ -127,6 +127,9 @@ for (const locale of locales) {
           if ((await disclosure.getAttribute('open')) !== null)
             await disclosure.locator(':scope > summary').click();
         }
+        await expect(page.locator('.demo-heading')).toBeHidden();
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await expect(workspace.locator('[data-region="work"] h4').first()).toBeInViewport();
         const metrics = await workspace.evaluate(async (element) => {
           await document.fonts.ready;
           return {

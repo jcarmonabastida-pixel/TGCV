@@ -230,15 +230,19 @@
 /* Workspace compositions, PT4.8 §§13, 16, 66–67. */
 .pt4-demo[data-active-case='true'] .pt4-entrance,
 main:has(.pt4-active) > .hero,
-.pt4-active .demo-heading {
+.demo-section.pt4-active .demo-heading {
   display: none;
 }
 
-.pt4-active .wrap {
+.demo-section.pt4-active {
+  padding-block: clamp(0.55rem, 1.4vw, 1.2rem);
+}
+
+.demo-section.pt4-active > .wrap {
   max-width: 112rem;
 }
 
-.pt4-active .demo-mount {
+.demo-section.pt4-active .demo-mount {
   min-height: 0;
   padding: clamp(0.5rem, 1.1vw, 1rem);
 }
@@ -444,4 +448,8 @@ main:has(.pt4-active) > .hero,
   .pt4-pair {
     scroll-snap-type: none;
   }
+}
+
+.pt4-demo[data-active-case='true'] > [data-demo-status]:empty {
+  margin: 0;
 }

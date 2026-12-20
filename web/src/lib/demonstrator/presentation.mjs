@@ -1519,7 +1519,7 @@ export function presenter(lang) {
             ['observer', t('Observador', 'Observer')],
             ['rationale', t('Justificación', 'Rationale')],
           ]),
-        true,
+        i.depth !== 'essential' && state.templateId !== 'CLINIC-001',
       ) +
       detail(
         t('Aprendizaje y renovación', 'Learning and renewal'),
@@ -1752,6 +1752,8 @@ export function presenter(lang) {
     const composition = ['visual', 'comparison', 'visual', 'comparison', 'visual', 'documentary'][
       i.instrument
     ];
+    const reading = caseReading(state, i);
+    const readingFirst = state.templateId === 'CLINIC-001' && (i.phase === 0 || i.instrument === 5);
     return `
       <div class="pt4-context" data-region="session"><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
       ${runtime.persistence === 'SAVED' ? t('· Guardado local', '· Saved locally') : t('· Cambios en memoria', '· Changes in memory')}</p>
@@ -1834,8 +1836,9 @@ export function presenter(lang) {
       </details>
         <section class="pt4-instrument" data-region="work" aria-label="${localized(instruments)[i.instrument]}">
           <h4 tabindex="-1">${localized(instruments)[i.instrument]}</h4><p>${instrumentPurposes[i.instrument][languageIndex]}</p>
+          ${readingFirst ? reading : ''}
           ${content}
-          ${caseReading(state, i)}
+          ${readingFirst ? '' : reading}
         </section>
         <details class="pt4-side" data-region="context" ${local.wide ? 'open' : ''}>
         <summary>${t('Contexto y expediente', 'Context and case records')}</summary>
