@@ -79,12 +79,14 @@ export async function mountDemo(root, lang) {
     cancelLabel: t('Cancelar', 'Cancel'),
   });
   const panelMode = globalThis.matchMedia('(min-width: 1280px)');
+  const compactNavigation = globalThis.matchMedia('(max-width: 767px)');
   const local = {
     results: {},
     imported: null,
     draft: null,
     graph: null,
     wide: panelMode.matches,
+    compactNavigation: compactNavigation.matches,
   };
   const observations = new Map();
   const previews = new Map();
@@ -171,6 +173,13 @@ export async function mountDemo(root, lang) {
 
   function navigateToInstrument(patch) {
     const { state, interaction } = store.current();
+    if (
+      patch.instrument !== undefined &&
+      patch.instrument !== interaction.instrument &&
+      status.textContent === t('Operación completada.', 'Operation complete.')
+    ) {
+      message('');
+    }
     if (
       patch.instrument === 1 &&
       state?.templateId === 'Diamond' &&
@@ -1800,6 +1809,10 @@ export async function mountDemo(root, lang) {
       'details[data-region=instruments], details[data-region=context]',
     ))
       if (!node.parentElement.matches('[data-r6-layout]')) node.open = local.wide;
+    display();
+  });
+  compactNavigation.addEventListener('change', (event) => {
+    local.compactNavigation = event.matches;
     display();
   });
   store.subscribe(display);

@@ -270,6 +270,8 @@ html[data-theme='dark'] .pt4-demo {
   font-size: 12px;
   font-weight: 400;
   color: var(--v00-muted);
+  min-block-size: 26px;
+  padding-block: 4px;
 }
 
 .pt4-demo [data-r6-layout] {
@@ -345,25 +347,27 @@ html[data-theme='dark'] .pt4-demo {
 }
 
 .pt4-demo [data-r6-layout] .pt4-work-title {
-  display: block;
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 2px 6px;
   border: 0;
   padding: 0;
   margin: 0 0 16px;
 }
 .pt4-demo [data-r6-layout] .pt4-work-title p {
+  grid-row: 2;
+  grid-column: 1 / -1;
   font-size: 13px;
   color: var(--v00-muted);
-  margin: 3px 0 0;
+  margin: 0;
 }
 .pt4-demo [data-r6-layout] .pt4-work-title button {
-  position: absolute;
-  inset: 0 0 auto auto;
+  grid-row: 1;
+  grid-column: 2;
   font-size: 12px;
-  padding: 5px 8px;
-}
-.pt4-demo [data-r6-layout] .pt4-work-title:has(button) h4 {
-  padding-inline-end: 110px;
+  padding: 4px 8px;
+  min-block-size: 30px;
 }
 
 .pt4-demo [data-r6-layout] > .pt4-side {
@@ -482,7 +486,7 @@ html[data-theme='dark'] .pt4-demo {
   min-height: 24px;
 }
 .pt4-demo [data-r6-layout] .pt4-v00-explore-graph .pt4-graph-canvas {
-  --pt4-natural: 565px !important;
+  --pt4-natural: clamp(330px, 42vh, 500px) !important;
 }
 .pt4-demo [data-r6-layout] .pt4-graph [data-edge-state='candidate'] > path:first-of-type {
   stroke: var(--v00-tg);
@@ -560,6 +564,8 @@ html[data-theme='dark'] .pt4-demo {
   text-align: start;
   font-weight: 600;
   margin-bottom: 5px;
+  min-block-size: 32px;
+  padding-block: 5px;
 }
 .pt4-demo [data-r6-layout] .pt4-v00-candidate[aria-pressed='true'] {
   background: var(--v00-wash);
@@ -579,7 +585,7 @@ html[data-theme='dark'] .pt4-demo {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 767px) {
   .pt4-demo .pt4-entrance {
     padding: 20px 14px;
   }
@@ -591,12 +597,40 @@ html[data-theme='dark'] .pt4-demo {
   .pt4-demo .pt4-entrance .pt4-entries article {
     min-height: 0;
   }
-  .pt4-demo [data-r6-bar] {
-    padding: 12px;
+  .pt4-demo .pt4-context[data-r6-bar] {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    gap: 5px 6px;
+  }
+  .pt4-demo [data-r6-bar] > div:first-child {
+    flex-basis: 11rem;
+  }
+  .pt4-demo [data-r6-bar] .pt4-session-shortcuts {
+    order: 0;
+  }
+  .pt4-demo [data-r6-bar] button {
+    min-height: 32px;
+    padding: 4px 7px;
+  }
+  .pt4-demo [data-r6-bar] > label,
+  .pt4-demo .pt4-v00-tools > label {
+    padding-block: 0;
+  }
+  .pt4-demo .pt4-v00-tools select {
+    field-sizing: content;
+  }
+  .pt4-demo [data-r6-phase] {
+    padding: 4px 7px;
   }
   .pt4-demo [data-r6-phase] nav button {
     flex: 0 1 auto;
-    padding: 5px;
+    padding: 3px 5px;
+    min-block-size: 27px;
+  }
+  .pt4-demo [data-r6-phase] > details:not([open]) > summary {
+    padding-block: 3px;
+    min-block-size: 25px;
   }
   .pt4-demo [data-r6-layout] > .pt4-instrument-picker {
     border-inline-end: 0;
@@ -605,11 +639,30 @@ html[data-theme='dark'] .pt4-demo {
   }
   .pt4-demo [data-r6-layout] .pt4-tools {
     flex-flow: row wrap;
+    align-items: center;
+    gap: 2px;
   }
   .pt4-demo [data-r6-layout] .pt4-tools button {
+    flex: 0 0 auto;
+    inline-size: auto;
     font-size: 12px;
-    padding: 6px;
-    min-height: 36px;
+    padding: 3px 5px;
+    min-height: 29px;
+  }
+  .pt4-demo [data-r6-layout] .pt4-instrument-picker > .pt4-v00-label {
+    display: none;
+  }
+  .pt4-demo [data-r6-layout] .pt4-v00-rail-more {
+    margin: 2px 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .pt4-demo .pt4-v00-rail-more > summary {
+    padding: 3px 5px;
+    min-block-size: 26px;
+    font-size: 12px;
+    color: var(--v00-muted);
   }
   .pt4-demo [data-r6-layout] .pt4-v00-rail-extra {
     display: flex;
@@ -618,6 +671,15 @@ html[data-theme='dark'] .pt4-demo {
   }
   .pt4-demo [data-r6-layout] > .pt4-instrument {
     padding: 12px;
+  }
+  .pt4-demo [data-r6-layout] .pt4-work-title {
+    margin-block-end: 9px;
+  }
+  .pt4-demo [data-r6-layout] .pt4-v00-metric {
+    padding: 7px 9px;
+  }
+  .pt4-demo .pt4-v00-explore-graph [data-zoom='fit'] .pt4-graph-canvas {
+    max-inline-size: 290px;
   }
   .pt4-demo [data-r6-layout] > .pt4-side {
     grid-column: 1;

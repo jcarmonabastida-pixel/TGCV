@@ -5,13 +5,30 @@ const approvedHtml = process.env.TGCV_R6_APPROVED_HTML;
 test.skip(!approvedHtml, 'La Puerta 1 requiere el HTML aprobado verificado por blob.');
 
 async function capture(page: Page, info: TestInfo, name: string) {
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-    window.scrollTo(0, 0);
-  });
+  await atTop(page);
   const options = { animations: 'disabled', scale: 'css' } as const;
   await page.screenshot({ ...options, path: info.outputPath(name + '-viewport.png') });
-  await page.screenshot({ ...options, path: info.outputPath(name + '-completa.png'), fullPage: true });
+  await page.screenshot({
+    ...options,
+    path: info.outputPath(name + '-completa.png'),
+    fullPage: true,
+  });
+}
+
+async function atTop(page: Page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+}
+
+async function checkWorkTitle(page: Page) {
+  const title = page.locator('[data-region="work-title"]');
+  const help = await title.getByRole('button', { name: 'Ayuda del caso' }).boundingBox();
+  const description = await title.locator('p').boundingBox();
+  expect(help).not.toBeNull();
+  expect(description).not.toBeNull();
+  expect(help!.y + help!.height).toBeLessThanOrEqual(description!.y);
 }
 
 async function checkLayout(page: Page) {
@@ -46,15 +63,23 @@ test('Puerta 1 · Entrada, intervención Diamond y exploración', async ({ conte
   const reference = await context.newPage();
   await reference.setContent(readFileSync(approvedHtml!, 'utf8'));
   const fontFaces = [400, 500, 600, 700].map((weight) => {
-    const file = 'node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-' + weight + '-normal.woff2';
+    const file =
+      'node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-' +
+      weight +
+      '-normal.woff2';
     const data = readFileSync(file).toString('base64');
     return `@font-face { font-family: "IBM Plex Sans"; font-weight: ${weight}; src: url(data:font/woff2;base64,${data}) format("woff2"); }`;
   });
-  await reference.addStyleTag({ content: ['.review,.note,.reviewfoot { display: none !important; }', ...fontFaces].join('\n') });
+  await reference.addStyleTag({
+    content: ['.review,.note,.reviewfoot { display: none !important; }', ...fontFaces].join('\n'),
+  });
   const action = async (target: string) => {
-    await reference.locator(`[data-act="${target}"]`).first().evaluate((control) => {
-      control.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    });
+    await reference
+      .locator(`[data-act="${target}"]`)
+      .first()
+      .evaluate((control) => {
+        control.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      });
   };
   await action('v0');
   await capture(reference, info, '01-boceto-entrada');
@@ -83,7 +108,21 @@ test('Puerta 1 · Entrada, intervención Diamond y exploración', async ({ conte
   await expect(scenario).toHaveValue('block_ac');
   const contextLine = page.locator('[data-region="session"] h3 + p');
   const revision = await contextLine.innerText();
+  await atTop(page);
   await checkLayout(page);
+  await checkWorkTitle(page);
+  await expect(metrics('states')).toBeInViewport({ ratio: 1 });
+  await expect(metrics('paths')).toBeInViewport({ ratio: 1 });
+  await expect(work.locator('.pt4-graph-canvas svg').first()).toBeInViewport({ ratio: 1 });
+  if (info.project.name.endsWith('mobile')) {
+    const more = page.locator('.pt4-v00-rail-more');
+    await expect(more).not.toHaveAttribute('open', '');
+    await more.locator('summary').press('Enter');
+    await expect(more.getByRole('button', { name: 'Expediente A1–A8' })).toBeVisible();
+    await expect(more.getByRole('button', { name: 'Sesión y recuperación' })).toBeVisible();
+    await more.locator('summary').press('Enter');
+    await expect(more).not.toHaveAttribute('open', '');
+  }
   await capture(page, info, '03-candidato-experimentar');
 
   const edge = work.locator('svg [data-action="diamondToggle"]');
@@ -108,7 +147,10 @@ test('Puerta 1 · Entrada, intervención Diamond y exploración', async ({ conte
   await expect(editor).toBeHidden();
   await expect(scenario).toHaveValue('diamond-restored');
   await expect(contextLine).not.toHaveText(revision);
-  await expect(work.locator('[data-comparison-reference]')).toHaveAttribute('data-comparison-reference', 'block_ac');
+  await expect(work.locator('[data-comparison-reference]')).toHaveAttribute(
+    'data-comparison-reference',
+    'block_ac',
+  );
   await expect(metrics('states')).toHaveText('4');
   await expect(metrics('paths')).toHaveText('2');
   await capture(page, info, '03-candidato-variante-confirmada');
@@ -119,6 +161,18 @@ test('Puerta 1 · Entrada, intervención Diamond y exploración', async ({ conte
   await expect(work.locator('select[name="localState"]')).toHaveCount(1);
   await expect(metrics('reach')).toHaveText('4');
   await expect(metrics('candidates')).toHaveText('2');
+  await atTop(page);
+  await checkWorkTitle(page);
+  await expect(work.getByRole('group', { name: 'Sistema explorado', exact: true })).toBeInViewport({
+    ratio: 1,
+  });
+  await expect(metrics('reach')).toBeInViewport({ ratio: 1 });
+  await expect(metrics('candidates')).toBeInViewport({ ratio: 1 });
+  if (info.project.name.endsWith('desktop')) {
+    await expect(work.getByRole('button', { name: 'A → B → D', exact: true })).toBeInViewport({
+      ratio: 1,
+    });
+  }
   const route = work.getByRole('button', { name: 'A → C → D', exact: true });
   await route.click();
   await expect(route).toHaveAttribute('aria-pressed', 'true');

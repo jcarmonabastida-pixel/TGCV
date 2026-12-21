@@ -3155,6 +3155,13 @@ export function presenter(lang) {
         ),
       )
       .join('');
+    const railActions = earlySurface
+      ? `<div class="pt4-v00-rail-extra">
+          ${button(t('Expediente A1–A8', 'Case records A1–A8'), 'openRecords')}
+          ${button(t('Sesión y recuperación', 'Session and recovery'), 'openSession')}
+        </div>`
+      : '';
+    const railStages = chainStages(state, i, local);
     return `
       <div class="pt4-context" data-region="session"${earlySurface ? ' data-r6-bar' : ''}><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
       <span class="pt4-save-state">${runtime.persistence === 'SAVED' ? t('Guardado local', 'Saved locally') : t('Cambios en memoria', 'Changes in memory')}</span></p>
@@ -3250,14 +3257,10 @@ export function presenter(lang) {
         )
         .join('')}</nav>
       ${
-        earlySurface
-          ? `<div class="pt4-v00-rail-extra">
-        ${button(t('Expediente A1–A8', 'Case records A1–A8'), 'openRecords')}
-        ${button(t('Sesión y recuperación', 'Session and recovery'), 'openSession')}
-      </div>`
-          : ''
+        earlySurface && local.compactNavigation
+          ? `<details class="pt4-v00-rail-more"><summary>${t('Expediente, sesión y etapas', 'Case records, session and stages')}</summary>${railActions}${railStages}</details>`
+          : railActions + railStages
       }
-      ${chainStages(state, i, local)}
       </details>
         <section class="pt4-instrument" data-region="work" aria-label="${openArtifact ? t('Expediente', 'Case records') : localized(instruments)[i.instrument]}">
           ${
