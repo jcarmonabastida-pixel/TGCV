@@ -162,6 +162,10 @@ export async function mountDemo(root, lang) {
     const data = focus?.dataset;
     const region = focus?.closest('[data-region]')?.dataset.region;
     const caseId = context.state?.id ?? '';
+    const recoveryFile =
+      activeCase === caseId && !showEntrance && !local.imported
+        ? panel.querySelector('form[data-command="import"] input[type="file"]')
+        : null;
     const forms = [...panel.querySelectorAll('form')];
     const focusFormKey = focusForm ? formKeys(forms)[forms.indexOf(focusForm)] : null;
     const previousDetails = [...panel.querySelectorAll('details')];
@@ -245,6 +249,17 @@ export async function mountDemo(root, lang) {
       (entry) => entry.instrument === 3 && entry.result.operationId === 'FCAPI12',
     )?.result.output;
     panel.innerHTML = render(context, local);
+    const nextRecovery = panel.querySelector('form[data-command="import"]');
+    if (
+      recoveryFile?.files.length &&
+      nextRecovery &&
+      Boolean(recoveryFile.closest('.pt4-entry-action')) ===
+        Boolean(nextRecovery.closest('.pt4-entry-action'))
+    ) {
+      nextRecovery.querySelector('input[type="file"]').replaceWith(recoveryFile);
+      nextRecovery.querySelector('[data-recovery-file-name]').textContent =
+        recoveryFile.files[0].name;
+    }
     for (const figure of panel.querySelectorAll('[data-graph-key]')) {
       const previous = graphViews.get(figure.dataset.graphKey);
       if (!previous) continue;

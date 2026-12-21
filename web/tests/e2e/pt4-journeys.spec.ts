@@ -254,6 +254,16 @@ test('R4-E · formularios laterales contenidos y recuperación operable', async 
     buffer: await readFile((await download.path())!),
   });
   await expect(recovery.locator('[data-recovery-file-name]')).toHaveText(filename);
+  const viewport = page.viewportSize()!;
+  for (const width of [viewport.width >= 1280 ? 1279 : 1280, viewport.width]) {
+    const previousSidebar = await sidebar.elementHandle();
+    await page.setViewportSize({ ...viewport, width });
+    await expect.poll(() => previousSidebar!.evaluate((node) => node.isConnected)).toBe(false);
+    await expect(recovery.locator('[data-recovery-file-name]')).toHaveText(filename);
+  }
+  await openDetails(sidebar);
+  await openDetails(session);
+  await expect(recovery.locator('[data-recovery-file-name]')).toHaveText(filename);
   await expect.poll(checkContainment).toEqual({ outside: [], overlaps: false, reflow: true });
   await session.screenshot({ path: info.outputPath('E-sesion-' + info.project.name + '.png') });
 
