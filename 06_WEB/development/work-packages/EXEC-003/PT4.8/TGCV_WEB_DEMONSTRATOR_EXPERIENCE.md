@@ -1,6 +1,6 @@
-# TGCV Web — Demonstrator Experience v0.3
+# TGCV Web — Demonstrator Experience v0.4
 
-Candidato documental · PT4-DESIGN-CLOSE-001 · 15 diciembre 2026
+Base documental · PT4-DESIGN-CLOSE-001 · 15 diciembre 2026; reconciliación prioritaria R4 · 21 diciembre 2026
 
 Un único demostrador: VALUE estructura el recorrido; Full Chain aporta capacidades computacionales. Este expediente conserva las 87 secciones recuperadas y los 113 identificadores originales. Los bloques de texto mantienen la disposición de la extracción PDF; las páginas SVG conservan las composiciones estáticas de origen. No equivalen a prototipos ejecutables.
 
@@ -13,6 +13,115 @@ Un único demostrador: VALUE estructura el recorrido; Full Chain aporta capacida
 - CLINIC-001: ficción, formalización pendiente; aumento potencial de carga es una tensión, no refutación automática de la reducción de demora. Denominadores y censura pendientes. No atribuir causalidad.
 - ACT: distinguir intento explícito bloqueado, ejecución computacional y realización efectiva; G5 según alcance y evidencia. Las puertas ilustrativas no registran una aceptación real.
 - Los textos históricos de avance y reservas se conservan como fuente, no como estado actual. No se acredita cierre PT4.6 ni PT4.8, implementación, equivalencia de motores o conformidad WCAG.
+
+
+## Reconciliación prioritaria de Dirección · R4 · Opción B (2026-12-21)
+
+**Decisión:** se adopta el rediseño interactivo B como criterio canónico de experiencia del demostrador y alcance del único correctivo consolidado. No se aprueba una mera modernización estética A ni una reconstrucción tecnológica integral C. La presente reconciliación prevalece en los aspectos de interacción sobre las composiciones históricas recuperadas cuando sean incompatibles con el nuevo principio; preserva las 87 secciones, 113 identificadores, capacidades, contratos y significado metodológico de la fuente. Las composiciones concretas aún se deben revisar y aprobar. Véase [registro R4 y alcance del mandato único](R2-HV-003-CRITERIO-EXPERIENCIA-Y-REVISION-R4.md). No implica inicio de ejecución, aprobación de compra, aceptación formal ni cierre.
+
+### Principio rector de experiencia: Show, don't tell. Experiment, don't just read.
+
+En la demo, el resultado útil y su contexto preceden a la entrada de datos. Desde que se abre un caso didáctico, la primera superficie muestra un ejemplo preparado y operativo: grafo, comparador, matriz, traza, resultado o borrador documental pertinente al instrumento. El visitante debe poder identificar y probar la primera acción útil directamente, sin relleno previo de formularios ni paso obligado por la guía. «Desde el primer segundo» es una aspiración de experiencia, no una garantía de latencia no medida: estado inicial útil, carga bajo demanda conservada, respuesta visible y progreso/cancelación cuando corresponda.
+
+```mermaid
+flowchart LR
+  subgraph A["Flujo a sustituir"]
+    direction TB
+    A1["Formulario vacío"] --> A2["Transcribir datos"]
+    A2 --> A3["Registrar o calcular"]
+    A3 --> A4["Buscar e interpretar resultado"]
+  end
+  subgraph B["Opción B · resultado primero"]
+    direction TB
+    B1["Ejemplo precargado y resultado visible"] --> B2["Seleccionar objeto o variable"]
+    B2 --> B3["Editar inline o en popover"]
+    B3 --> B4["Observar cambio y sus límites"]
+    B4 --> B2
+    B4 --> B5["Confirmar registro si procede"]
+  end
+```
+
+La experiencia de caso propio empieza con lienzo vacío accionable, creación mínima y ayudas contextualizadas, no con resultados inventados. Las plantillas, si se adoptan, serán explícitas y separadas. Mantener tres entradas aprobadas, Guiado/Libre y Esencial/Ampliado/Técnico, sin crear aplicaciones o recorridos obligatorios adicionales. Valores precargados no constituyen afirmaciones reales ni confirmaciones del usuario.
+
+### Patrón compartido de interacción y respuesta
+
+| Patrón | Aplicación preferente | Condición |
+|---|---|---|
+| Edición inline | Texto, etiqueta, valor o parámetro simple en su objeto visual | Etiqueta accesible de edición, validación, confirmar/cancelar; no interferir con selección o lectura. |
+| Popover contextual | Configuración breve, condición, filtro o propiedades de un objeto | Anclaje al objeto, foco reversible, cierre y equivalente teclado/táctil; panel/diálogo adaptativo si no cabe. |
+| Manipulación directa | Seleccionar nodos/aristas, crear conexiones, componer secuencias, elegir trayectoria | Operación explícita y alternativa estructurada accesible. Arrastre, reorganización y deshacer/rehacer solo con alcance y contrato verificados. |
+| Inspector/detalle | Metadatos, relaciones, evidencia, fundamento, incertidumbre, procedencia e identificadores | Mostrar información esencial junto al resultado; detalles no ocultan límites materiales ni contradicciones. |
+| Respuesta reactiva | Cambio válido de variable que modifica un resultado computado o representable | Actualización localizada; cálculo pequeño inmediato por objetivo, trabajo costoso asíncrono con estado/progreso y vigencia. |
+| Confirmación explícita | Edición persistente, registro de observación, juicio, decisión, permiso o realización efectiva | Vista previa no equivale a registro. No emitir consentimiento ni autorización automática. |
+
+Los formularios largos dejan de ser la superficie principal. Se admiten editores compactos, formularios estructurados alternativos para accesibilidad y operaciones complejas justificadas (p. ej., importación, formalización, autorización). No todo texto es editable; hacer distinguibles datos derivados, campos de entrada, evidencia aportada, juicio y elementos de solo lectura. Evitar edición ambigua por clic en navegación y evitar creación de revisiones con cada pulsación. Mantener reflow ES/EN, foco, teclado, lector, contraste y tacto, incluso cuando popover se sustituya por panel/diálogo.
+
+```mermaid
+flowchart TB
+  U["Lienzo, tarjeta, matriz, traza o documento"] --> E["Selección + editor contextual"]
+  E --> V{"Cambio válido"}
+  V -->|"No"| D["Diagnóstico junto al campo"]
+  D --> E
+  V -->|"Sí"| P["Borrador / vista previa"]
+  P --> Q{"Requiere cómputo"}
+  Q -->|"No"| R["Representación actualizada"]
+  Q -->|"Sí"| C["Operación coordinada y versionada"]
+  C --> K{"Resultado vigente"}
+  K -->|"Sí"| R
+  K -->|"No"| S["Descartar resultado obsoleto y avisar"]
+  R --> H{"Registrar o continuar probando"}
+  H -->|"Experimentar"| E
+  H -->|"Confirmar"| T["Comando validado y revisión persistida"]
+  T --> R
+```
+
+La distinción entre borrador, escenario, revisión, cálculo, evidencia, juicio, decisión, permiso y realización es vinculante. Si una operación existente es necesariamente mutante (p. ej., creación de escenario), presentar su efecto y confirmación de forma clara, conservar la referencia y usar contratos existentes; no fingir que todos los motores admiten una vista previa sin mutación. Cancelar/restablecer no debe borrar historial. La creación de variantes no autoriza realizar ni implica valor global.
+
+### Arquitectura de integración: capa interactiva, núcleo preservado
+
+```mermaid
+flowchart TB
+  subgraph UI["Presentación TGCV · rediseño B"]
+    SUR["6 superficies dominantes + expediente"]
+    SH["Componentes comunes: edición inline, popover, inspector, comparación, estado vacío"]
+    SUR <--> SH
+    SH <--> AD["Adaptador de interacción: borradores, validación, comandos, foco, vigencia de resultados"]
+  end
+  subgraph EXIST["Arquitectura existente a preservar"]
+    CO["Coordinador de operaciones"]
+    ST["Store y revisiones"]
+    API["Contratos FCAPI / VAPI"]
+    EN["Motores y fixtures de referencia"]
+    PE["Persistencia y recuperación"]
+    CO <--> ST
+    CO <--> API
+    API <--> EN
+    ST <--> PE
+  end
+  AD <--> CO
+  AD <--> ST
+```
+
+Contraste preliminar con SHA técnico R4 `080883f98846063b5338d477dd2a4cc9bde5dc2f`: `web/src/lib/demonstrator/browser.mjs` usa Store/coordinador, operaciones, comandos, vigencia y render completo `panel.innerHTML`; `presentation.mjs` genera controles, formularios, tablas y SVG interactivo; `IntegratedDemonstrator.astro` mantiene apertura bajo demanda. Hay base favorable para reutilizar sin reescribir motor; la actualización localizada, editores accesibles, geometría, foco, equivalencia estructurada y control de borradores requieren ingeniería y pruebas. No se impone framework nuevo ni dependencia sin justificar impacto, licencia, carga y mantenimiento. No cambiar contrato científico por conveniencia visual.
+
+### Superficies y primeras acciones visibles
+
+| Instrumento | Resultado primero en ejemplo preparado | Edición y efecto |
+|---|---|---|
+| Modelizar | Grafo visible, tipos, relaciones y configuraciones | Crear/seleccionar/editar nodo o relación desde lienzo e inspector; validar y mostrar cambios; formalizar explícitamente antes de uso computacional. |
+| Experimentar | Referencia y variante comparables de Diamond | Habilitar/deshabilitar transición, editar condición admitida, generar variante y visualizar diferencia; preservar referencia. |
+| Explorar | Grafo de alcance, estado inicial y candidatas con límites | Elegir estado/objetivo/condiciones, recalcular y resaltar candidatas; transferir explícitamente a Realizar. |
+| Evaluar | Alternativas y matriz comparativa con evidencia contextual | Cambiar criterio o perspectiva, comparar observaciones y límites, editar fundamento; registrar juicio/abstención/decisión y permiso separadamente. No crear puntuación global. |
+| Realizar | Candidata y simulación ilustrativa claramente identificadas, traza navegable | Componer/seleccionar pasos, simular y mostrar primer bloqueo y no ejecutados; editar plan A7 y distinguir ejecución autorizada. |
+| Valorar | Resultados sintéticos/ficticios reconocibles, diferencias y dimensiones no medidas | Seleccionar perspectiva y criterio, proponer registro desde fuente válida, editar juicio y A8. No atribuir causalidad, eficacia, seguridad ni valor global por diferencias ficticias. |
+| Expediente | Borradores contextuales de A1–A8 y evidencia A5 accesibles | Editar texto/propiedades pertinentes sin duplicar entrada, confirmar revisión, volver al objeto origen con foco y posición. |
+
+Diamond: ejemplo mínimo al abrir Experimentar/Explorar: A→C deshabilitada, desde A tres estados alcanzables y una candidata A→B→D; habilitar mediante control junto a transición y obtener cuatro estados y dos candidatas, incluyendo A→C→D. Mostrar que más posibilidades no implican más valor. Las cifras se obtienen del motor válido, no de una maqueta hardcodeada; la geometría y los estados visuales distinguen transición deshabilitada de nodo inalcanzable y transición habilitada no accesible en ese contexto. CLINIC: conservar H1–H6, H-V1, O0–O4, evidencia contradictoria, plan ilustrativo sin autorización, datos ficticios y límites; no ejecutar cálculo sobre formalización pendiente ni inferir causalidad. En cada superficie demostrar al menos una modificación material sin recorrer formulario largo y una forma equivalente de acceso no gráfico.
+
+### Recepción del rediseño
+
+La aceptación evaluará experiencia de primera apertura, interacción fluida sin transcripción de datos derivados, visualización legible de resultados/límites, respuesta y vigencia de cálculo, edición/confirmación/cancelación, foco y continuidad, regresión científica y persistencia. El estándar se aplica a los seis instrumentos, casos preparados y caso propio; no basta con una demostración aislada de Diamond. La guía final se escribirá sobre la versión estabilizada (PT4.11/PT2.7), con capturas reales ES/EN, campos relevantes y ejemplos completos. No exigir rediseños mayores tras la entrega: los ajustes finales previstos son localizados y no sustituyen criterios críticos o aceptación humana.
+
 
 ## Recuperación
 

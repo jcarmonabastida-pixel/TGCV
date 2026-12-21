@@ -1,7 +1,7 @@
 # R2-HV-003 · Criterio de experiencia de Dirección y revisión humana R4
 
-**Versión:** 0.2 · 2026-12-21 (Europe/Madrid).  
-**Estado:** Dirección autoriza la persistencia de los seis puntos de la propuesta y la consolidación de la revisión humana. Consolidación de observaciones humanas de los recorridos Diamond, CLINIC-001 y creación inicial de caso propio. Revisión funcional integral aún pendiente; no acta de aceptación. No constituye mandato de implementación, aprobación de composiciones concretas, autorización presupuestaria, compra, publicación, integración, cierre WP ni sincronización TRACK.
+**Versión:** 0.3 · 2026-12-21 (Europe/Madrid).  
+**Estado:** Dirección autoriza la persistencia de los seis puntos, la consolidación de la revisión humana y la adopción de opción B (rediseño interactivo) como criterio rector del único correctivo; se registra intención de recarga personal de 20 EUR, no realizada ni convertida a créditos. Consolidación de observaciones humanas de los recorridos Diamond, CLINIC-001 y creación inicial de caso propio. Revisión funcional integral aún pendiente; no acta de aceptación. No constituye mandato de implementación, aprobación de composiciones concretas, autorización presupuestaria, compra, publicación, integración, cierre WP ni sincronización TRACK.
 
 ## 0. Propósito y base
 
@@ -67,7 +67,7 @@ Formularios de registro/edición subordinados a las superficies dominantes. Reut
 
 ## 6. Presupuesto
 
-Último control comunicado (durante E): 243 créditos visibles, cuota cinco horas 0 %, semanal 39 % disponible, reserva protegida 110. No es lectura posterior a la entrega ni telemetría de consumo atribuible. Dirección considerará inversión adicional si el alcance y la calidad prevista la justifican. Antes de cualquier decisión: confirmar cuotas/saldo, delimitar trabajo y estimar capacidad real, priorizar cuota ordinaria, preservar reserva y solicitar autorización expresa de cualquier compra o gasto adicional. No se autoriza recarga con este documento. No aumentar el gasto para acumular pruebas sin impacto en calidad de uso.
+Control histórico durante E: 243 créditos visibles, cuota cinco horas 0 %, semanal 39 % disponible, reserva protegida 110. Control actualizado comunicado por Dirección el 21 de diciembre tras conversación: **148 créditos visibles**, límite de cinco horas agotado, recarga personal prevista de **20 EUR**. Descenso neto del contador compartido 95 frente a lectura E, no atribuible de forma precisa a una tarea o modelo. No se dispone de lectura semanal actual ni de equivalencia monetaria confirmada para recarga. Antes de cualquier decisión: confirmar cuotas/saldo, delimitar trabajo y estimar capacidad real, priorizar cuota ordinaria, preservar reserva y solicitar autorización expresa de cualquier compra o gasto adicional. No se autoriza recarga con este documento. No aumentar el gasto para acumular pruebas sin impacto en calidad de uso.
 
 ## 7. Registro humano R4 en curso
 
@@ -113,7 +113,7 @@ Todas las capturas citadas son `image(20261221-HHMMSS).webp`, con HHMMSS indicad
 
 ## 8. Alcance consolidado propuesto para el único correctivo
 
-Los bloques siguientes son requisitos/resultados de experiencia propuestos a Dirección, no diseños cerrados ni ampliaciones técnicas autorizadas. Alta = afecta primera experiencia, integridad semántica, tarea principal o legibilidad; media = mejora contextual. La asignación literal FID/HV/AB-R se cotejará con fuentes y código antes de fijar mandato.
+Los bloques siguientes incorporan la decisión de Dirección de adoptar B; son requisitos/resultados de experiencia, no diseños cerrados ni ampliaciones técnicas autorizadas fuera de B. Aplicar prioritariamente la reconciliación R4 de Experience y §9 de este registro. Alta = afecta primera experiencia, integridad semántica, tarea principal o legibilidad; media = mejora contextual. La asignación literal FID/HV/AB-R se cotejará con fuentes y código antes de fijar mandato.
 
 | Bloque | Entregable y condiciones de recepción |
 |---|---|
@@ -147,3 +147,43 @@ Composiciones de escritorio y móvil para las seis superficies, entrada, estado 
 - Accesibilidad humana, reflow móvil, ES/EN, temas y navegación integrada Home/Playground/MOI, buscador, libro PREVIEW_ONLY y legal; revisar controles y archivos JSON donde sea pertinente.
 - Reconciliar evidencia histórica y nueva por ID, SHA y configuración; 63 FID, 113 HV y ocho AB-R; 25 FID PARTIAL/38 NOT RUN del diferencial R4, ocho AB-R PARTIAL, CAS 15 PARTIAL/1 NOT RUN, Q 29 PARTIAL/3 NOT RUN y siete PASS históricos no equivalen a cierre. Firefox Q28 sin pasada acumulativa reproducible. Cotejar con expediente y mandato; no convertir conteos en aceptación.
 - Siguiente puerta: contraste de alcance/diseño con canónicos y código, estimación/budget actualizado y aprobación explícita por Dirección del mandato único. No iniciar Codex, QA adicional, recarga, desarrollo, merge, publicación, cierre ni TRACK por este depósito.
+
+## 9. Decisión B · alcance y preparación del mandato consolidado
+
+Dirección adopta B: resultado primero, ejemplos operativos de arranque y edición directa inline, popover, manipulación e inspector; actualización reactiva del resultado. Véase [Experience v0.4, reconciliación R4](TGCV_WEB_DEMONSTRATOR_EXPERIENCE.md#reconciliación-prioritaria-de-dirección--r4--opción-b-2026-12-21), con diagramas de flujo, respuesta y arquitectura. Este criterio atraviesa C01–C12 y prevalece sobre limitar el correctivo a formularios modernizados. A y C descartados como estrategias del mandato. No convertir decisiones, datos sintéticos ni ejemplos ficticios en hechos/autorizaciones; el caso propio vacío sigue siendo vacío accionable.
+
+**Objetivo de entrega en un único mandato:** candidato R5 (identificador de trabajo propuesto, a fijar en el mandato) casi listo para aceptación, con las seis superficies coherentes, casos didácticos completos y operativos de inicio, caso propio, expediente, recuperación, UX integrada ES/EN, visualizaciones y pruebas sobre un SHA exacto. No entregar un PoC de Diamond como sustituto del alcance; las comprobaciones intermedias no son mandatos distintos. Los ajustes finales esperados serán de detalle visual/editorial o reservas expresamente delimitadas, nunca fallos críticos de navegación, integridad, cálculo, permisos, accesibilidad o tareas principales. No prometer ausencia de defectos ni declarar aceptación anterior a recepción humana.
+
+### Secuencia interna del único mandato (borrador de control, ejecución no autorizada)
+
+```mermaid
+flowchart LR
+  A["1. Cotejo canónico + diseño común"] --> B["2. Componentes interactivos compartidos"]
+  B --> C["3. Seis instrumentos + expediente + sesión"]
+  C --> D["4. Recorridos completos y pulido integrado"]
+  D --> E["5. QA focalizada + acumulativa + evidencia"]
+  E --> F["6. Entrega candidata única"]
+  F --> G["Recepción humana y ajustes finales delimitados"]
+```
+
+- **Admisión:** partir del SHA técnico R4 exacto indicado en §0; identificar rama aislada autorizada, comparar inventario literal FID/HV/AB-R y contratos, preservar datos existentes. Preparar composiciones de los seis instrumentos y patrones adaptativos (vacío/precarga/edición, foco, comparación, errores y permisos) antes de modificación funcional. Aprobación de Dirección de diseño y mandato con presupuesto operativo confirmado.
+- **Fundación común:** construir componentes de edición inline/menú contextual/inspector y capa de actualización localizada, compatible con Store/coordinador, vigencia y persistencia, estado de borrador, validación y accesibilidad; evitar duplicar motor o componentes por instrumento. Prueba focalizada vertical con Diamond control A→C, demostrando recálculo real y trazabilidad. Es checkpoint de reducción de riesgo, no PoC separado ni entrega final.
+- **Cobertura completa:** implementar C01–C11 de forma integrada; reutilizar patrones en los seis instrumentos, CLINIC, caso propio y expediente, transferencia y recuperación; aplicar mejoras de gráficos, secuencias y matrices, terminología y semántica. Cada superficie tiene primera acción útil directamente accesible, resultado visible, edición contextual y confirmación cuando proceda; no formularios extensos como interacción principal. Distinguir entradas editables de derivados y fuentes de solo lectura. No hacer todos los campos clicables indiscriminadamente.
+- **Recepción técnica:** ejecutar revisiones dirigidas por diferencias durante el desarrollo y pasada acumulativa final misma revisión; pruebas de concurrencia/obsolescencia, aislamiento, versiones, permisos y resultados del motor, teclado/foco/tacto/reflow/temas/ES-EN, navegación contextual, regresión Home/MOI/Starlight/buscador/libro/legal. Resolver o delimitar Firefox Q28 sin declarar PASS ficticio. Conservar evidencia de tareas y capturas reales, trazabilidad; verificar métricas de respuesta inicial y cambios sin fijar latencia antes de medir. La guía definitiva C12 se prepara con la versión estabilizada: capturas y ejemplos reales, no diseño de guía como sustituto de interacción.
+- **Salida:** una entrega candidata completa en rama autorizada, informe breve de requisitos/resultado y diferencias, instrucciones reproducibles, lista de reservas por gravedad y coste/estado de créditos. Direccion conserva aceptación PT4.11, publicación/integración/cierre/actualización TRACK por puertas separadas. Evitar nuevas rondas de diseño durante implementación salvo bloqueo crítico, conflicto de contrato o exceso presupuestario.
+
+### Presupuesto orientativo de B (no telemetría)
+
+| Bloque de planificación | Créditos orientativos |
+|---|---:|
+| Diseño integrado | 15–25 |
+| Componentes de edición y reacción comunes | 25–35 |
+| Seis instrumentos y expediente | 50–70 |
+| Navegación, precargas y sesiones | 15–20 |
+| QA, accesibilidad y regresión | 25–30 |
+| Contingencia | 30–40 |
+| Total de envolvente preliminar | 160–220 |
+
+Saldo 148, reserva histórica protegida 110 (no se modifica): 38 disponibles sobre reserva antes de recarga; si toda la envolvente consumiera créditos, faltaría aritméticamente 122–182 créditos para preservar esa reserva. No es previsión de consumo: usar cuota ordinaria primero; la recarga prevista 20 EUR no se traduce a créditos sin la lectura real de Dirección. No presumir suficiencia de recarga ni precio vigente. No comprar ni gastar de oficio. Antes de lanzar, registrar saldo tras recarga (si se realiza), cuotas, límite autorizado y reserva; recalibrar estimación según alcance técnico y capacidad, sin recortar garantías críticas. Checkpoints internos al cerrar diseño/fundación, cobertura de instrumentos, pre-QA y entrega; registrar saldo comunicado y diferencia del contador compartido sin atribuirla como consumo exclusivo. Si límite/reserva en riesgo o bloqueo técnico, parada y consulta a Dirección; no dividir en nuevos mandatos de implementación salvo autorización por cambio material.
+
+Diagramas canónicos de flujo y arquitectura en Experience v0.4; este expediente conserva las observaciones humanas R4 y criterios C01–C12. La autorización del planteamiento B y custodia documental no es autorización para lanzar el mandato ni para comprar créditos.
