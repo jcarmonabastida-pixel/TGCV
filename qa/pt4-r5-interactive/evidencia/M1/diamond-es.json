@@ -1,0 +1,49 @@
+{
+  "browser": "Chrome Cloud",
+  "lang": "es",
+  "viewport": 1180,
+  "checks": [
+    {
+      "at": "initial",
+      "dialog": false,
+      "focus": null,
+      "paths": "1",
+      "restricted": "blocked",
+      "scenario": "block_ac",
+      "session": "Revisión 1 · Cálculo sintético\n      Guardado local",
+      "states": "3"
+    },
+    {
+      "at": "preview",
+      "dialog": true,
+      "focus": "enabled",
+      "paths": "2",
+      "restricted": "blocked",
+      "scenario": "block_ac",
+      "session": "Revisión 1 · Cálculo sintético\n      Guardado local",
+      "states": "4"
+    },
+    {
+      "at": "cancel",
+      "dialog": false,
+      "focus": "diamond",
+      "paths": "1",
+      "restricted": "blocked",
+      "scenario": "block_ac",
+      "session": "Revisión 1 · Cálculo sintético\n      Guardado local",
+      "states": "3"
+    },
+    {
+      "at": "confirm",
+      "dialog": false,
+      "focus": null,
+      "paths": "2",
+      "ref": "block_ac",
+      "restricted": "blocked",
+      "scenario": "diamond-restored",
+      "session": "Revisión 3 · Cálculo sintético\n      Guardado local",
+      "states": "4",
+      "unchangedDisabled": true
+    }
+  ]
+}
