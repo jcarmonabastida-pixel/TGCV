@@ -1059,3 +1059,27 @@ main:has(.pt4-active) > .hero,
 .pt4-demo .pt4-sequence-bar li {
   padding-inline-start: 0.1rem;
 }
+
+.pt4-demo .pt4-session-shortcuts {
+  align-items: center;
+}
+
+.pt4-demo .pt4-session-shortcuts button {
+  white-space: normal;
+}
+
+.pt4-demo [data-region='work-document'] > .pt4-record-links {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin-block-end: 0.75rem;
+}
+
+.pt4-demo [data-unsaved-document] {
+  border-inline-start: 2px solid var(--color-tg);
+  padding-inline-start: 0.6rem;
+}
+
+@media (max-width: 767px) {
+  .pt4-demo .pt4-session-shortcuts {
+    grid-column: 1 / -1;
+  }
+}

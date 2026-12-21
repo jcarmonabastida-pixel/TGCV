@@ -13,14 +13,14 @@ const locales = [
     path: '/experimenta/',
     lang: 'es',
     diamond: 'Abrir Diamond',
-    clinic: 'Abrir CLINIC-001',
+    clinic: 'Explorar caso clínico',
     tools: 'Instrumentos',
   },
   {
     path: '/en/experiment/',
     lang: 'en',
     diamond: 'Open Diamond',
-    clinic: 'Open CLINIC-001',
+    clinic: 'Explore the clinical case',
     tools: 'Instruments',
   },
 ] as const;
@@ -190,7 +190,7 @@ test('Q31 · Home loads without the interactive workspace; Experimenta defers it
 
 test('Q14 Q28 · a VSM graph node and its structured editor share identity', async ({ page }) => {
   await page.goto('/experimenta/');
-  await page.getByRole('button', { name: 'Abrir CLINIC-001' }).click();
+  await page.getByRole('button', { name: 'Explorar caso clínico' }).click();
   const workspace = page.locator('[data-workspace]');
   const node = workspace.locator('svg [data-vsm-node="E01"]');
   await node.focus();
@@ -423,4 +423,40 @@ test('R5 M2 · CLINIC contrapone criterios, mantiene A7 propuesto y muestra deno
     '−3 pp',
   ])
     await expect(indicators).toContainText(outcome);
+});
+
+test('R5 M3 · el expediente recupera foco, borrador y contexto de CLINIC', async ({ page }) => {
+  await page.goto('/experimenta/');
+  await page.locator('[data-case=clinic]').click();
+  const work = page.locator('[data-workspace]');
+  await work.getByRole('button', { name: 'LEARN', exact: true }).click();
+  await expect(work.getByRole('heading', { name: 'Valorar', exact: true })).toBeVisible();
+  const opener = work.getByRole('button', { name: 'Revisar borrador A8', exact: true });
+  await opener.click();
+  const document = work.locator('form[data-command=artifact]');
+  const draft = 'QA · pregunta abierta pendiente de contraste';
+  await document.getByRole('textbox', { name: 'Contenido' }).fill(draft);
+  await expect(work.locator('[data-unsaved-document]')).toBeVisible();
+  await work.getByRole('button', { name: 'Volver al instrumento' }).click();
+  await expect(opener).toBeFocused();
+  await expect(work.getByRole('button', { name: 'LEARN', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await work.locator('select[name=depth]').selectOption('expanded');
+  await page.reload();
+  await expect(work).toBeHidden();
+  await page.locator('[data-case=recover]').click();
+  await work.locator('form[data-command=resumeCase] button').click();
+  await expect(work.locator('select[name=depth]')).toHaveValue('expanded');
+  await expect(work.getByRole('heading', { name: 'Valorar', exact: true })).toBeVisible();
+  await opener.click();
+  await expect(document.getByRole('textbox', { name: 'Contenido' })).toHaveValue(draft);
+  await work.getByRole('button', { name: 'Volver al instrumento' }).click();
+  await work
+    .locator('[data-region=work-surface]')
+    .getByRole('button', { name: 'Volver a SENSE' })
+    .click();
+  await expect(work.getByRole('heading', { name: 'Modelizar', exact: true })).toBeVisible();
+  await expect(work.locator('[data-clinic-phase=SENSE] select option')).toHaveCount(6);
 });

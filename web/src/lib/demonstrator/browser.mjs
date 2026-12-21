@@ -27,6 +27,8 @@ import { displaysResult, resultContext } from './result-context.mjs';
 import { presenter } from './presentation.mjs';
 import { createStore, newCase } from './store.mjs';
 import { newId } from './value.mjs';
+import { clinicInstruments } from './value-orientation.mjs';
+import { restorableInteraction, workspaceSession } from './workspace-session.mjs';
 import { workspaceRenderer } from './workspace-dom.mjs';
 
 const mapInputs = new Set([
@@ -96,13 +98,8 @@ export async function mountDemo(root, lang) {
   const graphViews = new Map();
   let activeCase = null;
   let recovering = true;
-  const interactionKey = 'tgcv-integrated-interaction';
-  let priorInteraction = null;
-  try {
-    priorInteraction = JSON.parse(globalThis.sessionStorage.getItem(interactionKey));
-  } catch {
-    /* Interaction preferences are optional. */
-  }
+  const session = workspaceSession(() => globalThis.sessionStorage);
+  let artifactOrigin;
 
   function message(value, error = false, code = '') {
     local.diagnostic = code;
@@ -335,7 +332,7 @@ export async function mountDemo(root, lang) {
     const region = focus?.closest('[data-region]')?.dataset.region;
     const caseId = context.state?.id ?? '';
     const recoveryFile =
-      activeCase === caseId && !showEntrance && !local.imported
+      activeCase === caseId && !showEntrance
         ? panel.querySelector('form[data-command="import"] input[type="file"]')
         : null;
     const forms = [...panel.querySelectorAll('form')];
@@ -379,18 +376,11 @@ export async function mountDemo(root, lang) {
       openDetails.clear();
       graphViews.clear();
       local.artifactOpen = null;
+      artifactOrigin = null;
     }
     activeCase = caseId;
-    if (!recovering && caseId) {
-      try {
-        globalThis.sessionStorage.setItem(
-          interactionKey,
-          JSON.stringify({ caseId, interaction: context.interaction }),
-        );
-      } catch {
-        /* Session preferences may be unavailable. */
-      }
-    }
+    if (!recovering && caseId && !showEntrance && !local.entryMode)
+      session.saveInteraction(caseId, context.interaction);
 
     panel.hidden = showEntrance;
     root.dataset.entryOpen = String(!showEntrance);
@@ -422,6 +412,8 @@ export async function mountDemo(root, lang) {
       (entry) => entry.instrument === 3 && entry.result.operationId === 'FCAPI12',
     )?.result.output;
     prepareSurface(context);
+    const open = local.artifactOpen && artifactDocument(context.state, local.artifactOpen);
+    local.artifactDraft = open ? session.draft(caseId, open) : null;
     updateWorkspace(render(context, local), sameCase);
     const nextRecovery = panel.querySelector('form[data-command="import"]');
     if (
@@ -446,7 +438,7 @@ export async function mountDemo(root, lang) {
     const nextKeys = formKeys(next);
     next.forEach((entry, i) => {
       const draft = formDrafts.get(nextKeys[i]);
-      if (!draft || entry.dataset.dirty === 'true') return;
+      if (!draft || entry.dataset.dirty === 'true' || entry.dataset.command === 'artifact') return;
       entry.dataset.dirty = 'true';
       for (const field of draft) {
         const node = [...entry.elements].find(
@@ -958,18 +950,99 @@ export async function mountDemo(root, lang) {
     if (!file?.text || file.size > 8 * 1024 * 1024) throw new Error('PACKAGE_SIZE_LIMIT');
     return file.text();
   }
+  function artifactDocument(state, code) {
+    const cycle = state?.cycles.find(({ id }) => id === state.activeCycle);
+    const artifact = cycle?.artifacts[code];
+    return cycle && artifact
+      ? { cycle: cycle.id, code, locale: lang, revision: artifact.revision }
+      : null;
+  }
+
+  function restoreInteraction(state, preferred = session.interaction(state?.id)) {
+    const restored = restorableInteraction(state, preferred);
+    if (!restored) return;
+    try {
+      store.navigate(restored);
+    } catch {
+      // An older session can contain a view or navigation value unsupported in this version.
+    }
+  }
+
+  function revealFocus(target) {
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }
+
+  function focusWorkspace() {
+    revealFocus(panel.querySelector('[data-region="work"] h4') ?? panel);
+  }
+
+  function openArtifact(code, trigger) {
+    const state = store.state();
+    if (!artifactDocument(state, code)) return;
+    if (!local.artifactOpen) {
+      const region = trigger.closest('[data-region]')?.dataset.region;
+      const triggers = [...panel.querySelectorAll('button[data-action]')].filter(
+        (button) =>
+          button.dataset.action === trigger.dataset.action &&
+          button.dataset.code === trigger.dataset.code &&
+          button.closest('[data-region]')?.dataset.region === region,
+      );
+      artifactOrigin = {
+        caseId: state.id,
+        interaction: store.current().interaction,
+        region,
+        action: trigger.dataset.action,
+        code: trigger.dataset.code,
+        index: triggers.indexOf(trigger),
+        left: globalThis.scrollX,
+        top: globalThis.scrollY,
+      };
+    }
+    local.artifactOpen = code;
+    display();
+    focusWorkspace();
+  }
+
+  function closeArtifact() {
+    const origin = artifactOrigin;
+    artifactOrigin = null;
+    local.artifactOpen = null;
+    if (origin && origin.caseId === store.state()?.id) {
+      restoreInteraction(store.state(), origin.interaction);
+      const triggers = [...panel.querySelectorAll('button[data-action]')].filter(
+        (button) =>
+          button.dataset.action === origin.action &&
+          button.dataset.code === origin.code &&
+          button.closest('[data-region]')?.dataset.region === origin.region,
+      );
+      const target = triggers[origin.index];
+      (target?.getClientRects().length
+        ? target
+        : panel.querySelector('[data-region="work"] h4')
+      )?.focus({ preventScroll: true });
+      globalThis.scrollTo({ left: origin.left, top: origin.top, behavior: 'instant' });
+    } else {
+      display();
+      focusWorkspace();
+    }
+  }
+
   async function create(id, name) {
+    if (id === 'own' && !name) throw new Error('CASE_NAME_REQUIRED');
     resetResults();
-    showEntrance = false;
-    local.entryMode = null;
     local.imported = null;
     await store.addCase(newCase(caseTemplate(id, lang, name)));
+    showEntrance = false;
+    local.entryMode = null;
     if (id === 'diamond') {
       store.navigate({ phase: 2, instrument: 2, caseActivity: 0 });
       await operation('FCAPI08');
+    } else {
+      store.navigate({ phase: 0, instrument: 0 });
     }
-    if (id === 'clinic') store.navigate({ phase: 0, instrument: 0 });
-    panel.focus();
+    focusWorkspace();
   }
 
   async function openEntry(kind) {
@@ -985,7 +1058,7 @@ export async function mountDemo(root, lang) {
     for (let node = target?.parentElement; node && node !== panel; node = node.parentElement) {
       if (node.matches('details')) node.open = true;
     }
-    (target ?? panel).focus();
+    revealFocus(target ?? panel);
   }
 
   async function submit(action, data) {
@@ -995,23 +1068,48 @@ export async function mountDemo(root, lang) {
     switch (action) {
       case 'createOwn':
         return create('own', data.name.trim());
-      case 'resumeCase':
+      case 'resumeCase': {
+        const previous = session.interaction(data.activeCase);
         if (state?.id !== data.activeCase) {
           resetResults();
           await store.activate(data.activeCase);
         }
         local.entryMode = null;
+        showEntrance = false;
+        restoreInteraction(store.state(), previous);
         display();
-        panel.focus();
+        focusWorkspace();
         return;
+      }
       case 'import':
         local.imported = await coordinator.inspectImport(await readFile(data.file));
-        return display();
-      case 'artifact':
-        return store.command('editArtifact', {
-          code: data.code,
-          patch: { text: data.text, status: data.status },
-        });
+        display();
+        panel.querySelector('[data-import-review] h4')?.focus();
+        return;
+      case 'artifact': {
+        const document = artifactDocument(state, data.code);
+        if (!document) throw new Error('STALE_RESULT');
+        const prior = state.cycles.find(({ id }) => id === document.cycle).artifacts[data.code];
+        const text =
+          prior.text && typeof prior.text === 'object'
+            ? { ...prior.text, [lang]: data.text }
+            : data.text;
+        const result = await store.command(
+          'editArtifact',
+          {
+            code: data.code,
+            patch: { text, status: data.status },
+          },
+          { id: state.id, revision: state.revision },
+        );
+        if (!result) throw new Error('STALE_RESULT');
+        if (store.current().runtime.persistence === 'SAVED')
+          session.saveDraft(state.id, document, null);
+        const editor = panel.querySelector('form[data-command="artifact"]');
+        if (editor) editor.dataset.dirty = 'false';
+        display();
+        return;
+      }
       case 'vsmElement': {
         const vsm = clone(state.vsm);
         vsm.summary = state.cycles.find(({ id }) => id === state.activeCycle).artifacts.A3.text;
@@ -1232,6 +1330,7 @@ export async function mountDemo(root, lang) {
         'La huella del paquete no coincide.',
         'The package fingerprint does not match.',
       ),
+      CASE_NAME_REQUIRED: t('Escribe un nombre para tu caso.', 'Enter a name for your case.'),
       CASE_NOT_FOUND: t('No se encontró el caso guardado.', 'The saved case could not be found.'),
       CASE_ID_CONFLICT: t(
         'Ya existe un caso con esa identidad.',
@@ -1264,10 +1363,25 @@ export async function mountDemo(root, lang) {
     display();
   }
 
-  panel.addEventListener('input', (event) => {
+  function rememberFormDraft(event) {
     const form = event.target.closest('form');
-    if (form) form.dataset.dirty = 'true';
-  });
+    if (!form) return;
+    form.dataset.dirty = 'true';
+    if (form.dataset.command !== 'artifact') return;
+    const state = store.state();
+    const { code, text, status } = Object.fromEntries(new globalThis.FormData(form));
+    const document = artifactDocument(state, code);
+    if (!document) return;
+    const draft = session.draft(state.id, document);
+    session.saveDraft(state.id, document, {
+      text,
+      status,
+      revision: draft?.revision ?? document.revision,
+    });
+    const flag = form.parentElement.querySelector('[data-unsaved-document]');
+    if (flag) flag.hidden = false;
+  }
+  panel.addEventListener('input', rememberFormDraft);
   panel.addEventListener('submit', async (event) => {
     const form = event.target.closest('form[data-command]');
     if (!form) return;
@@ -1311,6 +1425,7 @@ export async function mountDemo(root, lang) {
 
   panel.addEventListener('change', async (event) => {
     const { name, value } = event.target;
+    if (event.target.form?.dataset.command === 'artifact') rememberFormDraft(event);
     if (name === 'file' && event.target.form?.dataset.command === 'import') {
       event.target.form.querySelector('[data-recovery-file-name]').textContent =
         event.target.files[0]?.name ?? '';
@@ -1466,11 +1581,7 @@ export async function mountDemo(root, lang) {
           navigateToInstrument({ instrument: 4 });
           return editInstrument(panel.querySelector('[data-editor-key="plan"]'));
         case 'clinicLearn':
-          navigateToInstrument({ instrument: 5 });
-          local.artifactOpen = 'A8';
-          display();
-          panel.querySelector('[data-region="work"] h4')?.focus();
-          return;
+          return openArtifact('A8', button);
         case 'scenarioTransition':
           return editScenarioTransition(button);
         case 'candidateTransfer': {
@@ -1534,18 +1645,23 @@ export async function mountDemo(root, lang) {
           });
         }
         case 'artifactOpen':
-          local.artifactOpen = button.dataset.code;
-          display();
-          panel.querySelector('[data-region="work"] h4')?.focus();
+          return openArtifact(button.dataset.code, button);
+        case 'closeArtifact':
+          return closeArtifact();
+        case 'openRecords': {
+          const sidebar = panel.querySelector('details[data-region="context"]');
+          const records = sidebar.querySelector('details[data-region="records"]');
+          sidebar.open = true;
+          records.open = true;
+          records.querySelector('summary').focus();
           return;
-        case 'closeArtifact': {
-          const code = local.artifactOpen;
-          local.artifactOpen = null;
-          display();
-          const source = [...panel.querySelectorAll('button[data-action="artifactOpen"]')].find(
-            (item) => item.dataset.code === code && item.getClientRects().length,
-          );
-          (source ?? panel.querySelector('[data-region="work"] h4'))?.focus();
+        }
+        case 'openSession': {
+          const sidebar = panel.querySelector('details[data-region="context"]');
+          const recovery = sidebar.querySelector('details[data-region="recovery"]');
+          sidebar.open = true;
+          recovery.open = true;
+          recovery.querySelector('summary').focus();
           return;
         }
         case 'graphZoom': {
@@ -1559,11 +1675,21 @@ export async function mountDemo(root, lang) {
           showEntrance = true;
           local.entryMode = null;
           local.imported = null;
+          local.artifactOpen = null;
+          artifactOrigin = null;
+          message('');
           display();
-          root.querySelector('.pt4-entrance button')?.focus();
+          revealFocus(root.querySelector('.pt4-entrance button'));
           return;
-        case 'phase':
-          return store.navigate({ phase: Number(button.dataset.index) });
+        case 'phase': {
+          const phase = Number(button.dataset.index);
+          if (store.state().templateId !== 'CLINIC-001') return store.navigate({ phase });
+          local.artifactOpen = null;
+          artifactOrigin = null;
+          navigateToInstrument({ phase, instrument: clinicInstruments[phase] });
+          if (button.closest('[data-region="work"]')) focusWorkspace();
+          return;
+        }
         case 'instrument':
           local.artifactOpen = null;
           return navigateToInstrument({ instrument: Number(button.dataset.index) });
@@ -1589,7 +1715,9 @@ export async function mountDemo(root, lang) {
           return fileDownload('tgcv-expediente.json', await coordinator.exportCase());
         case 'confirmImport': {
           const preview = local.imported;
+          if (!preview) return;
           local.imported = null;
+          display();
           resetResults();
           const restored = await coordinator.confirmImport(preview);
           if (preview.type === 'case' && restored) {
@@ -1601,7 +1729,9 @@ export async function mountDemo(root, lang) {
         }
         case 'cancelImport':
           local.imported = null;
-          return display();
+          display();
+          panel.querySelector('form[data-command="import"] button')?.focus();
+          return;
         default:
           break;
       }
@@ -1620,25 +1750,7 @@ export async function mountDemo(root, lang) {
   });
   store.subscribe(display);
   await store.load();
+  restoreInteraction(store.state());
   recovering = false;
-  if (priorInteraction && priorInteraction.caseId === store.state()?.id) {
-    const { interaction } = priorInteraction;
-    if (
-      interaction &&
-      ['free', 'guided'].includes(interaction.mode) &&
-      ['essential', 'expanded', 'detail'].includes(interaction.depth)
-    ) {
-      try {
-        store.navigate({
-          ...interaction,
-          scenario: store.state().model?.scenarios.some((item) => item.id === interaction.scenario)
-            ? interaction.scenario
-            : 'baseline',
-        });
-      } catch {
-        /* Ignore unusable restored preferences. */
-      }
-    }
-  }
   return { openEntry, store };
 }

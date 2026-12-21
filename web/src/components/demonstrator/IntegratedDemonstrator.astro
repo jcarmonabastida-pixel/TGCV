@@ -7,14 +7,14 @@ const labels =
   lang === 'es'
     ? [
         'Abrir Diamond',
-        'Abrir CLINIC-001',
+        'Explorar caso clínico',
         'Crear caso propio',
         'Espacio de trabajo',
         'Recuperar caso o paquete',
       ]
     : [
         'Open Diamond',
-        'Open CLINIC-001',
+        'Explore the clinical case',
         'Create a case',
         'Workspace',
         'Recover a case or package',
@@ -75,11 +75,15 @@ const labels =
       const trigger = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-case]');
       if (!trigger || opening) return;
       const status = root.querySelector('[data-demo-status]');
+      const openingMessage =
+        root.dataset.language === 'es' ? 'Abriendo espacio de trabajo…' : 'Opening workspace…';
       try {
         opening = true;
         trigger.disabled = true;
+        if (status) status.textContent = openingMessage;
         const app = await initialize();
         await app.openEntry(trigger.dataset.case);
+        if (status?.textContent === openingMessage) status.textContent = '';
       } catch {
         if (status)
           status.textContent =

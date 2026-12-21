@@ -157,6 +157,7 @@ test('R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados fictici
   await work.locator('[data-action=closeArtifact]').click();
 
   card = await go('LEARN');
+  const indicators = work.locator('[data-clinic-indicators]');
   for (const value of [
     '56/200 · 28%',
     '36/200 · 18%',
@@ -164,10 +165,10 @@ test('R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados fictici
     '30/200 · 15%',
     '24/200 · 12%',
   ])
-    await expect(card.getByRole('cell', { name: value, exact: true }).first()).toBeVisible();
-  await expect(card).toContainText('priority denominator is assumed');
+    await expect(indicators).toContainText(value);
+  await expect(indicators).toContainText('priority denominator is assumed');
   if (info.project.name === 'chromium-desktop')
-    await card.screenshot({ path: info.outputPath('D-CLINIC-EN-learn.png') });
+    await indicators.screenshot({ path: info.outputPath('D-CLINIC-EN-learn.png') });
   await card.locator('[data-code=A8]').click();
   await work.locator('form[data-command=artifact] textarea').fill('QA A8 draft');
   await work.locator('[data-action=closeArtifact]').click();

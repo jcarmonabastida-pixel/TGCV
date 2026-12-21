@@ -3,7 +3,7 @@ import { diamondComparison, diamondPathsToGoal } from './diamond-experiment.mjs'
 import { clinicChecks, clinicPlan, clinicPrompts, diamondPrompts } from './journey-copy.mjs';
 import { graphLayout } from './graph-layout.mjs';
 import { clinicIndicator, reachableOptions, routeThrough } from './instrument-drafts.mjs';
-import { orientation } from './value-orientation.mjs';
+import { clinicInstruments, orientation } from './value-orientation.mjs';
 import { resultContext } from './result-context.mjs';
 import { artifactIds, epistemic, phases, primaryArtifacts, views, vsmView } from './value.mjs';
 
@@ -398,14 +398,46 @@ export function presenter(lang) {
     'Choose or recover a case to begin.',
   );
 
-  function artifactEditor(cycle, code) {
+  function artifactEditor(state, cycle, code, draft) {
     const artifact = cycle.artifacts[code];
+    const records =
+      code === 'A5' ? state.evidence.filter(({ cycleId }) => cycleId === cycle.id) : [];
+    const staleDraft = draft && draft.revision !== artifact.revision;
     return (
-      `<p class="pt4-artifact-state">${escape(displayCode(artifact.status))} · ${t('Revisión documental', 'Document revision')} ${escape(artifact.revision)}</p>` +
+      `<p class="pt4-artifact-state">${escape(displayCode(artifact.status))} · ${t('Revisión documental', 'Document revision')} ${escape(artifact.revision)} · ${escape(displayCode(artifact.nature))}</p>` +
+      (state.source
+        ? `<p>${t('Procedencia', 'Provenance')} · ${escape(state.source.description ?? state.name)}</p>`
+        : '') +
+      (records.length
+        ? recordList(records, [
+            ['statement', t('Evidencia', 'Evidence')],
+            ['direction', t('Relación', 'Relationship')],
+            ['context', t('Contexto', 'Context')],
+            ['source', t('Fuente', 'Source')],
+            ['limitations', t('Límites', 'Limitations')],
+          ])
+        : '') +
+      `<p data-unsaved-document role="status"${draft ? '' : ' hidden'}>${
+        staleDraft
+          ? t(
+              'Borrador local de una revisión anterior. Contrástalo con la revisión guardada antes de registrar.',
+              'Local draft from an earlier revision. Compare it with the saved revision before recording.',
+            )
+          : t(
+              'Borrador local pendiente de guardar en el expediente.',
+              'Local draft awaiting a save to the case record.',
+            )
+      }</p>` +
+      (staleDraft
+        ? detail(
+            t('Consultar revisión guardada', 'Inspect saved revision'),
+            `<p>${escape(l(artifact.text))}</p>`,
+          )
+        : '') +
       form(
         'artifact',
         `<input type="hidden" name="code" value="${code}">` +
-          text('text', t('Contenido', 'Content'), l(artifact.text)) +
+          text('text', t('Contenido', 'Content'), draft?.text ?? l(artifact.text)) +
           select(
             'status',
             t('Estado documental', 'Document status'),
@@ -413,7 +445,7 @@ export function presenter(lang) {
               ['DRAFT', t('Borrador', 'Draft')],
               ['REVIEWED', t('Revisado', 'Reviewed')],
             ],
-            artifact.status,
+            draft?.status ?? artifact.status,
           ),
         save,
       ) +
@@ -1333,7 +1365,8 @@ export function presenter(lang) {
     })}
     <div class="pt4-buttons">${button(t('Calcular accesibilidad', 'Compute accessibility'), 'inspect')}
     ${button(t('Explorar trayectorias', 'Explore trajectories'), 'explore')}
-    ${result?.scenario && view !== 'paths' ? button(t('Ver candidatas', 'View candidates'), 'viewPaths') : ''}</div>
+    ${result?.scenario && view !== 'paths' ? button(t('Ver candidatas', 'View candidates'), 'viewPaths') : ''}
+    ${state.templateId === 'Diamond' ? button(t('Probar A → C', 'Try A → C'), 'guideWork', 'data-index="1"') : ''}</div>
     ${
       result?.scenario
         ? `<div class="pt4-reach-summary">
@@ -2885,7 +2918,20 @@ export function presenter(lang) {
 
   function caseReading(state, i, local) {
     if (state.templateId === 'Diamond') return diamondReading(state, i, local);
-    if (state.templateId === 'CLINIC-001') return clinicReading(state, i);
+    if (state.templateId === 'CLINIC-001') {
+      const instrument = clinicInstruments[i.phase];
+      if (instrument === i.instrument) return clinicReading(state, i);
+      const phase = phaseTitles[i.phase][languageIndex];
+      return detail(
+        t('Recorrido CLINIC-001', 'CLINIC-001 walkthrough'),
+        `<p>${escape(phase)} · ${escape(localized(instruments)[instrument])}</p>` +
+          button(
+            t('Retomar actividad de la fase', 'Resume phase activity'),
+            'phase',
+            `data-index="${i.phase}"`,
+          ),
+      );
+    }
     return '';
   }
 
@@ -2922,7 +2968,7 @@ export function presenter(lang) {
          <p>${t('Las referencias originales están en la entrada. Este selector contiene expedientes de trabajo guardados.', 'The original references are on the start screen. This selector contains saved working cases.')}</p>`
       : '';
     const sessions = `<div class="pt4-session">
-      ${createCase}${storedCase}${recoverFile}
+      ${createCase}${storedCase ? form('resumeCase', storedCase, t('Abrir caso guardado', 'Open saved case')) : ''}${recoverFile}
       ${state ? button(t('Exportar expediente', 'Export case'), 'exportCase') : ''}</div>`;
     if (local.entryMode) {
       const recover = local.entryMode === 'recover';
@@ -2931,14 +2977,14 @@ export function presenter(lang) {
         ${
           recover
             ? `<div class="pt4-session">
-          ${storedCase ? form('resumeCase', storedCase, t('Abrir caso guardado', 'Open saved case')) : ''}
+          ${storedCase ? form('resumeCase', storedCase, t('Abrir caso guardado', 'Open saved case')) : `<p>${t('Aún no hay casos guardados en este navegador.', 'There are no saved cases in this browser yet.')}</p>`}
           ${recoverFile}</div>`
             : createCase
         }
         ${button(t('Volver a la entrada', 'Back to the start'), 'casePicker')}
-        </section>${importPrompt(local)}`;
+        </section>${importPrompt(local, state)}`;
     }
-    if (!state) return `<p>${noCase}</p>${sessions}${importPrompt(local)}`;
+    if (!state) return `<p>${noCase}</p>${sessions}${importPrompt(local, state)}`;
     const cycle = currentCycle(state);
     const gate = cycle.gates[i.phase];
     const result = local.results[i.instrument]?.output;
@@ -2985,11 +3031,29 @@ export function presenter(lang) {
       ? [i.instrument === 0 ? 2 : 0]
       : orientation[i.phase].instruments;
     const reading = caseReading(state, i, local);
+    const phaseButtons = phases
+      .map((phase, index) =>
+        button(phase, 'phase', `data-index="${index}" aria-pressed="${index === i.phase}"`),
+      )
+      .join('');
+    const recordButtons = artifactIds
+      .map((code) =>
+        button(
+          `${code} · ${titleOfArtifact(code)}`,
+          'artifactOpen',
+          `data-code="${code}" aria-pressed="${openArtifact === code}"`,
+        ),
+      )
+      .join('');
     return `
       <div class="pt4-context" data-region="session"><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
       <span class="pt4-save-state">${runtime.persistence === 'SAVED' ? t('Guardado local', 'Saved locally') : t('Cambios en memoria', 'Changes in memory')}</span></p>
       </div>
-      ${button(t('Cambiar caso', 'Switch case'), 'casePicker')}
+      <div class="pt4-buttons pt4-session-shortcuts">
+        ${button(t('Cambiar caso', 'Switch case'), 'casePicker')}
+        ${button(t('Expediente', 'Case records'), 'openRecords')}
+        ${button(t('Sesión', 'Session'), 'openSession')}
+      </div>
       ${
         state.model
           ? select(
@@ -3023,7 +3087,7 @@ export function presenter(lang) {
       ${
         i.mode === 'guided'
           ? `<section class="pt4-journey" data-region="value" aria-label="VALUE">
-        <nav aria-label="${t('Fases VALUE', 'VALUE phases')}">${phases.map((phase, j) => button(phase, 'phase', `data-index="${j}" aria-pressed="${j === i.phase}"`)).join('')}</nav>
+        <nav aria-label="${t('Fases VALUE', 'VALUE phases')}">${phaseButtons}</nav>
         <details data-region="value-instructions">
         <summary>${phaseTitles[i.phase][languageIndex]} <span>${phaseQuestions[i.phase][languageIndex]}</span></summary>
         <div class="pt4-phase-task">
@@ -3061,7 +3125,8 @@ export function presenter(lang) {
         )}
         </details>
       </section>`
-          : ''
+          : `<details class="pt4-journey" data-region="value-free"><summary>${t('Recorrido VALUE', 'VALUE journey')} · ${escape(phaseTitles[i.phase][languageIndex])}</summary>
+          <nav aria-label="${t('Fases VALUE', 'VALUE phases')}">${phaseButtons}</nav></details>`
       }
       <div class="pt4-main" data-region="layout" data-composition="${composition}"${wideGraph ? ' data-wide-graph' : ''} data-depth="${escape(i.depth)}" data-mode="${escape(i.mode)}">
       <details class="pt4-instrument-picker" data-region="instruments"${local.wide ? ' open' : ''}>
@@ -3078,7 +3143,7 @@ export function presenter(lang) {
         <section class="pt4-instrument" data-region="work" aria-label="${openArtifact ? t('Expediente', 'Case records') : localized(instruments)[i.instrument]}">
           ${
             openArtifact
-              ? `<header class="pt4-work-title" data-region="work-title"><h4 tabindex="-1">${openArtifact} · ${titleOfArtifact(openArtifact)}</h4>${button(t('Volver al instrumento', 'Back to instrument'), 'closeArtifact')}</header><div data-region="work-document">${artifactEditor(cycle, openArtifact)}</div>`
+              ? `<header class="pt4-work-title" data-region="work-title"><h4 tabindex="-1">${openArtifact} · ${titleOfArtifact(openArtifact)}</h4>${button(t('Volver al instrumento', 'Back to instrument'), 'closeArtifact')}</header><div data-region="work-document"><nav class="pt4-record-links" aria-label="${t('Registros del expediente', 'Case records')}">${recordButtons}</nav>${artifactEditor(state, cycle, openArtifact, local.artifactDraft)}</div>`
               : `
           <header class="pt4-work-title" data-region="work-title"><h4 tabindex="-1">${localized(instruments)[i.instrument]}</h4><p>${instrumentPurposes[i.instrument][languageIndex]}</p>${reading ? button(t('Ayuda del caso', 'Case help'), 'guideHelp') : ''}</header>
           <div data-region="work-surface">${local.computationError ? `<p role="status">${t('No se pudo calcular para la selección actual.', 'Unable to compute for the current selection.')} · ${escape(displayCode(local.computationError))}</p>` : ''}${content}</div>
@@ -3093,7 +3158,10 @@ export function presenter(lang) {
           ${i.mode === 'guided' ? button(`${artifact} · ${titleOfArtifact(artifact)}`, 'artifactOpen', `data-code="${artifact}" aria-pressed="${openArtifact === artifact}"`) : ''}
           ${state.templateId === 'Diamond' || state.templateId === 'CLINIC-001' ? detail(t('De posibilidades a valor', 'From possibilities to value'), `<p>${t('Diamond permite comprobar qué posibilidades abre un cambio. En CLINIC-001 el propósito, los criterios, la evidencia y las perspectivas orientan una decisión revisable. Los dos casos permiten examinar qué se aprende al comparar una referencia con una alternativa.', 'Diamond shows which possibilities a change opens. In CLINIC-001, purpose, criteria, evidence and perspectives guide a decision that can be revisited. Both cases let you examine what you learn by comparing a baseline with an alternative.')}</p>`) : ''}
           <nav aria-label="${t('Continuar en la web integrada', 'Continue in the integrated site')}"><a href="${t('/aprende/', '/en/learn/')}">${t('Aprende', 'Learn')}</a> · <a href="${t('/investiga/', '/en/investigate/')}">${t('Investiga', 'Investigate')}</a> · <a href="${t('/library/foundations/', '/en/library/foundations/')}">${t('Fundamentos', 'Foundations')}</a></nav>
-          ${detail(t('Expediente A1–A8', 'Case records A1–A8'), `<div class="pt4-record-links">${artifactIds.map((code) => button(`${code} · ${titleOfArtifact(code)}`, 'artifactOpen', `data-code="${code}" aria-pressed="${openArtifact === code}"`)).join('')}</div>`, i.depth !== 'essential')}
+          <details data-region="records"${i.depth !== 'essential' ? ' open' : ''}>
+            <summary>${t('Expediente A1–A8', 'Case records A1–A8')}</summary>
+            <div class="pt4-record-links">${recordButtons}</div>
+          </details>
           ${detail(
             'A5 · ' + t('Evidencia transversal', 'Shared evidence'),
             recordList(state.evidence, [
@@ -3105,21 +3173,29 @@ export function presenter(lang) {
             false,
           )}
           ${i.depth === 'detail' ? detail(t('Historial y vigencia', 'History and validity'), list(snapshot.records.filter((item) => item.caseId === state.id).map((item) => `${item.revision} · ${item.type} · ${item.sha256.slice(0, 10)}`)) + dump(state.validity), true) : ''}
-          ${detail(t('Sesión y recuperación', 'Session and recovery'), sessions, false)}
+          <details data-region="recovery"><summary>${t('Sesión y recuperación', 'Session and recovery')}</summary>${sessions}</details>
           ${state.packages.length ? detail(t('Paquetes inspeccionados', 'Inspected packages'), state.packages.map(packageSummary).join('')) : ''}
         </aside>
         </details>
-      </div>${i.depth === 'detail' ? `<p data-region="diagnostic" data-operation-code>${escape(local.diagnostic ?? '')}</p>` : ''}${importPrompt(local)}`;
+      </div>${i.depth === 'detail' ? `<p data-region="diagnostic" data-operation-code>${escape(local.diagnostic ?? '')}</p>` : ''}${importPrompt(local, state)}`;
   }
 
-  function importPrompt(local) {
+  function importPrompt(local, state) {
     if (!local.imported) return '';
     const status =
       local.imported.type === 'case'
         ? local.imported.evidence.case.name
         : local.imported.evidence.status;
-    return `<section class="pt4-import" data-region="import" aria-label="${t('Confirmar importación', 'Confirm import')}"><p>${escape(displayCode(status))}</p>${local.imported.type === 'run' ? packageSummary(local.imported.evidence) : ''}
-      ${button(t('Confirmar importación', 'Confirm import'), 'confirmImport')}${button(t('Cancelar', 'Cancel'), 'cancelImport')}</section>`;
+    const canRecord = local.imported.type === 'case' || Boolean(state);
+    return `<section class="pt4-import" data-region="import" data-import-review aria-label="${t('Revisión de la importación', 'Import review')}">
+      <h4 tabindex="-1">${t('Revisión de la importación', 'Import review')}</h4>
+      <p>${escape(displayCode(status))}</p>${local.imported.type === 'run' ? packageSummary(local.imported.evidence) : ''}
+      ${
+        canRecord
+          ? button(t('Confirmar importación', 'Confirm import'), 'confirmImport')
+          : `<p>${t('Puedes inspeccionar el paquete ahora. Abre o crea un caso para incorporarlo al expediente.', 'You can inspect the package now. Open or create a case to add it to the case record.')}</p>`
+      }
+      ${button(canRecord ? t('Cancelar', 'Cancel') : t('Cerrar revisión', 'Close review'), 'cancelImport')}</section>`;
   }
   return { render, t };
 }

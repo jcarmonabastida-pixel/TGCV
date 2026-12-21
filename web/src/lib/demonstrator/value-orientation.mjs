@@ -78,3 +78,6 @@ export const orientation = [
     ],
   },
 ];
+
+// The fictional case has a primary workspace for each phase. All instruments remain available.
+export const clinicInstruments = [0, 0, 0, 3, 3, 4, 5];
