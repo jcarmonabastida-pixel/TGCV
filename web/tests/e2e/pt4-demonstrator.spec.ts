@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { env } from 'node:process';
 
 async function openTools(workspace: import('@playwright/test').Locator) {
   const panel = workspace.locator('details[data-region=instruments]');
@@ -81,8 +82,10 @@ for (const locale of locales) {
     for (const width of widths) {
       test('Q27 · ' + locale.lang + ' ' + theme + ' ' + width, async ({ page }, info) => {
         test.skip(
-          info.project.name !== 'chromium-desktop',
-          '24-combination Q27 sweep is collected once in Chromium.',
+          env.TGCV_R5_VALIDATION === '1'
+            ? !info.project.name.endsWith('-desktop')
+            : info.project.name !== 'chromium-desktop',
+          'Q27 sets each of its six viewport widths explicitly.',
         );
         await page.setViewportSize({ width, height: 900 });
         await page.emulateMedia({ colorScheme: theme });
@@ -151,6 +154,22 @@ for (const locale of locales) {
         expect(metrics.family).toContain('IBM Plex Sans');
         expect(metrics.loaded).toBe(true);
         expect(metrics.reflow).toBe(true);
+        if (env.TGCV_R5_VALIDATION === '1' && !documentary) {
+          const graph = workspace.locator('[data-region=work] figure[data-zoom]').first();
+          const zoom = graph.locator('[data-action=graphZoom][data-view=zoom]');
+          await zoom.focus();
+          await zoom.press('Enter');
+          await expect(graph).toHaveAttribute('data-zoom', 'zoom');
+          await expect(zoom).toHaveAttribute('aria-pressed', 'true');
+          await expect(zoom).toBeFocused();
+          await expect
+            .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+            .toBe(true);
+          const fit = graph.locator('[data-action=graphZoom][data-view=fit]');
+          await fit.click();
+          await expect(graph).toHaveAttribute('data-zoom', 'fit');
+          await page.evaluate(() => window.scrollTo(0, 0));
+        }
         const capture = info.outputPath('pt4-' + locale.lang + '-' + theme + '-' + width + '.png');
         await page.screenshot({ path: capture, fullPage: true });
         await info.attach('Q27', { path: capture, contentType: 'image/png' });

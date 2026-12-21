@@ -102,7 +102,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           if [[ "$MODE" == pt4 ]]; then
             case "$CANDIDATE_BRANCH" in
-              web/pt4-demostrador-integrado-v06|web/pt4-demostrador-integrado-r2-fid|web/pt4-demostrador-integrado-r3-ab|web/pt4-demostrador-integrado-r4-cd) ;;
+              web/pt4-demostrador-integrado-v06|web/pt4-demostrador-integrado-r2-fid|web/pt4-demostrador-integrado-r3-ab|web/pt4-demostrador-integrado-r4-cd|web/pt4-demostrador-integrado-r5-interactive) ;;
               *) exit 1 ;;
             esac
             test "$GITHUB_WORKFLOW_SHA" = "$CANDIDATE_SHA"
@@ -157,7 +157,7 @@ jobs:
           node ../qa/pt4-i0/browser-fixtures.mjs
 
       - name: Verificar la web integrada y las referencias R2
-        if: inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E')) && matrix.browser == 'chromium'
+        if: inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E') || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive') && matrix.browser == 'chromium'
         working-directory: web
         env:
           CANDIDATE_BRANCH: ${{ inputs.candidate_branch }}
@@ -169,6 +169,9 @@ jobs:
           if [[ "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r4-cd ]]; then
             npm exec -- eslint src/lib/demonstrator/{browser,graph-layout,journey-copy,presentation}.mjs tests/e2e/pt4-{instruments,journeys}.spec.ts
             npm exec -- prettier --check src/lib/demonstrator/{browser,graph-layout,journey-copy,presentation}.mjs src/lib/demonstrator/demonstrator.css tests/e2e/pt4-{instruments,journeys}.spec.ts
+          elif [[ "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r5-interactive ]]; then
+            npm exec -- eslint src/lib/demonstrator/{browser,context-editor,diamond-experiment,instrument-drafts,presentation,value-orientation,workspace-dom,workspace-session}.mjs tests/e2e/pt4-*.spec.ts
+            npm exec -- prettier --check src/components/demonstrator/IntegratedDemonstrator.astro src/lib/demonstrator/{browser,context-editor,diamond-experiment,instrument-drafts,presentation,value-orientation,workspace-dom,workspace-session}.mjs src/lib/demonstrator/demonstrator.css tests/e2e/pt4-*.spec.ts
           fi
 
       - name: Verificar contrato unitario de los destinos de Conecta (una vez)
@@ -177,7 +180,7 @@ jobs:
         run: npm run test -- src/lib/explore.test.ts
 
       - name: Generar previsualización aislada del libro
-        if: inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || (inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'AB') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E')))
+        if: inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || (inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'AB') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E') || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive'))
         id: book
         working-directory: web
         env:
@@ -220,7 +223,7 @@ jobs:
           npm ci --engine-strict --strict-peer-deps --include=optional
 
       - name: Conservar evidencia de generación del libro
-        if: ${{ !cancelled() && (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || (inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'AB') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E')))) }}
+        if: ${{ !cancelled() && (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || (inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'AB') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E') || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive'))) }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: book-generation-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -280,10 +283,18 @@ jobs:
             fi
             setpriv --no-new-privs npm exec -- playwright test "${tests[@]}" \
               --grep "$filter" --project="$BROWSER-desktop" --output=test-results/e2e
-          elif [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" =~ ^web/pt4-demostrador-integrado-(r2-fid|r3-ab|r4-cd)$ ]]; then
+          elif [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" =~ ^web/pt4-demostrador-integrado-(r2-fid|r3-ab|r4-cd|r5-interactive)$ ]]; then
             extra=()
             if [[ "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r4-cd ]]; then
               extra+=(tests/e2e/pt4-instruments.spec.ts tests/e2e/pt4-journeys.spec.ts)
+            fi
+            if [[ "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r5-interactive ]]; then
+              export TGCV_R5_VALIDATION=1
+              export PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/r5-${BROWSER}.json
+              extra+=(tests/e2e/pt4-instruments.spec.ts tests/e2e/pt4-journeys.spec.ts
+                tests/e2e/moi.spec.ts tests/e2e/moi-qa.spec.ts tests/e2e/starlight-research.spec.ts
+                tests/e2e/starlight-introductions.spec.ts tests/e2e/navigation.spec.ts)
+              extra+=(--reporter=list,html,json)
             fi
             TGCV_BOOK_PREVIEW=1 setpriv --no-new-privs npm exec -- playwright test \
               tests/e2e/pt4-demonstrator.spec.ts tests/a11y/pt4-demonstrator.spec.ts "${extra[@]}" \
@@ -352,11 +363,12 @@ jobs:
           path: |
             ${{ steps.book.outputs.web || 'web' }}/playwright-report/e2e/
             ${{ steps.book.outputs.web || 'web' }}/test-results/e2e/
+            ${{ steps.book.outputs.web || 'web' }}/test-results/r5-*.json
           retention-days: 7
           if-no-files-found: error
 
       - name: Comparar carga y operaciones R2 con la base
-        if: inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd') && matrix.browser == 'chromium' && (inputs.candidate_branch != 'web/pt4-demostrador-integrado-r4-cd' || inputs.r4_phase != 'E-focus')
+        if: inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive') && matrix.browser == 'chromium' && (inputs.candidate_branch != 'web/pt4-demostrador-integrado-r4-cd' || inputs.r4_phase != 'E-focus')
         working-directory: web
         env:
           R2_BROWSER: chromium
@@ -370,6 +382,8 @@ jobs:
             baseline=30ec83a77cab9d5d15118a2b466a45935c2e43a4
           elif [[ "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r4-cd ]]; then
             baseline=7f992c30930e80e12a5673b54946ba7f99742170
+          elif [[ "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r5-interactive ]]; then
+            baseline=f60caa15878118b8d83ae423c2544089437bee54
           fi
           evidence="$RUNNER_TEMP/r2-comparison"
           mkdir -p "$evidence"
@@ -399,14 +413,16 @@ jobs:
               node ../qa/pt4-r2/check-race.mjs > "$evidence/q20-carrera.json"
             fi
             if [[ "$R4_PHASE" != E ]]; then exit 0; fi
+          elif [[ "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r5-interactive ]]; then
+            node ../qa/pt4-r2/check-race.mjs > "$evidence/q20-carrera.json"
           fi
           setpriv --no-new-privs node ../qa/pt4-r2/performance.mjs http://127.0.0.1:4371/ http://127.0.0.1:4372/ > "$evidence/comparison.json"
 
       - name: Conservar comparación con la base R2
-        if: ${{ !cancelled() && inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd') && matrix.browser == 'chromium' && (inputs.candidate_branch != 'web/pt4-demostrador-integrado-r4-cd' || inputs.r4_phase != 'E-focus') }}
+        if: ${{ !cancelled() && inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive') && matrix.browser == 'chromium' && (inputs.candidate_branch != 'web/pt4-demostrador-integrado-r4-cd' || inputs.r4_phase != 'E-focus') }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
-          name: ${{ inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && 'r3-ab-comparison' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && 'r4-cd-comparison' || 'r2-comparison' }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && 'r3-ab-comparison' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && 'r4-cd-comparison' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive' && 'r5-r4-comparison' || 'r2-comparison' }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/r2-comparison/
           retention-days: 7
           if-no-files-found: warn
