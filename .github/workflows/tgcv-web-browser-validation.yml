@@ -223,7 +223,12 @@ jobs:
 
       - name: Instalar navegadores y dependencias oficiales de Playwright
         working-directory: ${{ steps.book.outputs.web || 'web' }}
-        run: npm exec -- playwright install --with-deps --no-shell chromium firefox webkit
+        env:
+          R4_FOCUSED: ${{ inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E' }}
+        run: |
+          browsers=(chromium firefox webkit)
+          if [[ "$R4_FOCUSED" == true ]]; then browsers=(chromium); fi
+          npm exec -- playwright install --with-deps --no-shell "${browsers[@]}"
 
       - name: Preparar sandbox de Chromium
         id: sandbox

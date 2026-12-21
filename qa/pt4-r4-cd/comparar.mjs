@@ -41,7 +41,7 @@ async function instrument(workspace, index) {
   const menu = workspace.locator("details[data-region=instruments]");
   if ((await menu.getAttribute("open")) === null)
     await menu.locator("summary").click();
-  await menu.locator(`nav button[data-index=${index}]`).click();
+  await menu.locator(`nav button[data-index="${index}"]`).click();
 }
 
 async function reflow(workspace) {
