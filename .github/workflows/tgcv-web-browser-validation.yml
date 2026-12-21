@@ -67,7 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: ${{ ((inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'A') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E')) && fromJSON('["chromium"]') || fromJSON('["chromium","firefox","webkit"]') }}
+        browser: ${{ ((inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'A') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E') || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad')) && fromJSON('["chromium"]') || fromJSON('["chromium","firefox","webkit"]') }}
     defaults:
       run:
         shell: bash
@@ -102,7 +102,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           if [[ "$MODE" == pt4 ]]; then
             case "$CANDIDATE_BRANCH" in
-              web/pt4-demostrador-integrado-v06|web/pt4-demostrador-integrado-r2-fid|web/pt4-demostrador-integrado-r3-ab|web/pt4-demostrador-integrado-r4-cd|web/pt4-demostrador-integrado-r5-interactive) ;;
+              web/pt4-demostrador-integrado-v06|web/pt4-demostrador-integrado-r2-fid|web/pt4-demostrador-integrado-r3-ab|web/pt4-demostrador-integrado-r4-cd|web/pt4-demostrador-integrado-r5-interactive|web/pt4-demostrador-integrado-r6-conformidad) ;;
               *) exit 1 ;;
             esac
             test "$GITHUB_WORKFLOW_SHA" = "$CANDIDATE_SHA"
@@ -126,6 +126,21 @@ jobs:
             printf 'SHA del workflow: `%s`\n\n' "$GITHUB_WORKFLOW_SHA"
             printf 'Ejecución: %s (intento %s)\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Materializar la Puerta 1 sobre el checkpoint aprobado
+        if: inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad'
+        run: |
+          checkpoint=66f97675db651cb14bcfb5061f298e57a0e76e51
+          design=bfa17dc7cff3bb2b394279ee9c1829e84b638615
+          path=06_WEB/development/work-packages/EXEC-003/PT4.8/R5-DISENO-001-composiciones-v01.html
+          git fetch --no-tags --depth=1 origin "$checkpoint" "$design"
+          test "$(git rev-parse HEAD:web)" = "$(git rev-parse "$checkpoint:web")"
+          test "$(git rev-parse "$design:$path")" = e8b4998438ea87fab00e6b28379e34812ef4efa6
+          git show "$design:$path" > "$RUNNER_TEMP/tgcv-r6-approved.html"
+          git switch --detach "$checkpoint"
+          test "$(git rev-parse HEAD)" = "$checkpoint"
+          printf 'TGCV_R6_APPROVED_HTML=%s/tgcv-r6-approved.html\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'Checkpoint probado: `%s`\n\nBoceto aprobado: `%s`\n' "$checkpoint" "$design" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
         with:
@@ -234,10 +249,10 @@ jobs:
       - name: Instalar navegadores y dependencias oficiales de Playwright
         working-directory: ${{ steps.book.outputs.web || 'web' }}
         env:
-          R4_FOCUSED: ${{ inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E' }}
+          CHROMIUM_ONLY: ${{ inputs.mode == 'pt4' && ((inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E') || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad') }}
         run: |
           browsers=(chromium firefox webkit)
-          if [[ "$R4_FOCUSED" == true ]]; then browsers=(chromium); fi
+          if [[ "$CHROMIUM_ONLY" == true ]]; then browsers=(chromium); fi
           npm exec -- playwright install --with-deps --no-shell "${browsers[@]}"
 
       - name: Preparar sandbox de Chromium
@@ -263,6 +278,10 @@ jobs:
           projects=(--project="$BROWSER-desktop" --project="$BROWSER-tablet" --project="$BROWSER-mobile")
           if [[ "$MODE" == book ]]; then
             TGCV_BOOK_PREVIEW=1 setpriv --no-new-privs npm exec -- playwright test tests/e2e tests/book/e2e.spec.ts "${projects[@]}" --output=test-results/e2e
+          elif [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r6-conformidad ]]; then
+            test -s "$TGCV_R6_APPROVED_HTML"
+            setpriv --no-new-privs npm exec -- playwright test tests/e2e/pt4-r6-gate1.spec.ts \
+              --project="$BROWSER-desktop" --project="$BROWSER-mobile" --output=test-results/e2e
           elif [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r3-ab && "$R3_PHASE" == A ]]; then
             setpriv --no-new-privs npm exec -- playwright test \
               tests/e2e/pt4-demonstrator.spec.ts tests/a11y/pt4-demonstrator.spec.ts \
