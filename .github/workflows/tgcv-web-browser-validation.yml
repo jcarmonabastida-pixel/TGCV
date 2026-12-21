@@ -158,11 +158,17 @@ jobs:
       - name: Verificar la web integrada y las referencias R2
         if: inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E')) && matrix.browser == 'chromium'
         working-directory: web
+        env:
+          CANDIDATE_BRANCH: ${{ inputs.candidate_branch }}
         run: |
           npm run check
           npm run test
           npm run test:moi
           node --test scripts/book-sync/*.test.mjs
+          if [[ "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r4-cd ]]; then
+            npm exec -- eslint src/lib/demonstrator/{browser,graph-layout,journey-copy,presentation}.mjs tests/e2e/pt4-{instruments,journeys}.spec.ts
+            npm exec -- prettier --check src/lib/demonstrator/{browser,graph-layout,journey-copy,presentation}.mjs src/lib/demonstrator/demonstrator.css tests/e2e/pt4-{instruments,journeys}.spec.ts
+          fi
 
       - name: Verificar contrato unitario de los destinos de Conecta (una vez)
         if: inputs.mode == 'conecta' && matrix.browser == 'chromium'

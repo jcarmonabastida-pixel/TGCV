@@ -317,6 +317,19 @@ async function sampleDiamond(url, label, lang, theme) {
   });
 }
 
+async function captureJourney(url, label, lang, theme) {
+  return session(url, lang, theme, "clinic", async (page, workspace) => {
+    await workspace.getByRole("button", { name: "LEARN", exact: true }).click();
+    await instrument(workspace, 5);
+    const table = workspace.getByText("−10 pp", { exact: true });
+    await table.waitFor();
+    await page.evaluate(() => scrollTo(0, 0));
+    const capture = `E-clinic-learn-${lang}-${theme}-1440-${label}.png`;
+    await page.screenshot({ fullPage: true, path: join(directory, capture) });
+    return { capture, fixture: "CLINIC-001", phase: "LEARN", width: 1440 };
+  });
+}
+
 try {
   for (const [label, url] of [
     ["base", base],
@@ -330,6 +343,7 @@ try {
         for (const [fixture, sample] of [
           ["vsm", sampleVsm],
           ["diamond", sampleDiamond],
+          ...(phase === "E" ? [["journey", captureJourney]] : []),
         ]) {
           try {
             current[fixture] = await sample(url, label, lang, theme);

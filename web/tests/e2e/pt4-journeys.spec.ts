@@ -70,7 +70,7 @@ test('R4-D · Diamond enlaza descubrimientos, diagnóstico, alternativas, traza 
 
   guide = await activity(work, 6);
   await expect(guide.locator('h5')).toContainText('criterio');
-  guide = await activity(work, 7);
+  await activity(work, 7);
   const exportRun = work.locator('form[data-command=exportRun]');
   const runChoice = exportRun.locator('select option').last();
   await exportRun.locator('select').selectOption((await runChoice.getAttribute('value'))!);

@@ -767,3 +767,8 @@ main:has(.pt4-active) > .hero,
 .pt4-demo .pt4-case-guide [data-guide-finding] {
   font-weight: 600;
 }
+
+.pt4-demo .pt4-case-guide > button + button {
+  margin-inline-start: 0.4rem;
+  margin-block-end: 0.25rem;
+}

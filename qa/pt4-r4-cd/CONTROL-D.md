@@ -14,3 +14,7 @@ SHA técnico `8de494ae84df586d569744e30abdf1de68b32e93`. [GitHub Actions 5075658
 Fuentes fijadas, §6 de CLINIC-001 v1.1 en `d717c36831c7a203ec7cdc15c79bc23351f36e63` y fixture contextual conservado desde C. E01 paciente/cuidador, E02 recepción, E03 administración de citas, E04 coordinación, E05 profesional sanitario y E07 dirección son actores o funciones propuestas. E06 es el recurso de registro. Las siete relaciones conservan sentido y procedencia. R01 E01→E02, R02 E02→E06→E03, R03 E03↔E06, R04 E04↔E03, R05 E03↔E05, R06 E03→E01 y R07 E07→E03/E04. El render proyecta R02 y R07 sobre dos aristas cada una con referencia al ID fuente. K01, F01/F02, C01, FR01 y RE01 son contextualizaciones y las relaciones R08–R12 son extensiones.
 
 La matriz acumulativa de E mantendrá las reservas individuales. La revisión humana deberá cotejar las funciones de inspección, los recorridos en ambos idiomas, los enlaces canónicos disponibles y la interpretación científica de los resultados.
+
+## Control presupuestario antes de E
+
+Dirección comunicó 266 créditos visibles y 72 % de cuota ordinaria de cinco horas. En C figuraban 270 créditos. La variación neta mostrada es −4 créditos. La cuota se renovó entre ambos controles, por lo que sus porcentajes no forman una serie comparable de consumo. La asignación orientativa de E es de 25 créditos, con 110 protegidos y prioridad a la cuota ordinaria. El consumo por tarea sigue siendo **NO OBSERVABLE**.
