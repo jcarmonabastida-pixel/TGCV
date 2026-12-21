@@ -261,6 +261,9 @@ async function sampleDiamond(url, label, lang, theme) {
       );
       await representation.selectOption("vsm");
       await page.reload();
+      await page.locator(".pt4-entrance").waitFor();
+      await page.locator("[data-case=recover]").click();
+      await workspace.locator("form[data-command=resumeCase] button").click();
       assert.equal(await representation.inputValue(), "vsm");
       await representation.selectOption("state");
     }

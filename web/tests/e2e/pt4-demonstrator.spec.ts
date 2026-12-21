@@ -42,6 +42,10 @@ for (const locale of locales) {
     await expect(workspace.locator('[data-region=value]')).toHaveCount(0);
     await expect(workspace.getByText('A, B, C, D', { exact: false }).first()).toBeVisible();
     await page.reload();
+    await expect(page.locator('.pt4-entrance article')).toHaveCount(3);
+    await expect(workspace).toBeHidden();
+    await page.locator('[data-case=recover]').click();
+    await workspace.locator('form[data-command=resumeCase] button').click();
     await expect(workspace.getByRole('heading', { name: 'Diamond', exact: true })).toBeVisible();
   });
 
@@ -233,6 +237,9 @@ test('CAS05 CAS07 · simulation, rejection and bilingual recovery use the same c
   await expect(simulation.getByRole('status')).toContainText('Completado · Estado final D');
   await page.locator('header a[hreflang]').click();
   await expect(page).toHaveURL('/en/experiment/');
+  await expect(page.locator('.pt4-entrance')).toBeVisible();
+  await page.locator('[data-case=recover]').click();
+  await workspace.locator('form[data-command=resumeCase] button').click();
   await expect(workspace.locator('select[name=scenario]')).toHaveValue('block_ac');
   await expect(workspace.locator('[data-region=work] h4')).toHaveText('Realize');
 });
@@ -261,5 +268,8 @@ test('CAS04 CAS05 · direct create, review an invalid import, and recover locall
   await workspace.locator('form[data-command=import] button').click();
   await expect(page.locator('[data-demo-status]')).toHaveAttribute('data-error', 'true');
   await page.reload();
+  await expect(page.locator('.pt4-entrance')).toBeVisible();
+  await page.locator('[data-case=recover]').click();
+  await workspace.locator('form[data-command=resumeCase] button').click();
   await expect(workspace.getByRole('heading', { name: 'R2 independent case' })).toBeVisible();
 });

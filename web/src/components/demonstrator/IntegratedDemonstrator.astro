@@ -57,9 +57,9 @@ const labels =
 <script>
   import '../../lib/demonstrator/demonstrator.css';
 
-  const workspaceKey = 'tgcv-integrated-workspace';
   for (const root of document.querySelectorAll<HTMLElement>('[data-pt4-demo]')) {
     let initialization: ReturnType<typeof load> | undefined;
+    let opening = false;
     async function load() {
       const { mountDemo } = await import('../../lib/demonstrator/browser.mjs');
       return mountDemo(root, root.dataset.language === 'en' ? 'en' : 'es');
@@ -73,16 +73,12 @@ const labels =
     }
     root.addEventListener('click', async (event) => {
       const trigger = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-case]');
-      if (!trigger || initialization) return;
+      if (!trigger || opening) return;
       const status = root.querySelector('[data-demo-status]');
       try {
+        opening = true;
         trigger.disabled = true;
         const app = await initialize();
-        try {
-          sessionStorage.setItem(workspaceKey, 'open');
-        } catch {
-          /* Local storage may be unavailable. */
-        }
         await app.openEntry(trigger.dataset.case);
       } catch {
         if (status)
@@ -91,22 +87,9 @@ const labels =
               ? 'No se pudo abrir el espacio de trabajo.'
               : 'The workspace could not be opened.';
       } finally {
+        opening = false;
         trigger.disabled = false;
       }
     });
-    try {
-      if (sessionStorage.getItem(workspaceKey) === 'open') {
-        initialize().catch(() => {
-          const status = root.querySelector('[data-demo-status]');
-          if (status)
-            status.textContent =
-              root.dataset.language === 'es'
-                ? 'Selecciona un caso para volver a abrir el espacio de trabajo.'
-                : 'Choose a case to reopen the workspace.';
-        });
-      }
-    } catch {
-      /* Start on selection when session storage is disabled. */
-    }
   }
 </script>

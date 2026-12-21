@@ -233,7 +233,7 @@
 }
 
 /* Workspace compositions, PT4.8 §§13, 16, 66–67. */
-.pt4-demo[data-active-case='true'] .pt4-entrance,
+.pt4-demo[data-entry-open='true'] .pt4-entrance,
 main:has(.pt4-active) > .hero,
 .demo-section.pt4-active .demo-heading {
   display: none;
@@ -774,7 +774,7 @@ main:has(.pt4-active) > .hero,
 }
 
 /* The sidebar track can be narrower than the intrinsic width of native inputs. */
-.pt4-demo .pt4-side .pt4-session {
+.pt4-demo :is(.pt4-side, .pt4-entry-action) .pt4-session {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;

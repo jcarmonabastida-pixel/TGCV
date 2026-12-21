@@ -83,6 +83,9 @@ test('R4-D · Diamond enlaza descubrimientos, diagnóstico, alternativas, traza 
   await work.locator('select[name=mode]').selectOption('free');
   await work.locator('select[name=depth]').selectOption('detail');
   await page.reload();
+  await expect(page.locator('.pt4-entrance')).toBeVisible();
+  await page.locator('[data-case=recover]').click();
+  await work.locator('form[data-command=resumeCase] button').click();
   await expect(work.locator('[data-region=session] p')).toHaveText(revision);
   await expect(work.locator('select[name=scenario]')).toHaveValue('block_ac');
   await expect(work.locator('select[name=mode]')).toHaveValue('free');
@@ -180,6 +183,9 @@ test('R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados fictici
   await work.locator('select[name=mode]').selectOption('free');
   await work.locator('select[name=depth]').selectOption('detail');
   await page.reload();
+  await expect(page.locator('.pt4-entrance')).toBeVisible();
+  await page.locator('[data-case=recover]').click();
+  await work.locator('form[data-command=resumeCase] button').click();
   await expect(work.locator('[data-region=session] p')).toHaveText(revision);
   await expect(work.locator('select[name=mode]')).toHaveValue('free');
   await expect(work.locator('select[name=depth]')).toHaveValue('detail');
@@ -255,4 +261,52 @@ test('R4-E · formularios laterales contenidos y recuperación operable', async 
   await expect(work.locator('[data-action=confirmImport]')).toBeVisible();
   await work.locator('[data-action=confirmImport]').click();
   await expect(work.locator('[data-region=session] h3')).toContainText('QA · Caso');
+});
+
+test('R4-E · entrada visible con sesión previa y creación propia directa', async ({ page }) => {
+  await page.goto('/experimenta/');
+  const entrance = page.locator('.pt4-entrance');
+  const work = page.locator('[data-workspace]');
+  await expect(entrance.getByRole('heading', { name: '¿Por dónde empezar?' })).toBeVisible();
+  await expect(entrance.locator('article')).toHaveCount(3);
+  for (const article of await entrance.locator('article').all()) {
+    await expect(article.locator('p')).toHaveCount(2);
+    await expect(article.locator('p').first()).not.toBeEmpty();
+    await expect(article.locator('p').last()).not.toBeEmpty();
+  }
+  await expect(work).toBeHidden();
+
+  const create = async (label: string) => {
+    await entrance.locator('[data-case=workspace]').click();
+    const form = work.locator('form[data-command=createOwn]');
+    await expect(form.locator('[name=name]')).toBeFocused();
+    await expect(work.locator('[data-region=session]')).toHaveCount(0);
+    await form.locator('[name=name]').fill(label);
+    await form.locator('button').click();
+    await expect(work.locator('[data-region=session] h3')).toHaveText(label);
+    await work.locator('select[name=representation]').selectOption('state');
+    await expect(work.locator('[data-graph-item=S0]')).toBeVisible();
+  };
+
+  await create('QA · Caso propio inicial');
+  const revision = await work.locator('[data-region=session] p').innerText();
+  await page.reload();
+  await expect(entrance).toBeVisible();
+  await expect(work).toBeHidden();
+  await entrance.locator('[data-case=recover]').click();
+  await expect(work.locator('[data-region=session]')).toHaveCount(0);
+  await work.locator('form[data-command=resumeCase] button').click();
+  await expect(work.locator('[data-region=session] p')).toHaveText(revision);
+  await expect(work.locator('select[name=representation]')).toHaveValue('state');
+
+  await work.locator('[data-region=session] [data-action=casePicker]').click();
+  await create('QA · Segundo caso independiente');
+  await work.locator('[data-region=session] [data-action=casePicker]').click();
+  await entrance.locator('[data-case=recover]').click();
+  const recovery = work.locator('form[data-command=resumeCase]');
+  await recovery.locator('select').selectOption({ label: 'QA · Caso propio inicial' });
+  await expect(work.locator('[data-region=session]')).toHaveCount(0);
+  await recovery.locator('button').click();
+  await expect(work.locator('[data-region=session] h3')).toHaveText('QA · Caso propio inicial');
+  await expect(work.locator('[data-region=session] p')).toHaveText(revision);
 });

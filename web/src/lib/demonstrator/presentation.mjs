@@ -2472,11 +2472,36 @@ export function presenter(lang) {
   function render(context, local) {
     const { state, interaction: i, runtime, snapshot } = context;
     const available = Object.values(snapshot.cases).map((item) => [item.id, item.name]);
+    const createCase = form(
+      'createOwn',
+      field('name', t('Nombre del caso', 'Case name'), '', 'text', true),
+      t('Crear caso propio', 'Create a case'),
+    );
+    const recoverFile = form(
+      'import',
+      `<label>${t('Recuperar paquete JSON', 'Recover JSON package')}<input type="file" name="file" accept=".json,application/json" required><span data-recovery-file-name></span></label>`,
+      t('Revisar importación', 'Review import'),
+    );
+    const storedCase = available.length
+      ? select('activeCase', t('Casos guardados', 'Saved cases'), available, state?.id)
+      : '';
     const sessions = `<div class="pt4-session">
-      ${form('createOwn', field('name', t('Nombre del caso', 'Case name'), '', 'text', true), t('Crear caso propio', 'Create a case'))}
-      ${available.length ? select('activeCase', t('Casos guardados', 'Saved cases'), available, state?.id) : ''}
-      ${form('import', `<label>${t('Recuperar paquete JSON', 'Recover JSON package')}<input type="file" name="file" accept=".json,application/json" required><span data-recovery-file-name></span></label>`, t('Revisar importación', 'Review import'))}
+      ${createCase}${storedCase}${recoverFile}
       ${state ? button(t('Exportar expediente', 'Export case'), 'exportCase') : ''}</div>`;
+    if (local.entryMode) {
+      const recover = local.entryMode === 'recover';
+      return `<section class="pt4-entry-action">
+        <h4>${recover ? t('Recuperar caso o paquete', 'Recover a case or package') : t('Crear caso propio', 'Create a case')}</h4>
+        ${
+          recover
+            ? `<div class="pt4-session">
+          ${storedCase ? form('resumeCase', storedCase, t('Abrir caso guardado', 'Open saved case')) : ''}
+          ${recoverFile}</div>`
+            : createCase
+        }
+        ${button(t('Volver a la entrada', 'Back to the start'), 'casePicker')}
+        </section>${importPrompt(local)}`;
+    }
     if (!state) return `<p>${noCase}</p>${sessions}${importPrompt(local)}`;
     const cycle = currentCycle(state);
     const gate = cycle.gates[i.phase];

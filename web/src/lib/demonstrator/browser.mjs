@@ -59,7 +59,7 @@ export async function mountDemo(root, lang) {
   };
   const observations = new Map();
   let activeRequest = 0;
-  let showEntrance = false;
+  let showEntrance = true;
   const store = createStore(indexedPersistence(globalThis.indexedDB));
   const coordinator = createCoordinator(store);
   const formDrafts = new Map();
@@ -215,11 +215,11 @@ export async function mountDemo(root, lang) {
       }
     }
 
-    panel.hidden = false;
-    root.dataset.activeCase = String(Boolean(context.state) && !showEntrance);
-    root
-      .closest('.demo-section')
-      ?.classList.toggle('pt4-active', Boolean(context.state) && !showEntrance);
+    panel.hidden = showEntrance;
+    root.dataset.entryOpen = String(!showEntrance);
+    const workspaceActive = Boolean(context.state) && !showEntrance && !local.entryMode;
+    root.dataset.activeCase = String(workspaceActive);
+    root.closest('.demo-section')?.classList.toggle('pt4-active', workspaceActive);
     const visibleObservations = [...observations.values()].filter((entry) =>
       resultIsCurrent(entry, context),
     );
@@ -382,6 +382,7 @@ export async function mountDemo(root, lang) {
   async function create(id, name) {
     resetResults();
     showEntrance = false;
+    local.entryMode = null;
     local.imported = null;
     await store.addCase(newCase(caseTemplate(id, lang, name)));
     if (id === 'diamond') {
@@ -395,6 +396,8 @@ export async function mountDemo(root, lang) {
   async function openEntry(kind) {
     if (kind === 'diamond' || kind === 'clinic') return create(kind);
     showEntrance = false;
+    local.entryMode = kind === 'recover' ? 'recover' : 'create';
+    local.imported = null;
     display();
     const target =
       kind === 'recover'
@@ -413,6 +416,15 @@ export async function mountDemo(root, lang) {
     switch (action) {
       case 'createOwn':
         return create('own', data.name.trim());
+      case 'resumeCase':
+        if (state?.id !== data.activeCase) {
+          resetResults();
+          await store.activate(data.activeCase);
+        }
+        local.entryMode = null;
+        display();
+        panel.focus();
+        return;
       case 'import':
         local.imported = await coordinator.inspectImport(await readFile(data.file));
         return display();
@@ -763,9 +775,6 @@ export async function mountDemo(root, lang) {
     const button = event.target.closest('button');
     if (!button) return;
     try {
-      if (button.dataset.case) {
-        return await openEntry(button.dataset.case);
-      }
       switch (button.dataset.action) {
         case 'activity': {
           local.artifactOpen = null;
@@ -889,9 +898,11 @@ export async function mountDemo(root, lang) {
           return;
         }
         case 'casePicker':
-          showEntrance = !showEntrance;
+          showEntrance = true;
+          local.entryMode = null;
+          local.imported = null;
           display();
-          if (showEntrance) root.querySelector('.pt4-entrance button')?.focus();
+          root.querySelector('.pt4-entrance button')?.focus();
           return;
         case 'phase':
           return store.navigate({ phase: Number(button.dataset.index) });
@@ -921,7 +932,11 @@ export async function mountDemo(root, lang) {
           local.imported = null;
           resetResults();
           const restored = await coordinator.confirmImport(preview);
-          if (preview.type === 'case' && restored) panel.focus();
+          if (preview.type === 'case' && restored) {
+            local.entryMode = null;
+            display();
+            panel.focus();
+          }
           return;
         }
         case 'cancelImport':
