@@ -91,7 +91,8 @@ test('R4-C · Explorar mantiene rutas alternativas y una preferencia reversible'
   const work = await diamond(page);
   await work.locator('select[name=scenario]').selectOption('block_ac');
   await instrument(work, 1);
-  await work.locator('[data-action=diamondToggle]').click();
+  await work.locator('[data-editor-trigger="diamond"]').click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Crear variante' }).click();
   await expect(work.locator('[data-comparison-active=diamond-restored]')).toBeVisible();
   await instrument(work, 2);
   await work.locator('select[name=exploreView]').selectOption('paths');

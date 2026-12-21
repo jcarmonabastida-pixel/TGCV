@@ -42,6 +42,7 @@ test('R4-D · Diamond enlaza descubrimientos, diagnóstico, alternativas, traza 
   await expect(guide.locator('[data-guide-finding]')).toContainText('Deshabilitada');
   guide = await activity(work, 2);
   await guide.locator('[data-action=diamondToggle]').click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Crear variante' }).click();
   await expect(
     work.locator('[data-comparison-reference=block_ac][data-comparison-active=diamond-restored]'),
   ).toBeVisible();

@@ -112,7 +112,8 @@ for (const locale of locales) {
         if (composition === 'comparison') {
           await instruments.locator('button[data-index="1"]').click();
           await workspace.locator('select[name="scenario"]').selectOption('block_ac');
-          await workspace.locator('[data-action="diamondToggle"]').click();
+          await workspace.locator('[data-editor-trigger="diamond"]').click();
+          await page.getByRole('dialog').locator('[data-editor-confirm]').click();
           await expect(workspace.locator('select[name="scenario"]')).toHaveValue(
             'diamond-restored',
           );
@@ -272,4 +273,55 @@ test('CAS04 CAS05 · direct create, review an invalid import, and recover locall
   await page.locator('[data-case=recover]').click();
   await workspace.locator('form[data-command=resumeCase] button').click();
   await expect(workspace.getByRole('heading', { name: 'R2 independent case' })).toBeVisible();
+});
+
+test('R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante independiente', async ({
+  page,
+}) => {
+  await page.goto('/experimenta/');
+  await page.getByRole('button', { name: 'Abrir Diamond' }).click();
+  await expect(page.locator('[data-demo-status]')).toHaveText('Operación completada.');
+  const workspace = page.locator('[data-workspace]');
+  await (await openTools(workspace)).getByRole('button', { name: 'Experimentar' }).click();
+  const scenario = workspace.locator('select[name=scenario]');
+  const session = workspace.locator('[data-region=session]');
+  const states = workspace.locator('[data-diamond-metric=states]');
+  const paths = workspace.locator('[data-diamond-metric=paths]');
+  const editor = page.getByRole('dialog', { name: 'Transición A → C' });
+  const control = workspace.locator('[data-editor-trigger=diamond]');
+  const revision = await session.innerText();
+  await expect(scenario).toHaveValue('block_ac');
+  await expect(states).toHaveText('3');
+  await expect(paths).toHaveText('1');
+
+  await control.press('Enter');
+  await expect(editor.getByRole('combobox')).toBeFocused();
+  await expect(states).toHaveText('4');
+  await expect(paths).toHaveText('2');
+  await expect(scenario).toHaveValue('block_ac');
+  await expect(session).toHaveText(revision);
+  await expect(scenario.locator('option[value=diamond-restored]')).toHaveCount(0);
+
+  await editor.getByRole('combobox').press('Escape');
+  await expect(editor).toBeHidden();
+  await expect(control).toBeFocused();
+  await expect(states).toHaveText('3');
+  await expect(paths).toHaveText('1');
+  await expect(session).toHaveText(revision);
+
+  const edge = workspace.locator('svg [data-action=diamondToggle]');
+  await edge.focus();
+  await edge.press('Enter');
+  await editor.getByRole('combobox').selectOption('no');
+  await expect(editor.getByRole('button', { name: 'Crear variante' })).toBeDisabled();
+  await editor.getByRole('combobox').selectOption('yes');
+  await editor.getByRole('button', { name: 'Crear variante' }).click();
+  await expect(editor).toBeHidden();
+  await expect(scenario).toHaveValue('diamond-restored');
+  await expect(states).toHaveText('4');
+  await expect(paths).toHaveText('2');
+  await expect(workspace.locator('[data-comparison-reference=block_ac]')).toBeVisible();
+  await expect(
+    workspace.locator('[data-compare-pair] section').first().locator('[data-link-id=t_ac]'),
+  ).toHaveAttribute('data-edge-state', 'blocked');
 });

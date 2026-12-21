@@ -1,4 +1,5 @@
 import { diamondActivities } from './case-activities.mjs';
+import { diamondComparison, diamondPathsToGoal } from './diamond-experiment.mjs';
 import { clinicChecks, clinicPlan, clinicPrompts, diamondPrompts } from './journey-copy.mjs';
 import { graphLayout } from './graph-layout.mjs';
 import { orientation } from './value-orientation.mjs';
@@ -155,7 +156,7 @@ function renderGraph(elements, links, layout, title, legend, kind, selected, gra
     </div>
     <div class="pt4-graph-scroll" tabindex="0" role="region" aria-label="${escape(title)}">
     <div class="pt4-graph-canvas" style="--pt4-natural:${Math.ceil(width)}px">
-    <svg role="${kind ? 'group' : 'img'}" aria-label="${escape(title)}" viewBox="0 0 ${width} ${height}">
+    <svg role="${kind || graph.editEdge ? 'group' : 'img'}" aria-label="${escape(title)}" viewBox="0 0 ${width} ${height}">
     <defs><marker id="${marker}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
     ${edges
       .map((link) => {
@@ -169,8 +170,13 @@ function renderGraph(elements, links, layout, title, legend, kind, selected, gra
         ]
           .filter(Boolean)
           .join(' · ');
-        return `<g data-edge-state="${status}" data-link-id="${escape(link.id ?? '')}"><title>${escape(note)}</title>
+        const editable = graph.editEdge && graph.editEdge.id === link.id;
+        const control = editable
+          ? ` role="button" tabindex="0" data-action="diamondToggle" aria-haspopup="dialog" aria-label="${escape(graph.editEdge.label)}"`
+          : '';
+        return `<g${control} data-edge-state="${status}" data-link-id="${escape(link.id ?? '')}"><title>${escape(note)}</title>
         <path d="${link.path}" marker-end="url(#${marker})" ${link.bidirectional ? `marker-start="url(#${marker})"` : ''}/>
+        ${editable ? `<path class="pt4-edge-hit" d="${link.path}" aria-hidden="true"/>` : ''}
         ${shift > 39 ? `<path class="pt4-edge-leader" d="M${link.labelPoint.x},${link.labelPoint.y} L${x},${y}"/>` : ''}
         <text class="pt4-edge-label" text-anchor="middle">${lines(link.lines, x, y, 15)}</text></g>`;
       })
@@ -324,12 +330,14 @@ export function presenter(lang) {
   const scenarioName = (id, state) => {
     if (id === 'baseline') return t('Escenario inicial', 'Initial scenario');
     if (state.templateId !== 'Diamond') return id;
-    return (
-      {
-        block_ac: t('Paso A → C deshabilitado', 'A → C disabled'),
-        'diamond-restored': t('Paso A → C restaurado', 'A → C restored'),
-      }[id] ?? id
-    );
+    if (id === 'block_ac') return t('Paso A → C deshabilitado', 'A → C disabled');
+    const variant = /^diamond-(restored|restricted)(?:-(\d+))?$/.exec(id);
+    if (!variant) return id;
+    const label =
+      variant[1] === 'restored'
+        ? t('Paso A → C restaurado', 'A → C restored')
+        : t('Variante con A → C deshabilitado', 'Variant with A → C disabled');
+    return variant[2] ? label + ' · ' + variant[2] : label;
   };
   const graphTransitionName = (transition, state) =>
     state.templateId === 'Diamond' ? transition.source + ' → ' + transition.target : transition.id;
@@ -1019,13 +1027,40 @@ export function presenter(lang) {
           ),
       options.interactive ? 'state' : '',
       options.selected,
+      { editEdge: options.editEdge },
     );
   }
 
-  function experiment(state, i, result, reference = 'baseline') {
+  function experiment(state, i, result, reference = 'baseline', draft = null) {
     if (!state.model) return `<p>${modelRequired}</p>`;
     const scenario =
       state.model.scenarios.find((s) => s.id === i.scenario) ?? state.model.scenarios[0];
+    const diamond =
+      state.templateId === 'Diamond' && state.model.transitions.some(({ id }) => id === 't_ac');
+    const openEditor = t('Cambiar A → C', 'Change A → C');
+    const viewed = draft ? { ...state, model: draft.model } : state;
+    const viewedId = draft?.id ?? scenario.id;
+    const comparisonValues = diamond
+      ? (draft?.comparison ?? diamondComparison(state.model, reference, scenario.id))
+      : null;
+    const variantLabel = draft?.changed
+      ? t('Borrador de variante', 'Variant draft')
+      : scenarioName(scenario.id, state);
+    const referenceResult = comparisonValues?.reference;
+    const variantResult = comparisonValues?.variant;
+    const delta =
+      referenceResult && variantResult
+        ? {
+            added: variantResult.reachable_states.filter(
+              (id) => !referenceResult.reachable_states.includes(id),
+            ),
+            removed: referenceResult.reachable_states.filter(
+              (id) => !variantResult.reachable_states.includes(id),
+            ),
+          }
+        : result?.reachability;
+    const metric = (label, before, after, key) =>
+      `<div><dt>${label}</dt><dd data-diamond-metric="${key}">${after}</dd><dd>${t('Referencia', 'Reference')} · ${before}</dd></div>`;
     const conditionTransitions = state.model.transitions.filter((tr) => tr.condition);
     const comparison = i.compareView ?? 'parallel';
     const active = scenario.id;
@@ -1056,14 +1091,11 @@ export function presenter(lang) {
       : `<p>${t('Calcula la comparación para obtener los cambios del motor.', 'Run the comparison to obtain the engine deltas.')}</p>`;
     return `
       ${
-        state.templateId === 'Diamond' && ['block_ac', 'diamond-restored'].includes(scenario.id)
-          ? button(
-              t(
-                'Restaurar A → C y comparar con el paso deshabilitado',
-                'Restore A → C and compare with the disabled step',
-              ),
-              'diamondToggle',
-            )
+        referenceResult && variantResult
+          ? `<dl class="pt4-metrics" aria-label="${t('Resultados de la comparación', 'Comparison results')}">
+      ${metric(t('Estados alcanzables', 'Reachable states'), referenceResult.reachable_states.length, variantResult.reachable_states.length, 'states')}
+      ${metric(t('Trayectorias hacia D', 'Paths to D'), diamondPathsToGoal(referenceResult), diamondPathsToGoal(variantResult), 'paths')}
+      </dl>`
           : ''
       }
       ${select(
@@ -1079,12 +1111,34 @@ export function presenter(lang) {
       ${
         comparison === 'parallel'
           ? `<div class="pt4-pair" data-compare-pair><section><h5>${t('Referencia', 'Reference')} · ${escape(scenarioName(reference, state))}</h5>
-      ${stateGraph(state, t('Grafo de referencia', 'Reference graph'), reference)}</section><section><h5>${t('Alternativa', 'Alternative')} · ${escape(scenarioName(active, state))}</h5>
-      ${stateGraph(state, t('Grafo alternativo', 'Alternative graph'), active, { referenceId: reference, delta: result?.reachability, changes: result?.initial_transitions })}</section></div>`
+      ${stateGraph(state, t('Grafo de referencia', 'Reference graph'), reference, { reached: referenceResult?.reachable_states })}</section><section>
+      <header class="pt4-variant-title"><h5>${t('Variante', 'Variant')} · ${escape(variantLabel)}</h5>
+      ${diamond ? button(openEditor, 'diamondToggle', 'aria-haspopup="dialog" data-editor-trigger="diamond"') : ''}</header>
+      ${stateGraph(viewed, t('Grafo alternativo', 'Alternative graph'), viewedId, {
+        referenceId: reference,
+        reached: variantResult?.reachable_states,
+        delta,
+        changes: draft ? undefined : result?.initial_transitions,
+        editEdge: diamond ? { id: 't_ac', label: openEditor } : undefined,
+      })}</section></div>`
           : ''
       }
-      ${comparison === 'difference' ? stateGraph(state, t('Diferencias de intervención', 'Intervention differences'), active, { referenceId: reference, delta: result?.reachability, changes: result?.initial_transitions }) : ''}
-      ${differences}
+      ${comparison !== 'parallel' && diamond ? button(openEditor, 'diamondToggle', 'aria-haspopup="dialog" data-editor-trigger="diamond"') : ''}
+      ${
+        comparison === 'difference'
+          ? stateGraph(
+              viewed,
+              t('Diferencias de intervención', 'Intervention differences'),
+              viewedId,
+              {
+                referenceId: reference,
+                delta,
+                changes: draft ? undefined : result?.initial_transitions,
+              },
+            )
+          : ''
+      }
+      ${draft?.changed ? `<p>${t('Vista previa. Confirma para guardar una variante independiente.', 'Preview. Confirm to save an independent variant.')}</p>` : differences}
       ${detail(
         t('Intervención y condiciones', 'Intervention and conditions'),
         form(
@@ -1126,7 +1180,7 @@ export function presenter(lang) {
         t('Comparar escenarios', 'Compare scenarios'),
       )}
       ${result?.enumeration_truncated ? `<p>${t('La enumeración está truncada. Los estados alcanzables se calcularon de forma exhaustiva.', 'Enumeration was truncated. Reachable states were computed exhaustively.')}</p>` : ''}
-      ${resultOr(result, t('Referencias de la comparación', 'Comparison references'))}`;
+      ${resultOr(draft?.changed ? null : result, t('Referencias de la comparación', 'Comparison references'))}`;
   }
 
   function exploration(state, result, i, access = null, ranked = null, accessInput = null) {
@@ -2313,7 +2367,7 @@ export function presenter(lang) {
           .join('')}</ol>`,
       )}
       ${
-        i.mode === 'guided'
+        i.mode === 'guided' && i.instrument === activity.instrument
           ? `<h5 tabindex="-1">${question}</h5><p>${instruction}</p>
         <div class="pt4-buttons">${actions[index]()}</div>
         ${finding ? `<p data-guide-finding>${escape(finding)}</p>` : ''}
@@ -2522,11 +2576,19 @@ export function presenter(lang) {
     const cycle = currentCycle(state);
     const gate = cycle.gates[i.phase];
     const result = local.results[i.instrument]?.output;
+    const experimentDraft = local.experimentDraft;
+    const currentDraft =
+      experimentDraft?.caseId === state.id &&
+      experimentDraft.revision === state.revision &&
+      experimentDraft.scenario === i.scenario &&
+      experimentDraft.reference === local.referenceId
+        ? experimentDraft.data
+        : null;
     const content =
       i.instrument === 0
         ? modeling(state, i, result, local)
         : i.instrument === 1
-          ? experiment(state, i, result, local.referenceId)
+          ? experiment(state, i, result, local.referenceId, currentDraft)
           : i.instrument === 2
             ? exploration(state, result, i, local.access, local.exploreRanking, local.accessInput)
             : i.instrument === 4
@@ -2549,8 +2611,6 @@ export function presenter(lang) {
       ? [i.instrument === 0 ? 2 : 0]
       : orientation[i.phase].instruments;
     const reading = caseReading(state, i, local);
-    const readingFirst =
-      i.mode === 'guided' && ['Diamond', 'CLINIC-001'].includes(state.templateId);
     return `
       <div class="pt4-context" data-region="session"><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
       <span class="pt4-save-state">${runtime.persistence === 'SAVED' ? t('Guardado local', 'Saved locally') : t('Cambios en memoria', 'Changes in memory')}</span></p>
@@ -2590,7 +2650,7 @@ export function presenter(lang) {
         i.mode === 'guided'
           ? `<section class="pt4-journey" data-region="value" aria-label="VALUE">
         <nav aria-label="${t('Fases VALUE', 'VALUE phases')}">${phases.map((phase, j) => button(phase, 'phase', `data-index="${j}" aria-pressed="${j === i.phase}"`)).join('')}</nav>
-        <details data-region="value-instructions"${local.narrow ? '' : ' open'}>
+        <details data-region="value-instructions">
         <summary>${phaseTitles[i.phase][languageIndex]} <span>${phaseQuestions[i.phase][languageIndex]}</span></summary>
         <div class="pt4-phase-task">
         <p>${
@@ -2629,7 +2689,7 @@ export function presenter(lang) {
       </section>`
           : ''
       }
-      <div class="pt4-main" data-composition="${composition}"${wideGraph ? ' data-wide-graph' : ''} data-depth="${escape(i.depth)}" data-mode="${escape(i.mode)}">
+      <div class="pt4-main" data-region="layout" data-composition="${composition}"${wideGraph ? ' data-wide-graph' : ''} data-depth="${escape(i.depth)}" data-mode="${escape(i.mode)}">
       <details class="pt4-instrument-picker" data-region="instruments"${local.wide ? ' open' : ''}>
       <summary>${t('Instrumentos', 'Instruments')} · ${localized(instruments)[i.instrument]}</summary>
       <nav class="pt4-tools" aria-label="${t('Instrumentos', 'Instruments')}">${localized(
@@ -2644,12 +2704,11 @@ export function presenter(lang) {
         <section class="pt4-instrument" data-region="work" aria-label="${openArtifact ? t('Expediente', 'Case records') : localized(instruments)[i.instrument]}">
           ${
             openArtifact
-              ? `<header class="pt4-work-title"><h4 tabindex="-1">${openArtifact} · ${titleOfArtifact(openArtifact)}</h4>${button(t('Volver al instrumento', 'Back to instrument'), 'closeArtifact')}</header>${artifactEditor(cycle, openArtifact)}`
+              ? `<header class="pt4-work-title" data-region="work-title"><h4 tabindex="-1">${openArtifact} · ${titleOfArtifact(openArtifact)}</h4>${button(t('Volver al instrumento', 'Back to instrument'), 'closeArtifact')}</header><div data-region="work-document">${artifactEditor(cycle, openArtifact)}</div>`
               : `
-          <header class="pt4-work-title"><h4 tabindex="-1">${localized(instruments)[i.instrument]}</h4><p>${instrumentPurposes[i.instrument][languageIndex]}</p></header>
-          ${readingFirst ? reading : ''}
-          ${content}
-          ${readingFirst ? '' : reading}`
+          <header class="pt4-work-title" data-region="work-title"><h4 tabindex="-1">${localized(instruments)[i.instrument]}</h4><p>${instrumentPurposes[i.instrument][languageIndex]}</p>${reading ? button(t('Ayuda del caso', 'Case help'), 'guideHelp') : ''}</header>
+          <div data-region="work-surface">${content}</div>
+          ${reading ? `<div data-region="work-help">${reading}</div>` : ''}`
           }
         </section>
         <details class="pt4-side" data-region="context" ${local.wide ? 'open' : ''}>
@@ -2676,7 +2735,7 @@ export function presenter(lang) {
           ${state.packages.length ? detail(t('Paquetes inspeccionados', 'Inspected packages'), state.packages.map(packageSummary).join('')) : ''}
         </aside>
         </details>
-      </div>${i.depth === 'detail' ? `<p data-operation-code>${escape(local.diagnostic ?? '')}</p>` : ''}${importPrompt(local)}`;
+      </div>${i.depth === 'detail' ? `<p data-region="diagnostic" data-operation-code>${escape(local.diagnostic ?? '')}</p>` : ''}${importPrompt(local)}`;
   }
 
   function importPrompt(local) {
@@ -2685,7 +2744,7 @@ export function presenter(lang) {
       local.imported.type === 'case'
         ? local.imported.evidence.case.name
         : local.imported.evidence.status;
-    return `<section class="pt4-import" aria-label="${t('Confirmar importación', 'Confirm import')}"><p>${escape(displayCode(status))}</p>${local.imported.type === 'run' ? packageSummary(local.imported.evidence) : ''}
+    return `<section class="pt4-import" data-region="import" aria-label="${t('Confirmar importación', 'Confirm import')}"><p>${escape(displayCode(status))}</p>${local.imported.type === 'run' ? packageSummary(local.imported.evidence) : ''}
       ${button(t('Confirmar importación', 'Confirm import'), 'confirmImport')}${button(t('Cancelar', 'Cancel'), 'cancelImport')}</section>`;
   }
   return { render, t };

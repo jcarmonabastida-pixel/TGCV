@@ -1,5 +1,7 @@
 import { diamondActivities } from './case-activities.mjs';
 import { createCoordinator } from './coordinator.mjs';
+import { createContextEditor } from './context-editor.mjs';
+import { diamondPathsToGoal, draftDiamondIntervention } from './diamond-experiment.mjs';
 import { caseTemplate } from './fixtures/cases.mjs';
 import { parseGraphText, parseNaturalLanguageSystem } from './graph-import.mjs';
 import { indexedPersistence } from './persistence.mjs';
@@ -7,6 +9,7 @@ import { displaysResult, resultContext } from './result-context.mjs';
 import { presenter } from './presentation.mjs';
 import { createStore, newCase } from './store.mjs';
 import { newId } from './value.mjs';
+import { workspaceRenderer } from './workspace-dom.mjs';
 
 const mapInputs = new Set([
   'scenario',
@@ -47,15 +50,18 @@ export async function mountDemo(root, lang) {
   const panel = root.querySelector('[data-workspace]');
   const status = root.querySelector('[data-demo-status]');
   const { render, t } = presenter(lang);
+  const updateWorkspace = workspaceRenderer(panel);
+  const editor = createContextEditor(root, {
+    confirmLabel: t('Crear variante', 'Create variant'),
+    cancelLabel: t('Cancelar', 'Cancel'),
+  });
   const panelMode = globalThis.matchMedia('(min-width: 1280px)');
-  const narrowMode = globalThis.matchMedia('(max-width: 767px)');
   const local = {
     results: {},
     imported: null,
     draft: null,
     graph: null,
     wide: panelMode.matches,
-    narrow: narrowMode.matches,
   };
   const observations = new Map();
   let activeRequest = 0;
@@ -137,7 +143,30 @@ export async function mountDemo(root, lang) {
     return interaction.referenceCase === state?.id &&
       state?.model?.scenarios.some(({ id }) => id === interaction.referenceId)
       ? interaction.referenceId
-      : 'baseline';
+      : state?.templateId === 'Diamond' &&
+          state.model?.scenarios.some(({ id }) => id === 'block_ac')
+        ? 'block_ac'
+        : 'baseline';
+  }
+
+  function navigateToInstrument(patch) {
+    const { state, interaction } = store.current();
+    if (
+      patch.instrument === 1 &&
+      state?.templateId === 'Diamond' &&
+      interaction.referenceCase !== state.id &&
+      state.model?.scenarios.some(({ id }) => id === 'block_ac')
+    ) {
+      patch = {
+        ...(interaction.scenario === 'baseline' && interaction.scenarioPickedCase !== state.id
+          ? { scenario: 'block_ac' }
+          : {}),
+        referenceId: 'block_ac',
+        referenceCase: state.id,
+        ...patch,
+      };
+    }
+    store.navigate(patch);
   }
 
   function resultIsCurrent(entry, context) {
@@ -173,7 +202,8 @@ export async function mountDemo(root, lang) {
       ? detailKeys(previousDetails)[previousDetails.indexOf(focus.parentElement)]
       : null;
 
-    if (activeCase === caseId) {
+    const sameCase = activeCase === caseId;
+    if (sameCase) {
       for (const figure of panel.querySelectorAll('[data-graph-key]')) {
         const surface = figure.querySelector('.pt4-graph-scroll');
         if (figure.getClientRects().length)
@@ -248,10 +278,11 @@ export async function mountDemo(root, lang) {
     local.evaluationRanking = visibleObservations.findLast(
       (entry) => entry.instrument === 3 && entry.result.operationId === 'FCAPI12',
     )?.result.output;
-    panel.innerHTML = render(context, local);
+    updateWorkspace(render(context, local), sameCase);
     const nextRecovery = panel.querySelector('form[data-command="import"]');
     if (
       recoveryFile?.files.length &&
+      !recoveryFile.isConnected &&
       nextRecovery &&
       Boolean(recoveryFile.closest('.pt4-entry-action')) ===
         Boolean(nextRecovery.closest('.pt4-entry-action'))
@@ -271,7 +302,7 @@ export async function mountDemo(root, lang) {
     const nextKeys = formKeys(next);
     next.forEach((entry, i) => {
       const draft = formDrafts.get(nextKeys[i]);
-      if (!draft) return;
+      if (!draft || entry.dataset.dirty === 'true') return;
       entry.dataset.dirty = 'true';
       for (const field of draft) {
         const node = [...entry.elements].find(
@@ -288,7 +319,7 @@ export async function mountDemo(root, lang) {
     details.forEach((entry, i) => {
       if (openDetails.has(nextDetails[i])) entry.open = openDetails.get(nextDetails[i]);
     });
-    if (hadFocus) {
+    if (hadFocus && !focus.isConnected) {
       const restoredForm = next[nextKeys.indexOf(focusFormKey)];
       const target = restoredForm
         ? [...restoredForm.elements].find((item) =>
@@ -357,6 +388,120 @@ export async function mountDemo(root, lang) {
       );
     }
     return result;
+  }
+
+  function editDiamondTransition(trigger) {
+    const { state, interaction } = store.current();
+    const scenario = state?.model?.scenarios.find(({ id }) => id === interaction.scenario);
+    if (!scenario || !state.model.transitions.some(({ id }) => id === 't_ac')) {
+      message(
+        t('El modelo no contiene la transición A → C.', 'The model has no A → C transition.'),
+        true,
+      );
+      return;
+    }
+    const reference = referenceScenario(store.current());
+    const fromEdge = trigger.matches('svg [data-action="diamondToggle"]');
+    const fromGuide = trigger.closest('[data-diamond-guide]');
+    const anchor = () => {
+      if (trigger.isConnected) return trigger;
+      const replacement = fromEdge
+        ? 'svg [data-action="diamondToggle"]'
+        : fromGuide
+          ? '[data-diamond-guide] [data-action="diamondToggle"]'
+          : '[data-editor-trigger="diamond"]';
+      return (
+        panel.querySelector(replacement) ?? panel.querySelector('[data-editor-trigger="diamond"]')
+      );
+    };
+    const scope = {
+      caseId: state.id,
+      revision: state.revision,
+      scenario: scenario.id,
+      reference,
+    };
+    const isCurrent = () => {
+      const current = store.current();
+      return (
+        current.state?.id === scope.caseId &&
+        current.state.revision === scope.revision &&
+        current.interaction.instrument === 1 &&
+        current.interaction.scenario === scope.scenario &&
+        referenceScenario(current) === scope.reference
+      );
+    };
+    const enabled = scenario.disabled_transitions?.includes('t_ac');
+    editor.open({
+      title: t('Transición A → C', 'A → C transition'),
+      anchor,
+      fields: `<label>${t('Estado en la variante', 'Setting in the variant')}
+        <select name="enabled">
+          <option value="yes"${enabled ? ' selected' : ''}>${t('Habilitada', 'Enabled')}</option>
+          <option value="no"${enabled ? '' : ' selected'}>${t('Deshabilitada', 'Disabled')}</option>
+        </select>
+      </label>`,
+      preview(values) {
+        if (!isCurrent()) throw new Error('STALE_RESULT');
+        const draft = draftDiamondIntervention(
+          state.model,
+          scenario.id,
+          reference,
+          values.enabled === 'yes',
+        );
+        local.experimentDraft = { ...scope, data: draft };
+        display();
+        const { variant } = draft.comparison;
+        const metrics = t(
+          `Vista previa · ${variant.reachable_states.length} estados alcanzables · ${diamondPathsToGoal(variant)} trayectorias hacia D.`,
+          `Preview · ${variant.reachable_states.length} reachable states · ${diamondPathsToGoal(variant)} paths to D.`,
+        );
+        return {
+          message: draft.changed
+            ? metrics
+            : t(
+                'Elige un estado distinto para crear una variante.',
+                'Choose a different setting to create a variant.',
+              ),
+          canConfirm: draft.changed,
+        };
+      },
+      async commit() {
+        const draft = local.experimentDraft?.data;
+        if (!isCurrent() || !draft?.changed) throw new Error('STALE_RESULT');
+        const result = await coordinator.execute('FCAPI06', {
+          id: draft.id,
+          parentId: scenario.id,
+          changes: draft.changes,
+        });
+        if (result.status === 'NOT_RUN') throw new Error('STALE_RESULT');
+        local.experimentDraft = null;
+        if (store.state()?.id !== state.id) return;
+        store.navigate({ scenario: draft.id, referenceId: reference, referenceCase: state.id });
+        try {
+          await operation('FCAPI10', { referenceId: reference });
+          const { runtime } = store.current();
+          if (runtime.persistence === 'UNSAVED' && runtime.diagnostic)
+            failure(new Error(runtime.diagnostic));
+        } catch (error) {
+          failure(error);
+        }
+      },
+      closed() {
+        local.experimentDraft = null;
+        display();
+      },
+      error(error) {
+        return error.message === 'STALE_RESULT'
+          ? t(
+              'El contexto cambió. Cierra el editor y vuelve a abrir la transición.',
+              'The context changed. Close the editor and reopen the transition.',
+            )
+          : t(
+              'No se pudo preparar la variante. Revisa la intervención.',
+              'The variant could not be prepared. Review the change.',
+            );
+      },
+    });
   }
 
   async function updateModel(model, archiveBaseline = false) {
@@ -750,6 +895,7 @@ export async function mountDemo(root, lang) {
         if (name === 'scenario') resetResults();
         store.navigate({
           [name]: name === 'view' ? Number(value) : value,
+          ...(name === 'scenario' ? { scenarioPickedCase: store.state()?.id } : {}),
           ...(name === 'sequenceSource' ? { sequenceSteps: [] } : {}),
           ...(name === 'representation' ? representationChoice(value) : {}),
         });
@@ -778,6 +924,12 @@ export async function mountDemo(root, lang) {
         selection.focus();
       }
     }
+    const edge = event.target.closest('svg [data-action="diamondToggle"]');
+    if (edge && ['Enter', ' '].includes(event.key)) {
+      event.preventDefault();
+      editDiamondTransition(edge);
+      return;
+    }
     if (node && ['Enter', ' '].includes(event.key)) {
       event.preventDefault();
       if (node.dataset.vsmNode) selectNode(node.dataset.vsmNode, true);
@@ -792,7 +944,7 @@ export async function mountDemo(root, lang) {
       return selectNode(node.dataset.vsmNode, false);
     }
     if (node?.dataset.graphItem) return store.navigate({ graphItem: node.dataset.graphItem });
-    const button = event.target.closest('button');
+    const button = event.target.closest('button, svg [data-action="diamondToggle"]');
     if (!button) return;
     try {
       switch (button.dataset.action) {
@@ -800,18 +952,26 @@ export async function mountDemo(root, lang) {
           local.artifactOpen = null;
           const index = Number(button.dataset.index);
           const activity = diamondActivities[index];
-          store.navigate({
+          navigateToInstrument({
             caseActivity: index,
             phase: activity.phase,
             instrument: activity.instrument,
             ...(activity.representation ? representationChoice(activity.representation) : {}),
             ...(activity.exploreView ? { exploreView: activity.exploreView } : {}),
           });
-          panel.querySelector('[data-diamond-guide] h5')?.focus();
+          panel.querySelector('[data-region="work"] h4')?.focus();
+          return;
+        }
+        case 'guideHelp': {
+          const help = panel.querySelector('[data-region="work-help"] details');
+          if (help) {
+            help.open = true;
+            help.querySelector('summary').focus();
+          }
           return;
         }
         case 'guideWork':
-          store.navigate({ instrument: Number(button.dataset.index) });
+          navigateToInstrument({ instrument: Number(button.dataset.index) });
           panel.querySelector('[data-region="work"] h4')?.focus();
           return;
         case 'guideTgcv':
@@ -845,33 +1005,11 @@ export async function mountDemo(root, lang) {
           const { default: fixture } = await import('./fixtures/temporal.json');
           return fileDownload('prep-temporal-001.json', fixture);
         }
-        case 'diamondToggle': {
-          const state = store.state();
-          const source = state.model.scenarios.find((scenario) => scenario.id === 'block_ac');
-          const id = 'diamond-restored';
-          if (!state.model.scenarios.some((scenario) => scenario.id === id)) {
-            await operation('FCAPI06', {
-              id,
-              parentId: source.id,
-              changes: {
-                disabled_transitions: source.disabled_transitions.filter(
-                  (transition) => transition !== 't_ac',
-                ),
-              },
-            });
-          }
-          store.navigate({
-            scenario: id,
-            instrument: 1,
-            compareView: 'parallel',
-            referenceId: source.id,
-            referenceCase: state.id,
-          });
-          return await operation('FCAPI10', { referenceId: source.id });
-        }
+        case 'diamondToggle':
+          return editDiamondTransition(button);
         case 'chain':
           local.artifactOpen = null;
-          return store.navigate({
+          return navigateToInstrument({
             ...(Number(button.dataset.index) === 0 && button.dataset.view === 'tgcv'
               ? representationChoice('tgcv')
               : {}),
@@ -928,7 +1066,7 @@ export async function mountDemo(root, lang) {
           return store.navigate({ phase: Number(button.dataset.index) });
         case 'instrument':
           local.artifactOpen = null;
-          return store.navigate({ instrument: Number(button.dataset.index) });
+          return navigateToInstrument({ instrument: Number(button.dataset.index) });
         case 'inspect':
           return await operation('FCAPI08');
         case 'explore':
@@ -976,12 +1114,6 @@ export async function mountDemo(root, lang) {
       'details[data-region=instruments], details[data-region=context]',
     ))
       node.open = local.wide;
-    display();
-  });
-  narrowMode.addEventListener('change', (event) => {
-    local.narrow = event.matches;
-    const orientation = panel.querySelector('details[data-region="value-instructions"]');
-    if (orientation) orientation.open = !local.narrow;
     display();
   });
   store.subscribe(display);

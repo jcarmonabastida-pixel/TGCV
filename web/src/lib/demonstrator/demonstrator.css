@@ -483,19 +483,12 @@ main:has(.pt4-active) > .hero,
 /* The case strip, method and instruments each have a different role (§§66–67). */
 .pt4-demo .pt4-context {
   align-items: end;
-  border: 0;
-  background: var(--color-tg);
-  color: var(--color-paper);
+  background: var(--color-paper);
+  margin-block-end: 0.65rem;
 }
 .pt4-demo .pt4-context h3 {
   color: inherit;
-}
-.pt4-demo .pt4-context :is(button, select) {
-  color: var(--color-text);
-  border-color: var(--color-paper);
-}
-.pt4-demo .pt4-context :is(button, select):focus-visible {
-  outline-color: var(--color-paper);
+  margin-block-end: 0;
 }
 .pt4-demo .pt4-save-state {
   margin-inline-start: 0.4em;
@@ -829,4 +822,105 @@ main:has(.pt4-active) > .hero,
 .pt4-demo .pt4-file-control:has(input:focus-visible) {
   outline: 3px solid var(--color-tg);
   outline-offset: 3px;
+}
+
+.pt4-demo .pt4-entries article > button:first-of-type,
+.pt4-demo button.pt4-primary {
+  background: var(--color-tg);
+  border-color: var(--color-tg);
+  color: var(--color-paper);
+  font-weight: 600;
+}
+
+.pt4-demo .pt4-work-title :is(button, a) {
+  justify-self: start;
+}
+
+.pt4-demo .pt4-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.65rem;
+  margin-block: 0.85rem;
+}
+
+.pt4-demo .pt4-metrics > div,
+.pt4-demo .pt4-pair > section {
+  background: var(--color-paper);
+}
+
+.pt4-demo .pt4-metrics > div {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--color-text-secondary) 40%, transparent);
+  border-radius: 0.45rem;
+}
+
+.pt4-demo .pt4-metrics dd {
+  margin-inline-start: 0;
+}
+
+.pt4-demo .pt4-metrics [data-diamond-metric] {
+  margin-block: 0.1rem;
+  color: var(--color-tg);
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+.pt4-demo .pt4-variant-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pt4-demo svg [data-action='diamondToggle'] {
+  cursor: pointer;
+}
+
+.pt4-demo svg [data-action='diamondToggle'] .pt4-edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 24;
+  pointer-events: stroke;
+}
+
+.pt4-demo svg [data-action='diamondToggle']:is(:focus-visible, :hover) > path:first-of-type {
+  stroke: var(--color-tg);
+  stroke-width: 4;
+}
+
+.pt4-demo .pt4-context-editor {
+  box-sizing: border-box;
+  inline-size: min(25rem, calc(100vw - 1.5rem));
+  max-block-size: calc(100dvh - 1.5rem);
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 0.65rem;
+  background: var(--color-paper);
+  color: var(--color-text);
+  padding: 1rem;
+}
+
+.pt4-demo .pt4-context-editor[data-anchored] {
+  position: fixed;
+  inset: auto;
+  inset-block-start: var(--pt4-editor-top, 1rem);
+  inset-inline-start: var(--pt4-editor-left, 1rem);
+  margin: 0;
+}
+
+.pt4-demo .pt4-context-editor::backdrop {
+  background: color-mix(in srgb, black 24%, transparent);
+}
+
+.pt4-demo .pt4-context-editor[data-anchored]::backdrop {
+  background: color-mix(in srgb, black 11%, transparent);
+}
+
+.pt4-demo .pt4-context-editor [data-editor-feedback] {
+  margin-block: 0.1rem;
+}
+
+.pt4-demo .pt4-context-editor [data-editor-feedback][data-error] {
+  border-inline-start: 2px solid currentColor;
+  padding-inline-start: 0.45rem;
 }

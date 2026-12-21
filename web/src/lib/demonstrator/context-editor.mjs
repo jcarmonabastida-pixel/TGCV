@@ -1,0 +1,113 @@
+export function createContextEditor(root, { confirmLabel, cancelLabel }) {
+  const document = root.ownerDocument;
+  const window = document.defaultView;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'pt4-context-editor';
+  dialog.setAttribute('aria-labelledby', 'pt4-context-editor-title');
+  dialog.innerHTML = `<form>
+    <h4 id="pt4-context-editor-title"></h4>
+    <div data-editor-fields></div>
+    <p data-editor-feedback role="status" aria-live="polite"></p>
+    <div class="pt4-buttons">
+      <button type="submit" class="pt4-primary" data-editor-confirm></button>
+      <button type="button" data-editor-cancel></button>
+    </div>
+  </form>`;
+  root.append(dialog);
+  const form = dialog.querySelector('form');
+  const fields = dialog.querySelector('[data-editor-fields]');
+  const feedback = dialog.querySelector('[data-editor-feedback]');
+  const confirm = dialog.querySelector('[data-editor-confirm]');
+  const cancel = dialog.querySelector('[data-editor-cancel]');
+  confirm.textContent = confirmLabel;
+  cancel.textContent = cancelLabel;
+  let current;
+  let saving = false;
+
+  function position() {
+    const anchor = current?.anchor();
+    const rect = anchor?.getBoundingClientRect();
+    const anchored =
+      rect && window.innerWidth >= 768 && rect.bottom > 0 && rect.top < window.innerHeight;
+    dialog.toggleAttribute('data-anchored', Boolean(anchored));
+    if (!anchored) return;
+    const { width, height } = dialog.getBoundingClientRect();
+    const left = Math.max(12, Math.min(rect.left, window.innerWidth - width - 12));
+    const top =
+      rect.bottom + height + 20 <= window.innerHeight
+        ? rect.bottom + 8
+        : Math.max(12, rect.top - height - 8);
+    dialog.style.setProperty('--pt4-editor-left', left + 'px');
+    dialog.style.setProperty('--pt4-editor-top', top + 'px');
+  }
+
+  function report(message = '', error = false) {
+    feedback.textContent = message;
+    feedback.toggleAttribute('data-error', error);
+  }
+
+  function values() {
+    return Object.fromEntries(new window.FormData(form));
+  }
+
+  function preview() {
+    try {
+      const result = current.preview(values());
+      report(result.message);
+      confirm.disabled = !result.canConfirm;
+    } catch (error) {
+      report(current.error(error), true);
+      confirm.disabled = true;
+    }
+    position();
+  }
+
+  function close() {
+    const editor = current;
+    if (!editor) return;
+    current = undefined;
+    window.removeEventListener('resize', position);
+    dialog.close();
+    editor.closed();
+    const target = editor.anchor();
+    if (target?.getClientRects().length) target.focus({ preventScroll: true });
+    else root.querySelector('[data-region="work"] h4')?.focus({ preventScroll: true });
+  }
+
+  form.addEventListener('change', preview);
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!current || saving || confirm.disabled) return;
+    saving = true;
+    confirm.disabled = true;
+    cancel.disabled = true;
+    try {
+      await current.commit(values());
+      close();
+    } catch (error) {
+      report(current.error(error), true);
+      confirm.disabled = false;
+    } finally {
+      saving = false;
+      cancel.disabled = false;
+    }
+  });
+  cancel.addEventListener('click', close);
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    if (!saving) close();
+  });
+
+  return {
+    open(editor) {
+      if (current) return;
+      current = editor;
+      dialog.querySelector('h4').textContent = editor.title;
+      fields.innerHTML = editor.fields;
+      dialog.showModal();
+      preview();
+      fields.querySelector('input, select, textarea')?.focus({ preventScroll: true });
+      window.addEventListener('resize', position);
+    },
+  };
+}
