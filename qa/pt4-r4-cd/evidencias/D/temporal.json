@@ -1,0 +1,24 @@
+{
+  "fixture": "prep-temporal-001",
+  "scenario": "baseline",
+  "blocked": {
+    "sequence": [
+      "T3",
+      "T4"
+    ],
+    "index": 2,
+    "transition_id": "T4",
+    "reason": "temporal_prerequisite_not_satisfied",
+    "required_transition_id": "T1"
+  },
+  "completed": {
+    "sequence": [
+      "T1",
+      "T5",
+      "T3",
+      "T4"
+    ],
+    "status": "COMPLETED",
+    "final_state": "S3"
+  }
+}
