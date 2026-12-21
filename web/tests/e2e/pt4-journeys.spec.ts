@@ -18,6 +18,7 @@ async function activity(work: Locator, index: number) {
 
 async function append(work: Locator, ids: string[]) {
   const form = work.locator('form[data-command=appendStep]');
+  await openDetails(form.locator('xpath=ancestor::details[1]'));
   for (const id of ids) {
     await form.locator('select').selectOption(id);
     await form.locator('button').click();
@@ -73,6 +74,7 @@ test('R4-D · Diamond enlaza descubrimientos, diagnóstico, alternativas, traza 
   await expect(guide.locator('h5')).toContainText('criterio');
   await activity(work, 7);
   const exportRun = work.locator('form[data-command=exportRun]');
+  await openDetails(exportRun.locator('xpath=ancestor::details[1]'));
   const runChoice = exportRun.locator('select option').last();
   await exportRun.locator('select').selectOption((await runChoice.getAttribute('value'))!);
   const downloadEvent = page.waitForEvent('download');
@@ -148,7 +150,7 @@ test('R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados fictici
   await expect(plan.locator('[name=scope]')).toBeFocused();
   await expect(plan.locator('[name=scope]')).toHaveValue(/four-week/);
   await plan.locator('[name=responsible]').fill('QA · proposed coordination');
-  await plan.locator('button').click();
+  await plan.locator('[data-editor-confirm]').click();
   await expect(work.getByRole('cell', { name: 'QA · proposed coordination' })).toBeVisible();
   await expect(work.locator('form[data-command=VAPI12]')).toHaveCount(0);
   await expect(work.locator('[data-action=simulateSteps]')).toHaveCount(0);

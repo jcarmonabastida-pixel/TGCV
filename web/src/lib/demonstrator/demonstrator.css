@@ -394,6 +394,15 @@ main:has(.pt4-active) > .hero,
   overflow-wrap: anywhere;
 }
 
+@media (min-width: 768px) {
+  .pt4-demo [data-compare-pair] > section {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+}
+
 .pt4-demo [data-depth='essential'] [data-technical],
 .pt4-demo [data-depth='expanded'] [data-technical] {
   display: none;

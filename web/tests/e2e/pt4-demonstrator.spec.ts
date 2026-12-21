@@ -78,6 +78,66 @@ for (const locale of locales) {
     },
   );
 
+  test('R5 · capturas de la guía ' + locale.lang, async ({ page }, info) => {
+    test.skip(
+      env.TGCV_R5_VALIDATION !== '1' || info.project.name !== 'chromium-desktop',
+      'The bilingual guide is recorded once in Chromium.',
+    );
+    const capture = async (label: string, area: import('@playwright/test').Locator) => {
+      const path = info.outputPath('guia-' + locale.lang + '-' + label + '.png');
+      await area.screenshot({ path, animations: 'disabled' });
+      await info.attach(label, { path, contentType: 'image/png' });
+    };
+    const work = page.locator('[data-workspace]');
+    const surface = work.locator('[data-region=work]');
+    const chooseCase = work.locator('[data-region=session] [data-action=casePicker]');
+    await page.emulateMedia({ colorScheme: locale.lang === 'es' ? 'light' : 'dark' });
+    await page.goto(locale.path);
+    await capture('entrada', page.locator('.pt4-entrance'));
+    await page.getByRole('button', { name: locale.diamond, exact: true }).click();
+    await expect(surface.locator('svg [data-graph-item="A"]')).toBeVisible();
+    await capture('explorar', surface);
+    await (await openTools(work)).locator('button[data-index="1"]').click();
+    const change = work.locator('[data-editor-trigger=diamond]');
+    const editor = page.getByRole('dialog');
+    await change.click();
+    await expect(editor).toBeVisible();
+    await expect(work.locator('[data-diamond-metric=states]')).toHaveText('4');
+    await expect(work.locator('[data-diamond-metric=paths]')).toHaveText('2');
+    await capture('diamond-previa', editor);
+    await editor.locator('[data-editor-confirm]').click();
+    await expect(work.locator('[data-comparison-active=diamond-restored]')).toBeVisible();
+    await capture('diamond-confirmado', surface.locator('[data-compare-pair]'));
+    await chooseCase.click();
+    await page.getByRole('button', { name: locale.clinic, exact: true }).click();
+    for (const [phase, control, label] of [
+      ['CONNECT', 'svg [data-vsm-node="E01"]', 'modelizar'],
+      ['DECIDE', '[data-editor-key=decision]', 'evaluar'],
+      ['ACT', '[data-editor-key=plan]', 'realizar'],
+    ]) {
+      await work.getByRole('button', { name: phase, exact: true }).click();
+      await expect(surface.locator(control)).toBeVisible();
+      await capture(label, surface);
+    }
+    await work.getByRole('button', { name: 'LEARN', exact: true }).click();
+    const indicators = work.locator('[data-clinic-indicators]');
+    await expect(indicators).toContainText('−10 pp');
+    await capture('valorar', indicators);
+    await surface.locator('[data-action=clinicLearn]').click();
+    const record = work.locator('form[data-command=artifact]');
+    await expect(record.locator('textarea')).toBeVisible();
+    await capture('expediente', record);
+    await chooseCase.click();
+    await page.locator('[data-case=workspace]').click();
+    const form = work.locator('form[data-command=createOwn]');
+    const name = locale.lang === 'es' ? 'Caso propio de ejemplo' : 'Example of an own case';
+    await form.locator('input[name=name]').fill(name);
+    await form.getByRole('button').click();
+    await expect(work.getByRole('heading', { name, exact: true })).toBeVisible();
+    await expect(surface.locator('[data-editor-key=first-actor]')).toBeVisible();
+    await capture('caso-propio', surface);
+  });
+
   for (const theme of ['light', 'dark'] as const) {
     for (const width of widths) {
       test('Q27 · ' + locale.lang + ' ' + theme + ' ' + width, async ({ page }, info) => {
@@ -121,6 +181,12 @@ for (const locale of locales) {
             'diamond-restored',
           );
           await expect(workspace.locator('[data-compare-pair] svg')).toHaveCount(2);
+          if (env.TGCV_R5_VALIDATION === '1' && width >= 768) {
+            const positions = await workspace
+              .locator('[data-compare-pair] svg')
+              .evaluateAll((graphs) => graphs.map((graph) => graph.getBoundingClientRect().top));
+            expect(Math.abs(positions[0] - positions[1])).toBeLessThan(1);
+          }
         } else if (documentary) {
           await instruments.locator('button[data-index="5"]').click();
           await expect(workspace.getByText('−10 pp', { exact: true })).toBeVisible();
@@ -246,15 +312,19 @@ test('CAS05 CAS07 · simulation, rejection and bilingual recovery use the same c
   const step = simulation.locator('select[name=step]');
   await step.selectOption('t_ac');
   await simulation.locator('form[data-command=appendStep] button').click();
-  await simulation.locator('[data-action=simulateSteps]').click();
-  await expect(simulation.getByRole('status')).toContainText('Bloqueado');
-  await simulation.locator('[data-action=removeStep]').click();
+  await workspace.locator('[data-action=simulateSteps]').click();
+  await expect(workspace.locator('[data-trace-status=BLOCKED]').getByRole('status')).toContainText(
+    'Bloqueado',
+  );
+  await workspace.locator('[data-action=removeStep]').click();
   await step.selectOption('t_ab');
   await simulation.locator('form[data-command=appendStep] button').click();
   await step.selectOption('t_bd');
   await simulation.locator('form[data-command=appendStep] button').click();
-  await simulation.locator('[data-action=simulateSteps]').click();
-  await expect(simulation.getByRole('status')).toContainText('Completado · Estado final D');
+  await workspace.locator('[data-action=simulateSteps]').click();
+  await expect(
+    workspace.locator('[data-trace-status=COMPLETED]').getByRole('status'),
+  ).toContainText('Completado · Estado final D');
   await page.locator('header a[hreflang]').click();
   await expect(page).toHaveURL('/en/experiment/');
   await expect(page.locator('.pt4-entrance')).toBeVisible();

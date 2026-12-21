@@ -367,8 +367,42 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+      - name: Resumir resultados por comprobación R5
+        if: >-
+          ${{ !cancelled() && inputs.mode == 'pt4' &&
+          inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive' &&
+          (steps.e2e.outcome == 'success' || steps.e2e.outcome == 'failure') }}
+        working-directory: ${{ steps.book.outputs.web || 'web' }}
+        env:
+          BROWSER: ${{ matrix.browser }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          evidence="$RUNNER_TEMP/r5-assertions"
+          mkdir -p "$evidence"
+          python3 ../qa/pt4-r5-interactive/resumir-playwright.py \
+            --sha "$CANDIDATE_SHA" --ejecucion "$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT" \
+            --salida "$evidence/$BROWSER.csv" "test-results/r5-$BROWSER.json"
+
+      - name: Conservar resultados por comprobación R5
+        if: >-
+          ${{ !cancelled() && inputs.mode == 'pt4' &&
+          inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive' &&
+          (steps.e2e.outcome == 'success' || steps.e2e.outcome == 'failure') }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: r5-assertions-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r5-assertions/
+          retention-days: 7
+          if-no-files-found: error
+
       - name: Comparar carga y operaciones R2 con la base
-        if: inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive') && matrix.browser == 'chromium' && (inputs.candidate_branch != 'web/pt4-demostrador-integrado-r4-cd' || inputs.r4_phase != 'E-focus')
+        if: >-
+          ${{ !cancelled() && inputs.mode == 'pt4' && matrix.browser == 'chromium' &&
+          (success() || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive' && steps.e2e.outcome == 'failure' && steps.sandbox.outcome == 'success')) &&
+          (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' ||
+           inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' ||
+           (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E-focus') ||
+           inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive') }}
         working-directory: web
         env:
           R2_BROWSER: chromium

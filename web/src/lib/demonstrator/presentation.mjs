@@ -638,16 +638,9 @@ export function presenter(lang) {
       ${instrumentEditor(t('Añadir elemento', 'Add element'), 'vsmElement', 'add-element')}
       ${state.vsm.elements.length > 1 ? instrumentEditor(t('Añadir relación', 'Add relationship'), 'vsmLink', 'add-relation') : ''}
       </div>
-      <p>${viewGuidance[i.view]}</p>
       ${
-        selectable.length
-          ? select(
-              'vsmSelection',
-              t('Inspeccionar elemento', 'Inspect element'),
-              [['', '—'], ...named(selectable).map((item) => [item.id, item.label])],
-              i.selected,
-            )
-          : `<section class="pt4-empty pt4-empty-canvas">
+        !selectable.length
+          ? `<section class="pt4-empty pt4-empty-canvas">
           <h5>${t('Tu modelo empieza aquí', 'Your model starts here')}</h5>
           <p>${
             state.vsm.elements.length
@@ -662,6 +655,46 @@ export function presenter(lang) {
           }</p>
           ${!state.vsm.elements.length ? instrumentEditor(t('Añadir primer actor', 'Add first actor'), 'vsmElement', 'first-actor') : ''}
           </section>`
+          : ''
+      }
+      ${
+        i.layer === 'compare'
+          ? `<div class="pt4-pair" data-vsm-pair>
+        <section><h5>${t('Actual', 'Current')}</h5>${drawVsm(actual, t('Configuración actual', 'Current configuration'), 'current')}</section>
+        <section><h5>${t('Deseada', 'Desired')}</h5>${drawVsm(desired, t('Configuración deseada', 'Desired configuration'), 'desired')}</section></div>
+        <p>${vsmLegend}</p>
+        <p>${t('Las posiciones comunes se conservan. + incorpora; − retira. La configuración deseada describe una propuesta.', 'Shared positions are retained. + adds; − removes. The desired configuration describes a proposal.')}</p>
+        ${table(
+          [t('Cambio', 'Change'), t('Elementos', 'Elements'), t('Relaciones', 'Relationships')],
+          [
+            [
+              t('Incorporado', 'Added'),
+              included.map((item) => l(item.label)).join(', ') || '—',
+              includedRelations
+                .map((item) => item.id + ' · ' + displayCode(item.type))
+                .join(', ') || '—',
+            ],
+            [
+              t('Retirado', 'Removed'),
+              removed.map((item) => l(item.label)).join(', ') || '—',
+              removedRelations.map((item) => item.id + ' · ' + displayCode(item.type)).join(', ') ||
+                '—',
+            ],
+          ],
+        )}`
+          : drawVsm(vsm, viewLabels[i.view], i.layer === 'desired' ? 'desired' : '')
+      }
+      <p>${viewGuidance[i.view]}</p>
+      <div class="pt4-graph-toolbar">
+      ${
+        selectable.length
+          ? select(
+              'vsmSelection',
+              t('Inspeccionar elemento', 'Inspect element'),
+              [['', '—'], ...named(selectable).map((item) => [item.id, item.label])],
+              i.selected,
+            )
+          : ''
       }
       ${
         vsm.relations.length
@@ -679,6 +712,7 @@ export function presenter(lang) {
             )
           : ''
       }
+      </div>
       ${
         selectedRelation
           ? `<section class="pt4-graph-inspector" data-vsm-relation-inspector>
@@ -711,33 +745,6 @@ export function presenter(lang) {
            : `<p>${t('Este elemento pertenece al modelo. El filtro y la configuración seleccionados no muestran relaciones para él.', 'This element belongs to the model. The selected filter and configuration show no relationships for it.')}</p>`
        }</div>`
           : ''
-      }
-      ${
-        i.layer === 'compare'
-          ? `<div class="pt4-pair" data-vsm-pair>
-        <section><h5>${t('Actual', 'Current')}</h5>${drawVsm(actual, t('Configuración actual', 'Current configuration'), 'current')}</section>
-        <section><h5>${t('Deseada', 'Desired')}</h5>${drawVsm(desired, t('Configuración deseada', 'Desired configuration'), 'desired')}</section></div>
-        <p>${vsmLegend}</p>
-        <p>${t('Las posiciones comunes se conservan. + incorpora; − retira. La configuración deseada describe una propuesta.', 'Shared positions are retained. + adds; − removes. The desired configuration describes a proposal.')}</p>
-        ${table(
-          [t('Cambio', 'Change'), t('Elementos', 'Elements'), t('Relaciones', 'Relationships')],
-          [
-            [
-              t('Incorporado', 'Added'),
-              included.map((item) => l(item.label)).join(', ') || '—',
-              includedRelations
-                .map((item) => item.id + ' · ' + displayCode(item.type))
-                .join(', ') || '—',
-            ],
-            [
-              t('Retirado', 'Removed'),
-              removed.map((item) => l(item.label)).join(', ') || '—',
-              removedRelations.map((item) => item.id + ' · ' + displayCode(item.type)).join(', ') ||
-                '—',
-            ],
-          ],
-        )}`
-          : drawVsm(vsm, viewLabels[i.view], i.layer === 'desired' ? 'desired' : '')
       }
       ${table(
         [t('Elemento', 'Element'), t('Tipo', 'Type'), t('Nombre', 'Name')],
@@ -1239,11 +1246,11 @@ export function presenter(lang) {
       )}
       ${
         comparison === 'parallel'
-          ? `<div class="pt4-pair" data-compare-pair><section><h5>${t('Referencia', 'Reference')} · ${escape(scenarioName(reference, state))}</h5>
+          ? `<div class="pt4-pair" data-compare-pair><section><header><h5>${t('Referencia', 'Reference')} · ${escape(scenarioName(reference, state))}</h5></header>
       ${stateGraph(state, t('Grafo de referencia', 'Reference graph'), reference, { reached: referenceResult?.reachable_states })}</section><section>
-      <header class="pt4-variant-title"><h5>${t('Variante', 'Variant')} · ${escape(variantLabel)}</h5>
-      ${diamond ? button(openEditor, 'diamondToggle', 'aria-haspopup="dialog" data-editor-trigger="diamond"') : ''}</header>
-      ${!diamond ? `<div class="pt4-buttons" role="group" aria-label="${t('Editar transiciones', 'Edit transitions')}">${transitionControls}</div>` : ''}
+      <header><div class="pt4-variant-title"><h5>${t('Variante', 'Variant')} · ${escape(variantLabel)}</h5>
+      ${diamond ? button(openEditor, 'diamondToggle', 'aria-haspopup="dialog" data-editor-trigger="diamond"') : ''}</div>
+      ${!diamond ? `<div class="pt4-buttons" role="group" aria-label="${t('Editar transiciones', 'Edit transitions')}">${transitionControls}</div>` : ''}</header>
       ${stateGraph(viewed, t('Grafo alternativo', 'Alternative graph'), viewedId, {
         referenceId: reference,
         reached: variantResult?.reachable_states,
