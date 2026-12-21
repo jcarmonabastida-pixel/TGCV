@@ -240,6 +240,9 @@ export async function mountDemo(root, lang) {
     local.exploreRanking = visibleObservations.findLast(
       (entry) => entry.instrument === 2 && entry.result.operationId === 'FCAPI12',
     )?.result.output;
+    local.evaluationRanking = visibleObservations.findLast(
+      (entry) => entry.instrument === 3 && entry.result.operationId === 'FCAPI12',
+    )?.result.output;
     panel.innerHTML = render(context, local);
     for (const figure of panel.querySelectorAll('[data-graph-key]')) {
       const previous = graphViews.get(figure.dataset.graphKey);

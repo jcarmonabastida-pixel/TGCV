@@ -1245,9 +1245,10 @@ export function presenter(lang) {
       ${!result?.scenario && view !== 'access' ? `<p>${t('Ejecuta la exploración para obtener resultados.', 'Run the exploration to obtain results.')}</p>` : ''}
       ${
         result?.scenario
-          ? `<section ${visible('reach')}><p><strong>${t('Estados alcanzables', 'Reachable states')}</strong> ${escape(result.scenario.reachable_states.join(', '))}</p>
+          ? `<section ${visible('reach')}><p><strong>${t('Estados alcanzables · cálculo exhaustivo', 'Reachable states · exhaustive calculation')}</strong> ${escape(result.scenario.reachable_states.join(', '))}</p>
         <p>${result.scenario.truncated || result.trajectories?.truncated ? t('Enumeración truncada', 'Truncated enumeration') : t('Enumeración completa en este escenario', 'Complete enumeration in this scenario')}</p>
         </section><section ${visible('paths')}>
+        <p>${t('Estado inicial de las rutas del sistema', 'Initial state of system paths')} <strong>${escape(state.model.initial_state)}</strong>. ${t('El filtro de destino solo selecciona candidatas enumeradas.', 'The destination filter selects among enumerated candidates.')}</p>
         ${select('targetState', t('Filtrar candidatas observadas por destino', 'Filter observed candidates by destination'), [['', '—'], ...state.model.states], i.targetState ?? '')}
         ${select(
           'candidate',
@@ -1393,23 +1394,26 @@ export function presenter(lang) {
                 const opposed =
                   records.some((record) => record.direction === 'supports') &&
                   records.some((record) => record.direction === 'contradicts');
-                return detail(
-                  l(item.statement),
-                  `<p>${escape(l(item.mechanism))}</p><p>${escape(l(item.test))}</p>` +
-                    (opposed
-                      ? `<p data-evidence-conflict>${t('Evidencias a favor y en contra de la misma hipótesis. Revisa sus contextos y límites.', 'Evidence both supports and challenges the same hypothesis. Review its contexts and limitations.')}</p>`
-                      : '') +
-                    (records.length
-                      ? recordList(records, [
-                          ['statement', t('Evidencia A5', 'A5 evidence')],
-                          ['direction', t('Relación', 'Relationship')],
-                          ['source', t('Fuente', 'Source')],
-                          ['context', t('Contexto', 'Context')],
-                          ['method', t('Método', 'Method')],
-                          ['limitations', t('Límites', 'Limitations')],
-                        ])
-                      : `<p>${t('Aún sin evidencia vinculada.', 'No linked evidence yet.')}</p>`),
-                  opposed,
+                const conflict = opposed
+                  ? `<p data-evidence-conflict>${escape(l(item.statement))} · ${t('Evidencias a favor y en contra. Revisa sus contextos y límites.', 'Evidence for and against. Review its contexts and limitations.')}</p>`
+                  : '';
+                return (
+                  conflict +
+                  detail(
+                    l(item.statement),
+                    `<p>${escape(l(item.mechanism))}</p><p>${escape(l(item.test))}</p>` +
+                      (records.length
+                        ? recordList(records, [
+                            ['statement', t('Evidencia A5', 'A5 evidence')],
+                            ['direction', t('Relación', 'Relationship')],
+                            ['source', t('Fuente', 'Source')],
+                            ['context', t('Contexto', 'Context')],
+                            ['method', t('Método', 'Method')],
+                            ['limitations', t('Límites', 'Limitations')],
+                          ])
+                        : `<p>${t('Aún sin evidencia vinculada.', 'No linked evidence yet.')}</p>`),
+                    opposed,
+                  )
                 );
               })
               .join('');
@@ -2227,7 +2231,7 @@ export function presenter(lang) {
               ? realization(state, result, i, local)
               : i.instrument === 5
                 ? valuation(state, i)
-                : evaluation(state, result);
+                : evaluation(state, local.evaluationRanking);
     const artifact = primaryArtifacts[i.phase];
     const openArtifact = local.artifactOpen;
     const composition = openArtifact
