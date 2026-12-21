@@ -622,13 +622,16 @@ main:has(.pt4-active) > .hero,
 }
 .pt4-demo .pt4-graph svg {
   display: block;
-  inline-size: min(100%, var(--pt4-natural));
-  min-inline-size: min(340px, var(--pt4-natural));
-  max-block-size: none;
+  width: min(100%, var(--pt4-natural));
+  min-width: min(100%, 340px, var(--pt4-natural));
+  height: auto;
+  max-height: none;
   margin-inline: auto;
 }
 .pt4-demo .pt4-graph[data-zoom='zoom'] svg {
-  inline-size: max(115%, var(--pt4-natural));
+  width: max(145%, var(--pt4-natural));
+  max-width: none;
+  margin-inline: 0;
 }
 .pt4-demo svg .pt4-node-label {
   font-size: 14px;
@@ -682,17 +685,6 @@ main:has(.pt4-active) > .hero,
 
 .pt4-demo .pt4-graph-scroll:focus-visible {
   outline-offset: -3px;
-}
-
-.pt4-demo .pt4-graph svg {
-  block-size: auto;
-  min-inline-size: min(100%, 340px, var(--pt4-natural));
-}
-
-.pt4-demo .pt4-graph[data-zoom='zoom'] svg {
-  inline-size: max(145%, calc(1.25 * var(--pt4-natural)));
-  max-inline-size: none;
-  margin-inline: 0;
 }
 
 .pt4-demo svg [data-isolated='true'] rect,

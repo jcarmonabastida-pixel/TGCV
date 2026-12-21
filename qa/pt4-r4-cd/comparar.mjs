@@ -106,6 +106,9 @@ async function graphMetrics(figure) {
     }));
     return {
       width: svg.getBoundingClientRect().width,
+      mode: element.dataset.zoom,
+      cssWidth: getComputedStyle(svg).width,
+      maxWidth: getComputedStyle(svg).maxWidth,
       surface: surface.clientWidth,
       scrollWidth: surface.scrollWidth,
       nodes,
@@ -147,7 +150,7 @@ async function sampleVsm(url, label, lang, theme) {
             if (label === "candidato") {
               assert(
                 enlarged.width > fit.width * 1.15,
-                `Scale ${lang} ${index}/${mode}`,
+                `Scale ${lang} ${index}/${mode}: ${fit.width}px → ${enlarged.width}px (${enlarged.mode}, width ${enlarged.cssWidth}, max-width ${enlarged.maxWidth})`,
               );
               assert(enlarged.scrollWidth > enlarged.surface);
               assert.deepEqual(enlarged.nodes, fit.nodes);
