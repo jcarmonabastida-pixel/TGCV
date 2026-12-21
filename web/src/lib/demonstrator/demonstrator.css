@@ -626,7 +626,9 @@ main:has(.pt4-active) > .hero,
 }
 
 .pt4-demo .pt4-graph[data-zoom='zoom'] .pt4-graph-canvas {
-  inline-size: max(145%, var(--pt4-natural, 0px));
+  inline-size: 150%;
+  min-inline-size: 150%;
+  max-inline-size: none;
   margin-inline: 0;
 }
 
