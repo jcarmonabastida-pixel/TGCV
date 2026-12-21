@@ -3,6 +3,40 @@ import { experiment } from '../../lib/experiment-content';
 import type { Locale } from '../../lib/site-navigation';
 const { lang } = Astro.props as { lang: Locale };
 const t = experiment[lang];
+const entries =
+  lang === 'es'
+    ? [
+        [
+          'Descubrir nuevas posibilidades',
+          'Diamond · experiencia computacional. Modifica una transición y observa qué posibilidades aparecen.',
+        ],
+        [
+          'Construir valor en contexto',
+          'Caso clínico ficticio · estudio de acceso a citas, alternativas, evidencias y aprendizaje.',
+        ],
+        [
+          'Trabajar con tus modelos',
+          'Espacio libre para construir tu sistema y trabajar con sus posibilidades.',
+        ],
+      ]
+    : [
+        [
+          'Discover new possibilities',
+          'Diamond · computational experience. Change a transition and see what possibilities open.',
+        ],
+        [
+          'Build value in context',
+          'Fictional clinical case · appointment access, alternatives, evidence and learning.',
+        ],
+        [
+          'Work with your own models',
+          'A free workspace to build your system and explore its possibilities.',
+        ],
+      ];
+const introduction =
+  lang === 'es'
+    ? 'Descubre las posibilidades de transformación y construye valor en contexto.'
+    : 'Discover possibilities for transformation and build value in context.';
 const labels =
   lang === 'es'
     ? [
@@ -23,13 +57,16 @@ const labels =
 
 <div class="pt4-demo" data-pt4-demo data-language={lang}>
   <div class="pt4-entrance">
-    <h3>{t.question}</h3>
+    <h2>{t.question}</h2>
+    <p class="pt4-entry-intro">{introduction}</p>
     <div class="pt4-entries">
-      {t.entries.map(([title, context, detail], index) => (
+      {entries.map(([title, description], index) => (
         <article aria-labelledby={'pt4-entry-' + index}>
-          <h4 id={'pt4-entry-' + index}>{title}</h4>
-          <p>{context}</p>
-          <p>{detail}</p>
+          <span class="pt4-entry-icon" aria-hidden="true">
+            {['◇', '▦', '＋'][index]}
+          </span>
+          <h3 id={'pt4-entry-' + index}>{title}</h3>
+          <p>{description}</p>
           <button type="button" data-case={['diamond', 'clinic', 'workspace'][index]}>
             {labels[index]}
           </button>
@@ -41,7 +78,7 @@ const labels =
         </article>
       ))}
     </div>
-    <p>{t.limits}</p>
+    <p class="pt4-v00-callout pt4-v00-caution">{t.limits}</p>
     <noscript>
       <p>
         {lang === 'es'
@@ -56,6 +93,7 @@ const labels =
 
 <script>
   import '../../lib/demonstrator/demonstrator.css';
+  import '../../lib/demonstrator/r6-conformidad.css';
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-pt4-demo]')) {
     let initialization: ReturnType<typeof load> | undefined;

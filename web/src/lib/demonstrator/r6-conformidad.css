@@ -1,0 +1,629 @@
+/* R5-DISENO-001 v0.1 · Puerta 1. Los tokens, la estructura y las proporciones
+   de la composición aprobada se aplican al workspace de Experimentar y Explorar. */
+.pt4-demo {
+  --v00-tg: #176b78;
+  --v00-cv: #9c542f;
+  --v00-ink: #242b31;
+  --v00-muted: #59636b;
+  --v00-bg: #f7f7f4;
+  --v00-surface: #fff;
+  --v00-line: #dce1dd;
+  --v00-wash: #eaf3f2;
+  --v00-warm: #f6eee7;
+  --v00-nav: #eef0ec;
+  --v00-context: #fafbf8;
+  --v00-radius: 9px;
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+html[data-theme='dark'] .pt4-demo {
+  --v00-tg: #8ed3dc;
+  --v00-cv: #efb486;
+  --v00-ink: #edf2ef;
+  --v00-muted: #b6c2bf;
+  --v00-bg: #202725;
+  --v00-surface: #262e2c;
+  --v00-line: #4a5754;
+  --v00-wash: #263d3f;
+  --v00-warm: #403127;
+  --v00-nav: #222b28;
+  --v00-context: #202a27;
+}
+
+.pt4-demo :is(.pt4-entrance, [data-workspace]:has([data-r6-layout])) {
+  background: var(--v00-surface);
+  color: var(--v00-ink);
+  border: 1px solid var(--v00-line);
+  border-radius: 12px;
+}
+
+.pt4-demo
+  :is(.pt4-entrance button, [data-r6-layout] button, [data-r6-bar] button, [data-r6-phase] button) {
+  border: 1px solid var(--v00-line);
+  border-radius: 7px;
+  padding: 8px 12px;
+  background: var(--v00-surface);
+  color: var(--v00-ink);
+  min-width: 0;
+}
+
+.pt4-demo
+  :is(
+    .pt4-entrance button,
+    [data-r6-layout] button,
+    [data-r6-bar] button,
+    [data-r6-phase] button
+  ):hover {
+  border-color: var(--v00-tg);
+  background: var(--v00-wash);
+}
+
+.pt4-demo .pt4-entrance .pt4-entries article > button:first-of-type,
+.pt4-demo [data-r6-phase] button[aria-pressed='true'] {
+  color: white;
+  background: #176b78;
+  border-color: #176b78;
+  font-weight: 600;
+}
+
+.pt4-demo .pt4-entrance .pt4-entries article > button:first-of-type:hover {
+  background: #115765;
+}
+
+.pt4-demo .pt4-entrance {
+  padding: 30px 24px 36px;
+}
+.pt4-demo .pt4-entrance h2,
+.pt4-demo [data-r6-bar] h3,
+.pt4-demo [data-r6-layout] .pt4-work-title h4 {
+  font-size: 23px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.03em;
+  color: var(--v00-ink);
+}
+
+.pt4-demo .pt4-entry-intro {
+  font-size: 13px;
+  color: var(--v00-muted);
+  margin: 0;
+}
+.pt4-demo .pt4-entrance .pt4-entries {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-block: 24px 0;
+}
+
+.pt4-demo .pt4-entrance .pt4-entries article {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  min-height: 230px;
+  padding: 22px;
+  background: var(--v00-surface);
+  border: 1px solid var(--v00-line);
+  border-top: 3px solid var(--v00-tg);
+  border-radius: 10px;
+}
+
+.pt4-demo .pt4-entrance .pt4-entries article:nth-child(2) {
+  border-top-color: var(--v00-cv);
+}
+.pt4-demo .pt4-entry-icon {
+  font-size: 29px;
+  color: var(--v00-tg);
+  margin-bottom: 10px;
+}
+.pt4-demo .pt4-entrance .pt4-entries article h3 {
+  font-size: 20px;
+  color: var(--v00-ink);
+  margin: 0 0 8px;
+}
+.pt4-demo .pt4-entrance .pt4-entries article p {
+  color: var(--v00-muted);
+  font-size: 14px;
+  margin: 0 0 15px;
+}
+.pt4-demo .pt4-entrance .pt4-entries article > button:first-of-type {
+  margin-top: auto;
+  align-self: start;
+}
+.pt4-demo .pt4-entrance button[data-case='recover'] {
+  background: transparent;
+  border-color: transparent;
+  padding: 5px 0;
+  margin-top: 5px;
+  color: var(--v00-tg);
+  font-size: 13px;
+  align-self: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pt4-demo .pt4-v00-callout {
+  border-inline-start: 3px solid var(--v00-tg);
+  border-radius: 0 6px 6px 0;
+  background: var(--v00-wash);
+  color: var(--v00-ink);
+  padding: 10px 12px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.pt4-demo .pt4-v00-caution {
+  border-inline-start-color: var(--v00-cv);
+  background: var(--v00-warm);
+}
+.pt4-demo [data-demo-status]:not(:empty) {
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+.pt4-demo [data-r6-bar] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 15px 19px;
+  background: var(--v00-surface);
+  border: 0;
+  border-bottom: 1px solid var(--v00-line);
+  border-radius: 12px 12px 0 0;
+}
+
+.pt4-demo [data-r6-bar] > div:first-child {
+  flex: 1 1 13rem;
+}
+.pt4-demo [data-r6-bar] h3 {
+  overflow-wrap: anywhere;
+}
+.pt4-demo [data-r6-bar] > div:first-child > p {
+  font-size: 12px;
+  color: var(--v00-muted);
+  margin: 0;
+}
+.pt4-demo [data-r6-bar] > div:first-child > p::before {
+  display: inline-block;
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: var(--v00-tg);
+}
+
+.pt4-demo [data-r6-bar] .pt4-session-shortcuts {
+  order: 2;
+  margin: 0;
+}
+.pt4-demo [data-r6-bar] .pt4-session-shortcuts button:not([data-action='casePicker']) {
+  display: none;
+}
+.pt4-demo [data-r6-bar] .pt4-session-shortcuts button {
+  font-size: 13px;
+}
+.pt4-demo :is([data-r6-bar], .pt4-v00-tools) > label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 1 auto;
+  font-size: 12px;
+  min-width: 0;
+  width: auto;
+  color: var(--v00-muted);
+  border: 1px solid var(--v00-line);
+  border-radius: 5px;
+  padding: 3px 6px;
+  background: var(--v00-surface);
+}
+
+.pt4-demo :is([data-r6-bar], .pt4-v00-tools) > label select {
+  width: auto;
+  max-width: min(34ch, 52vw);
+  min-height: 24px;
+  padding: 2px 3px;
+  background: transparent;
+  color: var(--v00-ink);
+  border: 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.pt4-demo :is([data-r6-bar], .pt4-v00-tools) > label select option {
+  color: var(--v00-ink);
+  background: var(--v00-surface);
+}
+.pt4-demo [data-r6-phase] {
+  background: var(--v00-bg);
+  padding: 6px 13px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--v00-line);
+  border-radius: 0;
+}
+
+.pt4-demo [data-r6-phase] nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+}
+.pt4-demo [data-r6-phase] nav button {
+  flex: 1 1 76px;
+  font-size: 12px;
+  padding: 7px 5px;
+  background: transparent;
+  border-color: transparent;
+}
+.pt4-demo [data-r6-phase] > details {
+  margin: 5px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.pt4-demo [data-r6-phase] > details:not([open]) > summary {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--v00-muted);
+}
+
+.pt4-demo [data-r6-layout] {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr) 248px;
+  gap: 0;
+  min-height: 570px;
+  margin: 0;
+}
+
+.pt4-demo [data-r6-layout] > .pt4-instrument-picker {
+  padding: 16px 10px;
+  margin: 0;
+  border: 0;
+  border-inline-end: 1px solid var(--v00-line);
+  border-radius: 0;
+  background: var(--v00-nav);
+  min-width: 0;
+}
+
+.pt4-demo [data-r6-layout] > :is(.pt4-instrument-picker, .pt4-side) > summary {
+  display: none;
+}
+.pt4-demo [data-r6-layout] .pt4-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+}
+.pt4-demo [data-r6-layout] .pt4-tools button {
+  background: transparent;
+  border-color: transparent;
+  text-align: start;
+  padding: 9px 10px;
+}
+
+.pt4-demo [data-r6-layout] .pt4-tools button[aria-pressed='true'] {
+  background: var(--v00-surface);
+  border-color: #b9d1d1;
+  color: var(--v00-tg);
+  box-shadow: inset 3px 0 var(--v00-tg);
+  font-weight: 600;
+}
+
+.pt4-demo .pt4-v00-rail-extra {
+  display: grid;
+  gap: 4px;
+  margin: 16px 0 5px;
+  padding-top: 7px;
+  border-top: 1px solid var(--v00-line);
+}
+.pt4-demo .pt4-v00-rail-extra button {
+  background: transparent;
+  border-color: transparent;
+  text-align: start;
+  font-size: 13px;
+}
+.pt4-demo .pt4-v00-label {
+  font-size: 12px;
+  color: var(--v00-muted);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+.pt4-demo [data-r6-layout] > .pt4-instrument {
+  border: 0;
+  padding: 21px;
+  margin: 0;
+  min-width: 0;
+  background: var(--v00-surface);
+}
+
+.pt4-demo [data-r6-layout] .pt4-work-title {
+  display: block;
+  position: relative;
+  border: 0;
+  padding: 0;
+  margin: 0 0 16px;
+}
+.pt4-demo [data-r6-layout] .pt4-work-title p {
+  font-size: 13px;
+  color: var(--v00-muted);
+  margin: 3px 0 0;
+}
+.pt4-demo [data-r6-layout] .pt4-work-title button {
+  position: absolute;
+  inset: 0 0 auto auto;
+  font-size: 12px;
+  padding: 5px 8px;
+}
+.pt4-demo [data-r6-layout] .pt4-work-title:has(button) h4 {
+  padding-inline-end: 110px;
+}
+
+.pt4-demo [data-r6-layout] > .pt4-side {
+  padding: 17px 14px;
+  margin: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--v00-line);
+  border-radius: 0;
+  min-width: 0;
+  background: var(--v00-context);
+}
+
+.pt4-demo [data-r6-layout] > .pt4-side > aside {
+  padding: 0;
+}
+.pt4-demo [data-r6-layout] > .pt4-side :is(h5, p) {
+  margin: 0;
+}
+.pt4-demo [data-r6-layout] > .pt4-side :is(button, [data-region='case-context-extra']) {
+  text-align: start;
+}
+.pt4-demo .pt4-v00-sideblock {
+  min-width: 0;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--v00-line);
+  border-radius: var(--v00-radius);
+  background: var(--v00-surface);
+  overflow-wrap: anywhere;
+}
+
+.pt4-demo .pt4-v00-sideblock h5 {
+  color: var(--v00-ink);
+  font-size: 15px;
+}
+.pt4-demo [data-r6-layout] .pt4-v00-sideblock p {
+  color: var(--v00-muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+.pt4-demo .pt4-v00-sideblock button {
+  margin-top: 9px;
+  width: 100%;
+  font-size: 13px;
+}
+.pt4-demo [data-r6-layout] details[data-region='case-context-extra'] summary {
+  font-size: 13px;
+}
+.pt4-demo .pt4-v00-tools {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.pt4-demo .pt4-v00-tools > label {
+  background: var(--v00-wash);
+  border-color: #a9c5c6;
+}
+.pt4-demo [data-r6-layout] .pt4-metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.pt4-demo [data-r6-layout] .pt4-v00-metric {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--v00-line);
+  border-radius: var(--v00-radius);
+  background: var(--v00-surface);
+}
+
+.pt4-demo .pt4-v00-metric :is(dt, dd) {
+  font-size: 12px;
+  color: var(--v00-muted);
+  margin: 0;
+}
+.pt4-demo [data-r6-layout] .pt4-v00-metric [data-diamond-metric] {
+  font-size: 31px;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--v00-tg);
+}
+.pt4-demo [data-r6-layout] :is(.pt4-pair > section, .pt4-v00-explore-graph) {
+  min-width: 0;
+  background: linear-gradient(var(--v00-surface), var(--v00-context));
+  border: 1px solid var(--v00-line);
+  border-radius: var(--v00-radius);
+  padding: 10px;
+}
+
+.pt4-demo .pt4-v00-explore-graph {
+  margin-bottom: 11px;
+}
+.pt4-demo [data-r6-layout] .pt4-pair {
+  gap: 12px;
+  margin: 0 0 11px;
+}
+.pt4-demo [data-r6-layout] .pt4-graph {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+.pt4-demo [data-r6-layout] .pt4-graph-scroll {
+  background: transparent;
+  border: 0;
+}
+.pt4-demo [data-r6-layout] .pt4-graph-controls {
+  margin: 0;
+}
+.pt4-demo [data-r6-layout] .pt4-graph-controls button {
+  font-size: 12px;
+  padding: 0 5px;
+  min-height: 24px;
+}
+.pt4-demo [data-r6-layout] .pt4-v00-explore-graph .pt4-graph-canvas {
+  --pt4-natural: 565px !important;
+}
+.pt4-demo [data-r6-layout] .pt4-graph [data-edge-state='candidate'] > path:first-of-type {
+  stroke: var(--v00-tg);
+  stroke-dasharray: none;
+  stroke-width: 3;
+}
+.pt4-demo .pt4-v00-graph-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 4px;
+}
+.pt4-demo [data-r6-layout] :is(.pt4-v00-caption, .pt4-v00-legend) {
+  font-size: 12px;
+  color: var(--v00-muted);
+  padding: 3px 4px;
+  margin: 0;
+}
+.pt4-demo .pt4-v00-legend {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+.pt4-demo .pt4-v00-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  background: var(--v00-tg);
+  vertical-align: middle;
+  margin-inline-end: 4px;
+}
+.pt4-demo .pt4-v00-legend .pt4-v00-dash {
+  background: none;
+  border-top: 2px dashed var(--v00-cv);
+}
+.pt4-demo .pt4-v00-tag {
+  font-size: 12px;
+  border: 1px solid var(--v00-line);
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--v00-surface);
+}
+.pt4-demo [data-r6-layout] button.pt4-v00-inline {
+  font-size: 13px;
+  color: var(--v00-tg);
+  font-weight: 600;
+  padding: 5px 8px;
+  background: var(--v00-wash);
+  border-color: #a9c5c6;
+}
+.pt4-demo .pt4-v00-panel {
+  border: 1px solid var(--v00-line);
+  border-radius: var(--v00-radius);
+  padding: 15px;
+  margin-bottom: 12px;
+}
+.pt4-demo .pt4-v00-panel h5 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+.pt4-demo .pt4-v00-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pt4-demo .pt4-v00-chips span {
+  padding: 4px 7px;
+  background: var(--v00-wash);
+  border-radius: 5px;
+}
+.pt4-demo [data-r6-layout] .pt4-v00-panel button.pt4-v00-candidate {
+  display: block;
+  width: 100%;
+  text-align: start;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.pt4-demo [data-r6-layout] .pt4-v00-candidate[aria-pressed='true'] {
+  background: var(--v00-wash);
+  border-color: var(--v00-tg);
+  color: var(--v00-tg);
+  box-shadow: inset 3px 0 var(--v00-tg);
+}
+
+@media (max-width: 1100px) {
+  .pt4-demo [data-r6-layout] {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+  .pt4-demo [data-r6-layout] > .pt4-side {
+    grid-column: 2;
+    border-inline-start: 0;
+    border-top: 1px solid var(--v00-line);
+  }
+}
+
+@media (max-width: 700px) {
+  .pt4-demo .pt4-entrance {
+    padding: 20px 14px;
+  }
+  .pt4-demo .pt4-entrance .pt4-entries,
+  .pt4-demo [data-r6-layout],
+  .pt4-demo [data-r6-layout] .pt4-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pt4-demo .pt4-entrance .pt4-entries article {
+    min-height: 0;
+  }
+  .pt4-demo [data-r6-bar] {
+    padding: 12px;
+  }
+  .pt4-demo [data-r6-phase] nav button {
+    flex: 0 1 auto;
+    padding: 5px;
+  }
+  .pt4-demo [data-r6-layout] > .pt4-instrument-picker {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--v00-line);
+    padding: 6px;
+  }
+  .pt4-demo [data-r6-layout] .pt4-tools {
+    flex-flow: row wrap;
+  }
+  .pt4-demo [data-r6-layout] .pt4-tools button {
+    font-size: 12px;
+    padding: 6px;
+    min-height: 36px;
+  }
+  .pt4-demo [data-r6-layout] .pt4-v00-rail-extra {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .pt4-demo [data-r6-layout] > .pt4-instrument {
+    padding: 12px;
+  }
+  .pt4-demo [data-r6-layout] > .pt4-side {
+    grid-column: 1;
+  }
+  .pt4-demo [data-r6-layout] .pt4-pair {
+    display: grid;
+    overflow: visible;
+  }
+}

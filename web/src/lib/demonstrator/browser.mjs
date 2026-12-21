@@ -266,13 +266,22 @@ export async function mountDemo(root, lang) {
         local.access = accessPreview.output;
       }
       local.graph = local.access.graph;
-      if (interaction.instrument === 2 && !local.results[2]?.output?.scenario) {
-        const job = prepared('explore', identity, () =>
-          explore(model, scenario, effectiveMappings),
-        );
-        local.exploration = job.output;
-        local.computationPending = job.pending;
-        local.computationError = job.error;
+      if (interaction.instrument === 2) {
+        const fromInitial = origin === model.initial_state;
+        const recorded = fromInitial && local.results[2]?.output;
+        if (recorded?.scenario) local.exploration = recorded;
+        else {
+          const job = prepared('explore', canonical([identity, origin]), () =>
+            explore(
+              fromInitial ? model : { ...model, initial_state: origin },
+              scenario,
+              effectiveMappings,
+            ),
+          );
+          local.exploration = job.output;
+          local.computationPending = job.pending;
+          local.computationError = job.error;
+        }
       }
     }
     if (interaction.instrument === 1 && state.templateId !== 'Diamond') {
@@ -453,6 +462,13 @@ export async function mountDemo(root, lang) {
     const details = [...panel.querySelectorAll('details')];
     const nextDetails = detailKeys(details);
     details.forEach((entry, i) => {
+      if (
+        entry.parentElement.matches('[data-r6-layout]') &&
+        entry.matches('[data-region="instruments"], [data-region="context"]')
+      ) {
+        entry.open = true;
+        return;
+      }
       if (openDetails.has(nextDetails[i])) entry.open = openDetails.get(nextDetails[i]);
     });
     if (hadFocus && !focus.isConnected) {
@@ -1037,8 +1053,13 @@ export async function mountDemo(root, lang) {
     showEntrance = false;
     local.entryMode = null;
     if (id === 'diamond') {
-      store.navigate({ phase: 2, instrument: 2, caseActivity: 0 });
-      await operation('FCAPI08');
+      navigateToInstrument({
+        phase: 3,
+        instrument: 1,
+        caseActivity: 0,
+        targetState: 'D',
+        exploreView: 'paths',
+      });
     } else {
       store.navigate({ phase: 0, instrument: 0 });
     }
@@ -1453,9 +1474,12 @@ export async function mountDemo(root, lang) {
         await store.activate(value);
       } else {
         if (name === 'scenario') resetResults();
+        if (name === 'localState') accessPreview = undefined;
         store.navigate({
           [name]: name === 'view' ? Number(value) : value,
           ...(name === 'scenario' ? { scenarioPickedCase: store.state()?.id } : {}),
+          ...(['scenario', 'targetState', 'localState'].includes(name) ? { candidate: null } : {}),
+          ...(name === 'localState' ? { transition: null, graphItem: null } : {}),
           ...(name === 'sequenceSource' ? { sequenceSteps: [] } : {}),
           ...(name === 'representation' ? representationChoice(value) : {}),
         });
@@ -1468,12 +1492,12 @@ export async function mountDemo(root, lang) {
   function selectGraphObject(node) {
     if (node.dataset.vsmRelation) return store.navigate({ vsmRelation: node.dataset.vsmRelation });
     if (node.dataset.systemTransition)
-      return store.navigate({ transition: node.dataset.systemTransition });
+      return store.navigate({ transition: node.dataset.systemTransition, graphItem: null });
     const id = node.dataset.graphItem;
     return store.navigate({
       graphItem: id,
       ...(store.current().interaction.instrument === 2 && store.state()?.model?.states.includes(id)
-        ? { localState: id, exploreView: 'access' }
+        ? { localState: id, transition: null, candidate: null }
         : {}),
     });
   }
@@ -1584,10 +1608,36 @@ export async function mountDemo(root, lang) {
           return openArtifact('A8', button);
         case 'scenarioTransition':
           return editScenarioTransition(button);
+        case 'chooseCandidate':
+          return store.navigate({ candidate: button.dataset.code });
+        case 'followDiagnostic': {
+          const model = store.state().model;
+          const step = model.transitions.find(({ id }) => id === button.dataset.code);
+          const diagnosis = local.access?.transitions.find(({ id }) => id === step?.id);
+          if (!step || !diagnosis || diagnosis.reason) return;
+          const history = [...(local.accessInput?.history ?? []), step.id];
+          store.navigate({
+            localState: step.target,
+            graphItem: step.target,
+            transition: null,
+            candidate: null,
+          });
+          return await operation('FCAPI08', { state: step.target, history });
+        }
+        case 'resetDiagnostic': {
+          const origin = store.state().model.initial_state;
+          store.navigate({
+            localState: origin,
+            graphItem: origin,
+            transition: null,
+            candidate: null,
+          });
+          return await operation('FCAPI08', { state: origin, history: [] });
+        }
         case 'candidateTransfer': {
-          const { interaction } = store.current();
-          const result = local.results[2]?.output ?? local.exploration;
-          const options = reachableOptions(result, interaction.targetState);
+          const { state, interaction } = store.current();
+          if (local.accessInput?.state !== state.model.initial_state) return;
+          const options = reachableOptions(local.exploration, interaction.targetState);
           const chosen = options.find((item) => item.candidate_id === button.dataset.code);
           if (!chosen) return;
           const { source, sequence } = candidateSteps(chosen);
@@ -1652,6 +1702,8 @@ export async function mountDemo(root, lang) {
           const sidebar = panel.querySelector('details[data-region="context"]');
           const records = sidebar.querySelector('details[data-region="records"]');
           sidebar.open = true;
+          const extra = sidebar.querySelector('[data-region=case-context-extra]');
+          if (extra) extra.open = true;
           records.open = true;
           records.querySelector('summary').focus();
           return;
@@ -1660,6 +1712,8 @@ export async function mountDemo(root, lang) {
           const sidebar = panel.querySelector('details[data-region="context"]');
           const recovery = sidebar.querySelector('details[data-region="recovery"]');
           sidebar.open = true;
+          const extra = sidebar.querySelector('[data-region=case-context-extra]');
+          if (extra) extra.open = true;
           recovery.open = true;
           recovery.querySelector('summary').focus();
           return;
@@ -1745,7 +1799,7 @@ export async function mountDemo(root, lang) {
     for (const node of panel.querySelectorAll(
       'details[data-region=instruments], details[data-region=context]',
     ))
-      node.open = local.wide;
+      if (!node.parentElement.matches('[data-r6-layout]')) node.open = local.wide;
     display();
   });
   store.subscribe(display);

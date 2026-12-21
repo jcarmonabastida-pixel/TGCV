@@ -1089,6 +1089,19 @@ export function presenter(lang) {
         : options.delta?.removed.includes(id)
           ? 'removed'
           : '';
+    const diamond =
+      state.templateId === 'Diamond' &&
+      model.states.length === 4 &&
+      ['A', 'B', 'C', 'D'].every((id) => model.states.includes(id));
+    const layout =
+      diamond && options.concise
+        ? {
+            A: { x: 69, y: 145 },
+            B: { x: 222, y: 69 },
+            C: { x: 222, y: 221 },
+            D: { x: 376, y: 145 },
+          }
+        : state.layout;
     return svgGraph(
       model.states.map((id) => ({
         id,
@@ -1115,27 +1128,45 @@ export function presenter(lang) {
           from: tr.source,
           to: tr.target,
           type: tr.id,
-          label: symbol + graphTransitionName(tr, state),
+          label:
+            symbol +
+            (diamond && options.concise
+              ? tr.source + ' → ' + tr.target
+              : graphTransitionName(tr, state)),
           status: marker,
           diagnostic: reason ? displayCode(reason) : tr.condition,
         };
       }),
-      state.layout,
+      layout,
       title,
-      options.diagnostics
-        ? t(
-            'Contorno grueso: estado de partida del diagnóstico. ✓ Habilitada ahora. ○ No habilitada desde el estado e historial consultados. × Deshabilitada por escenario. ? Condición no satisfecha o sin confirmar.',
-            'Thick outline: starting state for diagnostics. ✓ Enabled now. ○ Not enabled from the queried state and history. × Disabled by the scenario. ? Condition unmet or unconfirmed.',
-          )
-        : t(
-            'Contorno grueso: estado inicial. × Deshabilitada por escenario. ? Condición no satisfecha o sin confirmar. + y −: diferencias. ◇ Ruta candidata para inspeccionar, todavía sin ejecución.',
-            'Thick outline: initial state. × Disabled by the scenario. ? Condition unmet or unconfirmed. + and −: changes. ◇ Candidate path for inspection, not yet run.',
-          ),
+      options.concise
+        ? ''
+        : options.diagnostics
+          ? t(
+              'Contorno grueso: estado de partida del diagnóstico. ✓ Habilitada ahora. ○ No habilitada desde el estado e historial consultados. × Deshabilitada por escenario. ? Condición no satisfecha o sin confirmar.',
+              'Thick outline: starting state for diagnostics. ✓ Enabled now. ○ Not enabled from the queried state and history. × Disabled by the scenario. ? Condition unmet or unconfirmed.',
+            )
+          : t(
+              'Contorno grueso: estado inicial. × Deshabilitada por escenario. ? Condición no satisfecha o sin confirmar. + y −: diferencias. ◇ Ruta candidata para inspeccionar, todavía sin ejecución.',
+              'Thick outline: initial state. × Disabled by the scenario. ? Condition unmet or unconfirmed. + and −: changes. ◇ Candidate path for inspection, not yet run.',
+            ),
       options.interactive ? 'state' : '',
       options.selected,
-      { editEdge: options.editEdge, editTransition: options.editTransition },
+      {
+        editEdge: options.editEdge,
+        editTransition: options.editTransition,
+        inspectEdge: options.inspectEdge,
+        selectedEdge: options.selectedEdge,
+      },
     );
   }
+
+  const metricCard = (label, value, note, key) =>
+    `<div class="pt4-v00-metric"><dt>${escape(label)}</dt><dd data-diamond-metric="${key}">${escape(value)}</dd><dd>${escape(note)}</dd></div>`;
+  const contextCard = (title, body, action = '') =>
+    `<section class="pt4-v00-sideblock"><h5>${escape(title)}</h5>${body}${action}</section>`;
+  const graphKey = () =>
+    `<div class="pt4-v00-legend"><span><i></i>${t('Transición disponible / resaltada', 'Available / highlighted transition')}</span><span><i class="pt4-v00-dash"></i>${t('× Deshabilitada', '× Disabled')}</span><span>${t('Contorno gris: estado fuera del alcance', 'Grey outline: state outside reach')}</span></div>`;
 
   function experiment(state, i, result, reference = 'baseline', draft = null, computed = null) {
     if (!state.model) return `<p>${modelRequired}</p>`;
@@ -1181,14 +1212,19 @@ export function presenter(lang) {
             ),
           }
         : result?.reachability;
-    const metric = (label, before, after, key) =>
-      `<div><dt>${label}</dt><dd data-diamond-metric="${key}">${after}</dd><dd>${t('Referencia', 'Reference')} · ${before}</dd></div>`;
+    const metric = (label, before, after, key) => {
+      const difference = after - before;
+      const note = difference
+        ? `${difference > 0 ? '+' : ''}${difference} ${t('frente a referencia', 'compared with reference')}`
+        : t('Sin cambio · referencia ', 'Unchanged · reference ') + before;
+      return metricCard(label, after, note, key);
+    };
     const conditionTransitions = state.model.transitions.filter((tr) => tr.condition);
     const comparison = i.compareView ?? 'parallel';
     const active = scenario.id;
     const names = (ids) => ids.map((id) => graphValueName(id, state)).join(', ');
     const differences = result?.reachability
-      ? `<div data-comparison-reference="${escape(result.scenario_refs[0].id)}" data-comparison-active="${escape(result.scenario_refs[1].id)}">
+      ? `<div data-comparison-detail>
         <p><strong>${t('Comparación calculada', 'Computed comparison')}</strong> · ${escape(scenarioName(reference, state))} → ${escape(scenarioName(active, state))}</p>
         ${table(
           [t('Medida', 'Measure'), t('Añadidos', 'Added'), t('Retirados', 'Removed')],
@@ -1234,31 +1270,22 @@ export function presenter(lang) {
       </dl>`
           : ''
       }
-      ${select(
-        'compareView',
-        t('Perspectiva', 'Perspective'),
-        [
-          ['parallel', t('Simultánea', 'Side by side')],
-          ['difference', t('Diferencias', 'Differences')],
-          ['table', t('Tabla', 'Table')],
-        ],
-        comparison,
-      )}
       ${
         comparison === 'parallel'
-          ? `<div class="pt4-pair" data-compare-pair><section><header><h5>${t('Referencia', 'Reference')} · ${escape(scenarioName(reference, state))}</h5></header>
-      ${stateGraph(state, t('Grafo de referencia', 'Reference graph'), reference, { reached: referenceResult?.reachable_states })}</section><section>
-      <header><div class="pt4-variant-title"><h5>${t('Variante', 'Variant')} · ${escape(variantLabel)}</h5>
-      ${diamond ? button(openEditor, 'diamondToggle', 'aria-haspopup="dialog" data-editor-trigger="diamond"') : ''}</div>
+          ? `<div class="pt4-pair" data-compare-pair><section><header class="pt4-v00-graph-head"><h5>${t('Referencia', 'Reference')}</h5><span class="pt4-v00-tag">${t('Preservada', 'Preserved')}</span></header>
+      ${stateGraph(state, t('Grafo de referencia', 'Reference graph'), reference, { reached: referenceResult?.reachable_states, concise: true })}<p class="pt4-v00-caption">${escape(scenarioName(reference, state))}</p></section><section>
+      <header><div class="pt4-variant-title pt4-v00-graph-head"><h5>${t('Variante', 'Variant')}</h5>
+      ${diamond ? button(t('A → C · ', 'A → C · ') + (viewed.model.scenarios.find(({ id }) => id === viewedId)?.disabled_transitions?.includes('t_ac') ? t('Deshabilitada', 'Disabled') : t('Habilitada', 'Enabled')) + ' ▾', 'diamondToggle', `class="pt4-v00-inline" aria-label="${openEditor}" aria-haspopup="dialog" data-editor-trigger="diamond"`) : ''}</div>
       ${!diamond ? `<div class="pt4-buttons" role="group" aria-label="${t('Editar transiciones', 'Edit transitions')}">${transitionControls}</div>` : ''}</header>
       ${stateGraph(viewed, t('Grafo alternativo', 'Alternative graph'), viewedId, {
         referenceId: reference,
+        concise: true,
         reached: variantResult?.reachable_states,
         delta,
         changes: draft ? undefined : result?.initial_transitions,
         editEdge: diamond ? { id: 't_ac', label: openEditor } : undefined,
         editTransition,
-      })}</section></div>`
+      })}<p class="pt4-v00-caption">${escape(variantLabel)}</p></section></div>`
           : ''
       }
       ${
@@ -1286,7 +1313,41 @@ export function presenter(lang) {
             )
           : ''
       }
-      ${draft?.changed ? `<p>${t('Vista previa. Confirma para guardar una variante independiente.', 'Preview. Confirm to save an independent variant.')}</p>` : differences}
+      ${graphKey()}
+      <p class="pt4-v00-callout" role="status"${result?.reachability ? ` data-comparison-reference="${escape(result.scenario_refs[0].id)}" data-comparison-active="${escape(result.scenario_refs[1].id)}"` : ''}>${
+        draft?.changed
+          ? t(
+              'Vista previa. Confirma para guardar una variante independiente.',
+              'Preview. Confirm to save an independent variant.',
+            )
+          : delta?.added.length
+            ? t(
+                'La variante alcanza estados que la referencia no alcanza. Revisa las trayectorias candidatas en Explorar.',
+                'The variant reaches states outside the reference. Review candidate paths in Explore.',
+              )
+            : diamond
+              ? t(
+                  'Cambia A → C en la variante para ver la diferencia. La referencia permanece intacta.',
+                  'Change A → C in the variant to see the difference. The reference stays intact.',
+                )
+              : t(
+                  'Cambia una transición para comparar su efecto con la referencia.',
+                  'Change a transition to compare its effect with the reference.',
+                )
+      }</p>
+      ${detail(
+        t('Comparación y configuración técnica', 'Comparison and technical settings'),
+        `
+      ${select(
+        'compareView',
+        t('Perspectiva', 'Perspective'),
+        [
+          ['parallel', t('Simultánea', 'Side by side')],
+          ['difference', t('Diferencias', 'Differences')],
+          ['table', t('Tabla', 'Table')],
+        ],
+        comparison,
+      )}
       ${detail(
         t('Intervención y condiciones', 'Intervention and conditions'),
         form(
@@ -1328,210 +1389,219 @@ export function presenter(lang) {
         t('Comparar escenarios', 'Compare scenarios'),
       )}
       ${result?.enumeration_truncated ? `<p>${t('La enumeración está truncada. Los estados alcanzables se calcularon de forma exhaustiva.', 'Enumeration was truncated. Reachable states were computed exhaustively.')}</p>` : ''}
-      ${resultOr(draft?.changed ? null : result, t('Referencias de la comparación', 'Comparison references'))}`;
+      ${differences}
+      ${resultOr(draft?.changed ? null : result, t('Referencias de la comparación', 'Comparison references'))}`,
+        i.depth === 'detail',
+      )}`;
   }
 
   function exploration(state, result, i, access, ranked, accessInput, pending) {
-    if (!state.model) return `<p>${modelRequired}</p>`;
-    const view = i.exploreView ?? 'access';
-    const resultAccess = result?.transitions ? result : access;
-    const diagnostics = view === 'access' ? resultAccess?.transitions : null;
+    if (!state.model) return { surface: `<p>${modelRequired}</p>`, inspector: '' };
+    const view = i.exploreView ?? 'paths';
     const origin = accessInput?.state ?? state.model.initial_state;
-    const graph = resultAccess?.graph;
+    const history = accessInput?.history ?? [];
+    const diagnostics = access?.transitions ?? [];
+    const activeEdge = state.model.transitions.find(({ id }) => id === i.transition);
+    const activeDiagnostic = activeEdge && diagnostics.find(({ id }) => id === activeEdge.id);
     const candidates = reachableOptions(result, i.targetState);
-    const selected = candidates.find((item) => item.candidate_id === i.candidate) ?? candidates[0];
-    const visible = (part) => (view === part ? '' : 'hidden');
-    return `${select(
-      'exploreView',
-      t('Perspectiva', 'Perspective'),
-      [
-        ['access', t('Accesibilidad local', 'Local accessibility')],
-        ['reach', t('Alcanzabilidad', 'Reachability')],
-        ['paths', t('Trayectorias', 'Trajectories')],
-      ],
-      view,
-    )}
-    <div class="pt4-graph-toolbar">
-    ${select('localState', t('Estado para accesibilidad local', 'State for local accessibility'), state.model.states, origin)}
-    ${select(
-      'targetState',
-      t('Objetivo de las candidatas', 'Candidate goal'),
-      [['', t('Todos los destinos', 'All destinations')], ...state.model.states],
-      i.targetState ?? '',
-    )}
+    const selected =
+      candidates.find(({ candidate_id }) => candidate_id === i.candidate) ?? candidates[0];
+    const route = (candidate) => {
+      const states = routeThrough(candidate.steps);
+      return (states.every(Boolean) ? states : candidate.transformation_ids).join(' → ');
+    };
+    const truncated = result?.scenario?.truncated || result?.trajectories?.truncated;
+    const historyLabel = history
+      .map((id) =>
+        graphTransitionName(state.model.transitions.find((tr) => tr.id === id) ?? { id }, state),
+      )
+      .join(' · ');
+    const selectedCard = contextCard(
+      t('Trayectoria seleccionada', 'Selected path'),
+      `<p data-selected-route>${selected ? escape(route(selected)) : '—'}</p>`,
+      selected && origin === state.model.initial_state
+        ? button(
+            t('Abrir Realizar', 'Open Realize'),
+            'candidateTransfer',
+            `data-code="${escape(selected.candidate_id)}"`,
+          )
+        : selected
+          ? `<p>${t('Para preparar una simulación, vuelve al estado inicial del modelo.', 'To prepare a simulation, return to the initial state of the model.')}</p>`
+          : '',
+    );
+    const diagnosticCard =
+      view === 'access'
+        ? contextCard(
+            t('Diagnóstico local', 'Local diagnostics'),
+            `<p>${t('Estado consultado', 'State queried')} · <strong>${escape(origin)}</strong></p>
+          <p>${t('Historial', 'History')} · ${history.length ? escape(historyLabel) : t('Sin transiciones anteriores', 'No previous transitions')}</p>
+          ${activeEdge ? `<p><strong>${escape(activeEdge.source)} → ${escape(activeEdge.target)}</strong> · ${escape(displayCode(activeDiagnostic?.reason ?? 'ACCESSIBLE'))}${activeDiagnostic?.required_transition_id ? ` · ${escape(graphValueName(activeDiagnostic.required_transition_id, state))}` : ''}</p>` : `<p>${t('Selecciona una arista para inspeccionarla.', 'Select an edge to inspect it.')}</p>`}`,
+            `${activeEdge && activeDiagnostic && !activeDiagnostic.reason ? button(t('Seguir transición', 'Follow transition'), 'followDiagnostic', `data-code="${escape(activeEdge.id)}"`) : ''}
+          ${origin !== state.model.initial_state || history.length ? button(t('Volver al inicio del modelo', 'Return to the initial state'), 'resetDiagnostic') : ''}`,
+          )
+        : '';
+    const inspector = `${view === 'access' ? diagnosticCard : selectedCard}
+      ${contextCard(t('Límites', 'Limits'), `<p>${t('Una candidata expresa una posibilidad del modelo. La secuencia se comprueba en Realizar.', 'A candidate expresses a possibility in the model. The sequence is checked in Realize.')}${truncated ? ` ${t('La enumeración está truncada.', 'Enumeration is truncated.')}` : ''}</p>`)}
+      ${contextCard(t('Contexto', 'Context'), `<p>${escape(state.name)} · ${escape(scenarioName(i.scenario, state))}</p><p>${t('Las rutas parten del estado elegido sin historial previo. El diagnóstico local muestra la secuencia seguida.', 'Paths start at the selected state without prior history. Local diagnostics show the sequence followed.')}</p>`)}`;
+    const surface = `<div class="pt4-v00-tools">
+      ${select('localState', t('Origen', 'Origin'), state.model.states, origin)}
+      ${select('targetState', t('Objetivo', 'Goal'), [['', t('Todos', 'Any')], ...state.model.states], i.targetState ?? '')}
+      ${select(
+        'exploreView',
+        t('Perspectiva', 'Perspective'),
+        [
+          ['access', t('Diagnóstico local', 'Local diagnostics')],
+          ['reach', t('Alcanzabilidad', 'Reachability')],
+          ['paths', t('Trayectorias', 'Paths')],
+        ],
+        view,
+      )}
+    </div>
+    <div class="pt4-v00-explore-graph">
+      ${stateGraph(state, t('Sistema explorado', 'System under exploration'), i.scenario, {
+        origin,
+        concise: true,
+        reached: result?.scenario?.reachable_states,
+        candidate:
+          view === 'paths' ? selected?.steps.map((step) => step.system_transition_id) : undefined,
+        diagnostics: view === 'access' ? diagnostics : undefined,
+        interactive: true,
+        selected: origin,
+        inspectEdge: 'data-system-transition',
+        selectedEdge: i.transition,
+      })}
+      ${graphKey()}
     </div>
     ${pending ? `<p role="status">${t('Calculando rutas y alcance…', 'Computing paths and reach…')}</p>` : ''}
-    ${stateGraph(state, t('Sistema explorado', 'System under exploration'), i.scenario, {
-      reached: view === 'reach' ? result?.scenario?.reachable_states : undefined,
-      candidate:
-        view === 'paths' ? selected?.steps.map((step) => step.system_transition_id) : undefined,
-      diagnostics,
-      origin: view === 'access' ? origin : undefined,
-      interactive: view === 'access',
-      selected: i.graphItem ?? i.localState,
-    })}
-    <div class="pt4-buttons">${button(t('Calcular accesibilidad', 'Compute accessibility'), 'inspect')}
-    ${button(t('Explorar trayectorias', 'Explore trajectories'), 'explore')}
-    ${result?.scenario && view !== 'paths' ? button(t('Ver candidatas', 'View candidates'), 'viewPaths') : ''}
-    ${state.templateId === 'Diamond' ? button(t('Probar A → C', 'Try A → C'), 'guideWork', 'data-index="1"') : ''}</div>
     ${
       result?.scenario
-        ? `<div class="pt4-reach-summary">
-    <strong>${result.scenario.reachable_states.length}</strong> ${t('estados alcanzables desde', 'reachable states from')} ${escape(state.model.initial_state)} ·
-    <strong>${candidates.length}</strong> ${t('candidatas en la selección', 'candidates in the selection')}
-    <p>${
-      result.scenario.truncated || result.trajectories?.truncated
-        ? t(
-            'Enumeración truncada. Puede haber más rutas.',
-            'Enumeration truncated. There may be more paths.',
-          )
-        : t('Candidatas del escenario calculado.', 'Candidates in the computed scenario.')
-    }</p>
-    </div>`
-        : ''
-    }
-    <section ${visible('access')}>${form(
-      'localAccess',
-      select(
-        'state',
-        t('Estado de partida para diagnóstico local', 'State for local diagnostics'),
-        state.model.states,
-        state.model.states.includes(i.graphItem)
-          ? i.graphItem
-          : (i.localState ?? state.model.initial_state),
-      ) +
-        field(
-          'history',
-          t('Historial explícito de transiciones (IDs)', 'Explicit transition history (IDs)'),
-        ),
-      t('Consultar diagnóstico local', 'Inspect local diagnostics'),
-    )}
-    <p>${t('El conjunto TGCV operativo corresponde al escenario. El diagnóstico local usa estado e historial.', 'The operational TGCV set belongs to the scenario. Local diagnostics use state and history.')}</p>
-    ${
-      diagnostics
-        ? `<p><strong>${t('Estado consultado', 'State queried')}</strong> ${escape(origin)} ·
-      <strong>${t('Historial consultado', 'History queried')}</strong> ${escape(accessInput?.history?.join(' → ') || t('Sin transiciones anteriores', 'No previous transitions'))}</p>`
+        ? `<dl class="pt4-metrics" aria-live="polite">
+      ${metricCard(t('Alcanzabilidad', 'Reachability'), result.scenario.reachable_states.length, t('Estados desde ', 'States from ') + origin, 'reach')}
+      ${metricCard(i.targetState ? t('Candidatas hacia ', 'Candidates to ') + i.targetState : t('Trayectorias candidatas', 'Candidate paths'), candidates.length, truncated ? t('Enumeración truncada', 'Bounded enumeration') : t('Enumeración en este escenario', 'Enumerated in this scenario'), 'candidates')}
+    </dl>`
         : ''
     }
     ${
-      graph?.mappings.length
-        ? detail(
-            t('Grafo TGCV del escenario', 'Scenario TGCV graph'),
-            svgGraph(
-              graph.mappings.map((mapping) => ({
-                id: mapping.tgcv_transformation_id,
-                type: 'transformation',
-                reached: graph.current.transformations.includes(mapping.tgcv_transformation_id),
-              })),
-              graph.relations.map(([from, to]) => ({
-                from,
-                to,
-                type: t('Relación TGCV', 'TGCV relation'),
-              })),
-              state.layout,
-              t(
-                'Accesibilidad operativa del escenario',
-                'Operational accessibility for the scenario',
-              ),
-              t(
-                'Resaltado: transformación accesible en el escenario.',
-                'Highlight: transformation accessible in the scenario.',
-              ),
-            ),
-          )
-        : ''
-    }
-
+      view !== 'access'
+        ? `<section class="pt4-v00-panel" aria-labelledby="pt4-candidate-title">
+      <h5 id="pt4-candidate-title">${view === 'reach' ? t('Estados alcanzables', 'Reachable states') : t('Trayectorias candidatas', 'Candidate paths')}</h5>
       ${
-        resultAccess?.transitions
-          ? table(
-              [t('Transición', 'Transition'), t('Diagnóstico inicial', 'Initial diagnostic')],
-              resultAccess.transitions.map((item) => [
-                item.id,
-                displayCode(item.reason ?? 'ACCESSIBLE'),
-              ]),
+        view === 'reach'
+          ? `<div class="pt4-v00-chips">${(result?.scenario?.reachable_states ?? []).map((id) => `<span>${escape(id)}</span>`).join('')}</div>`
+          : candidates.length
+            ? candidates
+                .map((candidate) =>
+                  button(
+                    route(candidate),
+                    'chooseCandidate',
+                    `class="pt4-v00-candidate" aria-pressed="${candidate === selected}" data-code="${escape(candidate.candidate_id)}"`,
+                  ),
+                )
+                .join('')
+            : pending
+              ? ''
+              : `<p>${t('Sin candidatas para este objetivo en la enumeración actual.', 'No candidates for this goal in the current enumeration.')}</p>`
+      }
+    </section>`
+        : ''
+    }
+    ${detail(
+      t(
+        'Análisis computacional y controles técnicos',
+        'Computational analysis and technical controls',
+      ),
+      `
+      ${button(t('Calcular accesibilidad', 'Compute accessibility'), 'inspect')}
+      ${button(t('Explorar trayectorias', 'Explore trajectories'), 'explore')}
+      ${form('localAccess', select('state', t('Estado de partida para diagnóstico local', 'State for local diagnostics'), state.model.states, origin) + field('history', t('Historial explícito de transiciones (IDs)', 'Explicit transition history (IDs)'), history.join(', ')), t('Consultar diagnóstico local', 'Inspect local diagnostics'))}
+      ${table(
+        [t('Transición', 'Transition'), t('Diagnóstico local', 'Local diagnostics')],
+        diagnostics.map((item) => [item.id, displayCode(item.reason ?? 'ACCESSIBLE')]),
+      )}
+      ${table(
+        [
+          t('Transformación', 'Transformation'),
+          t('Accesibilidad operativa', 'Operational accessibility'),
+          t('Motivo', 'Reason'),
+        ],
+        (access?.transformations ?? []).map((item) => [
+          item.id,
+          displayCode(item.status),
+          displayCode(item.reason ?? ''),
+        ]),
+      )}
+      ${
+        access?.graph?.mappings.length
+          ? detail(
+              t('Grafo TGCV del escenario', 'Scenario TGCV graph'),
+              svgGraph(
+                access.graph.mappings.map((mapping) => ({
+                  id: mapping.tgcv_transformation_id,
+                  type: 'transformation',
+                  reached: access.graph.current.transformations.includes(
+                    mapping.tgcv_transformation_id,
+                  ),
+                })),
+                access.graph.relations.map(([from, to]) => ({
+                  from,
+                  to,
+                  type: t('Relación TGCV', 'TGCV relation'),
+                })),
+                state.layout,
+                t(
+                  'Accesibilidad operativa del escenario',
+                  'Operational accessibility for the scenario',
+                ),
+                t(
+                  'Resaltado: transformación accesible en el escenario.',
+                  'Highlight: transformation accessible in the scenario.',
+                ),
+              ),
             )
           : ''
       }
       ${
-        resultAccess?.transformations?.length
-          ? table(
+        selected
+          ? select(
+              'candidate',
+              t('Inspeccionar candidata', 'Inspect candidate'),
+              candidates.map((item) => [item.candidate_id, route(item)]),
+              selected.candidate_id,
+            ) +
+            table(
               [
                 t('Transformación', 'Transformation'),
-                t('Accesibilidad operativa', 'Operational accessibility'),
-                t('Motivo', 'Reason'),
+                t('Estado de origen', 'Source state'),
+                t('Estado de destino', 'Target state'),
+                t('Condición', 'Condition'),
               ],
-              resultAccess.transformations.map((item) => [
-                item.id,
-                displayCode(item.status),
-                displayCode(item.reason ?? ''),
+              selected.steps.map((step) => [
+                step.transformation_id,
+                step.source_state,
+                step.target_state,
+                step.condition ?? '',
               ]),
             )
           : ''
       }
-    </section>
-      ${!result?.scenario && view !== 'access' ? `<p>${t('Ejecuta la exploración para obtener resultados.', 'Run the exploration to obtain results.')}</p>` : ''}
+      ${result?.scenario ? `<p>${t('Estados alcanzables · cálculo exhaustivo', 'Reachable states · exhaustive calculation')} <strong>${escape(result.scenario.reachable_states.join(', '))}</strong></p><div data-enumerated-state-paths>${list(result.scenario.trajectories.map((path) => path.map((item) => item.state).join(' → ')))}</div>` : ''}
       ${
-        result?.scenario
-          ? `<section ${visible('reach')}><p><strong>${t('Estados alcanzables · cálculo exhaustivo', 'Reachable states · exhaustive calculation')}</strong> ${escape(result.scenario.reachable_states.join(', '))}</p>
-        <p>${result.scenario.truncated || result.trajectories?.truncated ? t('Enumeración truncada', 'Truncated enumeration') : t('Enumeración completa en este escenario', 'Complete enumeration in this scenario')}</p>
-        </section><section ${visible('paths')}>
-        <p>${t('Estado inicial de las rutas del sistema', 'Initial state of system paths')} <strong>${escape(state.model.initial_state)}</strong>. ${t('El filtro de destino solo selecciona candidatas enumeradas.', 'The destination filter selects among enumerated candidates.')}</p>
-        ${select(
-          'candidate',
-          t('Inspeccionar candidata', 'Inspect candidate'),
-          candidates.map((item) => [
-            item.candidate_id,
-            routeThrough(item.steps).every(Boolean)
-              ? routeThrough(item.steps).join(' → ')
-              : item.transformation_ids.join(' → '),
-          ]),
-          selected?.candidate_id,
-        )}
-        ${
-          selected
-            ? table(
+        result?.snapshot?.candidates.length
+          ? detail(
+              t('Trayectorias de transformaciones TGCV', 'TGCV transformation trajectories'),
+              table(
                 [
-                  t('Transformación', 'Transformation'),
-                  t('Estado de origen', 'Source state'),
-                  t('Estado de destino', 'Target state'),
-                  t('Condición', 'Condition'),
+                  t('Candidata', 'Candidate'),
+                  t('Secuencia', 'Sequence'),
+                  t('Correspondencia', 'Mapping'),
                 ],
-                selected.steps.map((step) => [
-                  step.transformation_id,
-                  step.source_state,
-                  step.target_state,
-                  step.condition ?? '',
+                result.snapshot.candidates.map((path) => [
+                  path.candidate_id,
+                  path.transformation_ids.join(' → '),
+                  path.steps.map((step) => displayCode(step.mapping_status)).join(', '),
                 ]),
-              )
-            : ''
-        }
-        ${
-          selected
-            ? `<div class="pt4-buttons">${button(t('Preparar candidata en Realizar', 'Prepare candidate in Realize'), 'candidateTransfer', `class="pt4-primary" data-code="${escape(selected.candidate_id)}"`)}</div>`
-            : `<p>${t('Sin candidatas para este objetivo en la enumeración actual.', 'No candidates for this goal in the current enumeration.')}</p>`
-        }
-        ${detail(t('Trayectorias del grafo de estados', 'State graph trajectories'), `<div data-enumerated-state-paths>${list(result.scenario.trajectories.map((path) => path.map((item) => item.state).join(' → ')))}</div>`, true)}
-        ${
-          result.snapshot?.candidates?.length
-            ? detail(
-                t('Trayectorias de transformaciones TGCV', 'TGCV transformation trajectories'),
-                table(
-                  [
-                    t('Candidata', 'Candidate'),
-                    t('Secuencia', 'Sequence'),
-                    t('Correspondencia', 'Mapping'),
-                  ],
-                  result.snapshot.candidates.map((path) => [
-                    path.candidate_id,
-                    path.transformation_ids.join(' → '),
-                    path.steps.map((step) => displayCode(step.mapping_status)).join(', '),
-                  ]),
-                ),
-                true,
-              )
-            : ''
-        }</section>`
+              ),
+            )
           : ''
       }
       ${detail(
@@ -1557,7 +1627,11 @@ export function presenter(lang) {
 `,
       )}
       ${ranking(ranked)}
-      ${resultOr(result, t('Datos y procedencia', 'Data and provenance'))}`;
+      ${resultOr(result, t('Datos y procedencia', 'Data and provenance'))}
+    `,
+      i.depth === 'detail',
+    )}`;
+    return { surface, inspector };
   }
 
   function ranking(result, open = false) {
@@ -3003,21 +3077,50 @@ export function presenter(lang) {
       experimentDraft.reference === local.referenceId
         ? experimentDraft.data
         : null;
+    const explorationView =
+      i.instrument === 2
+        ? exploration(
+            state,
+            local.exploration,
+            i,
+            local.access,
+            local.exploreRanking,
+            local.accessInput,
+            local.computationPending,
+          )
+        : null;
+    const earlySurface = !local.artifactOpen && (i.instrument === 1 || i.instrument === 2);
+    const experimentInspector =
+      i.instrument === 1 && state.model
+        ? contextCard(
+            t('Intervención', 'Intervention'),
+            `<p>${t('Edita una transición en el grafo de la variante. La referencia conserva su configuración.', 'Edit a transition in the variant graph. The reference keeps its configuration.')}</p>`,
+            state.templateId === 'Diamond'
+              ? button(
+                  t('Cambiar A → C ▾', 'Change A → C ▾'),
+                  'diamondToggle',
+                  'aria-haspopup="dialog"',
+                )
+              : '',
+          ) +
+          contextCard(
+            t('Interpretación', 'Interpretation'),
+            `<p>${t('La comparación se refiere al modelo y escenario elegidos. Las nuevas posibilidades requieren una valoración en contexto.', 'The comparison concerns the selected model and scenario. New possibilities require assessment in context.')}</p>`,
+          ) +
+          contextCard(
+            t('Continuar', 'Continue'),
+            `<p>${t('Explora las trayectorias candidatas de este escenario.', 'Explore candidate paths in this scenario.')}</p>`,
+            button(t('Abrir Explorar', 'Open Explore'), 'guideWork', 'data-index="2"'),
+          )
+        : '';
+    const inspector = explorationView?.inspector ?? experimentInspector;
     const content =
       i.instrument === 0
         ? modeling(state, i, result, local)
         : i.instrument === 1
           ? experiment(state, i, result, local.referenceId, currentDraft, local.comparisonBasics)
           : i.instrument === 2
-            ? exploration(
-                state,
-                result ?? local.exploration,
-                i,
-                local.access,
-                local.exploreRanking,
-                local.accessInput,
-                local.computationPending,
-              )
+            ? explorationView.surface
             : i.instrument === 4
               ? realization(state, result, i, local)
               : i.instrument === 5
@@ -3053,7 +3156,7 @@ export function presenter(lang) {
       )
       .join('');
     return `
-      <div class="pt4-context" data-region="session"><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
+      <div class="pt4-context" data-region="session"${earlySurface ? ' data-r6-bar' : ''}><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
       <span class="pt4-save-state">${runtime.persistence === 'SAVED' ? t('Guardado local', 'Saved locally') : t('Cambios en memoria', 'Changes in memory')}</span></p>
       </div>
       <div class="pt4-buttons pt4-session-shortcuts">
@@ -3092,8 +3195,8 @@ export function presenter(lang) {
       )}
       </div>
       ${
-        i.mode === 'guided'
-          ? `<section class="pt4-journey" data-region="value" aria-label="VALUE">
+        i.mode === 'guided' || earlySurface
+          ? `<section class="pt4-journey"${earlySurface ? ' data-r6-phase' : ''} data-region="value" aria-label="VALUE">
         <nav aria-label="${t('Fases VALUE', 'VALUE phases')}">${phaseButtons}</nav>
         <details data-region="value-instructions">
         <summary>${phaseTitles[i.phase][languageIndex]} <span>${phaseQuestions[i.phase][languageIndex]}</span></summary>
@@ -3135,9 +3238,10 @@ export function presenter(lang) {
           : `<details class="pt4-journey" data-region="value-free"><summary>${t('Recorrido VALUE', 'VALUE journey')} · ${escape(phaseTitles[i.phase][languageIndex])}</summary>
           <nav aria-label="${t('Fases VALUE', 'VALUE phases')}">${phaseButtons}</nav></details>`
       }
-      <div class="pt4-main" data-region="layout" data-composition="${composition}"${wideGraph ? ' data-wide-graph' : ''} data-depth="${escape(i.depth)}" data-mode="${escape(i.mode)}">
-      <details class="pt4-instrument-picker" data-region="instruments"${local.wide ? ' open' : ''}>
+      <div class="pt4-main" data-region="layout"${earlySurface ? ' data-r6-layout' : ''} data-composition="${composition}"${wideGraph ? ' data-wide-graph' : ''} data-depth="${escape(i.depth)}" data-mode="${escape(i.mode)}">
+      <details class="pt4-instrument-picker" data-region="instruments"${local.wide || earlySurface ? ' open' : ''}>
       <summary>${t('Instrumentos', 'Instruments')} · ${localized(instruments)[i.instrument]}</summary>
+      ${earlySurface ? `<div class="pt4-v00-label">${t('Instrumentos', 'Instruments')}</div>` : ''}
       <nav class="pt4-tools" aria-label="${t('Instrumentos', 'Instruments')}">${localized(
         instruments,
       )
@@ -3145,6 +3249,14 @@ export function presenter(lang) {
           button(label, 'instrument', `data-index="${j}" aria-pressed="${j === i.instrument}"`),
         )
         .join('')}</nav>
+      ${
+        earlySurface
+          ? `<div class="pt4-v00-rail-extra">
+        ${button(t('Expediente A1–A8', 'Case records A1–A8'), 'openRecords')}
+        ${button(t('Sesión y recuperación', 'Session and recovery'), 'openSession')}
+      </div>`
+          : ''
+      }
       ${chainStages(state, i, local)}
       </details>
         <section class="pt4-instrument" data-region="work" aria-label="${openArtifact ? t('Expediente', 'Case records') : localized(instruments)[i.instrument]}">
@@ -3157,9 +3269,10 @@ export function presenter(lang) {
           ${reading ? `<div data-region="work-help">${reading}</div>` : ''}`
           }
         </section>
-        <details class="pt4-side" data-region="context" ${local.wide ? 'open' : ''}>
+        <details class="pt4-side" data-region="context" ${local.wide || earlySurface ? 'open' : ''}>
         <summary>${t('Contexto y expediente', 'Context and case records')}</summary>
         <aside aria-label="${t('Expediente y contexto', 'Case records and context')}">
+          ${earlySurface ? `<div class="pt4-v00-label">${t('Contexto e inspector', 'Context and inspector')}</div>${inspector}<details data-region="case-context-extra"><summary>${t('Especialización y expediente', 'Case details and records')}</summary>` : ''}
           ${i.depth === 'detail' && state.source ? `<p>${t('Procedencia', 'Provenance')} · ${escape(state.source.description)} ${escape(String(state.source.revision ?? '').slice(0, 8))}</p>` : ''}
           ${state.templateId === 'CLINIC-001' ? `<p>${t('Caso ficticio. Formalización computacional pendiente de revisión.', 'Fictional case. Computational formalisation is pending review.')}</p>` : ''}
           ${i.mode === 'guided' ? button(`${artifact} · ${titleOfArtifact(artifact)}`, 'artifactOpen', `data-code="${artifact}" aria-pressed="${openArtifact === artifact}"`) : ''}
@@ -3182,6 +3295,7 @@ export function presenter(lang) {
           ${i.depth === 'detail' ? detail(t('Historial y vigencia', 'History and validity'), list(snapshot.records.filter((item) => item.caseId === state.id).map((item) => `${item.revision} · ${item.type} · ${item.sha256.slice(0, 10)}`)) + dump(state.validity), true) : ''}
           <details data-region="recovery"><summary>${t('Sesión y recuperación', 'Session and recovery')}</summary>${sessions}</details>
           ${state.packages.length ? detail(t('Paquetes inspeccionados', 'Inspected packages'), state.packages.map(packageSummary).join('')) : ''}
+          ${earlySurface ? '</details>' : ''}
         </aside>
         </details>
       </div>${i.depth === 'detail' ? `<p data-region="diagnostic" data-operation-code>${escape(local.diagnostic ?? '')}</p>` : ''}${importPrompt(local, state)}`;

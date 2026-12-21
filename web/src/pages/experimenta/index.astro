@@ -6,65 +6,33 @@ import { experiment } from '../../lib/experiment-content';
 const { lang = 'es' } = Astro.props as { lang?: Locale };
 const t = experiment[lang];
 ---
+
 <SiteLayout lang={lang} routes={experimentRoutes} title={t.label + ' · TGCV'} description={t.intro}>
-  <section class="hero">
-    <div class="wrap"><div class="hero-copy">
-      <strong>{t.label}</strong>
-      <h1>{t.title}</h1>
-      <p>{t.intro}</p>
-    </div></div>
-    <div class="hero-media"><img class="hero-image" src="/images/hero-experimenta.webp" alt="" width="1774" height="887" /></div>
+  <section class="demo-section" aria-labelledby="demonstrator">
+    <h1 id="demonstrator" class="demo-heading">
+      {t.demo}
+    </h1>
+    <IntegratedDemonstrator lang={lang} />
   </section>
-  <section class="demo-section" aria-labelledby="demonstrator"><div class="wrap">
-    <div class="demo-heading">
-      <div class="demo-intro"><h2 id="demonstrator">{t.demo}</h2><p>{t.description}</p></div>
-      <!-- PT4.11 supplies the verified localized guide URL. -->
-      <span class="guide-cta">{t.guide} <span aria-hidden="true">→</span></span>
-    </div>
-    <div class="demo-mount" id="demo-mount">
-      <IntegratedDemonstrator lang={lang} />
-    </div>
-  </div></section>
 </SiteLayout>
 <style>
-.wrap{max-width:82.5rem;padding-inline:clamp(1.25rem,4vw,2.5rem);margin-inline:auto}
-.hero{position:relative;background:var(--color-paper);isolation:isolate;overflow:hidden}
-.hero-copy{width:46%;font-size:1.08rem}
-.hero-copy strong,h1,h4{color:var(--color-tg)}
-h1,h2,h3,h4,p{margin:0}
-h1{font-size:clamp(2rem,3.35vw,2.77rem);margin-top:.8rem}
-p{margin-top:.9rem}
-@media(max-width:48rem){.hero-copy{width:auto;text-align:center}}
-.hero{min-height:260px;margin-bottom:0}
-.hero-copy{padding:2.5rem 0 2.2rem}
-.demo-section{background:var(--color-background);padding-block:2.5rem 3rem}
-.demo-heading{margin-bottom:1.75rem}
-.demo-heading h2{color:var(--color-tg);font-size:clamp(1.7rem,2.7vw,2.25rem)}
-.demo-heading p{max-width:76ch}
-.demo-mount{width:100%;min-height:clamp(470px,64vh,650px);display:flex;align-items:center;justify-content:center;background:var(--color-paper);border:1px solid color-mix(in srgb,var(--color-text-secondary) 28%,transparent);border-radius:1rem;padding:clamp(1.25rem,3vw,3rem)}
-.guide-cta{flex:none;color:var(--color-tg);font-weight:600;line-height:1.5;margin-top:.25rem;max-width:22rem}
-.guide-cta:any-link{text-decoration:none}
-.guide-cta:any-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}@media(max-width:48rem){.demo-heading{display:block}
-.guide-cta{display:inline-block;margin-top:.9rem;max-width:100%}}
-
-/* DEC-WEB-EXPERIMENTA-001 · ancho editorial y Hero recuperado de GitHub. */
-/* Evita capa negativa y dependencia de mask-image. Fotografía y degradado
-   se separan manteniendo clara la mitad textual. */
-.hero>.wrap{position:relative;z-index:1;width:100%}
-.hero-copy p{max-width:none;width:100%}
-.hero-media{position:absolute;inset:0 0 0 auto;width:50%;height:100%;z-index:0;overflow:hidden}
-.hero-media .hero-image{display:block;position:static;width:100%;height:100%;object-fit:cover;object-position:90% 44%;mask-image:none;z-index:auto}
-.hero-media::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,var(--color-paper) 0%,transparent 35%)}
-.demo-heading{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:start;gap:.7rem 1.5rem}
-.demo-heading .demo-intro{display:contents}
-.demo-heading h2{grid-column:1;grid-row:1}
-.demo-heading .guide-cta{grid-column:2;grid-row:1;justify-self:end}
-.demo-heading p{grid-column:1/-1;grid-row:2;max-width:none;width:100%;margin-top:0}
-@media(max-width:48rem){.hero-media{position:relative;width:100%;height:auto}
-.hero-media .hero-image{height:auto;object-fit:initial;object-position:center}
-.hero-media::after{background:linear-gradient(to bottom,var(--color-paper) 0%,transparent 22%)}
-.demo-heading{display:block}
-.demo-heading .demo-intro{display:block}
-.demo-heading p{margin-top:.9rem}
-.demo-heading .guide-cta{display:inline-block;margin-top:.9rem}}
+  .demo-section {
+    width: 100%;
+    max-width: 1530px;
+    margin-inline: auto;
+    padding: 17px 24px 24px;
+  }
+  .demo-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  @media (max-width: 700px) {
+    .demo-section {
+      padding: 10px;
+    }
+  }
 </style>
