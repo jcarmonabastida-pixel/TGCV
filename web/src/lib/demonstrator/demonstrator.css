@@ -620,17 +620,21 @@ main:has(.pt4-active) > .hero,
 .pt4-demo .pt4-graph-scroll {
   background: var(--color-paper);
 }
-.pt4-demo .pt4-graph svg {
-  display: block;
-  width: min(100%, var(--pt4-natural));
-  min-width: min(100%, 340px, var(--pt4-natural));
-  height: auto;
-  max-height: none;
+.pt4-demo .pt4-graph-canvas {
+  inline-size: min(100%, var(--pt4-natural, 100%));
   margin-inline: auto;
 }
-.pt4-demo .pt4-graph[data-zoom='zoom'] svg {
-  max-width: none;
+
+.pt4-demo .pt4-graph[data-zoom='zoom'] .pt4-graph-canvas {
+  inline-size: max(145%, var(--pt4-natural, 0px));
   margin-inline: 0;
+}
+
+.pt4-demo .pt4-graph-canvas svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: none;
 }
 .pt4-demo svg .pt4-node-label {
   font-size: 14px;

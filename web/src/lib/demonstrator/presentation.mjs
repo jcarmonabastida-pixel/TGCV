@@ -153,7 +153,8 @@ function renderGraph(elements, links, layout, title, legend, kind, selected, gra
       ${button(graph.zoom, 'graphZoom', 'data-view="zoom" aria-pressed="false"')}
     </div>
     <div class="pt4-graph-scroll" tabindex="0" role="region" aria-label="${escape(title)}">
-    <svg role="${kind ? 'group' : 'img'}" aria-label="${escape(title)}" viewBox="0 0 ${width} ${height}" style="--pt4-natural:${Math.ceil(width)}px">
+    <div class="pt4-graph-canvas" style="--pt4-natural:${Math.ceil(width)}px">
+    <svg role="${kind ? 'group' : 'img'}" aria-label="${escape(title)}" viewBox="0 0 ${width} ${height}">
     <defs><marker id="${marker}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
     ${edges
       .map((link) => {
@@ -193,7 +194,7 @@ function renderGraph(elements, links, layout, title, legend, kind, selected, gra
       </g>`;
       })
       .join('')}</svg>
-    </div>${legend ? `<figcaption>${escape(legend)}</figcaption>` : ''}</figure>`;
+    </div></div>${legend ? `<figcaption>${escape(legend)}</figcaption>` : ''}</figure>`;
 }
 
 export function presenter(lang) {
