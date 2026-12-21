@@ -88,6 +88,10 @@
 .pt4-demo :is(button, summary) {
   cursor: pointer;
 }
+.pt4-demo select {
+  min-inline-size: 0;
+}
+
 .pt4-demo button[aria-pressed='true'] {
   border: 2px solid var(--color-tg);
   font-weight: 600;
@@ -100,6 +104,7 @@
 }
 .pt4-demo label {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
   min-inline-size: min(100%, 8rem);
   font-weight: 500;
