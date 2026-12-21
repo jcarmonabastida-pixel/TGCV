@@ -1,0 +1,68 @@
+{
+  "browser": "Chrome Cloud",
+  "lang": "es",
+  "viewport": {
+    "height": 757,
+    "theme": "light",
+    "width": 1180
+  },
+  "checks": [
+    {
+      "case": "CLINIC-001",
+      "stages": [
+        "ALIGN · Modelizar",
+        "SENSE · Modelizar",
+        "CONNECT · Modelizar",
+        "DESIGN · Evaluar",
+        "DECIDE · Evaluar",
+        "ACT · Realizar",
+        "LEARN · Valorar"
+      ]
+    },
+    {
+      "case": "CLINIC-001",
+      "focus": {
+        "focus": "Revisar borrador A8",
+        "phase": "LEARN",
+        "scroll": 553
+      },
+      "restoredDraft": "QA · pregunta abierta pendiente de contraste",
+      "documentStatus": "Borrador local pendiente de guardar en el expediente.",
+      "depth": "expanded",
+      "hypotheses": 6
+    },
+    {
+      "case": "CLINIC-001",
+      "focusAfterFix": "Revisar borrador A8",
+      "draftAfterReload": "QA · pregunta abierta pendiente de contraste",
+      "switchedTo": "Diamond"
+    },
+    {
+      "case": "Diamond",
+      "preview": "Vista previa · 4 estados alcanzables · 2 trayectorias hacia D.",
+      "activities": [
+        "Comprende el sistema",
+        "Descubre las restricciones",
+        "Introduce un cambio",
+        "Abre posibilidades",
+        "Explora trayectorias",
+        "Simula una secuencia",
+        "Interpreta el valor",
+        "Conserva lo aprendido"
+      ]
+    },
+    {
+      "case": "Propio",
+      "exported": "tgcv-value-construction-case-001",
+      "actor": "Actor guardado QA",
+      "rejectedWithoutChange": true
+    },
+    {
+      "case": "Propio",
+      "beforeConfirmUnchanged": true,
+      "filenameAfterCancel": "r5-m3-paquete-de-una-sesion-con-nombre-largo-para-recuperacion-tgcv.json",
+      "independentIdentity": true,
+      "sameActor": true
+    }
+  ]
+}
