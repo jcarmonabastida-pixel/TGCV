@@ -26,6 +26,9 @@ const mapInputs = new Set([
   'targetState',
   'sequenceSource',
   'perspective',
+  'traceStep',
+  'outcomeReference',
+  'outcomeAlternative',
 ]);
 const split = (value) =>
   String(value ?? '')
@@ -578,7 +581,6 @@ export async function mountDemo(root, lang) {
           capabilities: fieldLines(data.capabilities),
         });
       default:
-        if (action === 'VAPI09') data.evidenceIds = split(data.evidenceIds);
         return operation(action, data);
     }
   }
@@ -652,6 +654,7 @@ export async function mountDemo(root, lang) {
     const fields = new globalThis.FormData(form);
     const data = Object.fromEntries(fields);
     if (form.dataset.command === 'variant') data.disabled = fields.getAll('disabled');
+    if (form.dataset.command === 'VAPI09') data.evidenceIds = fields.getAll('evidenceIds');
     form.dataset.dirty = 'false';
     const key = formKeys([...panel.querySelectorAll('form')])[
       [...panel.querySelectorAll('form')].indexOf(form)
@@ -799,6 +802,8 @@ export async function mountDemo(root, lang) {
             instrument: Number(button.dataset.index),
             ...(button.dataset.view ? { exploreView: button.dataset.view } : {}),
           });
+        case 'traceStep':
+          return store.navigate({ traceStep: button.dataset.code });
         case 'removeStep':
           return store.navigate({
             sequenceSteps: store

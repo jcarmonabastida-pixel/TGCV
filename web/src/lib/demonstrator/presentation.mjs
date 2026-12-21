@@ -239,6 +239,8 @@ export function presenter(lang) {
     fiction: ['Ficción', 'Fiction'],
     reported: ['Información aportada', 'Reported information'],
     observation: ['Observación', 'Observation'],
+    observed: ['Observado', 'Observed'],
+    synthetic: ['Sintético', 'Synthetic'],
     inference: ['Inferencia', 'Inference'],
     assumption: ['Supuesto', 'Assumption'],
     hypothesis: ['Hipótesis', 'Hypothesis'],
@@ -958,6 +960,7 @@ export function presenter(lang) {
           return 'condition';
         return 'not-enabled';
       }
+      if (options.blockedTransition === tr.id) return 'blocked';
       if (options.candidate?.includes(tr.id)) return 'candidate';
       if (options.path?.includes(tr.id)) return 'path';
       if (options.changes?.removed.includes(tr.id)) return 'removed';
@@ -1018,7 +1021,7 @@ export function presenter(lang) {
     );
   }
 
-  function experiment(state, i, result, reference) {
+  function experiment(state, i, result, reference = 'baseline') {
     if (!state.model) return `<p>${modelRequired}</p>`;
     const scenario =
       state.model.scenarios.find((s) => s.id === i.scenario) ?? state.model.scenarios[0];
@@ -1379,37 +1382,69 @@ export function presenter(lang) {
   function evaluation(state, result) {
     const alternatives = refOptions(state.alternatives);
     const current = state.evaluations.filter((row) => row.cycleId === state.activeCycle);
-    const comparison = current.length
-      ? `<div class="pt4-pair pt4-alternatives">${state.alternatives
+    const comparison = state.alternatives.length
+      ? `<div class="pt4-pair pt4-alternatives" data-alternative-comparison>${state.alternatives
           .map((option) => {
             const assessments = current.filter((row) => row.alternativeId === option.id);
-            if (!assessments.length) return '';
+            const hypotheses = state.hypotheses.filter((item) => item.alternativeId === option.id);
+            const evidence = hypotheses
+              .map((item) => {
+                const records = state.evidence.filter((record) => record.hypothesisId === item.id);
+                const opposed =
+                  records.some((record) => record.direction === 'supports') &&
+                  records.some((record) => record.direction === 'contradicts');
+                return detail(
+                  l(item.statement),
+                  `<p>${escape(l(item.mechanism))}</p><p>${escape(l(item.test))}</p>` +
+                    (opposed
+                      ? `<p data-evidence-conflict>${t('Evidencias a favor y en contra de la misma hipótesis. Revisa sus contextos y límites.', 'Evidence both supports and challenges the same hypothesis. Review its contexts and limitations.')}</p>`
+                      : '') +
+                    (records.length
+                      ? recordList(records, [
+                          ['statement', t('Evidencia A5', 'A5 evidence')],
+                          ['direction', t('Relación', 'Relationship')],
+                          ['source', t('Fuente', 'Source')],
+                          ['context', t('Contexto', 'Context')],
+                          ['method', t('Método', 'Method')],
+                          ['limitations', t('Límites', 'Limitations')],
+                        ])
+                      : `<p>${t('Aún sin evidencia vinculada.', 'No linked evidence yet.')}</p>`),
+                  opposed,
+                );
+              })
+              .join('');
             return `<section><h5>${escape(l(option.title))}</h5><p>${escape(l(option.description))}</p>
-        ${assessments
-          .map(
-            (row) =>
-              `<p><strong>${escape(displayCode(state.validity[row.id] ?? row.status))}</strong> · ${escape(row.rationale)}</p>` +
-              table(
-                [
-                  t('Criterio', 'Criterion'),
-                  t('Observación', 'Observation'),
-                  t('Unidad', 'Unit'),
-                  t('Perspectiva', 'Perspective'),
-                ],
-                row.criteria.map((item) => [
-                  item.criterion,
-                  item.observation,
-                  item.unit,
-                  `${item.observer} · ${item.context}`,
-                ]),
-              ),
-          )
-          .join('')}</section>`;
+        ${
+          assessments.length
+            ? assessments
+                .map(
+                  (row) =>
+                    `<p data-evaluation-status="${escape(state.validity[row.id] ?? row.status)}"><strong>${escape(displayCode(state.validity[row.id] ?? row.status))}</strong> · ${escape(row.rationale)}</p>` +
+                    table(
+                      [
+                        t('Criterio', 'Criterion'),
+                        t('Observación', 'Observation'),
+                        t('Unidad', 'Unit'),
+                        t('Perspectiva', 'Perspective'),
+                      ],
+                      row.criteria.map((item) => [
+                        item.criterion,
+                        item.observation,
+                        item.unit,
+                        `${item.observer} · ${item.context}`,
+                      ]),
+                    ),
+                )
+                .join('')
+            : `<p>${t('Sin evaluación en el ciclo actual.', 'No assessment in the current cycle.')}</p>`
+        }
+          ${evidence}</section>`;
           })
           .join('')}</div>`
       : `<p>${t('Registra criterios y evidencia para comparar alternativas.', 'Record criteria and evidence to compare alternatives.')}</p>`;
     return (
       comparison +
+      `<p>${t('Contrasta las ventajas, los riesgos y los compromisos por criterio. Revisa si coinciden unidad, contexto y observador antes de comparar. La preferencia computacional tampoco concede autorización.', 'Review benefits, risks, and trade-offs criterion by criterion. Check whether unit, context and observer match before comparing. Computational preference does not grant authorisation.')}</p>` +
       ranking(result, true) +
       detail(
         t('Alternativas, hipótesis y evidencia', 'Alternatives, hypotheses and evidence'),
@@ -1528,10 +1563,14 @@ export function presenter(lang) {
             ]) +
             field('authority', t('Quién decide', 'Decision authority'), '', 'text', true) +
             field('scope', t('Alcance', 'Scope'), '', 'text', true) +
-            field(
-              'evidenceIds',
-              t('IDs de evidencia separados por coma', 'Comma-separated evidence IDs'),
-            ) +
+            (state.evidence.length
+              ? `<fieldset><legend>${t('Evidencias A5 que fundamentan la decisión', 'A5 evidence behind the decision')}</legend>${state.evidence
+                  .map(
+                    (item) =>
+                      `<label class="pt4-inline"><input type="checkbox" name="evidenceIds" value="${escape(item.id)}"> ${escape(l(item.statement))} · ${escape(displayCode(item.direction))}</label>`,
+                  )
+                  .join('')}</fieldset>`
+              : '') +
             text('rationale', t('Fundamento', 'Rationale'), '', true),
           t('Registrar decisión', 'Record decision'),
         ) +
@@ -1569,9 +1608,68 @@ export function presenter(lang) {
           recordList(state.authorizations, [
             ['scope', t('Alcance', 'Scope')],
             ['permission', t('Permiso', 'Permission')],
+            ['authority', t('Autoridad', 'Authority')],
+            ['validUntil', t('Válida hasta', 'Valid until')],
+            ['safeguards', t('Salvaguardas', 'Safeguards')],
           ]),
       )
     );
+  }
+
+  function traceSummary(state, trace, i, interactive = false) {
+    const blocked = trace.blocked_step;
+    const steps = blocked
+      ? [...trace.steps, { ...blocked, state_before: trace.final_state }]
+      : trace.steps;
+    const key = (step) => trace.execution_id + ':' + step.index;
+    const selected = steps.find((step) => key(step) === i.traceStep) ?? steps.at(-1);
+    const transformation = (index) => trace.transformation_ids?.[index - 1];
+    const label = (step) =>
+      `${step.index}. ${step.state_before} ${step.reason ? '×' : '→'} ${step.state_after ?? ''} · ${graphValueName(transformation(step.index) ?? step.transition_id, state)}`;
+    const detailText = !selected
+      ? ''
+      : selected.reason
+        ? `${displayCode(selected.reason)}${selected.required_transition_id ? ' · ' + graphValueName(selected.required_transition_id, state) : ''}`
+        : t(
+            'Paso registrado por el motor de simulación.',
+            'Step recorded by the simulation engine.',
+          );
+    return `<section class="pt4-trace" data-trace-status="${escape(trace.status)}">
+      <h5>${escape(scenarioName(trace.scenario_id, state))}</h5>
+      <p${interactive ? ' role="status"' : ''}>${escape(displayCode(trace.status))} · ${t('Estado final', 'Final state')} ${escape(trace.final_state)}</p>
+      <p>${t('Estado inicial', 'Initial state')} <strong>${escape(trace.initial_state)}</strong></p>
+      <ol class="pt4-trace-steps">${steps
+        .map(
+          (step) =>
+            `<li${step.reason ? ' data-first-blocked' : ''}>${
+              interactive
+                ? button(
+                    label(step),
+                    'traceStep',
+                    `data-code="${escape(key(step))}" aria-pressed="${selected === step}"`,
+                  )
+                : escape(label(step))
+            }${step.reason ? ` <span>${escape(displayCode(step.reason))}</span>` : ''}</li>`,
+        )
+        .join('')}</ol>
+      ${interactive && selected ? `<div class="pt4-graph-inspector"><strong>${escape(label(selected))}</strong><p>${escape(detailText)}</p></div>` : ''}
+      ${blocked ? `<p>${t('La simulación se detuvo en el primer bloqueo. Los pasos posteriores quedaron sin ejecutar.', 'The simulation stopped at the first blocker. Later steps remain unexecuted.')}</p>` : ''}
+      ${technical(
+        detail(
+          t('Procedencia de la traza', 'Trace provenance'),
+          table(
+            [t('Campo', 'Field'), t('Valor', 'Value')],
+            [
+              [t('Ejecución', 'Execution'), trace.execution_id],
+              [t('Escenario', 'Scenario'), trace.scenario_id],
+              [t('Motor', 'Engine'), trace.engine_version],
+              [t('Huella del modelo', 'Model fingerprint'), trace.input_sha256],
+              [t('Huella de la traza', 'Trace fingerprint'), trace.trace_sha256],
+            ],
+          ),
+        ),
+      )}
+    </section>`;
   }
 
   function realization(state, result, i, local) {
@@ -1580,9 +1678,7 @@ export function presenter(lang) {
       ? `<div class="pt4-pair" data-trace-comparison>${result
           .map(
             (item) =>
-              `<section><h5>${escape(displayCode(item.trace.status))}</h5><p>${escape(item.trace.submitted_transition_ids.join(' → '))}</p>
-      <p>${t('Estado final', 'Final state')} ${escape(item.trace.final_state)}</p>
-      ${item.trace.blocked_step ? `<p>${escape(displayCode(item.trace.blocked_step.reason))} · ${escape(item.trace.blocked_step.transition_id)}</p>` : ''}
+              `<section>${traceSummary(state, item.trace, i)}
       ${
         item.outcomes.length
           ? recordList(item.outcomes, [
@@ -1608,22 +1704,42 @@ export function presenter(lang) {
           ])
         : (state.model?.transitions ?? []).map((item) => [
             item.id,
-            `${item.source} → ${item.target} · ${item.id}`,
+            graphTransitionName(item, state),
           ]);
     const staged = i.sequenceSteps ?? [];
     const executionPermissions = state.authorizations.filter(
-      (item) => item.permission === 'execute',
+      (item) =>
+        item.permission === 'execute' &&
+        item.cycleId === state.activeCycle &&
+        state.validity[item.id] !== 'STALE' &&
+        !state.authorizations.some(({ revokesId }) => revokesId === item.id),
     );
+    const focusStep = trace?.steps.find(
+      (step) => i.traceStep === trace.execution_id + ':' + step.index,
+    );
+    const focusBlock =
+      trace?.blocked_step &&
+      (!i.traceStep?.startsWith(trace.execution_id + ':') ||
+        i.traceStep === trace.execution_id + ':' + trace.blocked_step.index);
+    const visualization =
+      trace && state.model
+        ? traceSummary(state, trace, i, true) +
+          stateGraph(state, t('Traza simulada', 'Simulated trace'), trace.scenario_id, {
+            path: focusStep
+              ? [focusStep.transition_id]
+              : trace.steps.map((item) => item.transition_id),
+            reached: focusStep
+              ? [focusStep.state_before, focusStep.state_after]
+              : [trace.final_state],
+            blockedTransition: focusBlock ? trace.blocked_step.transition_id : null,
+          })
+        : '';
     return (
       comparison +
-      (trace && state.model
-        ? stateGraph(state, t('Traza simulada', 'Simulated trace'), trace.scenario_id, {
-            path: trace.steps.map((item) => item.transition_id),
-          })
-        : '') +
       detail(
         t('Simulación computacional', 'Computational simulation'),
-        `<p>${t('Las secuencias se ejecutan sobre el modelo seleccionado.', 'Sequences run against the selected model.')}</p>` +
+        visualization +
+          `<p>${t('Las secuencias se ejecutan sobre el modelo seleccionado.', 'Sequences run against the selected model.')}</p>` +
           select(
             'sequenceSource',
             t('Origen de la secuencia', 'Sequence source'),
@@ -1640,29 +1756,12 @@ export function presenter(lang) {
                 t('Añadir paso', 'Add step'),
               )
             : '') +
-          `<ol>${staged.map((id, index) => `<li>${escape(id)} ${button(t('Retirar', 'Remove'), 'removeStep', `data-index="${index}" aria-label="${t('Retirar paso', 'Remove step')} ${index + 1}"`)}</li>`).join('')}</ol>` +
+          `<ol>${staged.map((id, index) => `<li>${escape(graphValueName(id, state))} ${button(t('Retirar', 'Remove'), 'removeStep', `data-index="${index}" aria-label="${t('Retirar paso', 'Remove step')} ${index + 1}"`)}</li>`).join('')}</ol>` +
           (staged.length
             ? button(t('Simular secuencia', 'Simulate sequence'), 'simulateSteps')
             : '') +
           (i.sequenceSource === 'TGCV_TRANSFORMATION_GRAPH' && !availableSteps.length
             ? button(t('Consultar transformaciones', 'Inspect transformations'), 'inspect')
-            : '') +
-          (trace
-            ? `<p role="status">${escape(displayCode(trace.status))} · ${t('Estado final', 'Final state')} ${escape(trace.final_state)} ${escape(displayCode(trace.blocked_step?.reason ?? ''))}</p>` +
-              table(
-                [
-                  t('Paso', 'Step'),
-                  t('Transición', 'Transition'),
-                  t('Antes', 'Before'),
-                  t('Después', 'After'),
-                ],
-                trace.steps.map((step) => [
-                  step.index,
-                  step.transition_id,
-                  step.state_before,
-                  step.state_after,
-                ]),
-              )
             : '') +
           resultOr(result, t('Traza y procedencia', 'Trace and provenance')) +
           (!state.traces.length
@@ -1705,23 +1804,24 @@ export function presenter(lang) {
       ) +
       detail(
         t('Plan y realización efectiva', 'Plan and actual delivery'),
-        form(
-          'VAPI11',
-          select('decisionId', t('Decisión relacionada', 'Related decision'), [
-            ['', '—'],
-            ...refOptions(state.decisions, 'scope'),
-          ]) +
-            field('scope', t('Alcance', 'Scope'), '', 'text', true) +
-            field('responsible', t('Responsable', 'Owner'), '', 'text', true) +
-            field('resources', t('Recursos', 'Resources'), '', 'text', true) +
-            field('safeguards', t('Salvaguardas', 'Safeguards'), '', 'text', true) +
-            text('actions', t('Acciones del plan', 'Planned actions'), '', true) +
-            field(
-              'dependencies',
-              t('Dependencias entre actuaciones', 'Dependencies between actions'),
-            ),
-          t('Guardar propuesta de plan', 'Save proposed plan'),
-        ) +
+        `<p>${t('El plan se guarda como propuesta A7. Una autorización con el mismo alcance permite documentar una realización efectiva.', 'The plan is saved as an A7 proposal. An authorisation with the same scope permits a record of actual delivery.')}</p>` +
+          form(
+            'VAPI11',
+            select('decisionId', t('Decisión relacionada', 'Related decision'), [
+              ['', '—'],
+              ...refOptions(state.decisions, 'scope'),
+            ]) +
+              field('scope', t('Alcance', 'Scope'), '', 'text', true) +
+              field('responsible', t('Responsable', 'Owner'), '', 'text', true) +
+              field('resources', t('Recursos', 'Resources'), '', 'text', true) +
+              field('safeguards', t('Salvaguardas', 'Safeguards'), '', 'text', true) +
+              text('actions', t('Acciones del plan', 'Planned actions'), '', true) +
+              field(
+                'dependencies',
+                t('Dependencias entre actuaciones', 'Dependencies between actions'),
+              ),
+            t('Guardar propuesta de plan', 'Save proposed plan'),
+          ) +
           (!state.plans.length || !executionPermissions.length
             ? `<p class="pt4-empty">${t('Registra un plan y una autorización explícita de ejecución para documentar una realización efectiva.', 'Record a plan and explicit permission to document actual delivery.')}</p>`
             : '') +
@@ -1751,6 +1851,7 @@ export function presenter(lang) {
             ['responsible', t('Responsable', 'Owner')],
             ['resources', t('Recursos', 'Resources')],
             ['dependencies', t('Dependencias', 'Dependencies')],
+            ['safeguards', t('Salvaguardas', 'Safeguards')],
             ['status', t('Estado', 'Status')],
           ]) +
           recordList(state.realizations, [
@@ -1773,6 +1874,64 @@ export function presenter(lang) {
         .map((item) => [item.execution_id, item.submitted_transition_ids.join(' → ')]),
       ...refOptions(state.realizations, 'description'),
     ];
+    const outcomes = refOptions(state.outcomes, 'value');
+    const reference =
+      state.outcomes.find(({ id }) => id === i.outcomeReference) ?? state.outcomes[0];
+    const alternative =
+      state.outcomes.find(({ id }) => id === i.outcomeAlternative) ?? state.outcomes[1];
+    const describe = (item, title) => {
+      const records = assessments.filter(({ outcome_id }) => outcome_id === item.id);
+      const related = state.traces.find(({ execution_id }) => execution_id === item.execution_id);
+      return `<section><h5>${title}</h5>
+      <p><strong>${escape(item.value)} ${escape(item.unit)}</strong> · ${escape(displayCode(item.nature))}${related ? ' · ' + escape(scenarioName(related.scenario_id, state)) : ''}</p>
+      ${recordList(
+        [item],
+        [
+          ['observedAt', t('Fecha', 'Date')],
+          ['source', t('Fuente', 'Source')],
+          ['uncertainty', t('Incertidumbre', 'Uncertainty')],
+        ],
+      )}
+      ${
+        records.length
+          ? recordList(records, [
+              ['criterion', t('Dimensión o criterio', 'Dimension or criterion')],
+              ['observer', t('Observador', 'Observer')],
+              ['context', t('Contexto', 'Context')],
+              ['rule', t('Regla', 'Rule')],
+              ['rationale', t('Interpretación y límites', 'Interpretation and limitations')],
+            ])
+          : `<p>${t('Sin valoración para la perspectiva seleccionada.', 'No assessment for the selected perspective.')}</p>`
+      }
+      </section>`;
+    };
+    const sharedContext =
+      reference &&
+      alternative &&
+      reference.unit === alternative.unit &&
+      assessments.some(
+        (left) =>
+          left.outcome_id === reference.id &&
+          assessments.some(
+            (right) =>
+              right.outcome_id === alternative.id &&
+              right.criterion === left.criterion &&
+              right.observer === left.observer &&
+              right.context === left.context &&
+              right.rule === left.rule,
+          ),
+      );
+    const outcomeComparison = reference
+      ? (alternative
+          ? `<div class="pt4-graph-toolbar">${select('outcomeReference', t('Resultado de referencia', 'Reference outcome'), outcomes, reference.id)}
+          ${select('outcomeAlternative', t('Resultado alternativo', 'Alternative outcome'), outcomes, alternative.id)}</div>`
+          : '') +
+        `<div class="pt4-pair" data-outcome-comparison>${describe(reference, alternative ? t('Referencia', 'Reference') : t('Resultado registrado', 'Recorded outcome'))}
+        ${alternative ? describe(alternative, t('Alternativa', 'Alternative')) : ''}</div>` +
+        (alternative && !sharedContext
+          ? `<p data-outcomes-incomparable>${t('Falta una base comparable de unidad, criterio, observador, contexto y regla. Conserva las valoraciones por separado.', 'No shared unit, criterion, observer, context and rule has been recorded. Keep the assessments separate.')}</p>`
+          : '')
+      : '';
     return (
       (!state.outcomes.length
         ? `<p class="pt4-empty">${t('No hay resultados registrados. Registra el resultado de una simulación completada o una realización autorizada para poder valorarlo.', 'There are no recorded outcomes. Record the outcome of a completed simulation or authorised delivery to assess it.')}</p>`
@@ -1785,27 +1944,7 @@ export function presenter(lang) {
             perspective,
           )
         : '') +
-      table(
-        [
-          t('Resultado', 'Outcome'),
-          t('Criterio', 'Criterion'),
-          t('Unidad', 'Unit'),
-          t('Observador', 'Observer'),
-          t('Contexto', 'Context'),
-          t('Incertidumbre', 'Uncertainty'),
-        ],
-        assessments.map((item) => {
-          const outcome = state.outcomes.find((record) => record.id === item.outcome_id);
-          return [
-            outcome?.value,
-            item.criterion,
-            outcome?.unit,
-            item.observer,
-            item.context,
-            outcome?.uncertainty,
-          ];
-        }),
-      ) +
+      outcomeComparison +
       detail(
         t('Resultados y valor contextual', 'Outcomes and contextual value'),
         form(
@@ -1861,19 +2000,23 @@ export function presenter(lang) {
       ) +
       detail(
         t('Aprendizaje y renovación', 'Learning and renewal'),
-        form(
-          'VAPI15',
-          text('finding', t('Aprendizaje', 'Learning'), '', true) +
-            text('uncertainty', t('Preguntas abiertas', 'Open questions'), '', true) +
-            text('nextAction', t('Siguiente actuación', 'Next action'), '', true),
-          t('Registrar aprendizaje', 'Record learning'),
-        ) +
+        `<p>${t('Documenta efectos previstos, imprevistos o distribuidos entre observadores junto con lo que queda por comprobar.', 'Record expected, unexpected or distributed effects across observers and what remains to be checked.')}</p>` +
+          form(
+            'VAPI15',
+            text('finding', t('Aprendizaje', 'Learning'), '', true) +
+              text('uncertainty', t('Preguntas abiertas', 'Open questions'), '', true) +
+              text('nextAction', t('Siguiente actuación', 'Next action'), '', true),
+            t('Registrar aprendizaje', 'Record learning'),
+          ) +
           form(
             'renew',
             select(
               'learningId',
               t('Aprendizaje de origen', 'Source learning'),
-              refOptions(state.learning, 'finding'),
+              refOptions(
+                state.learning.filter((item) => item.cycleId === state.activeCycle),
+                'finding',
+              ),
             ) +
               text(
                 'capabilities',

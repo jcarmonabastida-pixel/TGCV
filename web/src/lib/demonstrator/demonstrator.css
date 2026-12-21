@@ -733,3 +733,21 @@ main:has(.pt4-active) > .hero,
     padding: 0;
   }
 }
+
+.pt4-demo .pt4-trace-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  padding-inline-start: 1.4rem;
+}
+
+.pt4-demo .pt4-trace-steps [data-first-blocked] {
+  border-inline-start: 2px dashed var(--color-text-secondary);
+  padding-inline-start: 0.5rem;
+}
+
+.pt4-demo [data-evidence-conflict],
+.pt4-demo [data-outcomes-incomparable] {
+  border-inline-start: 2px solid var(--color-cv);
+  padding-inline-start: 0.55rem;
+}
