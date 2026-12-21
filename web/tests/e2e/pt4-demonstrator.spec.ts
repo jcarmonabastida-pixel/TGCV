@@ -325,3 +325,102 @@ test('R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante 
     workspace.locator('[data-compare-pair] section').first().locator('[data-link-id=t_ac]'),
   ).toHaveAttribute('data-edge-state', 'blocked');
 });
+
+test('R5 M2 · Modelizar añade dos actores y permite inspeccionar y editar la relación', async ({
+  page,
+}) => {
+  await page.goto('/experimenta/');
+  await page.locator('[data-case=workspace]').click();
+  const work = page.locator('[data-workspace]');
+  await work.locator('form[data-command=createOwn] input').fill('Caso de comprobación R5');
+  await work.locator('form[data-command=createOwn] button').click();
+  for (const [action, label] of [
+    ['first-actor', 'Actor A'],
+    ['add-element', 'Actor B'],
+  ]) {
+    await work.locator(`[data-editor-key=${action}]`).click();
+    const editor = page.getByRole('dialog');
+    await editor.getByRole('textbox', { name: 'Nombre' }).fill(label);
+    await editor.locator('[data-editor-confirm]').click();
+    await expect(editor).toBeHidden();
+  }
+  await work.locator('[data-editor-key=add-relation]').click();
+  const editor = page.getByRole('dialog');
+  await editor
+    .getByRole('combobox', { name: 'Origen', exact: true })
+    .selectOption({ label: 'Actor A' });
+  await editor
+    .getByRole('combobox', { name: 'Destino', exact: true })
+    .selectOption({ label: 'Actor B' });
+  await editor.getByRole('textbox', { name: 'Relación' }).fill('coordination');
+  await editor.locator('[data-editor-confirm]').click();
+  await expect(editor).toBeHidden();
+  await work.locator('svg [data-vsm-relation]').press('Enter');
+  const inspector = work.locator('[data-vsm-relation-inspector]');
+  await expect(inspector).toContainText('Actor A → Actor B');
+  await inspector.locator('[data-editor-key=edit-relation]').click();
+  await editor.getByRole('textbox', { name: 'Relación' }).fill('flow');
+  await editor.locator('[data-editor-confirm]').click();
+  await expect(inspector).toContainText('Flujo');
+});
+
+test('R5 M2 · Explorar transfiere una candidata y Valorar reusa la traza vigente', async ({
+  page,
+}) => {
+  await page.goto('/experimenta/');
+  await page.locator('[data-case=diamond]').click();
+  const work = page.locator('[data-workspace]');
+  await work.locator('select[name=exploreView]').selectOption('paths');
+  await work.locator('select[name=targetState]').selectOption('D');
+  await work.locator('select[name=candidate]').selectOption({ label: 'A → B → D' });
+  await work.locator('[data-action=candidateTransfer]').click();
+  await expect(work.getByRole('heading', { name: 'Realizar', exact: true })).toBeVisible();
+  await expect(work.locator('[data-trace-preview]')).toBeVisible();
+  await work.locator('[data-action=simulateSteps]').click();
+  await expect(work.locator('[data-trace-status=COMPLETED]')).toContainText('Estado final D');
+  await (await openTools(work)).getByRole('button', { name: 'Valorar', exact: true }).click();
+  await work.getByRole('button', { name: 'Revisar y registrar resultado sintético' }).click();
+  const editor = page.getByRole('dialog');
+  await expect(editor.getByRole('textbox', { name: 'Resultado registrado' })).toHaveValue('D');
+  await expect(editor.getByRole('textbox', { name: 'Unidad' })).toHaveValue('Estado del modelo');
+  await expect(editor.getByRole('textbox', { name: 'Fuente' })).toHaveValue(/Motor TGCV/);
+  await editor.locator('[data-editor-confirm]').click();
+  await expect(work.locator('[data-outcome-comparison]')).toContainText('D Estado del modelo');
+});
+
+test('R5 M2 · CLINIC contrapone criterios, mantiene A7 propuesto y muestra denominadores', async ({
+  page,
+}) => {
+  await page.goto('/experimenta/');
+  await page.locator('[data-case=clinic]').click();
+  const work = page.locator('[data-workspace]');
+  await (await openTools(work)).getByRole('button', { name: 'Evaluar', exact: true }).click();
+  await expect(
+    work.getByRole('table', { name: 'Matriz de observaciones por criterio' }),
+  ).toBeVisible();
+  await work.locator('select[name=evaluationRight]').selectOption('O3');
+  await expect(work.getByRole('columnheader', { name: 'Aumentar capacidad' })).toBeVisible();
+  await work.locator('[data-editor-key=decision]').click();
+  await expect(page.getByRole('dialog').getByLabel('Conclusión')).toBeVisible();
+  await page.getByRole('dialog').getByRole('button', { name: 'Cancelar' }).click();
+  await (await openTools(work)).getByRole('button', { name: 'Realizar', exact: true }).click();
+  await work.locator('[data-editor-key=plan]').click();
+  await expect(page.getByRole('dialog').getByRole('textbox', { name: 'Alcance' })).toHaveValue(
+    /cuatro semanas/,
+  );
+  await page.getByRole('dialog').getByRole('button', { name: 'Cancelar' }).click();
+  await expect(work.locator('form[data-command=VAPI12]')).toHaveCount(0);
+  await (await openTools(work)).getByRole('button', { name: 'Valorar', exact: true }).click();
+  const indicators = work.locator('[data-clinic-indicators]');
+  for (const outcome of [
+    '56/200',
+    '36/200',
+    '48/50',
+    '30/200',
+    '24/200',
+    '−10 pp',
+    '0 pp',
+    '−3 pp',
+  ])
+    await expect(indicators).toContainText(outcome);
+});

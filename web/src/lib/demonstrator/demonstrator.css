@@ -924,3 +924,138 @@ main:has(.pt4-active) > .hero,
   border-inline-start: 2px solid currentColor;
   padding-inline-start: 0.45rem;
 }
+
+.pt4-demo .pt4-empty-canvas {
+  min-block-size: 13rem;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 1.15rem;
+  border: 1px dashed var(--color-text-secondary);
+  border-radius: 0.6rem;
+  background: var(--color-paper);
+}
+
+.pt4-demo .pt4-model-tools {
+  margin-block: 0.55rem;
+}
+
+.pt4-demo svg :is([data-vsm-relation], [data-system-transition], [data-action]) {
+  cursor: pointer;
+}
+
+.pt4-demo svg .pt4-edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 24;
+  pointer-events: stroke;
+}
+
+.pt4-demo svg [role='button']:has(> .pt4-edge-hit):focus-visible {
+  outline: none;
+}
+
+.pt4-demo
+  svg
+  [role='button']:has(> .pt4-edge-hit):is(:focus-visible, :hover, [aria-pressed='true'])
+  > path:first-of-type {
+  stroke: var(--color-tg);
+  stroke-width: 4;
+}
+
+.pt4-demo svg [role='button']:has(> .pt4-edge-hit):focus-visible > text {
+  text-decoration: underline;
+}
+
+.pt4-demo svg [data-unreachable='true'] :is(circle, rect) {
+  stroke: var(--color-text-secondary);
+  stroke-dasharray: 3 2;
+}
+
+.pt4-demo .pt4-evaluation-matrix table {
+  min-inline-size: 28rem;
+}
+
+.pt4-demo .pt4-evaluation-matrix th[scope='row'] {
+  text-align: start;
+  background: var(--color-mist);
+}
+
+.pt4-demo .pt4-evaluation-matrix td {
+  vertical-align: top;
+}
+
+.pt4-demo .pt4-evaluation-matrix p {
+  margin-block: 0.25rem;
+}
+
+.pt4-demo .pt4-plan-overview,
+.pt4-demo .pt4-indicators,
+.pt4-demo .pt4-outcome-proposals,
+.pt4-demo .pt4-reach-summary {
+  background: var(--color-paper);
+  border: 1px solid color-mix(in srgb, var(--color-text-secondary) 40%, transparent);
+  border-radius: 0.6rem;
+  margin-block: 0.75rem;
+  padding: clamp(0.7rem, 2vw, 1.1rem);
+}
+
+.pt4-demo .pt4-indicators dl > div {
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: minmax(0, 1fr);
+  border-block-end: 1px solid var(--color-mist);
+  padding-block: 0.7rem;
+}
+
+.pt4-demo .pt4-indicators dd {
+  margin: 0;
+}
+
+.pt4-demo .pt4-indicators dt,
+.pt4-demo .pt4-indicator-delta {
+  font-weight: 650;
+}
+
+.pt4-demo .pt4-meter {
+  display: block;
+  background: var(--color-mist);
+  border-radius: 0.5rem;
+  block-size: 0.5rem;
+  overflow: hidden;
+  margin-block: 0.2rem;
+}
+
+.pt4-demo .pt4-meter > span {
+  display: block;
+  block-size: 100%;
+  inline-size: var(--pt4-meter-value);
+  background: var(--color-text-secondary);
+}
+
+.pt4-demo .pt4-meter-followup > span {
+  background: var(--color-tg);
+}
+
+@media (min-width: 660px) {
+  .pt4-demo .pt4-indicators dl > div {
+    grid-template-columns: minmax(9rem, 1fr) repeat(2, minmax(0, 1fr)) minmax(4rem, auto);
+    align-items: center;
+  }
+}
+
+.pt4-demo .pt4-sequence-bar {
+  margin-block: 0.75rem;
+}
+
+.pt4-demo .pt4-sequence-bar ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  padding-inline-start: 1.35rem;
+}
+
+.pt4-demo .pt4-sequence-bar li {
+  padding-inline-start: 0.1rem;
+}

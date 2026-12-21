@@ -19,7 +19,6 @@ export function createContextEditor(root, { confirmLabel, cancelLabel }) {
   const feedback = dialog.querySelector('[data-editor-feedback]');
   const confirm = dialog.querySelector('[data-editor-confirm]');
   const cancel = dialog.querySelector('[data-editor-cancel]');
-  confirm.textContent = confirmLabel;
   cancel.textContent = cancelLabel;
   let current;
   let saving = false;
@@ -47,7 +46,8 @@ export function createContextEditor(root, { confirmLabel, cancelLabel }) {
   }
 
   function values() {
-    return Object.fromEntries(new window.FormData(form));
+    const data = new window.FormData(form);
+    return current.collect?.(data) ?? Object.fromEntries(data);
   }
 
   function preview() {
@@ -86,7 +86,7 @@ export function createContextEditor(root, { confirmLabel, cancelLabel }) {
       close();
     } catch (error) {
       report(current.error(error), true);
-      confirm.disabled = false;
+      confirm.disabled = error.message === 'STALE_RESULT';
     } finally {
       saving = false;
       cancel.disabled = false;
@@ -103,10 +103,17 @@ export function createContextEditor(root, { confirmLabel, cancelLabel }) {
       if (current) return;
       current = editor;
       dialog.querySelector('h4').textContent = editor.title;
-      fields.innerHTML = editor.fields;
+      confirm.textContent = editor.confirmLabel ?? confirmLabel;
+      if (typeof editor.fields === 'string') fields.innerHTML = editor.fields;
+      else fields.replaceChildren(editor.fields);
       dialog.showModal();
       preview();
-      fields.querySelector('input, select, textarea')?.focus({ preventScroll: true });
+      const focus =
+        fields.querySelector('[data-editor-focus]') ??
+        [...fields.querySelectorAll('input:not([type="hidden"]), select, textarea')].find(
+          (field) => !field.closest('[hidden]'),
+        );
+      focus?.focus({ preventScroll: true });
       window.addEventListener('resize', position);
     },
   };

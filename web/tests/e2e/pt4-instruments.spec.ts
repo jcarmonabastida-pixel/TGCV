@@ -100,8 +100,12 @@ test('R4-C · Explorar mantiene rutas alternativas y una preferencia reversible'
   await work.locator('select[name=targetState]').selectOption('D');
   const candidates = work.locator('select[name=candidate] option');
   await expect(candidates).toHaveCount(2);
-  await expect(work.getByText('A → B → D', { exact: true })).toBeVisible();
-  await expect(work.getByText('A → C → D', { exact: true })).toBeVisible();
+  await expect(
+    work.locator('[data-enumerated-state-paths]').getByText('A → B → D', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    work.locator('[data-enumerated-state-paths]').getByText('A → C → D', { exact: true }),
+  ).toBeVisible();
   await work.locator('select[name=candidate]').selectOption({ index: 1 });
   await expect(work.locator('[data-edge-state=candidate]')).toHaveCount(2);
   const ranking = await command(work, 'rank');

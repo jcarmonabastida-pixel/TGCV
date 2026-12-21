@@ -144,7 +144,7 @@ test('R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados fictici
 
   card = await go('ACT');
   await card.locator('[data-action=clinicPlan]').click();
-  const plan = work.locator('form[data-command=VAPI11]');
+  const plan = page.getByRole('dialog', { name: 'Edit the proposed plan' });
   await expect(plan.locator('[name=scope]')).toBeFocused();
   await expect(plan.locator('[name=scope]')).toHaveValue(/four-week/);
   await plan.locator('[name=responsible]').fill('QA · proposed coordination');
