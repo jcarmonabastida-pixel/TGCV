@@ -1,4 +1,5 @@
 import { diamondActivities } from './case-activities.mjs';
+import { clinicChecks, clinicPlan, clinicPrompts, diamondPrompts } from './journey-copy.mjs';
 import { graphLayout } from './graph-layout.mjs';
 import { orientation } from './value-orientation.mjs';
 import { resultContext } from './result-context.mjs';
@@ -1711,6 +1712,12 @@ export function presenter(lang) {
             graphTransitionName(item, state),
           ]);
     const staged = i.sequenceSteps ?? [];
+    const fictional = state.templateId === 'CLINIC-001';
+    const examplePlan = fictional
+      ? Object.fromEntries(
+          Object.entries(clinicPlan).map(([key, pair]) => [key, pair[languageIndex]]),
+        )
+      : {};
     const executionPermissions = state.authorizations.filter(
       (item) =>
         item.permission === 'execute' &&
@@ -1807,48 +1814,87 @@ export function presenter(lang) {
         true,
       ) +
       detail(
-        t('Plan y realización efectiva', 'Plan and actual delivery'),
-        `<p>${t('El plan se guarda como propuesta A7. Una autorización con el mismo alcance permite documentar una realización efectiva.', 'The plan is saved as an A7 proposal. An authorisation with the same scope permits a record of actual delivery.')}</p>` +
+        fictional
+          ? t('Propuesta A7 · piloto ficticio', 'A7 proposal · fictional pilot')
+          : t('Plan y realización efectiva', 'Plan and actual delivery'),
+        (fictional
+          ? `<p>${t('Borrador ilustrativo. La autorización de ejecución está pendiente.', 'Illustrative draft. Authorisation to run remains pending.')}</p>`
+          : `<p>${t('El plan se guarda como propuesta A7. Una autorización con el mismo alcance permite documentar una realización efectiva.', 'The plan is saved as an A7 proposal. An authorisation with the same scope permits a record of actual delivery.')}</p>`) +
           form(
             'VAPI11',
             select('decisionId', t('Decisión relacionada', 'Related decision'), [
               ['', '—'],
               ...refOptions(state.decisions, 'scope'),
             ]) +
-              field('scope', t('Alcance', 'Scope'), '', 'text', true) +
-              field('responsible', t('Responsable', 'Owner'), '', 'text', true) +
-              field('resources', t('Recursos', 'Resources'), '', 'text', true) +
-              field('safeguards', t('Salvaguardas', 'Safeguards'), '', 'text', true) +
-              text('actions', t('Acciones del plan', 'Planned actions'), '', true) +
+              field('scope', t('Alcance', 'Scope'), examplePlan.scope ?? '', 'text', true) +
+              field(
+                'responsible',
+                t('Responsable', 'Owner'),
+                examplePlan.responsible ?? '',
+                'text',
+                true,
+              ) +
+              field(
+                'resources',
+                t('Recursos', 'Resources'),
+                examplePlan.resources ?? '',
+                'text',
+                true,
+              ) +
+              field(
+                'safeguards',
+                t('Salvaguardas', 'Safeguards'),
+                examplePlan.safeguards ?? '',
+                'text',
+                true,
+              ) +
+              text(
+                'actions',
+                t('Acciones del plan', 'Planned actions'),
+                examplePlan.actions ?? '',
+                true,
+              ) +
               field(
                 'dependencies',
                 t('Dependencias entre actuaciones', 'Dependencies between actions'),
+                examplePlan.dependencies ?? '',
               ),
             t('Guardar propuesta de plan', 'Save proposed plan'),
           ) +
-          (!state.plans.length || !executionPermissions.length
+          (!fictional && (!state.plans.length || !executionPermissions.length)
             ? `<p class="pt4-empty">${t('Registra un plan y una autorización explícita de ejecución para documentar una realización efectiva.', 'Record a plan and explicit permission to document actual delivery.')}</p>`
             : '') +
-          form(
-            'VAPI12',
-            select('planId', t('Plan', 'Plan'), refOptions(state.plans, 'scope')) +
-              select(
-                'authorizationId',
-                t('Autorización de ejecución', 'Execution authorisation'),
-                refOptions(executionPermissions, 'scope'),
-              ) +
-              field('scope', t('Alcance ejecutado', 'Implemented scope'), '', 'text', true) +
-              field('responsible', t('Responsable', 'Owner'), '', 'text', true) +
-              field('executionDate', t('Fecha de realización', 'Delivery date'), '', 'date', true) +
-              text(
-                'description',
-                t('Qué ocurrió y en qué condiciones', 'What took place and under which conditions'),
-                '',
-                true,
-              ),
-            t('Registrar realización efectiva', 'Record actual delivery'),
-            state.plans.length > 0 && executionPermissions.length > 0,
-          ) +
+          (fictional
+            ? ''
+            : form(
+                'VAPI12',
+                select('planId', t('Plan', 'Plan'), refOptions(state.plans, 'scope')) +
+                  select(
+                    'authorizationId',
+                    t('Autorización de ejecución', 'Execution authorisation'),
+                    refOptions(executionPermissions, 'scope'),
+                  ) +
+                  field('scope', t('Alcance ejecutado', 'Implemented scope'), '', 'text', true) +
+                  field('responsible', t('Responsable', 'Owner'), '', 'text', true) +
+                  field(
+                    'executionDate',
+                    t('Fecha de realización', 'Delivery date'),
+                    '',
+                    'date',
+                    true,
+                  ) +
+                  text(
+                    'description',
+                    t(
+                      'Qué ocurrió y en qué condiciones',
+                      'What took place and under which conditions',
+                    ),
+                    '',
+                    true,
+                  ),
+                t('Registrar realización efectiva', 'Record actual delivery'),
+                state.plans.length > 0 && executionPermissions.length > 0,
+              )) +
           recordList(state.plans, [
             ['scope', t('Alcance', 'Scope')],
             ['actions', t('Actuaciones', 'Actions')],
@@ -2143,69 +2189,284 @@ export function presenter(lang) {
     );
   }
 
-  function caseReading(state, i) {
-    if (state.templateId === 'Diamond') {
-      const current = diamondActivities[i.caseActivity ?? 0];
-      return detail(
+  function diamondReading(state, i, local) {
+    const index = i.caseActivity ?? 0;
+    const activity = diamondActivities[index];
+    const [question, instruction, reflection] = diamondPrompts[index].map(
+      (pair) => pair[languageIndex],
+    );
+    const artifact = (code) =>
+      button(code + ' · ' + titleOfArtifact(code), 'artifactOpen', `data-code="${code}"`);
+    const canRestore = state.model?.scenarios.some(({ id }) => id === 'block_ac');
+    const actions = [
+      () =>
+        button(
+          t('Abrir el grafo del sistema', 'Open the system graph'),
+          'activity',
+          'data-index="0"',
+        ) + button(t('Consultar el grafo TGCV', 'Inspect the TGCV graph'), 'guideTgcv'),
+      () =>
+        canRestore
+          ? button(
+              t('Consultar el escenario bloqueado', 'Inspect the blocked scenario'),
+              'guideBlocked',
+            )
+          : '',
+      () =>
+        canRestore
+          ? button(t('Restaurar A → C y comparar', 'Restore A → C and compare'), 'diamondToggle')
+          : '',
+      () =>
+        button(
+          t('Ir a la comparación de escenarios', 'Go to scenario comparison'),
+          'guideWork',
+          'data-index="1"',
+        ),
+      () => button(t('Enumerar candidatas', 'Enumerate candidates'), 'guidePaths'),
+      () =>
+        button(t('Ir a la simulación', 'Go to simulation'), 'guideWork', 'data-index="4"') +
+        detail(
+          t('Ejemplo separado de prerrequisito', 'Separate prerequisite example'),
+          `<p>${t('Importa este modelo temporal autorizado en un caso propio. Simula T3 → T4 desde la referencia y consulta el prerrequisito señalado por el motor. Conserva Diamond como caso separado.', 'Import this authorised temporal model into your own case. Simulate T3 → T4 from the baseline and inspect the prerequisite reported by the engine. Keep Diamond as a separate case.')}</p>` +
+            button(
+              t('Descargar el modelo temporal', 'Download the temporal model'),
+              'temporalFixture',
+            ),
+        ),
+      () => button(t('Ir a Evaluar', 'Go to Evaluate'), 'guideWork', 'data-index="3"'),
+      () =>
+        button(
+          t('Abrir exportación de ejecución', 'Open run export'),
+          'guideWork',
+          'data-index="4"',
+        ) +
+        button(t('Exportar expediente', 'Export case'), 'exportCase') +
+        button(t('Abrir recuperación', 'Open recovery'), 'casePicker'),
+    ];
+    const comparison = local.results[1]?.output;
+    const exploration = local.results[2]?.output;
+    const trace = local.results[4]?.output;
+    const diagnosis = local.access?.transitions?.find(({ id }) => id === 't_ac');
+    const finding = [
+      () =>
+        i.instrument === 0 && state.model
+          ? t(
+              'El grafo del sistema muestra los estados y aristas del modelo abierto.',
+              'The system graph shows the states and edges of the open model.',
+            )
+          : '',
+      () =>
+        diagnosis
+          ? t('Diagnóstico del motor para A → C', 'Engine diagnosis for A → C') +
+            ' · ' +
+            (diagnosis.reason
+              ? displayCode(diagnosis.reason)
+              : t('Habilitada ahora', 'Currently enabled'))
+          : '',
+      () =>
+        comparison?.scenario_refs?.[1]
+          ? t('Escenario comparado', 'Compared scenario') + ' · ' + scenarioName(i.scenario, state)
+          : '',
+      () =>
+        comparison?.reachability
+          ? t('Estados añadidos según el motor', 'States added according to the engine') +
+            ' · ' +
+            (comparison.reachability.added.join(', ') || '—')
+          : '',
+      () =>
+        exploration?.scenario
+          ? t('Alcanzabilidad exhaustiva', 'Exhaustive reachability') +
+            ' · ' +
+            exploration.scenario.reachable_states.join(', ')
+          : '',
+      () =>
+        trace?.trace_schema
+          ? t('Estado final de la simulación', 'Final simulated state') +
+            ' · ' +
+            trace.final_state +
+            ' · ' +
+            displayCode(trace.status)
+          : '',
+      () =>
+        state.evaluations.some(({ cycleId }) => cycleId === state.activeCycle)
+          ? t(
+              'Hay una evaluación registrada para revisar en el ciclo actual.',
+              'An evaluation is recorded for review in the current cycle.',
+            )
+          : '',
+      () =>
+        state.packages.length
+          ? t(
+              'El expediente contiene registros de exportación o inspección de paquetes.',
+              'The case contains package export or inspection records.',
+            )
+          : '',
+    ][index]();
+    return `<section class="pt4-case-guide" data-diamond-guide="${index}" aria-label="Diamond">
+      ${detail(
         t('Actividades Diamond', 'Diamond activities'),
-        `<ol class="pt4-activities">${diamondActivities.map((activity, index) => `<li>${button(activity.title[languageIndex], 'activity', `data-index="${index}" aria-pressed="${index === (i.caseActivity ?? 0)}"`)} <span>${activity.discoveries.join(' · ')}</span></li>`).join('')}</ol>
-        <p>${current.task[languageIndex]}</p>
-        ${i.depth === 'detail' ? `<p>${current.operation} · ${current.artifact}</p>` : ''}`,
-        i.mode === 'guided' && i.depth !== 'essential',
-      );
-    }
-    if (state.templateId !== 'CLINIC-001') return '';
-    const options = table(
-      [t('Alternativa', 'Option'), t('Propuesta', 'Proposal'), t('Límite', 'Limitation')],
-      state.alternatives
-        .filter((item) => item.nature === 'fiction')
-        .map((item) => [item.id + ' · ' + l(item.title), l(item.description), l(item.risk)]),
-    );
-    const measures = table(
-      [
-        t('Indicador ficticio', 'Fictional indicator'),
-        t('Referencia', 'Baseline'),
-        t('Seguimiento', 'Follow-up'),
-        t('Diferencia', 'Difference'),
-      ],
-      [
-        [t('Demoras', 'Delays'), '56/200 · 28%', '36/200 · 18%', '−10 pp'],
-        [t('Prioridad a tiempo', 'Priority on time'), '48/50 · 96%', '48/50 · 96%', '0 pp'],
-        [t('Devoluciones', 'Returns'), '30/200 · 15%', '24/200 · 12%', '−3 pp'],
-      ],
-    );
+        `<ol class="pt4-activities">${diamondActivities
+          .map(
+            (item, n) =>
+              `<li>${button(item.title[languageIndex], 'activity', `data-index="${n}" aria-pressed="${n === index}"`)}</li>`,
+          )
+          .join('')}</ol>`,
+      )}
+      ${
+        i.mode === 'guided'
+          ? `<h5 tabindex="-1">${question}</h5><p>${instruction}</p>
+        <div class="pt4-buttons">${actions[index]()}</div>
+        ${finding ? `<p data-guide-finding>${escape(finding)}</p>` : ''}
+        <p>${reflection}</p>
+        <div class="pt4-buttons">${i.depth !== 'essential' ? artifact(activity.artifact) : ''}
+        ${
+          index + 1 < diamondActivities.length
+            ? button(
+                t('Siguiente propuesta', 'Suggested next activity') +
+                  ' · ' +
+                  diamondActivities[index + 1].title[languageIndex],
+                'activity',
+                `data-index="${index + 1}" data-next-activity`,
+              )
+            : ''
+        }</div>
+        ${i.depth === 'detail' ? `<p>${activity.discoveries.join(' · ')} · ${activity.operation} · ${activity.artifact}</p>` : ''}`
+          : ''
+      }
+    </section>`;
+  }
+
+  function clinicReading(state, i) {
+    const artifact = (code) =>
+      button(code + ' · ' + titleOfArtifact(code), 'artifactOpen', `data-code="${code}"`);
+    const walkthrough = () => {
+      switch (i.phase) {
+        case 0:
+          return list([
+            t(
+              'Pacientes y cuidadores, recepción, administración, equipo asistencial y operaciones.',
+              'Patients and carers, reception, administration, the care team and operations.',
+            ),
+            t(
+              'Reducir solicitudes fuera de plazo, proteger el acceso prioritario y preservar calidad, seguridad y carga sostenible.',
+              'Reduce overdue requests, protect timely priority access and safeguard quality, safety and sustainable workloads.',
+            ),
+            t(
+              'Confirmar las reglas de prioridad, la calidad de los datos, la capacidad y la autoridad antes de una prueba.',
+              'Confirm priority rules, data quality, capacity and authority before a pilot.',
+            ),
+          ]);
+        case 1: {
+          const hypotheses = state.hypotheses.filter((item) => item.phase === 'SENSE');
+          const selected = hypotheses.find(({ id }) => id === i.clinicHypothesis) ?? hypotheses[0];
+          if (!selected) return '';
+          const question = clinicChecks[Number(selected.id.slice(1)) - 1];
+          return (
+            select(
+              'clinicHypothesis',
+              t('Hipótesis de descubrimiento', 'Discovery hypothesis'),
+              hypotheses.map(({ id, statement }) => [id, id + ' · ' + l(statement)]),
+              selected.id,
+            ) +
+            `<div data-clinic-hypothesis="${escape(selected.id)}"><p>${escape(l(selected.statement))}</p>
+            <p>${question?.[languageIndex] ?? ''}</p>
+            <p>${t('Hipótesis sin confirmar del caso ficticio v1.1. Documenta qué información falta y qué evidencia sería pertinente en A2 y A5.', 'Unconfirmed hypothesis from the fictional v1.1 case. Record missing information and relevant evidence in A2 and A5.')}</p></div>`
+          );
+        }
+        case 2:
+          return (
+            `<p>${t('Coteja E01–E07 y R01–R07 en las cinco vistas VSM. R02 y R07 se proyectan en dos aristas cada una. Los elementos K, F, C, FR y RE y sus relaciones posteriores son extensiones del demostrador.', 'Check E01–E07 and R01–R07 across the five VSM views. R02 and R07 each project onto two edges. K, F, C, FR and RE elements and their later relations are demonstrator extensions.')}</p>
+          <p>${t('Las aristas indican conexiones funcionales propuestas. El modelo computacional requiere formalización revisada.', 'The edges show proposed functional connections. The computational model requires reviewed formalisation.')}</p>` +
+            button(t('Abrir VSM en Modelizar', 'Open VSM in Model'), 'clinicVsm')
+          );
+        case 3: {
+          const options = state.alternatives.filter(
+            ({ nature, id }) => nature === 'fiction' && /^O[0-4]$/.test(id),
+          );
+          const hypothesis = state.hypotheses.find(({ id }) => id === 'H-V1');
+          return (
+            table(
+              [
+                t('Alternativa', 'Option'),
+                t('Propuesta', 'Proposal'),
+                t('Riesgo o límite', 'Risk or limitation'),
+              ],
+              options.map((item) => [
+                item.id + ' · ' + l(item.title),
+                l(item.description),
+                l(item.risk),
+              ]),
+            ) +
+            (hypothesis
+              ? `<p><strong>H-V1</strong> · ${escape(l(hypothesis.statement))}</p>`
+              : '') +
+            `<p>${t('O0 conserva la referencia. O1 propone un posible piloto de cuatro semanas. Faltan datos de ejecución y carga para estudiar O1 y evidencia específica para O3 y O4.', 'O0 preserves the baseline. O1 proposes a possible four-week pilot. O1 needs implementation and workload data, while O3 and O4 lack specific evidence.')}</p>`
+          );
+        }
+        case 4:
+          return (
+            `<p>${t('Justifica qué diseñar, investigar o aplazar mediante criterios acordados antes de actuar. A5 contiene observaciones ficticias posteriores de un ejemplo, que no habilitan un piloto. La selección editorial de O1 solo ilustra una decisión de diseño.', 'Use criteria agreed before acting to justify what to design, investigate or defer. The later fictional observations in A5 give no permission to run a pilot. The source selection of O1 illustrates a design decision only.')}</p>` +
+            button(
+              t(
+                'Contrastar criterios y registrar una decisión',
+                'Review criteria and record a decision',
+              ),
+              'guideWork',
+              'data-index="3"',
+            )
+          );
+        case 5:
+          return (
+            `<p>${t('Examina la propuesta O1 y ajusta el borrador A7. El seguimiento abarca acceso, prioridad, calidad y carga. La autorización del piloto sigue pendiente.', 'Review proposal O1 and edit the A7 draft. Monitoring covers access, priority, quality and workload. Pilot authorisation remains pending.')}</p>` +
+            button(t('Editar la propuesta de plan', 'Edit the proposed plan'), 'clinicPlan')
+          );
+        case 6:
+          return (
+            table(
+              [
+                t('Indicador ficticio', 'Fictional indicator'),
+                t('Referencia', 'Baseline'),
+                t('Seguimiento', 'Follow-up'),
+                t('Diferencia', 'Difference'),
+              ],
+              [
+                [t('Demoras', 'Delays'), '56/200 · 28%', '36/200 · 18%', '−10 pp'],
+                [t('Prioridad a tiempo', 'Priority on time'), '48/50 · 96%', '48/50 · 96%', '0 pp'],
+                [t('Devoluciones', 'Returns'), '30/200 · 15%', '24/200 · 12%', '−3 pp'],
+              ],
+            ) +
+            `<p>${t('Dos periodos ficticios de cuatro semanas. El denominador de prioridad es supuesto. El aumento de carga es cualitativo y falta una medida comparable. La cobertura y la equidad están sin determinar. Las diferencias no permiten atribuir causalidad, eficacia, seguridad, valor global ni el cambio de devoluciones a O2.', 'Two fictional four-week periods. The priority denominator is assumed. The workload increase is qualitative and lacks a comparable measure. Coverage and equity remain undetermined. These differences establish neither causation, effectiveness, safety or overall value, nor attribution of the returns change to O2.')}</p>` +
+            button(
+              t(
+                'Registrar aprendizaje o revisar hipótesis',
+                'Record learning or review hypotheses',
+              ),
+              'guideWork',
+              'data-index="5"',
+            ) +
+            button(t('Volver a SENSE', 'Return to SENSE'), 'phase', 'data-index="1"')
+          );
+        default:
+          return '';
+      }
+    };
     return detail(
       t('Recorrido CLINIC-001', 'CLINIC-001 walkthrough'),
-      `<p>${escape(l(currentCycle(state).artifacts[primaryArtifacts[i.phase]].text))}</p>` +
-        ([3, 4].includes(i.phase)
-          ? options +
-            recordList(state.hypotheses, [
-              ['id', 'ID'],
-              ['statement', t('Hipótesis', 'Hypothesis')],
-              ['test', t('Prueba', 'Test')],
-            ])
-          : '') +
-        (i.phase === 1
-          ? recordList(
-              state.hypotheses.filter((item) => item.phase === 'SENSE'),
-              [
-                ['id', 'ID'],
-                ['statement', t('Hipótesis', 'Hypothesis')],
-              ],
-            )
-          : '') +
-        (i.phase >= 4
-          ? measures +
-            recordList(state.evidence, [
-              ['statement', t('Observación', 'Observation')],
-              ['limitations', t('Límite', 'Limitation')],
-            ])
-          : '') +
-        (i.phase >= 4
-          ? `<p>${t('Datos ficticios y descriptivos de dos ventanas de cuatro semanas. El denominador de prioridad es supuesto. Falta una medida comparable de carga y no hay atribución causal ni autorización operativa.', 'Fictional descriptive data from two four-week periods. The priority denominator is assumed. A comparable workload measure, causal attribution and operational authorisation are unavailable.')}</p>`
-          : ''),
+      `<section class="pt4-case-guide" data-clinic-phase="${phases[i.phase]}">
+      <h5>${clinicPrompts[i.phase][languageIndex]}</h5>
+      <p>${escape(l(currentCycle(state).artifacts[primaryArtifacts[i.phase]].text))}</p>
+      ${walkthrough()}
+      <div class="pt4-buttons">${artifact(primaryArtifacts[i.phase])}${artifact('A5')}</div>
+      ${i.depth !== 'essential' ? `<p>${t('Fuente', 'Source')} · CLINIC-001 v1.1. ${t('Caso ficticio y formalización computacional pendiente.', 'Fictional case with computational formalisation pending.')}</p>` : ''}
+      </section>`,
       i.mode === 'guided',
     );
+  }
+
+  function caseReading(state, i, local) {
+    if (state.templateId === 'Diamond') return diamondReading(state, i, local);
+    if (state.templateId === 'CLINIC-001') return clinicReading(state, i);
+    return '';
   }
 
   function render(context, local) {
@@ -2246,8 +2507,9 @@ export function presenter(lang) {
     const suggested = diamondConnect
       ? [i.instrument === 0 ? 2 : 0]
       : orientation[i.phase].instruments;
-    const reading = caseReading(state, i);
-    const readingFirst = state.templateId === 'CLINIC-001' && (i.phase === 0 || i.instrument === 5);
+    const reading = caseReading(state, i, local);
+    const readingFirst =
+      i.mode === 'guided' && ['Diamond', 'CLINIC-001'].includes(state.templateId);
     return `
       <div class="pt4-context" data-region="session"><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
       <span class="pt4-save-state">${runtime.persistence === 'SAVED' ? t('Guardado local', 'Saved locally') : t('Cambios en memoria', 'Changes in memory')}</span></p>

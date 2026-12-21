@@ -1,0 +1,186 @@
+import { expect, test, type Locator } from '@playwright/test';
+
+async function openDetails(details: Locator) {
+  if ((await details.getAttribute('open')) === null)
+    await details.locator(':scope > summary').click();
+}
+
+async function activity(work: Locator, index: number) {
+  const selector = work.locator('[data-diamond-guide] > details');
+  await openDetails(selector);
+  await selector.locator(`[data-action=activity][data-index="${index}"]`).click();
+  await expect(work.locator('[data-diamond-guide]')).toHaveAttribute(
+    'data-diamond-guide',
+    String(index),
+  );
+  return work.locator('[data-diamond-guide]');
+}
+
+async function append(work: Locator, ids: string[]) {
+  const form = work.locator('form[data-command=appendStep]');
+  for (const id of ids) {
+    await form.locator('select').selectOption(id);
+    await form.locator('button').click();
+  }
+  await work.locator('[data-action=simulateSteps]').click();
+}
+
+test('R4-D · Diamond enlaza descubrimientos, diagnóstico, alternativas, traza y recuperación', async ({
+  page,
+}, info) => {
+  await page.goto('/experimenta/');
+  await page.locator('[data-case=diamond]').click();
+  const work = page.locator('[data-workspace]');
+  await expect(work.locator('select[name=depth]')).toHaveValue('essential');
+  let guide = await activity(work, 0);
+  await expect(work.locator('select[name=representation]')).toHaveValue('state');
+  await guide.locator('[data-action=guideTgcv]').click();
+  await expect(work.locator('[data-node-kind=transformation]').first()).toBeVisible();
+
+  guide = await activity(work, 1);
+  await guide.locator('[data-action=guideBlocked]').click();
+  await expect(guide.locator('[data-guide-finding]')).toContainText('Deshabilitada');
+  guide = await activity(work, 2);
+  await guide.locator('[data-action=diamondToggle]').click();
+  await expect(
+    work.locator('[data-comparison-reference=block_ac][data-comparison-active=diamond-restored]'),
+  ).toBeVisible();
+  guide = await activity(work, 3);
+  await expect(guide.locator('[data-guide-finding]')).toContainText('C');
+
+  guide = await activity(work, 4);
+  await guide.locator('[data-action=guidePaths]').click();
+  await work.locator('select[name=targetState]').selectOption('D');
+  await expect(work.locator('select[name=candidate] option')).toHaveCount(2);
+  await work.locator('select[name=candidate]').selectOption({ index: 1 });
+  await expect(work.locator('[data-edge-state=candidate]')).toHaveCount(2);
+  if (info.project.name === 'chromium-desktop')
+    await work
+      .locator('[data-region=work]')
+      .screenshot({ path: info.outputPath('D-Diamond-ES-rutas.png') });
+
+  guide = await activity(work, 5);
+  await work.locator('select[name=scenario]').selectOption('block_ac');
+  await append(work, ['t_ac', 't_cd']);
+  await expect(work.locator('[data-first-blocked]')).toContainText('Deshabilitada');
+  await work.locator('[data-action=removeStep]').nth(1).click();
+  await work.locator('[data-action=removeStep]').first().click();
+  await append(work, ['t_ab', 't_bd']);
+  await expect(guide.locator('[data-guide-finding]')).toContainText('D · Completado');
+
+  guide = await activity(work, 6);
+  await expect(guide.locator('h5')).toContainText('criterio');
+  guide = await activity(work, 7);
+  const exportRun = work.locator('form[data-command=exportRun]');
+  const runChoice = exportRun.locator('select option').last();
+  await exportRun.locator('select').selectOption((await runChoice.getAttribute('value'))!);
+  const downloadEvent = page.waitForEvent('download');
+  await exportRun.locator('button').click();
+  const download = await downloadEvent;
+  expect(download.suggestedFilename()).toMatch(/\.json$/);
+
+  const revision = await work.locator('[data-region=session] p').innerText();
+  await work.locator('select[name=mode]').selectOption('free');
+  await work.locator('select[name=depth]').selectOption('detail');
+  await page.reload();
+  await expect(work.locator('[data-region=session] p')).toHaveText(revision);
+  await expect(work.locator('select[name=scenario]')).toHaveValue('block_ac');
+  await expect(work.locator('select[name=mode]')).toHaveValue('free');
+  await work.locator('select[name=mode]').selectOption('guided');
+  await expect(work.locator('[data-diamond-guide="7"] h5')).toBeVisible();
+  await work.locator('[data-diamond-guide] [data-action=casePicker]').click();
+  await page.locator('[data-case=recover]').click();
+  const input = work.locator('form[data-command=import] input[type=file]');
+  if (!(await input.isVisible())) await openDetails(input.locator('xpath=ancestor::details[1]'));
+  await input.setInputFiles((await download.path())!);
+  await work.locator('form[data-command=import] button').click();
+  await expect(work.getByText('Replay verificado', { exact: true }).first()).toBeVisible();
+});
+
+test('R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados ficticios', async ({
+  page,
+}, info) => {
+  await page.goto('/en/experiment/');
+  await page.locator('[data-case=clinic]').click();
+  const work = page.locator('[data-workspace]');
+  const go = async (phase: string) => {
+    await work.getByRole('button', { name: phase, exact: true }).click();
+    const card = work.locator(`[data-clinic-phase=${phase}]`);
+    await openDetails(card.locator('xpath=parent::details'));
+    await expect(card).toBeVisible();
+    await expect(card.locator('[data-action=artifactOpen][data-code=A5]')).toBeVisible();
+    return card;
+  };
+
+  let card = await go('ALIGN');
+  await expect(card).toContainText('sustainable workloads');
+  card = await go('SENSE');
+  for (const id of ['H1', 'H2', 'H3', 'H4', 'H5', 'H6']) {
+    await card.locator('select').selectOption(id);
+    await expect(card.locator(`[data-clinic-hypothesis=${id}]`)).toContainText(
+      'Unconfirmed hypothesis',
+    );
+  }
+  await card.locator('[data-code=A5]').click();
+  await expect(work.locator('[data-region=work] h4')).toContainText('A5');
+  await work.locator('[data-action=closeArtifact]').click();
+  card = await go('CONNECT');
+  await card.locator('[data-action=clinicVsm]').click();
+  const view = work.locator('select[name=view]');
+  for (const index of ['0', '1', '2', '3', '4']) await view.selectOption(index);
+  await work.locator('select[name=layer]').selectOption('compare');
+  await expect(work.locator('[data-vsm-pair] svg')).toHaveCount(2);
+
+  card = await go('DESIGN');
+  await expect(card).toContainText('H-V1');
+  await expect(card.getByRole('row')).toHaveCount(6);
+  card = await go('DECIDE');
+  await expect(card).toContainText('no permission');
+  await expect(card).not.toContainText('56/200');
+
+  card = await go('ACT');
+  await card.locator('[data-action=clinicPlan]').click();
+  const plan = work.locator('form[data-command=VAPI11]');
+  await expect(plan.locator('[name=scope]')).toBeFocused();
+  await expect(plan.locator('[name=scope]')).toHaveValue(/four-week/);
+  await plan.locator('[name=responsible]').fill('QA · proposed coordination');
+  await plan.locator('button').click();
+  await expect(work.getByRole('cell', { name: 'QA · proposed coordination' })).toBeVisible();
+  await expect(work.locator('form[data-command=VAPI12]')).toHaveCount(0);
+  await expect(work.locator('[data-action=simulateSteps]')).toHaveCount(0);
+  await card.locator('[data-code=A7]').click();
+  await work.locator('form[data-command=artifact] textarea').fill('QA A7 draft');
+  await work.locator('[data-action=closeArtifact]').click();
+
+  card = await go('LEARN');
+  for (const value of [
+    '56/200 · 28%',
+    '36/200 · 18%',
+    '48/50 · 96%',
+    '30/200 · 15%',
+    '24/200 · 12%',
+  ])
+    await expect(card.getByRole('cell', { name: value, exact: true }).first()).toBeVisible();
+  await expect(card).toContainText('priority denominator is assumed');
+  if (info.project.name === 'chromium-desktop')
+    await card.screenshot({ path: info.outputPath('D-CLINIC-EN-learn.png') });
+  await card.locator('[data-code=A8]').click();
+  await work.locator('form[data-command=artifact] textarea').fill('QA A8 draft');
+  await work.locator('[data-action=closeArtifact]').click();
+  card = await go('ACT');
+  await card.locator('[data-code=A7]').click();
+  await expect(work.locator('form[data-command=artifact] textarea')).toHaveValue('QA A7 draft');
+  await work.locator('[data-action=closeArtifact]').click();
+  card = await go('LEARN');
+  await card.locator('[data-code=A8]').click();
+  await expect(work.locator('form[data-command=artifact] textarea')).toHaveValue('QA A8 draft');
+  await work.locator('[data-action=closeArtifact]').click();
+
+  const revision = await work.locator('[data-region=session] p').innerText();
+  await work.locator('select[name=mode]').selectOption('free');
+  await work.locator('select[name=depth]').selectOption('detail');
+  await page.reload();
+  await expect(work.locator('[data-region=session] p')).toHaveText(revision);
+  await expect(work.locator('select[name=mode]')).toHaveValue('free');
+  await expect(work.locator('select[name=depth]')).toHaveValue('detail');
+});

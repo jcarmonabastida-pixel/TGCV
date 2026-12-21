@@ -264,12 +264,16 @@ jobs:
               tests+=(tests/e2e/pt4-instruments.spec.ts)
               filter+='|R4-C|CAS05|CAS07'
             fi
+            if [[ "$R4_PHASE" == D ]]; then
+              tests+=(tests/e2e/pt4-journeys.spec.ts)
+              filter+='|R4-D'
+            fi
             setpriv --no-new-privs npm exec -- playwright test "${tests[@]}" \
               --grep "$filter" --project="$BROWSER-desktop" --output=test-results/e2e
           elif [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" =~ ^web/pt4-demostrador-integrado-(r2-fid|r3-ab|r4-cd)$ ]]; then
             extra=()
             if [[ "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r4-cd ]]; then
-              extra+=(tests/e2e/pt4-instruments.spec.ts)
+              extra+=(tests/e2e/pt4-instruments.spec.ts tests/e2e/pt4-journeys.spec.ts)
             fi
             TGCV_BOOK_PREVIEW=1 setpriv --no-new-privs npm exec -- playwright test \
               tests/e2e/pt4-demonstrator.spec.ts tests/a11y/pt4-demonstrator.spec.ts "${extra[@]}" \

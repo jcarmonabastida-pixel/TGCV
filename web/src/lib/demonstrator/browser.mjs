@@ -29,6 +29,7 @@ const mapInputs = new Set([
   'traceStep',
   'outcomeReference',
   'outcomeAlternative',
+  'clinicHypothesis',
 ]);
 const split = (value) =>
   String(value ?? '')
@@ -765,13 +766,50 @@ export async function mountDemo(root, lang) {
           local.artifactOpen = null;
           const index = Number(button.dataset.index);
           const activity = diamondActivities[index];
-          return store.navigate({
+          store.navigate({
             caseActivity: index,
             phase: activity.phase,
             instrument: activity.instrument,
             ...(activity.representation ? representationChoice(activity.representation) : {}),
             ...(activity.exploreView ? { exploreView: activity.exploreView } : {}),
           });
+          panel.querySelector('[data-diamond-guide] h5')?.focus();
+          return;
+        }
+        case 'guideWork':
+          store.navigate({ instrument: Number(button.dataset.index) });
+          panel.querySelector('[data-region="work"] h4')?.focus();
+          return;
+        case 'guideTgcv':
+          store.navigate({ instrument: 0, ...representationChoice('tgcv') });
+          return await operation('FCAPI08');
+        case 'guideBlocked': {
+          const state = store.state();
+          store.navigate({
+            instrument: 2,
+            exploreView: 'access',
+            scenario: 'block_ac',
+            localState: state.model.initial_state,
+          });
+          return await operation('FCAPI08', { state: state.model.initial_state, history: [] });
+        }
+        case 'guidePaths':
+          store.navigate({ instrument: 2, exploreView: 'paths' });
+          return await operation('FCAPI11');
+        case 'clinicVsm':
+          store.navigate({ instrument: 0, ...representationChoice('vsm') });
+          panel.querySelector('select[name="representation"]')?.focus();
+          return;
+        case 'clinicPlan': {
+          store.navigate({ instrument: 4 });
+          const form = panel.querySelector('form[data-command="VAPI11"]');
+          form.closest('details').open = true;
+          form.elements.namedItem('scope').focus();
+          return;
+        }
+        case 'temporalFixture': {
+          const { default: fixture } = await import('./fixtures/temporal.json');
+          return fileDownload('prep-temporal-001.json', fixture);
         }
         case 'diamondToggle': {
           const state = store.state();
@@ -790,6 +828,7 @@ export async function mountDemo(root, lang) {
           }
           store.navigate({
             scenario: id,
+            instrument: 1,
             compareView: 'parallel',
             referenceId: source.id,
             referenceCase: state.id,

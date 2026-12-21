@@ -751,3 +751,19 @@ main:has(.pt4-active) > .hero,
   border-inline-start: 2px solid var(--color-cv);
   padding-inline-start: 0.55rem;
 }
+
+.pt4-demo .pt4-case-guide {
+  padding: 0.6rem 0.7rem;
+  margin-block: 0.4rem 0.8rem;
+  border-inline-start: 2px solid var(--color-tg);
+  background: var(--color-mist);
+  overflow-wrap: anywhere;
+}
+
+.pt4-demo .pt4-case-guide h5 {
+  margin-block: 0.25rem 0.45rem;
+}
+
+.pt4-demo .pt4-case-guide [data-guide-finding] {
+  font-weight: 600;
+}
