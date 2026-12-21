@@ -147,7 +147,7 @@ function renderGraph(elements, links, layout, title, legend, kind, selected, gra
           `<tspan x="${x}" y="${middle + (index - (rows.length - 1) / 2) * spacing}">${escape(line)}</tspan>`,
       )
       .join('');
-  return `<figure class="pt4-graph" data-zoom="fit">
+  return `<figure class="pt4-graph" data-graph-key="${escape(title)}" data-zoom="fit">
     <div class="pt4-graph-controls" role="group" aria-label="${escape(graph.caption)}">
       ${button(graph.fit, 'graphZoom', 'data-view="fit" aria-pressed="true"')}
       ${button(graph.zoom, 'graphZoom', 'data-view="zoom" aria-pressed="false"')}
@@ -158,11 +158,7 @@ function renderGraph(elements, links, layout, title, legend, kind, selected, gra
     ${edges
       .map((link) => {
         const { x, y } = link.labelBox;
-        const status = ['blocked', 'accessible', 'added', 'removed', 'path', 'candidate'].includes(
-          link.status,
-        )
-          ? link.status
-          : '';
+        const status = link.status ?? '';
         const shift = Math.hypot(x - link.labelPoint.x, y - link.labelPoint.y);
         const note = [
           link.type,
@@ -182,20 +178,22 @@ function renderGraph(elements, links, layout, title, legend, kind, selected, gra
         const { x, y, width: w, height: h, radius, label } = node;
         const attr = kind === 'vsm' ? 'data-vsm-node' : 'data-graph-item';
         const control = kind
-          ? ` ${attr}="${escape(node.id)}" data-graph-kind="${kind}" role="button" tabindex="0" aria-label="${escape(label)}" aria-pressed="${selected === node.id}"`
+          ? ` ${attr}="${escape(node.id)}" data-graph-kind="${kind}" role="button" tabindex="0" aria-label="${escape(label)}"${node.typeLabel ? ` aria-description="${escape(node.typeLabel)}"` : ''} aria-pressed="${selected === node.id}"`
           : '';
-        const secondary = node.id !== label && !radius;
+        const secondary = !radius && (node.typeLabel || node.id !== label);
+        const annotation = node.typeLabel ?? node.id;
+        const description = node.typeLabel ? label + ' · ' + node.typeLabel : label;
         const shape = radius
           ? `<circle cx="${x}" cy="${y}" r="${radius}"/>`
           : `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="9"/>`;
-        return `<g${control} data-node-id="${escape(node.id)}" data-node-kind="${escape(node.type)}" data-selected="${selected === node.id}" data-reached="${node.reached === true}" data-initial="${node.initial === true}" data-delta="${escape(node.delta ?? '')}"><title>${escape(node.id === label ? label : label + ' · ' + node.id)}</title>${shape}
+        return `<g${control} data-node-id="${escape(node.id)}" data-node-kind="${escape(node.type)}" data-selected="${selected === node.id}" data-reached="${node.reached === true}" data-initial="${node.initial === true}" data-delta="${escape(node.delta ?? '')}" data-isolated="${node.isolated === true}"><title>${escape(description)}</title>${shape}
         <text class="pt4-node-label" text-anchor="middle">${lines(node.lines, x, y + (secondary ? -3 : 5), 18)}</text>
-        ${secondary ? `<text class="pt4-node-id" x="${x}" y="${y + h / 2 - 9}" text-anchor="middle">${escape(node.id)}</text>` : ''}
+        ${secondary ? `<text class="pt4-node-id" x="${x}" y="${y + h / 2 - 9}" text-anchor="middle">${escape(annotation)}</text>` : ''}
         ${node.delta ? `<text class="pt4-node-status" x="${x + w / 2 - 16}" y="${y - h / 2 + 19}" text-anchor="middle">${node.delta === 'added' ? '+' : '−'}</text>` : ''}
       </g>`;
       })
       .join('')}</svg>
-    </div><figcaption>${escape(legend)}</figcaption></figure>`;
+    </div>${legend ? `<figcaption>${escape(legend)}</figcaption>` : ''}</figure>`;
 }
 
 export function presenter(lang) {
@@ -319,7 +317,28 @@ export function presenter(lang) {
     ],
   };
   const displayCode = (code) => vocabulary[code]?.[languageIndex] ?? code;
-  const scenarioName = (id) => (id === 'baseline' ? t('Referencia', 'Baseline') : id);
+  const scenarioName = (id, state) => {
+    if (id === 'baseline') return t('Escenario inicial', 'Initial scenario');
+    if (state.templateId !== 'Diamond') return id;
+    return (
+      {
+        block_ac: t('Paso A → C deshabilitado', 'A → C disabled'),
+        'diamond-restored': t('Paso A → C restaurado', 'A → C restored'),
+      }[id] ?? id
+    );
+  };
+  const graphTransitionName = (transition, state) =>
+    state.templateId === 'Diamond' ? transition.source + ' → ' + transition.target : transition.id;
+  const graphValueName = (id, state) => {
+    if (state.templateId !== 'Diamond') return id;
+    const transition = state.model?.transitions.find(
+      (item) => item.id === id || 'tau_' + item.id === id,
+    );
+    return transition ? graphTransitionName(transition, state) : id;
+  };
+  const modelingRepresentation = (state, i) =>
+    i.representations?.[state.id] ??
+    (state.templateId === 'Diamond' && state.model && !state.vsm.elements.length ? 'state' : 'vsm');
   const technical = (content) => `<div data-technical>${content}</div>`;
   const l = (value) =>
     typeof value === 'object' && value !== null
@@ -412,7 +431,15 @@ export function presenter(lang) {
     const removed = differences(actual.elements, desired.elements);
     const includedRelations = differences(desired.relations, actual.relations);
     const removedRelations = differences(actual.relations, desired.relations);
-    const selected = state.vsm.elements.find((item) => item.id === i.selected);
+    const selectable = i.layer === 'compare' ? layout.universe : vsm.elements;
+    const selected = state.vsm.elements.find(
+      (item) => item.id === i.selected && selectable.some((node) => node.id === item.id),
+    );
+    const inspectedRelations = layout.universeLinks.filter(
+      (link) =>
+        (i.layer === 'compare' || vsm.relations.some(({ id }) => id === link.id)) &&
+        (link.from === selected?.id || link.to === selected?.id),
+    );
     const graph = result?.graph ?? local.graph;
     const viewLabels = t(
       [
@@ -440,7 +467,12 @@ export function presenter(lang) {
         'Actors, resources and flows through the system.',
       ],
     );
+    const vsmLegend = t(
+      'Cada nodo indica su tipo. Flechas: relaciones tipadas. Borde de puntos: sin relación visible en esta vista.',
+      'Each node identifies its type. Arrows: typed relationships. Dotted border: no relationship visible in this view.',
+    );
     const drawVsm = (projection, title, comparison) => {
+      const connected = new Set(projection.relations.flatMap(({ from, to }) => [from, to]));
       const proposed = comparison === 'desired';
       const deltaNodes = proposed ? included : removed;
       const deltaLinks = proposed ? includedRelations : removedRelations;
@@ -448,6 +480,9 @@ export function presenter(lang) {
       return svgGraph(
         named(projection.elements).map((node) => ({
           ...node,
+          typeLabel:
+            graphLabels[graphTypes.indexOf(node.type)]?.[languageIndex] ?? displayCode(node.type),
+          isolated: !connected.has(node.id),
           delta: comparison && deltaNodes.some((item) => item.id === node.id) ? status : '',
         })),
         typed(projection.relations).map((link) => ({
@@ -460,10 +495,7 @@ export function presenter(lang) {
         })),
         state.layout,
         title,
-        t(
-          'Nodos: elementos contextuales. Flechas: relaciones tipadas.',
-          'Nodes: contextual elements. Arrows: typed relationships.',
-        ),
+        comparison ? '' : vsmLegend,
         'vsm',
         i.selected,
         layout,
@@ -483,6 +515,7 @@ export function presenter(lang) {
             from: tr.source,
             to: tr.target,
             type: tr.id,
+            label: graphTransitionName(tr, state),
             diagnostic: tr.condition,
           })),
           state.layout,
@@ -504,7 +537,7 @@ export function presenter(lang) {
           model.transitions.map((tr) => [tr.id, tr.source, tr.target, tr.condition ?? '']),
         )
       : '';
-    const representation = i.representation ?? 'vsm';
+    const representation = modelingRepresentation(state, i);
     const selectedState = model?.states.find((id) => id === i.graphItem);
     const transition = model?.transitions.find((item) => item.id === i.transition);
     return `${select(
@@ -537,10 +570,42 @@ export function presenter(lang) {
       )}</div>
       <p>${viewGuidance[i.view]}</p>
       ${
+        selectable.length
+          ? select(
+              'vsmSelection',
+              t('Inspeccionar elemento', 'Inspect element'),
+              [['', '—'], ...named(selectable).map((item) => [item.id, item.label])],
+              i.selected,
+            )
+          : `<p>${t('No hay elementos en esta vista. Cambia la vista o el filtro.', 'There are no elements in this view. Change the view or filter.')}</p>`
+      }
+      ${
+        selected
+          ? `<div class="pt4-graph-inspector" role="status"><strong>${escape(l(selected.label))}</strong>
+       <p>${escape(selected.id)} · ${escape(displayCode(selected.type))} · ${escape(displayCode(selected.nature))} · ${escape(displayCode(selected.mode))}</p>
+       ${
+         inspectedRelations.length
+           ? list(
+               inspectedRelations.map(
+                 (link) =>
+                   (l(state.vsm.elements.find((node) => node.id === link.from)?.label) ??
+                     link.from) +
+                   (link.bidirectional ? ' ↔ ' : ' → ') +
+                   (l(state.vsm.elements.find((node) => node.id === link.to)?.label) ?? link.to) +
+                   ' · ' +
+                   displayCode(link.type),
+               ),
+             )
+           : `<p>${t('Este elemento pertenece al modelo. El filtro y la configuración seleccionados no muestran relaciones para él.', 'This element belongs to the model. The selected filter and configuration show no relationships for it.')}</p>`
+       }</div>`
+          : ''
+      }
+      ${
         i.layer === 'compare'
           ? `<div class="pt4-pair" data-vsm-pair>
         <section><h5>${t('Actual', 'Current')}</h5>${drawVsm(actual, t('Configuración actual', 'Current configuration'), 'current')}</section>
         <section><h5>${t('Deseada', 'Desired')}</h5>${drawVsm(desired, t('Configuración deseada', 'Desired configuration'), 'desired')}</section></div>
+        <p>${vsmLegend}</p>
         <p>${t('Las posiciones comunes se conservan. + incorpora; − retira. La configuración deseada describe una propuesta.', 'Shared positions are retained. + adds; − removes. The desired configuration describes a proposal.')}</p>
         ${table(
           [t('Cambio', 'Change'), t('Elementos', 'Elements'), t('Relaciones', 'Relationships')],
@@ -558,40 +623,6 @@ export function presenter(lang) {
           ],
         )}`
           : drawVsm(vsm, viewLabels[i.view])
-      }
-      ${
-        vsm.elements.length
-          ? select(
-              'vsmSelection',
-              t('Inspeccionar elemento', 'Inspect element'),
-              [
-                ['', '—'],
-                ...named(i.layer === 'compare' ? layout.universe : vsm.elements).map((item) => [
-                  item.id,
-                  item.label,
-                ]),
-              ],
-              i.selected,
-            )
-          : `<p>${t('No hay elementos en esta vista. Cambia la vista o el filtro.', 'There are no elements in this view. Change the view or filter.')}</p>`
-      }
-      ${
-        selected
-          ? `<div class="pt4-graph-inspector"><strong>${escape(l(selected.label))}</strong>
-       <p>${escape(selected.id)} · ${escape(displayCode(selected.type))} · ${escape(displayCode(selected.nature))} · ${escape(displayCode(selected.mode))}</p>
-       ${list(
-         layout.universeLinks
-           .filter((link) => link.from === selected.id || link.to === selected.id)
-           .map(
-             (link) =>
-               (l(state.vsm.elements.find((node) => node.id === link.from)?.label) ?? link.from) +
-               (link.bidirectional ? ' ↔ ' : ' → ') +
-               (l(state.vsm.elements.find((node) => node.id === link.to)?.label) ?? link.to) +
-               ' · ' +
-               displayCode(link.type),
-           ),
-       )}</div>`
-          : ''
       }
       ${table(
         [t('Elemento', 'Element'), t('Tipo', 'Type'), t('Nombre', 'Name')],
@@ -678,9 +709,10 @@ export function presenter(lang) {
           ),
       )}
       </section>
-      <section ${representation === 'state' ? '' : 'hidden'}><h4>${t('Grafo del sistema', 'System graph')}</h4>${detailSystem || `<p class="pt4-empty">${modelRequired}</p>`}
+      <section ${representation === 'state' ? '' : 'hidden'}><h4>${t('Grafo del sistema', 'System graph')}</h4>
       ${model ? select('graphItem', t('Inspeccionar estado', 'Inspect state'), [['', '—'], ...model.states], i.graphItem) : ''}
-      ${selectedState ? `<p class="pt4-graph-inspector">${t('Estado seleccionado', 'Selected state')} <strong>${escape(selectedState)}</strong>${selectedState === model.initial_state ? ' · ' + t('Estado inicial', 'Initial state') : ''}</p>` : ''}
+      ${selectedState ? `<p class="pt4-graph-inspector" role="status">${t('Estado seleccionado', 'Selected state')} <strong>${escape(selectedState)}</strong>${selectedState === model.initial_state ? ' · ' + t('Estado inicial', 'Initial state') : ''}</p>` : ''}
+      ${detailSystem || `<p class="pt4-empty">${modelRequired}</p>`}
       ${model ? select('transition', t('Inspeccionar transición', 'Inspect transition'), [['', '—'], ...model.transitions.map((item) => [item.id, `${item.source} → ${item.target} · ${item.id}`])], i.transition) : ''}
       ${detail(
         t('Editar transición', 'Edit transition'),
@@ -709,6 +741,36 @@ export function presenter(lang) {
 
       </section>
       <section ${representation === 'tgcv' ? '' : 'hidden'}><h4>${t('Grafo de transformaciones TGCV', 'TGCV transformation graph')}</h4>
+      ${
+        (graph &&
+          select(
+            'graphItem',
+            t('Inspeccionar transformación', 'Inspect transformation'),
+            [
+              ['', '—'],
+              ...graph.mappings.map((m) => [m.tgcv_transformation_id, m.tgcv_transformation_id]),
+            ],
+            i.graphItem,
+          )) ||
+        ''
+      }
+      ${
+        graph?.mappings
+          .filter((m) => m.tgcv_transformation_id === i.graphItem)
+          .map(
+            (m) =>
+              `<p class="pt4-graph-inspector" role="status">${escape(m.tgcv_transformation_id)} → ${escape(m.system_transition_id)} · ${escape(displayCode(m.provenance))}${
+                model?.transitions.find((item) => item.id === m.system_transition_id)?.condition
+                  ? ' · ' +
+                    escape(
+                      model.transitions.find((item) => item.id === m.system_transition_id)
+                        .condition,
+                    )
+                  : ''
+              }</p>`,
+          )
+          .join('') ?? ''
+      }
       ${
         graph
           ? svgGraph(
@@ -744,36 +806,6 @@ export function presenter(lang) {
               ]),
             )
           : ''
-      }
-      ${
-        (graph &&
-          select(
-            'graphItem',
-            t('Inspeccionar transformación', 'Inspect transformation'),
-            [
-              ['', '—'],
-              ...graph.mappings.map((m) => [m.tgcv_transformation_id, m.tgcv_transformation_id]),
-            ],
-            i.graphItem,
-          )) ||
-        ''
-      }
-      ${
-        graph?.mappings
-          .filter((m) => m.tgcv_transformation_id === i.graphItem)
-          .map(
-            (m) =>
-              `<p>${escape(m.tgcv_transformation_id)} → ${escape(m.system_transition_id)} · ${escape(displayCode(m.provenance))}${
-                model?.transitions.find((item) => item.id === m.system_transition_id)?.condition
-                  ? ' · ' +
-                    escape(
-                      model.transitions.find((item) => item.id === m.system_transition_id)
-                        .condition,
-                    )
-                  : ''
-              }</p>`,
-          )
-          .join('') ?? ''
       }
       ${
         !graph
@@ -903,10 +935,17 @@ export function presenter(lang) {
       const evaluation = configuration?.condition_evaluations?.[tr.id];
       return evaluation?.condition === tr.condition && evaluation.result === 'TRUE'
         ? ''
-        : 'blocked';
+        : 'condition';
     };
     const status = (tr) => {
-      if (localStatus.has(tr.id)) return localStatus.get(tr.id).reason ? 'blocked' : 'accessible';
+      if (localStatus.has(tr.id)) {
+        const { reason } = localStatus.get(tr.id);
+        if (!reason) return 'accessible';
+        if (reason === 'transition_disabled_by_scenario') return 'blocked';
+        if (reason === 'condition_not_evaluated' || reason === 'condition_not_true')
+          return 'condition';
+        return 'not-enabled';
+      }
       if (options.candidate?.includes(tr.id)) return 'candidate';
       if (options.path?.includes(tr.id)) return 'path';
       if (options.changes?.removed.includes(tr.id)) return 'removed';
@@ -931,16 +970,22 @@ export function presenter(lang) {
       model.transitions.map((tr) => {
         const marker = status(tr);
         const symbol =
-          { blocked: '× ', accessible: '✓ ', added: '+ ', removed: '− ', candidate: '◇ ' }[
-            marker
-          ] ?? '';
+          {
+            blocked: '× ',
+            condition: '? ',
+            'not-enabled': '○ ',
+            accessible: '✓ ',
+            added: '+ ',
+            removed: '− ',
+            candidate: '◇ ',
+          }[marker] ?? '';
         const reason = localStatus.get(tr.id)?.reason;
         return {
           id: tr.id,
           from: tr.source,
           to: tr.target,
           type: tr.id,
-          label: symbol + tr.id,
+          label: symbol + graphTransitionName(tr, state),
           status: marker,
           diagnostic: reason ? displayCode(reason) : tr.condition,
         };
@@ -949,34 +994,36 @@ export function presenter(lang) {
       title,
       options.diagnostics
         ? t(
-            'Diagnóstico local con el estado e historial consultados. ✓ habilitada, × bloqueada.',
-            'Local diagnostics for the state and history queried. ✓ enabled, × blocked.',
+            'Contorno grueso: estado de partida del diagnóstico. ✓ Habilitada ahora. ○ No habilitada desde el estado e historial consultados. × Deshabilitada por escenario. ? Condición no satisfecha o sin confirmar.',
+            'Thick outline: starting state for diagnostics. ✓ Enabled now. ○ Not enabled from the queried state and history. × Disabled by the scenario. ? Condition unmet or unconfirmed.',
           )
         : t(
-            'Círculo: estado. ×: transición deshabilitada o condición sin confirmar. + y −: diferencias. ◇: ruta candidata, no ejecución.',
-            'Circle: state. ×: disabled transition or unconfirmed condition. + and −: changes. ◇: candidate path, not a run.',
+            'Contorno grueso: estado inicial. × Deshabilitada por escenario. ? Condición no satisfecha o sin confirmar. + y −: diferencias. ◇ Ruta candidata para inspeccionar, todavía sin ejecución.',
+            'Thick outline: initial state. × Disabled by the scenario. ? Condition unmet or unconfirmed. + and −: changes. ◇ Candidate path for inspection, not yet run.',
           ),
       options.interactive ? 'state' : '',
       options.selected,
     );
   }
 
-  function experiment(state, i, result) {
+  function experiment(state, i, result, reference) {
     if (!state.model) return `<p>${modelRequired}</p>`;
     const scenario =
       state.model.scenarios.find((s) => s.id === i.scenario) ?? state.model.scenarios[0];
     const conditionTransitions = state.model.transitions.filter((tr) => tr.condition);
     const comparison = i.compareView ?? 'parallel';
-    const reference = result?.scenario_refs?.[0]?.id ?? 'baseline';
-    const active = result?.scenario_refs?.[1]?.id ?? scenario.id;
+    const active = scenario.id;
+    const names = (ids) => ids.map((id) => graphValueName(id, state)).join(', ');
     const differences = result?.reachability
-      ? table(
+      ? `<div data-comparison-reference="${escape(result.scenario_refs[0].id)}" data-comparison-active="${escape(result.scenario_refs[1].id)}">
+        <p><strong>${t('Comparación calculada', 'Computed comparison')}</strong> · ${escape(scenarioName(reference, state))} → ${escape(scenarioName(active, state))}</p>
+        ${table(
           [t('Medida', 'Measure'), t('Añadidos', 'Added'), t('Retirados', 'Removed')],
           [
             [
               t('Transformaciones accesibles', 'Accessible transformations'),
-              result.accessibility.added.join(', '),
-              result.accessibility.removed.join(', '),
+              names(result.accessibility.added),
+              names(result.accessibility.removed),
             ],
             [
               t('Estados alcanzables', 'Reachable states'),
@@ -985,19 +1032,19 @@ export function presenter(lang) {
             ],
             [
               t('Transiciones habilitadas al inicio', 'Initially enabled transitions'),
-              result.initial_transitions.added.join(', '),
-              result.initial_transitions.removed.join(', '),
+              names(result.initial_transitions.added),
+              names(result.initial_transitions.removed),
             ],
           ],
-        )
+        )}</div>`
       : `<p>${t('Calcula la comparación para obtener los cambios del motor.', 'Run the comparison to obtain the engine deltas.')}</p>`;
     return `
       ${
         state.templateId === 'Diamond' && ['block_ac', 'diamond-restored'].includes(scenario.id)
           ? button(
               t(
-                'Restaurar A → C y comparar con block_ac',
-                'Restore A → C and compare with block_ac',
+                'Restaurar A → C y comparar con el paso deshabilitado',
+                'Restore A → C and compare with the disabled step',
               ),
               'diamondToggle',
             )
@@ -1015,8 +1062,8 @@ export function presenter(lang) {
       )}
       ${
         comparison === 'parallel'
-          ? `<div class="pt4-pair" data-compare-pair><section><h5>${t('Referencia', 'Reference')} · ${escape(scenarioName(reference))}</h5>
-      ${stateGraph(state, t('Grafo de referencia', 'Reference graph'), reference)}</section><section><h5>${t('Alternativa', 'Alternative')} · ${escape(scenarioName(active))}</h5>
+          ? `<div class="pt4-pair" data-compare-pair><section><h5>${t('Referencia', 'Reference')} · ${escape(scenarioName(reference, state))}</h5>
+      ${stateGraph(state, t('Grafo de referencia', 'Reference graph'), reference)}</section><section><h5>${t('Alternativa', 'Alternative')} · ${escape(scenarioName(active, state))}</h5>
       ${stateGraph(state, t('Grafo alternativo', 'Alternative graph'), active, { referenceId: reference, delta: result?.reachability, changes: result?.initial_transitions })}</section></div>`
           : ''
       }
@@ -1057,8 +1104,8 @@ export function presenter(lang) {
         select(
           'referenceId',
           t('Escenario de referencia', 'Reference scenario'),
-          state.model.scenarios.map((s) => [s.id, scenarioName(s.id)]),
-          'baseline',
+          state.model.scenarios.map((s) => [s.id, scenarioName(s.id, state)]),
+          reference,
         ),
         t('Comparar escenarios', 'Compare scenarios'),
       )}
@@ -2014,24 +2061,32 @@ export function presenter(lang) {
     const cycle = currentCycle(state);
     const gate = cycle.gates[i.phase];
     const result = local.results[i.instrument]?.output;
-    const paths = [modeling, experiment, exploration, evaluation, realization, valuation];
     const content =
       i.instrument === 0
         ? modeling(state, i, result, local)
         : i.instrument === 1
-          ? paths[i.instrument](state, i, result)
+          ? experiment(state, i, result, local.referenceId)
           : i.instrument === 2
             ? exploration(state, result, i, local.access, local.exploreRanking, local.accessInput)
             : i.instrument === 4
               ? realization(state, result, i, local)
               : i.instrument === 5
                 ? valuation(state, i)
-                : paths[i.instrument](state, result);
+                : evaluation(state, result);
     const artifact = primaryArtifacts[i.phase];
     const openArtifact = local.artifactOpen;
     const composition = openArtifact
       ? 'documentary'
       : ['visual', 'comparison', 'visual', 'comparison', 'visual', 'documentary'][i.instrument];
+    const wideGraph =
+      !openArtifact &&
+      i.instrument === 0 &&
+      modelingRepresentation(state, i) === 'vsm' &&
+      i.layer === 'compare';
+    const diamondConnect = state.templateId === 'Diamond' && i.phase === 2;
+    const suggested = diamondConnect
+      ? [i.instrument === 0 ? 2 : 0]
+      : orientation[i.phase].instruments;
     const reading = caseReading(state, i);
     const readingFirst = state.templateId === 'CLINIC-001' && (i.phase === 0 || i.instrument === 5);
     return `
@@ -2044,7 +2099,7 @@ export function presenter(lang) {
           ? select(
               'scenario',
               t('Escenario', 'Scenario'),
-              state.model.scenarios.map((s) => [s.id, scenarioName(s.id)]),
+              state.model.scenarios.map((s) => [s.id, scenarioName(s.id, state)]),
               i.scenario,
             )
           : ''
@@ -2076,8 +2131,15 @@ export function presenter(lang) {
         <details data-region="value-instructions"${local.narrow ? '' : ' open'}>
         <summary>${phaseTitles[i.phase][languageIndex]} <span>${phaseQuestions[i.phase][languageIndex]}</span></summary>
         <div class="pt4-phase-task">
-        <p>${orientation[i.phase].activity[languageIndex]}</p>
-        <div class="pt4-buttons">${orientation[i.phase].instruments
+        <p>${
+          diamondConnect
+            ? t(
+                'Relaciona los estados y transiciones del sistema con las transformaciones y el diagnóstico de accesibilidad.',
+                'Relate the system states and transitions to transformations and accessibility diagnostics.',
+              )
+            : orientation[i.phase].activity[languageIndex]
+        }</p>
+        <div class="pt4-buttons">${suggested
           .slice(0, i.depth === 'essential' ? 1 : undefined)
           .map((index) =>
             button(localized(instruments)[index], 'instrument', `data-index="${index}"`),
@@ -2105,7 +2167,7 @@ export function presenter(lang) {
       </section>`
           : ''
       }
-      <div class="pt4-main" data-composition="${composition}" data-depth="${escape(i.depth)}" data-mode="${escape(i.mode)}">
+      <div class="pt4-main" data-composition="${composition}"${wideGraph ? ' data-wide-graph' : ''} data-depth="${escape(i.depth)}" data-mode="${escape(i.mode)}">
       <details class="pt4-instrument-picker" data-region="instruments"${local.wide ? ' open' : ''}>
       <summary>${t('Instrumentos', 'Instruments')} · ${localized(instruments)[i.instrument]}</summary>
       <nav class="pt4-tools" aria-label="${t('Instrumentos', 'Instruments')}">${localized(

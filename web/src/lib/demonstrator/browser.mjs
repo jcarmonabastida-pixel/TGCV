@@ -60,6 +60,7 @@ export async function mountDemo(root, lang) {
   const coordinator = createCoordinator(store);
   const formDrafts = new Map();
   const openDetails = new Map();
+  const graphViews = new Map();
   let activeCase = null;
   let recovering = true;
   const interactionKey = 'tgcv-integrated-interaction';
@@ -118,6 +119,37 @@ export async function mountDemo(root, lang) {
   const detailKeys = (values) =>
     keys(values, (entry) => entry.dataset.region ?? entry.querySelector('summary').textContent);
 
+  function representationChoice(value) {
+    return {
+      representation: value,
+      representations: {
+        ...store.current().interaction.representations,
+        [store.state().id]: value,
+      },
+    };
+  }
+
+  function referenceScenario({ state, interaction }) {
+    return interaction.referenceCase === state?.id &&
+      state?.model?.scenarios.some(({ id }) => id === interaction.referenceId)
+      ? interaction.referenceId
+      : 'baseline';
+  }
+
+  function resultIsCurrent(entry, context) {
+    return (
+      displaysResult(entry, context.state, context.interaction.scenario) &&
+      (entry.result.operationId !== 'FCAPI10' ||
+        entry.input.referenceId === referenceScenario(context))
+    );
+  }
+
+  function setGraphView(figure, view) {
+    figure.dataset.zoom = view;
+    for (const control of figure.querySelectorAll('button[data-action="graphZoom"]'))
+      control.setAttribute('aria-pressed', String(control.dataset.view === view));
+  }
+
   function display(context = store.current()) {
     const focus = globalThis.document.activeElement;
     const hadFocus = panel.contains(focus);
@@ -134,6 +166,15 @@ export async function mountDemo(root, lang) {
       : null;
 
     if (activeCase === caseId) {
+      for (const figure of panel.querySelectorAll('[data-graph-key]')) {
+        const surface = figure.querySelector('.pt4-graph-scroll');
+        if (figure.getClientRects().length)
+          graphViews.set(figure.dataset.graphKey, {
+            view: figure.dataset.zoom,
+            left: surface.scrollLeft,
+            top: surface.scrollTop,
+          });
+      }
       const previous = formKeys(forms);
       forms.forEach((entry, i) => {
         if (entry.dataset.dirty !== 'true') return;
@@ -155,6 +196,7 @@ export async function mountDemo(root, lang) {
     } else {
       formDrafts.clear();
       openDetails.clear();
+      graphViews.clear();
       local.artifactOpen = null;
     }
     activeCase = caseId;
@@ -175,8 +217,9 @@ export async function mountDemo(root, lang) {
       .closest('.demo-section')
       ?.classList.toggle('pt4-active', Boolean(context.state) && !showEntrance);
     const visibleObservations = [...observations.values()].filter((entry) =>
-      displaysResult(entry, context.state, context.interaction.scenario),
+      resultIsCurrent(entry, context),
     );
+    local.referenceId = referenceScenario(context);
     local.results = Object.fromEntries(
       visibleObservations
         .filter(
@@ -195,6 +238,13 @@ export async function mountDemo(root, lang) {
       (entry) => entry.instrument === 2 && entry.result.operationId === 'FCAPI12',
     )?.result.output;
     panel.innerHTML = render(context, local);
+    for (const figure of panel.querySelectorAll('[data-graph-key]')) {
+      const previous = graphViews.get(figure.dataset.graphKey);
+      if (!previous) continue;
+      setGraphView(figure, previous.view);
+      if (figure.getClientRects().length)
+        figure.querySelector('.pt4-graph-scroll').scrollTo(previous.left, previous.top);
+    }
     const next = [...panel.querySelectorAll('form')];
     const nextKeys = formKeys(next);
     next.forEach((entry, i) => {
@@ -267,9 +317,9 @@ export async function mountDemo(root, lang) {
       instrument: requested.interaction.instrument,
       context: mutates ? resultContext(current.state, id, scenario, input) : context,
     };
-    const accepted = displaysResult(entry, current.state, current.interaction.scenario);
+    const accepted = resultIsCurrent(entry, current);
     if (accepted && request === activeRequest) {
-      const cacheKey = [result.caseId, scenario, id].join('|');
+      const cacheKey = JSON.stringify([result.caseId, scenario, id, input.referenceId]);
       observations.delete(cacheKey);
       observations.set(cacheKey, entry);
       display();
@@ -460,7 +510,7 @@ export async function mountDemo(root, lang) {
         store.navigate({ localState: data.state, exploreView: 'access' });
         return operation('FCAPI08', { state: data.state, history: split(data.history) });
       case 'compare':
-        return operation('FCAPI10', data);
+        return operation('FCAPI10', { referenceId: referenceScenario(store.current()) });
       case 'bounds':
         return updateModel({
           ...model,
@@ -641,7 +691,12 @@ export async function mountDemo(root, lang) {
       selectNode(value, false);
       return;
     }
-    if (name === 'vsmSelection') return selectNode(value, true);
+    if (name === 'vsmSelection') return selectNode(value, false);
+    if (name === 'referenceId' && event.target.form?.dataset.command === 'compare') {
+      event.target.form.dataset.dirty = 'false';
+      store.navigate({ referenceId: value, referenceCase: store.state().id });
+      return;
+    }
     if (event.target.form || !mapInputs.has(name)) return;
     try {
       if (name === 'activeCase') {
@@ -652,6 +707,7 @@ export async function mountDemo(root, lang) {
         store.navigate({
           [name]: name === 'view' ? Number(value) : value,
           ...(name === 'sequenceSource' ? { sequenceSteps: [] } : {}),
+          ...(name === 'representation' ? representationChoice(value) : {}),
         });
       }
     } catch (error) {
@@ -665,12 +721,19 @@ export async function mountDemo(root, lang) {
     for (const key of formDrafts.keys()) if (key.startsWith('vsmElement:')) formDrafts.delete(key);
     store.navigate({ selected: id || null });
     const form = panel.querySelector('form[data-command="vsmElement"]');
-    if (!form) return;
+    if (!form || !focusInput) return;
     form.closest('details').open = true;
-    (focusInput ? form.elements.namedItem('label') : form.elements.namedItem('id'))?.focus();
+    form.elements.namedItem('label')?.focus();
   }
   panel.addEventListener('keydown', (event) => {
     const node = event.target.closest('[data-vsm-node], [data-graph-item]');
+    if (event.key === 'Escape' && event.target.closest('form[data-command="vsmElement"]')) {
+      const selection = panel.querySelector('select[name="vsmSelection"]');
+      if (selection?.getClientRects().length) {
+        event.preventDefault();
+        selection.focus();
+      }
+    }
     if (node && ['Enter', ' '].includes(event.key)) {
       event.preventDefault();
       if (node.dataset.vsmNode) selectNode(node.dataset.vsmNode, true);
@@ -680,7 +743,10 @@ export async function mountDemo(root, lang) {
 
   root.addEventListener('click', async (event) => {
     const node = event.target.closest('[data-vsm-node], [data-graph-item]');
-    if (node?.dataset.vsmNode) return selectNode(node.dataset.vsmNode, true);
+    if (node?.dataset.vsmNode) {
+      node.focus({ preventScroll: true });
+      return selectNode(node.dataset.vsmNode, false);
+    }
     if (node?.dataset.graphItem) return store.navigate({ graphItem: node.dataset.graphItem });
     const button = event.target.closest('button');
     if (!button) return;
@@ -697,7 +763,7 @@ export async function mountDemo(root, lang) {
             caseActivity: index,
             phase: activity.phase,
             instrument: activity.instrument,
-            ...(activity.representation ? { representation: activity.representation } : {}),
+            ...(activity.representation ? representationChoice(activity.representation) : {}),
             ...(activity.exploreView ? { exploreView: activity.exploreView } : {}),
           });
         }
@@ -716,14 +782,19 @@ export async function mountDemo(root, lang) {
               },
             });
           }
-          store.navigate({ scenario: id, compareView: 'parallel' });
+          store.navigate({
+            scenario: id,
+            compareView: 'parallel',
+            referenceId: source.id,
+            referenceCase: state.id,
+          });
           return await operation('FCAPI10', { referenceId: source.id });
         }
         case 'chain':
           local.artifactOpen = null;
           return store.navigate({
             ...(Number(button.dataset.index) === 0 && button.dataset.view === 'tgcv'
-              ? { representation: 'tgcv' }
+              ? representationChoice('tgcv')
               : {}),
             instrument: Number(button.dataset.index),
             ...(button.dataset.view ? { exploreView: button.dataset.view } : {}),
@@ -760,9 +831,9 @@ export async function mountDemo(root, lang) {
         }
         case 'graphZoom': {
           const figure = button.closest('[data-zoom]');
-          figure.dataset.zoom = button.dataset.view;
-          for (const control of figure.querySelectorAll('button[data-action="graphZoom"]'))
-            control.setAttribute('aria-pressed', String(control === button));
+          setGraphView(figure, button.dataset.view);
+          if (button.dataset.view === 'fit')
+            figure.querySelector('.pt4-graph-scroll').scrollTo(0, 0);
           return;
         }
         case 'casePicker':

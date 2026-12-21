@@ -659,3 +659,71 @@ main:has(.pt4-active) > .hero,
   border-inline-start: 2px solid var(--color-cv);
   background: var(--color-sand);
 }
+
+.pt4-demo :is(.pt4-context, .pt4-graph-toolbar) > label {
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.pt4-demo :is(.pt4-context, .pt4-graph-toolbar) select {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.pt4-demo .pt4-graph-toolbar > label {
+  flex: 1 1 10rem;
+}
+
+.pt4-demo .pt4-graph-scroll {
+  min-inline-size: 0;
+  overscroll-behavior-inline: contain;
+}
+
+.pt4-demo .pt4-graph-scroll:focus-visible {
+  outline-offset: -3px;
+}
+
+.pt4-demo .pt4-graph svg {
+  block-size: auto;
+  min-inline-size: min(100%, 340px, var(--pt4-natural));
+}
+
+.pt4-demo .pt4-graph[data-zoom='zoom'] svg {
+  inline-size: max(145%, calc(1.25 * var(--pt4-natural)));
+  max-inline-size: none;
+  margin-inline: 0;
+}
+
+.pt4-demo svg [data-isolated='true'] rect,
+.pt4-demo svg [data-edge-state='not-enabled'] > path:first-of-type {
+  stroke-dasharray: 2 4;
+}
+
+.pt4-demo svg [data-edge-state='candidate'] > path:first-of-type {
+  stroke: var(--color-tg);
+  stroke-dasharray: 10 3 2 3;
+  stroke-width: 2.5;
+}
+
+.pt4-demo svg [data-edge-state='condition'] > path:first-of-type {
+  stroke-dasharray: 3 2;
+}
+
+@media (min-width: 1280px) {
+  .pt4-demo .pt4-main[data-wide-graph]:has(.pt4-side) {
+    grid-template-columns: minmax(8.5rem, 0.65fr) minmax(0, 5fr);
+  }
+
+  .pt4-demo .pt4-main[data-wide-graph] > .pt4-side {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .pt4-demo .pt4-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+}

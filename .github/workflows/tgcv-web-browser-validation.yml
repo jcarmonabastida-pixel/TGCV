@@ -44,6 +44,17 @@ on:
           - A
           - AB
 
+      r4_phase:
+        description: Incremento autorizado de R2-FID-004
+        required: false
+        default: R
+        type: choice
+        options:
+          - R
+          - C
+          - D
+          - E
+
 permissions:
   contents: read
 
@@ -55,7 +66,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: ${{ inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'A' && fromJSON('["chromium"]') || fromJSON('["chromium","firefox","webkit"]') }}
+        browser: ${{ ((inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'A') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E')) && fromJSON('["chromium"]') || fromJSON('["chromium","firefox","webkit"]') }}
     defaults:
       run:
         shell: bash
@@ -90,7 +101,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           if [[ "$MODE" == pt4 ]]; then
             case "$CANDIDATE_BRANCH" in
-              web/pt4-demostrador-integrado-v06|web/pt4-demostrador-integrado-r2-fid|web/pt4-demostrador-integrado-r3-ab) ;;
+              web/pt4-demostrador-integrado-v06|web/pt4-demostrador-integrado-r2-fid|web/pt4-demostrador-integrado-r3-ab|web/pt4-demostrador-integrado-r4-cd) ;;
               *) exit 1 ;;
             esac
             test "$GITHUB_WORKFLOW_SHA" = "$CANDIDATE_SHA"
@@ -136,7 +147,7 @@ jobs:
           node --test scripts/book-sync/*.test.mjs
 
       - name: Probar motor y expediente PT4
-        if: inputs.mode == 'pt4' && matrix.browser == 'chromium'
+        if: inputs.mode == 'pt4' && matrix.browser == 'chromium' && (inputs.candidate_branch != 'web/pt4-demostrador-integrado-r4-cd' || inputs.r4_phase == 'E')
         working-directory: web
         run: |
           npm run test -- src/lib/demonstrator
@@ -145,7 +156,7 @@ jobs:
           node ../qa/pt4-i0/browser-fixtures.mjs
 
       - name: Verificar la web integrada y las referencias R2
-        if: inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab') && matrix.browser == 'chromium'
+        if: inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E')) && matrix.browser == 'chromium'
         working-directory: web
         run: |
           npm run check
@@ -159,7 +170,7 @@ jobs:
         run: npm run test -- src/lib/explore.test.ts
 
       - name: Generar previsualización aislada del libro
-        if: inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || (inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'AB')))
+        if: inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || (inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'AB') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E')))
         id: book
         working-directory: web
         env:
@@ -202,7 +213,7 @@ jobs:
           npm ci --engine-strict --strict-peer-deps --include=optional
 
       - name: Conservar evidencia de generación del libro
-        if: ${{ !cancelled() && (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || (inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'AB')))) }}
+        if: ${{ !cancelled() && (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || (inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'AB') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E')))) }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: book-generation-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -228,6 +239,7 @@ jobs:
           MODE: ${{ inputs.mode }}
           CANDIDATE_BRANCH: ${{ inputs.candidate_branch }}
           R3_PHASE: ${{ inputs.r3_phase }}
+          R4_PHASE: ${{ inputs.r4_phase }}
           BROWSER: ${{ matrix.browser }}
           PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/e2e
           TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
@@ -240,7 +252,11 @@ jobs:
             setpriv --no-new-privs npm exec -- playwright test \
               tests/e2e/pt4-demonstrator.spec.ts tests/a11y/pt4-demonstrator.spec.ts \
               --grep-invert Q27 --project="$BROWSER-desktop" --output=test-results/e2e
-          elif [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" =~ ^web/pt4-demostrador-integrado-(r2-fid|r3-ab)$ ]]; then
+          elif [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r4-cd && "$R4_PHASE" != E ]]; then
+            setpriv --no-new-privs npm exec -- playwright test \
+              tests/e2e/pt4-demonstrator.spec.ts tests/a11y/pt4-demonstrator.spec.ts \
+              --grep 'Q20|Q25|Q26|Q28|Q29' --project="$BROWSER-desktop" --output=test-results/e2e
+          elif [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" =~ ^web/pt4-demostrador-integrado-(r2-fid|r3-ab|r4-cd)$ ]]; then
             TGCV_BOOK_PREVIEW=1 setpriv --no-new-privs npm exec -- playwright test \
               tests/e2e/pt4-demonstrator.spec.ts tests/a11y/pt4-demonstrator.spec.ts \
               tests/e2e/experiment.spec.ts tests/e2e/home-bilingual.spec.ts tests/e2e/playground.spec.ts \
@@ -312,17 +328,20 @@ jobs:
           if-no-files-found: error
 
       - name: Comparar carga y operaciones R2 con la base
-        if: inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab') && matrix.browser == 'chromium'
+        if: inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd') && matrix.browser == 'chromium'
         working-directory: web
         env:
           R2_BROWSER: chromium
           CANDIDATE_BRANCH: ${{ inputs.candidate_branch }}
           R3_PHASE: ${{ inputs.r3_phase }}
+          R4_PHASE: ${{ inputs.r4_phase }}
           TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
         run: |
           baseline=34f9af293c731b0afbe52075dbf9a15663e7344a
           if [[ "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r3-ab ]]; then
             baseline=30ec83a77cab9d5d15118a2b466a45935c2e43a4
+          elif [[ "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r4-cd ]]; then
+            baseline=7f992c30930e80e12a5673b54946ba7f99742170
           fi
           evidence="$RUNNER_TEMP/r2-comparison"
           mkdir -p "$evidence"
@@ -344,14 +363,17 @@ jobs:
           curl --retry 5 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4372/ -o /dev/null
           if [[ "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r3-ab ]]; then
             setpriv --no-new-privs node ../qa/pt4-r3-ab/comparar.mjs http://127.0.0.1:4371/ http://127.0.0.1:4372/ "$evidence" "$R3_PHASE"
+          elif [[ "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r4-cd ]]; then
+            setpriv --no-new-privs node ../qa/pt4-r4-cd/comparar.mjs http://127.0.0.1:4371/ http://127.0.0.1:4372/ "$evidence" "$R4_PHASE"
+            if [[ "$R4_PHASE" != E ]]; then exit 0; fi
           fi
           setpriv --no-new-privs node ../qa/pt4-r2/performance.mjs http://127.0.0.1:4371/ http://127.0.0.1:4372/ > "$evidence/comparison.json"
 
       - name: Conservar comparación con la base R2
-        if: ${{ !cancelled() && inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab') && matrix.browser == 'chromium' }}
+        if: ${{ !cancelled() && inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd') && matrix.browser == 'chromium' }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
-          name: ${{ inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && 'r3-ab-comparison' || 'r2-comparison' }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && 'r3-ab-comparison' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && 'r4-cd-comparison' || 'r2-comparison' }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/r2-comparison/
           retention-days: 7
           if-no-files-found: warn

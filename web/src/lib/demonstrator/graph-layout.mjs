@@ -25,7 +25,11 @@ export function wrapGraphLabel(text, limit = 22) {
 function measuredNode(node) {
   const label = String(node.label ?? node.id);
   const lines = wrapGraphLabel(label);
-  const length = Math.max(0, ...lines.map((line) => textWidth(line, 14)));
+  const length = Math.max(
+    0,
+    ...lines.map((line) => textWidth(line, 14)),
+    textWidth(node.typeLabel ?? '', 10),
+  );
   const radius =
     node.type === 'state' ? Math.max(28, Math.hypot(length / 2, lines.length * 9) + 10) : 0;
   return {
@@ -76,7 +80,8 @@ function routing(nodes, links, height) {
     const dy = to.y - from.y;
     const distance = Math.hypot(dx, dy) || 1;
     const direction = link.from <= link.to ? 1 : -1;
-    const normal = point((-dy / distance) * direction, (dx / distance) * direction);
+    const normal =
+      dx || dy ? point((-dy / distance) * direction, (dx / distance) * direction) : point(0, -1);
     const middle = point((to.x + from.x) / 2, (to.y + from.y) / 2);
     const control = point(middle.x + normal.x * offset, middle.y + normal.y * offset);
     const start = anchor(from, control, link.bidirectional ? 8 : 1);
@@ -92,14 +97,21 @@ function routing(nodes, links, height) {
     const labelPoint = loop
       ? point(from.x, lift)
       : point((middle.x + control.x) / 2, (middle.y + control.y) / 2);
-    const positions = [0, -17, 17, -34, 34, -60, 60, -92, 92].flatMap((step) =>
-      [0, -30, 30, -70, 70].map((side) => ({
-        x: Math.max(width / 2 + 8, labelPoint.x + side),
-        y: Math.max(labelHeight / 2 + 8, labelPoint.y + step - 12),
-        width,
-        height: labelHeight,
-      })),
-    );
+    const tangent = point(dx / distance, dy / distance);
+    const positions = [16, -16, 29, -29, 46, -46, 70, -70, 96, -96]
+      .flatMap((away) =>
+        [0, -25, 25, -49, 49].map((along) => ({
+          x: Math.max(width / 2 + 8, labelPoint.x + normal.x * away + tangent.x * along),
+          y: Math.max(labelHeight / 2 + 8, labelPoint.y + normal.y * away + tangent.y * along),
+          width,
+          height: labelHeight,
+        })),
+      )
+      .sort(
+        (a, b) =>
+          Math.hypot(a.x - labelPoint.x, a.y - labelPoint.y) -
+          Math.hypot(b.x - labelPoint.x, b.y - labelPoint.y),
+      );
     let labelBox = positions.find((box) => !occupied.some((obstacle) => overlaps(box, obstacle)));
     if (!labelBox) {
       height += labelHeight + 8;
