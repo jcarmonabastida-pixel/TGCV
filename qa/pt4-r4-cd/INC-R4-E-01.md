@@ -1,0 +1,7 @@
+# INC-R4-E-01 · Sesión y recuperación
+
+Dirección observó desbordamiento horizontal en Nombre del caso y en el selector de paquetes JSON del panel lateral durante la revisión de E. El hallazgo inicial procede de la revisión humana. Se localizó el riesgo en el tamaño intrínseco de los controles nativos dentro de un contenedor flexible más estrecho, especialmente al abrir simultáneamente los desplegables del contexto.
+
+El correctivo `b39796557e2e9f45ef04408a22807c0e57e1df9d` organiza los controles de sesión en una sola columna capaz de encoger. Los formularios del panel lateral y sus campos se ajustan a su columna. El ajuste posterior conserva el campo de archivo nativo dentro del ancho disponible y muestra el nombre elegido en texto envolvente. También mantiene la selección al redibujar el panel por un cambio de ancho. [Segundo hallazgo y correctivo](INC-R4-E-04.md)
+
+El test `R4-E · formularios laterales contenidos y recuperación operable` abre el panel, mide límites y solapamientos, crea un caso con un nombre largo, exporta el expediente, selecciona el mismo paquete con un nombre de archivo largo, cruza el punto de corte de diseño, repite el cotejo y confirma la recuperación. Cubre los formularios y controles visibles en el estado probado del panel lateral, incluido el selector de casos guardados. La configuración acumulativa usa Chromium, Firefox y WebKit con escritorio 1440 × 900, tableta 768 × 1024 y móvil 390 × 844. [Capturas identificadas](indice-capturas.csv) · [Resultados por perfil](evidencias/E/incidencias-por-perfil.json)

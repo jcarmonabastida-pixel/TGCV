@@ -1,0 +1,50 @@
+{
+  "book-chromium": {
+    "preview": {
+      "status": "PREVIEW_ONLY",
+      "head": "080883f98846063b5338d477dd2a4cc9bde5dc2f",
+      "source": "080883f98846063b5338d477dd2a4cc9bde5dc2f",
+      "outputs": 376
+    },
+    "sync": {
+      "status": "STOP",
+      "determinism": "PASS",
+      "validation": "PASS"
+    },
+    "manifestSha256": "34e8dc93a1159ce2f493b87e6cb8b73b36930cfb4b88d9b1e139c7d8e1675132",
+    "editorialCommit": "5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f",
+    "entries": 472
+  },
+  "book-firefox": {
+    "preview": {
+      "status": "PREVIEW_ONLY",
+      "head": "080883f98846063b5338d477dd2a4cc9bde5dc2f",
+      "source": "080883f98846063b5338d477dd2a4cc9bde5dc2f",
+      "outputs": 376
+    },
+    "sync": {
+      "status": "STOP",
+      "determinism": "PASS",
+      "validation": "PASS"
+    },
+    "manifestSha256": "34e8dc93a1159ce2f493b87e6cb8b73b36930cfb4b88d9b1e139c7d8e1675132",
+    "editorialCommit": "5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f",
+    "entries": 472
+  },
+  "book-webkit": {
+    "preview": {
+      "status": "PREVIEW_ONLY",
+      "head": "080883f98846063b5338d477dd2a4cc9bde5dc2f",
+      "source": "080883f98846063b5338d477dd2a4cc9bde5dc2f",
+      "outputs": 376
+    },
+    "sync": {
+      "status": "STOP",
+      "determinism": "PASS",
+      "validation": "PASS"
+    },
+    "manifestSha256": "34e8dc93a1159ce2f493b87e6cb8b73b36930cfb4b88d9b1e139c7d8e1675132",
+    "editorialCommit": "5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f",
+    "entries": 472
+  }
+}

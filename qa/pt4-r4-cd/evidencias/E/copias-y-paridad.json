@@ -1,0 +1,26 @@
+{
+  "node": "v24.22.3",
+  "results": [
+    {
+      "fixture": "diamond",
+      "independentCopies": true,
+      "sourcePreserved": true,
+      "languageActionParity": true,
+      "renders": 504
+    },
+    {
+      "fixture": "clinic",
+      "independentCopies": true,
+      "sourcePreserved": true,
+      "languageActionParity": true,
+      "renders": 504
+    },
+    {
+      "fixture": "own",
+      "independentCopies": true,
+      "sourcePreserved": true,
+      "languageActionParity": true,
+      "renders": 504
+    }
+  ]
+}

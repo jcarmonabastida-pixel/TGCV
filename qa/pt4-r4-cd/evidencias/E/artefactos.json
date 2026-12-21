@@ -1,0 +1,48 @@
+{
+  "sha": "080883f98846063b5338d477dd2a4cc9bde5dc2f",
+  "run": "https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50764001009",
+  "archives": {
+    "book-chromium": {
+      "id": 17421384699,
+      "name": "book-generation-chromium-50764001009-1",
+      "sha256": "7fffb4d3ad2e689a015f2144f985f0548d919e874af461ce9349d3ee939c264d",
+      "size": 58555
+    },
+    "book-firefox": {
+      "id": 17423520205,
+      "name": "book-generation-firefox-50764001009-2",
+      "sha256": "652847c2ac8b22d189625c18cc7ef24475074b18b0f40c5e629cd8587f082d9b",
+      "size": 58558
+    },
+    "book-webkit": {
+      "id": 17421507248,
+      "name": "book-generation-webkit-50764001009-1",
+      "sha256": "a8a638d827dd015ca36fb7a49779f344b2cb7688daf022946c21397a3fff3130",
+      "size": 58556
+    },
+    "comparison": {
+      "id": 17421748391,
+      "name": "r4-cd-comparison-50764001009-1",
+      "sha256": "743f7e1b8e0da69f053c05d045564ce66a74cc21be67b3fc00442522823d0531",
+      "size": 7626869
+    },
+    "report-chromium": {
+      "id": 17421483332,
+      "name": "playwright-e2e-chromium-50764001009-1",
+      "sha256": "5a3605ec620dcfbe9427fa2fb8619b969498c1b6d758744a7cf1968e7d2eca97",
+      "size": 25161322
+    },
+    "report-firefox": {
+      "id": 17423285544,
+      "name": "playwright-e2e-firefox-50764001009-2",
+      "sha256": "83b87b1cc3e911f7350b00d5c6edc314f2a3b722ebe9112985d1dd39f2a6bb55",
+      "size": 28945218
+    },
+    "report-webkit": {
+      "id": 17421884486,
+      "name": "playwright-e2e-webkit-50764001009-1",
+      "sha256": "43b2c133f2c4c9912092defa265ea2ee0c939724dc3b21e7eab28cb49efae16f",
+      "size": 18939836
+    }
+  }
+}

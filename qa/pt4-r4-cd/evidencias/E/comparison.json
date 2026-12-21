@@ -1,0 +1,105 @@
+{
+  "engine": "159.0.8154.6",
+  "runs": [
+    {
+      "name": "baseline",
+      "route": "/",
+      "load": {
+        "responseEnd": 4,
+        "loadEventEnd": 168.29999999993015,
+        "transferred": 783937,
+        "deferredBeforeOpen": true
+      },
+      "timings": null
+    },
+    {
+      "name": "baseline",
+      "route": "/en/",
+      "load": {
+        "responseEnd": 2.400000000023283,
+        "loadEventEnd": 175.70000000006985,
+        "transferred": 783599,
+        "deferredBeforeOpen": true
+      },
+      "timings": null
+    },
+    {
+      "name": "baseline",
+      "route": "/experimenta/",
+      "load": {
+        "responseEnd": 2.199999999953434,
+        "loadEventEnd": 49.699999999953434,
+        "transferred": 218102,
+        "deferredBeforeOpen": true
+      },
+      "timings": {
+        "openingMs": 120.18794000000003,
+        "explorationMs": 78.26503900000012
+      }
+    },
+    {
+      "name": "baseline",
+      "route": "/en/experiment/",
+      "load": {
+        "responseEnd": 3.900000000023283,
+        "loadEventEnd": 65.09999999997672,
+        "transferred": 217881,
+        "deferredBeforeOpen": true
+      },
+      "timings": {
+        "openingMs": 103.04054100000008,
+        "explorationMs": 70.96375700000021
+      }
+    },
+    {
+      "name": "candidate",
+      "route": "/",
+      "load": {
+        "responseEnd": 4.699999999953434,
+        "loadEventEnd": 96.09999999997672,
+        "transferred": 783937,
+        "deferredBeforeOpen": true
+      },
+      "timings": null
+    },
+    {
+      "name": "candidate",
+      "route": "/en/",
+      "load": {
+        "responseEnd": 3.299999999930151,
+        "loadEventEnd": 111.09999999997672,
+        "transferred": 783599,
+        "deferredBeforeOpen": true
+      },
+      "timings": null
+    },
+    {
+      "name": "candidate",
+      "route": "/experimenta/",
+      "load": {
+        "responseEnd": 3.1000000000931323,
+        "loadEventEnd": 51.60000000009313,
+        "transferred": 220906,
+        "deferredBeforeOpen": true
+      },
+      "timings": {
+        "openingMs": 130.29342300000008,
+        "explorationMs": 72.97785299999987
+      }
+    },
+    {
+      "name": "candidate",
+      "route": "/en/experiment/",
+      "load": {
+        "responseEnd": 2.199999999953434,
+        "loadEventEnd": 82.40000000002328,
+        "transferred": 220685,
+        "deferredBeforeOpen": true
+      },
+      "timings": {
+        "openingMs": 101.06982900000003,
+        "explorationMs": 121.35378100000025
+      }
+    }
+  ]
+}

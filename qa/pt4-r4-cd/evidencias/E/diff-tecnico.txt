@@ -1,0 +1,9 @@
+M	.github/workflows/tgcv-web-browser-validation.yml
+M	web/src/components/demonstrator/IntegratedDemonstrator.astro
+M	web/src/lib/demonstrator/browser.mjs
+M	web/src/lib/demonstrator/demonstrator.css
+A	web/src/lib/demonstrator/journey-copy.mjs
+M	web/src/lib/demonstrator/presentation.mjs
+M	web/tests/a11y/pt4-demonstrator.spec.ts
+M	web/tests/e2e/pt4-demonstrator.spec.ts
+A	web/tests/e2e/pt4-journeys.spec.ts

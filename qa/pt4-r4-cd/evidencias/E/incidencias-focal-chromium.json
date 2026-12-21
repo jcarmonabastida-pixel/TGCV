@@ -1,0 +1,74 @@
+[
+  {
+    "engine": "chromium",
+    "project": "chromium-desktop",
+    "title": "R4-E · formularios laterales contenidos y recuperación operable",
+    "attempts": [
+      "passed"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "project": "chromium-desktop",
+    "title": "R4-E · entrada visible con sesión previa y creación propia directa",
+    "attempts": [
+      "passed"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "project": "chromium-desktop",
+    "title": "R4-E · siete copias guardadas distinguibles sin alterar sus expedientes",
+    "attempts": [
+      "passed"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "project": "chromium-tablet",
+    "title": "R4-E · formularios laterales contenidos y recuperación operable",
+    "attempts": [
+      "passed"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "project": "chromium-tablet",
+    "title": "R4-E · entrada visible con sesión previa y creación propia directa",
+    "attempts": [
+      "passed"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "project": "chromium-tablet",
+    "title": "R4-E · siete copias guardadas distinguibles sin alterar sus expedientes",
+    "attempts": [
+      "passed"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "project": "chromium-mobile",
+    "title": "R4-E · formularios laterales contenidos y recuperación operable",
+    "attempts": [
+      "passed"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "project": "chromium-mobile",
+    "title": "R4-E · entrada visible con sesión previa y creación propia directa",
+    "attempts": [
+      "passed"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "project": "chromium-mobile",
+    "title": "R4-E · siete copias guardadas distinguibles sin alterar sus expedientes",
+    "attempts": [
+      "passed"
+    ]
+  }
+]

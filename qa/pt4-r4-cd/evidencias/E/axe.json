@@ -1,0 +1,639 @@
+[
+  {
+    "engine": "chromium",
+    "project": "chromium-desktop",
+    "title": "Q28 · keyboard, live feedback and axe in es",
+    "url": "http://127.0.0.1:4322/experimenta/",
+    "version": "4.14.1",
+    "sha256": "9afd6ba4dc121c8d9165aba310e93a8702ee89f56be7088aaebebdd25c927e63",
+    "violations": [],
+    "incomplete": [
+      {
+        "rule": "color-contrast",
+        "targets": [
+          [
+            "tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "tspan[x=\"66\"]"
+          ],
+          [
+            "tspan[y=\"111\"]"
+          ],
+          [
+            "tspan[y=\"197\"]"
+          ],
+          [
+            "tspan[x=\"330\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "project": "chromium-desktop",
+    "title": "Q28 · keyboard, live feedback and axe in en",
+    "url": "http://127.0.0.1:4322/en/experiment/",
+    "version": "4.14.1",
+    "sha256": "b1f4ee69badd215e8bdef8c2e363c4a3d38d0671d6c613ab92effc56611fb625",
+    "violations": [],
+    "incomplete": [
+      {
+        "rule": "color-contrast",
+        "targets": [
+          [
+            "tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "tspan[x=\"66\"]"
+          ],
+          [
+            "tspan[y=\"111\"]"
+          ],
+          [
+            "tspan[y=\"197\"]"
+          ],
+          [
+            "tspan[x=\"330\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "project": "chromium-tablet",
+    "title": "Q28 · keyboard, live feedback and axe in es",
+    "url": "http://127.0.0.1:4322/experimenta/",
+    "version": "4.14.1",
+    "sha256": "1506a3a9c1768bc7c4fa6a5f0b4d3ebbeaa19f80579a1d25e6e632a43a110273",
+    "violations": [],
+    "incomplete": [
+      {
+        "rule": "color-contrast",
+        "targets": [
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "project": "chromium-tablet",
+    "title": "Q28 · keyboard, live feedback and axe in en",
+    "url": "http://127.0.0.1:4322/en/experiment/",
+    "version": "4.14.1",
+    "sha256": "7a1b4a16d9ae6100979989de50fa27a48693cfca76d570744b7f1d0836264c79",
+    "violations": [],
+    "incomplete": [
+      {
+        "rule": "color-contrast",
+        "targets": [
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "project": "chromium-mobile",
+    "title": "Q28 · keyboard, live feedback and axe in es",
+    "url": "http://127.0.0.1:4322/experimenta/",
+    "version": "4.14.1",
+    "sha256": "3a4e94161d9dee63c6bb082cd58c11c654a380f21f896939578484bf68618145",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "engine": "chromium",
+    "project": "chromium-mobile",
+    "title": "Q28 · keyboard, live feedback and axe in en",
+    "url": "http://127.0.0.1:4322/en/experiment/",
+    "version": "4.14.1",
+    "sha256": "8b7d6d67d0ee31db1852690427da6aacfb638e14dc4882bcabe351ec06435cb9",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "engine": "firefox",
+    "project": "firefox-desktop",
+    "title": "Q28 · keyboard, live feedback and axe in en",
+    "url": "http://127.0.0.1:4322/en/experiment/",
+    "version": "4.14.1",
+    "sha256": "597f5894c8bd1e92ec3fb76ba5cebf633c5c53edadc08eca53b0b974a67834f7",
+    "violations": [],
+    "incomplete": [
+      {
+        "rule": "color-contrast",
+        "targets": [
+          [
+            "tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "tspan[x=\"66\"]"
+          ],
+          [
+            "tspan[y=\"111\"]"
+          ],
+          [
+            "tspan[y=\"197\"]"
+          ],
+          [
+            "tspan[x=\"330\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "firefox",
+    "project": "firefox-tablet",
+    "title": "Q28 · keyboard, live feedback and axe in es",
+    "url": "http://127.0.0.1:4322/experimenta/",
+    "version": "4.14.1",
+    "sha256": "2ee3113f98282350d1a5f7b7c8974c948664c2a442f4cf4bc531eff5708d8dc7",
+    "violations": [],
+    "incomplete": [
+      {
+        "rule": "color-contrast",
+        "targets": [
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "firefox",
+    "project": "firefox-tablet",
+    "title": "Q28 · keyboard, live feedback and axe in en",
+    "url": "http://127.0.0.1:4322/en/experiment/",
+    "version": "4.14.1",
+    "sha256": "c8acbfeed3a3f778b307bbd99e60fecb72f9fd9fcd18246db59578840baf0f39",
+    "violations": [],
+    "incomplete": [
+      {
+        "rule": "color-contrast",
+        "targets": [
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "firefox",
+    "project": "firefox-mobile",
+    "title": "Q28 · keyboard, live feedback and axe in en",
+    "url": "http://127.0.0.1:4322/en/experiment/",
+    "version": "4.14.1",
+    "sha256": "b11ee3fde6d37efd2282300b0d9b8a434f7699f130c88acfd201b912ae1b5011",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "engine": "webkit",
+    "project": "webkit-desktop",
+    "title": "Q28 · keyboard, live feedback and axe in es",
+    "url": "http://127.0.0.1:4322/experimenta/",
+    "version": "4.14.1",
+    "sha256": "298be7c1b61815cd353b90967d0eb7b1c23741bc2e070cab9d932eae54d09ddf",
+    "violations": [],
+    "incomplete": [
+      {
+        "rule": "color-contrast",
+        "targets": [
+          [
+            ".pt4-instrument-picker > details > summary"
+          ],
+          [
+            "tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "tspan[x=\"66\"]"
+          ],
+          [
+            "tspan[y=\"111\"]"
+          ],
+          [
+            "tspan[y=\"197\"]"
+          ],
+          [
+            "tspan[x=\"330\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "project": "webkit-desktop",
+    "title": "Q28 · keyboard, live feedback and axe in en",
+    "url": "http://127.0.0.1:4322/en/experiment/",
+    "version": "4.14.1",
+    "sha256": "487d3f3a4aefcf74e93b09cfc2881e87eb656eb618e9b624b7434980b04ccefc",
+    "violations": [],
+    "incomplete": [
+      {
+        "rule": "color-contrast",
+        "targets": [
+          [
+            "tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "tspan[x=\"66\"]"
+          ],
+          [
+            "tspan[y=\"111\"]"
+          ],
+          [
+            "tspan[y=\"197\"]"
+          ],
+          [
+            "tspan[x=\"330\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "project": "webkit-tablet",
+    "title": "Q28 · keyboard, live feedback and axe in es",
+    "url": "http://127.0.0.1:4322/experimenta/",
+    "version": "4.14.1",
+    "sha256": "61a2ea2762211498e5e17ac33d0c5f0f42bedd3343c3d8d4a7adf82ebd47d1e9",
+    "violations": [],
+    "incomplete": [
+      {
+        "rule": "color-contrast",
+        "targets": [
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo de referencia\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Grafo alternativo\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "project": "webkit-tablet",
+    "title": "Q28 · keyboard, live feedback and axe in en",
+    "url": "http://127.0.0.1:4322/en/experiment/",
+    "version": "4.14.1",
+    "sha256": "8c4f340fab19f60009fc8bc98ae0c154bbce1b0ee2b0c49b90163f46d297212b",
+    "violations": [],
+    "incomplete": [
+      {
+        "rule": "color-contrast",
+        "targets": [
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Reference graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ab\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_ac\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"123.01761237194427\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_bd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"99.92615890922428\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-link-id=\"t_cd\"][data-edge-state=\"\"] > .pt4-edge-label > tspan[x=\"272.98238762805573\"][y=\"198.07384109077572\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"A\"][data-initial=\"true\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"66\"][y=\"154\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"B\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"111\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"C\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[y=\"197\"][x=\"198\"]"
+          ],
+          [
+            "svg[role=\"img\"][aria-label=\"Alternative graph\"][viewBox=\"0 0 406 298\"] > g[data-node-id=\"D\"][data-initial=\"false\"][data-node-kind=\"state\"] > .pt4-node-label > tspan[x=\"330\"][y=\"154\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "project": "webkit-mobile",
+    "title": "Q28 · keyboard, live feedback and axe in es",
+    "url": "http://127.0.0.1:4322/experimenta/",
+    "version": "4.14.1",
+    "sha256": "c70f2b49e9156b52df8568bb19b5384c9b289b658cf6d1d8dfac0606ba107bcb",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "engine": "webkit",
+    "project": "webkit-mobile",
+    "title": "Q28 · keyboard, live feedback and axe in en",
+    "url": "http://127.0.0.1:4322/en/experiment/",
+    "version": "4.14.1",
+    "sha256": "ec8868e0deefa1104356b697e6ffc2b3dfe973a715e10e993b555cf0a2023832",
+    "violations": [],
+    "incomplete": []
+  }
+]

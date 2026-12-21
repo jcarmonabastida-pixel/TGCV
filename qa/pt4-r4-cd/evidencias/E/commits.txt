@@ -1,0 +1,23 @@
+640a971338d1448b4aedbb6d6f5529ec54e86477 fix(pt4): resolve A+B workspace and graph reservations
+f388abfd97db74453fcc8056fcee9207d4ecc146 test(pt4): correct numeric selector and scope focal browser install
+4eeaa84299a541a43cdc25c033feead3c0c28b04 fix(pt4): keep graph width unconstrained during zoom
+bc465457504191149ac99e56787f7c2a70f1ab65 fix(pt4): calculate expanded graph size from the viewport and view box
+c2fe07331b9fd17b0a68e180d1ada30a5cdee9ef fix(pt4): zoom the graph canvas inside its scroll region
+2c017805ea995d9b5354f4e9f4e7be842e545f42 fix(pt4): give the expanded scroll canvas an explicit minimum width
+9367afce49c5fbd2e16d2845455ccb374d390b4b test(pt4): verify SVG geometry independently of font rasterization
+5f4e154ad13fe362e10c8022c17621db0a722c67 test(pt4): measure both scale modes after browser paint
+9f790d941f6f22362de22c60138dfcb56360cd27 fix(pt4): contain structured selectors at the smallest workspace width
+b30343199c54d59c8799382d2f4e55c223bc9bbd fix(pt4): keep congested relationship captions identifiable near the edge
+a4ea6bc53e6205465915661c30c2b73878ea1529 docs(pt4): preserve verified R results and budget checkpoint
+4e6a4e91d5f5f242a1ecd011f9ed7856ca397421 feat(pt4): connect instrument comparison, trace inspection and contextual valuation
+dd38d01c9e7021a6fcee116f5907be0b939958f7 fix(pt4): surface conflicting evidence and keep current ranking in context
+6c16b0c63bfd57365e28d47ea03c926c76288524 docs(pt4): preserve verified C checkpoint and capacity hold before D
+8de494ae84df586d569744e30abdf1de68b32e93 feat(pt4): guide Diamond and CLINIC journeys through existing case work
+25afe256778213dfc20e4b1dd7f8006d15c9adab docs(pt4): preserve verified guided journeys and temporal oracle
+d480813433eef4f84a0c178789a5846781d01cf5 test(pt4): prepare cumulative acceptance and comparative journey evidence
+b39796557e2e9f45ef04408a22807c0e57e1df9d fix(pt4): contain sidebar session and recovery controls on all viewports
+61d3ea874fdf1c786bc4faf17b1309fbd1a60a5e fix(pt4): start from case choices and make saved-session recovery explicit
+3e80e9dcb40b1aaa936c0ffa959bc17290aa227a test(pt4): match the canonical case-choice heading
+b6cc459474d4083aca9778046772e9884843bdb9 style(pt4): format the entry regression assertion
+685e121c092f247a07d90e90f12a345a39f4d1f2 fix(pt4): distinguish saved copies and contain the JSON picker
+080883f98846063b5338d477dd2a4cc9bde5dc2f Conserva el paquete JSON seleccionado cuando se redibuja el panel

@@ -1,0 +1,76 @@
+{
+  "metodo": "Luminancia relativa sRGB, pares de tokens opacos. No cubre transparencias, estados gráficos compuestos ni foco real.",
+  "fuente": "web/src/styles/tokens.css",
+  "muestras": [
+    {
+      "tema": "claro",
+      "elemento": "Texto de la guía",
+      "primer_plano": "#242b31",
+      "fondo": "#eef4f3",
+      "relacion": 12.881
+    },
+    {
+      "tema": "claro",
+      "elemento": "Borde de la guía",
+      "primer_plano": "#176b78",
+      "fondo": "#eef4f3",
+      "relacion": 5.533
+    },
+    {
+      "tema": "claro",
+      "elemento": "Texto de intervención",
+      "primer_plano": "#242b31",
+      "fondo": "#fff",
+      "relacion": 14.335
+    },
+    {
+      "tema": "claro",
+      "elemento": "Contorno de grafo",
+      "primer_plano": "#176b78",
+      "fondo": "#fff",
+      "relacion": 6.157
+    },
+    {
+      "tema": "claro",
+      "elemento": "Indicador en grafo",
+      "primer_plano": "#9c542f",
+      "fondo": "#fff",
+      "relacion": 5.641
+    },
+    {
+      "tema": "oscuro",
+      "elemento": "Texto de la guía",
+      "primer_plano": "#e6e9ec",
+      "fondo": "#20363b",
+      "relacion": 10.429
+    },
+    {
+      "tema": "oscuro",
+      "elemento": "Borde de la guía",
+      "primer_plano": "#83c9d0",
+      "fondo": "#20363b",
+      "relacion": 6.797
+    },
+    {
+      "tema": "oscuro",
+      "elemento": "Texto de intervención",
+      "primer_plano": "#e6e9ec",
+      "fondo": "#20262c",
+      "relacion": 12.532
+    },
+    {
+      "tema": "oscuro",
+      "elemento": "Contorno de grafo",
+      "primer_plano": "#83c9d0",
+      "fondo": "#20262c",
+      "relacion": 8.167
+    },
+    {
+      "tema": "oscuro",
+      "elemento": "Indicador en grafo",
+      "primer_plano": "#e6ad89",
+      "fondo": "#20262c",
+      "relacion": 7.784
+    }
+  ]
+}

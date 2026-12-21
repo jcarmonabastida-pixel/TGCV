@@ -1,0 +1,26 @@
+{
+  "chromium": {
+    "total": 207,
+    "expected": 159,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 48,
+    "ok": true
+  },
+  "firefox": {
+    "total": 207,
+    "expected": 133,
+    "unexpected": 2,
+    "flaky": 0,
+    "skipped": 72,
+    "ok": false
+  },
+  "webkit": {
+    "total": 207,
+    "expected": 135,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 72,
+    "ok": true
+  }
+}
