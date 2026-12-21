@@ -1,7 +1,7 @@
 # R2-FID-005 — Mandato único de rediseño interactivo y recepción candidata R5
 
-**Versión:** 0.1 definitiva para autorización · revisión 1 (conformidad de diseño incorporada) · 2026-12-21 (Europe/Madrid).  
-**Estado:** preparación y custodia autorizadas; **NO LANZADO / EJECUCIÓN NO AUTORIZADA**. Dirección ha aprobado el planteamiento B y las nueve composiciones de R5-DISENO-001 v0.1; no la recarga ni la ejecución de este mandato. Puerta de diseño resuelta; disponibilidad presupuestaria y lanzamiento pendientes.  
+**Versión:** 0.1 definitiva para autorización · revisión 2 (conformidad y capacidad actualizadas) · 2026-12-21 (Europe/Madrid).  
+**Estado:** preparación y custodia autorizadas; **NO LANZADO / EJECUCIÓN NO AUTORIZADA**. Dirección ha aprobado el planteamiento B y las nueve composiciones de R5-DISENO-001 v0.1; no la recarga ni la ejecución de este mandato. Puerta de diseño resuelta; disponibilidad presupuestaria favorable según ADM-001, límite efectivo y lanzamiento pendientes.  
 **Ámbito:** PT4.7 / PT4.9 / PT4.10, sobre R4; coordinación de materiales de PT4.11 / PT2.7 y validación integrada en relación con PT5.1. No cierre de estos WP, publicación, modificación de main, merge, actualización TRACK ni aceptación final.  
 **Destinatario:** Codex (ejecutor), con Dirección como autoridad de alcance, diseño, presupuesto y recepción.
 
@@ -112,9 +112,9 @@ Mantener matrices completas de 63 FID, 113 HV históricas, ocho AB-R, 254 requis
 
 ## 8. Presupuesto y controles · no autorización de consumo
 
-Último saldo comunicado por Dirección 21-12-2026: **131 créditos visibles**, cuota cinco horas 100 % restante, semanal 39 % restante, reserva histórica **110** no autorizada para consumir; margen **21** antes de recarga. Intención personal de recarga **20 EUR** (no confirmada). Créditos añadidos desconocidos. No convertir euros ni cuota a créditos sin lectura real; no asumir compra o saldo ni atribución de consumo por tarea/modelo. El contador es compartido con Chat y Codex; caída neta frente a lectura previa 148→131 = 17, no telemetría de este mandato.
+Último saldo comunicado por Dirección 21-12-2026: **631 créditos visibles**, cuota cinco horas 85 % restante, semanal 35 % restante, reserva histórica **110** no autorizada para consumir; margen **521**. Incremento neto 131→631 = 500, sin inferir compra, precio ni consumo atribuible. No convertir cuota a créditos sin lectura real; contador compartido Chat/Codex. Disponibilidad favorable para envolvente orientativa, según ADM-001 §4.
 
-Envolvente preliminar B: 160–220 créditos (incluye 30–40 de contingencia); no predicción empírica ni autorización. Si toda ella consumiera créditos y se preservara reserva, déficit teórico antes de recarga 139–199. Priorizar cuota ordinaria, minimizar tareas duplicadas, recalibrar capacidad en admisión. Dirección fija límite de créditos autorizados y reserva **tras** lectura real, posible recarga, cuota 5 h/semanal; no comprar ni recargar ni declarar disponibilidad. 
+Envolvente preliminar B: 160–220 créditos (incluye 30–40 de contingencia); no predicción empírica ni autorización. Si se consumieran 220 créditos, saldo teórico 411, margen sobre reserva 301; con 160, saldo 471, margen 361. Propuesta de límite máximo 220 para autorización expresa, no se necesita recarga adicional con esta envolvente. Priorizar cuota ordinaria, minimizar tareas duplicadas, recalibrar capacidad en admisión. Dirección fija límite de créditos autorizados y reserva **tras** lectura real, posible recarga, cuota 5 h/semanal; no comprar ni recargar ni declarar disponibilidad. 
 En admisión/M0/M1/M2/M3/pre-QA/M5 anotar lectura comunicada, hora, diferencia neta, alcance y evidencia, capacidad restante y previsión responsable. Si no observable, pedir lectura y no continuar gastando por inferencia. Pausa controlada y evidencia recuperable si límite autorizado/reserva en riesgo, insuficiencia para terminar QA, necesidad de cambio científico/contrato, bloqueo crítico, divergencia de diseño o alcance. No utilizar reserva sin autorización expresa, ni reducir calidad/criterios por presupuesto. Mantener razonamiento/esfuerzo adecuados y modo de coste acordado en lanzamiento; confirmar opciones reales disponibles sin suponer tasas.
 
 ## 9. Paquete de salida y recepción
@@ -128,10 +128,11 @@ Nuevo expediente propuesto `qa/pt4-r5-interactive/`, inmutables R4 y anteriores.
 6. Revisión humana breve y suficiente: tareas críticas de §5, primera experiencia, capacidad de editar desde superficie, interpretación, foco/teclado/lector/táctil, recuperación (incl. perfil histórico), web completa y reserva Firefox. Lista priorizada de ajustes finales con gravedad y evidencia. Evitar obligar a Dirección a repetir formularios diagnosticados.
 7. Informe presupuestario con lecturas y alcance, no consumo inventado. Parada si se requiere otra decisión. No merge, main, publicación, cierre WP ni TRACK.
 
-La conformidad de Dirección con este documento habilita únicamente lo autorizado de forma expresa en un acto posterior. No lanzar por detectar la palabra «mandato» ni por disponer de acceso. Estado actual: **NO LANZADO**. El diseño B y las nueve composiciones específicas v0.1 están aprobados; falta confirmar capacidad real y autorización expresa de lanzamiento. La recepción final sigue siendo de Dirección (PT4.11).
+La conformidad de Dirección con este documento habilita únicamente lo autorizado de forma expresa en un acto posterior. No lanzar por detectar la palabra «mandato» ni por disponer de acceso. Estado actual: **NO LANZADO**. El diseño B y las nueve composiciones específicas v0.1 están aprobados; disponibilidad presupuestaria favorable con la lectura de 631; falta autorización expresa del límite efectivo y lanzamiento. La recepción final sigue siendo de Dirección (PT4.11).
 
 ## 10. Historial
 
 2026-12-21 v0.1: Dirección solicita preparar mandato único definitivo sin lanzarlo; fuente vinculante Experience v0.4 y HV-003 v0.3, opción B; saldo 148 créditos comunicado, 20 EUR previstos, reserva histórica 110. Custodia documental solamente. No ejecución ni lanzamiento, código, QA, compra, modificación de rama candidata, cierre ni TRACK.
 
 2026-12-21 revisión 1: «Acepto el diseño. Persistelo». Se incorpora el boceto R5-DISENO-001 v0.1 exacto como fuente de diseño vinculante y dictamen ADM-001, sin modificar las catorce condiciones de entrega, alcance C01–C12, presupuesto orientativo ni garantías de recepción. Última lectura presupuestaria comunicada 131 créditos/100 % 5 h/39 % semanal; no se autoriza recarga, ejecución ni lanzamiento.
+2026-12-21 revisión 2: Dirección comunica 631 créditos, 85 % cinco horas y 35 % semanal. Disponibilidad favorable para 160–220 con reserva 110; se propone techo 220, pendiente autorización expresa. No lanzamiento, compra, código, QA ni TRACK.

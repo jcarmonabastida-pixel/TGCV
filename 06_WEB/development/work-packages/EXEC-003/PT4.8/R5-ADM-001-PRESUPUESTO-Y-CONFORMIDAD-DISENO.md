@@ -1,10 +1,10 @@
 # R5-ADM-001 · Control previo de capacidad y propuesta de composiciones
 
-**Fecha:** 2026-12-21 (Europe/Madrid). **Estado:** diseño aceptado por Dirección; capacidad presupuestaria y lanzamiento pendientes. Revisión 1 de conformidad, 2026-12-21.  
+**Fecha:** 2026-12-21 (Europe/Madrid). **Estado:** diseño aceptado y disponibilidad presupuestaria suficiente respecto de la envolvente orientativa; autorización de consumo y lanzamiento pendientes. Revisión 2, 2026-12-21.  
 **Mandato:** [R2-FID-005 v0.1](https://github.com/jcarmonabastida-pixel/TGCV/blob/229c3635fe52679d25045e890e2923908f51c384/06_WEB/development/work-packages/EXEC-003/PT4.8/R2-FID-005-MANDATO-CORRECTIVO-INTERACTIVO-R5-v01.md).  
 **Fuentes:** [Experience v0.4](TGCV_WEB_DEMONSTRATOR_EXPERIENCE.md), [HV-003 v0.3](R2-HV-003-CRITERIO-EXPERIENCIA-Y-REVISION-R4.md), [sistema visual](sistema-visual.md) §§64–79 e [instrumentos](instrumentos.md) §§36–46. Cotejo de identidad, composición escritorio/tableta/móvil y representaciones con fuente visual recuperada, pp. 78–81 y 92–93, conservando el criterio B. Canónicos de Experience y HV-003 conservados; mandato actualizado en este mismo depósito documental para incorporar la conformidad.
 
-## 1. Control de capacidad comunicado por Dirección
+## 1. Control histórico de capacidad comunicado por Dirección (131 créditos, superado por §4)
 
 | Indicador | Lectura |
 |---|---:|
@@ -50,4 +50,8 @@ Se han cotejado HTML y sintaxis JS (node --check); navegador Chromium local no e
 
 Resolver variantes restantes ES/EN, claro/oscuro, reflow, foco y popover adaptativo conforme a especificación, sin variar línea gráfica ni contratos; elevar únicamente desviaciones materiales. La revisión de diseño de M0 pasa a cotejo y adaptación técnica de la composición aprobada, no nueva ronda de diseño general. Conservar íntegros criterios y pruebas de recepción. No se afirma que la maqueta haya sido probada en todos los navegadores, que sus controles sean reales ni que se haya aceptado el producto.
 
-**Puerta de diseño: RESUELTA.** Puerta presupuestaria: PENDIENTE (131 créditos, cuota 5 h 100%, semanal 39%, reserva 110, última lectura comunicada; recarga no confirmada). Lanzamiento: NO AUTORIZADO. No lanzar Codex, modificar candidatura, comprar, publicar, modificar main, cerrar WP ni TRACK.
+**Puerta de diseño: RESUELTA.** Puerta de disponibilidad presupuestaria: FAVORABLE según nueva lectura de §4; autorización de consumo pendiente. Lanzamiento: NO AUTORIZADO. No lanzar Codex, modificar candidatura, comprar, publicar, modificar main, cerrar WP ni TRACK.
+
+## 4. Control actualizado de capacidad · FAVORABLE
+
+Dirección comunica 631 créditos visibles, cuota cinco horas 85 % restante y semanal 35 % restante (2026-12-21). Variación neta del saldo compartido desde 131: +500 créditos; no se presume modalidad, precio ni compra realizada. Reserva protegida 110, sin modificación. Margen sobre reserva 521. Envolvente del mandato 160–220 (incluida contingencia 30–40), propuesta de límite máximo 220 créditos para autorización expresa posterior. Incluso si toda la envolvente superior se consumiera como créditos, quedarían 411 de saldo y 301 por encima de reserva; si se consumieran 160, saldo 471, margen 361. No requiere recarga adicional en esta planificación; cuota ordinaria primero. No garantiza consumo efectivo ni latencia, no autoriza gastar ni comprar. Controlar capacidad en cada checkpoint, reservar fondos para QA y detenerse ante riesgo de superar el límite autorizado. **Disponibilidad favorable; autorización de lanzamiento y límite efectivo pendientes.**
