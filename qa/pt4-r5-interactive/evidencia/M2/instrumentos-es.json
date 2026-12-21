@@ -1,0 +1,76 @@
+{
+  "browser": "Chrome Cloud",
+  "lang": "es",
+  "viewport": {
+    "height": 757,
+    "theme": "light",
+    "width": 1180
+  },
+  "checks": [
+    {
+      "instrument": "Modelizar",
+      "result": "Actor A → Actor B\n\nFlujo\n\nEditar relación\nIdentificador",
+      "svgRelations": 1
+    },
+    {
+      "instrument": "Experimentar",
+      "preview": "Vista previa · 4 estados alcanzables · 2 trayectorias hacia D.",
+      "metric": "4"
+    },
+    {
+      "instrument": "Explorar",
+      "transfer": "A → C Retirar\nC → D Retirar"
+    },
+    {
+      "instrument": "Realizar",
+      "success": "Paso A → C restaurado  Completado · Estado final D ",
+      "block": "1. A × · A → C Deshabilitada en este escenario",
+      "remaining": "Sin ejecutar · C → D"
+    },
+    {
+      "instrument": "Valorar",
+      "synthetic": [
+        [
+          "value",
+          "D"
+        ],
+        [
+          "unit",
+          "Estado del modelo"
+        ],
+        [
+          "observedAt",
+          "2026-12-21"
+        ],
+        [
+          "source",
+          "Motor TGCV · simulación tgcv-integrated-temporal-001 · diamond-restored"
+        ],
+        [
+          "uncertainty",
+          "Resultado sintético condicionado al modelo, al escenario y a la secuencia. Sin medición empírica."
+        ]
+      ],
+      "result": "Resultado registrado\n\nD Estado del modelo · Sintético · Paso A → C restaurado\n\nFecha\tFuente\tIncertidumbre\n2026-12-21\tMotor TGCV · simulación tgcv-integrated-temporal-001 · diamond-restored\tResultado sintético condicionado al modelo, al escenario y a la secuencia. Sin medición empírica.\n\nSin valoración para la perspectiva seleccionada."
+    },
+    {
+      "instrument": "Evaluar",
+      "options": [
+        "Criterio",
+        "Mantener y medir",
+        "Aumentar capacidad"
+      ],
+      "status": "Abstención · Información insuficiente para emitir un juicio.",
+      "authorisations": 0
+    },
+    {
+      "instrument": "Realizar CLINIC",
+      "plan": "A7 · Propuesta ficticia\n\nAutorización de ejecución pendiente.\n\nActuaciones\tResponsable\tDependencias\tRecursos\tSalvaguardas\nValidar línea base y roles. Proponer revisión diaria, asignación de seguimiento y escalado conforme a reglas vigentes. Revisar acceso, prioridad y carga durante el piloto y al cierre.\tCoordinación QA · propuesta\tDefiniciones, capacidad, datos, responsables, criterios previos y autorización formal antes de iniciar.\tTiempo del equipo y acceso autorizado al sistema de registro. Capacidad y datos pendientes de confirmar.\tMantener las reglas de prioridad. Acordar controles de privacidad, carga, calidad y parada.\nEditar la propuesta de plan",
+      "effective": 0
+    },
+    {
+      "instrument": "Valorar CLINIC",
+      "indicators": "Indicadores ficticios\nDemoras\nReferencia · 56/200 · 28%\nSeguimiento · 36/200 · 18%\n−10 pp\nPrioridad a tiempo\nReferencia · 48/50 · 96%\nSeguimiento · 48/50 · 96%\n0 pp\nDevoluciones\nReferencia · 30/200 · 15%\nSeguimiento · 24/200 · 12%\n−3 pp\n\nDos periodos ficticios de cuatro semanas. El denominador de prioridad es supuesto. El aumento de carga es cualitativo y falta una medida comparable. La cobertura y la equidad están sin determinar. Las diferencias no permiten atribuir causalidad, eficacia, seguridad, valor global ni el cambio de devoluciones a O2."
+    }
+  ]
+}
