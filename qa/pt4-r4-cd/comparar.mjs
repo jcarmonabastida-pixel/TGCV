@@ -82,6 +82,17 @@ async function reflow(workspace) {
   });
 }
 
+async function scale(figure, view) {
+  await figure.locator(`[data-view=${view}]`).press("Enter");
+  await figure.locator(`[data-view=${view}][aria-pressed=true]`).waitFor();
+  await figure.evaluate(
+    () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+}
+
 async function graphMetrics(figure) {
   return figure.evaluate((element) => {
     const svg = element.querySelector("svg");
@@ -159,13 +170,7 @@ async function sampleVsm(url, label, lang, theme) {
           const variants = [];
           for (const figure of figures) {
             const fit = await graphMetrics(figure);
-            await figure.locator("[data-view=zoom]").press("Enter");
-            await page.evaluate(
-              () =>
-                new Promise((resolve) =>
-                  requestAnimationFrame(() => resolve()),
-                ),
-            );
+            await scale(figure, "zoom");
             const enlarged = await graphMetrics(figure);
             if (label === "candidato") {
               assert(
@@ -194,7 +199,7 @@ async function sampleVsm(url, label, lang, theme) {
                 );
               }
             }
-            await figure.locator("[data-view=fit]").press("Enter");
+            await scale(figure, "fit");
             assert.equal((await graphMetrics(figure)).width, fit.width);
             variants.push({ fit, enlargedWidth: enlarged.width });
           }
