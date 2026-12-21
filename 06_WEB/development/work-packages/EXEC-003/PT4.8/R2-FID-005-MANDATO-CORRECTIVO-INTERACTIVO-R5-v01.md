@@ -1,7 +1,7 @@
 # R2-FID-005 — Mandato único de rediseño interactivo y recepción candidata R5
 
-**Versión:** 0.1 definitiva para autorización · 2026-12-21 (Europe/Madrid).  
-**Estado:** preparación y custodia autorizadas; **NO LANZADO / EJECUCIÓN NO AUTORIZADA**. Dirección ha aprobado el planteamiento B, no la recarga ni la ejecución de este mandato. Las composiciones concretas se someterán a conformidad previa a programar el rediseño; punto de control interno del mismo mandato.  
+**Versión:** 0.1 definitiva para autorización · revisión 1 (conformidad de diseño incorporada) · 2026-12-21 (Europe/Madrid).  
+**Estado:** preparación y custodia autorizadas; **NO LANZADO / EJECUCIÓN NO AUTORIZADA**. Dirección ha aprobado el planteamiento B y las nueve composiciones de R5-DISENO-001 v0.1; no la recarga ni la ejecución de este mandato. Puerta de diseño resuelta; disponibilidad presupuestaria y lanzamiento pendientes.  
 **Ámbito:** PT4.7 / PT4.9 / PT4.10, sobre R4; coordinación de materiales de PT4.11 / PT2.7 y validación integrada en relación con PT5.1. No cierre de estos WP, publicación, modificación de main, merge, actualización TRACK ni aceptación final.  
 **Destinatario:** Codex (ejecutor), con Dirección como autoridad de alcance, diseño, presupuesto y recepción.
 
@@ -18,6 +18,8 @@ Salida esperada: las seis superficies funcionales y coherentes, dos casos didác
 Repositorio: `jcarmonabastida-pixel/TGCV`. Rama de origen `web/pt4-demostrador-integrado-r4-cd`. **Base de entrega exacta `f60caa15878118b8d83ae423c2544089437bee54`**, SHA técnico probado `080883f98846063b5338d477dd2a4cc9bde5dc2f`. Cotejados ambos árboles: `web` = `31a23aa67160d1f6fba8e6a0a2fddbad59416a66`; `.github` = `118c582f06044a5254d1c4cffd86bb8ef19dfcd8`. Partir de la entrega para conservar expediente; comprobar igualdad de árboles y estado limpio. Rama nueva propuesta para lanzamiento: `web/pt4-demostrador-integrado-r5-interactive`; antes de crear comprobar inexistencia, y si existe no sobrescribir ni reutilizar sin comprobar origen y obtener conformidad. No partir de main ni de punta flotante de integración. Las fuentes documentales se consultan en sus commits fijados; no introducir la rama documental en la candidata.
 
 **Jerarquía de fuentes (no sustituir por este resumen):**
+
+- **Composiciones aceptadas por Dirección:** [R5-DISENO-001 v0.1](https://github.com/jcarmonabastida-pixel/TGCV/blob/bfa17dc7cff3bb2b394279ee9c1829e84b638615/06_WEB/development/work-packages/EXEC-003/PT4.8/R5-DISENO-001-composiciones-v01.html) (commit `bfa17dc7cff3bb2b394279ee9c1829e84b638615`, blob `e8b4998438ea87fab00e6b28379e34812ef4efa6`). Referencia vinculante para la disposición, experiencia y look & feel; [dictamen y capacidad](./R5-ADM-001-PRESUPUESTO-Y-CONFORMIDAD-DISENO.md). La aceptación no sustituye el funcionamiento efectivo de C01–C12 ni la recepción de R5. No copiar banda de revisión ni datos estáticos como cálculo. Adaptar ES/EN, temas y reflow conforme a canónicos; elevar desviaciones materiales.
 
 1. [TGCV_WEB_DEMONSTRATOR_EXPERIENCE.md v0.4](https://github.com/jcarmonabastida-pixel/TGCV/blob/c4c4d6d0471f5e554d75b12e8dbac153d376690a/06_WEB/development/work-packages/EXEC-003/PT4.8/TGCV_WEB_DEMONSTRATOR_EXPERIENCE.md), reconciliación prioritaria R4: decisión B, tres diagramas, patrones, arquitectura y criterios. Blob `40314b58022b9277a5c6d82b38ce7556d4bf715f`.
 2. [R2-HV-003 v0.3](https://github.com/jcarmonabastida-pixel/TGCV/blob/c4c4d6d0471f5e554d75b12e8dbac153d376690a/06_WEB/development/work-packages/EXEC-003/PT4.8/R2-HV-003-CRITERIO-EXPERIENCIA-Y-REVISION-R4.md): catorce observaciones humanas HV-R4-01–14, seis principios, C01–C12, §9 decisión B, diagrama del mandato, presupuesto y pendientes. Blob `8a752cdfc738f6a2504a76e9cacc3b1b2f37fd16`. **Ambos fijados en `c4c4d6d0471f5e554d75b12e8dbac153d376690a`.**
@@ -77,7 +79,7 @@ Aplicar todos los bloques de HV-003 §§8–9, conservar lo funcional de R4. Cad
 
 ```mermaid
 flowchart LR
-  A["M0 · Admisión y diseño"] --> G{"Conformidad de diseño y capacidad"}
+  A["M0 · Admisión y diseño"] --> G{"Cotejo del diseño aprobado y capacidad"}
   G -->|"Sí"| B["M1 · Fundación compartida"]
   G -->|"Pendiente"| Z["Pausa controlada"]
   B --> C["M2 · Seis instrumentos"]
@@ -89,14 +91,14 @@ flowchart LR
 
 | Corte | Trabajo y salida de checkpoint |
 |---|---|
-| M0 · Admisión, diseño y cotejo (15–25 créditos orientativos) | Inventario y baseline exactos, reconciliación FID/HV/AB-R, mapa de impacto, composiciones ES/EN escritorio y móvil de 6 superficies/entrada/expediente/sesión, estados vacíos, editores e interacción accesible. Propuesta de componentes y criterios. Dirección aprueba composiciones antes de M1 si no lo ha hecho antes de lanzamiento. No escribir implementación antes de esa conformidad. |
+| M0 · Admisión, diseño y cotejo (15–25 créditos orientativos) | Inventario y baseline exactos, reconciliación FID/HV/AB-R, mapa de impacto y cotejo de las nueve composiciones aceptadas; completar adaptación ES/EN, claro/oscuro y escritorio/móvil, estados vacíos, editores e interacción accesible conforme a canónicos. Dirección ya aprobó la disposición y diseño base; no repetir ronda de conformidad general, elevar solo desviaciones materiales o conflicto contractual. Cotejar con boceto exacto antes de M1, sin reabrir diseño aprobado. |
 | M1 · Fundación (25–35) | Shell y patrones reutilizables, edición contextual/actualización localizada/estado/foco, prueba vertical Diamond real A→C y cancelación; proteger núcleo. Es verificación interna, no proyecto ni entrega PoC separados. |
 | M2 · Cobertura seis instrumentos (50–70) | C04–C09, aplicación de C03/C11, expediente ligado a instrumentos; mantener semántica y pruebas de capacidades. Tareas verificadas para los seis. |
 | M3 · Recorridos y continuidad (15–20) | C01/C02/C10, Diamond y CLINIC completos, caso propio/persistencia/recuperación, UX final y ayuda integrada. Reusar componentes, evitar duplicaciones. |
 | M4 · QA y acabado (25–30) | C11–C12; corregir regresiones, legibilidad, localización, velocidad y accesibilidad, pruebas focalizadas y acumulativa final; materiales de guía, evidencia. |
 | M5 · Entrega | Candidato exacto, expediente de recepción reproducible, oráculos, lista corta de revisión humana, reservas y presupuesto. Contingencia global 30–40 si autorizada y requerida, no presupuesto para cambios de alcance. |
 
-Checkpoints con commits trazables, salida verificable, evidencia y saldo/capacidad. No exigir una autorización para iniciar un nuevo mandato por cada corte; seguir dentro del mismo mandato autorizado salvo gate de diseño, condición de parada, alcance material, reserva o conflicto. No repetir suite full por cada checkpoint; priorizar tests focalizados por impacto. Nunca ahorrar eliminando garantías científicas, de permisos o accesibilidad.
+Checkpoints con commits trazables, salida verificable, evidencia y saldo/capacidad. No exigir una autorización para iniciar un nuevo mandato por cada corte; seguir dentro del mismo mandato autorizado salvo desviación material del diseño aprobado, condición de parada, alcance material, reserva o conflicto. No repetir suite full por cada checkpoint; priorizar tests focalizados por impacto. Nunca ahorrar eliminando garantías científicas, de permisos o accesibilidad.
 
 ## 7. Validación técnica, evidencia y criterios de no entrega
 
@@ -110,9 +112,9 @@ Mantener matrices completas de 63 FID, 113 HV históricas, ocho AB-R, 254 requis
 
 ## 8. Presupuesto y controles · no autorización de consumo
 
-Último saldo comunicado por Dirección 21-12-2026: **148 créditos visibles**, 5 h agotado, reserva histórica **110** no autorizada para consumir; margen **38** antes de recarga. Intención personal de recarga **20 EUR** (no confirmada). Cuota semanal y créditos añadidos desconocidos. No convertir euros a créditos sin lectura real; no asumir compra o saldo ni atribución de consumo por tarea/modelo. El contador es compartido con Chat y Codex; caída neta frente a E 243→148 = 95, no telemetría de este mandato.
+Último saldo comunicado por Dirección 21-12-2026: **131 créditos visibles**, cuota cinco horas 100 % restante, semanal 39 % restante, reserva histórica **110** no autorizada para consumir; margen **21** antes de recarga. Intención personal de recarga **20 EUR** (no confirmada). Créditos añadidos desconocidos. No convertir euros ni cuota a créditos sin lectura real; no asumir compra o saldo ni atribución de consumo por tarea/modelo. El contador es compartido con Chat y Codex; caída neta frente a lectura previa 148→131 = 17, no telemetría de este mandato.
 
-Envolvente preliminar B: 160–220 créditos (incluye 30–40 de contingencia); no predicción empírica ni autorización. Si toda ella consumiera créditos y se preservara reserva, déficit teórico antes de recarga 122–182. Priorizar cuota ordinaria, minimizar tareas duplicadas, recalibrar capacidad en admisión. Dirección fija límite de créditos autorizados y reserva **tras** lectura real, posible recarga, cuota 5 h/semanal; no comprar ni recargar ni declarar disponibilidad. 
+Envolvente preliminar B: 160–220 créditos (incluye 30–40 de contingencia); no predicción empírica ni autorización. Si toda ella consumiera créditos y se preservara reserva, déficit teórico antes de recarga 139–199. Priorizar cuota ordinaria, minimizar tareas duplicadas, recalibrar capacidad en admisión. Dirección fija límite de créditos autorizados y reserva **tras** lectura real, posible recarga, cuota 5 h/semanal; no comprar ni recargar ni declarar disponibilidad. 
 En admisión/M0/M1/M2/M3/pre-QA/M5 anotar lectura comunicada, hora, diferencia neta, alcance y evidencia, capacidad restante y previsión responsable. Si no observable, pedir lectura y no continuar gastando por inferencia. Pausa controlada y evidencia recuperable si límite autorizado/reserva en riesgo, insuficiencia para terminar QA, necesidad de cambio científico/contrato, bloqueo crítico, divergencia de diseño o alcance. No utilizar reserva sin autorización expresa, ni reducir calidad/criterios por presupuesto. Mantener razonamiento/esfuerzo adecuados y modo de coste acordado en lanzamiento; confirmar opciones reales disponibles sin suponer tasas.
 
 ## 9. Paquete de salida y recepción
@@ -126,8 +128,10 @@ Nuevo expediente propuesto `qa/pt4-r5-interactive/`, inmutables R4 y anteriores.
 6. Revisión humana breve y suficiente: tareas críticas de §5, primera experiencia, capacidad de editar desde superficie, interpretación, foco/teclado/lector/táctil, recuperación (incl. perfil histórico), web completa y reserva Firefox. Lista priorizada de ajustes finales con gravedad y evidencia. Evitar obligar a Dirección a repetir formularios diagnosticados.
 7. Informe presupuestario con lecturas y alcance, no consumo inventado. Parada si se requiere otra decisión. No merge, main, publicación, cierre WP ni TRACK.
 
-La conformidad de Dirección con este documento habilita únicamente lo autorizado de forma expresa en un acto posterior. No lanzar por detectar la palabra «mandato» ni por disponer de acceso. Estado actual: **NO LANZADO**. El diseño B está aprobado como planteamiento; falta conformidad de composiciones específicas y capacidad real de ejecución. La recepción final sigue siendo de Dirección (PT4.11).
+La conformidad de Dirección con este documento habilita únicamente lo autorizado de forma expresa en un acto posterior. No lanzar por detectar la palabra «mandato» ni por disponer de acceso. Estado actual: **NO LANZADO**. El diseño B y las nueve composiciones específicas v0.1 están aprobados; falta confirmar capacidad real y autorización expresa de lanzamiento. La recepción final sigue siendo de Dirección (PT4.11).
 
 ## 10. Historial
 
 2026-12-21 v0.1: Dirección solicita preparar mandato único definitivo sin lanzarlo; fuente vinculante Experience v0.4 y HV-003 v0.3, opción B; saldo 148 créditos comunicado, 20 EUR previstos, reserva histórica 110. Custodia documental solamente. No ejecución ni lanzamiento, código, QA, compra, modificación de rama candidata, cierre ni TRACK.
+
+2026-12-21 revisión 1: «Acepto el diseño. Persistelo». Se incorpora el boceto R5-DISENO-001 v0.1 exacto como fuente de diseño vinculante y dictamen ADM-001, sin modificar las catorce condiciones de entrega, alcance C01–C12, presupuesto orientativo ni garantías de recepción. Última lectura presupuestaria comunicada 131 créditos/100 % 5 h/39 % semanal; no se autoriza recarga, ejecución ni lanzamiento.
