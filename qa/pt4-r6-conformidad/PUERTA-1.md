@@ -1,0 +1,27 @@
+# R2-FID-006 rev. 3 · Puerta 1
+
+**Puerta abierta por desviación visual material.** La conformidad preliminar de Dirección para el patrón de escritorio queda registrada en [R6-P1-001](https://github.com/jcarmonabastida-pixel/TGCV/blob/aeebb803c54a37ed6c8e6d269341fbe31064c69b/06_WEB/development/work-packages/EXEC-003/PT4.8/R6-P1-001-CONFORMIDAD-HUMANA-PRELIMINAR.md). El cotejo posterior encontró que parte del resultado inicial queda fuera de pantalla en Experimentar y Explorar, con mayor impacto en móvil. La revisión 3 exige elevar la desviación antes de extender el patrón.
+
+## Identidad y evidencia
+
+- Producto probado `66f97675db651cb14bcfb5061f298e57a0e76e51`, árbol `web` `74eff4310f73a844a7f82d7a3855d957b60dcae9`. El workflow `778c19fcb983f73a2e710c973d048db61839f358` verificó el árbol y separó HEAD en el checkpoint antes de instalar las dependencias y compilar. [Run 50866126188](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50866126188)
+- El HTML aprobado corresponde al commit `bfa17dc7cff3bb2b394279ee9c1829e84b638615` y blob `e8b4998438ea87fab00e6b28379e34812ef4efa6`. El arnés verificó el blob antes de renderizarlo sin las bandas de revisión y con IBM Plex Sans desde las dependencias fijadas. [HTML aprobado](https://github.com/jcarmonabastida-pixel/TGCV/blob/bfa17dc7cff3bb2b394279ee9c1829e84b638615/06_WEB/development/work-packages/EXEC-003/PT4.8/R5-DISENO-001-composiciones-v01.html)
+- El ZIP existente, aportado por Dirección tras el bloqueo de la descarga en Cloud, coincide con la huella SHA-256 publicada por GitHub `7683600e848061db6f881106064a3dffdfedb8f48ad9c44d0526833be5c384e6`. Dentro de `test-results/e2e/` están las 40 capturas originales, en los directorios terminados en `chromium-desktop` y `chromium-mobile`. Cada par tiene versión `-viewport.png` y `-completa.png`. El ZIP caduca el 28 de diciembre de 2026 a las 18:12 UTC. [Artefacto 17465519670](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50866126188/artifacts/17465519670)
+
+## Resultado focalizado
+
+Pasaron 37 pruebas del motor y expediente PT4 y las dos ejecuciones de la Puerta 1 en Chromium, a 1440 × 900 y 390 × 844 CSS px, en español y tema claro. La prueba verifica entrada inmediata en Experimentar, métricas iniciales 3/1, vista previa 4/2 al editar A → C desde la arista sin cambio de revisión ni escenario, cancelación con retorno de foco, confirmación de una variante nueva con referencia preservada y recálculo de Explorar al cambiar escenario u origen. También verifica la selección y el resaltado de A → C → D. La regresión acumulativa y la accesibilidad de recepción siguen pendientes.
+
+## Cotejo de las capturas
+
+| Criterio | Pares por prefijo | Hallazgo |
+| --- | --- | --- |
+| V01 Entrada | `01-boceto-entrada`, `01-candidato-entrada` | Las tres tarjetas, la jerarquía y las acciones siguen el boceto. El candidato conserva la cabecera y el pie de la web real, y Recuperar es accionable. |
+| V00 shell | `03-*-experimentar`, `04-*-explorar` | Se mantienen las proporciones de escritorio y el panel contextual. En móvil, la cabecera integrada, los controles de sesión, VALUE y la navegación instrumental ocupan casi toda la primera pantalla. La cuadrícula del rail de dos columnas y la exposición de sus acciones secundarias desplazan la superficie principal. El botón Ayuda del caso se superpone a parte del texto descriptivo en las dos pantallas móviles. |
+| V03 Experimentar | `03-boceto-experimentar`, `03-candidato-experimentar`, `03-boceto-editor`, `03-candidato-editor` | La composición paralela y el editor funcionan en escritorio. El diálogo accesible muestra el cálculo real y exige confirmación explícita. En 390 px, al abrir Experimentar quedan fuera de la primera pantalla los valores completos y los grafos. La apertura del diálogo móvil conserva confirmación y cancelación, pero la captura muestra los resultados y el objeto de origen separados verticalmente. |
+| V04 Explorar | `04-boceto-explorar`, `04-candidato-explorar` | La superficie incluye controles reales, selección por ruta, resaltado e inspector. El boceto muestra A → B → D y el candidato acredita la selección real de A → C → D, con los mismos valores 4/2. En 390 px, el grafo y ambas métricas quedan por debajo de la primera pantalla. En 1440 × 900, el grafo se muestra y los valores y rutas quedan debajo del borde inferior, por la altura combinada de la cabecera, el recorrido y el lienzo. El boceto muestra el grafo y las cifras en ambas primeras pantallas. |
+| Evidencia complementaria | `03-candidato-variante-confirmada`, `04-candidato-recalculado` | La revisión y el escenario reflejan la intervención confirmada. Volver al escenario restrictivo recalcula el grafo y las candidatas sin un botón de cálculo. |
+
+## Condición de reanudación
+
+El ajuste localizado debe recuperar la prioridad de las superficies, comprimir la navegación móvil sin apartar sus controles accesibles, eliminar el solapamiento de Ayuda y hacer visibles grafo y métricas de Explorar en la primera pantalla. La conformidad preliminar de escritorio sigue siendo el patrón de referencia. Se conservó el artefacto existente y no se repitieron pruebas ni capturas durante su recuperación. Las seis composiciones restantes y la validación acumulativa esperan el cierre de esta puerta.
