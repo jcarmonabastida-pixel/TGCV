@@ -1042,7 +1042,7 @@ export async function mountDemo(root, lang) {
     } else {
       store.navigate({ phase: 0, instrument: 0 });
     }
-    focusWorkspace();
+    revealFocus(panel);
   }
 
   async function openEntry(kind) {

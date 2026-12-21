@@ -61,6 +61,7 @@ test('R4-C · Modelizar y Experimentar conservan la referencia y distinguen cond
   await instrument(work, 1);
   await expect(session).toHaveText(revision);
   const variants = await command(work, 'variant');
+  const comparison = work.locator('form[data-command=compare]');
   for (const [id, condition] of [
     ['c-verdadera', 'TRUE'],
     ['c-falsa', 'FALSE'],
@@ -72,7 +73,8 @@ test('R4-C · Modelizar y Experimentar conservan la referencia y distinguen cond
     await variants.locator('[name=condition]').selectOption(condition);
     await variants.locator('button').click();
     await expect(work.locator('select[name=scenario]')).toHaveValue(id);
-    await work.locator('form[data-command=compare] button').click();
+    await comparison.locator('select[name=referenceId]').selectOption('baseline');
+    await comparison.locator('button').click();
     const result = work.locator(
       `[data-comparison-reference=baseline][data-comparison-active=${id}]`,
     );

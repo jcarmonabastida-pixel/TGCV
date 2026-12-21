@@ -71,6 +71,7 @@ for (const locale of locales) {
         'data-gate-status',
         'NOT_REVIEWED',
       );
+      await (await openTools(workspace)).locator('button[data-index="0"]').click();
       await workspace.locator('select[name=representation]').selectOption('tgcv');
       await workspace.locator('button[data-action=inspect]').click();
       await expect(page.locator('[data-demo-status]')).toHaveAttribute('data-error', 'true');
@@ -373,12 +374,12 @@ test('R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante 
   const workspace = page.locator('[data-workspace]');
   await (await openTools(workspace)).getByRole('button', { name: 'Experimentar' }).click();
   const scenario = workspace.locator('select[name=scenario]');
-  const session = workspace.locator('[data-region=session]');
+  const sessionRevision = workspace.locator('[data-region=session] p');
   const states = workspace.locator('[data-diamond-metric=states]');
   const paths = workspace.locator('[data-diamond-metric=paths]');
   const editor = page.getByRole('dialog', { name: 'Transición A → C' });
   const control = workspace.locator('[data-editor-trigger=diamond]');
-  const revision = await session.innerText();
+  const revision = await sessionRevision.innerText();
   await expect(scenario).toHaveValue('block_ac');
   await expect(states).toHaveText('3');
   await expect(paths).toHaveText('1');
@@ -388,7 +389,7 @@ test('R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante 
   await expect(states).toHaveText('4');
   await expect(paths).toHaveText('2');
   await expect(scenario).toHaveValue('block_ac');
-  await expect(session).toHaveText(revision);
+  await expect(sessionRevision).toHaveText(revision, { useInnerText: true });
   await expect(scenario.locator('option[value=diamond-restored]')).toHaveCount(0);
 
   await editor.getByRole('combobox').press('Escape');
@@ -396,7 +397,7 @@ test('R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante 
   await expect(control).toBeFocused();
   await expect(states).toHaveText('3');
   await expect(paths).toHaveText('1');
-  await expect(session).toHaveText(revision);
+  await expect(sessionRevision).toHaveText(revision, { useInnerText: true });
 
   const edge = workspace.locator('svg [data-action=diamondToggle]');
   await edge.focus();
