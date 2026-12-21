@@ -694,6 +694,11 @@ export async function mountDemo(root, lang) {
 
   panel.addEventListener('change', async (event) => {
     const { name, value } = event.target;
+    if (name === 'file' && event.target.form?.dataset.command === 'import') {
+      event.target.form.querySelector('[data-recovery-file-name]').textContent =
+        event.target.files[0]?.name ?? '';
+      return;
+    }
     if (name === 'id' && event.target.form?.dataset.command === 'vsmElement') {
       selectNode(value, false);
       return;

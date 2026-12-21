@@ -2475,7 +2475,7 @@ export function presenter(lang) {
     const sessions = `<div class="pt4-session">
       ${form('createOwn', field('name', t('Nombre del caso', 'Case name'), '', 'text', true), t('Crear caso propio', 'Create a case'))}
       ${available.length ? select('activeCase', t('Casos guardados', 'Saved cases'), available, state?.id) : ''}
-      ${form('import', `<label>${t('Recuperar paquete JSON', 'Recover JSON package')}<input type="file" name="file" accept=".json,application/json" required></label>`, t('Revisar importación', 'Review import'))}
+      ${form('import', `<label>${t('Recuperar paquete JSON', 'Recover JSON package')}<input type="file" name="file" accept=".json,application/json" required><span data-recovery-file-name></span></label>`, t('Revisar importación', 'Review import'))}
       ${state ? button(t('Exportar expediente', 'Export case'), 'exportCase') : ''}</div>`;
     if (!state) return `<p>${noCase}</p>${sessions}${importPrompt(local)}`;
     const cycle = currentCycle(state);

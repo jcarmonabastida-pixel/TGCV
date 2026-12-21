@@ -184,3 +184,75 @@ test('R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados fictici
   await expect(work.locator('select[name=mode]')).toHaveValue('free');
   await expect(work.locator('select[name=depth]')).toHaveValue('detail');
 });
+
+test('R4-E · formularios laterales contenidos y recuperación operable', async ({ page }, info) => {
+  const language = info.project.name.endsWith('tablet') ? 'en' : 'es';
+  await page.goto(language === 'es' ? '/experimenta/' : '/en/experiment/');
+  await page.locator('[data-case=diamond]').click();
+  const work = page.locator('[data-workspace]');
+  const sidebar = work.locator('details[data-region=context]');
+  await openDetails(sidebar);
+  const session = sidebar.locator('details:has(> .pt4-session)');
+  await openDetails(session);
+  const checkContainment = () =>
+    sidebar.evaluate((element) => {
+      const rail = element.getBoundingClientRect();
+      const session = element.querySelector('.pt4-session')!.getBoundingClientRect();
+      const inputs = [
+        ...element.querySelectorAll('button, summary, select, form, input, textarea, label'),
+      ].filter((field) => field.getClientRects().length);
+      const outside = inputs.flatMap((field) => {
+        const rect = field.getBoundingClientRect();
+        const parent = field.closest('.pt4-session') ? session : rail;
+        return rect.left < parent.left - 1 || rect.right > parent.right + 1
+          ? [field.getAttribute('name') ?? field.tagName]
+          : [];
+      });
+      const fields = [
+        ...element.querySelectorAll('.pt4-session input, .pt4-session select'),
+      ].filter((field) => field.getClientRects().length);
+      const overlaps = fields.some((field, index) => {
+        const a = field.getBoundingClientRect();
+        return fields.slice(index + 1).some((other) => {
+          const b = other.getBoundingClientRect();
+          return (
+            a.left < b.right - 1 &&
+            a.right > b.left + 1 &&
+            a.top < b.bottom - 1 &&
+            a.bottom > b.top + 1
+          );
+        });
+      });
+      return { outside, overlaps, reflow: document.documentElement.scrollWidth <= innerWidth };
+    });
+  await expect.poll(checkContainment).toEqual({ outside: [], overlaps: false, reflow: true });
+
+  const name = session.locator('form[data-command=createOwn] input');
+  await name.fill('QA · Caso con nombre largo para revisar la recuperación desde el panel lateral');
+  await session.locator('form[data-command=createOwn] button').click();
+  await expect(work.locator('[data-region=session] h3')).toContainText('QA · Caso');
+  await openDetails(sidebar);
+  await openDetails(session);
+
+  const downloadEvent = page.waitForEvent('download');
+  await session.locator('[data-action=exportCase]').click();
+  const download = await downloadEvent;
+  expect(download.suggestedFilename()).toBe('tgcv-expediente.json');
+  const { readFile } = await import('node:fs/promises');
+  const recovery = session.locator('form[data-command=import]');
+  const file = recovery.locator('input[type=file]');
+  const filename = 'paquete-de-recuperacion-' + 'TGCV'.repeat(14) + '.json';
+  await file.setInputFiles({
+    name: filename,
+    mimeType: 'application/json',
+    buffer: await readFile((await download.path())!),
+  });
+  await expect(recovery.locator('[data-recovery-file-name]')).toHaveText(filename);
+  await expect.poll(checkContainment).toEqual({ outside: [], overlaps: false, reflow: true });
+  await session.screenshot({ path: info.outputPath('E-sesion-' + info.project.name + '.png') });
+
+  await recovery.locator('button').click();
+  await expect(work.locator('[data-action=confirmImport]')).toBeVisible();
+  await work.locator('[data-action=confirmImport]').click();
+  await expect(work.locator('[data-region=session] h3')).toContainText('QA · Caso');
+});
