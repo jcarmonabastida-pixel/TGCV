@@ -1,0 +1,322 @@
+{
+  "sha": "259220549d14b8d65863e3fc64608d716d302e63",
+  "ejecucion": "50843570540/1",
+  "conclusion": "failure",
+  "navegadores": {
+    "chromium": {
+      "fallos": [
+        {
+          "prueba": "1) [chromium-desktop] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in es",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "2) [chromium-desktop] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "3) [chromium-desktop] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in es",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "4) [chromium-desktop] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in en",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "5) [chromium-desktop] › tests/e2e/pt4-demonstrator.spec.ts:234:1 › CAS05 CAS07 · simulation, rejection and bilingual recovery use the same case",
+          "error": "Error: locator.click: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "6) [chromium-desktop] › tests/e2e/pt4-demonstrator.spec.ts:297:1 › R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante independiente",
+          "error": "Error: expect(locator).toHaveText(expected) failed"
+        },
+        {
+          "prueba": "7) [chromium-desktop] › tests/e2e/pt4-instruments.spec.ts:47:1 › R4-C · Modelizar y Experimentar conservan la referencia y distinguen condición y cambio",
+          "error": "Error: expect(locator).toBeVisible() failed"
+        },
+        {
+          "prueba": "8) [chromium-desktop] › tests/e2e/pt4-journeys.spec.ts:104:1 › R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados ficticios",
+          "error": "Error: locator.click: Error: strict mode violation: getByRole('dialog', { name: 'Edit the proposed plan' }).locator('button') resolved to 2 elements:"
+        },
+        {
+          "prueba": "9) [chromium-tablet] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in es",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "10) [chromium-tablet] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "11) [chromium-tablet] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in es",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "12) [chromium-tablet] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in en",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "13) [chromium-tablet] › tests/e2e/pt4-demonstrator.spec.ts:234:1 › CAS05 CAS07 · simulation, rejection and bilingual recovery use the same case",
+          "error": "Error: locator.click: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "14) [chromium-tablet] › tests/e2e/pt4-demonstrator.spec.ts:297:1 › R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante independiente",
+          "error": "Error: expect(locator).toHaveText(expected) failed"
+        },
+        {
+          "prueba": "15) [chromium-tablet] › tests/e2e/pt4-instruments.spec.ts:47:1 › R4-C · Modelizar y Experimentar conservan la referencia y distinguen condición y cambio",
+          "error": "Error: expect(locator).toBeVisible() failed"
+        },
+        {
+          "prueba": "16) [chromium-tablet] › tests/e2e/pt4-journeys.spec.ts:104:1 › R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados ficticios",
+          "error": "Error: locator.click: Error: strict mode violation: getByRole('dialog', { name: 'Edit the proposed plan' }).locator('button') resolved to 2 elements:"
+        },
+        {
+          "prueba": "17) [chromium-mobile] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in es",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "18) [chromium-mobile] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "19) [chromium-mobile] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in es",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "20) [chromium-mobile] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in en",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "21) [chromium-mobile] › tests/e2e/pt4-demonstrator.spec.ts:234:1 › CAS05 CAS07 · simulation, rejection and bilingual recovery use the same case",
+          "error": "Error: locator.click: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "22) [chromium-mobile] › tests/e2e/pt4-demonstrator.spec.ts:297:1 › R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante independiente",
+          "error": "Error: expect(locator).toHaveText(expected) failed"
+        },
+        {
+          "prueba": "23) [chromium-mobile] › tests/e2e/pt4-instruments.spec.ts:47:1 › R4-C · Modelizar y Experimentar conservan la referencia y distinguen condición y cambio",
+          "error": "Error: expect(locator).toBeVisible() failed"
+        },
+        {
+          "prueba": "24) [chromium-mobile] › tests/e2e/pt4-journeys.spec.ts:104:1 › R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados ficticios",
+          "error": "Error: locator.click: Error: strict mode violation: getByRole('dialog', { name: 'Edit the proposed plan' }).locator('button') resolved to 2 elements:"
+        }
+      ],
+      "conteos": [
+        "24 failed",
+        "55 skipped",
+        "242 passed (15.6m)"
+      ]
+    },
+    "firefox": {
+      "fallos": [
+        {
+          "prueba": "1) [firefox-desktop] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in es",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "2) [firefox-desktop] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "3) [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in es",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "4) [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in en",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "5) [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:234:1 › CAS05 CAS07 · simulation, rejection and bilingual recovery use the same case",
+          "error": "Error: locator.click: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "6) [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:297:1 › R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante independiente",
+          "error": "Error: expect(locator).toHaveText(expected) failed"
+        },
+        {
+          "prueba": "7) [firefox-desktop] › tests/e2e/pt4-instruments.spec.ts:47:1 › R4-C · Modelizar y Experimentar conservan la referencia y distinguen condición y cambio",
+          "error": "Error: expect(locator).toBeVisible() failed"
+        },
+        {
+          "prueba": "8) [firefox-desktop] › tests/e2e/pt4-journeys.spec.ts:104:1 › R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados ficticios",
+          "error": "Error: locator.click: Error: strict mode violation: getByRole('dialog', { name: 'Edit the proposed plan' }).locator('button') resolved to 2 elements:"
+        },
+        {
+          "prueba": "9) [firefox-tablet] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in es",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "10) [firefox-tablet] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "11) [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in es",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "12) [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in en",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "13) [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:234:1 › CAS05 CAS07 · simulation, rejection and bilingual recovery use the same case",
+          "error": "Error: locator.click: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "14) [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:297:1 › R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante independiente",
+          "error": "Error: expect(locator).toHaveText(expected) failed"
+        },
+        {
+          "prueba": "15) [firefox-tablet] › tests/e2e/pt4-instruments.spec.ts:47:1 › R4-C · Modelizar y Experimentar conservan la referencia y distinguen condición y cambio",
+          "error": "Error: expect(locator).toBeVisible() failed"
+        },
+        {
+          "prueba": "16) [firefox-tablet] › tests/e2e/pt4-journeys.spec.ts:104:1 › R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados ficticios",
+          "error": "Error: locator.click: Error: strict mode violation: getByRole('dialog', { name: 'Edit the proposed plan' }).locator('button') resolved to 2 elements:"
+        },
+        {
+          "prueba": "17) [firefox-mobile] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in es",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "18) [firefox-mobile] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "19) [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in es",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "20) [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in en",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "21) [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:234:1 › CAS05 CAS07 · simulation, rejection and bilingual recovery use the same case",
+          "error": "Error: locator.click: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "22) [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:297:1 › R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante independiente",
+          "error": "Error: expect(locator).toHaveText(expected) failed"
+        },
+        {
+          "prueba": "23) [firefox-mobile] › tests/e2e/pt4-instruments.spec.ts:47:1 › R4-C · Modelizar y Experimentar conservan la referencia y distinguen condición y cambio",
+          "error": "Error: expect(locator).toBeVisible() failed"
+        },
+        {
+          "prueba": "24) [firefox-mobile] › tests/e2e/pt4-journeys.spec.ts:104:1 › R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados ficticios",
+          "error": "Error: locator.click: Error: strict mode violation: getByRole('dialog', { name: 'Edit the proposed plan' }).locator('button') resolved to 2 elements:"
+        }
+      ],
+      "conteos": [
+        "24 failed",
+        "55 skipped",
+        "242 passed (15.0m)"
+      ]
+    },
+    "webkit": {
+      "fallos": [
+        {
+          "prueba": "1) [webkit-desktop] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in es",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "2) [webkit-desktop] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "3) [webkit-desktop] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in es",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "4) [webkit-desktop] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in en",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "5) [webkit-desktop] › tests/e2e/pt4-demonstrator.spec.ts:234:1 › CAS05 CAS07 · simulation, rejection and bilingual recovery use the same case",
+          "error": "Error: locator.click: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "6) [webkit-desktop] › tests/e2e/pt4-demonstrator.spec.ts:297:1 › R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante independiente",
+          "error": "Error: expect(locator).toHaveText(expected) failed"
+        },
+        {
+          "prueba": "7) [webkit-desktop] › tests/e2e/pt4-instruments.spec.ts:47:1 › R4-C · Modelizar y Experimentar conservan la referencia y distinguen condición y cambio",
+          "error": "Error: expect(locator).toBeVisible() failed"
+        },
+        {
+          "prueba": "8) [webkit-desktop] › tests/e2e/pt4-journeys.spec.ts:104:1 › R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados ficticios",
+          "error": "Error: locator.click: Error: strict mode violation: getByRole('dialog', { name: 'Edit the proposed plan' }).locator('button') resolved to 2 elements:"
+        },
+        {
+          "prueba": "9) [webkit-tablet] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in es",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "10) [webkit-tablet] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "11) [webkit-tablet] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in es",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "12) [webkit-tablet] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in en",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "13) [webkit-tablet] › tests/e2e/pt4-demonstrator.spec.ts:234:1 › CAS05 CAS07 · simulation, rejection and bilingual recovery use the same case",
+          "error": "Error: locator.click: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "14) [webkit-tablet] › tests/e2e/pt4-demonstrator.spec.ts:297:1 › R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante independiente",
+          "error": "Error: expect(locator).toHaveText(expected) failed"
+        },
+        {
+          "prueba": "15) [webkit-tablet] › tests/e2e/pt4-instruments.spec.ts:47:1 › R4-C · Modelizar y Experimentar conservan la referencia y distinguen condición y cambio",
+          "error": "Error: expect(locator).toBeVisible() failed"
+        },
+        {
+          "prueba": "16) [webkit-tablet] › tests/e2e/pt4-journeys.spec.ts:104:1 › R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados ficticios",
+          "error": "Error: locator.click: Error: strict mode violation: getByRole('dialog', { name: 'Edit the proposed plan' }).locator('button') resolved to 2 elements:"
+        },
+        {
+          "prueba": "17) [webkit-mobile] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in es",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "18) [webkit-mobile] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en",
+          "error": "Error: expect(locator).toBeFocused() failed"
+        },
+        {
+          "prueba": "19) [webkit-mobile] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in es",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "20) [webkit-mobile] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in en",
+          "error": "Error: locator.selectOption: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "21) [webkit-mobile] › tests/e2e/pt4-demonstrator.spec.ts:234:1 › CAS05 CAS07 · simulation, rejection and bilingual recovery use the same case",
+          "error": "Error: locator.click: Test timeout of 30000ms exceeded."
+        },
+        {
+          "prueba": "22) [webkit-mobile] › tests/e2e/pt4-demonstrator.spec.ts:297:1 › R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante independiente",
+          "error": "Error: expect(locator).toHaveText(expected) failed"
+        },
+        {
+          "prueba": "23) [webkit-mobile] › tests/e2e/pt4-instruments.spec.ts:47:1 › R4-C · Modelizar y Experimentar conservan la referencia y distinguen condición y cambio",
+          "error": "Error: expect(locator).toBeVisible() failed"
+        },
+        {
+          "prueba": "24) [webkit-mobile] › tests/e2e/pt4-journeys.spec.ts:104:1 › R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados ficticios",
+          "error": "Error: locator.click: Error: strict mode violation: getByRole('dialog', { name: 'Edit the proposed plan' }).locator('button') resolved to 2 elements:"
+        }
+      ],
+      "conteos": [
+        "24 failed",
+        "55 skipped",
+        "242 passed (14.6m)"
+      ]
+    }
+  }
+}

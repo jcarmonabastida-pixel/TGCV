@@ -1,0 +1,390 @@
+{
+  "sha": "2b087510ea0113abca070fb0b7728579aaf06312",
+  "ejecucion": "50847466822/1",
+  "estadisticas": {
+    "startTime": "2026-12-21T16:35:37.660Z",
+    "duration": 771172.3210000001,
+    "expected": 266,
+    "skipped": 61,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "adjuntos": [
+    {
+      "prueba": "Q28 · keyboard, live feedback and axe in es",
+      "perfil": "webkit-desktop",
+      "resultado_playwright": "passed",
+      "adjunto": "q28-axe",
+      "datos": {
+        "version": "4.14.1",
+        "violaciones": [],
+        "inconclusas": [
+          "color-contrast"
+        ],
+        "inconclusas_en_workspace": [],
+        "reglas_superadas": [
+          "aria-allowed-attr",
+          "aria-conditional-attr",
+          "aria-deprecated-role",
+          "aria-hidden-focus",
+          "aria-prohibited-attr",
+          "aria-required-attr",
+          "aria-roles",
+          "aria-valid-attr-value",
+          "aria-valid-attr",
+          "avoid-inline-spacing",
+          "button-name",
+          "color-contrast",
+          "duplicate-id-aria",
+          "form-field-multiple-labels",
+          "link-name",
+          "nested-interactive",
+          "select-name",
+          "summary-name",
+          "svg-img-alt",
+          "target-size"
+        ]
+      }
+    },
+    {
+      "prueba": "Q28 · keyboard, live feedback and axe in es",
+      "perfil": "webkit-tablet",
+      "resultado_playwright": "passed",
+      "adjunto": "q28-axe",
+      "datos": {
+        "version": "4.14.1",
+        "violaciones": [],
+        "inconclusas": [
+          "color-contrast"
+        ],
+        "inconclusas_en_workspace": [],
+        "reglas_superadas": [
+          "aria-allowed-attr",
+          "aria-command-name",
+          "aria-conditional-attr",
+          "aria-deprecated-role",
+          "aria-hidden-focus",
+          "aria-prohibited-attr",
+          "aria-required-attr",
+          "aria-roles",
+          "aria-valid-attr-value",
+          "aria-valid-attr",
+          "avoid-inline-spacing",
+          "button-name",
+          "color-contrast",
+          "definition-list",
+          "dlitem",
+          "duplicate-id-aria",
+          "form-field-multiple-labels",
+          "label-content-name-mismatch",
+          "nested-interactive",
+          "select-name",
+          "summary-name",
+          "svg-img-alt",
+          "target-size"
+        ]
+      }
+    },
+    {
+      "prueba": "Q28 · keyboard, live feedback and axe in es",
+      "perfil": "webkit-mobile",
+      "resultado_playwright": "passed",
+      "adjunto": "q28-axe",
+      "datos": {
+        "version": "4.14.1",
+        "violaciones": [],
+        "inconclusas": [],
+        "inconclusas_en_workspace": [],
+        "reglas_superadas": [
+          "aria-allowed-attr",
+          "aria-conditional-attr",
+          "aria-deprecated-role",
+          "aria-hidden-focus",
+          "aria-prohibited-attr",
+          "aria-required-attr",
+          "aria-roles",
+          "aria-valid-attr-value",
+          "aria-valid-attr",
+          "button-name",
+          "color-contrast",
+          "duplicate-id-aria",
+          "form-field-multiple-labels",
+          "nested-interactive",
+          "scrollable-region-focusable",
+          "select-name",
+          "summary-name",
+          "target-size"
+        ]
+      }
+    },
+    {
+      "prueba": "Q28 · keyboard, live feedback and axe in en",
+      "perfil": "webkit-desktop",
+      "resultado_playwright": "passed",
+      "adjunto": "q28-axe",
+      "datos": {
+        "version": "4.14.1",
+        "violaciones": [],
+        "inconclusas": [
+          "color-contrast"
+        ],
+        "inconclusas_en_workspace": [],
+        "reglas_superadas": [
+          "aria-allowed-attr",
+          "aria-conditional-attr",
+          "aria-deprecated-role",
+          "aria-hidden-focus",
+          "aria-prohibited-attr",
+          "aria-required-attr",
+          "aria-roles",
+          "aria-valid-attr-value",
+          "aria-valid-attr",
+          "avoid-inline-spacing",
+          "button-name",
+          "color-contrast",
+          "duplicate-id-aria",
+          "form-field-multiple-labels",
+          "link-name",
+          "nested-interactive",
+          "select-name",
+          "summary-name",
+          "svg-img-alt",
+          "target-size"
+        ]
+      }
+    },
+    {
+      "prueba": "Q28 · keyboard, live feedback and axe in en",
+      "perfil": "webkit-tablet",
+      "resultado_playwright": "passed",
+      "adjunto": "q28-axe",
+      "datos": {
+        "version": "4.14.1",
+        "violaciones": [],
+        "inconclusas": [
+          "color-contrast"
+        ],
+        "inconclusas_en_workspace": [],
+        "reglas_superadas": [
+          "aria-allowed-attr",
+          "aria-command-name",
+          "aria-conditional-attr",
+          "aria-deprecated-role",
+          "aria-hidden-focus",
+          "aria-prohibited-attr",
+          "aria-required-attr",
+          "aria-roles",
+          "aria-valid-attr-value",
+          "aria-valid-attr",
+          "avoid-inline-spacing",
+          "button-name",
+          "color-contrast",
+          "definition-list",
+          "dlitem",
+          "duplicate-id-aria",
+          "form-field-multiple-labels",
+          "label-content-name-mismatch",
+          "nested-interactive",
+          "select-name",
+          "summary-name",
+          "svg-img-alt",
+          "target-size"
+        ]
+      }
+    },
+    {
+      "prueba": "Q28 · keyboard, live feedback and axe in en",
+      "perfil": "webkit-mobile",
+      "resultado_playwright": "passed",
+      "adjunto": "q28-axe",
+      "datos": {
+        "version": "4.14.1",
+        "violaciones": [],
+        "inconclusas": [],
+        "inconclusas_en_workspace": [],
+        "reglas_superadas": [
+          "aria-allowed-attr",
+          "aria-conditional-attr",
+          "aria-deprecated-role",
+          "aria-hidden-focus",
+          "aria-prohibited-attr",
+          "aria-required-attr",
+          "aria-roles",
+          "aria-valid-attr-value",
+          "aria-valid-attr",
+          "button-name",
+          "color-contrast",
+          "duplicate-id-aria",
+          "form-field-multiple-labels",
+          "nested-interactive",
+          "scrollable-region-focusable",
+          "select-name",
+          "summary-name",
+          "target-size"
+        ]
+      }
+    },
+    {
+      "prueba": "Q31 · Home loads without the interactive workspace; Experimenta defers it",
+      "perfil": "webkit-desktop",
+      "resultado_playwright": "passed",
+      "adjunto": "q31-candidate-load",
+      "datos": [
+        {
+          "path": "/",
+          "responseMs": 8,
+          "loadMs": 258,
+          "transferBytes": 543809,
+          "scripts": [
+            "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+            "http://127.0.0.1:4322/_astro/Playground.astro_astro_type_script_index_0_lang.apkRJq3l.js",
+            "http://127.0.0.1:4322/_astro/MoiConstellation.astro_astro_type_script_index_0_lang.B5bfFEYF.js",
+            "http://127.0.0.1:4322/_astro/opportunity-cards.Be-pApf5.js"
+          ]
+        },
+        {
+          "path": "/en/",
+          "responseMs": 5,
+          "loadMs": 180,
+          "transferBytes": 11723,
+          "scripts": [
+            "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+            "http://127.0.0.1:4322/_astro/Playground.astro_astro_type_script_index_0_lang.apkRJq3l.js",
+            "http://127.0.0.1:4322/_astro/MoiConstellation.astro_astro_type_script_index_0_lang.B5bfFEYF.js",
+            "http://127.0.0.1:4322/_astro/opportunity-cards.Be-pApf5.js"
+          ]
+        },
+        {
+          "path": "/experimenta/",
+          "responseMs": 5,
+          "loadMs": 91,
+          "transferBytes": 102850,
+          "scripts": [
+            "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+            "http://127.0.0.1:4322/_astro/IntegratedDemonstrator.astro_astro_type_script_index_0_lang.CpKmuGRW.js",
+            "http://127.0.0.1:4322/_astro/preload-helper.C_TS3VOc.js"
+          ]
+        },
+        {
+          "path": "/en/experiment/",
+          "responseMs": 7,
+          "loadMs": 78,
+          "transferBytes": 8166,
+          "scripts": [
+            "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+            "http://127.0.0.1:4322/_astro/IntegratedDemonstrator.astro_astro_type_script_index_0_lang.CpKmuGRW.js",
+            "http://127.0.0.1:4322/_astro/preload-helper.C_TS3VOc.js"
+          ]
+        }
+      ]
+    },
+    {
+      "prueba": "Q31 · Home loads without the interactive workspace; Experimenta defers it",
+      "perfil": "webkit-tablet",
+      "resultado_playwright": "passed",
+      "adjunto": "q31-candidate-load",
+      "datos": [
+        {
+          "path": "/",
+          "responseMs": 8,
+          "loadMs": 267,
+          "transferBytes": 543809,
+          "scripts": [
+            "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+            "http://127.0.0.1:4322/_astro/Playground.astro_astro_type_script_index_0_lang.apkRJq3l.js",
+            "http://127.0.0.1:4322/_astro/MoiConstellation.astro_astro_type_script_index_0_lang.B5bfFEYF.js",
+            "http://127.0.0.1:4322/_astro/opportunity-cards.Be-pApf5.js"
+          ]
+        },
+        {
+          "path": "/en/",
+          "responseMs": 3,
+          "loadMs": 165,
+          "transferBytes": 11723,
+          "scripts": [
+            "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+            "http://127.0.0.1:4322/_astro/Playground.astro_astro_type_script_index_0_lang.apkRJq3l.js",
+            "http://127.0.0.1:4322/_astro/MoiConstellation.astro_astro_type_script_index_0_lang.B5bfFEYF.js",
+            "http://127.0.0.1:4322/_astro/opportunity-cards.Be-pApf5.js"
+          ]
+        },
+        {
+          "path": "/experimenta/",
+          "responseMs": 4,
+          "loadMs": 101,
+          "transferBytes": 102850,
+          "scripts": [
+            "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+            "http://127.0.0.1:4322/_astro/IntegratedDemonstrator.astro_astro_type_script_index_0_lang.CpKmuGRW.js",
+            "http://127.0.0.1:4322/_astro/preload-helper.C_TS3VOc.js"
+          ]
+        },
+        {
+          "path": "/en/experiment/",
+          "responseMs": 2,
+          "loadMs": 68,
+          "transferBytes": 8166,
+          "scripts": [
+            "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+            "http://127.0.0.1:4322/_astro/IntegratedDemonstrator.astro_astro_type_script_index_0_lang.CpKmuGRW.js",
+            "http://127.0.0.1:4322/_astro/preload-helper.C_TS3VOc.js"
+          ]
+        }
+      ]
+    },
+    {
+      "prueba": "Q31 · Home loads without the interactive workspace; Experimenta defers it",
+      "perfil": "webkit-mobile",
+      "resultado_playwright": "passed",
+      "adjunto": "q31-candidate-load",
+      "datos": [
+        {
+          "path": "/",
+          "responseMs": 6,
+          "loadMs": 244,
+          "transferBytes": 543809,
+          "scripts": [
+            "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+            "http://127.0.0.1:4322/_astro/Playground.astro_astro_type_script_index_0_lang.apkRJq3l.js",
+            "http://127.0.0.1:4322/_astro/MoiConstellation.astro_astro_type_script_index_0_lang.B5bfFEYF.js",
+            "http://127.0.0.1:4322/_astro/opportunity-cards.Be-pApf5.js"
+          ]
+        },
+        {
+          "path": "/en/",
+          "responseMs": 17,
+          "loadMs": 170,
+          "transferBytes": 11723,
+          "scripts": [
+            "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+            "http://127.0.0.1:4322/_astro/Playground.astro_astro_type_script_index_0_lang.apkRJq3l.js",
+            "http://127.0.0.1:4322/_astro/MoiConstellation.astro_astro_type_script_index_0_lang.B5bfFEYF.js",
+            "http://127.0.0.1:4322/_astro/opportunity-cards.Be-pApf5.js"
+          ]
+        },
+        {
+          "path": "/experimenta/",
+          "responseMs": 2,
+          "loadMs": 94,
+          "transferBytes": 102850,
+          "scripts": [
+            "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+            "http://127.0.0.1:4322/_astro/IntegratedDemonstrator.astro_astro_type_script_index_0_lang.CpKmuGRW.js",
+            "http://127.0.0.1:4322/_astro/preload-helper.C_TS3VOc.js"
+          ]
+        },
+        {
+          "path": "/en/experiment/",
+          "responseMs": 4,
+          "loadMs": 67,
+          "transferBytes": 8166,
+          "scripts": [
+            "http://127.0.0.1:4322/_astro/page.cNngjUgL.js",
+            "http://127.0.0.1:4322/_astro/IntegratedDemonstrator.astro_astro_type_script_index_0_lang.CpKmuGRW.js",
+            "http://127.0.0.1:4322/_astro/preload-helper.C_TS3VOc.js"
+          ]
+        }
+      ]
+    }
+  ]
+}

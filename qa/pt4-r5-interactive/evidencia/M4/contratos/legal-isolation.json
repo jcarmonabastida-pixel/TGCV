@@ -1,0 +1,14 @@
+{
+  "htmlFiles": 74,
+  "routes": [
+    "/library/legal/terms/",
+    "/library/legal/privacy/",
+    "/library/legal/storage/",
+    "/library/legal/licensing/",
+    "/en/library/legal/terms/",
+    "/en/library/legal/privacy/",
+    "/en/library/legal/storage/",
+    "/en/library/legal/licensing/"
+  ],
+  "violations": []
+}

@@ -1,0 +1,3010 @@
+{
+  "AB-R.csv#AB-R01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q27 ·  · R4-E · formularios laterales contenidos",
+    "reserva": "Reflujo por ancho, idioma y tema, y contención del panel con nombres largos.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "AB-R.csv#AB-R02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q27 ·  · Q14 Q28 · a VSM graph node",
+    "reserva": "Ajuste, ampliación y comparación en Q27. Cotejar rótulos densos y equivalencia manual de VSM.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "AB-R.csv#AB-R03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q27 ·  · Q14 Q28 · a VSM graph node",
+    "reserva": "Ajuste, ampliación y comparación en Q27. Cotejar rótulos densos y equivalencia manual de VSM.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "AB-R.csv#AB-R04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q17 Q21 Q25 Q26 · Diamond runs in · R4-D · Diamond enlaza descubrimientos",
+    "reserva": "Entrada Diamond, cambios de representación y recuperación del contexto.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "AB-R.csv#AB-R05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M1 · A → C permite previsualizar",
+    "reserva": "Intervención derivada del escenario bloqueado, vista previa y comparación posterior.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "AB-R.csv#AB-R06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M2 · Modelizar añade dos actores · Q14 Q28 · a VSM graph node",
+    "reserva": "Relación y nodo seleccionables por teclado con inspector. Validar retorno contextual por perfil.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "AB-R.csv#AB-R07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · Diamond enlaza descubrimientos · Q17 Q21 Q25 Q26 · Diamond runs in",
+    "reserva": "Comprueba el diagnóstico de bloqueo Diamond y la equivalencia ES/EN de entrada.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "AB-R.csv#AB-R08": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q14 Q28 · a VSM graph node · R4-D · CLINIC-001 separa hipótesis",
+    "reserva": "Se recorren las cinco vistas VSM y se comprueba identidad del nodo. Queda cotejo visual por relación.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "ACC-D.csv#ACC-D01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q28 · keyboard, live feedback and axe",
+    "reserva": "Teclado, foco y axe automatizados. Queda cotejo humano por criterio. Fallos en firefox-desktop, firefox-mobile, firefox-tablet.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "ACC-D.csv#ACC-D02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q28 · keyboard, live feedback and axe",
+    "reserva": "Teclado, foco y axe automatizados. Queda cotejo humano por criterio. Fallos en firefox-desktop, firefox-mobile, firefox-tablet.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "ACC-D.csv#ACC-D03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q28 · keyboard, live feedback and axe",
+    "reserva": "Teclado, foco y axe automatizados. Queda cotejo humano por criterio. Fallos en firefox-desktop, firefox-mobile, firefox-tablet.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "ACC-D.csv#ACC-D04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M2 · Modelizar añade dos actores · Q14 Q28 · a VSM graph node",
+    "reserva": "Selección y edición en grafo y por controles estructurados. Prueba táctil pendiente.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "ACC-D.csv#ACC-D05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M2 · Modelizar añade dos actores · Q14 Q28 · a VSM graph node",
+    "reserva": "Selección y edición en grafo y por controles estructurados. Prueba táctil pendiente.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "ACC-D.csv#ACC-D06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M1 · A → C permite previsualizar · R4-C · Realizar y Valorar recuperan",
+    "reserva": "Se comprueba el estado bloqueado y su texto en pantalla.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "ACC-D.csv#ACC-D07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q28 · keyboard, live feedback and axe",
+    "reserva": "Teclado, foco y axe automatizados. Queda cotejo humano por criterio. Fallos en firefox-desktop, firefox-mobile, firefox-tablet.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "ACC-D.csv#ACC-D08": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q28 · keyboard, live feedback and axe",
+    "reserva": "Teclado, foco y axe automatizados. Queda cotejo humano por criterio. Fallos en firefox-desktop, firefox-mobile, firefox-tablet.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "ACC-D.csv#ACC-D09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "CAS04 CAS05 · direct create",
+    "reserva": "Se anuncia el rechazo de importación inválida. Revisar asociación de restantes errores con lector.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "ACC-D.csv#ACC-D10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q27 ·  · R4-E · formularios laterales contenidos",
+    "reserva": "Escala de los grafos, retorno a ajuste, cambios de ancho y reflujo.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "ACC-D.csv#ACC-D11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q28 · keyboard, live feedback and axe",
+    "reserva": "Teclado, foco y axe automatizados. Queda cotejo humano por criterio. Fallos en firefox-desktop, firefox-mobile, firefox-tablet.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "CAS.csv#CAS01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · Diamond enlaza descubrimientos · R4-D · CLINIC-001 separa hipótesis · Q17 Q21 Q25 Q26 · Diamond runs in",
+    "reserva": "Referencias complementarias, herramientas compartidas y continuidad de niveles.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "CAS.csv#CAS03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · Diamond enlaza descubrimientos · R4-D · CLINIC-001 separa hipótesis · Q17 Q21 Q25 Q26 · Diamond runs in",
+    "reserva": "Referencias complementarias, herramientas compartidas y continuidad de niveles.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "CAS.csv#CAS04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-E · siete copias guardadas · R4-E · formularios laterales contenidos · CAS04 CAS05 · direct create",
+    "reserva": "Copias locales, selección explícita, importación inválida y recuperación.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "CAS.csv#CAS05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-E · siete copias guardadas · R4-E · formularios laterales contenidos · CAS04 CAS05 · direct create",
+    "reserva": "Copias locales, selección explícita, importación inválida y recuperación.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "CAS.csv#CAS06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M1 · A → C permite previsualizar · R4-C · Explorar mantiene rutas alternativas",
+    "reserva": "Cambio de A → C, referencia, número de estados, candidatas y limitaciones.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "CAS.csv#CAS07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q17 Q21 Q25 Q26 · Diamond runs in · CAS05 CAS07 · simulation",
+    "reserva": "Cadena de diez etapas y retorno bilingüe del caso.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "CAS.csv#CAS08": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M1 · A → C permite previsualizar · R4-C · Explorar mantiene rutas alternativas",
+    "reserva": "Cambio de A → C, referencia, número de estados, candidatas y limitaciones.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "CAS.csv#CAS09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · CLINIC-001 separa hipótesis · R5 M3 · el expediente recupera foco · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "CLINIC conecta plan, resultados ficticios, hipótesis y expediente; queda la validación humana.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "CAS.csv#CAS10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · CLINIC-001 separa hipótesis · R5 M3 · el expediente recupera foco · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "CLINIC conecta plan, resultados ficticios, hipótesis y expediente; queda la validación humana.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "CAS.csv#CAS11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · CLINIC-001 separa hipótesis · R5 M3 · el expediente recupera foco · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "CLINIC conecta plan, resultados ficticios, hipótesis y expediente; queda la validación humana.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "CAS.csv#CAS12": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · CLINIC-001 separa hipótesis · R5 M3 · el expediente recupera foco · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "CLINIC conecta plan, resultados ficticios, hipótesis y expediente; queda la validación humana.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "CAS.csv#CAS13": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · Diamond enlaza descubrimientos · R4-D · CLINIC-001 separa hipótesis · Q17 Q21 Q25 Q26 · Diamond runs in",
+    "reserva": "Referencias complementarias, herramientas compartidas y continuidad de niveles.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "CAS.csv#CAS14": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · CLINIC-001 separa hipótesis · R5 M3 · el expediente recupera foco · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "CLINIC conecta plan, resultados ficticios, hipótesis y expediente; queda la validación humana.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "CAS.csv#CAS16": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q14 Q15 Q25 · CLINIC provenance",
+    "reserva": "Sin acceso computacional TGCV en CLINIC sin formalización aprobada.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, firefox-desktop, webkit-desktop",
+    "prueba": "Q27 · ",
+    "reserva": "Barrido de composición, reflujo y escala, con capturas para la revisión visual individual.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, firefox-desktop, webkit-desktop",
+    "prueba": "Q27 · ",
+    "reserva": "Barrido de composición, reflujo y escala, con capturas para la revisión visual individual.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, firefox-desktop, webkit-desktop",
+    "prueba": "Q27 · ",
+    "reserva": "Barrido de composición, reflujo y escala, con capturas para la revisión visual individual.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, firefox-desktop, webkit-desktop",
+    "prueba": "Q27 · ",
+    "reserva": "Barrido de composición, reflujo y escala, con capturas para la revisión visual individual.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, firefox-desktop, webkit-desktop",
+    "prueba": "Q27 · ",
+    "reserva": "Barrido de composición, reflujo y escala, con capturas para la revisión visual individual.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q14 Q28 · a VSM graph node · R5 M2 · Modelizar añade dos actores",
+    "reserva": "Nodos, relaciones etiquetadas, proyecciones y edición estructurada.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q14 Q28 · a VSM graph node · R5 M2 · Modelizar añade dos actores",
+    "reserva": "Nodos, relaciones etiquetadas, proyecciones y edición estructurada.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS08": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, firefox-desktop, webkit-desktop",
+    "prueba": "Q27 · ",
+    "reserva": "Barrido de composición, reflujo y escala, con capturas para la revisión visual individual.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, firefox-desktop, webkit-desktop",
+    "prueba": "Q27 · ",
+    "reserva": "Barrido de composición, reflujo y escala, con capturas para la revisión visual individual.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M2 · CLINIC contrapone criterios · R4-C · Realizar y Valorar recuperan",
+    "reserva": "Diferencias entre resultados, expedientes y escenarios, y semántica CLINIC.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M1 · A → C permite previsualizar · R4-C · Realizar y Valorar recuperan",
+    "reserva": "Estado de referencia/traza por texto, símbolos y color.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS12": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, firefox-desktop, webkit-desktop",
+    "prueba": "Q27 · ",
+    "reserva": "Barrido de composición, reflujo y escala, con capturas para la revisión visual individual.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS13": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, firefox-desktop, webkit-desktop",
+    "prueba": "Q27 · ",
+    "reserva": "Barrido de composición, reflujo y escala, con capturas para la revisión visual individual.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS14": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, firefox-desktop, webkit-desktop",
+    "prueba": "Q27 · ",
+    "reserva": "Barrido de composición, reflujo y escala, con capturas para la revisión visual individual.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS15": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M2 · CLINIC contrapone criterios · R4-C · Realizar y Valorar recuperan",
+    "reserva": "Diferencias entre resultados, expedientes y escenarios, y semántica CLINIC.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS16": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-E · formularios laterales contenidos · CAS04 CAS05 · direct create",
+    "reserva": "Contención de los campos, nombres y archivo de recuperación.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS17": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, firefox-desktop, webkit-desktop",
+    "prueba": "Q27 · ",
+    "reserva": "Barrido de composición, reflujo y escala, con capturas para la revisión visual individual.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "VIS.csv#VIS18": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q31 · Home loads without the interactive workspace",
+    "reserva": "Cotejo de carga bajo demanda en superficies anfitrionas.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q14 Q28 · a VSM graph node · R5 M2 · Modelizar añade dos actores",
+    "reserva": "Identidad común entre grafo y edición del modelo contextual.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Modelizar y Experimentar conservan · R5 M1 · A → C permite previsualizar",
+    "reserva": "Variantes por condición y cálculo de diferencias frente al caso de referencia.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q14 Q28 · a VSM graph node · R5 M2 · Modelizar añade dos actores",
+    "reserva": "Identidad común entre grafo y edición del modelo contextual.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Modelizar y Experimentar conservan · R5 M1 · A → C permite previsualizar",
+    "reserva": "Variantes por condición y cálculo de diferencias frente al caso de referencia.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC12": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Modelizar y Experimentar conservan · R5 M1 · A → C permite previsualizar",
+    "reserva": "Variantes por condición y cálculo de diferencias frente al caso de referencia.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC13": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Explorar mantiene rutas alternativas · R4-D · Diamond enlaza descubrimientos",
+    "reserva": "Acceso local, estados alcanzables y rutas calculadas a destino D en Diamond.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC14": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Explorar mantiene rutas alternativas · R4-D · Diamond enlaza descubrimientos",
+    "reserva": "Acceso local, estados alcanzables y rutas calculadas a destino D en Diamond.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC15": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Explorar mantiene rutas alternativas · R4-D · Diamond enlaza descubrimientos",
+    "reserva": "Acceso local, estados alcanzables y rutas calculadas a destino D en Diamond.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC16": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Explorar mantiene rutas alternativas · R4-D · Diamond enlaza descubrimientos",
+    "reserva": "Acceso local, estados alcanzables y rutas calculadas a destino D en Diamond.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC17": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Explorar mantiene rutas alternativas · R4-D · Diamond enlaza descubrimientos",
+    "reserva": "Acceso local, estados alcanzables y rutas calculadas a destino D en Diamond.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC19": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Explorar mantiene rutas alternativas",
+    "reserva": "Ordenación reversible, restricciones y empate en el caso didáctico.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC20": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Explorar mantiene rutas alternativas",
+    "reserva": "Ordenación reversible, restricciones y empate en el caso didáctico.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC21": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Explorar mantiene rutas alternativas",
+    "reserva": "Ordenación reversible, restricciones y empate en el caso didáctico.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC22": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Explorar mantiene rutas alternativas",
+    "reserva": "Ordenación reversible, restricciones y empate en el caso didáctico.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC23": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Evaluar vincula evidencia · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "Comparación, abstención y permisos separados por criterio.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC24": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Evaluar vincula evidencia · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "Comparación, abstención y permisos separados por criterio.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC25": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Evaluar vincula evidencia · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "Comparación, abstención y permisos separados por criterio.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC26": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M2 · Explorar transfiere una candidata · R4-C · Realizar y Valorar recuperan",
+    "reserva": "Secuencia manual, bloqueo, trazas y reuso para registrar o valorar un resultado.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC27": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M2 · Explorar transfiere una candidata · R4-C · Realizar y Valorar recuperan",
+    "reserva": "Secuencia manual, bloqueo, trazas y reuso para registrar o valorar un resultado.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC28": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M2 · Explorar transfiere una candidata · R4-C · Realizar y Valorar recuperan",
+    "reserva": "Secuencia manual, bloqueo, trazas y reuso para registrar o valorar un resultado.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC29": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M2 · Explorar transfiere una candidata · R4-C · Realizar y Valorar recuperan",
+    "reserva": "Secuencia manual, bloqueo, trazas y reuso para registrar o valorar un resultado.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC30": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M2 · Explorar transfiere una candidata · R4-C · Realizar y Valorar recuperan",
+    "reserva": "Secuencia manual, bloqueo, trazas y reuso para registrar o valorar un resultado.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC31": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M2 · Explorar transfiere una candidata · R4-C · Realizar y Valorar recuperan",
+    "reserva": "Secuencia manual, bloqueo, trazas y reuso para registrar o valorar un resultado.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC32": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Evaluar vincula evidencia · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "Comparación, abstención y permisos separados por criterio.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC34": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-E · formularios laterales contenidos · R4-D · Diamond enlaza descubrimientos",
+    "reserva": "Archivo exportado, selección persistente y confirmación de importación.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC35": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-E · formularios laterales contenidos · R4-D · Diamond enlaza descubrimientos",
+    "reserva": "Archivo exportado, selección persistente y confirmación de importación.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC36": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-E · formularios laterales contenidos · R4-D · Diamond enlaza descubrimientos",
+    "reserva": "Archivo exportado, selección persistente y confirmación de importación.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC39": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q27 ·  · Q28 · keyboard, live feedback and axe · R4-D · Diamond enlaza descubrimientos",
+    "reserva": "Guía, tabulación y controles en las tres composiciones. Recepción de lector/tacto pendiente. Fallos en firefox-desktop, firefox-mobile, firefox-tablet.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "capacidades.csv#FC40": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q27 ·  · Q28 · keyboard, live feedback and axe · R4-D · Diamond enlaza descubrimientos",
+    "reserva": "Guía, tabulación y controles en las tres composiciones. Recepción de lector/tacto pendiente. Fallos en firefox-desktop, firefox-mobile, firefox-tablet.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-01-C08": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-E · formularios laterales contenidos · R4-E · siete copias guardadas",
+    "reserva": "Sesiones con nombres largos y selección de archivos mantenida al redimensionar.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-03-C02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q14 Q28 · a VSM graph node · R5 M2 · Modelizar añade dos actores",
+    "reserva": "Edición contextual y estructurada VSM por identidad. Cotejo humano de rótulos y geometría pendiente.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-03-C03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q14 Q28 · a VSM graph node · R5 M2 · Modelizar añade dos actores",
+    "reserva": "Edición contextual y estructurada VSM por identidad. Cotejo humano de rótulos y geometría pendiente.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-03-C04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q14 Q28 · a VSM graph node · R5 M2 · Modelizar añade dos actores",
+    "reserva": "Edición contextual y estructurada VSM por identidad. Cotejo humano de rótulos y geometría pendiente.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-03-C06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M1 · A → C permite previsualizar · R4-C · Modelizar y Experimentar conservan",
+    "reserva": "Escenario original conservado al cancelar y creación explícita de variante.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-03-C07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · Diamond enlaza descubrimientos · R4-C · Explorar mantiene rutas alternativas · CAS05 CAS07 · simulation",
+    "reserva": "Candidatas y contraste de rutas, diagnóstico local y primera detención.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-03-C08": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · Diamond enlaza descubrimientos · R4-C · Explorar mantiene rutas alternativas · CAS05 CAS07 · simulation",
+    "reserva": "Candidatas y contraste de rutas, diagnóstico local y primera detención.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-03-C09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Evaluar vincula evidencia · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "Criterios y contraevidencia, abstención y separación de autorización.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-03-C10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Realizar y Valorar recuperan · R5 M2 · Explorar transfiere una candidata · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "Simulación, traza y valores registrados con contexto; CLINIC señala límites.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-03-C11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Realizar y Valorar recuperan · R5 M2 · Explorar transfiere una candidata · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "Simulación, traza y valores registrados con contexto; CLINIC señala límites.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-03-C12": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Realizar y Valorar recuperan · R5 M2 · Explorar transfiere una candidata · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "Simulación, traza y valores registrados con contexto; CLINIC señala límites.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-05-C01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-E · entrada visible con sesión previa",
+    "reserva": "Acceso de casos y recuperación visibles con y sin sesión previa.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-05-C02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · Diamond enlaza descubrimientos · R4-D · CLINIC-001 separa hipótesis",
+    "reserva": "Guías, recorrido de hipótesis y conexiones con el VSM; cotejo experto de fuentes pendiente.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-05-C03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M1 · A → C permite previsualizar · R4-C · Modelizar y Experimentar conservan",
+    "reserva": "Escenario original conservado al cancelar y creación explícita de variante.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-05-C04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · Diamond enlaza descubrimientos · R4-C · Explorar mantiene rutas alternativas · CAS05 CAS07 · simulation",
+    "reserva": "Candidatas y contraste de rutas, diagnóstico local y primera detención.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-05-C05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · Diamond enlaza descubrimientos · R4-D · CLINIC-001 separa hipótesis",
+    "reserva": "Guías, recorrido de hipótesis y conexiones con el VSM; cotejo experto de fuentes pendiente.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-05-C06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · Diamond enlaza descubrimientos · R4-D · CLINIC-001 separa hipótesis",
+    "reserva": "Guías, recorrido de hipótesis y conexiones con el VSM; cotejo experto de fuentes pendiente.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-05-C07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · Diamond enlaza descubrimientos · R4-D · CLINIC-001 separa hipótesis",
+    "reserva": "Guías, recorrido de hipótesis y conexiones con el VSM; cotejo experto de fuentes pendiente.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-05-C08": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Evaluar vincula evidencia · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "Criterios y contraevidencia, abstención y separación de autorización.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-05-C09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Realizar y Valorar recuperan · R5 M2 · Explorar transfiere una candidata · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "Simulación, traza y valores registrados con contexto; CLINIC señala límites.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-05-C11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-E · formularios laterales contenidos · R4-E · siete copias guardadas",
+    "reserva": "Sesiones con nombres largos y selección de archivos mantenida al redimensionar.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-06-C10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, firefox-desktop, webkit-desktop",
+    "prueba": "Q27 · ",
+    "reserva": "Q27 con anchuras, temas y escala. ACC humano se conserva abierto.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "correctivos.csv#FID-06-C11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q31 · Home loads without the interactive workspace",
+    "reserva": "Carga progresiva de espacio de trabajo verificada en Inicio y Experimenta.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "CAS04 CAS05 · direct create · R4-E · formularios laterales contenidos",
+    "reserva": "Creación directa, revisión del archivo, rechazo inválido y recuperación local.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M2 · Modelizar añade dos actores · Q14 Q28 · a VSM graph node · R4-D · Diamond enlaza descubrimientos",
+    "reserva": "VSM de actores y relaciones y representaciones con estados y transformaciones. El arrastre permanece pospuesto.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Modelizar y Experimentar conservan",
+    "reserva": "Condición TRUE/FALSE/UNKNOWN como intervención explícita y prueba temporal O04/O05.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · Diamond enlaza descubrimientos · R4-C · Explorar mantiene rutas alternativas",
+    "reserva": "Diagnóstico contextual Diamond con A → C bloqueado y paso habilitado alternativo.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q06": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log",
+    "perfil": "Node 24.22.3 · Linux",
+    "prueba": "JS/Python, fixture temporal, baseline y disable_T2 a profundidades 4 y 1.",
+    "reserva": "Reservar la reproducción de las transiciones en navegador y la comparación operativa por conjuntos.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q07": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log",
+    "perfil": "Node 24.22.3 · Linux",
+    "prueba": "Oráculo independiente de enumeración limitada a profundidad 4 y 1.",
+    "reserva": "Cotejar el límite de cantidad y el diagnóstico visible por perfil.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q08": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log",
+    "perfil": "Node 24.22.3 · Linux",
+    "prueba": "O01–O07, estado final, condición de bloqueo y secuencia ejecutada cotejados con Python.",
+    "reserva": "Conservar el cotejo integrado de bloqueo y realización separada.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Explorar mantiene rutas alternativas",
+    "reserva": "Candidatas empatadas y exclusión por restricción. Inversión completa de preferencias pendiente de comprobación individual.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Evaluar vincula evidencia · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "Matriz por criterio, evidencia contradictoria, incomparabilidad y abstención.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Evaluar vincula evidencia · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "Matriz por criterio, evidencia contradictoria, incomparabilidad y abstención.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q12": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Realizar y Valorar recuperan · R5 M2 · Explorar transfiere una candidata · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "La traza bloqueada conserva el primer paso y los resultados de CLINIC llevan contexto y límites. Cotejar todos los registros por separado.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q13": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M3 · el expediente recupera foco · R4-D · CLINIC-001 separa hipótesis",
+    "reserva": "Accesos contextuales A5/A7/A8 y recuperación del borrador; quedan los restantes registros por ID.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q14": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q14 Q28 · a VSM graph node · Q14 Q15 Q25 · CLINIC provenance",
+    "reserva": "Selección gráfica y estructurada por identidad y rechazo del cálculo CLINIC sin formalización.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q15": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-C · Evaluar vincula evidencia · R5 M2 · CLINIC contrapone criterios",
+    "reserva": "Decisión, autorización y plan con condiciones separadas. Queda el examen humano de interpretación.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q17": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q17 Q21 Q25 Q26 · Diamond runs in · CAS04 CAS05 · direct create · R5 M3 · el expediente recupera foco",
+    "reserva": "Cambio de modalidad, profundidad y caso; recuperación de la revisión. Fallo de escritura de almacenamiento fuera de estas tareas.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q19": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R5 M1 · A → C permite previsualizar · R4-E · siete copias guardadas",
+    "reserva": "Referencia conservada al cancelar y confirmar; las copias guardadas se reabren por separado.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q20": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json",
+    "perfil": "Node 24.22.3 · Linux",
+    "prueba": "Carrera de modelo, escenario y correspondencia con respuesta obsoleta.",
+    "reserva": "El oráculo cubre el coordinador y la conservación del historial para las tres carreras.",
+    "resultado": "PASS",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q21": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q17 Q21 Q25 Q26 · Diamond runs in · CAS04 CAS05 · direct create · R5 M3 · el expediente recupera foco",
+    "reserva": "Cambio de modalidad, profundidad y caso; recuperación de la revisión. Fallo de escritura de almacenamiento fuera de estas tareas.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q22": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-E · formularios laterales contenidos · CAS04 CAS05 · direct create · R4-D · Diamond enlaza descubrimientos",
+    "reserva": "Transferencia de JSON, rechazo inválido y confirmación de recuperación. Alcance de cada formato en Q24.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q23": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-E · formularios laterales contenidos · CAS04 CAS05 · direct create · R4-D · Diamond enlaza descubrimientos",
+    "reserva": "Transferencia de JSON, rechazo inválido y confirmación de recuperación. Alcance de cada formato en Q24.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q24": {
+    "evidencia": "../evidencia/M4/contratos/fixtures.log",
+    "perfil": "Node 24.22.3 · Linux",
+    "prueba": "Regeneración JS de v001 y v002 con las huellas de cada paquete.",
+    "reserva": "El replay operativo de paquetes y el rechazo incompatible se cotejan por separado.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q25": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · Diamond enlaza descubrimientos · R4-D · CLINIC-001 separa hipótesis · CAS05 CAS07 · simulation",
+    "reserva": "Diamond y CLINIC, trayectorias guiadas, navegación libre, instrumentos y continuidad de expedientes.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q26": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "R4-D · Diamond enlaza descubrimientos · R4-D · CLINIC-001 separa hipótesis · CAS05 CAS07 · simulation",
+    "reserva": "Diamond y CLINIC, trayectorias guiadas, navegación libre, instrumentos y continuidad de expedientes.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q27": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, firefox-desktop, webkit-desktop",
+    "prueba": "Q27 · ",
+    "reserva": "Seis anchos con reflujo, 24 combinaciones por motor, tres composiciones y controles de escala. Legibilidad en recepción humana.",
+    "resultado": "PASS",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q28": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md · ../evidencia/M4/perfiles/firefox-intento-2.csv",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q28 · keyboard, live feedback and axe",
+    "reserva": "Chromium y WebKit completan seis perfiles ES/EN cada uno. Firefox cierra el renderizador en axe; ES escritorio y EN tableta quedan pendientes de resultado axe de Firefox tras dos intentos. Lector, tacto y contraste humano pendientes.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q29": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log",
+    "perfil": "Node 24.22.3 · Linux",
+    "prueba": "Concordancia JS/Python del perfil temporal operativo y O01–O07.",
+    "reserva": "El log histórico reproduce las dos divergencias v001 de profundidad 1 conocidas en PT4-I0.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "grupos-qa.csv#Q31": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "chromium-desktop, chromium-mobile, chromium-tablet, firefox-desktop, firefox-mobile, firefox-tablet, webkit-desktop, webkit-mobile, webkit-tablet",
+    "prueba": "Q31 · Home loads without the interactive workspace",
+    "reserva": "Comparación R4/R5 aprobada en Chromium. HTTP 403 al recuperar el ZIP bruto de comparación desde Cloud; se conservan el paso oficial y las métricas del candidato. Muestra descriptiva.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q26, Q27, Q28, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q26, Q27, Q28, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC03": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q26, Q27, Q28, Q29, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q25, Q26, Q27, Q28, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q26, Q27, Q28, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q25, Q26, Q27, Q28, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC07": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q02, Q05, Q06, Q14, Q25, Q26, Q27, Q28, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC08": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q02, Q06, Q25, Q26, Q27, Q28, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q26, Q27, Q28, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q26, Q27, Q28, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC12": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q26, Q27, Q28, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC13": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q26, Q27, Q28, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC14": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q02, Q14, Q25, Q26, Q27, Q28, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#AC15": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q26, Q27, Q28, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ACC-D01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ACC-D02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ACC-D03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ACC-D04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q14, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ACC-D05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ACC-D06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ACC-D07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ACC-D08": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ACC-D09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ACC-D10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q27, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ACC-D11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ACC-D12": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ARQ01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ARQ02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12, Q15, Q25",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ARQ03": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ARQ04": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ARQ05": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q20",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ARQ06": {
+    "evidencia": "../evidencia/M4/contratos/fixtures.log",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q24",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ARQ07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ARQ08": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ARQ09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ARQ10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12, Q13, Q14",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ARQ11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q27, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CAS01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CAS03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CAS04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q19",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CAS05": {
+    "evidencia": "../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q22, Q23, Q24",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CAS06": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q03, Q06",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CAS08": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q05, Q06",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CAS09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CAS10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12, Q13",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CAS11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CAS12": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q13",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CAS13": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CAS15": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CAS16": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q14",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT01": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q15, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT02": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q15, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT03": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q15, Q23, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT04": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q09, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT05": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q15, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT06": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q15, Q21, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT07": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q15, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT08": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q15, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT09": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q15, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT10": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q15, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT11": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q15, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT12": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q13, Q15, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT13": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q15, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT14": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q15, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT15": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q13, Q15, Q24, Q26, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT16": {
+    "evidencia": "../evidencia/M4/contratos/fixtures.log",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q24",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT17": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#CT18": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q03, Q05, Q06, Q07, Q08, Q09, Q10, Q11, Q12, Q13, Q15, Q24, Q25, Q26, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#EX01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#EX02": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q03, Q05, Q06",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#EX03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#EX04": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q05, Q06",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#EX05": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q08, Q11",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#EX06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q25",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#EX07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#EX08": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#EX09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12, Q13, Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#EX10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS02": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q20, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q14",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q02, Q14",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q14",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q19",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS08": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q06, Q27",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS09": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q03, Q06",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS10": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q05, Q06",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS11": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q07",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS12": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q07, Q08",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS13": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q09, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS14": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q11",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS15": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q09, Q11",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS16": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13, Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS17": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q08, Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS18": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q08",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS19": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS20": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS21": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS22": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INS24": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q17, Q22, Q23, Q25, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q25, Q26, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT03": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q20, Q25, Q26, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q25, Q26, Q27, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q14, Q17, Q25, Q26, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q14, Q17, Q25, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT07": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q02, Q03, Q05, Q06, Q17, Q19, Q25, Q26, Q27",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT08": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q03, Q05, Q06, Q07, Q17, Q25, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q11",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT10": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q07, Q08, Q11, Q17, Q21, Q25, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT12": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12, Q13, Q17, Q25, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT13": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12, Q15, Q17, Q19, Q25, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT14": {
+    "evidencia": "../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q21, Q22, Q23, Q24",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#INT15": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q14, Q17, Q25, Q26, Q27, Q28, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13, Q14, Q19, Q25, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13, Q14, Q19",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13, Q14, Q19, Q27",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD04": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q03, Q06, Q13, Q14, Q15, Q19, Q20, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD05": {
+    "evidencia": "../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13, Q14, Q19, Q24",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q02, Q13, Q14, Q19, Q25, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q02, Q13, Q14, Q19",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD08": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q02, Q13, Q14, Q19",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD09": {
+    "evidencia": "../evidencia/M4/contratos/fixtures.log",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q24",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD10": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q06, Q13, Q14, Q19, Q27",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q13, Q14, Q15, Q19",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD12": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q08, Q12, Q13, Q14, Q15, Q19",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD13": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q11, Q12, Q13, Q14, Q19",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD14": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q12, Q13, Q14, Q15, Q19",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#MD15": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13, Q14, Q19",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q27, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q26, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q15, Q17",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q25",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV08": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q26, Q27",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV09": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q06, Q27",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV12": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV13": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q27",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV14": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q21, Q22",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#NAV15": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV01": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q21, Q22, Q23, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV02": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q21, Q22, Q23, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV03": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q21, Q22, Q23, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV04": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q06, Q19, Q21, Q22, Q23, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q22",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV06": {
+    "evidencia": "../evidencia/M4/contratos/fixtures.log",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q24",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV07": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q21, Q22, Q23, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV08": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q22, Q23",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q23",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV10": {
+    "evidencia": "../evidencia/M4/contratos/fixtures.log",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q24",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV11": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q20, Q21",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV12": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q08, Q21, Q22, Q23, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV13": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q01, Q21, Q22, Q23, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV14": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV15": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q21, Q22, Q23, Q24, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV16": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q21, Q22, Q23, Q24, Q25, Q26, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#PV17": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/fixtures.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q21, Q22, Q23, Q24, Q27, Q28, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q02, Q14",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC08": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q06, Q19",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q13",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q11",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC12": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q08, Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC13": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q08, Q12",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC14": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC15": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC16": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#REC18": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q19",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST01": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q19, Q20, Q25, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST02": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q19, Q20, Q25, Q26, Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST03": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q19, Q20",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST04": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q19, Q20, Q25",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST05": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q19, Q20, Q21",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST06": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q19, Q20",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST07": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q15, Q17, Q19, Q20",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST08": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q19, Q20",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST09": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12, Q17, Q19, Q20",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST10": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q19, Q20",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST11": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q19, Q20",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST12": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q08, Q15, Q17, Q19, Q20, Q25, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST13": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q20",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST14": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q15, Q17, Q19, Q20, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#ST15": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q19, Q20, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#UX01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q25, Q26, Q27, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#UX02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13, Q25, Q26, Q27, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#UX03": {
+    "evidencia": "../evidencia/M4/contratos/q20-carrera.json · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q17, Q20, Q25, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#UX04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q26, Q27, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#UX05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12, Q13, Q15, Q25, Q27, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#UX06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q11",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#UX07": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q07, Q08, Q09, Q11, Q12, Q25, Q27, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#UX08": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q08, Q21, Q22, Q25, Q27, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#UX09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q26, Q27, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#UX10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q25, Q27, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#UX11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12, Q13, Q25, Q27, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#UX12": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13, Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q27",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q27",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q27",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q27",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q27",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q02, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q02",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS08": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q06",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS09": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q02, Q06",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q12",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS12": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q27",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS13": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q27, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS14": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q27",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS15": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS16": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q08, Q21",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS17": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q27, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VIS18": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q31",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VM01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q12, Q13, Q15, Q25",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VM02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q12, Q13, Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VM03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q14",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VM04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q12, Q13, Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VM05": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q12, Q13, Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VM06": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q09, Q10, Q11, Q12, Q13, Q15, Q29",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VM07": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q08, Q10, Q12, Q13, Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VM08": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q08, Q10, Q12, Q13, Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VM09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q12, Q13, Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VM10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q10, Q12, Q13, Q15",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VSM01": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13, Q14",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VSM02": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13, Q14",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VSM03": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q14, Q26",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VSM04": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q14",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VSM05": {
+    "evidencia": "../evidencia/M4/contratos/concordancia.log · ../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q06, Q14",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VSM06": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VSM07": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q02, Q14",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VSM08": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q02, Q14, Q28",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VSM09": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q13, Q14",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VSM10": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q19",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  },
+  "requisitos.csv#VSM11": {
+    "evidencia": "../evidencia/M4/ejecucion-50847466822.md",
+    "perfil": "Véanse los perfiles de las comprobaciones relacionadas en grupos-qa.csv.",
+    "prueba": "Correspondencia canónica con Q14, Q25",
+    "reserva": "Los oráculos relacionados aportan evidencia parcial del requisito. La cobertura de cada oráculo figura en grupos-qa.csv.",
+    "resultado": "PARTIAL",
+    "sha": "2b087510ea0113abca070fb0b7728579aaf06312"
+  }
+}
