@@ -1,0 +1,442 @@
+# GitHub Actions 50847466822, intento 2, job Firefox
+# SHA técnico 2b087510ea0113abca070fb0b7728579aaf06312
+# Salida del paso E2E desde el inicio de Playwright hasta la conclusión; ANSI retirado.
+2026-12-21T16:50:42.0726577Z Running 327 tests using 1 worker
+2026-12-21T16:50:42.0726792Z
+2026-12-21T16:50:47.6724389Z   ✘    1 [firefox-desktop] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in es (4.0s)
+2026-12-21T16:50:52.1590960Z   ✘    2 [firefox-desktop] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en (3.3s)
+2026-12-21T16:51:05.1698811Z   ✓    3 [firefox-desktop] › tests/book/a11y.spec.ts:6:5 › Libro · accesibilidad de portada, lectura y consulta es light (12.2s)
+2026-12-21T16:51:16.3417775Z   ✓    4 [firefox-desktop] › tests/book/a11y.spec.ts:6:5 › Libro · accesibilidad de portada, lectura y consulta es dark (11.2s)
+2026-12-21T16:51:28.3243727Z   ✓    5 [firefox-desktop] › tests/book/a11y.spec.ts:6:5 › Libro · accesibilidad de portada, lectura y consulta en light (12.0s)
+2026-12-21T16:51:39.8602636Z   ✓    6 [firefox-desktop] › tests/book/a11y.spec.ts:6:5 › Libro · accesibilidad de portada, lectura y consulta en dark (11.5s)
+2026-12-21T16:51:42.6080523Z   ✓    7 [firefox-desktop] › tests/book/e2e.spec.ts:11:3 › Libro · acceso real desde Aprende, índice, búsqueda y cambio de idioma es (2.7s)
+2026-12-21T16:51:46.6165587Z   ✓    8 [firefox-desktop] › tests/book/e2e.spec.ts:51:3 › Libro · inventario renderizado en preview, destinos y anclas internos es (4.0s)
+2026-12-21T16:51:47.9228141Z   ✓    9 [firefox-desktop] › tests/book/e2e.spec.ts:105:3 › Libro · glosario y referencias consultables es (1.3s)
+2026-12-21T16:51:50.5751638Z   ✓   10 [firefox-desktop] › tests/book/e2e.spec.ts:139:5 › Libro · figuras y recursos didácticos es light (2.6s)
+2026-12-21T16:51:54.4206879Z   ✓   11 [firefox-desktop] › tests/book/e2e.spec.ts:139:5 › Libro · figuras y recursos didácticos es dark (3.8s)
+2026-12-21T16:51:57.6501367Z   ✓   12 [firefox-desktop] › tests/book/e2e.spec.ts:11:3 › Libro · acceso real desde Aprende, índice, búsqueda y cambio de idioma en (3.2s)
+2026-12-21T16:52:01.6575771Z   ✓   13 [firefox-desktop] › tests/book/e2e.spec.ts:51:3 › Libro · inventario renderizado en preview, destinos y anclas internos en (4.0s)
+2026-12-21T16:52:02.8827240Z   ✓   14 [firefox-desktop] › tests/book/e2e.spec.ts:105:3 › Libro · glosario y referencias consultables en (1.2s)
+2026-12-21T16:52:05.6981267Z   ✓   15 [firefox-desktop] › tests/book/e2e.spec.ts:139:5 › Libro · figuras y recursos didácticos en light (2.8s)
+2026-12-21T16:52:09.4158720Z   ✓   16 [firefox-desktop] › tests/book/e2e.spec.ts:139:5 › Libro · figuras y recursos didácticos en dark (3.7s)
+2026-12-21T16:52:10.1584362Z   ✓   17 [firefox-desktop] › tests/e2e/experiment.spec.ts:3:3 › Experimenta es (728ms)
+2026-12-21T16:52:11.0239525Z   ✓   18 [firefox-desktop] › tests/e2e/experiment.spec.ts:3:3 › Experimenta en (857ms)
+2026-12-21T16:52:12.7833626Z   ✓   19 [firefox-desktop] › tests/e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado (1.7s)
+2026-12-21T16:52:14.4589996Z   ✓   20 [firefox-desktop] › tests/e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado (1.7s)
+2026-12-21T16:52:15.0364779Z   ✓   21 [firefox-desktop] › tests/e2e/home-bilingual.spec.ts:155:3 › Home / — salir del menú con Tab conserva el foco (568ms)
+2026-12-21T16:52:16.2529992Z   ✓   22 [firefox-desktop] › tests/e2e/home-bilingual.spec.ts:155:3 › Home /en/ — salir del menú con Tab conserva el foco (1.2s)
+2026-12-21T16:52:26.4846583Z   ✓   23 [firefox-desktop] › tests/e2e/moi-qa.spec.ts:10:3 › MOI all 30 contexts in Home and Starlight: es (10.2s)
+2026-12-21T16:52:27.7863065Z   ✓   24 [firefox-desktop] › tests/e2e/moi-qa.spec.ts:86:5 › MOI visual geometry and focus: es light (1.3s)
+2026-12-21T16:52:29.2017343Z   ✓   25 [firefox-desktop] › tests/e2e/moi-qa.spec.ts:86:5 › MOI visual geometry and focus: es dark (1.4s)
+2026-12-21T16:52:39.8335229Z   ✓   26 [firefox-desktop] › tests/e2e/moi-qa.spec.ts:10:3 › MOI all 30 contexts in Home and Starlight: en (10.6s)
+2026-12-21T16:52:41.1879698Z   ✓   27 [firefox-desktop] › tests/e2e/moi-qa.spec.ts:86:5 › MOI visual geometry and focus: en light (1.3s)
+2026-12-21T16:52:42.6427162Z   ✓   28 [firefox-desktop] › tests/e2e/moi-qa.spec.ts:86:5 › MOI visual geometry and focus: en dark (1.4s)
+2026-12-21T16:52:44.7451959Z   ✓   29 [firefox-desktop] › tests/e2e/moi.spec.ts:11:2 › MOI Home, bilingual selection, Starlight and direct access es (2.1s)
+2026-12-21T16:52:45.5154040Z   ✓   30 [firefox-desktop] › tests/e2e/moi.spec.ts:63:2 › MOI invalid and direct-only references es (760ms)
+2026-12-21T16:52:47.7600074Z   ✓   31 [firefox-desktop] › tests/e2e/moi.spec.ts:11:2 › MOI Home, bilingual selection, Starlight and direct access en (2.2s)
+2026-12-21T16:52:48.9748207Z   ✓   32 [firefox-desktop] › tests/e2e/moi.spec.ts:63:2 › MOI invalid and direct-only references en (1.2s)
+2026-12-21T16:52:49.7140921Z   ✓   33 [firefox-desktop] › tests/e2e/navigation.spec.ts:49:3 › Home — navegación y enlaces › F07 — identidad enlazada a Home (725ms)
+2026-12-21T16:52:50.1943263Z   ✓   34 [firefox-desktop] › tests/e2e/navigation.spec.ts:55:3 › Home — navegación y enlaces › F08 — cinco opciones principales ordenadas (468ms)
+2026-12-21T16:52:51.2974305Z   ✓   35 [firefox-desktop] › tests/e2e/navigation.spec.ts:65:3 › Home — navegación y enlaces › F09 — dos CTA del Hero (1.1s)
+2026-12-21T16:52:52.0721501Z   ✓   36 [firefox-desktop] › tests/e2e/navigation.spec.ts:77:3 › Home — navegación y enlaces › F10 — enlace de Conceptos (765ms)
+2026-12-21T16:52:54.0138120Z   ✓   37 [firefox-desktop] › tests/e2e/navigation.spec.ts:87:3 › Home — navegación y enlaces › F11 — cinco invitaciones de Descubre TGCV (1.9s)
+2026-12-21T16:52:54.5125278Z   ✓   38 [firefox-desktop] › tests/e2e/navigation.spec.ts:106:3 › Home — navegación y enlaces › F12 — estado actual del selector de idioma (488ms)
+2026-12-21T16:52:55.1170317Z   ✓   39 [firefox-desktop] › tests/e2e/navigation.spec.ts:122:5 › Home — navegación plana DEC-WEB-NAV-002 › Aprende directo / (594ms)
+2026-12-21T16:52:55.6926718Z   ✓   40 [firefox-desktop] › tests/e2e/navigation.spec.ts:122:5 › Home — navegación plana DEC-WEB-NAV-002 › Aprende directo /en/ (567ms)
+2026-12-21T16:52:55.9293298Z   -   41 [firefox-desktop] › tests/e2e/navigation.spec.ts:145:3 › Home — menú compacto › F18 — estado inicial cerrado
+2026-12-21T16:52:57.1474479Z   -   42 [firefox-desktop] › tests/e2e/navigation.spec.ts:153:3 › Home — menú compacto › F19 — apertura del menú
+2026-12-21T16:52:57.3993978Z   -   43 [firefox-desktop] › tests/e2e/navigation.spec.ts:160:3 › Home — menú compacto › F20 — cierre del menú
+2026-12-21T16:52:57.6223447Z   -   44 [firefox-desktop] › tests/e2e/navigation.spec.ts:170:3 › Home — menú compacto › F21 — estado accesible coherente
+2026-12-21T16:52:57.8446798Z   -   45 [firefox-desktop] › tests/e2e/navigation.spec.ts:187:3 › Home — menú compacto › F22/F23 — enlace Aprende en menú compacto y cierre
+2026-12-21T16:52:58.0807288Z   -   46 [firefox-desktop] › tests/e2e/navigation.spec.ts:197:3 › Home — menú compacto › F24 — apertura y cierre mediante teclado
+2026-12-21T16:52:58.3161873Z   -   47 [firefox-desktop] › tests/e2e/navigation.spec.ts:210:3 › Home — menú compacto › F25/F26 — Escape desde Aprende y recuperación del foco
+2026-12-21T16:53:01.4096724Z   ✓   48 [firefox-desktop] › tests/e2e/playground.spec.ts:4:3 › Playground / (3.1s)
+2026-12-21T16:53:04.5353735Z   ✓   49 [firefox-desktop] › tests/e2e/playground.spec.ts:4:3 › Playground /en/ (3.1s)
+2026-12-21T16:53:04.9955853Z   ✓   50 [firefox-desktop] › tests/e2e/playground.spec.ts:68:1 › static fallback (452ms)
+2026-12-21T16:53:05.9011416Z   ✓   51 [firefox-desktop] › tests/e2e/playground.spec.ts:79:3 › OBS-01/02 · / (897ms)
+2026-12-21T16:53:07.4620729Z   ✓   52 [firefox-desktop] › tests/e2e/playground.spec.ts:79:3 › OBS-01/02 · /en/ (1.6s)
+2026-12-21T16:53:08.0192652Z   ✓   53 [firefox-desktop] › tests/e2e/playground.spec.ts:108:1 › OBS-01 · corrupted draft permission suppresses structural claims (549ms)
+2026-12-21T16:53:09.1624392Z   ✓   54 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:30:3 › Q17 Q21 Q25 Q26 · Diamond runs in es (1.1s)
+2026-12-21T16:53:10.5799828Z   ✓   55 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in es (1.4s)
+2026-12-21T16:53:10.8130390Z   -   56 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:82:3 › R5 · capturas de la guía es
+2026-12-21T16:53:12.0228844Z   ✓   57 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 320 (1.2s)
+2026-12-21T16:53:13.4440338Z   ✓   58 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 390 (1.4s)
+2026-12-21T16:53:14.4565656Z   ✓   59 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 768 (1.0s)
+2026-12-21T16:53:15.4773128Z   ✓   60 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 1024 (1.0s)
+2026-12-21T16:53:16.7374580Z   ✓   61 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 1440 (1.3s)
+2026-12-21T16:53:18.6996827Z   ✓   62 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 1920 (2.0s)
+2026-12-21T16:53:19.9754181Z   ✓   63 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 320 (1.3s)
+2026-12-21T16:53:21.2904985Z   ✓   64 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 390 (1.3s)
+2026-12-21T16:53:22.2803416Z   ✓   65 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 768 (981ms)
+2026-12-21T16:53:23.3342574Z   ✓   66 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 1024 (1.0s)
+2026-12-21T16:53:25.4090887Z   ✓   67 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 1440 (2.1s)
+2026-12-21T16:53:27.5860004Z   ✓   68 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 1920 (2.2s)
+2026-12-21T16:53:28.7102123Z   ✓   69 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:30:3 › Q17 Q21 Q25 Q26 · Diamond runs in en (1.1s)
+2026-12-21T16:53:30.3137622Z   ✓   70 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in en (1.6s)
+2026-12-21T16:53:30.5407220Z   -   71 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:82:3 › R5 · capturas de la guía en
+2026-12-21T16:53:32.3140625Z   ✓   72 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 320 (1.8s)
+2026-12-21T16:53:33.6256584Z   ✓   73 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 390 (1.3s)
+2026-12-21T16:53:34.6542692Z   ✓   74 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 768 (1.0s)
+2026-12-21T16:53:35.7572654Z   ✓   75 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 1024 (1.1s)
+2026-12-21T16:53:37.6309477Z   ✓   76 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 1440 (1.9s)
+2026-12-21T16:53:39.0400828Z   ✓   77 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 1920 (1.4s)
+2026-12-21T16:53:41.0071113Z   ✓   78 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 320 (2.0s)
+2026-12-21T16:53:42.3034529Z   ✓   79 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 390 (1.3s)
+2026-12-21T16:53:43.3422098Z   ✓   80 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 768 (1.0s)
+2026-12-21T16:53:44.4886232Z   ✓   81 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 1024 (1.1s)
+2026-12-21T16:53:46.0923558Z   ✓   82 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 1440 (1.6s)
+2026-12-21T16:53:47.4993417Z   ✓   83 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 1920 (1.4s)
+2026-12-21T16:53:48.1246031Z   ✓   84 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:248:1 › Q31 · Home loads without the interactive workspace; Experimenta defers it (617ms)
+2026-12-21T16:53:49.2090335Z   ✓   85 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:277:1 › Q14 Q28 · a VSM graph node and its structured editor share identity (1.1s)
+2026-12-21T16:53:50.8353192Z   ✓   86 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:301:1 › CAS05 CAS07 · simulation, rejection and bilingual recovery use the same case (1.6s)
+2026-12-21T16:53:51.9448482Z   ✓   87 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:338:1 › CAS04 CAS05 · direct create, review an invalid import, and recover locally (1.1s)
+2026-12-21T16:53:53.0366399Z   ✓   88 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:368:1 › R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante independiente (1.1s)
+2026-12-21T16:53:54.5477828Z   ✓   89 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:419:1 › R5 M2 · Modelizar añade dos actores y permite inspeccionar y editar la relación (1.5s)
+2026-12-21T16:53:55.7285113Z   ✓   90 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:457:1 › R5 M2 · Explorar transfiere una candidata y Valorar reusa la traza vigente (1.2s)
+2026-12-21T16:53:56.8770947Z   ✓   91 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:481:1 › R5 M2 · CLINIC contrapone criterios, mantiene A7 propuesto y muestra denominadores (1.1s)
+2026-12-21T16:53:58.8163160Z   ✓   92 [firefox-desktop] › tests/e2e/pt4-demonstrator.spec.ts:518:1 › R5 M3 · el expediente recupera foco, borrador y contexto de CLINIC (1.9s)
+2026-12-21T16:54:00.9868376Z   ✓   93 [firefox-desktop] › tests/e2e/pt4-instruments.spec.ts:47:1 › R4-C · Modelizar y Experimentar conservan la referencia y distinguen condición y cambio (2.2s)
+2026-12-21T16:54:02.8773367Z   ✓   94 [firefox-desktop] › tests/e2e/pt4-instruments.spec.ts:90:1 › R4-C · Explorar mantiene rutas alternativas y una preferencia reversible (1.9s)
+2026-12-21T16:54:05.5913753Z   ✓   95 [firefox-desktop] › tests/e2e/pt4-instruments.spec.ts:124:1 › R4-C · Evaluar vincula evidencia contradictoria, incomparabilidad y abstención (2.7s)
+2026-12-21T16:54:08.6861883Z   ✓   96 [firefox-desktop] › tests/e2e/pt4-instruments.spec.ts:198:1 › R4-C · Realizar y Valorar recuperan la primera detención, trazas y perspectivas (3.1s)
+2026-12-21T16:54:12.4048044Z   ✓   97 [firefox-desktop] › tests/e2e/pt4-journeys.spec.ts:29:1 › R4-D · Diamond enlaza descubrimientos, diagnóstico, alternativas, traza y recuperación (3.7s)
+2026-12-21T16:54:15.6164318Z   ✓   98 [firefox-desktop] › tests/e2e/pt4-journeys.spec.ts:106:1 › R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados ficticios (3.2s)
+2026-12-21T16:54:16.8616146Z   ✓   99 [firefox-desktop] › tests/e2e/pt4-journeys.spec.ts:198:1 › R4-E · formularios laterales contenidos y recuperación operable (1.2s)
+2026-12-21T16:54:18.3493154Z   ✓  100 [firefox-desktop] › tests/e2e/pt4-journeys.spec.ts:280:1 › R4-E · entrada visible con sesión previa y creación propia directa (1.5s)
+2026-12-21T16:54:21.0086526Z   ✓  101 [firefox-desktop] › tests/e2e/pt4-journeys.spec.ts:334:1 › R4-E · siete copias guardadas distinguibles sin alterar sus expedientes (2.6s)
+2026-12-21T16:54:23.6114383Z   ✓  102 [firefox-desktop] › tests/e2e/starlight-introductions.spec.ts:6:5 › Starlight · introducciones y enlaces editoriales es light (2.6s)
+2026-12-21T16:54:25.7297523Z   ✓  103 [firefox-desktop] › tests/e2e/starlight-introductions.spec.ts:6:5 › Starlight · introducciones y enlaces editoriales es dark (2.1s)
+2026-12-21T16:54:27.7525384Z   ✓  104 [firefox-desktop] › tests/e2e/starlight-introductions.spec.ts:6:5 › Starlight · introducciones y enlaces editoriales en light (2.0s)
+2026-12-21T16:54:29.8554297Z   ✓  105 [firefox-desktop] › tests/e2e/starlight-introductions.spec.ts:6:5 › Starlight · introducciones y enlaces editoriales en dark (2.1s)
+2026-12-21T16:54:32.6454501Z   ✓  106 [firefox-desktop] › tests/e2e/starlight-research.spec.ts:6:5 › Investigación · corpus científico, tablas y ecuaciones es light (2.8s)
+2026-12-21T16:54:35.7558987Z   ✓  107 [firefox-desktop] › tests/e2e/starlight-research.spec.ts:6:5 › Investigación · corpus científico, tablas y ecuaciones es dark (3.1s)
+2026-12-21T16:54:38.5760447Z   ✓  108 [firefox-desktop] › tests/e2e/starlight-research.spec.ts:6:5 › Investigación · corpus científico, tablas y ecuaciones en light (2.8s)
+2026-12-21T16:54:41.5619807Z   ✓  109 [firefox-desktop] › tests/e2e/starlight-research.spec.ts:6:5 › Investigación · corpus científico, tablas y ecuaciones en dark (3.0s)
+2026-12-21T16:54:45.4978012Z   ✓  110 [firefox-tablet] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in es (2.3s)
+2026-12-21T16:54:48.0128181Z   ✘  111 [firefox-tablet] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en (2.1s)
+2026-12-21T16:54:59.5230646Z   ✓  112 [firefox-tablet] › tests/book/a11y.spec.ts:6:5 › Libro · accesibilidad de portada, lectura y consulta es light (10.7s)
+2026-12-21T16:55:09.3203777Z   ✓  113 [firefox-tablet] › tests/book/a11y.spec.ts:6:5 › Libro · accesibilidad de portada, lectura y consulta es dark (9.8s)
+2026-12-21T16:55:19.1448920Z   ✓  114 [firefox-tablet] › tests/book/a11y.spec.ts:6:5 › Libro · accesibilidad de portada, lectura y consulta en light (9.8s)
+2026-12-21T16:55:28.8671828Z   ✓  115 [firefox-tablet] › tests/book/a11y.spec.ts:6:5 › Libro · accesibilidad de portada, lectura y consulta en dark (9.7s)
+2026-12-21T16:55:31.4833606Z   ✓  116 [firefox-tablet] › tests/book/e2e.spec.ts:11:3 › Libro · acceso real desde Aprende, índice, búsqueda y cambio de idioma es (2.6s)
+2026-12-21T16:55:35.5251249Z   ✓  117 [firefox-tablet] › tests/book/e2e.spec.ts:51:3 › Libro · inventario renderizado en preview, destinos y anclas internos es (4.0s)
+2026-12-21T16:55:36.6824159Z   ✓  118 [firefox-tablet] › tests/book/e2e.spec.ts:105:3 › Libro · glosario y referencias consultables es (1.1s)
+2026-12-21T16:55:39.5863801Z   ✓  119 [firefox-tablet] › tests/book/e2e.spec.ts:139:5 › Libro · figuras y recursos didácticos es light (2.9s)
+2026-12-21T16:55:42.7814236Z   ✓  120 [firefox-tablet] › tests/book/e2e.spec.ts:139:5 › Libro · figuras y recursos didácticos es dark (3.2s)
+2026-12-21T16:55:45.6737591Z   ✓  121 [firefox-tablet] › tests/book/e2e.spec.ts:11:3 › Libro · acceso real desde Aprende, índice, búsqueda y cambio de idioma en (2.9s)
+2026-12-21T16:55:49.7373402Z   ✓  122 [firefox-tablet] › tests/book/e2e.spec.ts:51:3 › Libro · inventario renderizado en preview, destinos y anclas internos en (4.1s)
+2026-12-21T16:55:50.9433733Z   ✓  123 [firefox-tablet] › tests/book/e2e.spec.ts:105:3 › Libro · glosario y referencias consultables en (1.2s)
+2026-12-21T16:55:53.6368919Z   ✓  124 [firefox-tablet] › tests/book/e2e.spec.ts:139:5 › Libro · figuras y recursos didácticos en light (2.7s)
+2026-12-21T16:55:56.5120806Z   ✓  125 [firefox-tablet] › tests/book/e2e.spec.ts:139:5 › Libro · figuras y recursos didácticos en dark (2.9s)
+2026-12-21T16:55:58.1197352Z   ✓  126 [firefox-tablet] › tests/e2e/experiment.spec.ts:3:3 › Experimenta es (1.6s)
+2026-12-21T16:55:59.6011027Z   ✓  127 [firefox-tablet] › tests/e2e/experiment.spec.ts:3:3 › Experimenta en (1.5s)
+2026-12-21T16:56:01.2140170Z   ✓  128 [firefox-tablet] › tests/e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado (1.6s)
+2026-12-21T16:56:02.9554436Z   ✓  129 [firefox-tablet] › tests/e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado (1.7s)
+2026-12-21T16:56:03.5304489Z   ✓  130 [firefox-tablet] › tests/e2e/home-bilingual.spec.ts:155:3 › Home / — salir del menú con Tab conserva el foco (561ms)
+2026-12-21T16:56:04.8624427Z   ✓  131 [firefox-tablet] › tests/e2e/home-bilingual.spec.ts:155:3 › Home /en/ — salir del menú con Tab conserva el foco (1.3s)
+2026-12-21T16:56:15.3573062Z   ✓  132 [firefox-tablet] › tests/e2e/moi-qa.spec.ts:10:3 › MOI all 30 contexts in Home and Starlight: es (10.5s)
+2026-12-21T16:56:16.6344187Z   ✓  133 [firefox-tablet] › tests/e2e/moi-qa.spec.ts:86:5 › MOI visual geometry and focus: es light (1.3s)
+2026-12-21T16:56:17.9479599Z   ✓  134 [firefox-tablet] › tests/e2e/moi-qa.spec.ts:86:5 › MOI visual geometry and focus: es dark (1.3s)
+2026-12-21T16:56:28.5952129Z   ✓  135 [firefox-tablet] › tests/e2e/moi-qa.spec.ts:10:3 › MOI all 30 contexts in Home and Starlight: en (10.6s)
+2026-12-21T16:56:29.8655615Z   ✓  136 [firefox-tablet] › tests/e2e/moi-qa.spec.ts:86:5 › MOI visual geometry and focus: en light (1.3s)
+2026-12-21T16:56:31.4477567Z   ✓  137 [firefox-tablet] › tests/e2e/moi-qa.spec.ts:86:5 › MOI visual geometry and focus: en dark (1.6s)
+2026-12-21T16:56:33.5188128Z   ✓  138 [firefox-tablet] › tests/e2e/moi.spec.ts:11:2 › MOI Home, bilingual selection, Starlight and direct access es (2.1s)
+2026-12-21T16:56:34.2750052Z   ✓  139 [firefox-tablet] › tests/e2e/moi.spec.ts:63:2 › MOI invalid and direct-only references es (746ms)
+2026-12-21T16:56:36.4273168Z   ✓  140 [firefox-tablet] › tests/e2e/moi.spec.ts:11:2 › MOI Home, bilingual selection, Starlight and direct access en (2.1s)
+2026-12-21T16:56:37.8515643Z   ✓  141 [firefox-tablet] › tests/e2e/moi.spec.ts:63:2 › MOI invalid and direct-only references en (1.4s)
+2026-12-21T16:56:38.5398083Z   ✓  142 [firefox-tablet] › tests/e2e/navigation.spec.ts:49:3 › Home — navegación y enlaces › F07 — identidad enlazada a Home (675ms)
+2026-12-21T16:56:39.0339686Z   ✓  143 [firefox-tablet] › tests/e2e/navigation.spec.ts:55:3 › Home — navegación y enlaces › F08 — cinco opciones principales ordenadas (481ms)
+2026-12-21T16:56:40.3059429Z   ✓  144 [firefox-tablet] › tests/e2e/navigation.spec.ts:65:3 › Home — navegación y enlaces › F09 — dos CTA del Hero (1.3s)
+2026-12-21T16:56:41.0416547Z   ✓  145 [firefox-tablet] › tests/e2e/navigation.spec.ts:77:3 › Home — navegación y enlaces › F10 — enlace de Conceptos (725ms)
+2026-12-21T16:56:43.0232678Z   ✓  146 [firefox-tablet] › tests/e2e/navigation.spec.ts:87:3 › Home — navegación y enlaces › F11 — cinco invitaciones de Descubre TGCV (2.0s)
+2026-12-21T16:56:43.5343840Z   ✓  147 [firefox-tablet] › tests/e2e/navigation.spec.ts:106:3 › Home — navegación y enlaces › F12 — estado actual del selector de idioma (500ms)
+2026-12-21T16:56:44.1739465Z   ✓  148 [firefox-tablet] › tests/e2e/navigation.spec.ts:122:5 › Home — navegación plana DEC-WEB-NAV-002 › Aprende directo / (627ms)
+2026-12-21T16:56:44.7972979Z   ✓  149 [firefox-tablet] › tests/e2e/navigation.spec.ts:122:5 › Home — navegación plana DEC-WEB-NAV-002 › Aprende directo /en/ (616ms)
+2026-12-21T16:56:45.2607545Z   ✓  150 [firefox-tablet] › tests/e2e/navigation.spec.ts:145:3 › Home — menú compacto › F18 — estado inicial cerrado (453ms)
+2026-12-21T16:56:46.8600327Z   ✓  151 [firefox-tablet] › tests/e2e/navigation.spec.ts:153:3 › Home — menú compacto › F19 — apertura del menú (1.6s)
+2026-12-21T16:56:47.4650656Z   ✓  152 [firefox-tablet] › tests/e2e/navigation.spec.ts:160:3 › Home — menú compacto › F20 — cierre del menú (594ms)
+2026-12-21T16:56:47.9922811Z   ✓  153 [firefox-tablet] › tests/e2e/navigation.spec.ts:170:3 › Home — menú compacto › F21 — estado accesible coherente (517ms)
+2026-12-21T16:56:48.6038622Z   ✓  154 [firefox-tablet] › tests/e2e/navigation.spec.ts:187:3 › Home — menú compacto › F22/F23 — enlace Aprende en menú compacto y cierre (601ms)
+2026-12-21T16:56:49.0514737Z   ✓  155 [firefox-tablet] › tests/e2e/navigation.spec.ts:197:3 › Home — menú compacto › F24 — apertura y cierre mediante teclado (436ms)
+2026-12-21T16:56:49.5586968Z   ✓  156 [firefox-tablet] › tests/e2e/navigation.spec.ts:210:3 › Home — menú compacto › F25/F26 — Escape desde Aprende y recuperación del foco (496ms)
+2026-12-21T16:56:52.7088804Z   ✓  157 [firefox-tablet] › tests/e2e/playground.spec.ts:4:3 › Playground / (3.1s)
+2026-12-21T16:56:55.9667474Z   ✓  158 [firefox-tablet] › tests/e2e/playground.spec.ts:4:3 › Playground /en/ (3.2s)
+2026-12-21T16:56:56.4027332Z   ✓  159 [firefox-tablet] › tests/e2e/playground.spec.ts:68:1 › static fallback (427ms)
+2026-12-21T16:56:57.3051365Z   ✓  160 [firefox-tablet] › tests/e2e/playground.spec.ts:79:3 › OBS-01/02 · / (893ms)
+2026-12-21T16:56:58.9617211Z   ✓  161 [firefox-tablet] › tests/e2e/playground.spec.ts:79:3 › OBS-01/02 · /en/ (1.6s)
+2026-12-21T16:56:59.5203607Z   ✓  162 [firefox-tablet] › tests/e2e/playground.spec.ts:108:1 › OBS-01 · corrupted draft permission suppresses structural claims (550ms)
+2026-12-21T16:57:00.7054024Z   ✓  163 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:30:3 › Q17 Q21 Q25 Q26 · Diamond runs in es (1.2s)
+2026-12-21T16:57:02.3381002Z   ✓  164 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in es (1.6s)
+2026-12-21T16:57:02.5581414Z   -  165 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:82:3 › R5 · capturas de la guía es
+2026-12-21T16:57:02.7960173Z   -  166 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 320
+2026-12-21T16:57:03.0284553Z   -  167 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 390
+2026-12-21T16:57:03.2752764Z   -  168 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 768
+2026-12-21T16:57:03.5671208Z   -  169 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 1024
+2026-12-21T16:57:03.8286911Z   -  170 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 1440
+2026-12-21T16:57:04.8917569Z   -  171 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 1920
+2026-12-21T16:57:05.1382585Z   -  172 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 320
+2026-12-21T16:57:05.3641663Z   -  173 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 390
+2026-12-21T16:57:05.5790439Z   -  174 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 768
+2026-12-21T16:57:05.8143066Z   -  175 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 1024
+2026-12-21T16:57:06.0448667Z   -  176 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 1440
+2026-12-21T16:57:06.2745654Z   -  177 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 1920
+2026-12-21T16:57:07.4353428Z   ✓  178 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:30:3 › Q17 Q21 Q25 Q26 · Diamond runs in en (1.2s)
+2026-12-21T16:57:09.4901292Z   ✓  179 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in en (2.0s)
+2026-12-21T16:57:09.7237395Z   -  180 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:82:3 › R5 · capturas de la guía en
+2026-12-21T16:57:10.5825678Z   -  181 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 320
+2026-12-21T16:57:10.8453716Z   -  182 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 390
+2026-12-21T16:57:11.0876944Z   -  183 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 768
+2026-12-21T16:57:11.3085951Z   -  184 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 1024
+2026-12-21T16:57:11.5520508Z   -  185 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 1440
+2026-12-21T16:57:11.7758314Z   -  186 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 1920
+2026-12-21T16:57:11.9940098Z   -  187 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 320
+2026-12-21T16:57:12.2268205Z   -  188 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 390
+2026-12-21T16:57:12.4493429Z   -  189 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 768
+2026-12-21T16:57:12.6911741Z   -  190 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 1024
+2026-12-21T16:57:13.8322634Z   -  191 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 1440
+2026-12-21T16:57:14.0923716Z   -  192 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 1920
+2026-12-21T16:57:14.7399993Z   ✓  193 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:248:1 › Q31 · Home loads without the interactive workspace; Experimenta defers it (641ms)
+2026-12-21T16:57:15.8229118Z   ✓  194 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:277:1 › Q14 Q28 · a VSM graph node and its structured editor share identity (1.1s)
+2026-12-21T16:57:17.4983707Z   ✓  195 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:301:1 › CAS05 CAS07 · simulation, rejection and bilingual recovery use the same case (1.7s)
+2026-12-21T16:57:18.5990123Z   ✓  196 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:338:1 › CAS04 CAS05 · direct create, review an invalid import, and recover locally (1.1s)
+2026-12-21T16:57:19.9272976Z   ✓  197 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:368:1 › R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante independiente (1.3s)
+2026-12-21T16:57:21.4441969Z   ✓  198 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:419:1 › R5 M2 · Modelizar añade dos actores y permite inspeccionar y editar la relación (1.5s)
+2026-12-21T16:57:23.0065949Z   ✓  199 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:457:1 › R5 M2 · Explorar transfiere una candidata y Valorar reusa la traza vigente (1.6s)
+2026-12-21T16:57:24.4478645Z   ✓  200 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:481:1 › R5 M2 · CLINIC contrapone criterios, mantiene A7 propuesto y muestra denominadores (1.4s)
+2026-12-21T16:57:26.4470523Z   ✓  201 [firefox-tablet] › tests/e2e/pt4-demonstrator.spec.ts:518:1 › R5 M3 · el expediente recupera foco, borrador y contexto de CLINIC (2.0s)
+2026-12-21T16:57:28.8245688Z   ✓  202 [firefox-tablet] › tests/e2e/pt4-instruments.spec.ts:47:1 › R4-C · Modelizar y Experimentar conservan la referencia y distinguen condición y cambio (2.4s)
+2026-12-21T16:57:30.7765587Z   ✓  203 [firefox-tablet] › tests/e2e/pt4-instruments.spec.ts:90:1 › R4-C · Explorar mantiene rutas alternativas y una preferencia reversible (1.9s)
+2026-12-21T16:57:33.8153921Z   ✓  204 [firefox-tablet] › tests/e2e/pt4-instruments.spec.ts:124:1 › R4-C · Evaluar vincula evidencia contradictoria, incomparabilidad y abstención (3.0s)
+2026-12-21T16:57:37.3037108Z   ✓  205 [firefox-tablet] › tests/e2e/pt4-instruments.spec.ts:198:1 › R4-C · Realizar y Valorar recuperan la primera detención, trazas y perspectivas (3.5s)
+2026-12-21T16:57:41.1964647Z   ✓  206 [firefox-tablet] › tests/e2e/pt4-journeys.spec.ts:29:1 › R4-D · Diamond enlaza descubrimientos, diagnóstico, alternativas, traza y recuperación (3.9s)
+2026-12-21T16:57:44.8418489Z   ✓  207 [firefox-tablet] › tests/e2e/pt4-journeys.spec.ts:106:1 › R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados ficticios (3.6s)
+2026-12-21T16:57:46.3141464Z   ✓  208 [firefox-tablet] › tests/e2e/pt4-journeys.spec.ts:198:1 › R4-E · formularios laterales contenidos y recuperación operable (1.5s)
+2026-12-21T16:57:47.8951918Z   ✓  209 [firefox-tablet] › tests/e2e/pt4-journeys.spec.ts:280:1 › R4-E · entrada visible con sesión previa y creación propia directa (1.6s)
+2026-12-21T16:57:50.3663218Z   ✓  210 [firefox-tablet] › tests/e2e/pt4-journeys.spec.ts:334:1 › R4-E · siete copias guardadas distinguibles sin alterar sus expedientes (2.5s)
+2026-12-21T16:57:53.0650183Z   ✓  211 [firefox-tablet] › tests/e2e/starlight-introductions.spec.ts:6:5 › Starlight · introducciones y enlaces editoriales es light (2.7s)
+2026-12-21T16:57:55.2678622Z   ✓  212 [firefox-tablet] › tests/e2e/starlight-introductions.spec.ts:6:5 › Starlight · introducciones y enlaces editoriales es dark (2.2s)
+2026-12-21T16:57:57.4026727Z   ✓  213 [firefox-tablet] › tests/e2e/starlight-introductions.spec.ts:6:5 › Starlight · introducciones y enlaces editoriales en light (2.1s)
+2026-12-21T16:57:59.6237702Z   ✓  214 [firefox-tablet] › tests/e2e/starlight-introductions.spec.ts:6:5 › Starlight · introducciones y enlaces editoriales en dark (2.2s)
+2026-12-21T16:58:02.4617405Z   ✓  215 [firefox-tablet] › tests/e2e/starlight-research.spec.ts:6:5 › Investigación · corpus científico, tablas y ecuaciones es light (2.8s)
+2026-12-21T16:58:05.4869354Z   ✓  216 [firefox-tablet] › tests/e2e/starlight-research.spec.ts:6:5 › Investigación · corpus científico, tablas y ecuaciones es dark (3.0s)
+2026-12-21T16:58:08.4194437Z   ✓  217 [firefox-tablet] › tests/e2e/starlight-research.spec.ts:6:5 › Investigación · corpus científico, tablas y ecuaciones en light (2.9s)
+2026-12-21T16:58:11.5430043Z   ✓  218 [firefox-tablet] › tests/e2e/starlight-research.spec.ts:6:5 › Investigación · corpus científico, tablas y ecuaciones en dark (3.1s)
+2026-12-21T16:58:15.5056934Z   ✓  219 [firefox-mobile] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in es (2.2s)
+2026-12-21T16:58:17.8799747Z   ✘  220 [firefox-mobile] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en (1.9s)
+2026-12-21T16:58:29.2024294Z   ✓  221 [firefox-mobile] › tests/book/a11y.spec.ts:6:5 › Libro · accesibilidad de portada, lectura y consulta es light (10.6s)
+2026-12-21T16:58:39.1579655Z   ✓  222 [firefox-mobile] › tests/book/a11y.spec.ts:6:5 › Libro · accesibilidad de portada, lectura y consulta es dark (9.9s)
+2026-12-21T16:58:49.0239292Z   ✓  223 [firefox-mobile] › tests/book/a11y.spec.ts:6:5 › Libro · accesibilidad de portada, lectura y consulta en light (9.9s)
+2026-12-21T16:58:58.8201636Z   ✓  224 [firefox-mobile] › tests/book/a11y.spec.ts:6:5 › Libro · accesibilidad de portada, lectura y consulta en dark (9.8s)
+2026-12-21T16:59:01.4627364Z   ✓  225 [firefox-mobile] › tests/book/e2e.spec.ts:11:3 › Libro · acceso real desde Aprende, índice, búsqueda y cambio de idioma es (2.6s)
+2026-12-21T16:59:05.5992541Z   ✓  226 [firefox-mobile] › tests/book/e2e.spec.ts:51:3 › Libro · inventario renderizado en preview, destinos y anclas internos es (4.1s)
+2026-12-21T16:59:06.8935009Z   ✓  227 [firefox-mobile] › tests/book/e2e.spec.ts:105:3 › Libro · glosario y referencias consultables es (1.3s)
+2026-12-21T16:59:09.7446308Z   ✓  228 [firefox-mobile] › tests/book/e2e.spec.ts:139:5 › Libro · figuras y recursos didácticos es light (2.8s)
+2026-12-21T16:59:13.3722539Z   ✓  229 [firefox-mobile] › tests/book/e2e.spec.ts:139:5 › Libro · figuras y recursos didácticos es dark (3.6s)
+2026-12-21T16:59:16.3704207Z   ✓  230 [firefox-mobile] › tests/book/e2e.spec.ts:11:3 › Libro · acceso real desde Aprende, índice, búsqueda y cambio de idioma en (3.0s)
+2026-12-21T16:59:20.3575774Z   ✓  231 [firefox-mobile] › tests/book/e2e.spec.ts:51:3 › Libro · inventario renderizado en preview, destinos y anclas internos en (4.0s)
+2026-12-21T16:59:21.5820446Z   ✓  232 [firefox-mobile] › tests/book/e2e.spec.ts:105:3 › Libro · glosario y referencias consultables en (1.2s)
+2026-12-21T16:59:24.3196759Z   ✓  233 [firefox-mobile] › tests/book/e2e.spec.ts:139:5 › Libro · figuras y recursos didácticos en light (2.7s)
+2026-12-21T16:59:27.6441236Z   ✓  234 [firefox-mobile] › tests/book/e2e.spec.ts:139:5 › Libro · figuras y recursos didácticos en dark (3.3s)
+2026-12-21T16:59:28.2677022Z   ✓  235 [firefox-mobile] › tests/e2e/experiment.spec.ts:3:3 › Experimenta es (610ms)
+2026-12-21T16:59:28.9819201Z   ✓  236 [firefox-mobile] › tests/e2e/experiment.spec.ts:3:3 › Experimenta en (706ms)
+2026-12-21T16:59:30.4781644Z   ✓  237 [firefox-mobile] › tests/e2e/home-bilingual.spec.ts:7:3 › Home es — equivalencia y retorno por teclado (1.5s)
+2026-12-21T16:59:31.9664906Z   ✓  238 [firefox-mobile] › tests/e2e/home-bilingual.spec.ts:7:3 › Home en — equivalencia y retorno por teclado (1.5s)
+2026-12-21T16:59:32.4749937Z   ✓  239 [firefox-mobile] › tests/e2e/home-bilingual.spec.ts:155:3 › Home / — salir del menú con Tab conserva el foco (498ms)
+2026-12-21T16:59:33.8407266Z   ✓  240 [firefox-mobile] › tests/e2e/home-bilingual.spec.ts:155:3 › Home /en/ — salir del menú con Tab conserva el foco (1.4s)
+2026-12-21T16:59:43.7295202Z   ✓  241 [firefox-mobile] › tests/e2e/moi-qa.spec.ts:10:3 › MOI all 30 contexts in Home and Starlight: es (9.9s)
+2026-12-21T16:59:44.9464196Z   ✓  242 [firefox-mobile] › tests/e2e/moi-qa.spec.ts:86:5 › MOI visual geometry and focus: es light (1.2s)
+2026-12-21T16:59:46.1767777Z   ✓  243 [firefox-mobile] › tests/e2e/moi-qa.spec.ts:86:5 › MOI visual geometry and focus: es dark (1.2s)
+2026-12-21T16:59:56.4199032Z   ✓  244 [firefox-mobile] › tests/e2e/moi-qa.spec.ts:10:3 › MOI all 30 contexts in Home and Starlight: en (10.2s)
+2026-12-21T16:59:57.6648147Z   ✓  245 [firefox-mobile] › tests/e2e/moi-qa.spec.ts:86:5 › MOI visual geometry and focus: en light (1.2s)
+2026-12-21T16:59:59.0201188Z   ✓  246 [firefox-mobile] › tests/e2e/moi-qa.spec.ts:86:5 › MOI visual geometry and focus: en dark (1.3s)
+2026-12-21T17:00:01.1055998Z   ✓  247 [firefox-mobile] › tests/e2e/moi.spec.ts:11:2 › MOI Home, bilingual selection, Starlight and direct access es (2.1s)
+2026-12-21T17:00:01.8842485Z   ✓  248 [firefox-mobile] › tests/e2e/moi.spec.ts:63:2 › MOI invalid and direct-only references es (768ms)
+2026-12-21T17:00:04.0974860Z   ✓  249 [firefox-mobile] › tests/e2e/moi.spec.ts:11:2 › MOI Home, bilingual selection, Starlight and direct access en (2.2s)
+2026-12-21T17:00:05.3816817Z   ✓  250 [firefox-mobile] › tests/e2e/moi.spec.ts:63:2 › MOI invalid and direct-only references en (1.3s)
+2026-12-21T17:00:06.0500622Z   ✓  251 [firefox-mobile] › tests/e2e/navigation.spec.ts:49:3 › Home — navegación y enlaces › F07 — identidad enlazada a Home (654ms)
+2026-12-21T17:00:06.5550545Z   ✓  252 [firefox-mobile] › tests/e2e/navigation.spec.ts:55:3 › Home — navegación y enlaces › F08 — cinco opciones principales ordenadas (496ms)
+2026-12-21T17:00:07.5773696Z   ✓  253 [firefox-mobile] › tests/e2e/navigation.spec.ts:65:3 › Home — navegación y enlaces › F09 — dos CTA del Hero (1.0s)
+2026-12-21T17:00:08.2754054Z   ✓  254 [firefox-mobile] › tests/e2e/navigation.spec.ts:77:3 › Home — navegación y enlaces › F10 — enlace de Conceptos (689ms)
+2026-12-21T17:00:10.2015710Z   ✓  255 [firefox-mobile] › tests/e2e/navigation.spec.ts:87:3 › Home — navegación y enlaces › F11 — cinco invitaciones de Descubre TGCV (1.9s)
+2026-12-21T17:00:10.6858381Z   ✓  256 [firefox-mobile] › tests/e2e/navigation.spec.ts:106:3 › Home — navegación y enlaces › F12 — estado actual del selector de idioma (475ms)
+2026-12-21T17:00:11.3389645Z   ✓  257 [firefox-mobile] › tests/e2e/navigation.spec.ts:122:5 › Home — navegación plana DEC-WEB-NAV-002 › Aprende directo / (645ms)
+2026-12-21T17:00:11.9177514Z   ✓  258 [firefox-mobile] › tests/e2e/navigation.spec.ts:122:5 › Home — navegación plana DEC-WEB-NAV-002 › Aprende directo /en/ (570ms)
+2026-12-21T17:00:12.3153849Z   ✓  259 [firefox-mobile] › tests/e2e/navigation.spec.ts:145:3 › Home — menú compacto › F18 — estado inicial cerrado (388ms)
+2026-12-21T17:00:13.8148545Z   ✓  260 [firefox-mobile] › tests/e2e/navigation.spec.ts:153:3 › Home — menú compacto › F19 — apertura del menú (1.5s)
+2026-12-21T17:00:14.3580187Z   ✓  261 [firefox-mobile] › tests/e2e/navigation.spec.ts:160:3 › Home — menú compacto › F20 — cierre del menú (534ms)
+2026-12-21T17:00:14.8849736Z   ✓  262 [firefox-mobile] › tests/e2e/navigation.spec.ts:170:3 › Home — menú compacto › F21 — estado accesible coherente (516ms)
+2026-12-21T17:00:15.4504275Z   ✓  263 [firefox-mobile] › tests/e2e/navigation.spec.ts:187:3 › Home — menú compacto › F22/F23 — enlace Aprende en menú compacto y cierre (557ms)
+2026-12-21T17:00:15.8822118Z   ✓  264 [firefox-mobile] › tests/e2e/navigation.spec.ts:197:3 › Home — menú compacto › F24 — apertura y cierre mediante teclado (422ms)
+2026-12-21T17:00:16.3470823Z   ✓  265 [firefox-mobile] › tests/e2e/navigation.spec.ts:210:3 › Home — menú compacto › F25/F26 — Escape desde Aprende y recuperación del foco (455ms)
+2026-12-21T17:00:19.5218022Z   ✓  266 [firefox-mobile] › tests/e2e/playground.spec.ts:4:3 › Playground / (3.2s)
+2026-12-21T17:00:22.8106083Z   ✓  267 [firefox-mobile] › tests/e2e/playground.spec.ts:4:3 › Playground /en/ (3.3s)
+2026-12-21T17:00:23.2064835Z   ✓  268 [firefox-mobile] › tests/e2e/playground.spec.ts:68:1 › static fallback (388ms)
+2026-12-21T17:00:24.1234248Z   ✓  269 [firefox-mobile] › tests/e2e/playground.spec.ts:79:3 › OBS-01/02 · / (906ms)
+2026-12-21T17:00:25.8245955Z   ✓  270 [firefox-mobile] › tests/e2e/playground.spec.ts:79:3 › OBS-01/02 · /en/ (1.7s)
+2026-12-21T17:00:26.3594041Z   ✓  271 [firefox-mobile] › tests/e2e/playground.spec.ts:108:1 › OBS-01 · corrupted draft permission suppresses structural claims (528ms)
+2026-12-21T17:00:27.5256659Z   ✓  272 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:30:3 › Q17 Q21 Q25 Q26 · Diamond runs in es (1.1s)
+2026-12-21T17:00:29.2060737Z   ✓  273 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in es (1.7s)
+2026-12-21T17:00:29.4327325Z   -  274 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:82:3 › R5 · capturas de la guía es
+2026-12-21T17:00:29.6613974Z   -  275 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 320
+2026-12-21T17:00:29.8824031Z   -  276 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 390
+2026-12-21T17:00:30.1083994Z   -  277 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 768
+2026-12-21T17:00:30.3483545Z   -  278 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 1024
+2026-12-21T17:00:30.5824113Z   -  279 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 1440
+2026-12-21T17:00:31.7650786Z   -  280 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es light 1920
+2026-12-21T17:00:32.0216483Z   -  281 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 320
+2026-12-21T17:00:32.2525428Z   -  282 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 390
+2026-12-21T17:00:32.4913662Z   -  283 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 768
+2026-12-21T17:00:32.7345464Z   -  284 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 1024
+2026-12-21T17:00:32.9696070Z   -  285 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 1440
+2026-12-21T17:00:33.2014251Z   -  286 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · es dark 1920
+2026-12-21T17:00:34.3965076Z   ✓  287 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:30:3 › Q17 Q21 Q25 Q26 · Diamond runs in en (1.2s)
+2026-12-21T17:00:36.2952387Z   ✓  288 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:53:3 › Q14 Q15 Q25 · CLINIC provenance and free navigation in en (1.9s)
+2026-12-21T17:00:36.5223710Z   -  289 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:82:3 › R5 · capturas de la guía en
+2026-12-21T17:00:37.3558867Z   -  290 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 320
+2026-12-21T17:00:37.6200779Z   -  291 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 390
+2026-12-21T17:00:37.8495752Z   -  292 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 768
+2026-12-21T17:00:38.0713001Z   -  293 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 1024
+2026-12-21T17:00:38.2985968Z   -  294 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 1440
+2026-12-21T17:00:38.5270644Z   -  295 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en light 1920
+2026-12-21T17:00:38.7417973Z   -  296 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 320
+2026-12-21T17:00:38.9746271Z   -  297 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 390
+2026-12-21T17:00:39.2044133Z   -  298 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 768
+2026-12-21T17:00:39.4454064Z   -  299 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 1024
+2026-12-21T17:00:40.6427946Z   -  300 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 1440
+2026-12-21T17:00:40.9091979Z   -  301 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:144:7 › Q27 · en dark 1920
+2026-12-21T17:00:41.5394944Z   ✓  302 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:248:1 › Q31 · Home loads without the interactive workspace; Experimenta defers it (622ms)
+2026-12-21T17:00:42.5929085Z   ✓  303 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:277:1 › Q14 Q28 · a VSM graph node and its structured editor share identity (1.0s)
+2026-12-21T17:00:44.2969277Z   ✓  304 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:301:1 › CAS05 CAS07 · simulation, rejection and bilingual recovery use the same case (1.7s)
+2026-12-21T17:00:45.3320206Z   ✓  305 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:338:1 › CAS04 CAS05 · direct create, review an invalid import, and recover locally (1.0s)
+2026-12-21T17:00:46.7590569Z   ✓  306 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:368:1 › R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante independiente (1.4s)
+2026-12-21T17:00:48.3796488Z   ✓  307 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:419:1 › R5 M2 · Modelizar añade dos actores y permite inspeccionar y editar la relación (1.6s)
+2026-12-21T17:00:49.5546717Z   ✓  308 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:457:1 › R5 M2 · Explorar transfiere una candidata y Valorar reusa la traza vigente (1.2s)
+2026-12-21T17:00:51.1038309Z   ✓  309 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:481:1 › R5 M2 · CLINIC contrapone criterios, mantiene A7 propuesto y muestra denominadores (1.5s)
+2026-12-21T17:00:53.1853192Z   ✓  310 [firefox-mobile] › tests/e2e/pt4-demonstrator.spec.ts:518:1 › R5 M3 · el expediente recupera foco, borrador y contexto de CLINIC (2.1s)
+2026-12-21T17:00:55.5540981Z   ✓  311 [firefox-mobile] › tests/e2e/pt4-instruments.spec.ts:47:1 › R4-C · Modelizar y Experimentar conservan la referencia y distinguen condición y cambio (2.4s)
+2026-12-21T17:00:57.6424477Z   ✓  312 [firefox-mobile] › tests/e2e/pt4-instruments.spec.ts:90:1 › R4-C · Explorar mantiene rutas alternativas y una preferencia reversible (2.1s)
+2026-12-21T17:01:00.7356264Z   ✓  313 [firefox-mobile] › tests/e2e/pt4-instruments.spec.ts:124:1 › R4-C · Evaluar vincula evidencia contradictoria, incomparabilidad y abstención (3.1s)
+2026-12-21T17:01:04.1451294Z   ✓  314 [firefox-mobile] › tests/e2e/pt4-instruments.spec.ts:198:1 › R4-C · Realizar y Valorar recuperan la primera detención, trazas y perspectivas (3.4s)
+2026-12-21T17:01:08.0232822Z   ✓  315 [firefox-mobile] › tests/e2e/pt4-journeys.spec.ts:29:1 › R4-D · Diamond enlaza descubrimientos, diagnóstico, alternativas, traza y recuperación (3.9s)
+2026-12-21T17:01:11.7969658Z   ✓  316 [firefox-mobile] › tests/e2e/pt4-journeys.spec.ts:106:1 › R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados ficticios (3.8s)
+2026-12-21T17:01:13.3315016Z   ✓  317 [firefox-mobile] › tests/e2e/pt4-journeys.spec.ts:198:1 › R4-E · formularios laterales contenidos y recuperación operable (1.5s)
+2026-12-21T17:01:14.9178014Z   ✓  318 [firefox-mobile] › tests/e2e/pt4-journeys.spec.ts:280:1 › R4-E · entrada visible con sesión previa y creación propia directa (1.6s)
+2026-12-21T17:01:17.3928880Z   ✓  319 [firefox-mobile] › tests/e2e/pt4-journeys.spec.ts:334:1 › R4-E · siete copias guardadas distinguibles sin alterar sus expedientes (2.5s)
+2026-12-21T17:01:20.0744804Z   ✓  320 [firefox-mobile] › tests/e2e/starlight-introductions.spec.ts:6:5 › Starlight · introducciones y enlaces editoriales es light (2.7s)
+2026-12-21T17:01:22.2806847Z   ✓  321 [firefox-mobile] › tests/e2e/starlight-introductions.spec.ts:6:5 › Starlight · introducciones y enlaces editoriales es dark (2.2s)
+2026-12-21T17:01:24.3240759Z   ✓  322 [firefox-mobile] › tests/e2e/starlight-introductions.spec.ts:6:5 › Starlight · introducciones y enlaces editoriales en light (2.0s)
+2026-12-21T17:01:26.4684160Z   ✓  323 [firefox-mobile] › tests/e2e/starlight-introductions.spec.ts:6:5 › Starlight · introducciones y enlaces editoriales en dark (2.1s)
+2026-12-21T17:01:29.2317486Z   ✓  324 [firefox-mobile] › tests/e2e/starlight-research.spec.ts:6:5 › Investigación · corpus científico, tablas y ecuaciones es light (2.8s)
+2026-12-21T17:01:32.3711773Z   ✓  325 [firefox-mobile] › tests/e2e/starlight-research.spec.ts:6:5 › Investigación · corpus científico, tablas y ecuaciones es dark (3.1s)
+2026-12-21T17:01:35.2768169Z   ✓  326 [firefox-mobile] › tests/e2e/starlight-research.spec.ts:6:5 › Investigación · corpus científico, tablas y ecuaciones en light (2.9s)
+2026-12-21T17:01:38.0937573Z   ✓  327 [firefox-mobile] › tests/e2e/starlight-research.spec.ts:6:5 › Investigación · corpus científico, tablas y ecuaciones en dark (2.8s)
+2026-12-21T17:01:38.9474638Z
+2026-12-21T17:01:38.9479552Z
+2026-12-21T17:01:38.9488342Z   1) [firefox-desktop] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in es
+2026-12-21T17:01:38.9488951Z
+2026-12-21T17:01:38.9489150Z     Error: page.evaluate: Page crashed
+2026-12-21T17:01:38.9489395Z
+2026-12-21T17:01:38.9489563Z       46 |       axe.setLegacyMode();
+2026-12-21T17:01:38.9489906Z       47 |     }
+2026-12-21T17:01:38.9490263Z     > 48 |     const report = await axe.analyze();
+2026-12-21T17:01:38.9490674Z          |                    ^
+2026-12-21T17:01:38.9491061Z       49 |     await info.attach('q28-axe', {
+2026-12-21T17:01:38.9491569Z       50 |       body: JSON.stringify(report, null, 2),
+2026-12-21T17:01:38.9492031Z       51 |       contentType: 'application/json',
+2026-12-21T17:01:38.9493046Z         at AxeBuilder.runLegacy (/tmp/tgcv-book-preview-4piRX4/web/node_modules/@axe-core/playwright/dist/index.mjs:276:40)
+2026-12-21T17:01:38.9494204Z         at AxeBuilder.analyze (/tmp/tgcv-book-preview-4piRX4/web/node_modules/@axe-core/playwright/dist/index.mjs:225:17)
+2026-12-21T17:01:38.9495185Z         at /tmp/tgcv-book-preview-4piRX4/web/tests/a11y/pt4-demonstrator.spec.ts:48:20
+2026-12-21T17:01:38.9495626Z
+2026-12-21T17:01:38.9496270Z     Error Context: test-results/e2e/a11y-pt4-demonstrator-Q28--bdfbf-live-feedback-and-axe-in-es-firefox-desktop/error-context.md
+2026-12-21T17:01:38.9496931Z
+2026-12-21T17:01:38.9497546Z     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-21T17:01:38.9498540Z     test-results/e2e/a11y-pt4-demonstrator-Q28--bdfbf-live-feedback-and-axe-in-es-firefox-desktop/trace.zip
+2026-12-21T17:01:38.9499732Z     Usage:
+2026-12-21T17:01:38.9499872Z
+2026-12-21T17:01:38.9500554Z         npx playwright show-trace test-results/e2e/a11y-pt4-demonstrator-Q28--bdfbf-live-feedback-and-axe-in-es-firefox-desktop/trace.zip
+2026-12-21T17:01:38.9501235Z
+2026-12-21T17:01:38.9501721Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-21T17:01:38.9502080Z
+2026-12-21T17:01:38.9502925Z   2) [firefox-desktop] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en
+2026-12-21T17:01:38.9503437Z
+2026-12-21T17:01:38.9503610Z     Error: page.evaluate: Page crashed
+2026-12-21T17:01:38.9503864Z
+2026-12-21T17:01:38.9504024Z       46 |       axe.setLegacyMode();
+2026-12-21T17:01:38.9504368Z       47 |     }
+2026-12-21T17:01:38.9504706Z     > 48 |     const report = await axe.analyze();
+2026-12-21T17:01:38.9505108Z          |                    ^
+2026-12-21T17:01:38.9505508Z       49 |     await info.attach('q28-axe', {
+2026-12-21T17:01:38.9505926Z       50 |       body: JSON.stringify(report, null, 2),
+2026-12-21T17:01:38.9506370Z       51 |       contentType: 'application/json',
+2026-12-21T17:01:38.9507491Z         at AxeBuilder.runLegacy (/tmp/tgcv-book-preview-4piRX4/web/node_modules/@axe-core/playwright/dist/index.mjs:276:40)
+2026-12-21T17:01:38.9508635Z         at AxeBuilder.analyze (/tmp/tgcv-book-preview-4piRX4/web/node_modules/@axe-core/playwright/dist/index.mjs:225:17)
+2026-12-21T17:01:38.9509483Z         at /tmp/tgcv-book-preview-4piRX4/web/tests/a11y/pt4-demonstrator.spec.ts:48:20
+2026-12-21T17:01:38.9509908Z
+2026-12-21T17:01:38.9510560Z     Error Context: test-results/e2e/a11y-pt4-demonstrator-Q28--5e590-live-feedback-and-axe-in-en-firefox-desktop/error-context.md
+2026-12-21T17:01:38.9511260Z
+2026-12-21T17:01:38.9511852Z     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-21T17:01:38.9513168Z     test-results/e2e/a11y-pt4-demonstrator-Q28--5e590-live-feedback-and-axe-in-en-firefox-desktop/trace.zip
+2026-12-21T17:01:38.9513877Z     Usage:
+2026-12-21T17:01:38.9514031Z
+2026-12-21T17:01:38.9514766Z         npx playwright show-trace test-results/e2e/a11y-pt4-demonstrator-Q28--5e590-live-feedback-and-axe-in-en-firefox-desktop/trace.zip
+2026-12-21T17:01:38.9515511Z
+2026-12-21T17:01:38.9515979Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-21T17:01:38.9516358Z
+2026-12-21T17:01:38.9516964Z   3) [firefox-tablet] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en
+2026-12-21T17:01:38.9517490Z
+2026-12-21T17:01:38.9517668Z     Error: page.evaluate: Page crashed
+2026-12-21T17:01:38.9517917Z
+2026-12-21T17:01:38.9518079Z       46 |       axe.setLegacyMode();
+2026-12-21T17:01:38.9518422Z       47 |     }
+2026-12-21T17:01:38.9518744Z     > 48 |     const report = await axe.analyze();
+2026-12-21T17:01:38.9519164Z          |                    ^
+2026-12-21T17:01:38.9519754Z       49 |     await info.attach('q28-axe', {
+2026-12-21T17:01:38.9520187Z       50 |       body: JSON.stringify(report, null, 2),
+2026-12-21T17:01:38.9520648Z       51 |       contentType: 'application/json',
+2026-12-21T17:01:38.9521541Z         at AxeBuilder.runLegacy (/tmp/tgcv-book-preview-4piRX4/web/node_modules/@axe-core/playwright/dist/index.mjs:276:40)
+2026-12-21T17:01:38.9522991Z         at AxeBuilder.analyze (/tmp/tgcv-book-preview-4piRX4/web/node_modules/@axe-core/playwright/dist/index.mjs:225:17)
+2026-12-21T17:01:38.9523935Z         at /tmp/tgcv-book-preview-4piRX4/web/tests/a11y/pt4-demonstrator.spec.ts:48:20
+2026-12-21T17:01:38.9524352Z
+2026-12-21T17:01:38.9525026Z     Error Context: test-results/e2e/a11y-pt4-demonstrator-Q28--5e590-live-feedback-and-axe-in-en-firefox-tablet/error-context.md
+2026-12-21T17:01:38.9525710Z
+2026-12-21T17:01:38.9526286Z     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-21T17:01:38.9527235Z     test-results/e2e/a11y-pt4-demonstrator-Q28--5e590-live-feedback-and-axe-in-en-firefox-tablet/trace.zip
+2026-12-21T17:01:38.9527889Z     Usage:
+2026-12-21T17:01:38.9528026Z
+2026-12-21T17:01:38.9528889Z         npx playwright show-trace test-results/e2e/a11y-pt4-demonstrator-Q28--5e590-live-feedback-and-axe-in-en-firefox-tablet/trace.zip
+2026-12-21T17:01:38.9529578Z
+2026-12-21T17:01:38.9530031Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-21T17:01:38.9530385Z
+2026-12-21T17:01:38.9530971Z   4) [firefox-mobile] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en
+2026-12-21T17:01:38.9531471Z
+2026-12-21T17:01:38.9531645Z     Error: page.evaluate: Page crashed
+2026-12-21T17:01:38.9531877Z
+2026-12-21T17:01:38.9532019Z       46 |       axe.setLegacyMode();
+2026-12-21T17:01:38.9532531Z       47 |     }
+2026-12-21T17:01:38.9532845Z     > 48 |     const report = await axe.analyze();
+2026-12-21T17:01:38.9533235Z          |                    ^
+2026-12-21T17:01:38.9533585Z       49 |     await info.attach('q28-axe', {
+2026-12-21T17:01:38.9534007Z       50 |       body: JSON.stringify(report, null, 2),
+2026-12-21T17:01:38.9534434Z       51 |       contentType: 'application/json',
+2026-12-21T17:01:38.9535240Z         at AxeBuilder.runLegacy (/tmp/tgcv-book-preview-4piRX4/web/node_modules/@axe-core/playwright/dist/index.mjs:276:40)
+2026-12-21T17:01:38.9536317Z         at AxeBuilder.analyze (/tmp/tgcv-book-preview-4piRX4/web/node_modules/@axe-core/playwright/dist/index.mjs:225:17)
+2026-12-21T17:01:38.9537232Z         at /tmp/tgcv-book-preview-4piRX4/web/tests/a11y/pt4-demonstrator.spec.ts:48:20
+2026-12-21T17:01:38.9537638Z
+2026-12-21T17:01:38.9538262Z     Error Context: test-results/e2e/a11y-pt4-demonstrator-Q28--5e590-live-feedback-and-axe-in-en-firefox-mobile/error-context.md
+2026-12-21T17:01:38.9538919Z
+2026-12-21T17:01:38.9539430Z     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-21T17:01:38.9540370Z     test-results/e2e/a11y-pt4-demonstrator-Q28--5e590-live-feedback-and-axe-in-en-firefox-mobile/trace.zip
+2026-12-21T17:01:38.9541019Z     Usage:
+2026-12-21T17:01:38.9541153Z
+2026-12-21T17:01:38.9541804Z         npx playwright show-trace test-results/e2e/a11y-pt4-demonstrator-Q28--5e590-live-feedback-and-axe-in-en-firefox-mobile/trace.zip
+2026-12-21T17:01:38.9542595Z
+2026-12-21T17:01:38.9543045Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-21T17:01:38.9543405Z
+2026-12-21T17:01:38.9543502Z   4 failed
+2026-12-21T17:01:38.9544199Z     [firefox-desktop] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in es
+2026-12-21T17:01:38.9545302Z     [firefox-desktop] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en
+2026-12-21T17:01:38.9546384Z     [firefox-tablet] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en
+2026-12-21T17:01:38.9547646Z     [firefox-mobile] › tests/a11y/pt4-demonstrator.spec.ts:8:3 › Q28 · keyboard, live feedback and axe in en
+2026-12-21T17:01:38.9548272Z   61 skipped
+2026-12-21T17:01:38.9548544Z   262 passed (11.1m)
+2026-12-21T17:01:40.4568054Z ##[error]Process completed with exit code 1.

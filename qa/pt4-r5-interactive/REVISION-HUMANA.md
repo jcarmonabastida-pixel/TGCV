@@ -12,4 +12,8 @@ Abrir el SHA técnico de [WSL](WSL.md). Empezar con un perfil limpio. Anotar idi
 | 6. Perfil histórico | En el perfil WSL habitual, abrir Recuperar y localizar las siete sesiones. Abrir una, revisar su identidad y exportarla. | Las revisiones existentes siguen distinguibles. Conservar el inventario histórico del perfil al terminar. |
 | 7. Web integrada | Probar Inicio, cambio de idioma, MOI, Playground, enlaces de Starlight, buscador, libro en ambos idiomas y pie legal. | Navegación, foco de retorno y resultados de búsqueda operativos. El libro procede del staging `PREVIEW_ONLY`. |
 
+## Reserva Q28 en Firefox
+
+Incluir ES escritorio (1440 × 900) y EN tableta (768 × 1024) en la revisión de foco, teclado, lector y anuncios. Registrar el entorno, el resultado y la evidencia de cada configuración. En ambos intentos de Actions se cerró el renderizador durante axe en esas dos configuraciones. La resolución automatizada específica de Q28 sigue pendiente para la aceptación definitiva. [Evidencia de ambos intentos](evidencia/M4/ejecucion-50847466822.md)
+
 Registrar incidencias por tarea y evidencia, con atención a divergencias visuales, datos perdidos, controles sin efecto y resultados vigentes. Los [ocho controles humanos](matrices/ACC-humana.csv) conservan su propio resultado. La revisión de PT4.11 corresponde a Dirección.

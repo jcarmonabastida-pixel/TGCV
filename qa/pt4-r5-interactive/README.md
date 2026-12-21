@@ -4,7 +4,7 @@ Expediente del lanzamiento autorizado por la [revisión 3 de R2-FID-005](https:/
 
 ## Estado de la comprobación
 
-La [ejecución acumulativa de R5](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50847466822) se fijó al SHA técnico `2b087510ea0113abca070fb0b7728579aaf06312`, con `web=d0308e35a2734e6db0cf72303338d45f25122e49` y `.github=a07400f59f0c3000385ee1d57fe86bfc14b98553`. Chromium y WebKit completaron la acumulativa. En Firefox, ES escritorio y EN tableta siguen sin resultado axe tras dos intentos. El producto está disponible en la rama candidata para cotejo técnico. M5 queda pendiente de la lectura de capacidad y de que Dirección delimite la reserva Q28. [Dictamen M4](M4-VALIDACION.md)
+La [ejecución acumulativa de R5](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50847466822) se fijó al SHA técnico `2b087510ea0113abca070fb0b7728579aaf06312`, con `web=d0308e35a2734e6db0cf72303338d45f25122e49` y `.github=a07400f59f0c3000385ee1d57fe86bfc14b98553`. Chromium y WebKit completaron la acumulativa. En Firefox, ES escritorio y EN tableta siguen sin resultado axe tras dos intentos. Dirección autorizó completar M5 y remitir el candidato a revisión humana con esta reserva. Resolver Q28 en esas dos configuraciones es requisito para la aceptación definitiva. El dictamen de accesibilidad queda parcial. [Dictamen M4](M4-VALIDACION.md) · [Acta de entrega M5](M5-ENTREGA.md)
 
 ## Alcance implementado
 
