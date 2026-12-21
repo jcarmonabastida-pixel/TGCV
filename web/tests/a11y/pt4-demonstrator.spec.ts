@@ -37,10 +37,15 @@ for (const [path, lang, label] of [
     await instrument.press('Enter');
     await expect(instrument).toBeFocused();
     await expect(instrument).toHaveAttribute('aria-pressed', 'true');
-    const report = await new AxeBuilder({ page })
+    const axe = new AxeBuilder({ page })
       .include('[data-pt4-demo]')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .analyze();
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']);
+    if (info.project.name.startsWith('firefox-')) {
+      // Firefox has repeatedly crashed in runPartial. This scope has no frame to exclude.
+      await expect(page.locator('[data-pt4-demo] iframe')).toHaveCount(0);
+      axe.setLegacyMode();
+    }
+    const report = await axe.analyze();
     await info.attach('q28-axe', {
       body: JSON.stringify(report, null, 2),
       contentType: 'application/json',

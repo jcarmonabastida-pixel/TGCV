@@ -306,9 +306,69 @@ test('R4-E · entrada visible con sesión previa y creación propia directa', as
   await work.locator('[data-region=session] [data-action=casePicker]').click();
   await entrance.locator('[data-case=recover]').click();
   const recovery = work.locator('form[data-command=resumeCase]');
-  await recovery.locator('select').selectOption({ label: 'QA · Caso propio inicial' });
+  const firstCopy = await recovery
+    .locator('option')
+    .filter({ hasText: 'QA · Caso propio inicial' })
+    .getAttribute('value');
+  await recovery.locator('select').selectOption(firstCopy!);
   await expect(work.locator('[data-region=session]')).toHaveCount(0);
   await recovery.locator('button').click();
   await expect(work.locator('[data-region=session] h3')).toHaveText('QA · Caso propio inicial');
   await expect(work.locator('[data-region=session] p')).toHaveText(revision);
+});
+
+test('R4-E · siete copias guardadas distinguibles sin alterar sus expedientes', async ({
+  page,
+}) => {
+  await page.goto('/experimenta/');
+  const entry = page.locator('.pt4-entrance');
+  const work = page.locator('[data-workspace]');
+  const names = ['diamond', 'diamond', 'diamond', 'diamond', 'diamond', 'clinic', 'clinic'];
+  for (const kind of names) {
+    await entry.locator(`[data-case=${kind}]`).click();
+    await expect(work.locator('[data-region=session] h3')).toHaveText(
+      kind === 'diamond' ? 'Diamond' : 'CLINIC-001',
+    );
+    await work.locator('[data-region=session] [data-action=casePicker]').click();
+  }
+  await entry.locator('[data-case=workspace]').click();
+  const create = work.locator('form[data-command=createOwn]');
+  await create.locator('[name=name]').fill('Diamond');
+  await create.locator('button').click();
+  await expect(work.locator('[data-region=session] h3')).toHaveText('Diamond');
+  await work.locator('[data-region=session] [data-action=casePicker]').click();
+
+  const listCases = async () => {
+    await entry.locator('[data-case=recover]').click();
+    const recovery = work.locator('form[data-command=resumeCase]');
+    await expect(recovery.locator('option')).toHaveCount(8);
+    return recovery.locator('option').evaluateAll((options) =>
+      options.map((option) => ({
+        id: option.getAttribute('value'),
+        label: option.textContent,
+      })),
+    );
+  };
+  const initial = await listCases();
+  expect(new Set(initial.map(({ id }) => id)).size).toBe(8);
+  expect(new Set(initial.map(({ label }) => label)).size).toBe(8);
+  expect(initial.map(({ label }) => label)).toEqual([
+    'Copia 01 · Diamond',
+    'Copia 02 · Diamond',
+    'Copia 03 · Diamond',
+    'Copia 04 · Diamond',
+    'Copia 05 · Diamond',
+    'Copia 06 · CLINIC-001',
+    'Copia 07 · CLINIC-001',
+    'Caso propio 08 · Diamond',
+  ]);
+  await page.reload();
+  expect(await listCases()).toEqual(initial);
+  const recovery = work.locator('form[data-command=resumeCase]');
+  await recovery.locator('select').selectOption(initial[5].id!);
+  await expect(recovery.locator('[data-saved-case-label]')).toHaveText('Copia 06 · CLINIC-001');
+  await recovery.locator('button').click();
+  await expect(work.locator('[data-region=session] h3')).toHaveText('CLINIC-001');
+  await work.locator('[data-region=session] [data-action=casePicker]').click();
+  expect(await listCases()).toEqual(initial);
 });

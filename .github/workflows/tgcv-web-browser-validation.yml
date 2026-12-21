@@ -53,6 +53,7 @@ on:
           - R
           - C
           - D
+          - E-focus
           - E
 
 permissions:
@@ -263,6 +264,9 @@ jobs:
             setpriv --no-new-privs npm exec -- playwright test \
               tests/e2e/pt4-demonstrator.spec.ts tests/a11y/pt4-demonstrator.spec.ts \
               --grep-invert Q27 --project="$BROWSER-desktop" --output=test-results/e2e
+          elif [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r4-cd && "$R4_PHASE" == E-focus ]]; then
+            setpriv --no-new-privs npm exec -- playwright test tests/e2e/pt4-journeys.spec.ts \
+              --grep 'R4-E' "${projects[@]}" --output=test-results/e2e
           elif [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r4-cd && "$R4_PHASE" != E ]]; then
             tests=(tests/e2e/pt4-demonstrator.spec.ts tests/a11y/pt4-demonstrator.spec.ts)
             filter='Q20|Q25|Q26|Q28|Q29'
@@ -352,7 +356,7 @@ jobs:
           if-no-files-found: error
 
       - name: Comparar carga y operaciones R2 con la base
-        if: inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd') && matrix.browser == 'chromium'
+        if: inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd') && matrix.browser == 'chromium' && (inputs.candidate_branch != 'web/pt4-demostrador-integrado-r4-cd' || inputs.r4_phase != 'E-focus')
         working-directory: web
         env:
           R2_BROWSER: chromium
@@ -399,7 +403,7 @@ jobs:
           setpriv --no-new-privs node ../qa/pt4-r2/performance.mjs http://127.0.0.1:4371/ http://127.0.0.1:4372/ > "$evidence/comparison.json"
 
       - name: Conservar comparación con la base R2
-        if: ${{ !cancelled() && inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd') && matrix.browser == 'chromium' }}
+        if: ${{ !cancelled() && inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd') && matrix.browser == 'chromium' && (inputs.candidate_branch != 'web/pt4-demostrador-integrado-r4-cd' || inputs.r4_phase != 'E-focus') }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: ${{ inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && 'r3-ab-comparison' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && 'r4-cd-comparison' || 'r2-comparison' }}-${{ github.run_id }}-${{ github.run_attempt }}

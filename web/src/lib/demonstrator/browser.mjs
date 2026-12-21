@@ -721,6 +721,11 @@ export async function mountDemo(root, lang) {
       store.navigate({ referenceId: value, referenceCase: store.state().id });
       return;
     }
+    if (name === 'activeCase' && event.target.form?.dataset.command === 'resumeCase') {
+      event.target.form.querySelector('[data-saved-case-label]').textContent =
+        event.target.selectedOptions[0]?.textContent ?? '';
+      return;
+    }
     if (event.target.form || !mapInputs.has(name)) return;
     try {
       if (name === 'activeCase') {

@@ -791,20 +791,42 @@ main:has(.pt4-active) > .hero,
   min-inline-size: 0;
 }
 
-.pt4-demo .pt4-session input[type='file'] {
-  color: transparent;
-  padding: 0;
+.pt4-demo .pt4-file-field,
+.pt4-demo .pt4-session [data-saved-case-label],
+.pt4-demo .pt4-file-field [data-recovery-file-name] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
-.pt4-demo .pt4-session input[type='file']::file-selector-button {
-  inline-size: 100%;
-  min-block-size: 2.65rem;
-  margin: 0;
+.pt4-demo .pt4-file-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.3rem;
+}
+
+.pt4-demo .pt4-file-control {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 2.75rem;
   padding: 0.4rem 0.5rem;
-  border: 0;
-  font: inherit;
-  color: var(--color-text);
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 0.4rem;
   background: var(--color-paper);
-  white-space: normal;
-  overflow-wrap: anywhere;
+}
+
+.pt4-demo .pt4-file-control input[type='file'] {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pt4-demo .pt4-file-control:has(input:focus-visible) {
+  outline: 3px solid var(--color-tg);
+  outline-offset: 3px;
 }

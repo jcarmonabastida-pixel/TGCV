@@ -2471,7 +2471,14 @@ export function presenter(lang) {
 
   function render(context, local) {
     const { state, interaction: i, runtime, snapshot } = context;
-    const available = Object.values(snapshot.cases).map((item) => [item.id, item.name]);
+    const available = Object.values(snapshot.cases).map((item, index) => {
+      const copy = ['Diamond', 'CLINIC-001'].includes(item.templateId);
+      const kind = copy ? t('Copia', 'Copy') : t('Caso propio', 'Own case');
+      return [
+        item.id,
+        `${kind} ${String(index + 1).padStart(2, '0')} · ${item.name || t('Sin nombre', 'Unnamed')}`,
+      ];
+    });
     const createCase = form(
       'createOwn',
       field('name', t('Nombre del caso', 'Case name'), '', 'text', true),
@@ -2479,11 +2486,20 @@ export function presenter(lang) {
     );
     const recoverFile = form(
       'import',
-      `<label>${t('Recuperar paquete JSON', 'Recover JSON package')}<input type="file" name="file" accept=".json,application/json" required><span data-recovery-file-name></span></label>`,
+      `<div class="pt4-file-field">
+        <label for="pt4-recovery-file">${t('Recuperar paquete JSON', 'Recover JSON package')}</label>
+        <div class="pt4-file-control">
+          <input id="pt4-recovery-file" type="file" name="file" accept=".json,application/json" aria-describedby="pt4-recovery-filename" required>
+          <span aria-hidden="true">${t('Elegir archivo', 'Choose file')}</span>
+        </div>
+        <span id="pt4-recovery-filename" data-recovery-file-name aria-live="polite"></span>
+      </div>`,
       t('Revisar importación', 'Review import'),
     );
     const storedCase = available.length
-      ? select('activeCase', t('Casos guardados', 'Saved cases'), available, state?.id)
+      ? select('activeCase', t('Casos guardados', 'Saved cases'), available, state?.id) +
+        `<p data-saved-case-label>${escape(available.find(([id]) => id === state?.id)?.[1] ?? available[0][1])}</p>
+         <p>${t('Las referencias originales están en la entrada. Este selector contiene expedientes de trabajo guardados.', 'The original references are on the start screen. This selector contains saved working cases.')}</p>`
       : '';
     const sessions = `<div class="pt4-session">
       ${createCase}${storedCase}${recoverFile}
