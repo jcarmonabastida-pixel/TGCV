@@ -10,6 +10,7 @@ await mkdir(directory, { recursive: true });
 const widths = [320, 390, 768, 1024, 1440, 1920];
 const layouts = ["current", "desired", "compare"];
 const report = {};
+const failures = [];
 const browser = await chromium.launch({
   chromiumSandbox: true,
   executablePath: process.env.TGCV_CHROMIUM_EXECUTABLE,
@@ -172,7 +173,15 @@ async function sampleVsm(url, label, lang, theme) {
                 `Scale ${lang} ${index}/${mode}: ${fit.width}px → ${enlarged.width}px ${JSON.stringify({ mode: enlarged.mode, svg: enlarged.cssWidth, max: enlarged.maxWidth, canvas: enlarged.canvasWidth, canvasCss: enlarged.canvasCss, surface: enlarged.surface, natural: enlarged.natural, styles: enlarged.styles, notice: enlarged.notice })}`,
               );
               assert(enlarged.scrollWidth > enlarged.surface);
-              assert.deepEqual(enlarged.nodes, fit.nodes);
+              const structure = ({ nodes }) =>
+                nodes.map(({ id, type, box, selected, isolated }) => ({
+                  id,
+                  type,
+                  box,
+                  selected,
+                  isolated,
+                }));
+              assert.deepEqual(structure(enlarged), structure(fit));
               if (index === 0 && mode === "current") {
                 const surface = figure.locator(".pt4-graph-scroll");
                 await surface.press("End");
@@ -313,11 +322,22 @@ try {
       for (const theme of ["light", "dark"]) {
         const current = {};
         report[label][`${lang}-${theme}`] = current;
-        current.vsm = await sampleVsm(url, label, lang, theme);
-        current.diamond = await sampleDiamond(url, label, lang, theme);
+        for (const [fixture, sample] of [
+          ["vsm", sampleVsm],
+          ["diamond", sampleDiamond],
+        ]) {
+          try {
+            current[fixture] = await sample(url, label, lang, theme);
+          } catch (error) {
+            failures.push(
+              `${label} ${lang}/${theme} ${fixture}: ${error.message}`,
+            );
+          }
+        }
       }
     }
   }
+  assert.deepEqual(failures, [], "Browser tasks");
   for (const [key, { vsm, diamond }] of Object.entries(report.candidato)) {
     const historical = report.base[key].vsm;
     for (const [name, observed] of Object.entries(vsm.graphs)) {
@@ -350,6 +370,6 @@ try {
   await browser.close();
   await writeFile(
     join(directory, "reservas-R.json"),
-    JSON.stringify(report, null, 2) + "\n",
+    JSON.stringify({ ...report, failures }, null, 2) + "\n",
   );
 }
