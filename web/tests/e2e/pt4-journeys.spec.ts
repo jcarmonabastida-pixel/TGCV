@@ -267,7 +267,9 @@ test('R4-E · entrada visible con sesión previa y creación propia directa', as
   await page.goto('/experimenta/');
   const entrance = page.locator('.pt4-entrance');
   const work = page.locator('[data-workspace]');
-  await expect(entrance.getByRole('heading', { name: '¿Por dónde quieres comenzar?' })).toBeVisible();
+  await expect(
+    entrance.getByRole('heading', { name: '¿Por dónde quieres comenzar?' }),
+  ).toBeVisible();
   await expect(entrance.locator('article')).toHaveCount(3);
   for (const article of await entrance.locator('article').all()) {
     await expect(article.locator('p')).toHaveCount(2);
