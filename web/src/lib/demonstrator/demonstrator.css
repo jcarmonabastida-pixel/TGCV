@@ -629,7 +629,6 @@ main:has(.pt4-active) > .hero,
   margin-inline: auto;
 }
 .pt4-demo .pt4-graph[data-zoom='zoom'] svg {
-  width: max(145%, var(--pt4-natural));
   max-width: none;
   margin-inline: 0;
 }
@@ -675,7 +674,7 @@ main:has(.pt4-active) > .hero,
 }
 
 .pt4-demo .pt4-graph-toolbar > label {
-  flex: 1 1 10rem;
+  flex: 1 1 12rem;
 }
 
 .pt4-demo .pt4-graph-scroll {
@@ -713,6 +712,10 @@ main:has(.pt4-active) > .hero,
 }
 
 @media (max-width: 767px) {
+  .pt4-demo .pt4-context > label:has(select[name='scenario']) {
+    grid-column: 1 / -1;
+  }
+
   .pt4-demo .pt4-pair {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

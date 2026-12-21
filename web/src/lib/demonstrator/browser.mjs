@@ -146,6 +146,13 @@ export async function mountDemo(root, lang) {
 
   function setGraphView(figure, view) {
     figure.dataset.zoom = view;
+    const surface = figure.querySelector('.pt4-graph-scroll');
+    const svg = surface.querySelector('svg');
+    // Size the SVG in pixels so viewport-relative sizing cannot collapse to the scroll box.
+    svg.style.width =
+      view === 'zoom'
+        ? Math.ceil(Math.max(surface.clientWidth, svg.viewBox.baseVal.width) * 1.45) + 'px'
+        : '';
     for (const control of figure.querySelectorAll('button[data-action="graphZoom"]'))
       control.setAttribute('aria-pressed', String(control.dataset.view === view));
   }
