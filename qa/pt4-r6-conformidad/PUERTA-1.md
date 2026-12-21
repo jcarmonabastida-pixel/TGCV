@@ -25,3 +25,18 @@ Pasaron 37 pruebas del motor y expediente PT4 y las dos ejecuciones de la Puerta
 ## Condición de reanudación
 
 El ajuste localizado debe recuperar la prioridad de las superficies, comprimir la navegación móvil sin apartar sus controles accesibles, eliminar el solapamiento de Ayuda y hacer visibles grafo y métricas de Explorar en la primera pantalla. La conformidad preliminar de escritorio sigue siendo el patrón de referencia. Se conservó el artefacto existente y no se repitieron pruebas ni capturas durante su recuperación. Las seis composiciones restantes y la validación acumulativa esperan el cierre de esta puerta.
+
+## Corrección focalizada de distribución
+
+El candidato `5692914e7b4d6398c5853daf06925ac218f03a74` compacta la navegación móvil, coloca las acciones auxiliares en un desplegable y separa el botón Ayuda del texto descriptivo. En escritorio reduce la altura del lienzo de Explorar en modo Ajustar y preserva su ampliación. El cambio afecta a la capa de presentación y al arnés focalizado.
+
+El [run 50869043930](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50869043930) compiló ese SHA y falló en los dos perfiles focalizados de Chromium. Las aserciones de geometría mantienen el criterio de visibilidad completa al abrir.
+
+| Perfil | Verificado antes del fallo | Fallo |
+| --- | --- | --- |
+| Escritorio 1440 × 900 | Edición y confirmación de A → C, grafo y valores de Explorar en el área visible, ayuda sin solapamiento | El primer control de ruta A → B → D queda visible en un 33,1 %. El escenario restrictivo y el cambio de origen no se volvieron a verificar en este SHA. |
+| Móvil 390 × 844 | Valores de Experimentar y ayuda sin solapamiento | El primer grafo de Experimentar queda visible en un 41,6 %. El flujo se detuvo antes de la edición y la verificación de Explorar. |
+
+GitHub conserva el [artefacto 17467232355](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50869043930/artifacts/17467232355), con trazas y capturas del fallo. Su huella SHA-256 es `58e5880c966a1d6f94faf4e929ee2b91f1353dc6cfc0bfb0526fe2e653ba7ede`. Conserva también el run anterior y su evidencia.
+
+Dirección comunica 306 créditos, 0 % de cuota de cinco horas y 23 % semanal. El contador compartido cayó 52 créditos desde la lectura de 358 y 114 desde el inicio en 420. Esa variación no es un coste atribuible al mandato. El margen frente a la reserva de 110 es 196. Si toda la diferencia se imputara al techo de 180, quedarían 66 para cerrar esta puerta, ejecutar el desarrollo restante y validar. Con la cuota de cinco horas agotada, falta acreditar capacidad para completar ese alcance. La Puerta 1 y la ejecución del resto quedan pausadas. Se conserva el candidato, las aserciones y la evidencia del fallo para reanudar.
