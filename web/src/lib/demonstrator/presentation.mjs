@@ -469,8 +469,8 @@ export function presenter(lang) {
       ],
     );
     const vsmLegend = t(
-      'Cada nodo indica su tipo. Flechas: relaciones tipadas. Borde de puntos: sin relación visible en esta vista.',
-      'Each node identifies its type. Arrows: typed relationships. Dotted border: no relationship visible in this view.',
+      'Cada nodo indica su tipo. Las flechas muestran la relación o su referencia en la tabla. Borde de puntos: sin relación visible en esta vista.',
+      'Each node identifies its type. Arrows show the relationship or its reference in the table. Dotted border: no relationship visible in this view.',
     );
     const drawVsm = (projection, title, comparison) => {
       const connected = new Set(projection.relations.flatMap(({ from, to }) => [from, to]));
@@ -486,14 +486,16 @@ export function presenter(lang) {
           isolated: !connected.has(node.id),
           delta: comparison && deltaNodes.some((item) => item.id === node.id) ? status : '',
         })),
-        typed(projection.relations).map((link) => ({
-          ...link,
-          status: comparison && deltaLinks.some((item) => item.id === link.id) ? status : '',
-          label:
-            comparison && deltaLinks.some((item) => item.id === link.id)
-              ? (proposed ? '+ ' : '− ') + link.type
-              : link.type,
-        })),
+        typed(projection.relations).map((link) => {
+          const changed = comparison && deltaLinks.some((item) => item.id === link.id);
+          const prefix = changed ? (proposed ? '+ ' : '− ') : '';
+          return {
+            ...link,
+            status: changed ? status : '',
+            label: prefix + link.type,
+            compactLabel: prefix + link.id,
+          };
+        }),
         state.layout,
         title,
         comparison ? '' : vsmLegend,
@@ -614,12 +616,15 @@ export function presenter(lang) {
             [
               t('Incorporado', 'Added'),
               included.map((item) => l(item.label)).join(', ') || '—',
-              includedRelations.map((item) => displayCode(item.type)).join(', ') || '—',
+              includedRelations
+                .map((item) => item.id + ' · ' + displayCode(item.type))
+                .join(', ') || '—',
             ],
             [
               t('Retirado', 'Removed'),
               removed.map((item) => l(item.label)).join(', ') || '—',
-              removedRelations.map((item) => displayCode(item.type)).join(', ') || '—',
+              removedRelations.map((item) => item.id + ' · ' + displayCode(item.type)).join(', ') ||
+                '—',
             ],
           ],
         )}`
@@ -642,7 +647,13 @@ export function presenter(lang) {
                 link.from,
                 (link.bidirectional ? '↔ ' : '→ ') + displayCode(link.type),
                 link.to,
-                link.reference ? link.reference + ' · ' + displayCode(link.derivation) : '—',
+                [
+                  link.id,
+                  link.reference !== link.id ? link.reference : null,
+                  link.derivation ? displayCode(link.derivation) : null,
+                ]
+                  .filter(Boolean)
+                  .join(' · '),
               ]),
             )
           : ''

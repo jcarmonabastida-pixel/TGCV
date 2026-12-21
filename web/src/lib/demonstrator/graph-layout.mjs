@@ -91,35 +91,44 @@ function routing(nodes, links, height) {
     const path = loop
       ? `M${from.x - 19},${from.y - from.height / 2} C${from.x - 57},${lift - 18} ${from.x + 57},${lift - 18} ${from.x + 19},${from.y - from.height / 2 - 7}`
       : `M${start.x},${start.y} Q${control.x},${control.y} ${end.x},${end.y}`;
-    const name = wrapGraphLabel(link.label ?? link.type, 26);
-    const width = Math.max(18, ...name.map((line) => textWidth(line, 12))) + 14;
-    const labelHeight = Math.max(22, name.length * 15 + 8);
     const labelPoint = loop
       ? point(from.x, lift)
       : point((middle.x + control.x) / 2, (middle.y + control.y) / 2);
     const tangent = point(dx / distance, dy / distance);
-    const positions = [16, -16, 29, -29, 46, -46, 70, -70, 96, -96]
-      .flatMap((away) =>
-        [0, -25, 25, -49, 49].map((along) => ({
-          x: Math.max(width / 2 + 8, labelPoint.x + normal.x * away + tangent.x * along),
-          y: Math.max(labelHeight / 2 + 8, labelPoint.y + normal.y * away + tangent.y * along),
-          width,
-          height: labelHeight,
-        })),
-      )
-      .sort(
-        (a, b) =>
-          Math.hypot(a.x - labelPoint.x, a.y - labelPoint.y) -
-          Math.hypot(b.x - labelPoint.x, b.y - labelPoint.y),
-      );
-    let labelBox = positions.find((box) => !occupied.some((obstacle) => overlaps(box, obstacle)));
+    const separation = (box) => Math.hypot(box.x - labelPoint.x, box.y - labelPoint.y);
+    const dimensions = (lines) => ({
+      width: Math.max(18, ...lines.map((line) => textWidth(line, 12))) + 14,
+      height: Math.max(22, lines.length * 15 + 8),
+    });
+    const nearby = ({ width, height }) =>
+      [16, -16, 29, -29, 46, -46, 70, -70, 96, -96]
+        .flatMap((away) =>
+          [0, -25, 25, -49, 49].map((along) => ({
+            x: Math.max(width / 2 + 8, labelPoint.x + normal.x * away + tangent.x * along),
+            y: Math.max(height / 2 + 8, labelPoint.y + normal.y * away + tangent.y * along),
+            width,
+            height,
+          })),
+        )
+        .sort((a, b) => separation(a) - separation(b))
+        .find((box) => !occupied.some((obstacle) => overlaps(box, obstacle)));
+    let name = wrapGraphLabel(link.label ?? link.type, 26);
+    let labelBox = nearby(dimensions(name));
+    if (link.compactLabel && (!labelBox || separation(labelBox) > 46)) {
+      const compact = wrapGraphLabel(link.compactLabel, 26);
+      const positioned = nearby(dimensions(compact));
+      if (positioned && (!labelBox || separation(positioned) < separation(labelBox))) {
+        name = compact;
+        labelBox = positioned;
+      }
+    }
     if (!labelBox) {
-      height += labelHeight + 8;
+      const size = dimensions(name);
+      height += size.height + 8;
       labelBox = {
-        x: Math.max(width / 2 + 8, labelPoint.x),
+        x: Math.max(size.width / 2 + 8, labelPoint.x),
         y: height,
-        width,
-        height: labelHeight,
+        ...size,
       };
     }
     occupied.push(labelBox);
