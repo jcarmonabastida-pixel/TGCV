@@ -1,0 +1,9 @@
+---
+import Readings from '../../../components/learn/Readings.astro';
+import { readings } from '../../../lib/readings-content';
+export function getStaticPaths() {
+  return readings.map((item, index) => ({ params: { slug: item.es.slug }, props: { index } }));
+}
+const { index } = Astro.props;
+---
+<Readings lang="es" {index} />

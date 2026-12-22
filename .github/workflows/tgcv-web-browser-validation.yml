@@ -33,6 +33,7 @@ on:
           - f1-wordmark
           - pt4
           - guide
+          - readings
           - license-audit
           - legal
 
@@ -87,7 +88,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: ${{ (inputs.mode == 'guide') && fromJSON('["chromium"]') || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase == 'final-firefox') && fromJSON('["firefox"]') || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase == 'correcciones-finales') && fromJSON('["chromium","webkit"]') || ((inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'A') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E') || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase != 'final' && inputs.r6_phase != 'revalidacion-final')) && fromJSON('["chromium"]') || fromJSON('["chromium","firefox","webkit"]') }}
+        browser: ${{ (inputs.mode == 'guide' || inputs.mode == 'readings') && fromJSON('["chromium"]') || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase == 'final-firefox') && fromJSON('["firefox"]') || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase == 'correcciones-finales') && fromJSON('["chromium","webkit"]') || ((inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'A') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E') || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase != 'final' && inputs.r6_phase != 'revalidacion-final')) && fromJSON('["chromium"]') || fromJSON('["chromium","firefox","webkit"]') }}
     defaults:
       run:
         shell: bash
@@ -108,7 +109,7 @@ jobs:
             [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r6-conformidad ]]
           fi
           case "$MODE" in
-            e2e|a11y|full|foundations|moi|book|cta|conecta|conecta-limites|f1|f1-corrective|f1-wordmark|pt4|guide) ;;
+            e2e|a11y|full|foundations|moi|book|cta|conecta|conecta-limites|f1|f1-corrective|f1-wordmark|pt4|guide|readings) ;;
             *) exit 1 ;;
           esac
 
@@ -127,6 +128,10 @@ jobs:
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           if [[ "$MODE" == guide ]]; then
             test "$CANDIDATE_BRANCH" = web/pt4-guide-001
+            test "$GITHUB_WORKFLOW_SHA" = "$CANDIDATE_SHA"
+          fi
+          if [[ "$MODE" == readings ]]; then
+            test "$CANDIDATE_BRANCH" = web/pt2-readings-001
             test "$GITHUB_WORKFLOW_SHA" = "$CANDIDATE_SHA"
           fi
           if [[ "$MODE" == pt4 ]]; then
@@ -220,7 +225,7 @@ jobs:
         run: npm run test -- src/lib/explore.test.ts
 
       - name: Generar previsualización aislada del libro
-        if: inputs.mode == 'guide' || inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || env.R6_FINAL == 'true' || (inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'AB') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E') || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive'))
+        if: inputs.mode == 'guide' || inputs.mode == 'readings' || inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || env.R6_FINAL == 'true' || (inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'AB') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E') || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive'))
         id: book
         working-directory: web
         env:
@@ -263,7 +268,7 @@ jobs:
           npm ci --engine-strict --strict-peer-deps --include=optional
 
       - name: Conservar evidencia de generación del libro
-        if: ${{ !cancelled() && (inputs.mode == 'guide' || inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || env.R6_FINAL == 'true' || (inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'AB') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E') || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive'))) }}
+        if: ${{ !cancelled() && (inputs.mode == 'guide' || inputs.mode == 'readings' || inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || env.R6_FINAL == 'true' || (inputs.mode == 'pt4' && (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'AB') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E') || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive'))) }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: book-generation-${{ matrix.browser }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -276,7 +281,7 @@ jobs:
         working-directory: ${{ steps.book.outputs.web || 'web' }}
         env:
           BROWSER: ${{ matrix.browser }}
-          CHROMIUM_ONLY: ${{ inputs.mode == 'guide' || inputs.mode == 'pt4' && ((inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase != 'final')) }}
+          CHROMIUM_ONLY: ${{ inputs.mode == 'guide' || inputs.mode == 'readings' || inputs.mode == 'pt4' && ((inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase != 'final')) }}
         run: |
           browsers=(chromium firefox webkit)
           if [[ "$R6_FINAL" == true ]]; then
@@ -295,7 +300,7 @@ jobs:
       - name: Ejecutar E2E
         id: e2e
         timeout-minutes: ${{ (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective') && 40 || 25 }}
-        if: inputs.mode == 'guide' || inputs.mode == 'e2e' || inputs.mode == 'full' || inputs.mode == 'foundations' || inputs.mode == 'moi' || inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || inputs.mode == 'f1-wordmark' || inputs.mode == 'pt4'
+        if: inputs.mode == 'guide' || inputs.mode == 'readings' || inputs.mode == 'e2e' || inputs.mode == 'full' || inputs.mode == 'foundations' || inputs.mode == 'moi' || inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective' || inputs.mode == 'f1-wordmark' || inputs.mode == 'pt4'
         working-directory: ${{ steps.book.outputs.web || 'web' }}
         env:
           MODE: ${{ inputs.mode }}
@@ -312,6 +317,8 @@ jobs:
           projects=(--project="$BROWSER-desktop" --project="$BROWSER-tablet" --project="$BROWSER-mobile")
           if [[ "$MODE" == guide ]]; then
             TGCV_BOOK_PREVIEW=1 setpriv --no-new-privs npm exec -- playwright test tests/e2e/demonstrator-guide.spec.ts --project=chromium-desktop --project=chromium-mobile --output=test-results/e2e
+          elif [[ "$MODE" == readings ]]; then
+            TGCV_BOOK_PREVIEW=1 setpriv --no-new-privs npm exec -- playwright test tests/e2e/readings.spec.ts --project=chromium-desktop --project=chromium-mobile --output=test-results/e2e
           elif [[ "$MODE" == book ]]; then
             TGCV_BOOK_PREVIEW=1 setpriv --no-new-privs npm exec -- playwright test tests/e2e tests/book/e2e.spec.ts "${projects[@]}" --output=test-results/e2e
           elif [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r6-conformidad && "$R6_FINAL" != true ]]; then
