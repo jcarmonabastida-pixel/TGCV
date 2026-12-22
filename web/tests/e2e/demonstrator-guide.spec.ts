@@ -2,8 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const locales = [
-  { lang: 'es', demo: '/experimenta/', guide: '/library/guides/demonstrator/', title: 'Guía de uso del Demostrador TGCV', link: 'Guía de uso del Demostrador', back: 'Vuelve al demostrador', destinations: ['/library/foundations/', '/explora/'] },
-  { lang: 'en', demo: '/en/experiment/', guide: '/en/library/guides/demonstrator/', title: 'TGCV Demonstrator user guide', link: 'Demonstrator user guide', back: 'Return to the demonstrator', destinations: ['/en/library/foundations/', '/en/explore/'] },
+  { lang: 'es', demo: '/experimenta/', guide: '/library/guides/demonstrator/', title: 'Guía de uso del Demostrador TGCV', link: 'Guía de uso del Demostrador', back: 'Vuelve al demostrador', destinations: [{ path: '/library/foundations/', name: 'Profundiza en los fundamentos' }, { path: '/explora/', name: 'Explora TGCV' }] },
+  { lang: 'en', demo: '/en/experiment/', guide: '/en/library/guides/demonstrator/', title: 'TGCV Demonstrator user guide', link: 'Demonstrator user guide', back: 'Return to the demonstrator', destinations: [{ path: '/en/library/foundations/', name: 'Explore the foundations' }, { path: '/en/explore/', name: 'Explore TGCV' }] },
 ] as const;
 
 for (const locale of locales) {
@@ -30,8 +30,10 @@ for (const locale of locales) {
       await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
     }
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    for (const path of locale.destinations) {
-      await expect(main.locator('a[href="' + path + '"]')).toBeVisible();
+    for (const { path, name } of locale.destinations) {
+      const editorialLink = main.getByRole('link', { name, exact: true });
+      await expect(editorialLink).toBeVisible();
+      await expect(editorialLink).toHaveAttribute('href', path);
       expect((await page.request.get(path)).ok()).toBe(true);
     }
     const report = await new AxeBuilder({ page }).include('main')
