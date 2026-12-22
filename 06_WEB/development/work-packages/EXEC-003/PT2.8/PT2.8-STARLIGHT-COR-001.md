@@ -39,3 +39,7 @@ La configuración de generación del Libro reemplaza exactamente el grupo Libro 
 3. Verificar diff, SHA, conformidad de Dirección y fast-forward a integración; actualizar el informe PT2.8 para referenciar el nuevo corte solo después de aceptación. Mantener PT5.1 y reservas pendientes.
 
 Estado: diseño autorizado, candidato por preparar y validar. Sin aceptación del resultado técnico todavía.
+
+## Retorno técnico inicial
+
+Candidato [862830e9b881dc13767c33edb1509bf907423f94](https://github.com/jcarmonabastida-pixel/TGCV/commit/862830e9b881dc13767c33edb1509bf907423f94), rama `web/pt2-starlight-context-001`, descendiente directo del SHA consolidado sin divergencia. Cinco archivos: registro de middleware en configuración, middleware de ruta, función de clasificación/filtrado, etiqueta contextual de cabecera y pruebas unitarias. El marcador de preview del Libro, gates, dependencias, rutas y contenidos permanecen intactos. Seis pruebas unitarias ejecutadas localmente sobre los archivos exactos preparados (Node 24.24.0): 6 PASS, 0 FAIL; validación sintáctica de configuración PASS. Identidad remota de rama verificada. Compilación y revisión de navegador aún pendientes; no se atribuye PASS de integración. No se toca la rama acumulativa. Una compilación local con preview del Libro y comprobaciones manuales de navegación antes de decidir integración; no ciclo amplio de QA.
