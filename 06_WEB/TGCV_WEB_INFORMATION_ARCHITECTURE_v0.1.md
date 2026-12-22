@@ -1625,3 +1625,23 @@ Dirección confirma que las cinco entradas de «Descubre TGCV» / «Discover TGC
 | Conecta / Connect | /conecta/ | /en/connect/ |
 
 Mantener las cuatro áreas y etiquetas aprobadas; no añadir Contacto/Contact independiente. La disponibilidad de las rutas principales es independiente del gate de Legal y licencias y de la activación del contacto. Candidato [897bb8db](https://github.com/jcarmonabastida-pixel/TGCV/commit/897bb8db81cfeef6b519501a90b525fb77009fa9) en `web/pt2-6-legal-001`; prueba focalizada pendiente. Sin autorización de publicación ni integración en main.
+
+## Reconciliación transversal · DEMO R6 / GUÍA / LECTURAS · 2026-12-22
+
+**Vigencia y alcance.** Dirección autoriza la reconciliación de los documentos maestros con todo el conjunto de cambios del demostrador, la guía y las lecturas. R6 y guía, incluidos CTA y ajuste tipográfico, están aceptados, cerrados e integrados en `web/integration-current-001` @ `cc7a619746626fa142627fc7774f57032315dd12`. Lecturas: candidato `web/pt2-readings-001` @ `34d86d81d5975785d823502b1581a3adee21785e`, [QA focalizada PASS](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/51069794047), revisión editorial/visual y autorización de integración pendientes. No se convierte esta reconciliación en aceptación anticipada de Lecturas; no publicar ni modificar main. Esta adenda prevalece sobre previsiones incompatibles de los antecedentes, que se conservan como histórico.
+
+| Objeto | ES | EN |
+|---|---|---|
+| Experimenta | /experimenta/ | /en/experiment/ |
+| Guía del demostrador | /library/guides/demonstrator/ | /en/library/guides/demonstrator/ |
+| Aprende | /aprende/ | /en/learn/ |
+| Índice Lecturas (candidato) | /aprende/lecturas/ | /en/learn/readings/ |
+| Más allá de optimizar (candidato) | /aprende/lecturas/mas-alla-de-optimizar/ | /en/learn/readings/beyond-optimisation/ |
+| El espacio de lo posible (candidato) | /aprende/lecturas/el-espacio-de-lo-posible/ | /en/learn/readings/the-space-of-possibilities/ |
+| Construir valor (candidato) | /aprende/lecturas/construir-valor-en-sistemas-cambiantes/ | /en/learn/readings/building-value-in-changing-systems/ |
+
+- La navegación global no añade menú de Lecturas ni de instrumentos. Experimenta contiene la entrada única del demostrador y enlaza la guía en Starlight; la guía devuelve a Experimenta y enlaza Fundamentos y Explora. Artefactos, resultados y trazas pertenecen al workspace; no son nuevas rutas públicas.
+- Aprende es página de entrada a Fundamentos, Cursos y guías y Lecturas; Fundamentos y Libro conservan Starlight. Lecturas se abre en una colección independiente de la biblioteca con artículos por slug localizado y selector de idioma equivalente. El índice de lectura y cada artículo conservan el header/footer globales. La previsión anterior de `/library/readings/` como corpus Starlight se sustituye, para este candidato, por las rutas indicadas; no introducir rutas simuladas, duplicadas ni redirecciones de rutas que nunca estuvieron operativas. No prometer indexación sin verificación.
+- Las demás rutas principales y corpus vigentes no se cambian. Disponibilidad legal y contacto, infraestructura y publicación permanecen sujetas a sus gates propios.
+
+Fuentes: [acta R6 y cierre de F4](development/work-packages/EXEC-003/PT4.8/R2-FID-008-ACTA-ACEPTACION-R6.md) · [acta guía PT4.11/PT2.7](development/work-packages/EXEC-003/PT4.11/PT4.11-PT2.7-GUIA-001.md) · [propuesta Lecturas PT2.8](development/work-packages/EXEC-003/PT2.8/PT2.8-LECTURAS-001.md).

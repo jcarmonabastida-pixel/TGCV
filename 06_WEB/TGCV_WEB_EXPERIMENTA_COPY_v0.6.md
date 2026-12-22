@@ -94,3 +94,23 @@ Por autorización expresa de Dirección, [PT1.5-CLOSE-001](development/work-pack
 ## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
 Copy público de producción: Demostrador operativo y guía PT4.11 disponible; conservar CTA aprobado y excluir notas de boceto. No cambiar estados históricos.
 Fuente editorial: [corpus legal aprobado](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Condición de producción DEC-WEB-PT2.6-PROD-F4. Esta adenda prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación.
+
+## Reconciliación transversal · DEMO R6 / GUÍA / LECTURAS · 2026-12-22
+
+**Vigencia y alcance.** Dirección autoriza la reconciliación de los documentos maestros con todo el conjunto de cambios del demostrador, la guía y las lecturas. R6 y guía, incluidos CTA y ajuste tipográfico, están aceptados, cerrados e integrados en `web/integration-current-001` @ `cc7a619746626fa142627fc7774f57032315dd12`. Lecturas: candidato `web/pt2-readings-001` @ `34d86d81d5975785d823502b1581a3adee21785e`, [QA focalizada PASS](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/51069794047), revisión editorial/visual y autorización de integración pendientes. No se convierte esta reconciliación en aceptación anticipada de Lecturas; no publicar ni modificar main. Esta adenda prevalece sobre previsiones incompatibles de los antecedentes, que se conservan como histórico.
+
+**Copy vigente del contenedor**: [experiment-content.ts](https://github.com/jcarmonabastida-pixel/TGCV/blob/cc7a619746626fa142627fc7774f57032315dd12/web/src/lib/experiment-content.ts); la entrada real tiene su copy específico en [IntegratedDemonstrator.astro](https://github.com/jcarmonabastida-pixel/TGCV/blob/cc7a619746626fa142627fc7774f57032315dd12/web/src/components/demonstrator/IntegratedDemonstrator.astro). El bloque histórico del boceto no sustituye los textos de la entrada R6. No mostrar notas de boceto ni CTA inactivo.
+
+| Campo | ES | EN |
+|---|---|---|
+| CTA | Guía de uso del Demostrador | Demonstrator user guide |
+| Encabezado | ¿Por dónde quieres comenzar? | Where would you like to begin? |
+| Introducción | Descubre las posibilidades de transformación y construye valor en contexto. | Discover possibilities for transformation and build value in context. |
+| Diamond | Descubrir nuevas posibilidades · Diamond · experiencia computacional. Modifica una transición y observa qué posibilidades aparecen. · Abrir Diamond | Discover new possibilities · Diamond · computational experience. Change a transition and see what possibilities open. · Open Diamond |
+| CLINIC | Construir valor en contexto · Caso clínico ficticio · estudio de acceso a citas, alternativas, evidencias y aprendizaje. · Explorar caso clínico | Build value in context · Fictional clinical case · appointment access, alternatives, evidence and learning. · Explore the clinical case |
+| Caso propio | Trabajar con tus modelos · Espacio libre para construir tu sistema y trabajar con sus posibilidades. · Crear caso propio · Recuperar caso o paquete | Work with your own models · A free workspace to build your system and explore its possibilities. · Create a case · Recover a case or package |
+| Límite | Los ejemplos son didácticos. Los resultados computacionales no constituyen por sí mismos evidencia empírica. | These examples are educational. Computational results alone do not constitute empirical evidence. |
+
+Flecha editorial decorativa, nombre accesible del enlace conserva el texto. Copy integral de guía y sus textos alternativos: [ES](https://github.com/jcarmonabastida-pixel/TGCV/blob/cc7a619746626fa142627fc7774f57032315dd12/web/src/content/docs/library/guides/demonstrator.md) y [EN](https://github.com/jcarmonabastida-pixel/TGCV/blob/cc7a619746626fa142627fc7774f57032315dd12/web/src/content/docs/en/library/guides/demonstrator.md), fuente exacta y versionada; no duplicar ni reescribir los manuales aquí. La guía distingue hipótesis, ejecución simulada, resultado, decisión y valoración, y mantiene incertidumbre y casos ficticios. El CTA de Aprende/Investiga «Prueba el demostrador» / etiqueta vigente correspondiente no se altera.
+
+Fuentes: [acta R6 y cierre de F4](development/work-packages/EXEC-003/PT4.8/R2-FID-008-ACTA-ACEPTACION-R6.md) · [acta guía PT4.11/PT2.7](development/work-packages/EXEC-003/PT4.11/PT4.11-PT2.7-GUIA-001.md) · [propuesta Lecturas PT2.8](development/work-packages/EXEC-003/PT2.8/PT2.8-LECTURAS-001.md).

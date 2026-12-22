@@ -624,3 +624,8 @@ canónica y recepción. Siguiente: Demostrador Integrado TGCV.
 
 ## DEC-WEB-PT4-BUDGET-001 · 2026-12-19
 Dirección autoriza exclusivamente para el Demostrador Integrado TGCV (PT4.7/PT4.9/PT4.10) un paquete de 500 créditos por 20 EUR; sin recarga automática ni compras posteriores sin autorización. Estimación 465, objetivo 600 y techo provisional 800 créditos, no autorizaciones de gasto. Mandato v0.6 reconciliado; base web/integration-current-001 @ 6bf4f7639a2c7d01780dc3b5b54bf7dd232f06ee. I0–I8 y reservas intactos; disponibilidad efectiva y lanzamiento pendientes. Sin cambio TRACK, main ni publicación.
+
+
+## RECON-WEB-MAESTROS-001 · 2026-12-22
+
+Dirección autoriza reconciliar documentos maestros transversales con todo el conjunto de cambios del demostrador, guía y Lecturas. Se consolidan las adendas de TGCV_WEB_EXPERIMENTA_EXPERIENCE_v0.6.md, TGCV_WEB_EXPERIMENTA_COPY_v0.6.md, TGCV_WEB_LEARN_EXPERIENCE_v0.1.md, TGCV_WEB_LEARN_COPY_v1.0.md, TGCV_WEB_STARLIGHT_EXPERIENCE_v0.1.md, TGCV_WEB_CONTENT_BLUEPRINT_v0.1.md, TGCV_WEB_INFORMATION_ARCHITECTURE_v0.1.md, TGCV_WEB_MASTER_BRIEF_v0.1.md. R6 y guía, CTA y tipografía aceptados, integrados en cc7a619746626fa142627fc7774f57032315dd12; Lecturas candidato 34d86d81d5975785d823502b1581a3adee21785e, QA focalizada PASS, pendiente de conformidad editorial/visual e integración. Se distingue Starlight documental de colección editorial independiente Astro; vigencia de rutas, copy, experiencia, referencias y límites. No se altera TRACK (44/46 WP cerrados; PT2.8 y PT5.1 pendientes), main ni publicación, ni se abre ciclo de pruebas. Reserva de notación matemática no bloqueante. Acceso legal contextual específico desde guía: conservar requisito de prepublicación hasta acreditarlo.

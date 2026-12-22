@@ -146,3 +146,19 @@ Decisión aprobada: mantener en Home «Aprende sus fundamentos» / «Learn their
 ## Reconciliación normativa PT2.6-COPY-05 · 2026-12-19
 Conservar «Prueba el demostrador» / «Try the demonstrator» y «Participa» / «Take part» hacia Experimenta y Conecta respectivamente. Demostrador operativo en producción; Conecta disponible como página, sin presuponer canal de contacto activo. Footer común PT2.6.
 Fuente: [PT2.6-DESIGN-001](development/work-packages/EXEC-002/PT2.6-DESIGN-001.md). Prevalece sobre instrucciones incompatibles anteriores, sin alterar registros históricos ni autorizar publicación.
+
+## Reconciliación transversal · DEMO R6 / GUÍA / LECTURAS · 2026-12-22
+
+**Vigencia y alcance.** Dirección autoriza la reconciliación de los documentos maestros con todo el conjunto de cambios del demostrador, la guía y las lecturas. R6 y guía, incluidos CTA y ajuste tipográfico, están aceptados, cerrados e integrados en `web/integration-current-001` @ `cc7a619746626fa142627fc7774f57032315dd12`. Lecturas: candidato `web/pt2-readings-001` @ `34d86d81d5975785d823502b1581a3adee21785e`, [QA focalizada PASS](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/51069794047), revisión editorial/visual y autorización de integración pendientes. No se convierte esta reconciliación en aceptación anticipada de Lecturas; no publicar ni modificar main. Esta adenda prevalece sobre previsiones incompatibles de los antecedentes, que se conservan como histórico.
+
+El copy previo de Aprende permanece vigente. Encabezado de bloque «Lecturas» / «Readings». Intro ES «Artículos, reflexiones y publicaciones para profundizar en los conceptos, explorar nuevas perspectivas y acompañar la evolución del programa TGCV.»; EN «Articles, reflections and publications to deepen understanding, explore new perspectives and follow the evolution of the TGCV programme.» CTA «Explora las lecturas →» / «Explore readings →». El candidato añade tres parejas, con títulos y resúmenes enlazados. Texto integral y traducción, incluyendo entradillas, secciones y enlaces, custodiados sin pérdida en [readings-content.ts](https://github.com/jcarmonabastida-pixel/TGCV/blob/34d86d81d5975785d823502b1581a3adee21785e/web/src/lib/readings-content.ts), fuente única propuesta. No reproducir una segunda copia editorial divergente.
+
+| ES | EN |
+|---|---|
+| Más allá de optimizar: transformar sistemas | Beyond optimisation: transforming systems |
+| El espacio de lo posible | The space of possibilities |
+| Construir valor en sistemas cambiantes | Building value in changing systems |
+
+Portada ES: «Ideas y ejemplos para comprender las posibilidades de transformación de los sistemas y su relación con la construcción de valor.» EN: «Ideas and examples for understanding the transformation possibilities of systems and their relationship with value construction.» En los artículos: «Para seguir leyendo» / «Further reading», «Otras lecturas» / «Other readings», «Todas las lecturas» / «All readings». Ejemplos hipotéticos; IT como hipótesis de investigación, VALUE en desarrollo; accesibilidad/alcanzabilidad y valor contextual separados. No inventar autor ni fecha de publicación. Revisión humana editorial todavía pendiente.
+
+Fuentes: [acta R6 y cierre de F4](development/work-packages/EXEC-003/PT4.8/R2-FID-008-ACTA-ACEPTACION-R6.md) · [acta guía PT4.11/PT2.7](development/work-packages/EXEC-003/PT4.11/PT4.11-PT2.7-GUIA-001.md) · [propuesta Lecturas PT2.8](development/work-packages/EXEC-003/PT2.8/PT2.8-LECTURAS-001.md).
