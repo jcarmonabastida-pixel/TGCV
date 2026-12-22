@@ -403,6 +403,18 @@ export function presenter(lang) {
     'Choose or recover a case to begin.',
   );
 
+  const learningFields = [
+    ['finding', t('Aprendizaje', 'Learning')],
+    ['uncertainty', t('Preguntas abiertas', 'Open questions')],
+    ['nextAction', t('Siguiente actuación', 'Next action')],
+  ];
+  const learningForm = () =>
+    form(
+      'VAPI15',
+      learningFields.map(([key, title]) => text(key, title, '', true)).join(''),
+      t('Registrar aprendizaje', 'Record learning'),
+    );
+
   function artifactEditor(state, cycle, code, draft, edit, recordsHistory) {
     const artifact = cycle.artifacts[code];
     const records =
@@ -475,22 +487,16 @@ export function presenter(lang) {
       <article class="pt4-v00-panel" aria-label="${escape(titleOfArtifact(code))}">
         ${segments}
         ${
-          learning
-            ? [
-                ['finding', t('Aprendizaje registrado', 'Recorded learning')],
-                ['uncertainty', t('Preguntas abiertas', 'Open questions')],
-                ['nextAction', t('Siguiente actuación', 'Next action')],
-              ]
+          code === 'A8'
+            ? learningFields
                 .map(
-                  ([key, title]) =>
-                    `<section class="pt4-v00-segment"><h5>${escape(title)}</h5><p>${escape(learning[key])}</p></section>`,
+                  ([key, title]) => `<section class="pt4-v00-segment">
+          <h5>${escape(title)}</h5>
+          <p>${escape(learning?.[key]) || t('Pendiente de registrar.', 'Awaiting a record.')}</p>
+          ${instrumentEditor(t('Editar ', 'Edit ') + title.toLocaleLowerCase(lang), 'VAPI15', 'artifact-learning-' + key, `data-field="${key}"`)}
+        </section>`,
                 )
-                .join('') +
-              button(
-                t('Editar aprendizaje en Valorar', 'Edit learning in Assess value'),
-                'artifactWork',
-                'data-index="5"',
-              )
+                .join('') + `<div hidden>${learningForm()}</div>`
             : ''
         }
       </article>
@@ -639,39 +645,15 @@ export function presenter(lang) {
     };
     const vsmElements = named(vsm.elements);
     const detailSystem = model
-      ? svgGraph(
-          model.states.map((id) => ({
-            id,
-            label: id,
-            type: 'state',
-            initial: id === model.initial_state,
-          })),
-          model.transitions.map((tr) => ({
-            id: tr.id,
-            from: tr.source,
-            to: tr.target,
-            type: tr.id,
-            label: graphTransitionName(tr, state),
-            diagnostic: tr.condition,
-          })),
-          state.templateId === 'Diamond' && model.states.length === 4
-            ? {
-                ...state.layout,
-                A: state.layout.A ?? { x: 69, y: 145 },
-                B: state.layout.B ?? { x: 222, y: 69 },
-                C: state.layout.C ?? { x: 222, y: 221 },
-                D: state.layout.D ?? { x: 376, y: 145 },
-              }
-            : state.layout,
-          t('Grafo del sistema', 'System graph'),
-          t(
-            'Círculo: estado. Flecha: transición dirigida.',
-            'Circle: state. Arrow: directed transition.',
-          ),
-          'state',
-          i.graphItem,
-          { inspectEdge: 'data-system-transition', selectedEdge: i.transition },
-        ) +
+      ? stateGraph(state, t('Grafo del sistema', 'System graph'), i.scenario, {
+          concise: true,
+          interactive: true,
+          selected: i.graphItem,
+          inspectEdge: 'data-system-transition',
+          selectedEdge: i.transition,
+          preserveLayout: true,
+        }) +
+        graphKey() +
         detail(
           t('Tabla de transiciones', 'Transition table'),
           table(
@@ -1249,6 +1231,7 @@ export function presenter(lang) {
             B: { x: 222, y: 69 },
             C: { x: 222, y: 221 },
             D: { x: 376, y: 145 },
+            ...(options.preserveLayout ? state.layout : {}),
           }
         : state.layout;
     return svgGraph(
@@ -2208,7 +2191,9 @@ export function presenter(lang) {
     const selected = steps.find((step) => key(step) === i.traceStep) ?? steps.at(-1);
     const transformation = (index) => trace.transformation_ids?.[index - 1];
     const label = (step) =>
-      `${step.index}. ${step.state_before} ${step.reason ? '×' : '→'} ${step.state_after ?? ''} · ${graphValueName(transformation(step.index) ?? step.transition_id, state)}`;
+      step.reason
+        ? `${graphValueName(transformation(step.index) ?? step.transition_id, state)} · ×`
+        : `${step.state_before} → ${step.state_after}`;
     const detailText = !selected
       ? ''
       : selected.reason
@@ -2218,9 +2203,8 @@ export function presenter(lang) {
             'Step recorded by the simulation engine.',
           );
     return `<section class="pt4-trace" data-trace-status="${escape(trace.status)}">
-      <h5>${escape(scenarioName(trace.scenario_id, state))}</h5>
-      <p${interactive ? ' role="status"' : ''}>${escape(displayCode(trace.status))} · ${t('Estado final', 'Final state')} ${escape(trace.final_state)}</p>
-      <p>${t('Estado inicial', 'Initial state')} <strong>${escape(trace.initial_state)}</strong></p>
+      <h5${interactive ? ' role="status"' : ''}>${escape(displayCode(trace.status))} · ${t('Estado final', 'Final state')} ${escape(trace.final_state)}</h5>
+      <p class="pt4-v00-caption">${escape(scenarioName(trace.scenario_id, state))} · ${t('Estado inicial', 'Initial state')} <strong>${escape(trace.initial_state)}</strong></p>
       <ol class="pt4-trace-steps">${steps
         .map(
           (step) =>
@@ -2235,7 +2219,7 @@ export function presenter(lang) {
             }${step.reason ? ` <span>${escape(displayCode(step.reason))}</span>` : ''}</li>`,
         )
         .join('')}</ol>
-      ${interactive && selected ? `<div class="pt4-graph-inspector"><strong>${escape(label(selected))}</strong><p>${escape(detailText)}</p></div>` : ''}
+      ${interactive && selected ? `<p class="pt4-v00-caption" data-trace-selected>${escape(label(selected))} · ${escape(detailText)}</p>` : ''}
       ${
         blocked
           ? `<p>${t('La simulación se detuvo en el primer bloqueo. Los pasos posteriores quedaron sin ejecutar.', 'The simulation stopped at the first blocker. Later steps remain unexecuted.')}</p>
@@ -2387,7 +2371,7 @@ export function presenter(lang) {
               : trace.steps.map((item) => item.transition_id),
             reached: focusStep
               ? [focusStep.state_before, focusStep.state_after]
-              : [trace.final_state],
+              : [trace.initial_state, ...trace.steps.map((item) => item.state_after)],
             blockedTransition: focusBlock ? trace.blocked_step.transition_id : null,
             concise: true,
           }) +
@@ -2403,6 +2387,11 @@ export function presenter(lang) {
           t('Resultado', 'Outcome'),
           `<p>${t('La simulación aporta una traza sintética. Registrar un resultado y valorarlo son decisiones separadas.', 'The simulation provides a synthetic trace. Recording its outcome and assessing it are separate decisions.')}</p>`,
           button(t('Abrir Valorar', 'Open Assess value'), 'guideWork', 'data-index="5"'),
+        ) +
+        contextCard(
+          t('Plan A7', 'A7 plan'),
+          `<p>${t('Actuaciones y condiciones del expediente. Los permisos se registran por separado.', 'Case actions and conditions. Permissions are recorded separately.')}</p>`,
+          button(t('Consultar A7', 'Inspect A7'), 'artifactOpen', 'data-code="A7"'),
         )
       : contextCard(
           t('Plan A7', 'A7 plan'),
@@ -2411,19 +2400,21 @@ export function presenter(lang) {
         );
     const surface =
       (fictional ? plan : '') +
-      (state.model
-        ? `<div class="pt4-v00-tools" role="group" aria-label="${t('Secuencias', 'Sequences')}">${presets}</div>`
+      (state.model && (presets || staged.length)
+        ? `<div class="pt4-v00-tools" role="group" aria-label="${t('Secuencias', 'Sequences')}">${presets}
+          ${staged.length ? button(t('Simular secuencia', 'Simulate sequence'), 'simulateSteps', 'class="pt4-primary"') : ''}
+          </div>`
         : '') +
       (local.computationPending
         ? `<p role="status">${t('Preparando la traza…', 'Preparing the trace…')}</p>`
         : '') +
-      (staged.length
-        ? `<div class="pt4-sequence-bar">
-         <ol aria-label="${t('Secuencia preparada', 'Prepared sequence')}">${staged.map((id, index) => `<li>${escape(graphValueName(id, state))} ${button(t('Retirar', 'Remove'), 'removeStep', `data-index="${index}" aria-label="${t('Retirar paso', 'Remove step')} ${index + 1}"`)}</li>`).join('')}</ol>
-         ${button(t('Simular secuencia', 'Simulate sequence'), 'simulateSteps', 'class="pt4-primary"')}
-         </div>`
-        : '') +
       visualization +
+      (staged.length
+        ? detail(
+            t('Modificar secuencia preparada', 'Edit prepared sequence'),
+            `<ol aria-label="${t('Secuencia preparada', 'Prepared sequence')}">${staged.map((id, index) => `<li>${escape(graphValueName(id, state))} ${button(t('Retirar', 'Remove'), 'removeStep', `data-index="${index}" aria-label="${t('Retirar paso', 'Remove step')} ${index + 1}"`)}</li>`).join('')}</ol>`,
+          )
+        : '') +
       (comparison
         ? detail(t('Comparar trazas registradas', 'Compare recorded traces'), comparison)
         : '') +
@@ -2692,11 +2683,7 @@ export function presenter(lang) {
       (item) => item.cycleId === state.activeCycle && state.validity[item.id] !== 'STALE',
     );
     const learningActions = latestLearning
-      ? [
-          ['finding', t('Aprendizaje', 'Learning')],
-          ['uncertainty', t('Preguntas abiertas', 'Open questions')],
-          ['nextAction', t('Siguiente actuación', 'Next action')],
-        ]
+      ? learningFields
           .map(
             ([
               key,
@@ -2792,13 +2779,7 @@ export function presenter(lang) {
       detail(
         t('Aprendizaje y renovación', 'Learning and renewal'),
         `<p>${t('Documenta efectos previstos, imprevistos o distribuidos entre observadores junto con lo que queda por comprobar.', 'Record expected, unexpected or distributed effects across observers and what remains to be checked.')}</p>` +
-          form(
-            'VAPI15',
-            text('finding', t('Aprendizaje', 'Learning'), '', true) +
-              text('uncertainty', t('Preguntas abiertas', 'Open questions'), '', true) +
-              text('nextAction', t('Siguiente actuación', 'Next action'), '', true),
-            t('Registrar aprendizaje', 'Record learning'),
-          ) +
+          learningForm() +
           form(
             'renew',
             select(
@@ -3127,7 +3108,15 @@ export function presenter(lang) {
       </div>`,
         )
         .join('')}</dl>
-      <p>${limits}</p>
+      <section class="pt4-v00-segment">
+        <h6>${t('Dimensiones pendientes', 'Outstanding dimensions')}</h6>
+        <div class="pt4-v00-chips">
+          <span>${t('Carga sin medida comparable', 'Workload lacks a comparable measure')}</span>
+          <span>${t('Cobertura sin determinar', 'Coverage undetermined')}</span>
+          <span>${t('Equidad sin determinar', 'Equity undetermined')}</span>
+        </div>
+      </section>
+      <p class="pt4-v00-callout pt4-v00-caution">${limits}</p>
     </section>`;
   }
 

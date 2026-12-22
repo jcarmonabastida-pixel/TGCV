@@ -1713,7 +1713,7 @@ export async function mountDemo(root, lang) {
             sequenceSteps: sequence,
             traceStep: null,
           });
-          panel.querySelector('[data-region="work"] h4')?.focus();
+          focusWorkspace();
           return;
         }
         case 'sequencePreset': {
@@ -1844,12 +1844,6 @@ export async function mountDemo(root, lang) {
             ?.focus();
           return;
         }
-        case 'artifactWork':
-          local.artifactOpen = null;
-          local.artifactEdit = null;
-          artifactOrigin = null;
-          navigateToInstrument({ instrument: Number(button.dataset.index) });
-          return focusWorkspace();
         case 'phase': {
           const phase = Number(button.dataset.index);
           if (store.state().templateId !== 'CLINIC-001') return store.navigate({ phase });

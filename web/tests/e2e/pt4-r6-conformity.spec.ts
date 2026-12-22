@@ -5,16 +5,23 @@ const source = process.env.TGCV_R6_CONFORMITY_HTML;
 test.skip(!source, 'La revisión integral requiere el HTML aprobado verificado por blob.');
 
 async function capture(page: Page, info: TestInfo, name: string) {
-  await page.evaluate(async () => {
+  const saved = await page.evaluate(async () => {
     await document.fonts.ready;
+    const scroll = { left: window.scrollX, top: window.scrollY, behavior: 'instant' as const };
+    if (!document.querySelector('dialog[open]')) window.scrollTo({ top: 0, behavior: 'instant' });
+    return scroll;
   });
   const settings = { animations: 'disabled', scale: 'css' } as const;
-  await page.screenshot({ ...settings, path: info.outputPath(name + '-viewport.png') });
-  await page.screenshot({
-    ...settings,
-    path: info.outputPath(name + '-completa.png'),
-    fullPage: true,
-  });
+  try {
+    await page.screenshot({ ...settings, path: info.outputPath(name + '-viewport.png') });
+    await page.screenshot({
+      ...settings,
+      path: info.outputPath(name + '-completa.png'),
+      fullPage: true,
+    });
+  } finally {
+    await page.evaluate((scroll) => window.scrollTo(scroll), saved);
+  }
 }
 
 async function assertSurface(page: Page, heading: string) {
@@ -44,6 +51,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('V00–V09 · boceto aprobado en el viewport de la revisión', async ({ page }, info) => {
+  test.skip(process.env.TGCV_R6_REUSE_DESIGN === '1', 'Boceto preservado en el run 50931390865.');
   await page.setContent(readFileSync(source!, 'utf8'));
   const fontFaces = [400, 500, 600, 700].map((weight) => {
     const file =
@@ -207,6 +215,13 @@ test('CLINIC-001 · comparación, plan A7, resultados y expediente A8', async ({
   await expect(
     work.getByRole('table', { name: 'Matriz de observaciones por criterio' }),
   ).toBeVisible();
+  await expect
+    .poll(() =>
+      work
+        .locator('.pt4-evaluation-matrix')
+        .evaluate((matrix) => matrix.scrollWidth <= matrix.clientWidth),
+    )
+    .toBe(true);
   await expect(work.getByText('Sin observación').first()).toBeVisible();
   await capture(page, info, 'V05-candidato');
   await work.locator('.pt4-v00-panel [data-code="O3"]').click();
@@ -252,6 +267,9 @@ test('CLINIC-001 · comparación, plan A7, resultados y expediente A8', async ({
   await expect(work.getByRole('heading', { name: /A8 ·/ })).toBeVisible();
   await expect(work.locator('form[data-command="artifact"]')).toHaveCount(0);
   await capture(page, info, 'V08-candidato');
+  await work.getByRole('button', { name: 'Editar preguntas abiertas' }).click();
+  await expect(editor.getByLabel('Preguntas abiertas')).toBeFocused();
+  await page.keyboard.press('Escape');
   const edit = work.getByRole('button', { name: 'Editar Registro de aprendizaje' });
   await edit.click();
   const section = work.locator('form[data-command="artifact"]');

@@ -288,7 +288,7 @@ jobs:
             test -s "$TGCV_R6_APPROVED_HTML"
             case "$R6_PHASE" in
               puerta-2)
-                TGCV_R6_CONFORMITY_HTML="$TGCV_R6_APPROVED_HTML" setpriv --no-new-privs npm exec -- playwright test \
+                TGCV_R6_CONFORMITY_HTML="$TGCV_R6_APPROVED_HTML" TGCV_R6_REUSE_DESIGN=1 setpriv --no-new-privs npm exec -- playwright test \
                   tests/e2e/pt4-r6-conformity.spec.ts "${projects[@]}" --output=test-results/e2e
                 ;;
               diagnostico-puerta-1)

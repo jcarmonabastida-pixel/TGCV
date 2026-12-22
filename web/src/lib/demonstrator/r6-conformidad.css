@@ -826,3 +826,59 @@ html[data-theme='dark'] .pt4-demo {
     padding: 5px;
   }
 }
+
+.pt4-demo [data-r6-layout] .pt4-evaluation-matrix table {
+  min-inline-size: 0;
+}
+
+.pt4-demo [data-r6-layout] .pt4-evaluation-matrix :is(td, th) > button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.pt4-demo [data-r6-layout] :is(button.pt4-primary, [data-editor-key='first-actor']) {
+  background: #176b78;
+  border-color: #176b78;
+  color: #fff;
+  font-weight: 600;
+}
+
+.pt4-demo [data-r6-layout] :is(button.pt4-primary, [data-editor-key='first-actor']):hover {
+  background: #115765;
+}
+
+.pt4-demo [data-r6-layout] .pt4-empty-canvas {
+  border-color: var(--v00-line);
+  background: var(--v00-bg);
+  padding: 18px;
+}
+
+.pt4-demo [data-r6-layout] .pt4-indicators dl > div {
+  grid-template-columns: minmax(5.5rem, 0.8fr) minmax(0, 2fr) minmax(2.8rem, auto);
+  align-items: center;
+  font-size: 13px;
+  padding-block: 8px;
+}
+
+.pt4-demo [data-r6-layout] .pt4-indicators dt {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+.pt4-demo [data-r6-layout] .pt4-indicators .pt4-indicator-delta {
+  grid-row: span 2;
+}
+
+.pt4-demo [data-r6-layout] .pt4-indicators dd:not(.pt4-indicator-delta) {
+  grid-column: 2;
+}
+
+.pt4-demo [data-r6-layout] .pt4-indicators .pt4-indicator-delta {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+@media (max-width: 767px) {
+  .pt4-demo [data-r6-layout] .pt4-evaluation-matrix :is(th, td) {
+    font-size: 12px;
+  }
+}
