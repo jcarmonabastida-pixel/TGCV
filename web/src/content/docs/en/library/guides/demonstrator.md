@@ -19,7 +19,7 @@ You do not need to master the theory before starting. Choose a case, change a co
 
 <!-- CAPTURA:entrada -->
 
-**Guided** mode supports a journey; **Free** mode lets you choose actions according to your question. In the mode and detail controls, Essential, Expanded and Technical offer different levels of information. Changing the detail level does not change the model or validate an outcome.
+**Guided** mode supports a journey; **Free** mode lets you choose actions according to your question. In **Mode and detail**, Essential, Expanded and Technical offer different levels of information. Changing the detail level does not change the model or validate an outcome.
 
 ALIGN, SENSE, CONNECT, DESIGN, DECIDE, ACT and LEARN orient VALUE work. They are not a compulsory linear procedure: you can return to an earlier phase when new information emerges.
 
@@ -34,7 +34,7 @@ ALIGN, SENSE, CONNECT, DESIGN, DECIDE, ACT and LEARN orient VALUE work. They are
 | Realize | What happens when we follow a sequence or propose action? | A simulated trace or proposed plan; actual delivery requires separate recording and authorisation. |
 | Assess value | What does the outcome mean, and what have we learned? | Outcomes, contextual assessments and learning. |
 
-Select an element on the canvas to inspect its properties in the context and inspector panel. Use **Fit** and **Expand** to examine graphs. Where an action requires confirmation, review the content before recording it. On narrow screens the instruments and inspector rearrange; you can also navigate by keyboard, activate controls with Enter or Space and cancel a dialog with Escape.
+Select an element on the canvas to inspect its properties in the context and inspector panel. Use **Fit** and **Zoom in** to examine graphs. Where an action requires confirmation, review the content before recording it. On narrow screens the instruments and inspector rearrange; you can also navigate by keyboard, activate controls with Enter or Space and cancel a dialog with Escape.
 
 ## Journey 1 · Diamond: opening transformation possibilities
 
@@ -106,7 +106,7 @@ Record in A8 what you have learned, which questions remain open and what you wou
 **Question:** what information do you need to represent to explore a transformation in your context?
 
 1. At the demonstrator entrance, select **Create a case** and give it a name that contains no personal data.
-2. In **Model**, use the first-actor control. Create an actor, for example “Operations team”. Add another, “Coordination team”, and use the add-relationship control to connect them.
+2. In **Model**, use **Add first actor**. Create an actor, for example “Operations team”. Add another, “Coordination team”, and use **Add relationship** to connect them.
 3. Select an actor or relationship on the map and examine the inspector. Adjust properties and distinguish what belongs to the current or proposed configuration. Extend the model with relevant needs, resources, capabilities or constraints.
 4. Open A1 and describe what you want to achieve and for whom; add evidence and make hypotheses requiring investigation explicit.
 
