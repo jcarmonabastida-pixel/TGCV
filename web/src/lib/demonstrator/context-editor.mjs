@@ -31,11 +31,18 @@ export function createContextEditor(root, { confirmLabel, cancelLabel }) {
     dialog.toggleAttribute('data-anchored', Boolean(anchored));
     if (!anchored) return;
     const { width, height } = dialog.getBoundingClientRect();
-    const left = Math.max(12, Math.min(rect.left, window.innerWidth - width - 12));
-    const top =
-      rect.bottom + height + 20 <= window.innerHeight
-        ? rect.bottom + 8
-        : Math.max(12, rect.top - height - 8);
+    const clamp = (value, limit) => Math.round(Math.max(12, Math.min(value, limit - 12)));
+    const nextTo = rect.right + width + 20 <= window.innerWidth;
+    const before = rect.left - width >= 20;
+    const below = rect.bottom + height + 20 <= window.innerHeight;
+    const left = clamp(
+      nextTo ? rect.right + 8 : before ? rect.left - width - 8 : rect.left,
+      window.innerWidth - width,
+    );
+    const top = clamp(
+      nextTo || before ? rect.top : below ? rect.bottom + 8 : rect.top - height - 8,
+      window.innerHeight - height,
+    );
     dialog.style.setProperty('--pt4-editor-left', left + 'px');
     dialog.style.setProperty('--pt4-editor-top', top + 'px');
   }
@@ -75,6 +82,15 @@ export function createContextEditor(root, { confirmLabel, cancelLabel }) {
   }
 
   form.addEventListener('change', preview);
+  form.addEventListener('toggle', position, true);
+  form.addEventListener(
+    'invalid',
+    (event) => {
+      const section = event.target.closest('details');
+      if (section) section.open = true;
+    },
+    true,
+  );
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!current || saving || confirm.disabled) return;

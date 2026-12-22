@@ -2,7 +2,15 @@ import { resultContext } from './result-context.mjs';
 import { assert, canonical, freezeDeep, hash } from './full-chain/identity.mjs';
 import { normalizeModel } from './full-chain/operations.mjs';
 import { parsePackage } from './full-chain/packages.mjs';
-import { artifactIds, newCycle, newId, phases, valueOperation, vsmView } from './value.mjs';
+import {
+  artifactIds,
+  learningSections,
+  newCycle,
+  newId,
+  phases,
+  valueOperation,
+  vsmView,
+} from './value.mjs';
 
 export const CASE_SCHEMA = 'tgcv-value-construction-case-001';
 const collections = [
@@ -108,6 +116,10 @@ function patchArtifact(state, code, patch) {
   for (const field of ['title', 'text', 'status', 'nature']) {
     if (Object.hasOwn(patch, field)) next[field] = patch[field];
   }
+  if (code === 'A8' && Object.hasOwn(patch, 'learningDraft')) {
+    if (patch.learningDraft === null) delete next.learningDraft;
+    else next.learningDraft = patch.learningDraft;
+  }
   assert(['DRAFT', 'REVIEWED'].includes(next.status), 'ARTIFACT_STATUS_INVALID');
   if (patch.appendReference)
     next.references = [...new Set([...next.references, patch.appendReference])];
@@ -117,6 +129,16 @@ function patchArtifact(state, code, patch) {
 
 function applyCommand(state, type, input) {
   switch (type) {
+    case 'saveLearningSection': {
+      assert(
+        learningSections.includes(input.field) && typeof input.text === 'string',
+        'LEARNING_SECTION_INVALID',
+      );
+      const { artifacts } = state.cycles.find(({ id }) => id === state.activeCycle);
+      return patchArtifact(state, 'A8', {
+        learningDraft: { ...artifacts.A8.learningDraft, [input.field]: input.text },
+      });
+    }
     case 'editArtifact':
       if (input.code === 'A1') invalidate(state, 'criteria');
       return patchArtifact(state, input.code, input.patch);

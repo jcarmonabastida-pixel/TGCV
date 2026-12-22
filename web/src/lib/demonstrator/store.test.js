@@ -124,6 +124,33 @@ it('Q19/Q22/Q23 · variant preserves baseline and package links survive recovery
   await expect(inspectCase({ ...pkg, case: { ...pkg.case, revision: 82 } })).rejects.toThrow();
 });
 
+it('preserves independently saved A8 sections without creating a formal learning record', async () => {
+  const persistence = memory();
+  const store = createStore(persistence);
+  await store.addCase(newCase(caseTemplate('clinic', 'es')));
+  const coordinator = createCoordinator(store);
+  const write = (field, text) => store.command('saveLearningSection', { field, text });
+  await write('finding', 'Conservar la comparación');
+  await expect(
+    coordinator.execute('VAPI15', { finding: 'Conservar la comparación' }),
+  ).rejects.toThrow('REQUIRED_FIELDS');
+  await write('nextAction', 'Revisar cobertura');
+  const recovered = createStore(persistence);
+  await recovered.load();
+  const state = recovered.state();
+  const draft = state.cycles[0].artifacts.A8.learningDraft;
+  expect(draft).toEqual({ finding: 'Conservar la comparación', nextAction: 'Revisar cobertura' });
+  expect(state.learning).toHaveLength(0);
+  const inspected = await inspectCase(await exportCase(recovered));
+  expect(inspected.case.cycles[0].artifacts.A8.learningDraft).toEqual(draft);
+  await createCoordinator(recovered).execute('VAPI15', { ...draft, uncertainty: 'Comparabilidad' });
+  expect(recovered.state().learning).toHaveLength(1);
+  expect(recovered.state().cycles[0].artifacts.A8.learningDraft).toBeUndefined();
+  expect(
+    recovered.current().snapshot.records.at(-1).snapshot.cycles[0].artifacts.A8.learningDraft,
+  ).toEqual(draft);
+});
+
 it('Q10/Q11/Q12 · preserves heterogeneous criteria and separate contextual assessments', async () => {
   const store = createStore(memory());
   await store.addCase(newCase(caseTemplate('diamond', 'es')));

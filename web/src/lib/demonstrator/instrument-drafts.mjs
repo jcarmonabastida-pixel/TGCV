@@ -45,6 +45,21 @@ export function reachableOptions(exploration, target) {
   );
 }
 
+export function routesToIntermediateState(exploration, target) {
+  const scenario = exploration?.scenario;
+  if (!target || !scenario?.reachable_states.includes(target)) return [];
+  const unique = new Map();
+  for (const path of scenario.trajectories) {
+    const end = path.findIndex(({ state }, index) => index > 0 && state === target);
+    if (path[0].state === target || end < 0 || end === path.length - 1) continue;
+    const prefix = path.slice(0, end + 1);
+    const sequence = prefix.slice(1).map(({ transition }) => transition);
+    const id = 'system-prefix:' + JSON.stringify(sequence);
+    unique.set(id, { id, sequence, states: prefix.map(({ state }) => state) });
+  }
+  return [...unique.values()];
+}
+
 export function candidateSteps(candidate) {
   const systemSteps = candidate.steps.map((item) => item.system_transition_id);
   return systemSteps.every(Boolean)
@@ -73,6 +88,24 @@ export function currentTrace(state, trace, contextFingerprint) {
     (trace.trajectory_source !== 'TGCV_TRANSFORMATION_GRAPH' ||
       canonical(trace.effective_mappings) === canonical(state.effectiveMappings)),
   );
+}
+
+export function syntheticOutcome(trace, t) {
+  return {
+    execution_id: trace.execution_id,
+    value: trace.final_state,
+    unit: t('Estado del modelo', 'Model state'),
+    source:
+      t('Motor TGCV · simulación ', 'TGCV engine · simulation ') +
+      trace.engine_version +
+      ' · ' +
+      trace.scenario_id,
+    observedAt: new Intl.DateTimeFormat('sv-SE').format(new Date()),
+    uncertainty: t(
+      'Resultado sintético condicionado al modelo, al escenario y a la secuencia. Sin medición empírica.',
+      'Synthetic result conditional on the model, scenario and sequence. No empirical measurement.',
+    ),
+  };
 }
 
 export function artifactSegments(text) {

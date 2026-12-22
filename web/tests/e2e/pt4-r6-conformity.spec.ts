@@ -124,15 +124,31 @@ test('Diamond · modelo, intervención, alcance y simulación', async ({ page },
   await capture(page, info, 'V03-candidato');
   const before = await revision.innerText();
   const edge = work.locator('svg [data-action="diamondToggle"]');
-  await edge.press('Enter');
   const editor = page.getByRole('dialog');
-  await expect(editor.getByRole('status')).toContainText('4 estados alcanzables · 2 trayectorias');
-  await expect(revision).toHaveText(before);
-  await expect(scenario).toHaveValue('block_ac');
-  await capture(page, info, 'V03-candidato-edicion');
-  await page.keyboard.press('Escape');
-  await expect(edge).toBeFocused();
-  await expect(metrics('states')).toHaveText('3');
+  for (const key of ['diamond-edge', 'diamond-control', 'diamond-inspector']) {
+    const trigger = page.locator(`[data-editor-key="${key}"]`);
+    if (key === 'diamond-edge') await trigger.press('Enter');
+    else if (info.project.use.hasTouch) await trigger.tap();
+    else await trigger.click();
+    await expect(editor.getByRole('status')).toContainText(
+      '4 estados alcanzables · 2 trayectorias',
+    );
+    await expect(revision).toHaveText(before);
+    await expect(scenario).toHaveValue('block_ac');
+    if (key === 'diamond-edge') await capture(page, info, 'V03-candidato-edicion');
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await expect(metrics('states')).toHaveText('3');
+  }
+  for (const panel of await work.locator('[data-compare-pair] > section').all()) {
+    const title = await panel.locator('[data-graph-scenario]').boundingBox();
+    const controls = await panel.locator('.pt4-graph-controls').boundingBox();
+    expect(
+      title &&
+        controls &&
+        (title.x + title.width <= controls.x || title.y + title.height <= controls.y),
+    ).toBe(true);
+  }
 
   await instrument(page, 'Modelizar');
   await assertSurface(page, 'Modelizar');
@@ -167,6 +183,18 @@ test('Diamond · modelo, intervención, alcance y simulación', async ({ page },
   await expect(inspector.locator('[data-selected-route]')).toHaveText('A → C → D');
   await expect(work.locator('[data-edge-state="candidate"]')).toHaveCount(2);
   await capture(page, info, 'V04-candidato');
+  const goal = work.getByRole('combobox', { name: 'Objetivo', exact: true });
+  await goal.selectOption('C');
+  await expect(metrics('reach')).toHaveText('4');
+  await expect(metrics('candidates')).toHaveText('0');
+  await work.getByRole('button', { name: 'A → C', exact: true }).click();
+  await expect(inspector.locator('[data-intermediate-route]')).toHaveText('A → C');
+  await expect(work.locator('[data-edge-state="candidate"]')).toHaveCount(1);
+  await capture(page, info, 'V04-candidato-intermedio');
+  await inspector.getByRole('button', { name: 'Abrir Realizar' }).click();
+  await expect(work.locator('[data-trace-status="COMPLETED"]')).toContainText('Estado final C');
+  await instrument(page, 'Explorar');
+  await goal.selectOption('D');
   await scenario.selectOption('block_ac');
   await expect(metrics('reach')).toHaveText('3');
   await expect(metrics('candidates')).toHaveText('1');
@@ -190,13 +218,48 @@ test('Diamond · modelo, intervención, alcance y simulación', async ({ page },
   await work.locator('[data-action="simulateSteps"]').click();
   await expect(work.locator('[data-trace-preview]')).toHaveCount(0);
   await instrument(page, 'Valorar');
+  const proposal = work.locator('[data-synthetic-proposal]').first();
+  await expect(proposal.locator('dl')).toContainText('Estado del modelo');
+  await capture(page, info, 'V07-candidato-ficha');
   await work.getByRole('button', { name: 'Revisar y registrar resultado sintético' }).click();
-  await expect(editor.getByLabel('Resultado registrado')).toHaveValue('D');
-  await expect(editor.getByLabel('Unidad')).toHaveValue('Estado del modelo');
-  await expect(editor.getByLabel('Fuente')).toHaveValue(/Motor TGCV/);
+  await expect(editor.getByRole('textbox', { name: 'Resultado registrado' })).toHaveCount(0);
+  await expect(editor.locator('dl')).toContainText('Motor TGCV');
+  await expect(editor.locator('dl')).toContainText('Estado del modelo');
+  await expect(editor.locator('dl')).toContainText('D');
+  await editor.getByText('Ajustar fecha e incertidumbre').click();
   await expect(editor.getByLabel('Fecha')).not.toHaveValue('');
   await expect(editor.getByLabel('Incertidumbre')).toHaveValue(/condicionado/);
   await capture(page, info, 'V07-candidato-traza');
+  await editor.getByRole('button', { name: 'Confirmar registro' }).click();
+  await expect(work.locator('[data-outcome-comparison]')).toContainText('D Estado del modelo');
+});
+
+test('R6-05 · los accesos alternativos confirman, conservan la referencia y recuperan la variante', async ({
+  page,
+}) => {
+  const region = page.locator('[data-region="work"]');
+  for (const key of ['diamond-control', 'diamond-inspector']) {
+    await page.goto('/experimenta/');
+    await page.locator('[data-case="diamond"]').click();
+    const trigger = page.locator(`[data-editor-key="${key}"]`);
+    await trigger.click();
+    const editor = page.getByRole('dialog');
+    await expect(editor.getByRole('status')).toContainText(
+      '4 estados alcanzables · 2 trayectorias',
+    );
+    await editor.getByRole('button', { name: 'Crear variante' }).click();
+    await expect(editor).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await expect(region.locator('[data-diamond-metric="states"]')).toHaveText('4');
+    await expect(region.locator('[data-comparison-reference="block_ac"]')).toBeVisible();
+    await page.reload();
+    await page.locator('[data-case="recover"]').click();
+    await page.getByRole('button', { name: 'Abrir caso guardado' }).click();
+    await expect(region.locator('[data-diamond-metric="states"]')).toHaveText('4');
+    await expect(region.locator('[data-comparison-reference="block_ac"]')).toBeVisible();
+    await instrument(page, 'Explorar');
+    await expect(region.getByRole('button', { name: 'A → C → D' })).toBeVisible();
+  }
 });
 
 test('CLINIC-001 · comparación, plan A7, resultados y expediente A8', async ({ page }, info) => {
@@ -227,10 +290,22 @@ test('CLINIC-001 · comparación, plan A7, resultados y expediente A8', async ({
   await work.locator('.pt4-v00-panel [data-code="O3"]').click();
   await expect(work.getByRole('columnheader', { name: /Aumentar capacidad/ })).toBeVisible();
   await work.locator('[data-editor-key="criterion-O3-0"]').click();
-  await expect(editor.getByLabel('Criterio', { exact: true })).toHaveValue('Demoras');
+  await expect(editor.getByRole('heading')).toContainText('Demoras');
+  await expect(editor.getByRole('textbox', { name: 'Observación', exact: true })).toBeFocused();
   await expect(editor.getByLabel('Abstenerse')).toBeVisible();
   await capture(page, info, 'V05-candidato-edicion');
-  await page.keyboard.press('Escape');
+  await editor
+    .getByLabel('Observación', { exact: true })
+    .fill('Observación ficticia para el cotejo');
+  await editor.getByText('Unidad, contexto y fundamento').click();
+  await expect(editor.getByLabel('Contexto')).toHaveValue('CLINIC-001');
+  await editor.getByLabel('Unidad').fill('solicitudes');
+  await editor.getByLabel('Observador').fill('Dirección de revisión');
+  await editor.getByLabel('Fundamento y límites').fill('Ejemplo de prueba sin inferencia');
+  await editor.locator('[data-editor-confirm]').click();
+  await expect(work.locator('[data-editor-key="criterion-O3-0"]').locator('..')).toContainText(
+    'Observación ficticia para el cotejo',
+  );
   await inspector.getByRole('button', { name: 'Evidencias A5' }).click();
   await expect(work.getByRole('heading', { name: /A5 ·/ })).toBeVisible();
   await work.getByRole('button', { name: 'Volver al instrumento' }).click();
@@ -244,6 +319,7 @@ test('CLINIC-001 · comparación, plan A7, resultados y expediente A8', async ({
   await capture(page, info, 'V06-candidato-clinic');
   await work.locator('[data-editor-key="plan-responsible"]').click();
   await expect(editor.getByLabel('Responsable')).toHaveValue(/Coordinación/);
+  await capture(page, info, 'V06-candidato-plan-edicion');
   await editor.getByLabel('Responsable').fill('Coordinación de citas · revisión ficticia');
   await editor.locator('[data-editor-confirm]').click();
   await expect(work.locator('[data-plan-overview]')).toContainText('revisión ficticia');
@@ -263,6 +339,11 @@ test('CLINIC-001 · comparación, plan A7, resultados y expediente A8', async ({
   ])
     await expect(indicators).toContainText(item);
   await capture(page, info, 'V07-candidato');
+  await indicators.getByRole('combobox', { name: 'Perspectiva' }).selectOption('patients');
+  await indicators.getByRole('button', { name: 'Demoras', exact: true }).click();
+  await expect(indicators).toContainText('Demoras · Pacientes');
+  await expect(indicators).toContainText('SIM-CLINIC-001-DATA-v0.1');
+  await capture(page, info, 'V07-candidato-indicador');
   await inspector.getByRole('button', { name: 'Revisar borrador A8' }).click();
   await expect(work.getByRole('heading', { name: /A8 ·/ })).toBeVisible();
   await expect(work.locator('form[data-command="artifact"]')).toHaveCount(0);
@@ -288,6 +369,28 @@ test('CLINIC-001 · comparación, plan A7, resultados y expediente A8', async ({
   await section.getByRole('button', { name: 'Guardar sección' }).click();
   await expect(section).toHaveCount(0);
   await expect(work).toContainText('Revisión documental 2');
+  await work.getByRole('button', { name: 'Editar aprendizaje', exact: true }).click();
+  await expect(editor.getByRole('textbox')).toHaveCount(1);
+  await editor
+    .getByLabel('Aprendizaje', { exact: true })
+    .fill('Conservar las diferencias como ficticias.');
+  await capture(page, info, 'V08-candidato-aprendizaje');
+  await editor.getByRole('button', { name: 'Guardar borrador' }).click();
+  await expect(work.locator('[data-learning-section="finding"]')).toContainText('Borrador');
+  await expect(work.locator('[data-learning-section="uncertainty"]')).toContainText(
+    'Pendiente de registrar.',
+  );
+  for (let index = 1; index <= 8; index++) {
+    await inspector.getByRole('button', { name: new RegExp(`^A${index} ·`) }).click();
+    await expect(work.getByRole('heading', { name: new RegExp(`^A${index} ·`) })).toBeVisible();
+    await expect(work.locator('form[data-command="artifact"]')).toHaveCount(0);
+    await work
+      .getByRole('button', { name: /^Editar / })
+      .first()
+      .click();
+    await expect(work.locator('form[data-command="artifact"]').getByRole('textbox')).toHaveCount(1);
+    await work.getByRole('button', { name: 'Cancelar edición' }).click();
+  }
   await work.getByRole('button', { name: 'Volver al instrumento' }).click();
   await expect(inspector.getByRole('button', { name: 'Revisar borrador A8' })).toBeFocused();
 });

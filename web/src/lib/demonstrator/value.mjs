@@ -3,6 +3,7 @@ import { assert } from './full-chain/identity.mjs';
 export const phases = ['ALIGN', 'SENSE', 'CONNECT', 'DESIGN', 'DECIDE', 'ACT', 'LEARN'];
 export const primaryArtifacts = ['A1', 'A2', 'A3', 'A4', 'A6', 'A7', 'A8'];
 export const artifactIds = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8'];
+export const learningSections = ['finding', 'uncertainty', 'nextAction'];
 export const views = [
   'System Map',
   'Network Map',
@@ -320,9 +321,9 @@ export function valueOperation(state, operation, input, patchArtifact) {
       return record;
     }
     case 'VAPI15': {
-      required(input, 'finding', 'uncertainty', 'nextAction');
+      required(input, ...learningSections);
       const record = event('learning', input);
-      relate('A8', record);
+      patchArtifact('A8', { appendReference: record.id, learningDraft: null });
       return record;
     }
     case 'VAPI16': {

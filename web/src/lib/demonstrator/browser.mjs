@@ -19,6 +19,8 @@ import {
   currentTrace,
   previewVariant,
   reachableOptions,
+  routesToIntermediateState,
+  syntheticOutcome,
   transitionDraft,
 } from './instrument-drafts.mjs';
 import { caseTemplate } from './fixtures/cases.mjs';
@@ -27,7 +29,7 @@ import { indexedPersistence } from './persistence.mjs';
 import { displaysResult, resultContext } from './result-context.mjs';
 import { presenter } from './presentation.mjs';
 import { createStore, newCase } from './store.mjs';
-import { newId } from './value.mjs';
+import { learningSections, newId } from './value.mjs';
 import { clinicInstruments } from './value-orientation.mjs';
 import { restorableInteraction, workspaceSession } from './workspace-session.mjs';
 import { workspaceRenderer } from './workspace-dom.mjs';
@@ -50,6 +52,8 @@ const mapInputs = new Set([
   'targetState',
   'sequenceSource',
   'perspective',
+  'assessmentCriterion',
+  'clinicPerspective',
   'traceStep',
   'outcomeReference',
   'outcomeAlternative',
@@ -610,11 +614,12 @@ export async function mountDemo(root, lang) {
   }
 
   function editorAnchor(trigger) {
+    const key = trigger.dataset.editorKey;
     return () =>
       trigger.isConnected
         ? trigger
         : [...panel.querySelectorAll('[data-editor-key]')].find(
-            (target) => target.dataset.editorKey === trigger.dataset.editorKey,
+            (target) => target.dataset.editorKey === key,
           );
   }
 
@@ -755,6 +760,8 @@ export async function mountDemo(root, lang) {
     const { state, interaction } = store.current();
     const command = trigger.dataset.command;
     const title = trigger.dataset.editorTitle;
+    if (command === 'learningSection') return editLearningSection(trigger, state);
+    if (command === 'VAPI13' && trigger.dataset.code) return reviewSyntheticOutcome(trigger);
     const prepare = (form) => {
       const field = (name) => form.elements.namedItem(name);
       const put = (name, value) => {
@@ -797,6 +804,7 @@ export async function mountDemo(root, lang) {
       if (command === 'evaluate') {
         [...form.querySelectorAll('fieldset')].slice(1).forEach((group) => group.remove());
         put('alternativeId', trigger.dataset.code);
+        field('alternativeId').closest('label').hidden = true;
         const criterion = trigger.dataset.criterion;
         if (criterion) {
           put('criterion0', criterion);
@@ -811,32 +819,44 @@ export async function mountDemo(root, lang) {
           for (const name of ['observation', 'unit', 'context', 'observer'])
             put(name + '0', row?.[name]);
           put('rationale', evaluation?.rationale);
+          field('criterion0').readOnly = true;
+          field('criterion0').closest('label').hidden = true;
         }
-      }
-      if (command === 'VAPI13') {
-        const trace = local.currentOutcomes.find(
-          (item) => item.execution_id === trigger.dataset.code,
-        );
-        put('execution_id', trace?.execution_id);
-        if (!trace) return;
-        field('execution_id').closest('label').hidden = true;
-        put('value', trace.final_state);
-        put('unit', t('Estado del modelo', 'Model state'));
-        put(
-          'source',
-          t('Motor TGCV · simulación ', 'TGCV engine · simulation ') +
-            trace.engine_version +
-            ' · ' +
-            trace.scenario_id,
-        );
-        put('observedAt', new Intl.DateTimeFormat('sv-SE').format(new Date()));
-        put(
-          'uncertainty',
-          t(
-            'Resultado sintético condicionado al modelo, al escenario y a la secuencia. Sin medición empírica.',
-            'Synthetic result conditional on the model, scenario and sequence. No empirical measurement.',
+        if (!field('context0').value) put('context0', state.name);
+        const doc = form.ownerDocument;
+        const main = form.querySelector('fieldset');
+        main.querySelector('legend').remove();
+        field('observation0').setAttribute('data-editor-focus', '');
+        const details = doc.createElement('details');
+        const summary = doc.createElement('summary');
+        summary.textContent = t('Unidad, contexto y fundamento', 'Unit, context and rationale');
+        details.append(
+          summary,
+          ...['unit0', 'context0', 'observer0', 'rationale'].map((name) =>
+            field(name).closest('label'),
           ),
         );
+        form.append(details);
+        const linked = state.hypotheses.filter(
+          ({ alternativeId }) => alternativeId === trigger.dataset.code,
+        );
+        const evidence = state.evidence.filter(({ hypothesisId }) =>
+          linked.some(({ id }) => id === hypothesisId),
+        );
+        if (evidence.length) {
+          const evidenceDetails = doc.createElement('details');
+          const heading = doc.createElement('summary');
+          heading.textContent = t('Evidencias A5 y sus límites', 'A5 evidence and limitations');
+          evidenceDetails.append(heading);
+          for (const item of evidence) {
+            const note = doc.createElement('p');
+            const statement = item.statement?.[lang] ?? item.statement;
+            const limit = item.limitations?.[lang] ?? item.limitations;
+            note.textContent = [item.id, statement, limit].filter(Boolean).join(' · ');
+            evidenceDetails.append(note);
+          }
+          form.append(evidenceDetails);
+        }
       }
       if (command === 'VAPI11' || command === 'VAPI15') {
         const previous = (command === 'VAPI11' ? state.plans : state.learning).findLast(
@@ -844,6 +864,11 @@ export async function mountDemo(root, lang) {
         );
         if (previous)
           for (const control of form.elements) put(control.name, previous[control.name]);
+        if (command === 'VAPI15') {
+          const draft = state.cycles.find(({ id }) => id === state.activeCycle).artifacts.A8
+            .learningDraft;
+          for (const [key, value] of Object.entries(draft ?? {})) put(key, value);
+        }
         const name = trigger.dataset.field ?? (command === 'VAPI11' ? 'scope' : 'finding');
         field(name)?.setAttribute('data-editor-focus', '');
         if (trigger.dataset.field) {
@@ -854,9 +879,117 @@ export async function mountDemo(root, lang) {
           }
         }
       }
-      if (command === 'VAPI14') put('outcome_id', trigger.dataset.code);
+      if (command === 'VAPI14') {
+        put('outcome_id', trigger.dataset.code);
+        field('outcome_id').closest('label').hidden = true;
+        const previous = state.assessments.findLast(
+          (item) =>
+            item.outcome_id === trigger.dataset.code &&
+            (!interaction.perspective || item.observer === interaction.perspective) &&
+            (!interaction.assessmentCriterion ||
+              item.criterion === interaction.assessmentCriterion),
+        );
+        for (const name of ['observer', 'criterion', 'context', 'rule', 'rationale'])
+          put(name, previous?.[name]);
+        if (!previous) {
+          put('observer', interaction.perspective);
+          put('criterion', interaction.assessmentCriterion);
+          put('context', state.name);
+        }
+      }
     };
     return openInstrumentForm(trigger, { title, prepare });
+  }
+
+  function reviewSyntheticOutcome(trigger) {
+    const trace = local.currentOutcomes.find(
+      ({ execution_id }) => execution_id === trigger.dataset.code,
+    );
+    const proposal = trigger.closest('[data-synthetic-proposal]');
+    if (!trace || !proposal) return;
+    const defaults = syntheticOutcome(trace, t);
+    const fields = panel.ownerDocument.createDocumentFragment();
+    const facts = proposal.querySelector('dl').cloneNode(true);
+    fields.append(facts);
+    const form = panel.querySelector('form[data-command="VAPI13"]');
+    const details = panel.ownerDocument.createElement('details');
+    const summary = panel.ownerDocument.createElement('summary');
+    summary.textContent = t('Ajustar fecha e incertidumbre', 'Adjust date and uncertainty');
+    details.append(summary);
+    for (const name of ['observedAt', 'uncertainty']) {
+      const label = form.elements.namedItem(name).closest('label').cloneNode(true);
+      label.querySelector('[name]').value = defaults[name];
+      details.append(label);
+    }
+    fields.append(details);
+    const scope = contextScope();
+    editor.open({
+      title: t('Revisar resultado sintético', 'Review synthetic outcome'),
+      confirmLabel: t('Confirmar registro', 'Confirm record'),
+      anchor: editorAnchor(trigger),
+      fields,
+      preview({ observedAt, uncertainty }) {
+        facts.querySelector('[data-outcome-date]').textContent = observedAt;
+        facts.querySelector('[data-outcome-uncertainty]').textContent = uncertainty;
+        return { message: '', canConfirm: scopeMatches(scope) };
+      },
+      async commit({ observedAt, uncertainty }) {
+        if (
+          !scopeMatches(scope) ||
+          !local.currentOutcomes.some(
+            (item) =>
+              item.execution_id === trace.execution_id && item.trace_sha256 === trace.trace_sha256,
+          )
+        )
+          throw new Error('STALE_RESULT');
+        const result = await submit('VAPI13', { ...defaults, observedAt, uncertainty });
+        if (result?.status === 'NOT_RUN') throw new Error('STALE_RESULT');
+        const { runtime } = store.current();
+        if (runtime.persistence === 'UNSAVED' && runtime.diagnostic)
+          failure(new Error(runtime.diagnostic));
+      },
+      closed() {},
+      error: contextualError,
+    });
+  }
+
+  function editLearningSection(trigger, state) {
+    const name = trigger.dataset.field;
+    if (!learningSections.includes(name)) return;
+    const original = panel.querySelector(`form[data-command="VAPI15"] textarea[name="${name}"]`);
+    if (!original) return;
+    const label = original.closest('label').cloneNode(true);
+    const input = label.querySelector('textarea');
+    const cycle = state.cycles.find(({ id }) => id === state.activeCycle);
+    const previous = state.learning.findLast(
+      (item) => item.cycleId === cycle.id && state.validity[item.id] !== 'STALE',
+    );
+    input.required = false;
+    input.value = cycle.artifacts.A8.learningDraft?.[name] ?? previous?.[name] ?? '';
+    const fields = panel.ownerDocument.createDocumentFragment();
+    fields.append(label);
+    const scope = contextScope();
+    editor.open({
+      title: trigger.textContent.trim(),
+      confirmLabel: t('Guardar borrador', 'Save draft'),
+      anchor: editorAnchor(trigger),
+      fields,
+      preview: () => ({ message: '', canConfirm: scopeMatches(scope) }),
+      async commit(values) {
+        if (!scopeMatches(scope)) throw new Error('STALE_RESULT');
+        const result = await store.command(
+          'saveLearningSection',
+          { field: name, text: values[name] },
+          { id: scope.caseId, revision: scope.revision },
+        );
+        if (!result) throw new Error('STALE_RESULT');
+        const { runtime } = store.current();
+        if (runtime.persistence === 'UNSAVED' && runtime.diagnostic)
+          failure(new Error(runtime.diagnostic));
+      },
+      closed() {},
+      error: contextualError,
+    });
   }
 
   function editDiamondTransition(trigger) {
@@ -870,17 +1003,13 @@ export async function mountDemo(root, lang) {
       return;
     }
     const reference = referenceScenario(store.current());
-    const fromEdge = trigger.matches('svg [data-action="diamondToggle"]');
+    const resolveAnchor = editorAnchor(trigger);
     const fromGuide = trigger.closest('[data-diamond-guide]');
     const anchor = () => {
-      if (trigger.isConnected) return trigger;
-      const replacement = fromEdge
-        ? 'svg [data-action="diamondToggle"]'
-        : fromGuide
-          ? '[data-diamond-guide] [data-action="diamondToggle"]'
-          : '[data-editor-trigger="diamond"]';
       return (
-        panel.querySelector(replacement) ?? panel.querySelector('[data-editor-trigger="diamond"]')
+        resolveAnchor() ??
+        (fromGuide && panel.querySelector('[data-diamond-guide] [data-action="diamondToggle"]')) ??
+        panel.querySelector('[data-editor-trigger="diamond"]')
       );
     };
     const scope = {
@@ -1087,6 +1216,42 @@ export async function mountDemo(root, lang) {
       display();
       focusWorkspace();
     }
+  }
+
+  function reviewArtifact(trigger) {
+    const state = store.state();
+    const code = trigger.dataset.code;
+    const document = artifactDocument(state, code);
+    if (!document || local.artifactOpen !== code || session.draft(state.id, document)) return;
+    const scope = contextScope();
+    const { status } = state.cycles.find(({ id }) => id === document.cycle).artifacts[code];
+    editor.open({
+      title: trigger.textContent.trim(),
+      anchor: editorAnchor(trigger),
+      confirmLabel: t('Confirmar revisión', 'Confirm revision'),
+      fields: `<label>${t('Estado documental', 'Document status')}
+        <select name="status"><option value="DRAFT"${status === 'DRAFT' ? ' selected' : ''}>${t('Borrador', 'Draft')}</option>
+        <option value="REVIEWED"${status === 'REVIEWED' ? ' selected' : ''}>${t('Revisado', 'Reviewed')}</option></select>
+      </label>`,
+      preview: (values) => ({
+        message: '',
+        canConfirm: values.status !== status && scopeMatches(scope),
+      }),
+      async commit(values) {
+        if (!scopeMatches(scope) || local.artifactOpen !== code) throw new Error('STALE_RESULT');
+        const result = await store.command(
+          'editArtifact',
+          { code, patch: { status: values.status } },
+          { id: scope.caseId, revision: scope.revision },
+        );
+        if (!result) throw new Error('STALE_RESULT');
+        const { runtime } = store.current();
+        if (runtime.persistence === 'UNSAVED' && runtime.diagnostic)
+          failure(new Error(runtime.diagnostic));
+      },
+      closed() {},
+      error: contextualError,
+    });
   }
 
   async function create(id, name) {
@@ -1352,6 +1517,16 @@ export async function mountDemo(root, lang) {
               ),
             ),
         });
+      case 'VAPI13': {
+        const trace = state.traces.find(({ execution_id }) => execution_id === data.execution_id);
+        if (!trace) return operation('VAPI13', data);
+        if (!local.currentOutcomes.includes(trace)) throw new Error('STALE_RESULT');
+        return operation('VAPI13', {
+          ...syntheticOutcome(trace, t),
+          observedAt: data.observedAt,
+          uncertainty: data.uncertainty,
+        });
+      }
       case 'appendStep':
         return store.navigate({ sequenceSteps: [...(current.sequenceSteps ?? []), data.step] });
       case 'sequence':
@@ -1517,10 +1692,10 @@ export async function mountDemo(root, lang) {
       return;
     }
     if (name === 'id' && event.target.form?.dataset.command === 'vsmElement') {
-      selectNode(value, false);
+      selectNode(value);
       return;
     }
-    if (name === 'vsmSelection') return selectNode(value, false);
+    if (name === 'vsmSelection') return selectNode(value);
     if (name === 'referenceId' && event.target.form?.dataset.command === 'compare') {
       event.target.form.dataset.dirty = 'false';
       store.navigate({ referenceId: value, referenceCase: store.state().id });
@@ -1568,15 +1743,11 @@ export async function mountDemo(root, lang) {
     });
   }
 
-  function selectNode(id, focusInput) {
+  function selectNode(id) {
     for (const form of panel.querySelectorAll('form[data-command="vsmElement"]'))
       form.dataset.dirty = 'false';
     for (const key of formDrafts.keys()) if (key.startsWith('vsmElement:')) formDrafts.delete(key);
     store.navigate({ selected: id || null, vsmRelation: null });
-    const form = panel.querySelector('form[data-command="vsmElement"]');
-    if (!form || !focusInput) return;
-    form.closest('details').open = true;
-    form.elements.namedItem('label')?.focus();
   }
   panel.addEventListener('keydown', (event) => {
     const node = event.target.closest(
@@ -1598,7 +1769,7 @@ export async function mountDemo(root, lang) {
     }
     if (node && ['Enter', ' '].includes(event.key)) {
       event.preventDefault();
-      if (node.dataset.vsmNode) selectNode(node.dataset.vsmNode, true);
+      if (node.dataset.vsmNode) selectNode(node.dataset.vsmNode);
       else selectGraphObject(node);
     }
   });
@@ -1609,7 +1780,7 @@ export async function mountDemo(root, lang) {
     );
     if (node?.dataset.vsmNode) {
       node.focus({ preventScroll: true });
-      return selectNode(node.dataset.vsmNode, false);
+      return selectNode(node.dataset.vsmNode);
     }
     if (node) return selectGraphObject(node);
     const button = event.target.closest('button, svg [data-action]');
@@ -1669,13 +1840,19 @@ export async function mountDemo(root, lang) {
           return editInstrument(panel.querySelector('[data-editor-key="decision"]'));
         case 'clinicPlan':
           navigateToInstrument({ instrument: 4 });
-          return editInstrument(panel.querySelector('[data-editor-key="plan"]'));
+          return editInstrument(
+            panel.querySelector('[data-editor-key="plan-actions"], [data-editor-key="plan"]'),
+          );
         case 'clinicLearn':
           return openArtifact('A8', button);
         case 'scenarioTransition':
           return editScenarioTransition(button);
         case 'chooseCandidate':
           return store.navigate({ candidate: button.dataset.code });
+        case 'clinicIndicator':
+          return store.navigate({ clinicIndicator: button.dataset.code });
+        case 'selectVsmRelation':
+          return store.navigate({ vsmRelation: button.dataset.code, selected: null });
         case 'followDiagnostic': {
           const model = store.state().model;
           const step = model.transitions.find(({ id }) => id === button.dataset.code);
@@ -1700,17 +1877,29 @@ export async function mountDemo(root, lang) {
           });
           return await operation('FCAPI08', { state: origin, history: [] });
         }
+        case 'intermediateTransfer':
         case 'candidateTransfer': {
           const { state, interaction } = store.current();
           if (local.accessInput?.state !== state.model.initial_state) return;
-          const options = reachableOptions(local.exploration, interaction.targetState);
-          const chosen = options.find((item) => item.candidate_id === button.dataset.code);
-          if (!chosen) return;
-          const { source, sequence } = candidateSteps(chosen);
+          const target = interaction.targetState;
+          const chosen = reachableOptions(local.exploration, target).find(
+            (item) => item.candidate_id === button.dataset.code,
+          );
+          const intermediate = routesToIntermediateState(local.exploration, target).find(
+            ({ id }) => id === button.dataset.code,
+          );
+          const steps =
+            button.dataset.action === 'intermediateTransfer'
+              ? intermediate && {
+                  source: 'STATE_TRANSITION_GRAPH',
+                  sequence: intermediate.sequence,
+                }
+              : chosen && candidateSteps(chosen);
+          if (!steps) return;
           navigateToInstrument({
             instrument: 4,
-            sequenceSource: source,
-            sequenceSteps: sequence,
+            sequenceSource: steps.source,
+            sequenceSteps: steps.sequence,
             traceStep: null,
           });
           focusWorkspace();
@@ -1762,6 +1951,8 @@ export async function mountDemo(root, lang) {
         }
         case 'artifactOpen':
           return openArtifact(button.dataset.code, button);
+        case 'reviewArtifact':
+          return reviewArtifact(button);
         case 'closeArtifact':
           return closeArtifact();
         case 'openRecords': {

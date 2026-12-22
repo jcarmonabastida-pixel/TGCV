@@ -7,6 +7,7 @@ import {
   previewVariant,
   reachableOptions,
   routeThrough,
+  routesToIntermediateState,
   transitionDraft,
 } from './instrument-drafts.mjs';
 
@@ -56,5 +57,26 @@ describe('Instrument drafts use existing source results', () => {
     });
     expect(clinicIndicator([48, 50], [48, 50]).difference).toBe(0);
     expect(clinicIndicator([30, 200], [24, 200]).difference).toBe(-3);
+  });
+
+  it('distinguishes a reachable intermediate state from complete candidate endpoints', async () => {
+    const model = caseTemplate('diamond', 'es').model;
+    const comparison = previewVariant(model, 'block_ac', 'block_ac', 'open-ac', {
+      disabled_transitions: [],
+    });
+    const restricted = await explore(comparison.model, 'block_ac');
+    const restored = await explore(comparison.model, 'open-ac');
+    expect(routesToIntermediateState(restricted, 'C')).toEqual([]);
+    expect(reachableOptions(restored, 'C')).toEqual([]);
+    expect(reachableOptions(restored, 'D')).toHaveLength(2);
+    expect(routesToIntermediateState(restored, 'D')).toEqual([]);
+    const [path] = routesToIntermediateState(restored, 'C');
+    expect(path).toMatchObject({ states: ['A', 'C'], sequence: ['t_ac'] });
+    await expect(
+      executeSequence(comparison.model, 'open-ac', path.sequence),
+    ).resolves.toMatchObject({
+      status: 'COMPLETED',
+      final_state: 'C',
+    });
   });
 });
