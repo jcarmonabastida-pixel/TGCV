@@ -574,7 +574,7 @@ html[data-theme='dark'] .pt4-demo {
   box-shadow: inset 3px 0 var(--v00-tg);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1279px) {
   .pt4-demo [data-r6-layout] {
     grid-template-columns: 140px minmax(0, 1fr);
   }
@@ -687,5 +687,142 @@ html[data-theme='dark'] .pt4-demo {
   .pt4-demo [data-r6-layout] .pt4-pair {
     display: grid;
     overflow: visible;
+  }
+}
+
+.pt4-demo [data-r6-layout] .pt4-v00-surface-graph,
+.pt4-demo [data-r6-layout][data-instrument='0'] [data-region='work-surface'] > section > figure,
+.pt4-demo [data-r6-layout] .pt4-trace,
+.pt4-demo [data-r6-layout] .pt4-plan-overview,
+.pt4-demo [data-r6-layout] .pt4-outcome-proposals {
+  background: linear-gradient(var(--v00-surface), var(--v00-context));
+  border: 1px solid var(--v00-line);
+  border-radius: var(--v00-radius);
+  margin: 0 0 12px;
+  padding: 12px;
+}
+
+.pt4-demo [data-r6-layout][data-wide-graph] {
+  grid-template-columns: 158px minmax(0, 1fr) 248px;
+}
+
+.pt4-demo [data-r6-layout][data-wide-graph] > .pt4-side {
+  grid-column: auto;
+}
+
+.pt4-demo [data-r6-layout] .pt4-v00-tools > button {
+  min-block-size: 32px;
+  padding-block: 4px;
+}
+
+.pt4-demo [data-r6-layout] .pt4-v00-tools > button[aria-pressed='true'],
+.pt4-demo [data-r6-layout] .pt4-evaluation-matrix button[aria-pressed='true'] {
+  border-color: var(--v00-tg);
+  color: var(--v00-tg);
+  background: var(--v00-wash);
+}
+
+.pt4-demo [data-r6-layout] .pt4-evaluation-matrix {
+  border: 1px solid var(--v00-line);
+  border-radius: var(--v00-radius);
+  margin-block-end: 10px;
+}
+
+.pt4-demo [data-r6-layout] .pt4-evaluation-matrix table {
+  table-layout: fixed;
+}
+
+.pt4-demo [data-r6-layout] .pt4-evaluation-matrix :is(th, td) {
+  padding: 9px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  vertical-align: top;
+}
+
+.pt4-demo [data-r6-layout] .pt4-evaluation-matrix th:first-child {
+  width: 23%;
+}
+
+.pt4-demo [data-r6-layout] .pt4-evaluation-matrix :is(caption, thead) {
+  background: var(--v00-nav);
+}
+
+.pt4-demo [data-r6-layout] .pt4-evaluation-matrix button {
+  max-inline-size: 100%;
+  min-block-size: 28px;
+  font-size: 12px;
+  padding: 3px 6px;
+  text-align: start;
+}
+
+.pt4-demo [data-r6-layout] .pt4-v00-segment {
+  border-block-end: 1px solid var(--v00-line);
+  margin-block-end: 10px;
+  padding-block-end: 10px;
+}
+
+.pt4-demo [data-r6-layout] .pt4-v00-segment :is(h5, h6, p) {
+  margin: 0 0 6px;
+}
+
+.pt4-demo [data-r6-layout] .pt4-v00-segment h6 {
+  font-size: 14px;
+}
+
+.pt4-demo .pt4-v00-document-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pt4-demo [data-r6-layout] .pt4-v00-tech {
+  border: 0;
+  background: var(--v00-context);
+  margin-block: 9px;
+}
+
+.pt4-demo [data-r6-layout] .pt4-v00-tech > summary {
+  font-size: 13px;
+}
+
+.pt4-demo [data-r6-layout] .pt4-graph-inspector {
+  border: 1px solid var(--v00-line);
+  border-radius: var(--v00-radius);
+  background: var(--v00-surface);
+  margin-block: 0 9px;
+  padding: 10px;
+}
+
+.pt4-demo [data-r6-layout] .pt4-v00-surface-graph [data-zoom='fit'] .pt4-graph-canvas {
+  max-inline-size: 500px;
+}
+
+.pt4-demo [data-r6-layout] .pt4-v00-sideblock .pt4-alternatives section {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pt4-demo [data-r6-layout] .pt4-v00-sideblock .pt4-record-links button {
+  margin: 0;
+}
+
+@media (max-width: 1279px) {
+  .pt4-demo [data-r6-layout][data-wide-graph] {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+  .pt4-demo [data-r6-layout][data-wide-graph] > .pt4-side {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .pt4-demo [data-r6-layout][data-wide-graph] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pt4-demo [data-r6-layout][data-wide-graph] > .pt4-side {
+    grid-column: 1;
+  }
+  .pt4-demo [data-r6-layout] .pt4-evaluation-matrix :is(th, td) {
+    padding: 5px;
   }
 }

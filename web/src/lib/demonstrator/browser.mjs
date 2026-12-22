@@ -14,6 +14,7 @@ import {
   explore,
 } from './full-chain/operations.mjs';
 import {
+  artifactSegments,
   candidateSteps,
   currentTrace,
   previewVariant,
@@ -776,6 +777,23 @@ export async function mountDemo(root, lang) {
         put('to', link?.to);
         put('type', link?.type);
       }
+      if (command === 'transition') {
+        const transition = state.model.transitions.find(({ id }) => id === trigger.dataset.code);
+        put('id', transition?.id ?? newId());
+        put('source', transition?.source ?? interaction.graphItem ?? state.model.initial_state);
+        put('target', transition?.target ?? '');
+        put('condition', transition?.condition ?? '');
+        field('id').closest('label').hidden = true;
+      }
+      if (command === 'layout' && trigger.dataset.code) {
+        const id = trigger.dataset.code;
+        const position = state.layout[id];
+        put('id', id);
+        put('x', position?.x);
+        put('y', position?.y);
+        field('id').closest('label').hidden = true;
+      }
+      if (command === 'VAPI09' && trigger.dataset.code) put('alternativeId', trigger.dataset.code);
       if (command === 'evaluate') {
         [...form.querySelectorAll('fieldset')].slice(1).forEach((group) => group.remove());
         put('alternativeId', trigger.dataset.code);
@@ -820,7 +838,22 @@ export async function mountDemo(root, lang) {
           ),
         );
       }
-      if (command === 'VAPI11') field('scope').setAttribute('data-editor-focus', '');
+      if (command === 'VAPI11' || command === 'VAPI15') {
+        const previous = (command === 'VAPI11' ? state.plans : state.learning).findLast(
+          (item) => item.cycleId === state.activeCycle && state.validity[item.id] !== 'STALE',
+        );
+        if (previous)
+          for (const control of form.elements) put(control.name, previous[control.name]);
+        const name = trigger.dataset.field ?? (command === 'VAPI11' ? 'scope' : 'finding');
+        field(name)?.setAttribute('data-editor-focus', '');
+        if (trigger.dataset.field) {
+          for (const label of form.querySelectorAll('label')) {
+            const control = label.querySelector('[name]');
+            if (control?.name !== name && (control?.value || !control?.required))
+              label.hidden = true;
+          }
+        }
+      }
       if (command === 'VAPI14') put('outcome_id', trigger.dataset.code);
     };
     return openInstrumentForm(trigger, { title, prepare });
@@ -1026,6 +1059,7 @@ export async function mountDemo(root, lang) {
       };
     }
     local.artifactOpen = code;
+    local.artifactEdit = null;
     display();
     focusWorkspace();
   }
@@ -1034,6 +1068,7 @@ export async function mountDemo(root, lang) {
     const origin = artifactOrigin;
     artifactOrigin = null;
     local.artifactOpen = null;
+    local.artifactEdit = null;
     if (origin && origin.caseId === store.state()?.id) {
       restoreInteraction(store.state(), origin.interaction);
       const triggers = [...panel.querySelectorAll('button[data-action]')].filter(
@@ -1118,12 +1153,16 @@ export async function mountDemo(root, lang) {
         return;
       case 'artifact': {
         const document = artifactDocument(state, data.code);
-        if (!document) throw new Error('STALE_RESULT');
+        const edit = local.artifactEdit;
+        if (!document || !edit || local.artifactOpen !== data.code) throw new Error('STALE_RESULT');
         const prior = state.cycles.find(({ id }) => id === document.cycle).artifacts[data.code];
+        const sections = [...edit.sections];
+        sections[edit.index] = data.text;
+        const updatedText = sections.join('');
         const text =
           prior.text && typeof prior.text === 'object'
-            ? { ...prior.text, [lang]: data.text }
-            : data.text;
+            ? { ...prior.text, [lang]: updatedText }
+            : updatedText;
         const result = await store.command(
           'editArtifact',
           {
@@ -1137,7 +1176,11 @@ export async function mountDemo(root, lang) {
           session.saveDraft(state.id, document, null);
         const editor = panel.querySelector('form[data-command="artifact"]');
         if (editor) editor.dataset.dirty = 'false';
+        local.artifactEdit = null;
         display();
+        panel
+          .querySelector(`[data-action="editArtifactSegment"][data-index="${edit.index}"]`)
+          ?.focus();
         return;
       }
       case 'vsmElement': {
@@ -1208,6 +1251,12 @@ export async function mountDemo(root, lang) {
       case 'transcribe':
         local.draft = parseNaturalLanguageSystem(data.description);
         return display();
+      case 'systemState': {
+        const name = data.name?.trim();
+        if (!model || !name || model.states.includes(name)) throw new Error('SYSTEM_STATE_INVALID');
+        await updateModel({ ...model, states: [...model.states, name] }, true);
+        return store.navigate({ graphItem: name, transition: null });
+      }
       case 'transition': {
         const next = clone(model ?? caseTemplate('own', lang, state.name).model);
         const transition = {
@@ -1371,6 +1420,7 @@ export async function mountDemo(root, lang) {
         'Choose a JSON file up to 8 MB.',
       ),
       LAYOUT_INVALID: t('Revisa las coordenadas del nodo.', 'Review the node coordinates.'),
+      SYSTEM_STATE_INVALID: t('Escribe un nombre nuevo para el estado.', 'Enter a new state name.'),
       SEQUENCE_INVALID: t(
         'Revisa los pasos seleccionados de la secuencia.',
         'Review the selected sequence steps.',
@@ -1401,14 +1451,19 @@ export async function mountDemo(root, lang) {
     const state = store.state();
     const { code, text, status } = Object.fromEntries(new globalThis.FormData(form));
     const document = artifactDocument(state, code);
-    if (!document) return;
+    const edit = local.artifactEdit;
+    if (!document || !edit) return;
     const draft = session.draft(state.id, document);
+    const sections = [...edit.sections];
+    sections[edit.index] = text;
     session.saveDraft(state.id, document, {
-      text,
+      text: sections.join(''),
       status,
       revision: draft?.revision ?? document.revision,
     });
-    const flag = form.parentElement.querySelector('[data-unsaved-document]');
+    const flag = form
+      .closest('[data-region="work-document"]')
+      .querySelector('[data-unsaved-document]');
     if (flag) flag.hidden = false;
   }
   panel.addEventListener('input', rememberFormDraft);
@@ -1499,12 +1554,14 @@ export async function mountDemo(root, lang) {
   });
 
   function selectGraphObject(node) {
-    if (node.dataset.vsmRelation) return store.navigate({ vsmRelation: node.dataset.vsmRelation });
+    if (node.dataset.vsmRelation)
+      return store.navigate({ vsmRelation: node.dataset.vsmRelation, selected: null });
     if (node.dataset.systemTransition)
       return store.navigate({ transition: node.dataset.systemTransition, graphItem: null });
     const id = node.dataset.graphItem;
     return store.navigate({
       graphItem: id,
+      transition: null,
       ...(store.current().interaction.instrument === 2 && store.state()?.model?.states.includes(id)
         ? { localState: id, transition: null, candidate: null }
         : {}),
@@ -1744,6 +1801,55 @@ export async function mountDemo(root, lang) {
           display();
           revealFocus(root.querySelector('.pt4-entrance button'));
           return;
+        case 'ownEntry':
+          return await openEntry('workspace');
+        case 'evaluationOption': {
+          const { state, interaction } = store.current();
+          const first = state.alternatives.find(({ cycleId }) => cycleId === state.activeCycle);
+          const left = interaction.evaluationLeft ?? first?.id;
+          const id = button.dataset.code;
+          return store.navigate({
+            evaluationOption: id,
+            ...(id === left ? {} : { evaluationRight: id }),
+          });
+        }
+        case 'editArtifactSegment': {
+          const state = store.state();
+          const code = local.artifactOpen;
+          const document = artifactDocument(state, code);
+          if (!document) return;
+          const prior = state.cycles.find(({ id }) => id === document.cycle).artifacts[code].text;
+          const draft = session.draft(state.id, document);
+          const text =
+            typeof prior === 'object' && prior ? (prior[lang] ?? prior.es ?? prior.en) : prior;
+          const sections = artifactSegments(draft?.text ?? text);
+          const index = Number(button.dataset.index);
+          if (!Number.isInteger(index) || index < 0 || index % 2 || index >= sections.length)
+            return;
+          local.artifactEdit = { sections, index, draft };
+          display();
+          revealFocus(panel.querySelector('form[data-command="artifact"] textarea'));
+          return;
+        }
+        case 'cancelArtifactSegment': {
+          const state = store.state();
+          const document = artifactDocument(state, local.artifactOpen);
+          const edit = local.artifactEdit;
+          if (!document || !edit) return;
+          session.saveDraft(state.id, document, edit.draft);
+          local.artifactEdit = null;
+          display();
+          panel
+            .querySelector(`[data-action="editArtifactSegment"][data-index="${edit.index}"]`)
+            ?.focus();
+          return;
+        }
+        case 'artifactWork':
+          local.artifactOpen = null;
+          local.artifactEdit = null;
+          artifactOrigin = null;
+          navigateToInstrument({ instrument: Number(button.dataset.index) });
+          return focusWorkspace();
         case 'phase': {
           const phase = Number(button.dataset.index);
           if (store.state().templateId !== 'CLINIC-001') return store.navigate({ phase });

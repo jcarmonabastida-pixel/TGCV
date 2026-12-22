@@ -56,6 +56,15 @@ on:
           - E-focus
           - E
 
+      r6_phase:
+        description: Evidencia focalizada autorizada para R6
+        required: false
+        default: puerta-2
+        type: choice
+        options:
+          - puerta-2
+          - diagnostico-puerta-1
+
 permissions:
   contents: read
 
@@ -127,7 +136,7 @@ jobs:
             printf 'Ejecución: %s (intento %s)\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Preparar el boceto aprobado para el cotejo de Puerta 1
+      - name: Preparar el boceto aprobado para el cotejo de R6
         if: inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad'
         run: |
           design=bfa17dc7cff3bb2b394279ee9c1829e84b638615
@@ -266,6 +275,7 @@ jobs:
           CANDIDATE_BRANCH: ${{ inputs.candidate_branch }}
           R3_PHASE: ${{ inputs.r3_phase }}
           R4_PHASE: ${{ inputs.r4_phase }}
+          R6_PHASE: ${{ inputs.r6_phase }}
           BROWSER: ${{ matrix.browser }}
           PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/e2e
           TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
@@ -276,8 +286,17 @@ jobs:
             TGCV_BOOK_PREVIEW=1 setpriv --no-new-privs npm exec -- playwright test tests/e2e tests/book/e2e.spec.ts "${projects[@]}" --output=test-results/e2e
           elif [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r6-conformidad ]]; then
             test -s "$TGCV_R6_APPROVED_HTML"
-            setpriv --no-new-privs npm exec -- playwright test tests/e2e/pt4-r6-gate1.spec.ts \
-              --project="$BROWSER-desktop" --project="$BROWSER-mobile" --output=test-results/e2e
+            case "$R6_PHASE" in
+              puerta-2)
+                TGCV_R6_CONFORMITY_HTML="$TGCV_R6_APPROVED_HTML" setpriv --no-new-privs npm exec -- playwright test \
+                  tests/e2e/pt4-r6-conformity.spec.ts "${projects[@]}" --output=test-results/e2e
+                ;;
+              diagnostico-puerta-1)
+                setpriv --no-new-privs npm exec -- playwright test tests/e2e/pt4-r6-gate1.spec.ts \
+                  --project="$BROWSER-desktop" --project="$BROWSER-mobile" --output=test-results/e2e
+                ;;
+              *) exit 1 ;;
+            esac
           elif [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r3-ab && "$R3_PHASE" == A ]]; then
             setpriv --no-new-privs npm exec -- playwright test \
               tests/e2e/pt4-demonstrator.spec.ts tests/a11y/pt4-demonstrator.spec.ts \

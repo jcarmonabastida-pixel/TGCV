@@ -74,3 +74,7 @@ export function currentTrace(state, trace, contextFingerprint) {
       canonical(trace.effective_mappings) === canonical(state.effectiveMappings)),
   );
 }
+
+export function artifactSegments(text) {
+  return String(text ?? '').split(/(\r?\n[\t ]*\r?\n(?:[\t ]*\r?\n)*)/);
+}

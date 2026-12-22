@@ -715,11 +715,11 @@ main:has(.pt4-active) > .hero,
 }
 
 @media (min-width: 1280px) {
-  .pt4-demo .pt4-main[data-wide-graph]:has(.pt4-side) {
+  .pt4-demo .pt4-main[data-wide-graph]:not([data-r6-layout]):has(.pt4-side) {
     grid-template-columns: minmax(8.5rem, 0.65fr) minmax(0, 5fr);
   }
 
-  .pt4-demo .pt4-main[data-wide-graph] > .pt4-side {
+  .pt4-demo .pt4-main[data-wide-graph]:not([data-r6-layout]) > .pt4-side {
     grid-column: 2;
   }
 }

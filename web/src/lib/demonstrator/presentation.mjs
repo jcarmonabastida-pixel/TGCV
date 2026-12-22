@@ -2,7 +2,12 @@ import { diamondActivities } from './case-activities.mjs';
 import { diamondComparison, diamondPathsToGoal } from './diamond-experiment.mjs';
 import { clinicChecks, clinicPlan, clinicPrompts, diamondPrompts } from './journey-copy.mjs';
 import { graphLayout } from './graph-layout.mjs';
-import { clinicIndicator, reachableOptions, routeThrough } from './instrument-drafts.mjs';
+import {
+  artifactSegments,
+  clinicIndicator,
+  reachableOptions,
+  routeThrough,
+} from './instrument-drafts.mjs';
 import { clinicInstruments, orientation } from './value-orientation.mjs';
 import { resultContext } from './result-context.mjs';
 import { artifactIds, epistemic, phases, primaryArtifacts, views, vsmView } from './value.mjs';
@@ -398,61 +403,127 @@ export function presenter(lang) {
     'Choose or recover a case to begin.',
   );
 
-  function artifactEditor(state, cycle, code, draft) {
+  function artifactEditor(state, cycle, code, draft, edit, recordsHistory) {
     const artifact = cycle.artifacts[code];
     const records =
       code === 'A5' ? state.evidence.filter(({ cycleId }) => cycleId === cycle.id) : [];
     const staleDraft = draft && draft.revision !== artifact.revision;
-    return (
-      `<p class="pt4-artifact-state">${escape(displayCode(artifact.status))} · ${t('Revisión documental', 'Document revision')} ${escape(artifact.revision)} · ${escape(displayCode(artifact.nature))}</p>` +
-      (state.source
-        ? `<p>${t('Procedencia', 'Provenance')} · ${escape(state.source.description ?? state.name)}</p>`
-        : '') +
-      (records.length
-        ? recordList(records, [
-            ['statement', t('Evidencia', 'Evidence')],
-            ['direction', t('Relación', 'Relationship')],
-            ['context', t('Contexto', 'Context')],
-            ['source', t('Fuente', 'Source')],
-            ['limitations', t('Límites', 'Limitations')],
-          ])
-        : '') +
-      `<p data-unsaved-document role="status"${draft ? '' : ' hidden'}>${
+    const source = state.source?.description ?? state.name;
+    const paragraphs = artifactSegments(draft?.text ?? l(artifact.text));
+    const history = new Map();
+    for (const record of recordsHistory) {
+      if (record.caseId !== state.id) continue;
+      const previous = record.snapshot.cycles.find(({ id }) => id === cycle.id)?.artifacts[code];
+      if (previous && previous.revision < artifact.revision)
+        history.set(previous.revision, previous);
+    }
+    const learning =
+      code === 'A8' &&
+      state.learning.findLast(
+        (item) => item.cycleId === cycle.id && state.validity[item.id] !== 'STALE',
+      );
+    const segments = paragraphs
+      .map((body, index) => {
+        if (index % 2) return '';
+        const label = index ? t('Sección ', 'Section ') + (index / 2 + 1) : titleOfArtifact(code);
+        const target = `data-index="${index}"`;
+        return `<section class="pt4-v00-segment">
+        <h5>${escape(label)}</h5>
+        ${
+          edit?.index === index
+            ? form(
+                'artifact',
+                `<input type="hidden" name="code" value="${escape(code)}">` +
+                  text('text', t('Contenido de la sección', 'Section content'), body) +
+                  select(
+                    'status',
+                    t('Estado documental', 'Document status'),
+                    [
+                      ['DRAFT', t('Borrador', 'Draft')],
+                      ['REVIEWED', t('Revisado', 'Reviewed')],
+                    ],
+                    draft?.status ?? artifact.status,
+                  ) +
+                  button(t('Cancelar edición', 'Cancel editing'), 'cancelArtifactSegment', target),
+                t('Guardar sección', 'Save section'),
+              )
+            : `<p class="pt4-v00-document-text">${escape(body) || t('Sin contenido registrado.', 'No content recorded.')}</p>
+            ${button(
+              t('Editar sección', 'Edit section'),
+              'editArtifactSegment',
+              target + ` aria-label="${escape(t('Editar ', 'Edit ') + label)}"`,
+            )}`
+        }
+      </section>`;
+      })
+      .join('');
+    return `
+      <p class="pt4-artifact-state">${escape(displayCode(artifact.status))} · ${t('Revisión documental', 'Document revision')} ${escape(artifact.revision)} · ${escape(displayCode(artifact.nature))}</p>
+      <p class="pt4-v00-caption">${t('Procedencia', 'Provenance')} · ${escape(source)}</p>
+      <p data-unsaved-document role="status"${draft ? '' : ' hidden'}>${
         staleDraft
           ? t(
-              'Borrador local de una revisión anterior. Contrástalo con la revisión guardada antes de registrar.',
-              'Local draft from an earlier revision. Compare it with the saved revision before recording.',
+              'Borrador de una revisión anterior. Contrástalo con la revisión guardada antes de registrar.',
+              'Draft from an earlier revision. Compare it with the saved revision before recording.',
             )
           : t(
               'Borrador local pendiente de guardar en el expediente.',
               'Local draft awaiting a save to the case record.',
             )
-      }</p>` +
-      (staleDraft
-        ? detail(
-            t('Consultar revisión guardada', 'Inspect saved revision'),
-            `<p>${escape(l(artifact.text))}</p>`,
-          )
-        : '') +
-      form(
-        'artifact',
-        `<input type="hidden" name="code" value="${code}">` +
-          text('text', t('Contenido', 'Content'), draft?.text ?? l(artifact.text)) +
-          select(
-            'status',
-            t('Estado documental', 'Document status'),
-            [
-              ['DRAFT', t('Borrador', 'Draft')],
-              ['REVIEWED', t('Revisado', 'Reviewed')],
-            ],
-            draft?.status ?? artifact.status,
+      }</p>
+      ${staleDraft ? detail(t('Consultar revisión guardada', 'Inspect saved revision'), `<p>${escape(l(artifact.text))}</p>`) : ''}
+      <article class="pt4-v00-panel" aria-label="${escape(titleOfArtifact(code))}">
+        ${segments}
+        ${
+          learning
+            ? [
+                ['finding', t('Aprendizaje registrado', 'Recorded learning')],
+                ['uncertainty', t('Preguntas abiertas', 'Open questions')],
+                ['nextAction', t('Siguiente actuación', 'Next action')],
+              ]
+                .map(
+                  ([key, title]) =>
+                    `<section class="pt4-v00-segment"><h5>${escape(title)}</h5><p>${escape(learning[key])}</p></section>`,
+                )
+                .join('') +
+              button(
+                t('Editar aprendizaje en Valorar', 'Edit learning in Assess value'),
+                'artifactWork',
+                'data-index="5"',
+              )
+            : ''
+        }
+      </article>
+      ${records
+        .map((record) =>
+          contextCard(
+            t('Evidencia A5', 'A5 evidence'),
+            `<p><strong>${escape(l(record.statement))}</strong></p>
+          <p>${escape(displayCode(record.direction))} · ${escape(l(record.source))}</p>
+          <p>${escape(l(record.context))}</p>
+          <p>${escape(l(record.limitations))}</p>`,
           ),
-        save,
-      ) +
-      (artifact.references.length
-        ? detail(t('Referencias', 'References'), list(artifact.references))
-        : '')
-    );
+        )
+        .join('')}
+      ${artifact.references.length ? detail(t('Referencias', 'References'), list(artifact.references)) : ''}
+      ${
+        history.size
+          ? detail(
+              t('Historial documental', 'Document history'),
+              [...history.values()]
+                .reverse()
+                .map((entry) =>
+                  detail(
+                    `${t('Revisión', 'Revision')} ${entry.revision} · ${displayCode(entry.status)}`,
+                    `<p class="pt4-v00-document-text">${escape(l(entry.text))}</p>`,
+                  ),
+                )
+                .join(''),
+            )
+          : ''
+      }
+
+    `;
   }
 
   function modeling(state, i, result, local) {
@@ -583,7 +654,15 @@ export function presenter(lang) {
             label: graphTransitionName(tr, state),
             diagnostic: tr.condition,
           })),
-          state.layout,
+          state.templateId === 'Diamond' && model.states.length === 4
+            ? {
+                ...state.layout,
+                A: state.layout.A ?? { x: 69, y: 145 },
+                B: state.layout.B ?? { x: 222, y: 69 },
+                C: state.layout.C ?? { x: 222, y: 221 },
+                D: state.layout.D ?? { x: 376, y: 145 },
+              }
+            : state.layout,
           t('Grafo del sistema', 'System graph'),
           t(
             'Círculo: estado. Flecha: transición dirigida.',
@@ -593,20 +672,117 @@ export function presenter(lang) {
           i.graphItem,
           { inspectEdge: 'data-system-transition', selectedEdge: i.transition },
         ) +
-        table(
-          [
-            t('Transición', 'Transition'),
-            t('Origen', 'Source'),
-            t('Destino', 'Target'),
-            t('Condición', 'Condition'),
-          ],
-          model.transitions.map((tr) => [tr.id, tr.source, tr.target, tr.condition ?? '']),
+        detail(
+          t('Tabla de transiciones', 'Transition table'),
+          table(
+            [
+              t('Transición', 'Transition'),
+              t('Origen', 'Source'),
+              t('Destino', 'Target'),
+              t('Condición', 'Condition'),
+            ],
+            model.transitions.map((tr) => [tr.id, tr.source, tr.target, tr.condition ?? '']),
+          ),
         )
       : '';
     const representation = modelingRepresentation(state, i);
     const selectedState = model?.states.find((id) => id === i.graphItem);
     const transition = model?.transitions.find((item) => item.id === i.transition);
-    return `${select(
+    const inspector =
+      (representation === 'vsm'
+        ? `${
+            selectedRelation
+              ? `<section class="pt4-graph-inspector" data-vsm-relation-inspector>
+      <h5>${escape(nameOf(selectedRelation.from))} ${selectedRelation.bidirectional ? '↔' : '→'} ${escape(nameOf(selectedRelation.to))}</h5>
+      <p>${escape(displayCode(selectedRelation.type))} ${selectedRelation.derivation ? '· ' + escape(displayCode(selectedRelation.derivation)) : ''}</p>
+      ${instrumentEditor(t('Editar relación', 'Edit relationship'), 'vsmLink', 'edit-relation', `data-code="${escape(selectedRelation.id)}"`)}
+      ${detail(t('Identificador', 'Identifier'), `<p>${escape(selectedRelation.id)}</p>`)}
+      </section>`
+              : ''
+          }
+      ${
+        selected
+          ? `<div class="pt4-graph-inspector" role="status"><strong>${escape(l(selected.label))}</strong>
+       <p>${escape(displayCode(selected.type))} · ${escape(displayCode(selected.nature))} · ${escape(displayCode(selected.mode))}</p>
+       ${instrumentEditor(t('Editar propiedades', 'Edit properties'), 'vsmElement', 'edit-element', `data-code="${escape(selected.id)}"`)}
+       ${detail(t('Identificador', 'Identifier'), `<p>${escape(selected.id)}</p>`)}
+       ${
+         inspectedRelations.length
+           ? list(
+               inspectedRelations.map(
+                 (link) =>
+                   (l(state.vsm.elements.find((node) => node.id === link.from)?.label) ??
+                     link.from) +
+                   (link.bidirectional ? ' ↔ ' : ' → ') +
+                   (l(state.vsm.elements.find((node) => node.id === link.to)?.label) ?? link.to) +
+                   ' · ' +
+                   displayCode(link.type),
+               ),
+             )
+           : `<p>${t('Este elemento pertenece al modelo. El filtro y la configuración seleccionados no muestran relaciones para él.', 'This element belongs to the model. The selected filter and configuration show no relationships for it.')}</p>`
+       }</div>`
+          : ''
+      }`
+        : representation === 'state'
+          ? `${
+              selectedState
+                ? contextCard(
+                    t('Estado ', 'State ') + selectedState,
+                    `<p role="status">${selectedState === model.initial_state ? t('Estado inicial', 'Initial state') : t('Estado del modelo', 'Model state')} · ${model.transitions.filter((item) => item.source === selectedState).length} ${t('transiciones salientes', 'outgoing transitions')}</p>`,
+                    instrumentEditor(
+                      t('Editar posición', 'Edit position'),
+                      'layout',
+                      'edit-state-position',
+                      `data-code="${escape(selectedState)}"`,
+                    ),
+                  )
+                : ''
+            }
+          ${
+            transition
+              ? contextCard(
+                  transition.source + ' → ' + transition.target,
+                  `<p>${transition.condition ? escape(transition.condition) : t('Sin condición adicional.', 'No additional condition.')}</p>`,
+                  instrumentEditor(
+                    t('Editar transición', 'Edit transition'),
+                    'transition',
+                    'edit-system-transition',
+                    `data-code="${escape(transition.id)}"`,
+                  ),
+                )
+              : ''
+          }
+        `
+          : `${
+              graph?.mappings
+                .filter((m) => m.tgcv_transformation_id === i.graphItem)
+                .map(
+                  (m) =>
+                    `<p class="pt4-graph-inspector" role="status">${escape(m.tgcv_transformation_id)} → ${escape(m.system_transition_id)} · ${escape(displayCode(m.provenance))}${
+                      model?.transitions.find((item) => item.id === m.system_transition_id)
+                        ?.condition
+                        ? ' · ' +
+                          escape(
+                            model.transitions.find((item) => item.id === m.system_transition_id)
+                              .condition,
+                          )
+                        : ''
+                    }</p>`,
+                )
+                .join('') ?? ''
+            }`) ||
+      contextCard(
+        t('Inspección', 'Inspection'),
+        `<p>${t('Selecciona un nodo o una relación en el lienzo para consultar sus propiedades.', 'Select a node or relationship on the canvas to inspect its properties.')}</p>`,
+      );
+    const guidance =
+      representation === 'vsm'
+        ? contextCard(t('Configuración', 'Configuration'), `<p>${escape(viewGuidance[i.view])}</p>`)
+        : contextCard(
+            t('Modelo', 'Model'),
+            `<p>${t('La posición en el lienzo no altera la semántica del modelo.', 'Position on the canvas does not alter model semantics.')}</p>`,
+          );
+    const surface = `<div class="pt4-v00-tools">${select(
       'representation',
       t('Representación', 'Representation'),
       [
@@ -615,14 +791,14 @@ export function presenter(lang) {
         ['tgcv', 'TGCV'],
       ],
       representation,
-    )}
-    <section ${representation === 'vsm' ? '' : 'hidden'}><h4>VSM</h4>
-      <div class="pt4-graph-toolbar">${select(
-        'view',
-        t('Vista VSM', 'VSM view'),
-        viewLabels.map((label, j) => [String(j), label]),
-        String(i.view),
-      )}
+    )}${
+      representation === 'vsm'
+        ? `${select(
+            'view',
+            t('Vista VSM', 'VSM view'),
+            viewLabels.map((label, j) => [String(j), label]),
+            String(i.view),
+          )}
       ${select('filter', t('Mostrar elementos', 'Show elements'), [['', t('Todos', 'All')], ...graphTypes.map((key, j) => [key, graphLabels[j][languageIndex]])], i.filter)}
       ${select(
         'layer',
@@ -633,11 +809,19 @@ export function presenter(lang) {
           ['compare', t('Comparar actual y deseada', 'Compare current and desired')],
         ],
         i.layer,
-      )}</div>
-      <div class="pt4-buttons pt4-model-tools">
-      ${instrumentEditor(t('Añadir elemento', 'Add element'), 'vsmElement', 'add-element')}
-      ${state.vsm.elements.length > 1 ? instrumentEditor(t('Añadir relación', 'Add relationship'), 'vsmLink', 'add-relation') : ''}
-      </div>
+      )}${selectable.length ? instrumentEditor(t('Añadir elemento', 'Add element'), 'vsmElement', 'add-element') : ''}
+      ${state.vsm.elements.length > 1 ? instrumentEditor(t('Añadir relación', 'Add relationship'), 'vsmLink', 'add-relation') : ''}`
+        : representation === 'state' && model
+          ? instrumentEditor(t('Añadir estado', 'Add state'), 'systemState', 'add-system-state') +
+            instrumentEditor(
+              t('Añadir transición', 'Add transition'),
+              'transition',
+              'add-system-transition',
+            )
+          : ''
+    }
+    </div>
+    <section ${representation === 'vsm' ? '' : 'hidden'} aria-label="VSM">
       ${
         !selectable.length
           ? `<section class="pt4-empty pt4-empty-canvas">
@@ -664,28 +848,32 @@ export function presenter(lang) {
         <section><h5>${t('Deseada', 'Desired')}</h5>${drawVsm(desired, t('Configuración deseada', 'Desired configuration'), 'desired')}</section></div>
         <p>${vsmLegend}</p>
         <p>${t('Las posiciones comunes se conservan. + incorpora; − retira. La configuración deseada describe una propuesta.', 'Shared positions are retained. + adds; − removes. The desired configuration describes a proposal.')}</p>
-        ${table(
-          [t('Cambio', 'Change'), t('Elementos', 'Elements'), t('Relaciones', 'Relationships')],
-          [
+        ${detail(
+          t('Diferencias por elemento', 'Differences by element'),
+          table(
+            [t('Cambio', 'Change'), t('Elementos', 'Elements'), t('Relaciones', 'Relationships')],
             [
-              t('Incorporado', 'Added'),
-              included.map((item) => l(item.label)).join(', ') || '—',
-              includedRelations
-                .map((item) => item.id + ' · ' + displayCode(item.type))
-                .join(', ') || '—',
+              [
+                t('Incorporado', 'Added'),
+                included.map((item) => l(item.label)).join(', ') || '—',
+                includedRelations
+                  .map((item) => item.id + ' · ' + displayCode(item.type))
+                  .join(', ') || '—',
+              ],
+              [
+                t('Retirado', 'Removed'),
+                removed.map((item) => l(item.label)).join(', ') || '—',
+                removedRelations
+                  .map((item) => item.id + ' · ' + displayCode(item.type))
+                  .join(', ') || '—',
+              ],
             ],
-            [
-              t('Retirado', 'Removed'),
-              removed.map((item) => l(item.label)).join(', ') || '—',
-              removedRelations.map((item) => item.id + ' · ' + displayCode(item.type)).join(', ') ||
-                '—',
-            ],
-          ],
+          ),
         )}`
           : drawVsm(vsm, viewLabels[i.view], i.layer === 'desired' ? 'desired' : '')
       }
-      <p>${viewGuidance[i.view]}</p>
-      <div class="pt4-graph-toolbar">
+      <details class="pt4-v00-tech"><summary>${t('Representación estructurada del VSM', 'Structured VSM representation')}</summary>
+      <div class="pt4-v00-tools">
       ${
         selectable.length
           ? select(
@@ -713,39 +901,6 @@ export function presenter(lang) {
           : ''
       }
       </div>
-      ${
-        selectedRelation
-          ? `<section class="pt4-graph-inspector" data-vsm-relation-inspector>
-      <h5>${escape(nameOf(selectedRelation.from))} ${selectedRelation.bidirectional ? '↔' : '→'} ${escape(nameOf(selectedRelation.to))}</h5>
-      <p>${escape(displayCode(selectedRelation.type))} ${selectedRelation.derivation ? '· ' + escape(displayCode(selectedRelation.derivation)) : ''}</p>
-      ${instrumentEditor(t('Editar relación', 'Edit relationship'), 'vsmLink', 'edit-relation', `data-code="${escape(selectedRelation.id)}"`)}
-      ${detail(t('Identificador', 'Identifier'), `<p>${escape(selectedRelation.id)}</p>`)}
-      </section>`
-          : ''
-      }
-      ${
-        selected
-          ? `<div class="pt4-graph-inspector" role="status"><strong>${escape(l(selected.label))}</strong>
-       <p>${escape(displayCode(selected.type))} · ${escape(displayCode(selected.nature))} · ${escape(displayCode(selected.mode))}</p>
-       ${instrumentEditor(t('Editar propiedades', 'Edit properties'), 'vsmElement', 'edit-element', `data-code="${escape(selected.id)}"`)}
-       ${detail(t('Identificador', 'Identifier'), `<p>${escape(selected.id)}</p>`)}
-       ${
-         inspectedRelations.length
-           ? list(
-               inspectedRelations.map(
-                 (link) =>
-                   (l(state.vsm.elements.find((node) => node.id === link.from)?.label) ??
-                     link.from) +
-                   (link.bidirectional ? ' ↔ ' : ' → ') +
-                   (l(state.vsm.elements.find((node) => node.id === link.to)?.label) ?? link.to) +
-                   ' · ' +
-                   displayCode(link.type),
-               ),
-             )
-           : `<p>${t('Este elemento pertenece al modelo. El filtro y la configuración seleccionados no muestran relaciones para él.', 'This element belongs to the model. The selected filter and configuration show no relationships for it.')}</p>`
-       }</div>`
-          : ''
-      }
       ${table(
         [t('Elemento', 'Element'), t('Tipo', 'Type'), t('Nombre', 'Name')],
         vsmElements.map((item) => [item.id, displayCode(item.type), item.label]),
@@ -774,6 +929,7 @@ export function presenter(lang) {
             )
           : ''
       }
+      </details>
       ${detail(
         t('Edición estructurada del VSM', 'Structured VSM editing'),
         form(
@@ -838,10 +994,11 @@ export function presenter(lang) {
           ),
       )}
       </section>
-      <section ${representation === 'state' ? '' : 'hidden'}><h4>${t('Grafo del sistema', 'System graph')}</h4>
-      ${model ? select('graphItem', t('Inspeccionar estado', 'Inspect state'), [['', '—'], ...model.states], i.graphItem) : ''}
-      ${selectedState ? `<p class="pt4-graph-inspector" role="status">${t('Estado seleccionado', 'Selected state')} <strong>${escape(selectedState)}</strong>${selectedState === model.initial_state ? ' · ' + t('Estado inicial', 'Initial state') : ''}</p>` : ''}
+      <section ${representation === 'state' ? '' : 'hidden'} aria-label="${t('Grafo del sistema', 'System graph')}">
       ${detailSystem || `<p class="pt4-empty">${modelRequired}</p>`}
+      <details class="pt4-v00-tech"><summary>${t('Representación estructurada del sistema', 'Structured system representation')}</summary>
+      ${model ? form('systemState', field('name', t('Nombre del estado', 'State name'), '', 'text', true), t('Guardar estado', 'Save state')) : ''}
+      ${model ? select('graphItem', t('Inspeccionar estado', 'Inspect state'), [['', '—'], ...model.states], i.graphItem) : ''}
       ${model ? select('transition', t('Inspeccionar transición', 'Inspect transition'), [['', '—'], ...model.transitions.map((item) => [item.id, `${item.source} → ${item.target} · ${item.id}`])], i.transition) : ''}
       ${detail(
         t('Editar transición', 'Edit transition'),
@@ -865,41 +1022,10 @@ export function presenter(lang) {
             field('condition', t('Condición', 'Condition'), transition?.condition ?? ''),
           t('Guardar transición', 'Save transition'),
         ),
-        Boolean(transition),
       )}
-
+      </details>
       </section>
       <section ${representation === 'tgcv' ? '' : 'hidden'}><h4>${t('Grafo de transformaciones TGCV', 'TGCV transformation graph')}</h4>
-      ${
-        (graph &&
-          select(
-            'graphItem',
-            t('Inspeccionar transformación', 'Inspect transformation'),
-            [
-              ['', '—'],
-              ...graph.mappings.map((m) => [m.tgcv_transformation_id, m.tgcv_transformation_id]),
-            ],
-            i.graphItem,
-          )) ||
-        ''
-      }
-      ${
-        graph?.mappings
-          .filter((m) => m.tgcv_transformation_id === i.graphItem)
-          .map(
-            (m) =>
-              `<p class="pt4-graph-inspector" role="status">${escape(m.tgcv_transformation_id)} → ${escape(m.system_transition_id)} · ${escape(displayCode(m.provenance))}${
-                model?.transitions.find((item) => item.id === m.system_transition_id)?.condition
-                  ? ' · ' +
-                    escape(
-                      model.transitions.find((item) => item.id === m.system_transition_id)
-                        .condition,
-                    )
-                  : ''
-              }</p>`,
-          )
-          .join('') ?? ''
-      }
       ${
         graph
           ? svgGraph(
@@ -919,6 +1045,20 @@ export function presenter(lang) {
               i.graphItem,
             )
           : ''
+      }
+      <details class="pt4-v00-tech"><summary>${t('Representación estructurada TGCV', 'Structured TGCV representation')}</summary>
+      ${
+        (graph &&
+          select(
+            'graphItem',
+            t('Inspeccionar transformación', 'Inspect transformation'),
+            [
+              ['', '—'],
+              ...graph.mappings.map((m) => [m.tgcv_transformation_id, m.tgcv_transformation_id]),
+            ],
+            i.graphItem,
+          )) ||
+        ''
       }
       ${
         graph
@@ -985,6 +1125,7 @@ export function presenter(lang) {
             ? button(t('Aplicar solo las aceptadas', 'Apply accepted mappings'), 'applyMappings')
             : ''),
       )}
+      </details>
       </section>
       ${technical(
         detail(
@@ -1050,6 +1191,14 @@ export function presenter(lang) {
             ]),
         ),
       )}`;
+    const ownContext = !['Diamond', 'CLINIC-001'].includes(state.templateId)
+      ? contextCard(
+          t('Intención de valor', 'Value intent'),
+          `<p>${t('Define qué quieres conseguir y para quién.', 'Define what you want to achieve and for whom.')}</p>`,
+          button(t('Abrir A1', 'Open A1'), 'artifactOpen', 'data-code="A1"'),
+        )
+      : '';
+    return { surface, inspector: ownContext + inspector + guidance };
   }
 
   function stateGraph(state, title, scenarioId, options = {}) {
@@ -1418,7 +1567,7 @@ export function presenter(lang) {
       .join(' · ');
     const selectedCard = contextCard(
       t('Trayectoria seleccionada', 'Selected path'),
-      `<p data-selected-route>${selected ? escape(route(selected)) : '—'}</p>`,
+      `<p data-selected-route>${selected ? escape(route(selected)) : t('Sin trayectoria para el origen y objetivo elegidos.', 'No path for the selected origin and goal.')}</p>`,
       selected && origin === state.model.initial_state
         ? button(
             t('Abrir Realizar', 'Open Realize'),
@@ -1714,6 +1863,7 @@ export function presenter(lang) {
         ...current.flatMap((record) => record.criteria.map(({ criterion }) => criterion)),
       ]),
     ];
+    const inspected = optionsInCycle.find(({ id }) => id === i.evaluationOption) ?? left;
     const compared = [left, right]
       .filter(Boolean)
       .filter((option, index, pair) => index === 0 || option.id !== pair[0].id);
@@ -1740,15 +1890,11 @@ export function presenter(lang) {
     };
     const matrix = compared.length
       ? `
-      <div class="pt4-graph-toolbar">
-        ${select('evaluationLeft', t('Primera alternativa', 'First alternative'), optionEntries, left.id)}
-        ${optionsInCycle.length > 1 ? select('evaluationRight', t('Segunda alternativa', 'Second alternative'), optionEntries, right.id) : ''}
-      </div>
       ${
         criteria.length
           ? `<div class="table-wrap pt4-evaluation-matrix" tabindex="0" role="region" aria-label="${t('Matriz de observaciones', 'Observation matrix')}"><table>
         <caption>${t('Matriz de observaciones por criterio', 'Observation matrix by criterion')}</caption>
-        <thead><tr><th scope="col">${t('Criterio', 'Criterion')}</th>${compared.map((option) => `<th scope="col">${escape(l(option.title))}</th>`).join('')}</tr></thead>
+        <thead><tr><th scope="col">${t('Criterio', 'Criterion')}</th>${compared.map((option) => `<th scope="col">${button(l(option.title), 'evaluationOption', `data-code="${escape(option.id)}" aria-pressed="${option === inspected}"`)}</th>`).join('')}</tr></thead>
         <tbody>${criteria.map((criterion, index) => `<tr><th scope="row">${escape(criterion)}</th>${compared.map((option) => cell(option, criterion, index)).join('')}</tr>`).join('')}</tbody>
         </table></div>`
           : `<p>${t('Añade una observación para empezar la comparación por criterio.', 'Add an observation to start the criterion-by-criterion comparison.')}</p>`
@@ -1756,14 +1902,14 @@ export function presenter(lang) {
        ${fictional ? `<p>${t('Las propuestas O0–O4 se comparan como opciones de diseño. A5 conserva las observaciones ficticias posteriores y sus límites.', 'O0–O4 are compared as design options. A5 keeps the later fictional observations and their limitations.')}</p>` : ''}
     `
       : `<p class="pt4-empty">${t('Registra una alternativa para comparar sus criterios y su evidencia.', 'Record an alternative to compare its criteria and evidence.')}</p>`;
-    const actions = `<div class="pt4-buttons">
+    const actions = `<div class="pt4-v00-tools">
       ${instrumentEditor(t('Añadir alternativa', 'Add alternative'), 'VAPI05', 'alternative')}
-      ${left ? instrumentEditor(t('Añadir criterio', 'Add criterion'), 'evaluate', 'criterion-add', `data-code="${escape(left.id)}"`) : ''}
-      ${instrumentEditor(t('Registrar decisión', 'Record decision'), 'VAPI09', 'decision')}
-      ${button(t('Evidencias A5', 'A5 evidence'), 'artifactOpen', 'data-code="A5"')}
+      ${inspected ? instrumentEditor(t('Añadir criterio', 'Add criterion'), 'evaluate', 'criterion-add', `data-code="${escape(inspected.id)}"`) : ''}
+      ${inspected ? `<span class="pt4-v00-tag">${escape(l(inspected.title))}</span>` : ''}
     </div>`;
     const comparison = state.alternatives.length
-      ? `<div class="pt4-pair pt4-alternatives" data-alternative-comparison>${state.alternatives
+      ? `<div class="pt4-alternatives" data-alternative-comparison>${state.alternatives
+          .filter((option) => option.id === inspected?.id)
           .map((option) => {
             const assessments = current.filter((row) => row.alternativeId === option.id);
             const hypotheses = state.hypotheses.filter((item) => item.alternativeId === option.id);
@@ -1821,16 +1967,62 @@ export function presenter(lang) {
                 .join('')
             : `<p>${t('Sin evaluación en el ciclo actual.', 'No assessment in the current cycle.')}</p>`
         }
-          ${evidence}</section>`;
+          ${evidence || `<p>${t('Sin evidencia vinculada a esta alternativa.', 'No evidence is linked to this alternative.')}</p>`}</section>`;
           })
           .join('')}</div>`
       : `<p>${t('Registra criterios y evidencia para comparar alternativas.', 'Record criteria and evidence to compare alternatives.')}</p>`;
-    return (
+    const choices = optionsInCycle.length
+      ? `<section class="pt4-v00-panel">
+          <h5>${t('Alternativas disponibles', 'Available alternatives')}</h5>
+          <div class="pt4-v00-tools">${optionsInCycle
+            .map((option) =>
+              button(
+                l(option.title),
+                'evaluationOption',
+                `data-code="${escape(option.id)}" aria-pressed="${option === inspected}"`,
+              ),
+            )
+            .join('')}</div>
+        </section>`
+      : '';
+    const inspector =
+      contextCard(t('Alternativa en contexto', 'Alternative in context'), comparison) +
+      contextCard(
+        t('Evidencia transversal', 'Shared evidence'),
+        `<p>${t('Consulta el fundamento, la procedencia y la evidencia en contra en A5.', 'Inspect the rationale, provenance and counterevidence in A5.')}</p>`,
+        button(t('Evidencias A5', 'A5 evidence'), 'artifactOpen', 'data-code="A5"'),
+      ) +
+      contextCard(
+        t('Decisión', 'Decision'),
+        `<p>${t('Registra la elección, el aplazamiento o la renuncia. La decisión de diseño mantiene separados los permisos.', 'Record a choice, deferral or decision to stop. A design decision keeps permissions separate.')}</p>`,
+        instrumentEditor(
+          t('Registrar decisión', 'Record decision'),
+          'VAPI09',
+          'decision',
+          inspected ? `data-code="${escape(inspected.id)}"` : '',
+        ),
+      );
+    const surface =
       actions +
       matrix +
-      comparison +
+      choices +
+      (left
+        ? detail(
+            t('Configurar la pareja de comparación', 'Configure the comparison pair'),
+            `      <div class="pt4-v00-tools">
+        ${select('evaluationLeft', t('Primera alternativa', 'First alternative'), optionEntries, left.id)}
+        ${optionsInCycle.length > 1 ? select('evaluationRight', t('Segunda alternativa', 'Second alternative'), optionEntries, right.id) : ''}
+      </div>
+`,
+          )
+        : '') +
       `<p>${t('Contrasta las ventajas, los riesgos y los compromisos por criterio. Revisa si coinciden unidad, contexto y observador antes de comparar. La preferencia computacional tampoco concede autorización.', 'Review benefits, risks, and trade-offs criterion by criterion. Check whether unit, context and observer match before comparing. Computational preference does not grant authorisation.')}</p>` +
-      ranking(result, true) +
+      (result
+        ? detail(
+            t('Preferencias computacionales', 'Computational preferences'),
+            ranking(result, true),
+          )
+        : '') +
       detail(
         t('Alternativas, hipótesis y evidencia', 'Alternatives, hypotheses and evidence'),
         form(
@@ -2003,8 +2195,8 @@ export function presenter(lang) {
             ['validUntil', t('Válida hasta', 'Valid until')],
             ['safeguards', t('Salvaguardas', 'Safeguards')],
           ]),
-      )
-    );
+      );
+    return { surface, inspector };
   }
 
   function traceSummary(state, trace, i, interactive = false) {
@@ -2125,16 +2317,20 @@ export function presenter(lang) {
       ${fictional ? `<p>${t('Autorización de ejecución pendiente.', 'Authorisation to run remains pending.')}</p>` : ''}
       ${
         examplePlan.actions
-          ? recordList(
-              [examplePlan],
-              [
-                ['actions', t('Actuaciones', 'Actions')],
-                ['responsible', t('Responsable', 'Owner')],
-                ['dependencies', t('Dependencias', 'Dependencies')],
-                ['resources', t('Recursos', 'Resources')],
-                ['safeguards', t('Salvaguardas', 'Safeguards')],
-              ],
-            )
+          ? [
+              ['actions', t('Actuaciones', 'Actions')],
+              ['responsible', t('Responsable', 'Owner')],
+              ['dependencies', t('Dependencias', 'Dependencies')],
+              ['resources', t('Recursos', 'Resources')],
+              ['safeguards', t('Salvaguardas', 'Safeguards')],
+            ]
+              .map(
+                ([key, title]) => `<section class="pt4-v00-segment">
+              <h6>${escape(title)}</h6><p>${escape(examplePlan[key])}</p>
+              ${instrumentEditor(t('Editar ', 'Edit ') + title, 'VAPI11', 'plan-' + key, `data-field="${key}"`)}
+            </section>`,
+              )
+              .join('')
           : ''
       }
       ${instrumentEditor(t('Editar la propuesta de plan', 'Edit the proposed plan'), 'VAPI11', 'plan')}
@@ -2153,7 +2349,13 @@ export function presenter(lang) {
                   .slice(1)
                   .map(({ transition }) => transition)
                   .join(','),
-              )}"`,
+              )}" aria-pressed="${
+                staged.length > 0 &&
+                path
+                  .slice(1)
+                  .map(({ transition }) => transition)
+                  .join(',') === staged.join(',')
+              }"`,
             ),
           )
           .join('')
@@ -2178,6 +2380,7 @@ export function presenter(lang) {
             ? `<p data-trace-preview>${t('Vista previa de simulación. Confirma la secuencia para registrar la traza.', 'Simulation preview. Confirm the sequence to record the trace.')}</p>`
             : '') +
           traceSummary(state, trace, i, true) +
+          `<div class="pt4-v00-surface-graph">` +
           stateGraph(state, t('Traza simulada', 'Simulated trace'), trace.scenario_id, {
             path: focusStep
               ? [focusStep.transition_id]
@@ -2186,12 +2389,30 @@ export function presenter(lang) {
               ? [focusStep.state_before, focusStep.state_after]
               : [trace.final_state],
             blockedTransition: focusBlock ? trace.blocked_step.transition_id : null,
-          })
+            concise: true,
+          }) +
+          '</div>'
         : '';
-    return (
+    const inspector = trace
+      ? contextCard(
+          t('Traza', 'Trace'),
+          `<p>${escape(displayCode(trace.status))} · ${t('Estado final', 'Final state')} <strong>${escape(trace.final_state)}</strong></p>
+          ${focusBlock ? `<p>${escape(displayCode(trace.blocked_step.reason))} · ${escape(graphValueName(trace.blocked_step.transition_id, state))}</p>` : ''}`,
+        ) +
+        contextCard(
+          t('Resultado', 'Outcome'),
+          `<p>${t('La simulación aporta una traza sintética. Registrar un resultado y valorarlo son decisiones separadas.', 'The simulation provides a synthetic trace. Recording its outcome and assessing it are separate decisions.')}</p>`,
+          button(t('Abrir Valorar', 'Open Assess value'), 'guideWork', 'data-index="5"'),
+        )
+      : contextCard(
+          t('Plan A7', 'A7 plan'),
+          `<p>${fictional ? t('Propuesta ficticia. Autorización pendiente.', 'Fictional proposal. Authorisation remains pending.') : t('Consulta las actuaciones y sus condiciones en el expediente.', 'Inspect actions and their conditions in the case records.')}</p>`,
+          button(t('Consultar A7', 'Inspect A7'), 'artifactOpen', 'data-code="A7"'),
+        );
+    const surface =
       (fictional ? plan : '') +
       (state.model
-        ? `<div class="pt4-buttons" role="group" aria-label="${t('Secuencias', 'Sequences')}">${presets}</div>`
+        ? `<div class="pt4-v00-tools" role="group" aria-label="${t('Secuencias', 'Sequences')}">${presets}</div>`
         : '') +
       (local.computationPending
         ? `<p role="status">${t('Preparando la traza…', 'Preparing the trace…')}</p>`
@@ -2203,7 +2424,14 @@ export function presenter(lang) {
          </div>`
         : '') +
       visualization +
-      comparison +
+      (comparison
+        ? detail(t('Comparar trazas registradas', 'Compare recorded traces'), comparison)
+        : '') +
+      (availableSteps.length && i.sequenceSource !== 'TGCV_TRANSFORMATION_GRAPH'
+        ? `<div class="pt4-v00-tools" aria-label="${t('Añadir pasos desde el modelo', 'Add steps from the model')}">${availableSteps
+            .map(([id, label]) => button('+ ' + label, 'sequenceAdd', `data-code="${escape(id)}"`))
+            .join('')}</div>`
+        : '') +
       detail(
         t('Simulación computacional', 'Computational simulation'),
 
@@ -2223,13 +2451,6 @@ export function presenter(lang) {
                 select('step', t('Siguiente paso', 'Next step'), availableSteps),
                 t('Añadir paso', 'Add step'),
               )
-            : '') +
-          (i.sequenceSource !== 'TGCV_TRANSFORMATION_GRAPH' && availableSteps.length
-            ? `<div class="pt4-buttons" aria-label="${t('Añadir pasos desde el modelo', 'Add steps from the model')}">${availableSteps
-                .map(([id, label]) =>
-                  button('+ ' + label, 'sequenceAdd', `data-code="${escape(id)}"`),
-                )
-                .join('')}</div>`
             : '') +
           (i.sequenceSource === 'TGCV_TRANSFORMATION_GRAPH' && !availableSteps.length
             ? button(t('Consultar transformaciones', 'Inspect transformations'), 'inspect')
@@ -2271,9 +2492,8 @@ export function presenter(lang) {
             ]),
             t('Exportar paquete de ejecución', 'Export run package'),
           ),
-        true,
       ) +
-      (!fictional ? plan : '') +
+      (!fictional ? detail(t('Plan de realización A7', 'A7 delivery plan'), plan) : '') +
       detail(
         fictional
           ? t('Propuesta A7 · piloto ficticio', 'A7 proposal · fictional pilot')
@@ -2371,8 +2591,8 @@ export function presenter(lang) {
             ['description', t('Realización', 'Delivery')],
             ['executionDate', t('Fecha', 'Date')],
           ]),
-      )
-    );
+      );
+    return { surface, inspector };
   }
 
   function valuation(state, i, local) {
@@ -2397,13 +2617,16 @@ export function presenter(lang) {
       const related = state.traces.find(({ execution_id }) => execution_id === item.execution_id);
       return `<section><h5>${title}</h5>
       <p><strong>${escape(item.value)} ${escape(item.unit)}</strong> · ${escape(displayCode(item.nature))}${related ? ' · ' + escape(scenarioName(related.scenario_id, state)) : ''}</p>
-      ${recordList(
-        [item],
-        [
-          ['observedAt', t('Fecha', 'Date')],
-          ['source', t('Fuente', 'Source')],
-          ['uncertainty', t('Incertidumbre', 'Uncertainty')],
-        ],
+      ${detail(
+        t('Fecha, fuente e incertidumbre', 'Date, source and uncertainty'),
+        recordList(
+          [item],
+          [
+            ['observedAt', t('Fecha', 'Date')],
+            ['source', t('Fuente', 'Source')],
+            ['uncertainty', t('Incertidumbre', 'Uncertainty')],
+          ],
+        ),
       )}
       ${
         records.length
@@ -2416,6 +2639,7 @@ export function presenter(lang) {
             ])
           : `<p>${t('Sin valoración para la perspectiva seleccionada.', 'No assessment for the selected perspective.')}</p>`
       }
+      ${instrumentEditor(t('Valorar resultado', 'Assess outcome'), 'VAPI14', 'assessment-' + escape(item.id), `data-code="${escape(item.id)}"`)}
       </section>`;
     };
     const sharedContext =
@@ -2464,27 +2688,49 @@ export function presenter(lang) {
           )
           .join('')}</section>`
       : '';
-    return (
-      (fictional
-        ? clinicIndicators(true) +
-          `<div class="pt4-buttons">
-        ${button(t('Revisar borrador A8', 'Review A8 draft'), 'artifactOpen', 'data-code="A8"')}
-        ${button(t('Volver a SENSE', 'Return to SENSE'), 'phase', 'data-index="1"')}
-        </div>`
-        : syntheticProposal) +
-      (state.outcomes.length
-        ? `<div class="pt4-buttons">${instrumentEditor(t('Valorar resultado', 'Assess outcome'), 'VAPI14', 'assessment', `data-code="${escape(reference?.id)}"`)}</div>`
-        : '') +
+    const latestLearning = state.learning.findLast(
+      (item) => item.cycleId === state.activeCycle && state.validity[item.id] !== 'STALE',
+    );
+    const learningActions = latestLearning
+      ? [
+          ['finding', t('Aprendizaje', 'Learning')],
+          ['uncertainty', t('Preguntas abiertas', 'Open questions')],
+          ['nextAction', t('Siguiente actuación', 'Next action')],
+        ]
+          .map(
+            ([
+              key,
+              label,
+            ]) => `<div class="pt4-v00-segment"><h6>${escape(label)}</h6><p>${escape(latestLearning[key])}</p>
+             ${instrumentEditor(t('Editar ', 'Edit ') + label, 'VAPI15', 'learning-' + key, `data-field="${key}"`)}</div>`,
+          )
+          .join('')
+      : instrumentEditor(t('Registrar aprendizaje', 'Record learning'), 'VAPI15', 'learning');
+    const inspector =
+      contextCard(
+        t('Aprendizaje', 'Learning'),
+        learningActions,
+        button(t('Revisar borrador A8', 'Review A8 draft'), 'artifactOpen', 'data-code="A8"'),
+      ) +
+      contextCard(
+        t('Siguiente actuación', 'Next action'),
+        `<p>${t('Revisa la evidencia disponible y conserva las preguntas abiertas.', 'Review available evidence and retain open questions.')}</p>`,
+        button(t('Volver a SENSE', 'Return to SENSE'), 'phase', 'data-index="1"'),
+      );
+    const surface =
+      (fictional ? clinicIndicators(true) : syntheticProposal) +
       (!fictional && !recent.length && !state.outcomes.length
         ? `<p class="pt4-empty">${t('No hay resultados registrados. Registra el resultado de una simulación completada o una realización autorizada para poder valorarlo.', 'There are no recorded outcomes. Record the outcome of a completed simulation or authorised delivery to assess it.')}</p>`
         : '') +
       (observerNames.length
-        ? select(
+        ? '<div class="pt4-v00-tools">' +
+          select(
             'perspective',
             t('Perspectiva', 'Perspective'),
             [['', t('Todos los observadores', 'All observers')], ...observerNames],
             perspective,
-          )
+          ) +
+          '</div>'
         : '') +
       outcomeComparison +
       (!fictional && !recent.length
@@ -2575,8 +2821,8 @@ export function presenter(lang) {
                 `${cycle.id.slice(0, 8)} · ${cycle.capabilities.map((item) => item.text).join(', ')}`,
             ),
           ),
-      )
-    );
+      );
+    return { surface, inspector };
   }
 
   function chainStages(state, interaction, local) {
@@ -3077,19 +3323,6 @@ export function presenter(lang) {
       experimentDraft.reference === local.referenceId
         ? experimentDraft.data
         : null;
-    const explorationView =
-      i.instrument === 2
-        ? exploration(
-            state,
-            local.exploration,
-            i,
-            local.access,
-            local.exploreRanking,
-            local.accessInput,
-            local.computationPending,
-          )
-        : null;
-    const earlySurface = !local.artifactOpen && (i.instrument === 1 || i.instrument === 2);
     const experimentInspector =
       i.instrument === 1 && state.model
         ? contextCard(
@@ -3113,21 +3346,38 @@ export function presenter(lang) {
             button(t('Abrir Explorar', 'Open Explore'), 'guideWork', 'data-index="2"'),
           )
         : '';
-    const inspector = explorationView?.inspector ?? experimentInspector;
-    const content =
-      i.instrument === 0
-        ? modeling(state, i, result, local)
-        : i.instrument === 1
-          ? experiment(state, i, result, local.referenceId, currentDraft, local.comparisonBasics)
-          : i.instrument === 2
-            ? explorationView.surface
-            : i.instrument === 4
-              ? realization(state, result, i, local)
-              : i.instrument === 5
-                ? valuation(state, i, local)
-                : evaluation(state, local.evaluationRanking, i);
     const artifact = primaryArtifacts[i.phase];
     const openArtifact = local.artifactOpen;
+    const surface = openArtifact
+      ? null
+      : [
+          () => modeling(state, i, result, local),
+          () => ({
+            surface: experiment(
+              state,
+              i,
+              result,
+              local.referenceId,
+              currentDraft,
+              local.comparisonBasics,
+            ),
+            inspector: experimentInspector,
+          }),
+          () =>
+            exploration(
+              state,
+              local.exploration,
+              i,
+              local.access,
+              local.exploreRanking,
+              local.accessInput,
+              local.computationPending,
+            ),
+          () => evaluation(state, local.evaluationRanking, i),
+          () => realization(state, result, i, local),
+          () => valuation(state, i, local),
+        ][i.instrument]();
+    const content = surface?.surface ?? '';
     const composition = openArtifact
       ? 'documentary'
       : ['visual', 'comparison', 'visual', 'comparison', 'visual', 'documentary'][i.instrument];
@@ -3155,15 +3405,20 @@ export function presenter(lang) {
         ),
       )
       .join('');
-    const railActions = earlySurface
-      ? `<div class="pt4-v00-rail-extra">
+    const inspector = openArtifact
+      ? contextCard(
+          t('Expediente', 'Case records'),
+          `<nav class="pt4-record-links" aria-label="${t('Registros del expediente', 'Case records')}">${recordButtons}</nav>`,
+        )
+      : surface.inspector;
+    const railActions = `<div class="pt4-v00-rail-extra">
           ${button(t('Expediente A1–A8', 'Case records A1–A8'), 'openRecords')}
           ${button(t('Sesión y recuperación', 'Session and recovery'), 'openSession')}
-        </div>`
-      : '';
+          ${button(t('Caso propio', 'Own case'), 'ownEntry')}
+        </div>`;
     const railStages = chainStages(state, i, local);
     return `
-      <div class="pt4-context" data-region="session"${earlySurface ? ' data-r6-bar' : ''}><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
+      <div class="pt4-context" data-region="session" data-r6-bar><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
       <span class="pt4-save-state">${runtime.persistence === 'SAVED' ? t('Guardado local', 'Saved locally') : t('Cambios en memoria', 'Changes in memory')}</span></p>
       </div>
       <div class="pt4-buttons pt4-session-shortcuts">
@@ -3201,9 +3456,7 @@ export function presenter(lang) {
         i.depth,
       )}
       </div>
-      ${
-        i.mode === 'guided' || earlySurface
-          ? `<section class="pt4-journey"${earlySurface ? ' data-r6-phase' : ''} data-region="value" aria-label="VALUE">
+      <section class="pt4-journey" data-r6-phase data-region="value" aria-label="VALUE">
         <nav aria-label="${t('Fases VALUE', 'VALUE phases')}">${phaseButtons}</nav>
         <details data-region="value-instructions">
         <summary>${phaseTitles[i.phase][languageIndex]} <span>${phaseQuestions[i.phase][languageIndex]}</span></summary>
@@ -3241,14 +3494,11 @@ export function presenter(lang) {
           ),
         )}
         </details>
-      </section>`
-          : `<details class="pt4-journey" data-region="value-free"><summary>${t('Recorrido VALUE', 'VALUE journey')} · ${escape(phaseTitles[i.phase][languageIndex])}</summary>
-          <nav aria-label="${t('Fases VALUE', 'VALUE phases')}">${phaseButtons}</nav></details>`
-      }
-      <div class="pt4-main" data-region="layout"${earlySurface ? ' data-r6-layout' : ''} data-composition="${composition}"${wideGraph ? ' data-wide-graph' : ''} data-depth="${escape(i.depth)}" data-mode="${escape(i.mode)}">
-      <details class="pt4-instrument-picker" data-region="instruments"${local.wide || earlySurface ? ' open' : ''}>
+      </section>
+      <div class="pt4-main" data-region="layout" data-r6-layout data-instrument="${i.instrument}" data-composition="${composition}"${wideGraph ? ' data-wide-graph' : ''} data-depth="${escape(i.depth)}" data-mode="${escape(i.mode)}">
+      <details class="pt4-instrument-picker" data-region="instruments" open>
       <summary>${t('Instrumentos', 'Instruments')} · ${localized(instruments)[i.instrument]}</summary>
-      ${earlySurface ? `<div class="pt4-v00-label">${t('Instrumentos', 'Instruments')}</div>` : ''}
+      <div class="pt4-v00-label">${t('Instrumentos', 'Instruments')}</div>
       <nav class="pt4-tools" aria-label="${t('Instrumentos', 'Instruments')}">${localized(
         instruments,
       )
@@ -3257,7 +3507,7 @@ export function presenter(lang) {
         )
         .join('')}</nav>
       ${
-        earlySurface && local.compactNavigation
+        local.compactNavigation
           ? `<details class="pt4-v00-rail-more"><summary>${t('Expediente, sesión y etapas', 'Case records, session and stages')}</summary>${railActions}${railStages}</details>`
           : railActions + railStages
       }
@@ -3265,17 +3515,17 @@ export function presenter(lang) {
         <section class="pt4-instrument" data-region="work" aria-label="${openArtifact ? t('Expediente', 'Case records') : localized(instruments)[i.instrument]}">
           ${
             openArtifact
-              ? `<header class="pt4-work-title" data-region="work-title"><h4 tabindex="-1">${openArtifact} · ${titleOfArtifact(openArtifact)}</h4>${button(t('Volver al instrumento', 'Back to instrument'), 'closeArtifact')}</header><div data-region="work-document"><nav class="pt4-record-links" aria-label="${t('Registros del expediente', 'Case records')}">${recordButtons}</nav>${artifactEditor(state, cycle, openArtifact, local.artifactDraft)}</div>`
+              ? `<header class="pt4-work-title" data-region="work-title"><h4 tabindex="-1">${openArtifact} · ${titleOfArtifact(openArtifact)}</h4>${button(t('Volver al instrumento', 'Back to instrument'), 'closeArtifact')}</header><div data-region="work-document">${artifactEditor(state, cycle, openArtifact, local.artifactDraft, local.artifactEdit, snapshot.records)}</div>`
               : `
-          <header class="pt4-work-title" data-region="work-title"><h4 tabindex="-1">${localized(instruments)[i.instrument]}</h4><p>${instrumentPurposes[i.instrument][languageIndex]}</p>${reading ? button(t('Ayuda del caso', 'Case help'), 'guideHelp') : ''}</header>
+          <header class="pt4-work-title" data-region="work-title"><h4 tabindex="-1">${localized(instruments)[i.instrument]}</h4><p>${i.instrument === 0 && !['Diamond', 'CLINIC-001'].includes(state.templateId) ? t('Caso propio · crea elementos desde el lienzo.', 'Own case · create elements from the canvas.') : instrumentPurposes[i.instrument][languageIndex]}</p>${reading ? button(t('Ayuda del caso', 'Case help'), 'guideHelp') : ''}</header>
           <div data-region="work-surface">${local.computationError ? `<p role="status">${t('No se pudo calcular para la selección actual.', 'Unable to compute for the current selection.')} · ${escape(displayCode(local.computationError))}</p>` : ''}${content}</div>
           ${reading ? `<div data-region="work-help">${reading}</div>` : ''}`
           }
         </section>
-        <details class="pt4-side" data-region="context" ${local.wide || earlySurface ? 'open' : ''}>
+        <details class="pt4-side" data-region="context" open>
         <summary>${t('Contexto y expediente', 'Context and case records')}</summary>
         <aside aria-label="${t('Expediente y contexto', 'Case records and context')}">
-          ${earlySurface ? `<div class="pt4-v00-label">${t('Contexto e inspector', 'Context and inspector')}</div>${inspector}<details data-region="case-context-extra"><summary>${t('Especialización y expediente', 'Case details and records')}</summary>` : ''}
+          <div class="pt4-v00-label">${t('Contexto e inspector', 'Context and inspector')}</div>${inspector}<details data-region="case-context-extra"><summary>${t('Especialización y expediente', 'Case details and records')}</summary>
           ${i.depth === 'detail' && state.source ? `<p>${t('Procedencia', 'Provenance')} · ${escape(state.source.description)} ${escape(String(state.source.revision ?? '').slice(0, 8))}</p>` : ''}
           ${state.templateId === 'CLINIC-001' ? `<p>${t('Caso ficticio. Formalización computacional pendiente de revisión.', 'Fictional case. Computational formalisation is pending review.')}</p>` : ''}
           ${i.mode === 'guided' ? button(`${artifact} · ${titleOfArtifact(artifact)}`, 'artifactOpen', `data-code="${artifact}" aria-pressed="${openArtifact === artifact}"`) : ''}
@@ -3298,7 +3548,7 @@ export function presenter(lang) {
           ${i.depth === 'detail' ? detail(t('Historial y vigencia', 'History and validity'), list(snapshot.records.filter((item) => item.caseId === state.id).map((item) => `${item.revision} · ${item.type} · ${item.sha256.slice(0, 10)}`)) + dump(state.validity), true) : ''}
           <details data-region="recovery"><summary>${t('Sesión y recuperación', 'Session and recovery')}</summary>${sessions}</details>
           ${state.packages.length ? detail(t('Paquetes inspeccionados', 'Inspected packages'), state.packages.map(packageSummary).join('')) : ''}
-          ${earlySurface ? '</details>' : ''}
+          </details>
         </aside>
         </details>
       </div>${i.depth === 'detail' ? `<p data-region="diagnostic" data-operation-code>${escape(local.diagnostic ?? '')}</p>` : ''}${importPrompt(local, state)}`;

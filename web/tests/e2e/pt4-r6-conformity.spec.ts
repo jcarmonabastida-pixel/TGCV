@@ -1,0 +1,317 @@
+import { readFileSync } from 'node:fs';
+import { expect, test, type Page, type TestInfo } from '@playwright/test';
+
+const source = process.env.TGCV_R6_CONFORMITY_HTML;
+test.skip(!source, 'La revisión integral requiere el HTML aprobado verificado por blob.');
+
+async function capture(page: Page, info: TestInfo, name: string) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
+  const settings = { animations: 'disabled', scale: 'css' } as const;
+  await page.screenshot({ ...settings, path: info.outputPath(name + '-viewport.png') });
+  await page.screenshot({
+    ...settings,
+    path: info.outputPath(name + '-completa.png'),
+    fullPage: true,
+  });
+}
+
+async function assertSurface(page: Page, heading: string) {
+  const section = page.locator('[data-region="work"]');
+  await expect(section.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+  await expect(section.locator('[data-region="work-title"]')).toBeInViewport();
+  await expect(section.locator('[data-region="work-surface"] form:visible')).toHaveCount(0);
+  const box = await page.evaluate(() => ({
+    layout: document.querySelector<HTMLElement>('[data-r6-layout]')!.offsetWidth,
+    main: document.querySelector<HTMLElement>('[data-region="work"]')!.offsetWidth,
+    width: document.documentElement.scrollWidth,
+    viewport: window.innerWidth,
+  }));
+  expect(box.width).toBeLessThanOrEqual(box.viewport);
+  expect(box.main).toBeGreaterThan(box.layout / 2);
+}
+
+function instrument(page: Page, name: string) {
+  return page
+    .getByRole('navigation', { name: 'Instrumentos', exact: true })
+    .getByRole('button', { name, exact: true })
+    .click();
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+});
+
+test('V00–V09 · boceto aprobado en el viewport de la revisión', async ({ page }, info) => {
+  await page.setContent(readFileSync(source!, 'utf8'));
+  const fontFaces = [400, 500, 600, 700].map((weight) => {
+    const file =
+      'node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-' +
+      weight +
+      '-normal.woff2';
+    return `@font-face { font-family: "IBM Plex Sans"; font-weight: ${weight}; src: url(data:font/woff2;base64,${readFileSync(file).toString('base64')}) format("woff2"); }`;
+  });
+  await page.addStyleTag({
+    content: ['.review,.note,.reviewfoot { display: none !important; }', ...fontFaces].join('\n'),
+  });
+  const action = async (target: string) => {
+    await page
+      .locator(`[data-act="${target}"]`)
+      .first()
+      .evaluate((control) => control.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+  };
+  const existing = info.project.name.endsWith('desktop') || info.project.name.endsWith('mobile');
+  for (const [view, name] of [
+    [0, 'V01'],
+    [1, 'V02'],
+    [2, 'V03'],
+    [3, 'V04'],
+    [4, 'V05'],
+    [5, 'V06'],
+    [6, 'V07'],
+    [7, 'V08'],
+    [8, 'V09'],
+  ] as const) {
+    await action('v' + view);
+    if (view === 3 || view === 5) await action('s1');
+    if ((view !== 0 && view !== 2 && view !== 3) || !existing)
+      await capture(page, info, name + '-boceto');
+    if (view === 1) {
+      await action('node-B');
+      await capture(page, info, name + '-boceto-seleccion');
+    } else if (view === 2) {
+      await action('togglePop');
+      if (!existing) await capture(page, info, name + '-boceto-edicion');
+      await action('enable');
+    } else if (view === 5) {
+      await action('flip');
+      await capture(page, info, name + '-boceto-bloqueo');
+    } else if (view === 7) {
+      await action('edit');
+      await capture(page, info, name + '-boceto-edicion');
+    } else if (view === 8) {
+      await action('add');
+      await action('add');
+      await action('link');
+      await capture(page, info, name + '-boceto-relacion');
+    }
+  }
+});
+
+test('Diamond · modelo, intervención, alcance y simulación', async ({ page }, info) => {
+  await page.goto('/experimenta/');
+  const entry = page.locator('.pt4-entrance');
+  await expect(entry.locator('article')).toHaveCount(3);
+  await capture(page, info, 'V01-candidato');
+  await entry.getByRole('button', { name: 'Abrir Diamond' }).click();
+  const work = page.locator('[data-region="work"]');
+  const metrics = (key: string) => work.locator(`[data-diamond-metric="${key}"]`);
+  const scenario = page.locator('select[name="scenario"]');
+  const revision = page.locator('[data-region="session"] h3 + p');
+  await assertSurface(page, 'Experimentar');
+  await expect(metrics('states')).toHaveText('3');
+  await expect(metrics('paths')).toHaveText('1');
+  await expect(metrics('states')).toBeInViewport();
+  await capture(page, info, 'V03-candidato');
+  const before = await revision.innerText();
+  const edge = work.locator('svg [data-action="diamondToggle"]');
+  await edge.press('Enter');
+  const editor = page.getByRole('dialog');
+  await expect(editor.getByRole('status')).toContainText('4 estados alcanzables · 2 trayectorias');
+  await expect(revision).toHaveText(before);
+  await expect(scenario).toHaveValue('block_ac');
+  await capture(page, info, 'V03-candidato-edicion');
+  await page.keyboard.press('Escape');
+  await expect(edge).toBeFocused();
+  await expect(metrics('states')).toHaveText('3');
+
+  await instrument(page, 'Modelizar');
+  await assertSurface(page, 'Modelizar');
+  const graph = work.locator('svg[aria-label="Grafo del sistema"]');
+  await graph.locator('[data-graph-item="B"]').press('Enter');
+  const inspector = page.locator('[data-region="context"]');
+  await expect(inspector.getByRole('heading', { name: 'Estado B' })).toBeVisible();
+  await capture(page, info, 'V02-candidato-seleccion');
+  await graph.locator('[data-system-transition="t_ac"]').click();
+  await inspector.getByRole('button', { name: 'Editar transición', exact: true }).click();
+  await expect(editor.getByLabel('Estado origen')).toHaveValue('A');
+  await expect(editor.getByLabel('Estado destino')).toHaveValue('C');
+  await capture(page, info, 'V02-candidato-edicion');
+  await page.keyboard.press('Escape');
+  await expect(revision).toHaveText(before);
+
+  await instrument(page, 'Experimentar');
+  await edge.click();
+  await editor.getByRole('button', { name: 'Crear variante' }).click();
+  await expect(scenario).toHaveValue('diamond-restored');
+  await expect(work.locator('[data-comparison-reference="block_ac"]')).toBeVisible();
+  await expect(metrics('states')).toHaveText('4');
+  await expect(metrics('paths')).toHaveText('2');
+  await capture(page, info, 'V03-candidato-variante');
+  await instrument(page, 'Explorar');
+  await assertSurface(page, 'Explorar');
+  await expect(metrics('reach')).toHaveText('4');
+  await expect(metrics('candidates')).toHaveText('2');
+  const route = work.getByRole('button', { name: 'A → C → D', exact: true });
+  await route.click();
+  await expect(route).toHaveAttribute('aria-pressed', 'true');
+  await expect(inspector.locator('[data-selected-route]')).toHaveText('A → C → D');
+  await expect(work.locator('[data-edge-state="candidate"]')).toHaveCount(2);
+  await capture(page, info, 'V04-candidato');
+  await scenario.selectOption('block_ac');
+  await expect(metrics('reach')).toHaveText('3');
+  await expect(metrics('candidates')).toHaveText('1');
+  await work.getByRole('combobox', { name: 'Origen', exact: true }).selectOption('B');
+  await expect(metrics('reach')).toHaveText('2');
+  await work.getByRole('combobox', { name: 'Origen', exact: true }).selectOption('A');
+  await scenario.selectOption('diamond-restored');
+  await route.click();
+  await inspector.getByRole('button', { name: 'Abrir Realizar' }).click();
+  await assertSurface(page, 'Realizar');
+  await expect(work.locator('[data-trace-status="COMPLETED"]')).toContainText('Estado final D');
+  await capture(page, info, 'V06-candidato');
+  await scenario.selectOption('block_ac');
+  await expect(work.locator('[data-first-blocked]')).toBeVisible();
+  await expect(work.locator('[data-trace-status="BLOCKED"]')).toContainText('Sin ejecutar');
+  await capture(page, info, 'V06-candidato-bloqueo');
+  await work.getByRole('button', { name: 'A → B → D', exact: true }).click();
+  await expect(work.locator('[data-trace-status="COMPLETED"]')).toContainText('Estado final D');
+  await scenario.selectOption('diamond-restored');
+  await work.getByRole('button', { name: 'A → C → D', exact: true }).click();
+  await work.locator('[data-action="simulateSteps"]').click();
+  await expect(work.locator('[data-trace-preview]')).toHaveCount(0);
+  await instrument(page, 'Valorar');
+  await work.getByRole('button', { name: 'Revisar y registrar resultado sintético' }).click();
+  await expect(editor.getByLabel('Resultado registrado')).toHaveValue('D');
+  await expect(editor.getByLabel('Unidad')).toHaveValue('Estado del modelo');
+  await expect(editor.getByLabel('Fuente')).toHaveValue(/Motor TGCV/);
+  await expect(editor.getByLabel('Fecha')).not.toHaveValue('');
+  await expect(editor.getByLabel('Incertidumbre')).toHaveValue(/condicionado/);
+  await capture(page, info, 'V07-candidato-traza');
+});
+
+test('CLINIC-001 · comparación, plan A7, resultados y expediente A8', async ({ page }, info) => {
+  await page.goto('/experimenta/');
+  await page.locator('[data-case="clinic"]').click();
+  const work = page.locator('[data-region="work"]');
+  const inspector = page.locator('[data-region="context"]');
+  const editor = page.getByRole('dialog');
+  await page.getByRole('button', { name: 'CONNECT', exact: true }).click();
+  await assertSurface(page, 'Modelizar');
+  await work.locator('svg [data-vsm-node="E01"]').press('Enter');
+  await expect(inspector.locator('.pt4-graph-inspector')).toBeVisible();
+  await capture(page, info, 'V02-candidato-clinic');
+  await page.getByRole('button', { name: 'DECIDE', exact: true }).click();
+  await assertSurface(page, 'Evaluar');
+  await expect(
+    work.getByRole('table', { name: 'Matriz de observaciones por criterio' }),
+  ).toBeVisible();
+  await expect(work.getByText('Sin observación').first()).toBeVisible();
+  await capture(page, info, 'V05-candidato');
+  await work.locator('.pt4-v00-panel [data-code="O3"]').click();
+  await expect(work.getByRole('columnheader', { name: /Aumentar capacidad/ })).toBeVisible();
+  await work.locator('[data-editor-key="criterion-O3-0"]').click();
+  await expect(editor.getByLabel('Criterio', { exact: true })).toHaveValue('Demoras');
+  await expect(editor.getByLabel('Abstenerse')).toBeVisible();
+  await capture(page, info, 'V05-candidato-edicion');
+  await page.keyboard.press('Escape');
+  await inspector.getByRole('button', { name: 'Evidencias A5' }).click();
+  await expect(work.getByRole('heading', { name: /A5 ·/ })).toBeVisible();
+  await work.getByRole('button', { name: 'Volver al instrumento' }).click();
+  await expect(inspector.getByRole('button', { name: 'Evidencias A5' })).toBeFocused();
+
+  await page.getByRole('button', { name: 'ACT', exact: true }).click();
+  await assertSurface(page, 'Realizar');
+  await expect(work.locator('[data-plan-overview]')).toContainText(
+    'Autorización de ejecución pendiente',
+  );
+  await capture(page, info, 'V06-candidato-clinic');
+  await work.locator('[data-editor-key="plan-responsible"]').click();
+  await expect(editor.getByLabel('Responsable')).toHaveValue(/Coordinación/);
+  await editor.getByLabel('Responsable').fill('Coordinación de citas · revisión ficticia');
+  await editor.locator('[data-editor-confirm]').click();
+  await expect(work.locator('[data-plan-overview]')).toContainText('revisión ficticia');
+
+  await page.getByRole('button', { name: 'LEARN', exact: true }).click();
+  await assertSurface(page, 'Valorar');
+  const indicators = work.locator('[data-clinic-indicators]');
+  for (const item of [
+    '56/200 · 28%',
+    '36/200 · 18%',
+    '48/50 · 96%',
+    '30/200 · 15%',
+    '24/200 · 12%',
+    '−10 pp',
+    '0 pp',
+    '−3 pp',
+  ])
+    await expect(indicators).toContainText(item);
+  await capture(page, info, 'V07-candidato');
+  await inspector.getByRole('button', { name: 'Revisar borrador A8' }).click();
+  await expect(work.getByRole('heading', { name: /A8 ·/ })).toBeVisible();
+  await expect(work.locator('form[data-command="artifact"]')).toHaveCount(0);
+  await capture(page, info, 'V08-candidato');
+  const edit = work.getByRole('button', { name: 'Editar Registro de aprendizaje' });
+  await edit.click();
+  const section = work.locator('form[data-command="artifact"]');
+  await expect(section.getByRole('textbox')).toBeFocused();
+  await section
+    .getByRole('textbox')
+    .fill('Revisión ficticia. La carga queda pendiente de medición.');
+  await capture(page, info, 'V08-candidato-edicion');
+  await section.getByRole('button', { name: 'Cancelar edición' }).click();
+  await expect(edit).toBeFocused();
+  await expect(work).not.toContainText('Revisión ficticia.');
+  await edit.click();
+  await section
+    .getByRole('textbox')
+    .fill('Revisión ficticia. La carga queda pendiente de medición.');
+  await section.getByRole('button', { name: 'Guardar sección' }).click();
+  await expect(section).toHaveCount(0);
+  await expect(work).toContainText('Revisión documental 2');
+  await work.getByRole('button', { name: 'Volver al instrumento' }).click();
+  await expect(inspector.getByRole('button', { name: 'Revisar borrador A8' })).toBeFocused();
+});
+
+test('V09 · caso propio desde el lienzo y recuperación de la sesión', async ({ page }, info) => {
+  await page.goto('/experimenta/');
+  await page.locator('[data-case="workspace"]').click();
+  const create = page.locator('form[data-command="createOwn"]');
+  await create.getByRole('textbox').fill('Caso propio de revisión');
+  await create.getByRole('button').click();
+  await assertSurface(page, 'Modelizar');
+  const work = page.locator('[data-region="work"]');
+  await expect(work.getByRole('heading', { name: 'Tu modelo empieza aquí' })).toBeVisible();
+  await capture(page, info, 'V09-candidato');
+  const editor = page.getByRole('dialog');
+  for (const [key, name] of [
+    ['first-actor', 'Coordinación'],
+    ['add-element', 'Operaciones'],
+  ]) {
+    await work.locator(`[data-editor-key="${key}"]`).click();
+    await editor.getByRole('textbox', { name: 'Nombre' }).fill(name);
+    if (key === 'first-actor') await capture(page, info, 'V09-candidato-edicion');
+    await editor.locator('[data-editor-confirm]').click();
+    await expect(editor).toBeHidden();
+  }
+  await work.locator('[data-editor-key="add-relation"]').click();
+  await editor
+    .getByRole('combobox', { name: 'Origen', exact: true })
+    .selectOption({ label: 'Coordinación' });
+  await editor
+    .getByRole('combobox', { name: 'Destino', exact: true })
+    .selectOption({ label: 'Operaciones' });
+  await editor.getByRole('textbox', { name: 'Relación' }).fill('coordination');
+  await editor.locator('[data-editor-confirm]').click();
+  await expect(editor).toBeHidden();
+  await work.locator('svg [data-vsm-relation]').press('Enter');
+  await expect(page.locator('[data-vsm-relation-inspector]')).toContainText(
+    'Coordinación → Operaciones',
+  );
+  await capture(page, info, 'V09-candidato-relacion');
+  await page.reload();
+  await page.locator('[data-case="recover"]').click();
+  await page.locator('form[data-command="resumeCase"] button').click();
+  await expect(work.locator('svg [data-vsm-relation]')).toHaveCount(1);
+});
