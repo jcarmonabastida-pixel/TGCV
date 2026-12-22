@@ -2,6 +2,10 @@ import type { Locale, RoutePair } from './site-navigation';
 
 export interface Reading {
   slug: string;
+  category: string;
+  editionDate: string;
+  publishedOn?: string;
+  author?: string;
   title: string;
   summary: string;
   lead: string;
@@ -50,7 +54,9 @@ export const readings: Record<Locale, Reading>[] = [
           "Ingeniería de Sistemas",
           "/library/foundations/systems-engineering/"
         ]
-      ]
+      ],
+      "category": "Reflexión",
+      "editionDate": "2026-12-22"
     },
     "en": {
       "slug": "beyond-optimisation",
@@ -89,7 +95,9 @@ export const readings: Record<Locale, Reading>[] = [
           "Systems Engineering",
           "/en/library/foundations/systems-engineering/"
         ]
-      ]
+      ],
+      "category": "Reflection",
+      "editionDate": "2026-12-22"
     }
   },
   {
@@ -130,7 +138,9 @@ export const readings: Record<Locale, Reading>[] = [
           "Experimenta con Diamond",
           "/experimenta/"
         ]
-      ]
+      ],
+      "category": "Experimento didáctico",
+      "editionDate": "2026-12-22"
     },
     "en": {
       "slug": "the-space-of-possibilities",
@@ -169,7 +179,9 @@ export const readings: Record<Locale, Reading>[] = [
           "Experiment with Diamond",
           "/en/experiment/"
         ]
-      ]
+      ],
+      "category": "Educational experiment",
+      "editionDate": "2026-12-22"
     }
   },
   {
@@ -210,7 +222,9 @@ export const readings: Record<Locale, Reading>[] = [
           "Guía del demostrador",
           "/library/guides/demonstrator/"
         ]
-      ]
+      ],
+      "category": "Reflexión aplicada",
+      "editionDate": "2026-12-22"
     },
     "en": {
       "slug": "building-value-in-changing-systems",
@@ -249,7 +263,9 @@ export const readings: Record<Locale, Reading>[] = [
           "Demonstrator user guide",
           "/en/library/guides/demonstrator/"
         ]
-      ]
+      ],
+      "category": "Applied reflection",
+      "editionDate": "2026-12-22"
     }
   }
 ];
@@ -259,4 +275,9 @@ export function readingRoutes(item: Record<Locale, Reading>): RoutePair {
     es: readingsRoutes.es + item.es.slug + '/',
     en: readingsRoutes.en + item.en.slug + '/',
   };
+}
+
+export function readingMinutes(item: Reading): number {
+  const text = [item.title, item.lead, ...item.sections.flatMap(([heading, paragraphs]) => [heading, ...paragraphs])].join(' ');
+  return Math.max(1, Math.ceil(text.trim().split(/\s+/).length / 200));
 }

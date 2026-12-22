@@ -1,0 +1,22 @@
+---
+import { readingMinutes, type Reading } from '../../lib/readings-content';
+import type { Locale } from '../../lib/site-navigation';
+interface Props { lang: Locale; item: Reading }
+const { lang, item } = Astro.props;
+const stamp = item.publishedOn ?? item.editionDate;
+const formattedDate = new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-GB', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(stamp + 'T00:00:00Z'));
+const dateLabel = item.publishedOn ? (lang === 'es' ? 'Publicado:' : 'Published:') : (lang === 'es' ? 'Edición:' : 'Edition:');
+const minutes = readingMinutes(item);
+---
+<div class="reading-meta" data-reading-meta>
+  <span class="category">{item.category}</span>
+  {item.author && <span>{item.author}</span>}
+  <span>{dateLabel} <time datetime={stamp}>{formattedDate}</time></span>
+  <span>{minutes} {lang === 'es' ? 'min de lectura' : 'min read'}</span>
+</div>
+<style>
+  .reading-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .85rem; margin-block-start: 1rem; color: var(--color-text-secondary); font-size: .875rem; line-height: 1.45; }
+  .category { font-weight: 600; color: var(--color-tg); }
+</style>

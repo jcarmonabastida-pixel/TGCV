@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import ReadingMeta from '../../components/learn/ReadingMeta.astro';
 import Icon from '../../components/explore/Icon.astro';
 import { learnRoutes, experimentRoutes, connectRoutes, type Locale } from '../../lib/site-navigation';
 import { learn } from '../../lib/learn-content';
@@ -14,7 +15,7 @@ const foundations = ['systems-thinking','systems-engineering','transformational-
 <section class="hero"><div class="wrap"><div class="hero-copy"><strong>{t.label}</strong><h1>{t.title}</h1><p>{t.intro}</p></div></div><img class="hero-visual" src="/images/hero-aprende.jpg" alt="" width="801" height="264" /></section>
 <section class="surface"><div class="wrap"><h2>{t.foundations}</h2><p>{t.foundationIntro}</p><div class="items four">{t.items.map(([title,body],i)=><article class:list={{cv:i===3}}><Icon name={icons[i]}/><h3><a class="foundation-title-link" href={`${lang === 'en' ? '/en' : ''}/library/foundations/${foundations[i]}/`}>{title}</a></h3><p>{body}</p><p class="foundation-concept">{conceptLabels[i]}</p></article>)}</div><a class="cta" href={`${lang === 'en' ? '/en' : ''}/library/foundations/`}>{lang==='es'?'Profundiza en los fundamentos →':'Explore the foundations in depth →'}</a></div></section>
 <section class="sand"><div class="wrap"><h2>{t.courses}</h2><div class="split"><img class="book-cover" src={lang === "es" ? "/images/TGCV-book-cover-ES.svg" : "/images/TGCV-book-cover-EN.svg"} alt="" /><div><h3>{t.book}</h3><p>{t.subtitle}</p><p>{t.bookIntro}</p><a class="cta" href={`${lang === 'en' ? '/en' : ''}/library/book/`}>{t.bookCta}</a></div></div></div></section>
-<section><div class="wrap"><h2>{t.readings}</h2><p>{t.readingIntro}</p><div class="items three reading-previews">{readings.map(item=><article><h3><a class="reading-title-link" href={readingRoutes(item)[lang]}>{item[lang].title}</a></h3><p>{item[lang].summary}</p></article>)}</div><a class="cta" href={readingsRoutes[lang]}>{t.readingCta}</a></div></section>
+<section><div class="wrap"><h2>{t.readings}</h2><p>{t.readingIntro}</p><div class="items three reading-previews">{readings.map(item=><article><h3><a class="reading-title-link" href={readingRoutes(item)[lang]}>{item[lang].title}</a></h3><p>{item[lang].summary}</p><ReadingMeta {lang} item={item[lang]} /></article>)}</div><a class="cta" href={readingsRoutes[lang]}>{t.readingCta}</a></div></section>
 <section class="end"><div class="wrap"><div class="surface closing"><h2>{t.closing}</h2><div class="items three">{t.links.map(([title,body,cta],i)=><article><h3>{title}</h3><p>{body}</p>{i===0?<a class="cta" href={`${lang === 'en' ? '/en' : ''}/library/research/`}>{cta}</a>:i===1?<a class="cta" href={experimentRoutes[lang]}>{cta}</a>:<a class="cta" href={connectRoutes[lang]}>{cta}</a>}</article>)}</div></div></div></section>
 </SiteLayout>
 <style>

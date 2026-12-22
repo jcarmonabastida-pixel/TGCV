@@ -29,7 +29,7 @@ export const learn = {
     "bookIntro": "Un recorrido para comprender las transformaciones de los sistemas, diseñar el valor y explorar cómo puede evolucionar.",
     "bookCta": "Lee más →",
     "readings": "Lecturas",
-    "readingIntro": "Artículos, reflexiones y publicaciones para profundizar en los conceptos, explorar nuevas perspectivas y acompañar la evolución del programa TGCV.",
+    "readingIntro": "Artículos, reflexiones, casos de uso, aplicaciones, experimentos y novedades para profundizar en TGCV y acompañar la evolución del programa.",
     "readingCta": "Explora las lecturas →",
     "closing": "Continúa aprendiendo",
     "links": [
@@ -80,7 +80,7 @@ export const learn = {
     "bookIntro": "A journey through understanding system transformations, designing value and exploring how it can evolve.",
     "bookCta": "Read more →",
     "readings": "Readings",
-    "readingIntro": "Articles, reflections and publications to deepen understanding, explore new perspectives and follow the evolution of the TGCV programme.",
+    "readingIntro": "Articles, reflections, use cases, applications, experiments and updates to deepen understanding of TGCV and follow the programme’s evolution.",
     "readingCta": "Explore readings →",
     "closing": "Continue learning",
     "links": [

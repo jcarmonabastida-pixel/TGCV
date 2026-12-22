@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import ReadingMeta from './ReadingMeta.astro';
 import EditorialArrow from '../layout/EditorialArrow.astro';
 import { learnRoutes, type Locale } from '../../lib/site-navigation';
 import { readings, readingsRoutes, readingRoutes } from '../../lib/readings-content';
@@ -12,8 +13,8 @@ const { lang, index } = Astro.props;
 const item = index === undefined ? undefined : readings[index];
 const article = item?.[lang];
 const t = lang === 'es'
-  ? {title: 'Lecturas', intro: 'Ideas y ejemplos para comprender las posibilidades de transformación de los sistemas y su relación con la construcción de valor.', learn: 'Aprende', more: 'Para seguir leyendo', related: 'Otras lecturas', back: 'Todas las lecturas'}
-  : {title: 'Readings', intro: 'Ideas and examples for understanding the transformation possibilities of systems and their relationship with value construction.', learn: 'Learn', more: 'Further reading', related: 'Other readings', back: 'All readings'};
+  ? {title: 'Lecturas', intro: 'Un espacio para explorar nuevas perspectivas y compartir artículos, reflexiones, casos de uso, aplicaciones, experimentos y novedades del programa TGCV.', learn: 'Aprende', more: 'Para seguir leyendo', related: 'Otras lecturas', back: 'Todas las lecturas'}
+  : {title: 'Readings', intro: 'A space to explore new perspectives and share articles, reflections, use cases, applications, experiments and updates from the TGCV programme.', learn: 'Learn', more: 'Further reading', related: 'Other readings', back: 'All readings'};
 ---
 <SiteLayout lang={lang} routes={item ? readingRoutes(item) : readingsRoutes} title={(article?.title ?? t.title) + ' · TGCV'} description={article?.summary ?? t.intro}>
   <div class="readings">
@@ -25,6 +26,7 @@ const t = lang === 'es'
         <article class="reading">
           <header class="article-heading">
             <h1>{article.title}</h1>
+            <ReadingMeta {lang} item={article} />
             <p class="lead">{article.lead}</p>
           </header>
           {article.sections.map(([heading, paragraphs]) => (
@@ -42,7 +44,7 @@ const t = lang === 'es'
           <h2 id="related-title">{t.related}</h2>
           <div class="related-grid">
             {readings.filter((_, n) => n !== index).map(other => (
-              <article class="teaser"><h3><a href={readingRoutes(other)[lang]}>{other[lang].title}</a></h3><p>{other[lang].summary}</p></article>
+              <article class="teaser"><h3><a href={readingRoutes(other)[lang]}>{other[lang].title}</a></h3><p>{other[lang].summary}</p><ReadingMeta {lang} item={other[lang]} /></article>
             ))}
           </div>
           <a class="cta" href={readingsRoutes[lang]}>{t.back}<EditorialArrow /></a>
@@ -54,7 +56,7 @@ const t = lang === 'es'
         <header class="index-heading"><h1>{t.title}</h1><p class="lead">{t.intro}</p></header>
         <div class="reading-grid" data-readings-list>
           {readings.map(other => (
-            <article class="teaser"><h2><a href={readingRoutes(other)[lang]}>{other[lang].title}<EditorialArrow /></a></h2><p>{other[lang].summary}</p></article>
+            <article class="teaser"><h2><a href={readingRoutes(other)[lang]}>{other[lang].title}<EditorialArrow /></a></h2><p>{other[lang].summary}</p><ReadingMeta {lang} item={other[lang]} /></article>
           ))}
         </div>
       </>
