@@ -27,3 +27,7 @@ Actualizar previsiones por hitos o desviaciones relevantes; conservar revisión 
 ### Conciliación con Dirección
 
 Según [DEC-WEB-TRACK-007](work-packages/TRACK-002/DEC-WEB-TRACK-007.md), Work puede actualizar y verificar el seguimiento dentro del mandato permanente. Distinguir las etapas internas de coordinación de los siete estados del registro. Contrastar el alcance de cada retorno antes de clasificarlo. El histórico CSV es acumulativo y el CSV de estado representa el último corte. Comunicar el SHA y las excepciones a Dirección.
+
+## 6. Seguimiento asíncrono de QA · DEC-WEB-GOV-004 (2026-12-22)
+
+Dirección asume el seguimiento ordinario de los runs de GitHub Actions, con apoyo auxiliar de ChatGPT cuando sea necesario, después del retorno de despacho de Codex. Consultar resultados, SHA, intento, exclusiones y artefactos directamente en GitHub, no consumir una sesión de Codex para esperas o sondeos. Clasificar fallos y escalar únicamente diagnósticos/correcciones técnicas concretas; relanzar solo comprobaciones afectadas dentro de autorización. Mantener evidencias, oráculos y aceptación humana. Planificar por separado implementación, validación, espera y seguimiento humano; no inferir atribución de créditos compartidos ni activar nuevos gastos. Véase [decisión vinculante DEC-WEB-GOV-004](TGCV_WEB_DEVELOPMENT_DECISION_REGISTER.md#dec-web-gov-004--validación-asíncrona-y-separación-de-consumo--2026-12-22--aprobada-por-dirección). No implica cambio de estados TRACK ni nuevas autorizaciones.
