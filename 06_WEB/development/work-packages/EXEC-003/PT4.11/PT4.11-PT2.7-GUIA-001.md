@@ -1,6 +1,6 @@
 # PT4.11 + PT2.7 · Guía integrada del Demostrador TGCV
 
-**Estado:** ejecución autorizada por Dirección el 2026-12-22 («Autorizada»). Borrador, no aceptación final.
+**Estado:** PT4.11 y PT2.7 aceptados por Dirección e integrados el 2026-12-22.
 
 Base integrada y aceptada R6: `3f0bf2b6e4d4dbb86af590b2f61066065fd77522`; [acta R6](https://github.com/jcarmonabastida-pixel/TGCV/blob/4862c8a4ff8303aae22cd3d2b03fff8cf74a53fd/06_WEB/development/work-packages/EXEC-003/PT4.8/R2-FID-008-ACTA-ACEPTACION-R6.md).
 
@@ -22,3 +22,14 @@ Aplicar DEC-WEB-GOV-004: acciones autónomas, seguimiento de runs por Dirección
 - Dirección considera favorable la guía («La guía está bien») y solicita un CTA coherente con los demás de la web: verde TG y flecha editorial, arriba a la derecha de la entrada del demostrador cuando el ancho lo permite; reflujo bajo el encabezado en pantallas estrechas.
 - Correctivo visual aislado en `62d012fa395fb9797c491306de280cfc7aa6ec0d`: solo IntegratedDemonstrator.astro; sin cambios de texto, destino, guía, motor ni expediente. Pendiente comprobar visualmente el CTA y autorización de integración. No repetir acumulativa de R6.
 - Dirección confirma la guía («La guía ya está») y observa cortes tipográficos en la lista «Etapas de cálculo». Ajuste CSS localizado en `cc7a619746626fa142627fc7774f57032315dd12`: tamaños y rellenos de lista auxiliar, reflujo y separación silábica según idioma; títulos, numeración, destinos y motor intactos. Pendiente cotejo visual ES/EN escritorio/tableta/móvil y aprobación de integración. El PASS automatizado de la guía corresponde al SHA anterior al correctivo visual.
+
+## Acta de aceptación e integración · 2026-12-22
+
+Dirección confirma expresamente el correctivo tipográfico, acepta PT4.11 y PT2.7 y autoriza la integración definitiva en `web/integration-current-001`, sin más ciclos de pruebas.
+
+- Guía bilingüe, 14 capturas auténticas R6, navegación Starlight, entrada y retorno: conformes.
+- Evidencia automatizada: [run 51061873011](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/51061873011), SHA `8da21780a6d4a31931d85bacc1663a2b763e679a`, PASS 4 perfiles ES/EN escritorio y móvil. Los correctivos visuales posteriores (CTA y tipografía) se aceptan mediante revisión humana, no se atribuye el PASS automatizado al SHA posterior.
+- Candidato final: `cc7a619746626fa142627fc7774f57032315dd12`. Integración por fast-forward desde `3f0bf2b6e4d4dbb86af590b2f61066065fd77522` (11 commits por delante, 0 por detrás); verificación remota posterior: rama consolidada idéntica al candidato exacto.
+- `main` permanece en `d717c36831c7a203ec7cdc15c79bc23351f36e63`. No publicación.
+- Reserva no bloqueante: representación matemática de las transformaciones accesibles (p. ej. notación tau con subíndice a partir de correspondencia formal verificada), preservando ID técnico, trazabilidad y distinción entre transformación y transición. No se abre otro correctivo en esta fase.
+- Actualizar TRACK con ambos cierres mediante su procedimiento canónico. No implica cierre automático de toda F4.
