@@ -68,6 +68,7 @@ on:
           - correcciones-finales
           - final-firefox
           - revalidacion-final
+          - q28-firefox
 
       r6_e2e_filter:
         description: Expresión Playwright con las pruebas que requieren revalidación R6
@@ -79,7 +80,7 @@ permissions:
 
 jobs:
   browser:
-    if: inputs.mode != 'license-audit' && inputs.mode != 'legal' && inputs.mode != 'book-maintenance' && inputs.mode != 'book-fidelity' && inputs.mode != 'book-fidelity-html'
+    if: inputs.r6_phase != 'q28-firefox' && inputs.mode != 'license-audit' && inputs.mode != 'legal' && inputs.mode != 'book-maintenance' && inputs.mode != 'book-fidelity' && inputs.mode != 'book-fidelity-html'
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || inputs.mode == 'conecta-limites' || inputs.mode == 'f1' || inputs.mode == 'f1-corrective') && 60 || 45 }}
     strategy:
@@ -582,6 +583,88 @@ jobs:
             ${{ steps.book.outputs.web || 'web' }}/test-results/a11y/
           retention-days: 7
           if-no-files-found: error
+
+
+  firefox-q28:
+    if: inputs.mode == 'pt4' && inputs.r6_phase == 'q28-firefox' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Obtener candidato exacto
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: refs/heads/${{ inputs.candidate_branch }}
+          persist-credentials: false
+
+      - name: Verificar identidad técnica
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$GITHUB_WORKFLOW_SHA" = "$CANDIDATE_SHA"
+          test "$(git rev-parse HEAD:web)" = "f8248da068efc29068484cd22fd99bd3743e3716"
+
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+
+      - name: Preparar previsualización aislada
+        working-directory: web
+        run: |
+          npm ci --engine-strict --strict-peer-deps --include=optional
+          editorial=$(node -p "require('./scripts/book-sync/admission.json').editorial_commit")
+          git fetch --no-tags --depth=1 origin "$editorial"
+
+          evidence="$RUNNER_TEMP/q28-evidence"
+          mkdir -p "$evidence"
+
+          rc=0
+          node scripts/book-sync/sync.mjs --stage > "$evidence/sync.json" || rc=$?
+          test "$rc" = 1
+
+          stage=$(node -e 'const r=require(process.argv[1]); if(r.status!=="STOP" || r.determinism!=="PASS" || r.validation.status!=="PASS" || !r.staging) process.exit(1); console.log(r.staging)' "$evidence/sync.json")
+
+          node scripts/book-sync/preview.mjs "$stage" > "$evidence/preview.json"
+
+          root=$(node -e 'const r=require(process.argv[1]); if(r.status!=="PREVIEW_ONLY" || r.head!==process.argv[2] || r.source!==process.argv[2] || !r.root) process.exit(1); console.log(r.root)' "$evidence/preview.json" "$CANDIDATE_SHA")
+
+          test "$(git -C "$root" rev-parse HEAD)" = "$CANDIDATE_SHA"
+
+          cd "$root"
+          git apply --check "$GITHUB_WORKSPACE/qa/pt4-r6-conformidad/firefox-q28/playwright-1.66.1.patch"
+          git apply "$GITHUB_WORKSPACE/qa/pt4-r6-conformidad/firefox-q28/playwright-1.66.1.patch"
+
+          cd web
+          npm ci --engine-strict --strict-peer-deps --include=optional
+          test "$(npm exec -- playwright --version)" = "Version 1.66.1"
+          printf 'Q28_WEB=%s/web\n' "$root" >> "$GITHUB_ENV"
+
+      - name: Instalar exclusivamente Firefox
+        run: |
+          cd "$Q28_WEB"
+          npm exec -- playwright install --with-deps firefox
+
+      - name: Q28 Firefox — seis perfiles
+        run: |
+          cd "$Q28_WEB"
+          export TGCV_BOOK_PREVIEW=1
+          export DEBUG=pw:browser
+          export PLAYWRIGHT_JSON_OUTPUT_NAME="$RUNNER_TEMP/q28-evidence/q28.json"
+
+          setpriv --no-new-privs npm exec -- playwright test             tests/a11y/pt4-demonstrator.spec.ts             --project=firefox-desktop             --project=firefox-tablet             --project=firefox-mobile             --reporter=list,json             --output="$RUNNER_TEMP/q28-evidence/test-results"             2>&1 | tee "$RUNNER_TEMP/q28-evidence/firefox.log"
+
+      - name: Conservar evidencias
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: r6-q28-firefox-${{ github.run_id }}
+          path: ${{ runner.temp }}/q28-evidence/
+          retention-days: 7
+
 
   audit:
     if: inputs.mode == 'license-audit' || inputs.mode == 'legal'
