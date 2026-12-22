@@ -1591,3 +1591,10 @@ La guía une PT2.7/PT4.11 sin duplicación: fuente ES y EN en Starlight, captura
 **Evidencias y límites:** R6 Q28 acumulado 18/18 y recuperación 9/9 mediante revalidación focalizada, sin atribuir PASS global a runs fallidos. Guía: [PASS 4/4](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/51061873011), SHA anterior a los dos ajustes visuales finales, que Dirección acepta mediante revisión humana. Lecturas: [PASS 4/4](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/51069794047) para escritorio/móvil ES/EN; no equivale a aprobación editorial. Mantener reservas científicas, accesibilidad humana y dispositivos físicos, custodia limitada de artefactos, infraestructura/derechos/producción y autorización de publicación. La guía explica almacenamiento local y recuperación; los accesos legales contextuales específicos desde la guía no están acreditados como enlaces propios en su markdown, por lo que conservar ese requisito anterior como comprobación de prepublicación PT5.1, sin afirmar que está satisfecho ni reabrir la aceptación funcional.
 
 Fuentes: [acta R6 y cierre de F4](development/work-packages/EXEC-003/PT4.8/R2-FID-008-ACTA-ACEPTACION-R6.md) · [acta guía PT4.11/PT2.7](development/work-packages/EXEC-003/PT4.11/PT4.11-PT2.7-GUIA-001.md) · [propuesta Lecturas PT2.8](development/work-packages/EXEC-003/PT2.8/PT2.8-LECTURAS-001.md).
+
+
+## Refinamiento de Lecturas · 2026-12-22
+
+Ampliación de Lecturas solicitada por Dirección: colección abierta a artículos, reflexiones, casos de uso, aplicaciones, experimentos y novedades. El modelo editorial añade categoría, fecha de edición, tiempo estimado de lectura derivado de texto, campos opcionales de autor y fecha real de publicación. Metadatos de primera colección: edición 2026-12-22, sin autor o publicación atribuidos. Los artículos conservan su correspondencia ES/EN y sus textos. No se simula publicación; trazabilidad, derechos y aceptación de cada incorporación deben verificarse.
+
+Candidato [5901363a](https://github.com/jcarmonabastida-pixel/TGCV/commit/5901363ae43ab8fa5c08b7f8f540394496aa4126); pendiente de revisión final e integración; no publicación.

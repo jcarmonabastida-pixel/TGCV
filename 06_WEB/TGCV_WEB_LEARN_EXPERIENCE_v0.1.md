@@ -121,3 +121,10 @@ Decisión aprobada: mantener en Home «Aprende sus fundamentos» / «Learn their
 Se mantienen Hero, cuatro Fundamentos y CTA general, libro, bloque final y pie comunes. El enlace de Experimenta sigue llevando al demostrador único aceptado, no a otra copia. Corresponde a revisión PT2.8, no reabrir PT1.4.
 
 Fuentes: [acta R6 y cierre de F4](development/work-packages/EXEC-003/PT4.8/R2-FID-008-ACTA-ACEPTACION-R6.md) · [acta guía PT4.11/PT2.7](development/work-packages/EXEC-003/PT4.11/PT4.11-PT2.7-GUIA-001.md) · [propuesta Lecturas PT2.8](development/work-packages/EXEC-003/PT2.8/PT2.8-LECTURAS-001.md).
+
+
+## Refinamiento de Lecturas · 2026-12-22
+
+Dirección considera favorable el estilo de las Lecturas y solicita metadatos editoriales habituales. Componente reutilizable bajo cada resumen en Aprende, portada de Lecturas y lecturas relacionadas; bajo título de artículo individual. Tipo de contenido, fecha de edición real y minutos de lectura estimados; flex wrap y tipografía auxiliar, fecha semántica HTML time datetime, sin autorías ni fechas de publicación ficticias. Los futuros artículos podrán registrar autor y fecha de publicación si están acreditados. No incorporar filtros, etiquetas navegables vacías ni dependencias. Se amplía la introducción a reflexiones, casos de uso, aplicaciones, experimentos y novedades; arquitectura y estilo aprobados sin alterar.
+
+Candidato [5901363a](https://github.com/jcarmonabastida-pixel/TGCV/commit/5901363ae43ab8fa5c08b7f8f540394496aa4126); pendiente de revisión final e integración; no publicación.

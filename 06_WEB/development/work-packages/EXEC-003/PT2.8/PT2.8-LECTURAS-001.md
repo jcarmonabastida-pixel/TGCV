@@ -20,3 +20,10 @@ Los ejemplos de organización, Diamond y formación son hipotéticos. Separar tr
 ## Candidato y validación
 
 Base consolidada `cc7a619746626fa142627fc7774f57032315dd12`; candidato `web/pt2-readings-001` en `34d86d81d5975785d823502b1581a3adee21785e`. Prueba focalizada `tests/e2e/readings.spec.ts`, modo `readings`, Chromium escritorio y móvil en ambos idiomas, compilación con libro PREVIEW_ONLY, rutas, selector de idioma por artículo, enlaces, foco, desbordamiento y axe del contenido. Sin ejecutar todavía. No repetir pruebas de R6 ni batería general. Revisar visualmente tableta y modo oscuro en revisión humana. Integración y aceptación final requieren conformidad. PT2.8 y PT5.1 permanecen pendientes.
+
+
+## Refinamiento de Lecturas · 2026-12-22
+
+El run [51069794047](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/51069794047) concluyó PASS para el candidato anterior 34d86d81. Dirección considera favorables los textos y el estilo; solicita metadatos de blog y una introducción más amplia para admitir casos de uso, aplicaciones, experimentos y novedades. Correctivo focalizado en 5901363ae43ab8fa5c08b7f8f540394496aa4126: tipo, fecha de edición real, minutos estimados por idioma, autor y publicación opcionales solo si acreditados; metadatos en teasers y artículo. No se reescriben los cuerpos de las lecturas ni se altera la ruta. Pendiente revalidación focalizada y confirmación de los cambios; no integración ni aceptación final del candidato aún.
+
+Candidato [5901363a](https://github.com/jcarmonabastida-pixel/TGCV/commit/5901363ae43ab8fa5c08b7f8f540394496aa4126); pendiente de revisión final e integración; no publicación.
