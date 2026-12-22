@@ -1,0 +1,148 @@
+---
+title: "Guía de uso del Demostrador TGCV"
+description: "Experimenta con Diamond, el caso clínico ficticio y tus propios modelos; interpreta resultados y conserva el aprendizaje."
+---
+
+El Demostrador Integrado TGCV es un espacio de trabajo para descubrir posibilidades de transformación y explorar cómo construir valor en contexto. Combina el análisis computacional de modelos con el enfoque metodológico VALUE.
+
+No es necesario dominar la teoría antes de comenzar. Elige un caso, modifica una condición, observa las consecuencias y pregúntate qué queda por comprobar.
+
+[**Experimenta con el demostrador**](/experimenta/)
+
+## Elige tu punto de partida
+
+| Entrada | Qué puedes descubrir |
+| --- | --- |
+| **Descubrir nuevas posibilidades** · Diamond | Cómo una intervención altera las posibilidades accesibles de un modelo. |
+| **Construir valor en contexto** · CLINIC-001 | Cómo relacionar intenciones, alternativas, evidencia, decisiones y aprendizaje. |
+| **Trabajar con tus modelos** · Caso propio | Cómo construir un modelo de un sistema y desarrollar tu propio expediente. |
+
+<!-- CAPTURA:entrada -->
+
+La opción **Guiado** facilita el recorrido y **Libre** permite escoger acciones según tu pregunta. En **Modo y detalle**, los niveles Esencial, Ampliado y Técnico permiten consultar distinta profundidad de información. Cambiar de nivel no equivale a cambiar el modelo ni a validar un resultado.
+
+Las fases ALIGN, SENSE, CONNECT, DESIGN, DECIDE, ACT y LEARN orientan el trabajo de VALUE. No son un procedimiento obligatorio y lineal: puedes volver a una fase anterior cuando aparezca nueva información.
+
+## Los seis instrumentos
+
+| Instrumento | Pregunta que ayuda a responder | Qué obtienes |
+| --- | --- | --- |
+| Modelizar | ¿Cómo representamos el sistema? | Elementos y relaciones del sistema de valor (VSM), o un modelo computacional cuando existe una formalización válida. |
+| Experimentar | ¿Qué cambia si intervenimos? | Una variante y su comparación con la referencia preservada. |
+| Explorar | ¿Qué posibilidades abre el modelo? | Estados alcanzables, rutas y trayectorias candidatas en el contexto elegido. |
+| Evaluar | ¿Qué alternativas son pertinentes? | Observaciones por criterio, contexto y observador; fundamentos y límites. |
+| Realizar | ¿Qué ocurre al recorrer una secuencia o proponer una actuación? | Traza simulada o propuesta de plan; una realización efectiva exige un registro y autorización separados. |
+| Valorar | ¿Qué significa el resultado y qué aprendemos? | Resultados, valoraciones contextualizadas y aprendizaje. |
+
+Selecciona un elemento del lienzo para consultar sus propiedades en **Contexto e inspector**. Usa **Ajustar** y **Ampliar** para examinar los grafos. Cuando una acción requiera confirmación, revisa su contenido antes de registrarla. En pantallas estrechas los instrumentos y el inspector se reorganizan; también puedes navegar con teclado, activar controles con Enter o Espacio y cancelar un diálogo con Escape.
+
+## Recorrido 1 · Diamond: abrir posibilidades de transformación
+
+**Pregunta:** ¿qué posibilidades aparecen al habilitar una transición?
+
+1. En Experimenta, pulsa **Abrir Diamond**. Abre **Experimentar**. La referencia tiene A → C deshabilitada.
+2. Observa los indicadores: desde A son alcanzables tres estados (incluido A) y existe una trayectoria candidata hacia D, A → B → D.
+3. En la variante, pulsa el control **A → C · Deshabilitada**. También puedes abrir la intervención desde la arista del grafo o el inspector. Revisa la vista previa y confirma **Crear variante**. Si cancelas, no se modifica la referencia.
+4. Comprueba el cambio: cuatro estados alcanzables y dos trayectorias hacia D. La referencia permanece disponible, con su configuración original.
+
+<!-- CAPTURA:diamond -->
+
+| | Referencia | Variante |
+| --- | ---: | ---: |
+| Estados alcanzables desde A | 3 | 4 |
+| Trayectorias candidatas hacia D | 1 | 2 |
+
+5. En **Explorar**, selecciona origen A y objetivo D. Examina A → B → D y A → C → D. Cambia el objetivo a C: A → C aparece como ruta a un estado intermedio, no como una candidata completa hacia D; el contador de candidatas que terminan en C es 0 en este ejemplo.
+
+<!-- CAPTURA:explore -->
+
+6. Vuelve al objetivo D, selecciona A → C → D y usa **Abrir Realizar**. La vista previa muestra el resultado de simular la secuencia. En la variante alcanza D; en la referencia la transición A → C se bloquea. Confirma la simulación que quieras registrar. Examina los pasos de la traza y el primer bloqueo si lo hay.
+
+<!-- CAPTURA:trace -->
+
+7. En **Valorar**, revisa el resultado sintético: estado D, unidad «Estado del modelo», escenario, fuente, fecha, incertidumbre y procedencia de la traza. **Revisar y registrar resultado sintético** permite confirmar el registro. Registrar el resultado es una decisión distinta de valorarlo.
+8. En el aprendizaje de A8, guarda una sección como borrador. Puedes completar después las preguntas abiertas y la siguiente actuación antes de **Formalizar aprendizaje**.
+
+**Qué has descubierto:** habilitar A → C abre una posibilidad adicional. No demuestra por sí solo que la transformación cree valor, ni que pueda realizarse en un sistema real. Prueba a volver a la referencia o cambiar el origen: ¿qué información necesitarías para decidir si te interesa una nueva trayectoria?
+
+## Recorrido 2 · CLINIC-001: construir valor en contexto
+
+**Pregunta:** ¿cómo valorar una posible mejora del acceso a citas sin confundir una hipótesis con un resultado probado?
+
+El caso es ficticio. Pulsa **Explorar caso clínico**. Recorre ALIGN y SENSE para comprender la intención de valor y el problema de decisión. En CONNECT, abre el mapa del sistema de valor: pacientes o cuidadores, recepción, administración y coordinación de citas, recursos, necesidades y restricciones. Selecciona elementos para examinar sus relaciones.
+
+En DESIGN y DECIDE, examina las hipótesis y compara las opciones:
+
+- O0 · Mantener y medir.
+- O1 · Revisión diaria de pendientes.
+- O2 · Mejorar completitud en la entrada.
+- O3 · Aumentar capacidad.
+- O4 · Rediseño integral.
+
+En **Evaluar**, contrasta alternativas mediante demoras, prioridad a tiempo, carga de trabajo, equidad y cobertura. Selecciona una celda de la matriz y añade una observación; identifica unidad, contexto y observador y documenta fundamento, incertidumbre y evidencia A5. Puedes abstenerte de valorar si no hay fundamento suficiente. El registro no selecciona una alternativa automáticamente.
+
+<!-- CAPTURA:clinic-matrix -->
+
+En A5 consulta la evidencia favorable, incierta y contradictoria. Una reducción de demoras ficticia respalda una diferencia observada en el ejemplo, pero no identifica el mecanismo causal. El aumento de carga comunicado merece atención aunque no exista una medida comparable.
+
+En ACT / **Realizar**, consulta el plan A7. Revisa alcance, actuaciones, responsable, recursos y dependencias; editar una propuesta no concede autorización de ejecución. La formalización computacional de este caso está pendiente: no se dispone de una simulación clínica válida equivalente a Diamond.
+
+En LEARN / **Valorar**, selecciona un indicador y cambia la perspectiva entre organización y pacientes. Los valores ficticios no cambian al cambiar el observador, pero sí las preguntas y los criterios para interpretarlos.
+
+<!-- CAPTURA:clinic-indicators -->
+
+| Indicador ficticio | Referencia | Seguimiento |
+| --- | ---: | ---: |
+| Demoras | 28 % (56/200) | 18 % (36/200) |
+| Prioridad a tiempo | 96 % (48/50) | 96 % (48/50) |
+| Devoluciones | 15 % (30/200) | 12 % (24/200) |
+
+Dos ventanas ficticias de cuatro semanas. El denominador de prioridad es supuesto; la carga carece de medida comparable y la cobertura y equidad están sin determinar. No tomes estas diferencias por evidencia empírica, prueba de seguridad o efecto causal.
+
+Registra en A8 qué has aprendido, qué preguntas permanecen abiertas y qué siguiente actuación propondrías. Por ejemplo: revisar las solicitudes abiertas y validar denominadores antes de comparar las ventanas. No es necesario cerrar todas las preguntas para guardar un borrador de aprendizaje.
+
+## Recorrido 3 · Construir un caso propio
+
+**Pregunta:** ¿qué información necesitas representar para explorar una transformación en tu contexto?
+
+1. En la entrada del demostrador, pulsa **Crear caso propio** y asigna un nombre que no incluya datos personales.
+2. En **Modelizar**, utiliza **Añadir primer actor**. Crea un actor, por ejemplo «Equipo operativo». Añade otro, «Equipo de coordinación», y utiliza **Añadir relación** para vincularlos.
+3. Selecciona el actor o la relación en el mapa y examina el inspector. Ajusta propiedades y distingue qué pertenece a la configuración actual y qué a la propuesta. Amplía el modelo con necesidades, recursos, capacidades o restricciones pertinentes.
+4. Abre A1 para describir qué quieres conseguir y para quién; añade evidencia y explicita las hipótesis que requieran contraste.
+
+<!-- CAPTURA:own -->
+
+5. Si deseas operar computacionalmente, define o importa una formalización válida antes de calcular. Un mapa contextual VSM no es automáticamente un grafo de estados y transiciones.
+6. Registra alternativas, decisiones y aprendizaje conforme avanzas. No es preciso rellenar todos los documentos a la vez. Conserva los vacíos como pendientes.
+
+## Conservar y recuperar el trabajo
+
+El expediente A1–A8 organiza el razonamiento, no sustituye al modelo ni acredita por sí mismo el valor de una intervención.
+
+| Documento | Contenido |
+| --- | --- |
+| A1 | Intención de valor |
+| A2 | Oportunidad de valor |
+| A3 | Modelo del sistema de valor |
+| A4 | Hipótesis y alternativas |
+| A5 | Registro de evidencia |
+| A6 | Decisión de valor |
+| A7 | Plan y registro de realización |
+| A8 | Registro de aprendizaje |
+
+Puedes consultar las secciones en lectura y editar las que necesites. Distingue borradores, registros confirmados y decisiones autorizadas.
+
+En **Sesión y recuperación**, consulta la revisión guardada y usa **Exportar expediente** para conservar una copia JSON. El trabajo guardado puede recuperarse en el mismo navegador desde **Recuperar caso o paquete** y **Abrir caso guardado**. Si hay varias copias, selecciona la que corresponda a tu última revisión. Para recuperar un JSON, selecciona el archivo, revisa la previsualización y confirma la importación. Verifica los elementos, relaciones y registros tras abrir el caso. La copia exportada evita depender exclusivamente del almacenamiento del navegador.
+
+## Interpretar los resultados
+
+- **Posibilidad:** algo accesible en un modelo y escenario, bajo sus supuestos.
+- **Traza sintética:** resultado de simular una secuencia; no es una realización efectiva.
+- **Evidencia empírica:** requiere observaciones, fuentes y métodos adecuados.
+- **Valor:** se construye y valora en contexto, considerando observadores, criterios, efectos y límites.
+
+No conviertas una hipótesis, una simulación o un indicador ficticio en un hecho observado. No introduzcas datos clínicos reales, identificadores de pacientes ni información confidencial en los casos didácticos. El demostrador no sustituye a decisiones profesionales ni acredita autorizaciones.
+
+Volver sobre lo que creías saber, corregir el modelo y conservar preguntas abiertas forma parte de experimentar.
+
+[**Vuelve al demostrador**](/experimenta/) · [Profundiza en los fundamentos](/library/foundations/) · [Explora TGCV](/explora/)
