@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from '@playwright/test';
+import { reveal, tool } from '../pt4-controls';
 
 for (const [path, lang, label] of [
   ['/experimenta/', 'es', 'Abrir Diamond'],
@@ -18,21 +19,27 @@ for (const [path, lang, label] of [
     await firstPhase.press('Space');
     await expect(firstPhase).toBeFocused();
     await expect(firstPhase).toHaveAttribute('aria-pressed', 'true');
+    await tool(workspace, 2).press('Enter');
     const button = workspace.locator('button[data-action="explore"]');
+    await reveal(button, true);
     await button.focus();
     await button.press('Enter');
     await expect(page.locator('[data-demo-status]')).not.toBeEmpty();
     const tools = workspace.locator('details[data-region=instruments]');
-    const summary = tools.locator(':scope > summary');
-    await summary.focus();
-    if ((await tools.getAttribute('open')) === null) await summary.press('Enter');
-    await expect(summary).toBeFocused();
+    const summary = tools
+      .locator(':scope > summary:visible, .pt4-v00-rail-more > summary:visible')
+      .first();
+    if (await summary.count()) {
+      await summary.focus();
+      if ((await tools.getAttribute('open')) === null) await summary.press('Enter');
+      await expect(summary).toBeFocused();
+    }
     const composition = info.project.name.endsWith('tablet')
       ? 1
       : info.project.name.endsWith('mobile')
         ? 5
         : 2;
-    const instrument = tools.locator(`nav button[data-index="${composition}"]`);
+    const instrument = tool(workspace, composition);
     await instrument.focus();
     await instrument.press('Enter');
     await expect(instrument).toBeFocused();

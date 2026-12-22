@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { env } from 'node:process';
+import { reveal, tool } from '../pt4-controls';
 
 async function openTools(workspace: import('@playwright/test').Locator) {
   const panel = workspace.locator('details[data-region=instruments]');
@@ -35,12 +36,16 @@ for (const locale of locales) {
     const instruments = await openTools(workspace);
     await expect(instruments.getByRole('button')).toHaveCount(6);
     const stages = workspace.locator('details:has(> [data-chain-stages])');
+    await reveal(stages);
     await stages.locator(':scope > summary').click();
     await expect(stages.locator('ol > li')).toHaveCount(10);
-    await workspace.locator('button[data-action="explore"]').click();
+    await tool(workspace, 2).click();
+    await workspace.locator('select[name=scenario]').selectOption('baseline');
+    await (await reveal(workspace.locator('button[data-action="explore"]'))).click();
     await expect(workspace.getByText('A, B, C, D', { exact: false }).first()).toBeVisible();
-    await workspace.locator('select[name="mode"]').selectOption('free');
-    await expect(workspace.locator('[data-region=value]')).toHaveCount(0);
+    await (await reveal(workspace.locator('select[name="mode"]'))).selectOption('free');
+    await expect(workspace.locator('[data-region=value] nav button')).toHaveCount(7);
+    await expect(workspace.locator('[data-action=guideHelp]')).toBeVisible();
     await expect(workspace.getByText('A, B, C, D', { exact: false }).first()).toBeVisible();
     await page.reload();
     await expect(page.locator('.pt4-entrance article')).toHaveCount(3);
@@ -73,9 +78,10 @@ for (const locale of locales) {
       );
       await (await openTools(workspace)).locator('button[data-index="0"]').click();
       await workspace.locator('select[name=representation]').selectOption('tgcv');
-      await workspace.locator('button[data-action=inspect]').click();
+      await (await reveal(workspace.locator('button[data-action=inspect]'))).click();
       await expect(page.locator('[data-demo-status]')).toHaveAttribute('data-error', 'true');
-      await expect(workspace.locator('select[name=view]')).toHaveCount(1);
+      await workspace.locator('select[name=representation]').selectOption('vsm');
+      await expect(workspace.locator('select[name=view] option')).toHaveCount(5);
     },
   );
 
@@ -96,6 +102,7 @@ for (const locale of locales) {
     await page.goto(locale.path);
     await capture('entrada', page.locator('.pt4-entrance'));
     await page.getByRole('button', { name: locale.diamond, exact: true }).click();
+    await tool(work, 2).click();
     await expect(surface.locator('svg [data-graph-item="A"]')).toBeVisible();
     await capture('explorar', surface);
     await (await openTools(work)).locator('button[data-index="1"]').click();
@@ -114,19 +121,22 @@ for (const locale of locales) {
     for (const [phase, control, label] of [
       ['CONNECT', 'svg [data-vsm-node="E01"]', 'modelizar'],
       ['DECIDE', '[data-editor-key=decision]', 'evaluar'],
-      ['ACT', '[data-editor-key=plan]', 'realizar'],
+      ['ACT', '[data-editor-key=plan-scope]', 'realizar'],
     ]) {
       await work.getByRole('button', { name: phase, exact: true }).click();
-      await expect(surface.locator(control)).toBeVisible();
+      await expect(work.locator(control)).toBeVisible();
       await capture(label, surface);
     }
     await work.getByRole('button', { name: 'LEARN', exact: true }).click();
     const indicators = work.locator('[data-clinic-indicators]');
     await expect(indicators).toContainText('−10 pp');
     await capture('valorar', indicators);
-    await surface.locator('[data-action=clinicLearn]').click();
-    const record = work.locator('form[data-command=artifact]');
-    await expect(record.locator('textarea')).toBeVisible();
+    await work
+      .locator('[data-region=context] [data-action=artifactOpen][data-code=A8]')
+      .first()
+      .click();
+    const record = surface.locator('[data-region=work-document]');
+    await expect(record.locator('.pt4-v00-document-text').first()).not.toBeEmpty();
     await capture('expediente', record);
     await chooseCase.click();
     await page.locator('[data-case=workspace]').click();
@@ -202,10 +212,19 @@ for (const locale of locales) {
         );
         if (width < 1280) {
           const disclosure = workspace.locator('details[data-region=instruments]');
-          if ((await disclosure.getAttribute('open')) !== null)
-            await disclosure.locator(':scope > summary').click();
+          const summary = disclosure.locator(':scope > summary');
+          if ((await summary.isVisible()) && (await disclosure.getAttribute('open')) !== null)
+            await summary.click();
         }
-        await expect(page.locator('.demo-heading')).toBeHidden();
+        const heading = page.locator('.demo-heading');
+        await expect
+          .poll(() =>
+            heading.evaluate((element) => {
+              const box = element.getBoundingClientRect();
+              return box.width <= 1 && box.height <= 1;
+            }),
+          )
+          .toBe(true);
         await page.evaluate(() => window.scrollTo(0, 0));
         await expect(workspace.locator('[data-region="work"] h4').first()).toBeInViewport();
         const metrics = await workspace.evaluate(async (element) => {
@@ -281,15 +300,17 @@ test('Q14 Q28 · a VSM graph node and its structured editor share identity', asy
   const node = workspace.locator('svg [data-vsm-node="E01"]');
   await node.focus();
   await node.press('Enter');
-  const editor = workspace.locator('form[data-command="vsmElement"]');
+  await workspace.locator('[data-editor-key=edit-element]').click();
+  const editor = page.getByRole('dialog');
   await expect(editor.locator('select[name=id]')).toHaveValue('E01');
   await expect(editor.locator('input[name=label]')).toBeFocused();
   await editor.locator('input[name=label]').fill('Grupo de pacientes');
   await editor.getByRole('button', { name: 'Guardar', exact: true }).click();
   await expect(node).toHaveAttribute('aria-label', 'Grupo de pacientes');
-  await expect(
-    workspace.getByRole('cell', { name: 'Grupo de pacientes', exact: true }),
-  ).toBeVisible();
+  const labelledCell = workspace
+    .getByRole('cell', { name: 'Grupo de pacientes', exact: true })
+    .first();
+  await expect(await reveal(labelledCell)).toBeVisible();
   for (const index of ['0', '1', '2', '3', '4']) {
     await workspace.locator('select[name=view]').selectOption(index);
     await expect(workspace.locator('select[name=view]')).toHaveValue(index);
@@ -317,7 +338,7 @@ test('CAS05 CAS07 · simulation, rejection and bilingual recovery use the same c
   await expect(workspace.locator('[data-trace-status=BLOCKED]').getByRole('status')).toContainText(
     'Bloqueado',
   );
-  await workspace.locator('[data-action=removeStep]').click();
+  await (await reveal(workspace.locator('[data-action=removeStep]'))).click();
   await step.selectOption('t_ab');
   await simulation.locator('form[data-command=appendStep] button').click();
   await step.selectOption('t_bd');
@@ -346,7 +367,7 @@ test('CAS04 CAS05 · direct create, review an invalid import, and recover locall
   await name.fill('R2 independent case');
   await workspace.locator('form[data-command=createOwn] button').click();
   await expect(workspace.getByRole('heading', { name: 'R2 independent case' })).toBeVisible();
-  await workspace.locator('[data-action=casePicker]').click();
+  await workspace.locator('[data-region=session] [data-action=casePicker]').click();
   await page.locator('[data-case=recover]').click();
   const saved = workspace.locator('select[name=activeCase]');
   await expect(saved).toBeFocused();
@@ -370,7 +391,7 @@ test('R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante 
 }) => {
   await page.goto('/experimenta/');
   await page.getByRole('button', { name: 'Abrir Diamond' }).click();
-  await expect(page.locator('[data-demo-status]')).toHaveText('Operación completada.');
+  await expect(page.locator('[data-region=work] h4')).toHaveText('Experimentar');
   const workspace = page.locator('[data-workspace]');
   await (await openTools(workspace)).getByRole('button', { name: 'Experimentar' }).click();
   const scenario = workspace.locator('select[name=scenario]');
@@ -460,9 +481,10 @@ test('R5 M2 · Explorar transfiere una candidata y Valorar reusa la traza vigent
   await page.goto('/experimenta/');
   await page.locator('[data-case=diamond]').click();
   const work = page.locator('[data-workspace]');
+  await tool(work, 2).click();
   await work.locator('select[name=exploreView]').selectOption('paths');
   await work.locator('select[name=targetState]').selectOption('D');
-  await work.locator('select[name=candidate]').selectOption({ label: 'A → B → D' });
+  await work.locator('[data-action=chooseCandidate]').filter({ hasText: 'A → B → D' }).click();
   await work.locator('[data-action=candidateTransfer]').click();
   await expect(work.getByRole('heading', { name: 'Realizar', exact: true })).toBeVisible();
   await expect(work.locator('[data-trace-preview]')).toBeVisible();
@@ -471,9 +493,15 @@ test('R5 M2 · Explorar transfiere una candidata y Valorar reusa la traza vigent
   await (await openTools(work)).getByRole('button', { name: 'Valorar', exact: true }).click();
   await work.getByRole('button', { name: 'Revisar y registrar resultado sintético' }).click();
   const editor = page.getByRole('dialog');
-  await expect(editor.getByRole('textbox', { name: 'Resultado registrado' })).toHaveValue('D');
-  await expect(editor.getByRole('textbox', { name: 'Unidad' })).toHaveValue('Estado del modelo');
-  await expect(editor.getByRole('textbox', { name: 'Fuente' })).toHaveValue(/Motor TGCV/);
+  await expect(
+    editor.getByText('Resultado', { exact: true }).locator('xpath=following-sibling::dd'),
+  ).toHaveText('D');
+  await expect(
+    editor.getByText('Unidad', { exact: true }).locator('xpath=following-sibling::dd'),
+  ).toHaveText('Estado del modelo');
+  await expect(
+    editor.getByText('Fuente', { exact: true }).locator('xpath=following-sibling::dd'),
+  ).toHaveText(/Motor TGCV/);
   await editor.locator('[data-editor-confirm]').click();
   await expect(work.locator('[data-outcome-comparison]')).toContainText('D Estado del modelo');
 });
@@ -488,13 +516,13 @@ test('R5 M2 · CLINIC contrapone criterios, mantiene A7 propuesto y muestra deno
   await expect(
     work.getByRole('table', { name: 'Matriz de observaciones por criterio' }),
   ).toBeVisible();
-  await work.locator('select[name=evaluationRight]').selectOption('O3');
-  await expect(work.getByRole('columnheader', { name: 'Aumentar capacidad' })).toBeVisible();
+  await (await reveal(work.locator('select[name=evaluationRight]'))).selectOption('O3');
+  await expect(work.getByRole('columnheader', { name: /Aumentar capacidad/ })).toBeVisible();
   await work.locator('[data-editor-key=decision]').click();
   await expect(page.getByRole('dialog').getByLabel('Conclusión')).toBeVisible();
   await page.getByRole('dialog').getByRole('button', { name: 'Cancelar' }).click();
   await (await openTools(work)).getByRole('button', { name: 'Realizar', exact: true }).click();
-  await work.locator('[data-editor-key=plan]').click();
+  await work.locator('[data-editor-key=plan-scope]').click();
   await expect(page.getByRole('dialog').getByRole('textbox', { name: 'Alcance' })).toHaveValue(
     /cuatro semanas/,
   );
@@ -524,6 +552,10 @@ test('R5 M3 · el expediente recupera foco, borrador y contexto de CLINIC', asyn
   const opener = work.getByRole('button', { name: 'Revisar borrador A8', exact: true });
   await opener.click();
   const document = work.locator('form[data-command=artifact]');
+  const edit = work
+    .locator('[data-region=work-document] [data-action=editArtifactSegment]')
+    .first();
+  await edit.click();
   const draft = 'QA · pregunta abierta pendiente de contraste';
   await document.getByRole('textbox', { name: 'Contenido' }).fill(draft);
   await expect(work.locator('[data-unsaved-document]')).toBeVisible();
@@ -533,7 +565,7 @@ test('R5 M3 · el expediente recupera foco, borrador y contexto de CLINIC', asyn
     'aria-pressed',
     'true',
   );
-  await work.locator('select[name=depth]').selectOption('expanded');
+  await (await reveal(work.locator('select[name=depth]'))).selectOption('expanded');
   await page.reload();
   await expect(work).toBeHidden();
   await page.locator('[data-case=recover]').click();
@@ -541,12 +573,15 @@ test('R5 M3 · el expediente recupera foco, borrador y contexto de CLINIC', asyn
   await expect(work.locator('select[name=depth]')).toHaveValue('expanded');
   await expect(work.getByRole('heading', { name: 'Valorar', exact: true })).toBeVisible();
   await opener.click();
+  await edit.click();
   await expect(document.getByRole('textbox', { name: 'Contenido' })).toHaveValue(draft);
   await work.getByRole('button', { name: 'Volver al instrumento' }).click();
   await work
-    .locator('[data-region=work-surface]')
+    .locator('[data-region=context]')
     .getByRole('button', { name: 'Volver a SENSE' })
     .click();
   await expect(work.getByRole('heading', { name: 'Modelizar', exact: true })).toBeVisible();
-  await expect(work.locator('[data-clinic-phase=SENSE] select option')).toHaveCount(6);
+  const sense = work.locator('[data-clinic-phase=SENSE] select');
+  await reveal(sense);
+  await expect(sense.locator('option')).toHaveCount(6);
 });

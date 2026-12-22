@@ -2819,8 +2819,8 @@ export function presenter(lang) {
           [t('Resultado', 'Outcome'), outcome.value],
           [t('Unidad', 'Unit'), outcome.unit],
           [t('Escenario', 'Scenario'), scenarioName(trace.scenario_id, state)],
-          [t('Fuente', 'Source'), outcome.source],
           [t('Fecha propuesta', 'Proposed date'), outcome.observedAt, 'data-outcome-date'],
+          [t('Fuente', 'Source'), outcome.source, 'data-outcome-source'],
           [t('Incertidumbre', 'Uncertainty'), outcome.uncertainty, 'data-outcome-uncertainty'],
         ]
           .map(
@@ -2842,7 +2842,7 @@ export function presenter(lang) {
     const learningActions = learningSections(state, currentCycle(state), 'learning-', false);
     const inspector =
       contextCard(
-        t('Aprendizaje', 'Learning'),
+        'A8',
         learningActions,
         button(t('Revisar borrador A8', 'Review A8 draft'), 'artifactOpen', 'data-code="A8"'),
       ) +
@@ -3034,7 +3034,7 @@ export function presenter(lang) {
       [t('Auditoría y exportación', 'Audit and export'), audit ? 'EXPORTED' : 'NOT_RUN', 4],
     ];
     return detail(
-      t('Etapas computacionales', 'Computational stages'),
+      t('Etapas de cálculo', 'Calculation stages'),
       `<ol data-chain-stages class="pt4-chain">${evidence
         .map(
           ([label, code, instrument, view]) =>

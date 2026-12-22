@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { reveal } from '../pt4-controls';
 
 async function diamond(page: Page) {
   await page.goto('/experimenta/');
@@ -16,11 +17,7 @@ async function instrument(work: Locator, index: number) {
 
 async function command(work: Locator, action: string) {
   const form = work.locator(`form[data-command="${action}"]:visible`);
-  if (!(await form.count())) {
-    const hidden = work.locator(`form[data-command="${action}"]`);
-    const summary = hidden.locator('xpath=ancestor::details[1]/summary');
-    if (await summary.isVisible()) await summary.click();
-  }
+  await reveal(work.locator(`form[data-command="${action}"]`));
   await expect(form).toBeVisible();
   return form;
 }
@@ -31,6 +28,7 @@ async function fill(form: Locator, values: Record<string, string>) {
 }
 
 async function simulate(work: Locator, steps: string[]) {
+  await reveal(work.locator('[data-action=removeStep]'));
   for (const item of await work
     .locator('[data-action=removeStep]')
     .all()
@@ -49,13 +47,15 @@ test('R4-C · Modelizar y Experimentar conservan la referencia y distinguen cond
 }) => {
   const work = await diamond(page);
   await instrument(work, 0);
-  await work.locator('select[name=transition]:visible').selectOption('t_ac');
+  await work.locator('svg [data-system-transition=t_ac]').click();
   const model = await command(work, 'transition');
   await model.locator('[name=condition]').fill('prueba del modelo');
   await model.locator('button').click();
-  await expect(
-    work.locator('[data-region=work] td').filter({ hasText: 'prueba del modelo' }),
-  ).toBeVisible();
+  const conditionCell = work
+    .locator('[data-region=work] td')
+    .filter({ hasText: 'prueba del modelo' })
+    .first();
+  await expect(await reveal(conditionCell)).toBeVisible();
   const session = work.locator('[data-region=session] p');
   const revision = await session.innerText();
   await instrument(work, 1);
@@ -73,15 +73,18 @@ test('R4-C · Modelizar y Experimentar conservan la referencia y distinguen cond
     await variants.locator('[name=condition]').selectOption(condition);
     await variants.locator('button').click();
     await expect(work.locator('select[name=scenario]')).toHaveValue(id);
+    await reveal(comparison);
     await comparison.locator('select[name=referenceId]').selectOption('baseline');
     await comparison.locator('button').click();
     const result = work.locator(
       `[data-comparison-reference=baseline][data-comparison-active=${id}]`,
     );
     await expect(result).toBeVisible();
+    const delta = work.locator('[data-comparison-detail]');
+    await reveal(delta);
     if (condition === 'TRUE')
-      await expect(result.getByRole('cell', { name: 'C', exact: true })).toBeVisible();
-    else await expect(result.getByRole('cell', { name: 'C', exact: true })).toHaveCount(0);
+      await expect(delta.getByRole('cell', { name: 'C', exact: true })).toBeVisible();
+    else await expect(delta.getByRole('cell', { name: 'C', exact: true })).toHaveCount(0);
   }
   await work.locator('select[name=scenario]').selectOption('baseline');
   await expect(work.locator('[data-comparison-active]')).toHaveCount(0);
@@ -98,9 +101,9 @@ test('R4-C · Explorar mantiene rutas alternativas y una preferencia reversible'
   await expect(work.locator('[data-comparison-active=diamond-restored]')).toBeVisible();
   await instrument(work, 2);
   await work.locator('select[name=exploreView]').selectOption('paths');
-  await work.locator('[data-action=explore]').click();
+  await (await reveal(work.locator('[data-action=explore]'))).click();
   await work.locator('select[name=targetState]').selectOption('D');
-  const candidates = work.locator('select[name=candidate] option');
+  const candidates = work.locator('[data-action=chooseCandidate]');
   await expect(candidates).toHaveCount(2);
   await expect(
     work.locator('[data-enumerated-state-paths]').getByText('A → B → D', { exact: true }),
@@ -108,7 +111,7 @@ test('R4-C · Explorar mantiene rutas alternativas y una preferencia reversible'
   await expect(
     work.locator('[data-enumerated-state-paths]').getByText('A → C → D', { exact: true }),
   ).toBeVisible();
-  await work.locator('select[name=candidate]').selectOption({ index: 1 });
+  await candidates.filter({ hasText: 'A → C → D' }).click();
   await expect(work.locator('[data-edge-state=candidate]')).toHaveCount(2);
   const ranking = await command(work, 'rank');
   await ranking.locator('button').click();
@@ -130,11 +133,20 @@ test('R4-C · Evaluar vincula evidencia contradictoria, incomparabilidad y abste
   for (const title of ['QA referencia', 'QA alternativa']) {
     await fill(alternative, { title, description: 'Ensayo sintético y límites documentados' });
     await alternative.locator('button').click();
+    await work
+      .locator('.pt4-v00-panel [data-action=evaluationOption]')
+      .filter({ hasText: title })
+      .click();
     await expect(
       work.locator('[data-alternative-comparison] h5').filter({ hasText: title }),
     ).toBeVisible();
   }
+  await work
+    .locator('.pt4-v00-panel [data-action=evaluationOption]')
+    .filter({ hasText: 'QA referencia' })
+    .click();
   const hypothesis = await command(work, 'VAPI06');
+  await hypothesis.locator('[name=alternativeId]').selectOption({ index: 0 });
   await fill(hypothesis, {
     statement: 'Hipótesis de contraste',
     mechanism: 'Cambiar la ruta',
@@ -178,6 +190,10 @@ test('R4-C · Evaluar vincula evidencia contradictoria, incomparabilidad y abste
     });
     if (status === 'ABSTAINED') await evaluate.locator('[name=abstain]').check();
     await evaluate.locator('button').click();
+    await work
+      .locator('.pt4-v00-panel [data-action=evaluationOption]')
+      .filter({ hasText: index ? 'QA alternativa' : 'QA referencia' })
+      .click();
     await expect(work.locator(`[data-evaluation-status=${status}]`).last()).toBeVisible();
   }
   const decision = await command(work, 'VAPI09');
@@ -221,22 +237,20 @@ test('R4-C · Realizar y Valorar recuperan la primera detención, trazas y persp
   await work.locator('[data-region=work]').screenshot({ path: info.outputPath('C-realizar.png') });
 
   await instrument(work, 5);
-  const outcome = await command(work, 'VAPI13');
-  for (const [index, value] of [
-    [0, 'Dos pasos QA'],
-    [1, 'Un paso QA'],
-  ] as const) {
-    await outcome.locator('[name=execution_id]').selectOption({ index });
-    await fill(outcome, {
-      value,
-      unit: 'pasos',
-      observedAt: '2026-12-19',
-      source: 'Traza sintética QA',
-      uncertainty: 'Válido para el modelo de juguete',
+  for (const finalState of ['D', 'B']) {
+    const proposal = work.locator('[data-synthetic-proposal]').filter({
+      has: page
+        .locator('.pt4-outcome-heading strong')
+        .filter({ hasText: new RegExp(`^${finalState}$`) }),
     });
-    await outcome.locator('button').click();
+    await proposal.getByRole('button', { name: 'Revisar y registrar resultado sintético' }).click();
+    const editor = page.getByRole('dialog');
+    await expect(editor.locator('[data-outcome-source]')).toContainText('Motor TGCV');
+    await editor.getByRole('button', { name: 'Confirmar registro' }).click();
     await expect(
-      work.locator('[data-outcome-comparison]').getByText(value + ' pasos', { exact: true }),
+      work
+        .locator('[data-outcome-comparison]')
+        .getByText(finalState + ' Estado del modelo', { exact: true }),
     ).toBeVisible();
   }
   const assessment = await command(work, 'VAPI14');

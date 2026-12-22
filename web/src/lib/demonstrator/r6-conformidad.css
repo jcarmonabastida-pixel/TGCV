@@ -1018,7 +1018,7 @@ html[data-theme='dark'] .pt4-demo {
   overflow-wrap: anywhere;
 }
 
-.pt4-demo .pt4-outcome-facts > div:has([data-outcome-uncertainty]) {
+.pt4-demo .pt4-outcome-facts > div:has(:is([data-outcome-source], [data-outcome-uncertainty])) {
   grid-column: 1 / -1;
 }
 
@@ -1080,6 +1080,15 @@ html[data-theme='dark'] .pt4-demo {
 }
 
 @media (min-width: 768px) {
+  .pt4-demo [data-compare-pair] > section {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  .pt4-demo [data-compare-pair] > section > figure {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
   .pt4-demo .pt4-entrance .pt4-entries article {
     display: grid;
     grid-template-rows: subgrid;

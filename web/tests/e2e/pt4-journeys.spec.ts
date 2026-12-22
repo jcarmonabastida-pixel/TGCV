@@ -1,4 +1,5 @@
 import { expect, test, type Locator } from '@playwright/test';
+import { reveal } from '../pt4-controls';
 
 async function openDetails(details: Locator) {
   if ((await details.getAttribute('open')) === null)
@@ -53,8 +54,8 @@ test('R4-D · Diamond enlaza descubrimientos, diagnóstico, alternativas, traza 
   guide = await activity(work, 4);
   await guide.locator('[data-action=guidePaths]').click();
   await work.locator('select[name=targetState]').selectOption('D');
-  await expect(work.locator('select[name=candidate] option')).toHaveCount(2);
-  await work.locator('select[name=candidate]').selectOption({ index: 1 });
+  await expect(work.locator('[data-action=chooseCandidate]')).toHaveCount(2);
+  await work.locator('[data-action=chooseCandidate]').filter({ hasText: 'A → C → D' }).click();
   await expect(work.locator('[data-edge-state=candidate]')).toHaveCount(2);
   if (info.project.name === 'chromium-desktop')
     await work
@@ -65,6 +66,7 @@ test('R4-D · Diamond enlaza descubrimientos, diagnóstico, alternativas, traza 
   await work.locator('select[name=scenario]').selectOption('block_ac');
   await append(work, ['t_ac', 't_cd']);
   await expect(work.locator('[data-first-blocked]')).toContainText('Deshabilitada');
+  await reveal(work.locator('[data-action=removeStep]'));
   await work.locator('[data-action=removeStep]').nth(1).click();
   await work.locator('[data-action=removeStep]').first().click();
   await append(work, ['t_ab', 't_bd']);
@@ -83,8 +85,8 @@ test('R4-D · Diamond enlaza descubrimientos, diagnóstico, alternativas, traza 
   expect(download.suggestedFilename()).toMatch(/\.json$/);
 
   const revision = await work.locator('[data-region=session] p').innerText();
-  await work.locator('select[name=mode]').selectOption('free');
-  await work.locator('select[name=depth]').selectOption('detail');
+  await (await reveal(work.locator('select[name=mode]'))).selectOption('free');
+  await (await reveal(work.locator('select[name=depth]'))).selectOption('detail');
   await page.reload();
   await expect(page.locator('.pt4-entrance')).toBeVisible();
   await page.locator('[data-case=recover]').click();
@@ -92,7 +94,7 @@ test('R4-D · Diamond enlaza descubrimientos, diagnóstico, alternativas, traza 
   await expect(work.locator('[data-region=session] p')).toHaveText(revision);
   await expect(work.locator('select[name=scenario]')).toHaveValue('block_ac');
   await expect(work.locator('select[name=mode]')).toHaveValue('free');
-  await work.locator('select[name=mode]').selectOption('guided');
+  await (await reveal(work.locator('select[name=mode]'))).selectOption('guided');
   await expect(work.locator('[data-diamond-guide="7"] h5')).toBeVisible();
   await work.locator('[data-diamond-guide] [data-action=casePicker]').click();
   await page.locator('[data-case=recover]').click();
@@ -146,15 +148,22 @@ test('R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados fictici
 
   card = await go('ACT');
   await card.locator('[data-action=clinicPlan]').click();
-  const plan = page.getByRole('dialog', { name: 'Edit the proposed plan' });
-  await expect(plan.locator('[name=scope]')).toBeFocused();
-  await expect(plan.locator('[name=scope]')).toHaveValue(/four-week/);
+  const plan = page.getByRole('dialog');
+  await expect(plan.locator('[name=actions]')).toBeFocused();
+  await expect(work.locator('[data-plan-overview]')).toContainText('four-week');
+  await plan.getByRole('button', { name: 'Cancel' }).click();
+  await work.locator('[data-editor-key=plan-responsible]').click();
+  await expect(plan.locator('[name=responsible]')).toHaveValue(/Appointments coordination/);
   await plan.locator('[name=responsible]').fill('QA · proposed coordination');
   await plan.locator('[data-editor-confirm]').click();
-  await expect(work.getByRole('cell', { name: 'QA · proposed coordination' })).toBeVisible();
+  await expect(work.locator('[data-plan-overview]')).toContainText('QA · proposed coordination');
   await expect(work.locator('form[data-command=VAPI12]')).toHaveCount(0);
   await expect(work.locator('[data-action=simulateSteps]')).toHaveCount(0);
   await card.locator('[data-code=A7]').click();
+  await work
+    .locator('[data-region=work-document] [data-action=editArtifactSegment]')
+    .first()
+    .click();
   await work.locator('form[data-command=artifact] textarea').fill('QA A7 draft');
   await work.locator('[data-action=closeArtifact]').click();
 
@@ -172,20 +181,32 @@ test('R4-D · CLINIC-001 separa hipótesis, decisión, plan y resultados fictici
   if (info.project.name === 'chromium-desktop')
     await indicators.screenshot({ path: info.outputPath('D-CLINIC-EN-learn.png') });
   await card.locator('[data-code=A8]').click();
+  await work
+    .locator('[data-region=work-document] [data-action=editArtifactSegment]')
+    .first()
+    .click();
   await work.locator('form[data-command=artifact] textarea').fill('QA A8 draft');
   await work.locator('[data-action=closeArtifact]').click();
   card = await go('ACT');
   await card.locator('[data-code=A7]').click();
+  await work
+    .locator('[data-region=work-document] [data-action=editArtifactSegment]')
+    .first()
+    .click();
   await expect(work.locator('form[data-command=artifact] textarea')).toHaveValue('QA A7 draft');
   await work.locator('[data-action=closeArtifact]').click();
   card = await go('LEARN');
   await card.locator('[data-code=A8]').click();
+  await work
+    .locator('[data-region=work-document] [data-action=editArtifactSegment]')
+    .first()
+    .click();
   await expect(work.locator('form[data-command=artifact] textarea')).toHaveValue('QA A8 draft');
   await work.locator('[data-action=closeArtifact]').click();
 
   const revision = await work.locator('[data-region=session] p').innerText();
-  await work.locator('select[name=mode]').selectOption('free');
-  await work.locator('select[name=depth]').selectOption('detail');
+  await (await reveal(work.locator('select[name=mode]'))).selectOption('free');
+  await (await reveal(work.locator('select[name=depth]'))).selectOption('detail');
   await page.reload();
   await expect(page.locator('.pt4-entrance')).toBeVisible();
   await page.locator('[data-case=recover]').click();
@@ -202,7 +223,8 @@ test('R4-E · formularios laterales contenidos y recuperación operable', async 
   const work = page.locator('[data-workspace]');
   const sidebar = work.locator('details[data-region=context]');
   await openDetails(sidebar);
-  const session = sidebar.locator('details:has(> .pt4-session)');
+  const session = sidebar.locator('details[data-region=recovery]');
+  await reveal(session.locator(':scope > summary'));
   await openDetails(session);
   const checkContainment = () =>
     sidebar.evaluate((element) => {
@@ -286,10 +308,11 @@ test('R4-E · entrada visible con sesión previa y creación propia directa', as
   ).toBeVisible();
   await expect(entrance.locator('article')).toHaveCount(3);
   for (const article of await entrance.locator('article').all()) {
-    await expect(article.locator('p')).toHaveCount(2);
     await expect(article.locator('p').first()).not.toBeEmpty();
-    await expect(article.locator('p').last()).not.toBeEmpty();
+    await expect(article.getByRole('button').first()).toBeVisible();
+    await expect(article.getByRole('button').first()).not.toBeEmpty();
   }
+  await expect(entrance.locator('[data-case=recover]')).toBeVisible();
   await expect(work).toBeHidden();
 
   const create = async (label: string) => {
@@ -300,7 +323,7 @@ test('R4-E · entrada visible con sesión previa y creación propia directa', as
     await form.locator('[name=name]').fill(label);
     await form.locator('button').click();
     await expect(work.locator('[data-region=session] h3')).toHaveText(label);
-    await work.locator('select[name=representation]').selectOption('state');
+    await (await reveal(work.locator('select[name=representation]'))).selectOption('state');
     await expect(work.locator('[data-graph-item=S0]')).toBeVisible();
   };
 
