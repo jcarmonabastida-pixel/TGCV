@@ -282,17 +282,30 @@ test('R4-E · formularios laterales contenidos y recuperación operable', async 
   });
   await expect(recovery.locator('[data-recovery-file-name]')).toHaveText(filename);
   const viewport = page.viewportSize()!;
-  for (const width of [viewport.width >= 1280 ? 1279 : 1280, viewport.width]) {
-    const previousSidebar = await sidebar.elementHandle();
+  const depths = work.locator('select[name=depth]');
+  const originalDepth = await depths.inputValue();
+  const alternateDepth = originalDepth === 'detail' ? 'essential' : 'detail';
+  const alternateWidth = viewport.width >= 1280 ? 767 : 1280;
+  for (const [width, depth] of [
+    [alternateWidth, alternateDepth],
+    [viewport.width, originalDepth],
+  ] as const) {
     await page.setViewportSize({ ...viewport, width });
-    await expect.poll(() => previousSidebar!.evaluate((node) => node.isConnected)).toBe(false);
+    await expect.poll(() => page.evaluate(() => innerWidth)).toBe(width);
     await expect(recovery.locator('[data-recovery-file-name]')).toHaveText(filename);
+    const previousSidebar = await sidebar.elementHandle();
+    await (await reveal(depths)).selectOption(depth);
+    await expect(work.locator('[data-r6-layout]')).toHaveAttribute('data-depth', depth);
+    await expect.poll(() => previousSidebar!.evaluate((node) => node.isConnected)).toBe(false);
+    await openDetails(sidebar);
+    await reveal(session.locator(':scope > summary'));
+    await openDetails(session);
+    await expect(recovery.locator('[data-recovery-file-name]')).toHaveText(filename);
+    await expect
+      .poll(() => file.evaluate((input) => (input as HTMLInputElement).files?.[0]?.name))
+      .toBe(filename);
+    await expect.poll(checkContainment).toEqual({ outside: [], overlaps: false, reflow: true });
   }
-  await openDetails(sidebar);
-  await reveal(session.locator(':scope > summary'));
-  await openDetails(session);
-  await expect(recovery.locator('[data-recovery-file-name]')).toHaveText(filename);
-  await expect.poll(checkContainment).toEqual({ outside: [], overlaps: false, reflow: true });
   await session.screenshot({ path: info.outputPath('E-sesion-' + info.project.name + '.png') });
 
   await recovery.locator('button').click();

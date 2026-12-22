@@ -67,6 +67,7 @@ on:
           - final
           - correcciones-finales
           - final-firefox
+          - revalidacion-final
 
       r6_e2e_filter:
         description: Expresión Playwright con las pruebas que requieren revalidación R6
@@ -84,22 +85,26 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: ${{ (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase == 'final-firefox') && fromJSON('["firefox"]') || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase == 'correcciones-finales') && fromJSON('["chromium","webkit"]') || ((inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'A') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E') || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase != 'final')) && fromJSON('["chromium"]') || fromJSON('["chromium","firefox","webkit"]') }}
+        browser: ${{ (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase == 'final-firefox') && fromJSON('["firefox"]') || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase == 'correcciones-finales') && fromJSON('["chromium","webkit"]') || ((inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'A') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E') || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase != 'final' && inputs.r6_phase != 'revalidacion-final')) && fromJSON('["chromium"]') || fromJSON('["chromium","firefox","webkit"]') }}
     defaults:
       run:
         shell: bash
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
-      R6_FINAL: ${{ (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && (inputs.r6_phase == 'final' || inputs.r6_phase == 'correcciones-finales' || inputs.r6_phase == 'final-firefox')) }}
+      R6_FINAL: ${{ (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && (inputs.r6_phase == 'final' || inputs.r6_phase == 'correcciones-finales' || inputs.r6_phase == 'final-firefox' || inputs.r6_phase == 'revalidacion-final')) }}
     steps:
       - name: Validar entradas
         env:
           CANDIDATE_BRANCH: ${{ inputs.candidate_branch }}
           CANDIDATE_SHA: ${{ inputs.candidate_sha }}
           MODE: ${{ inputs.mode }}
+          R6_PHASE: ${{ inputs.r6_phase }}
         run: |
           git check-ref-format "refs/heads/$CANDIDATE_BRANCH"
           [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$R6_PHASE" == revalidacion-final ]]; then
+            [[ "$MODE" == pt4 && "$CANDIDATE_BRANCH" == web/pt4-demostrador-integrado-r6-conformidad ]]
+          fi
           case "$MODE" in
             e2e|a11y|full|foundations|moi|book|cta|conecta|conecta-limites|f1|f1-corrective|f1-wordmark|pt4) ;;
             *) exit 1 ;;
@@ -177,7 +182,7 @@ jobs:
           node --test scripts/book-sync/*.test.mjs
 
       - name: Probar motor y expediente PT4
-        if: inputs.mode == 'pt4' && matrix.browser == 'chromium' && (inputs.candidate_branch != 'web/pt4-demostrador-integrado-r6-conformidad' || env.R6_FINAL == 'true') && (inputs.candidate_branch != 'web/pt4-demostrador-integrado-r4-cd' || inputs.r4_phase == 'E')
+        if: inputs.mode == 'pt4' && matrix.browser == 'chromium' && inputs.r6_phase != 'revalidacion-final' && (inputs.candidate_branch != 'web/pt4-demostrador-integrado-r6-conformidad' || env.R6_FINAL == 'true') && (inputs.candidate_branch != 'web/pt4-demostrador-integrado-r4-cd' || inputs.r4_phase == 'E')
         working-directory: web
         run: |
           npm run test -- src/lib/demonstrator
@@ -186,7 +191,7 @@ jobs:
           node ../qa/pt4-i0/browser-fixtures.mjs
 
       - name: Verificar la web integrada y las referencias R2
-        if: inputs.mode == 'pt4' && (env.R6_FINAL == 'true' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E') || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive') && matrix.browser == 'chromium'
+        if: inputs.mode == 'pt4' && inputs.r6_phase != 'revalidacion-final' && (env.R6_FINAL == 'true' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase == 'E') || inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive') && matrix.browser == 'chromium'
         working-directory: web
         env:
           CANDIDATE_BRANCH: ${{ inputs.candidate_branch }}
@@ -350,7 +355,7 @@ jobs:
             fi
             if [[ "$R6_FINAL" == true ]]; then
               accessibility=()
-              if [[ "$R6_PHASE" == correcciones-finales ]]; then
+              if [[ "$R6_PHASE" == correcciones-finales || "$R6_PHASE" == revalidacion-final ]]; then
                 test -n "$R6_E2E_FILTER"
                 extra+=(--grep "$R6_E2E_FILTER")
               elif [[ "$BROWSER" == chromium ]]; then
@@ -460,7 +465,7 @@ jobs:
 
       - name: Comparar carga y operaciones R2 con la base
         if: >-
-          ${{ !cancelled() && inputs.mode == 'pt4' && matrix.browser == 'chromium' &&
+          ${{ !cancelled() && inputs.mode == 'pt4' && matrix.browser == 'chromium' && inputs.r6_phase != 'revalidacion-final' &&
           (success() || ((inputs.candidate_branch == 'web/pt4-demostrador-integrado-r5-interactive' || env.R6_FINAL == 'true') && steps.e2e.outcome == 'failure' && steps.sandbox.outcome == 'success')) &&
           (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r2-fid' ||
            inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' ||
@@ -527,7 +532,7 @@ jobs:
       - name: Ejecutar accesibilidad
         id: a11y
         timeout-minutes: ${{ (inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta') && 15 || 6 }}
-        if: ${{ !cancelled() && steps.sandbox.outcome == 'success' && (inputs.mode == 'a11y' || inputs.mode == 'full' || inputs.mode == 'moi' || inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || env.R6_FINAL == 'true') }}
+        if: ${{ !cancelled() && steps.sandbox.outcome == 'success' && inputs.r6_phase != 'revalidacion-final' && (inputs.mode == 'a11y' || inputs.mode == 'full' || inputs.mode == 'moi' || inputs.mode == 'book' || inputs.mode == 'cta' || inputs.mode == 'conecta' || env.R6_FINAL == 'true') }}
         working-directory: ${{ steps.book.outputs.web || 'web' }}
         env:
           MODE: ${{ inputs.mode }}
