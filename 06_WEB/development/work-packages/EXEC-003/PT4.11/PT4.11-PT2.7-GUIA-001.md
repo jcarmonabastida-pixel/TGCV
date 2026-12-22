@@ -15,3 +15,9 @@ Candidato `web/pt4-guide-001`; borrador de texto y navegación `20e4af6043317b8f
 - Aceptación editorial humana de la guía y técnica de integración; integración en `web/integration-current-001` solo tras aceptación expresa. Actualizar TRACK al cierre, sin publicar en main.
 
 Aplicar DEC-WEB-GOV-004: acciones autónomas, seguimiento de runs por Dirección, sin ciclos de prueba innecesarios.
+
+## Revisión de Dirección · 2026-12-22
+
+- Run [51061873011](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/51061873011) PASS en los cuatro perfiles de guía ES/EN escritorio/móvil, SHA `8da21780a6d4a31931d85bacc1663a2b763e679a`, incluyendo axe del contenido y tablas accesibles por teclado.
+- Dirección considera favorable la guía («La guía está bien») y solicita un CTA coherente con los demás de la web: verde TG y flecha editorial, arriba a la derecha de la entrada del demostrador cuando el ancho lo permite; reflujo bajo el encabezado en pantallas estrechas.
+- Correctivo visual aislado en `62d012fa395fb9797c491306de280cfc7aa6ec0d`: solo IntegratedDemonstrator.astro; sin cambios de texto, destino, guía, motor ni expediente. Pendiente comprobar visualmente el CTA y autorización de integración. No repetir acumulativa de R6.
