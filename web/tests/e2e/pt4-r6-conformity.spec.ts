@@ -38,19 +38,26 @@ async function assertSurface(page: Page, heading: string) {
   }));
   expect(box.width).toBeLessThanOrEqual(box.viewport);
   expect(box.main).toBeGreaterThan(box.layout / 2);
-  const railFits = await page.locator('[data-region="instruments"]').evaluate((rail) => {
+  const railOverflow = await page.locator('[data-region="instruments"]').evaluate((rail) => {
     const bounds = rail.getBoundingClientRect();
-    return [...rail.querySelectorAll('button, summary')].every((control) => {
-      if (!control.getClientRects().length) return true;
-      const box = control.getBoundingClientRect();
-      return (
-        box.left >= bounds.left - 1 &&
-        box.right <= bounds.right + 1 &&
-        control.scrollWidth <= control.clientWidth + 1
-      );
-    });
+    return [...rail.querySelectorAll('button, summary')]
+      .filter((control) => control.checkVisibility({ contentVisibilityAuto: true }))
+      .flatMap((control) => {
+        const box = control.getBoundingClientRect();
+        return box.left >= bounds.left - 1 &&
+          box.right <= bounds.right + 1 &&
+          control.scrollWidth <= control.clientWidth + 1
+          ? []
+          : [
+              {
+                label: control.textContent?.trim(),
+                width: control.clientWidth,
+                content: control.scrollWidth,
+              },
+            ];
+      });
   });
-  expect(railFits).toBe(true);
+  expect(railOverflow).toEqual([]);
 }
 
 function instrument(page: Page, name: string) {

@@ -298,6 +298,7 @@ html[data-theme='dark'] .pt4-demo {
 .pt4-demo [data-r6-layout] .pt4-tools {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 4px;
   padding: 0;
   margin: 0;
@@ -307,6 +308,13 @@ html[data-theme='dark'] .pt4-demo {
   border-color: transparent;
   text-align: start;
   padding: 9px 10px;
+}
+
+.pt4-demo [data-r6-layout] > .pt4-instrument-picker :is(button, summary) {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .pt4-demo [data-r6-layout] .pt4-tools button[aria-pressed='true'] {
@@ -1094,11 +1102,7 @@ html[data-theme='dark'] .pt4-demo {
     padding-inline: 8px;
   }
   .pt4-demo [data-r6-layout] > .pt4-instrument-picker :is(button, summary) {
-    max-inline-size: 100%;
-    min-inline-size: 0;
     padding-inline: 7px;
-    white-space: normal;
-    overflow-wrap: anywhere;
   }
   .pt4-demo [data-r6-layout] > .pt4-instrument {
     padding: 14px;
