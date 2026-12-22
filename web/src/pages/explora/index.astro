@@ -3,7 +3,7 @@ import '@fontsource/ibm-plex-sans/700.css';
 
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
-import { exploreRoutes, investigateRoutes, learnRoutes, experimentRoutes, homeRoutes, type Locale } from '../../lib/site-navigation';
+import { exploreRoutes, investigateRoutes, learnRoutes, experimentRoutes, type Locale } from '../../lib/site-navigation';
 import { exploreContent } from '../../lib/explore-content';
 interface Props {
   lang?: Locale;
@@ -196,7 +196,7 @@ const anchor = es ? 'perspectiva' : 'perspective';
               </div>
             </div>
             <figcaption>{t.change}</figcaption>
-            <a class="playground-link" href={homeRoutes[lang] + '#playground'}>
+            <a class="playground-link" href={experimentRoutes[lang] + '#demonstrator'}>
               {t.demo}
             </a>
           </figure>

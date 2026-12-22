@@ -27,9 +27,9 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('.intro img')).toHaveJSProperty('naturalWidth', 1672);
     await expect(page.locator('main svg[role=img]')).toHaveCount(2);
     await expect(page.locator('.panel strong')).toHaveText(t.environments.map((row) => row[3]));
-    const playground = page.getByRole('link', { name: t.demo, exact: true });
-    await expect(playground).toHaveAttribute('href', homeRoutes[lang] + '#playground');
-    await expect(playground).toBeEnabled();
+    const demonstrator = page.getByRole('link', { name: t.demo, exact: true });
+    await expect(demonstrator).toHaveAttribute('href', experimentRoutes[lang] + '#demonstrator');
+    await expect(demonstrator).toBeEnabled();
     const experiment = page.locator('main .closing').getByRole('link', { name: t.experiment, exact: true });
     await expect(experiment).toHaveAttribute('href', experimentRoutes[lang]);
     await expect(experiment).toBeEnabled();
@@ -46,11 +46,11 @@ for (const lang of ['es', 'en'] as const) {
     await expect(footerBrand).toHaveText(await brand.innerText(), { useInnerText: true });
     await brand.click();
     await expect(page).toHaveURL(homeRoutes[other]);
-    // Both destinations are live and localized, without conflating the Playground and the demonstrator.
+    // Both localized CTAs reach Experimenta; the diagram CTA targets the demonstrator directly.
     await page.goto(exploreRoutes[lang]);
-    await playground.press('Enter');
-    await expect(page).toHaveURL(homeRoutes[lang] + '#playground');
-    await expect(page.locator('#playground .pg')).toBeVisible();
+    await demonstrator.press('Enter');
+    await expect(page).toHaveURL(experimentRoutes[lang] + '#demonstrator');
+    await expect(page.locator('section[aria-labelledby="demonstrator"]')).toBeVisible();
     await page.goto(exploreRoutes[lang]);
     await experiment.press('Enter');
     await expect(page).toHaveURL(experimentRoutes[lang]);
