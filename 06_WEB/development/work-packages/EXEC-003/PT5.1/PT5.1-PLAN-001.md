@@ -1,6 +1,6 @@
 # PT5.1-PLAN-001 · Candidata privada, manifiesto y acta integrada
 
-Fecha: 2026-12-22. Dirección solicita abordar el último WP y disponer de una única web integrada para comprobar funcionalidad, navegación y experiencia, con Libro, Pagefind, corpus legal pendiente de datos y contacto aún inactivo. Referencia técnica base 862830e9b881dc13767c33edb1509bf907423f94, rama web/integration-current-001. Sin autorización de publicación ni traslado a main.
+Fecha: 2026-12-22. Dirección solicita abordar el último WP y disponer de una única web integrada para comprobar funcionalidad, navegación y experiencia, con Libro, Pagefind, corpus legal pendiente de datos y contacto aún inactivo. Referencia técnica base inicialmente 862830e9b881dc13767c33edb1509bf907423f94; candidata acumulativa actual a92c9a1cfe1c5bc5157e4cf37059fb9529c19379 (correctivo CTA Explora autorizado antes de recepción), rama web/integration-current-001. Sin autorización de publicación ni traslado a main.
 
 ## Criterio y orden de ejecución
 
@@ -20,3 +20,8 @@ Fecha: 2026-12-22. Dirección solicita abordar el último WP y disponer de una �
 - **Main:** futura decisión expresa de Dirección; contrastar divergencias y estrategia de integración y preservar trazabilidad. Promover código no equivale a permiso de desplegar; mantener bloqueos hasta habilitación expresa.
 
 El objetivo de PT5.1 es cerrar el desarrollo y recepción integrada con reservas delimitadas; el cierre no equivale a afirmar que solo faltan los datos jurídicos ni que la web está lista para publicación. El alcance se ajusta al WP canónico (candidata, manifiesto, enlaces, paridad e independencia organizativa); la infraestructura pendiente bloquea publicación, no desarrollo previo.
+
+
+## DEC-WEB-CTA-EXPLORA-PT5.1-001 · 2026-12-22
+
+Dirección autoriza rectificar únicamente el destino del CTA bajo el diagrama A/B en Explora: «Experimenta cómo cambian las posibilidades de transformación →» / «Experiment with how transformation possibilities change →» apunta ahora a `/experimenta/#demonstrator` / `/en/experiment/#demonstrator`, directamente al Demostrador Integrado TGCV ya aceptado. Sustituye la decisión anterior que enlazaba al Playground de Home; este último permanece intacto y diferenciado como experiencia introductoria. No cambian copy, estilo, ubicación, CTA de cierre ni rutas. [Candidato a92c9a1c](https://github.com/jcarmonabastida-pixel/TGCV/commit/a92c9a1cfe1c5bc5157e4cf37059fb9529c19379) integrado por fast-forward verificado desde 862830e9, dos archivos (componente ES/EN compartido y prueba E2E actualizada), sin nueva ejecución de QA. Verificación focalizada en la compilación privada PT5.1, pendiente de recepción. No se toca main, publicación ni gates.

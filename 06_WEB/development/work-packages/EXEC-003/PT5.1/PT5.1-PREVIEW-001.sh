@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # PT5.1 local private review only. Never publish or copy dist to a hosting service.
 set -euo pipefail
-SHA="862830e9b881dc13767c33edb1509bf907423f94"
-BASE="${1:-/tmp/tgcv-starlight-Qc4miS/web}"
+SHA="a92c9a1cfe1c5bc5157e4cf37059fb9529c19379"
+BASE="${1:?Provide clean web directory of exact candidate worktree}"
 PORT="${2:-4384}"
 [[ "$PORT" =~ ^[0-9]+$ ]]
 cd "$BASE"
@@ -99,6 +99,12 @@ class Parser(HTMLParser):
 pages={}
 for f in html:
     x=Parser(); x.feed(f.read_text()); pages[f.resolve()]=x
+cta_routes={'/explora/':'/experimenta/#demonstrator','/en/explore/':'/en/experiment/#demonstrator'}
+for source,dest in cta_routes.items():
+    assert dest in pages[resolve(source)].refs, (source,dest)
+    url=urlsplit(dest)
+    assert url.fragment in pages[resolve(url.path)].ids, dest
+print('CTA Explora ES/EN to demonstrator: PASS')
 issues=[]; count=0; external=0
 for f,x in pages.items():
     route='/'+f.relative_to(dist).as_posix()

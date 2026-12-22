@@ -646,3 +646,8 @@ Dirección confirma la navegación y el espacio legal en desarrollo y responde �
 ## PT5.1-PLAN-001 · 2026-12-22
 
 Dirección solicita la recepción final mediante candidata privada integral con Libro PREVIEW_ONLY, Pagefind y los ocho borradores legales, sin habilitar contacto ni alterar los gates del árbol consolidado. Se prepara procedimiento de derivación local aislada, manifiesto, revisión de enlaces/paridad y triage de reservas; sin publicar ni promover a main. [Plan y procedimiento](https://github.com/jcarmonabastida-pixel/TGCV/blob/strategy/tgcv-web-master/06_WEB/development/work-packages/EXEC-003/PT5.1/PT5.1-PLAN-001.md). PT5.1 en preparación; pendiente recepción y aceptación expresa, TRACK 45/46 cerrado hasta nuevo hecho aceptado.
+
+
+## DEC-WEB-CTA-EXPLORA-PT5.1-001 · 2026-12-22
+
+Dirección autoriza rectificar únicamente el destino del CTA bajo el diagrama A/B en Explora: «Experimenta cómo cambian las posibilidades de transformación →» / «Experiment with how transformation possibilities change →» apunta ahora a `/experimenta/#demonstrator` / `/en/experiment/#demonstrator`, directamente al Demostrador Integrado TGCV ya aceptado. Sustituye la decisión anterior que enlazaba al Playground de Home; este último permanece intacto y diferenciado como experiencia introductoria. No cambian copy, estilo, ubicación, CTA de cierre ni rutas. [Candidato a92c9a1c](https://github.com/jcarmonabastida-pixel/TGCV/commit/a92c9a1cfe1c5bc5157e4cf37059fb9529c19379) integrado por fast-forward verificado desde 862830e9, dos archivos (componente ES/EN compartido y prueba E2E actualizada), sin nueva ejecución de QA. Verificación focalizada en la compilación privada PT5.1, pendiente de recepción. No se toca main, publicación ni gates.
