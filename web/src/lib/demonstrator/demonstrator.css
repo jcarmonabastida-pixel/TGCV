@@ -912,7 +912,11 @@ main:has(.pt4-active) > .hero,
 .pt4-demo .pt4-context-editor[data-anchored] {
   position: fixed;
   inset: auto;
-  inset-block-start: var(--pt4-editor-top, 1rem);
+  inset-block-start: clamp(
+    0.75rem,
+    var(--pt4-editor-top, 1rem),
+    max(0.75rem, calc(100dvh - var(--pt4-editor-height, 0px) - 0.75rem))
+  );
   inset-inline-start: var(--pt4-editor-left, 1rem);
   margin: 0;
 }

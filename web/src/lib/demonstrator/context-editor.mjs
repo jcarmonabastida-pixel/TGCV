@@ -22,10 +22,10 @@ export function createContextEditor(root, { confirmLabel, cancelLabel }) {
   cancel.textContent = cancelLabel;
   let current;
   let saving = false;
+  let anchorRect;
 
   function position() {
-    const anchor = current?.anchor();
-    const rect = anchor?.getBoundingClientRect();
+    const rect = anchorRect;
     const anchored =
       rect && window.innerWidth >= 768 && rect.bottom > 0 && rect.top < window.innerHeight;
     dialog.toggleAttribute('data-anchored', Boolean(anchored));
@@ -45,7 +45,9 @@ export function createContextEditor(root, { confirmLabel, cancelLabel }) {
     );
     dialog.style.setProperty('--pt4-editor-left', left + 'px');
     dialog.style.setProperty('--pt4-editor-top', top + 'px');
+    dialog.style.setProperty('--pt4-editor-height', height + 'px');
   }
+  const measured = new window.ResizeObserver(position);
 
   function report(message = '', error = false) {
     feedback.textContent = message;
@@ -66,13 +68,14 @@ export function createContextEditor(root, { confirmLabel, cancelLabel }) {
       report(current.error(error), true);
       confirm.disabled = true;
     }
-    position();
   }
 
   function close() {
     const editor = current;
     if (!editor) return;
     current = undefined;
+    anchorRect = undefined;
+    measured.disconnect();
     window.removeEventListener('resize', position);
     dialog.close();
     editor.closed();
@@ -82,7 +85,6 @@ export function createContextEditor(root, { confirmLabel, cancelLabel }) {
   }
 
   form.addEventListener('change', preview);
-  form.addEventListener('toggle', position, true);
   form.addEventListener(
     'invalid',
     (event) => {
@@ -118,16 +120,19 @@ export function createContextEditor(root, { confirmLabel, cancelLabel }) {
     open(editor) {
       if (current) return;
       current = editor;
+      anchorRect = editor.anchor()?.getBoundingClientRect();
       dialog.querySelector('h4').textContent = editor.title;
       confirm.textContent = editor.confirmLabel ?? confirmLabel;
       if (typeof editor.fields === 'string') fields.innerHTML = editor.fields;
       else fields.replaceChildren(editor.fields);
       dialog.showModal();
       preview();
+      position();
+      measured.observe(dialog);
       const focus =
         fields.querySelector('[data-editor-focus]') ??
         [...fields.querySelectorAll('input:not([type="hidden"]), select, textarea')].find(
-          (field) => !field.closest('[hidden]'),
+          (field) => !field.closest('[hidden]') && field.getClientRects().length,
         );
       focus?.focus({ preventScroll: true });
       window.addEventListener('resize', position);

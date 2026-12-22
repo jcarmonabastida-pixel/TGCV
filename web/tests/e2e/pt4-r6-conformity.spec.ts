@@ -3,6 +3,7 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test';
 
 const source = process.env.TGCV_R6_CONFORMITY_HTML;
 test.skip(!source, 'La revisión integral requiere el HTML aprobado verificado por blob.');
+test.use({ hasTouch: true });
 
 async function capture(page: Page, info: TestInfo, name: string) {
   const saved = await page.evaluate(async () => {
@@ -128,7 +129,7 @@ test('Diamond · modelo, intervención, alcance y simulación', async ({ page },
   for (const key of ['diamond-edge', 'diamond-control', 'diamond-inspector']) {
     const trigger = page.locator(`[data-editor-key="${key}"]`);
     if (key === 'diamond-edge') await trigger.press('Enter');
-    else if (info.project.use.hasTouch) await trigger.tap();
+    else if (info.project.name.endsWith('mobile')) await trigger.tap();
     else await trigger.click();
     await expect(editor.getByRole('status')).toContainText(
       '4 estados alcanzables · 2 trayectorias',

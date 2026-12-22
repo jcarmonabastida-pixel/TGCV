@@ -422,6 +422,17 @@ export async function mountDemo(root, lang) {
         )
         .map((entry) => [entry.instrument, entry.result]),
     );
+    if (context.state && context.interaction.instrument === 1 && !local.results[1]) {
+      const state = context.state;
+      const comparison = Object.values(state.computations).findLast(
+        (record) =>
+          record.kind === 'FCAPI10' &&
+          state.validity[record.id] !== 'STALE' &&
+          record.output?.scenario_refs?.[0]?.id === local.referenceId &&
+          record.output?.scenario_refs?.[1]?.id === context.interaction.scenario,
+      );
+      if (comparison) local.results[1] = { output: comparison.output };
+    }
     const accessObservation = visibleObservations.findLast(
       (entry) => entry.result.operationId === 'FCAPI08',
     );
