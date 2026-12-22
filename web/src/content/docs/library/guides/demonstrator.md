@@ -11,11 +11,14 @@ No es necesario dominar la teoría antes de comenzar. Elige un caso, modifica un
 
 ## Elige tu punto de partida
 
-| Entrada | Qué puedes descubrir |
-| --- | --- |
-| **Descubrir nuevas posibilidades** · Diamond | Cómo una intervención altera las posibilidades accesibles de un modelo. |
-| **Construir valor en contexto** · CLINIC-001 | Cómo relacionar intenciones, alternativas, evidencia, decisiones y aprendizaje. |
-| **Trabajar con tus modelos** · Caso propio | Cómo construir un modelo de un sistema y desarrollar tu propio expediente. |
+<table tabindex="0" aria-label="Entradas del demostrador">
+<thead><tr><th scope="col">Entrada</th><th scope="col">Qué puedes descubrir</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Descubrir nuevas posibilidades</strong> · Diamond</th><td>Cómo una intervención altera las posibilidades accesibles de un modelo.</td></tr>
+<tr><th scope="row"><strong>Construir valor en contexto</strong> · CLINIC-001</th><td>Cómo relacionar intenciones, alternativas, evidencia, decisiones y aprendizaje.</td></tr>
+<tr><th scope="row"><strong>Trabajar con tus modelos</strong> · Caso propio</th><td>Cómo construir un modelo de un sistema y desarrollar tu propio expediente.</td></tr>
+</tbody>
+</table>
 
 ![Las tres entradas del demostrador: Diamond, caso clínico y caso propio.](/assets/guide-demonstrator/es-entrada.png)
 
@@ -29,14 +32,17 @@ Las fases ALIGN, SENSE, CONNECT, DESIGN, DECIDE, ACT y LEARN orientan el trabajo
 
 ## Los seis instrumentos
 
-| Instrumento | Pregunta que ayuda a responder | Qué obtienes |
-| --- | --- | --- |
-| Modelizar | ¿Cómo representamos el sistema? | Elementos y relaciones del sistema de valor (VSM), o un modelo computacional cuando existe una formalización válida. |
-| Experimentar | ¿Qué cambia si intervenimos? | Una variante y su comparación con la referencia preservada. |
-| Explorar | ¿Qué posibilidades abre el modelo? | Estados alcanzables, rutas y trayectorias candidatas en el contexto elegido. |
-| Evaluar | ¿Qué alternativas son pertinentes? | Observaciones por criterio, contexto y observador; fundamentos y límites. |
-| Realizar | ¿Qué ocurre al recorrer una secuencia o proponer una actuación? | Traza simulada o propuesta de plan; una realización efectiva exige un registro y autorización separados. |
-| Valorar | ¿Qué significa el resultado y qué aprendemos? | Resultados, valoraciones contextualizadas y aprendizaje. |
+<table tabindex="0" aria-label="Los seis instrumentos del demostrador">
+<thead><tr><th scope="col">Instrumento</th><th scope="col">Pregunta que ayuda a responder</th><th scope="col">Qué obtienes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Modelizar</th><td>¿Cómo representamos el sistema?</td><td>Elementos y relaciones del sistema de valor (VSM), o un modelo computacional cuando existe una formalización válida.</td></tr>
+<tr><th scope="row">Experimentar</th><td>¿Qué cambia si intervenimos?</td><td>Una variante y su comparación con la referencia preservada.</td></tr>
+<tr><th scope="row">Explorar</th><td>¿Qué posibilidades abre el modelo?</td><td>Estados alcanzables, rutas y trayectorias candidatas en el contexto elegido.</td></tr>
+<tr><th scope="row">Evaluar</th><td>¿Qué alternativas son pertinentes?</td><td>Observaciones por criterio, contexto y observador; fundamentos y límites.</td></tr>
+<tr><th scope="row">Realizar</th><td>¿Qué ocurre al recorrer una secuencia o proponer una actuación?</td><td>Traza simulada o propuesta de plan; una realización efectiva exige un registro y autorización separados.</td></tr>
+<tr><th scope="row">Valorar</th><td>¿Qué significa el resultado y qué aprendemos?</td><td>Resultados, valoraciones contextualizadas y aprendizaje.</td></tr>
+</tbody>
+</table>
 
 Selecciona un elemento del lienzo para consultar sus propiedades en **Contexto e inspector**. Usa **Ajustar** y **Ampliar** para examinar los grafos. Cuando una acción requiera confirmación, revisa su contenido antes de registrarla. En pantallas estrechas los instrumentos y el inspector se reorganizan; también puedes navegar con teclado, activar controles con Enter o Espacio y cancelar un diálogo con Escape.
 
@@ -53,10 +59,13 @@ Selecciona un elemento del lienzo para consultar sus propiedades en **Contexto e
 
 *La intervención conserva la referencia y abre una trayectoria adicional.*
 
-| | Referencia | Variante |
-| --- | ---: | ---: |
-| Estados alcanzables desde A | 3 | 4 |
-| Trayectorias candidatas hacia D | 1 | 2 |
+<table tabindex="0" aria-label="Comparación Diamond: referencia y variante">
+<thead><tr><th scope="col">Indicador</th><th scope="col">Referencia</th><th scope="col">Variante</th></tr></thead>
+<tbody>
+<tr><th scope="row">Estados alcanzables desde A</th><td>3</td><td>4</td></tr>
+<tr><th scope="row">Trayectorias candidatas hacia D</th><td>1</td><td>2</td></tr>
+</tbody>
+</table>
 
 5. En **Explorar**, selecciona origen A y objetivo D. Examina A → B → D y A → C → D. Cambia el objetivo a C: A → C aparece como ruta a un estado intermedio, no como una candidata completa hacia D; el contador de candidatas que terminan en C es 0 en este ejemplo.
 
@@ -105,11 +114,14 @@ En LEARN / **Valorar**, selecciona un indicador y cambia la perspectiva entre or
 
 *Los indicadores conservan sus cifras al cambiar de perspectiva; las limitaciones siguen visibles.*
 
-| Indicador ficticio | Referencia | Seguimiento |
-| --- | ---: | ---: |
-| Demoras | 28 % (56/200) | 18 % (36/200) |
-| Prioridad a tiempo | 96 % (48/50) | 96 % (48/50) |
-| Devoluciones | 15 % (30/200) | 12 % (24/200) |
+<table tabindex="0" aria-label="Indicadores ficticios CLINIC-001">
+<thead><tr><th scope="col">Indicador ficticio</th><th scope="col">Referencia</th><th scope="col">Seguimiento</th></tr></thead>
+<tbody>
+<tr><th scope="row">Demoras</th><td>28 % (56/200)</td><td>18 % (36/200)</td></tr>
+<tr><th scope="row">Prioridad a tiempo</th><td>96 % (48/50)</td><td>96 % (48/50)</td></tr>
+<tr><th scope="row">Devoluciones</th><td>15 % (30/200)</td><td>12 % (24/200)</td></tr>
+</tbody>
+</table>
 
 Dos ventanas ficticias de cuatro semanas. El denominador de prioridad es supuesto; la carga carece de medida comparable y la cobertura y equidad están sin determinar. No tomes estas diferencias por evidencia empírica, prueba de seguridad o efecto causal.
 
@@ -135,16 +147,19 @@ Registra en A8 qué has aprendido, qué preguntas permanecen abiertas y qué sig
 
 El expediente A1–A8 organiza el razonamiento, no sustituye al modelo ni acredita por sí mismo el valor de una intervención.
 
-| Documento | Contenido |
-| --- | --- |
-| A1 | Intención de valor |
-| A2 | Oportunidad de valor |
-| A3 | Modelo del sistema de valor |
-| A4 | Hipótesis y alternativas |
-| A5 | Registro de evidencia |
-| A6 | Decisión de valor |
-| A7 | Plan y registro de realización |
-| A8 | Registro de aprendizaje |
+<table tabindex="0" aria-label="Documentos del expediente A1–A8">
+<thead><tr><th scope="col">Documento</th><th scope="col">Contenido</th></tr></thead>
+<tbody>
+<tr><th scope="row">A1</th><td>Intención de valor</td></tr>
+<tr><th scope="row">A2</th><td>Oportunidad de valor</td></tr>
+<tr><th scope="row">A3</th><td>Modelo del sistema de valor</td></tr>
+<tr><th scope="row">A4</th><td>Hipótesis y alternativas</td></tr>
+<tr><th scope="row">A5</th><td>Registro de evidencia</td></tr>
+<tr><th scope="row">A6</th><td>Decisión de valor</td></tr>
+<tr><th scope="row">A7</th><td>Plan y registro de realización</td></tr>
+<tr><th scope="row">A8</th><td>Registro de aprendizaje</td></tr>
+</tbody>
+</table>
 
 Puedes consultar las secciones en lectura y editar las que necesites. Distingue borradores, registros confirmados y decisiones autorizadas.
 

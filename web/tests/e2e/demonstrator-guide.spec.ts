@@ -36,6 +36,12 @@ for (const locale of locales) {
       await expect(editorialLink).toHaveAttribute('href', path);
       expect((await page.request.get(path)).ok()).toBe(true);
     }
+    const tables = main.locator('table[tabindex="0"][aria-label]');
+    await expect(tables).toHaveCount(5);
+    for (const table of await tables.all()) {
+      await table.focus();
+      await expect(table).toBeFocused();
+    }
     const report = await new AxeBuilder({ page }).include('main')
       .withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
     await test.info().attach('guide-axe', { body: JSON.stringify(report, null, 2), contentType: 'application/json' });

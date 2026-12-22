@@ -11,11 +11,14 @@ You do not need to master the theory before starting. Choose a case, change a co
 
 ## Choose your starting point
 
-| Entry | What you can discover |
-| --- | --- |
-| **Discover new possibilities** · Diamond | How an intervention changes the accessible possibilities of a model. |
-| **Build value in context** · CLINIC-001 | How to connect intentions, alternatives, evidence, decisions and learning. |
-| **Work with your own models** · Own case | How to build a system model and develop your own case record. |
+<table tabindex="0" aria-label="Demonstrator entries">
+<thead><tr><th scope="col">Entry</th><th scope="col">What you can discover</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Discover new possibilities</strong> · Diamond</th><td>How an intervention changes the accessible possibilities of a model.</td></tr>
+<tr><th scope="row"><strong>Build value in context</strong> · CLINIC-001</th><td>How to connect intentions, alternatives, evidence, decisions and learning.</td></tr>
+<tr><th scope="row"><strong>Work with your own models</strong> · Own case</th><td>How to build a system model and develop your own case record.</td></tr>
+</tbody>
+</table>
 
 ![Three demonstrator entries: Diamond, clinical case and own case.](/assets/guide-demonstrator/en-entrada.png)
 
@@ -29,14 +32,17 @@ ALIGN, SENSE, CONNECT, DESIGN, DECIDE, ACT and LEARN orient VALUE work. They are
 
 ## The six instruments
 
-| Instrument | Question it helps answer | What you obtain |
-| --- | --- | --- |
-| Model | How do we represent the system? | Value system model (VSM) elements and relationships, or a computational model where a valid formalisation exists. |
-| Experiment | What changes if we intervene? | A variant compared with a preserved reference. |
-| Explore | What possibilities does the model open? | Reachable states, paths and candidate trajectories in the selected context. |
-| Evaluate | Which alternatives are relevant? | Observations by criterion, context and observer, with rationale and limitations. |
-| Realize | What happens when we follow a sequence or propose action? | A simulated trace or proposed plan; actual delivery requires separate recording and authorisation. |
-| Assess value | What does the outcome mean, and what have we learned? | Outcomes, contextual assessments and learning. |
+<table tabindex="0" aria-label="The six demonstrator instruments">
+<thead><tr><th scope="col">Instrument</th><th scope="col">Question it helps answer</th><th scope="col">What you obtain</th></tr></thead>
+<tbody>
+<tr><th scope="row">Model</th><td>How do we represent the system?</td><td>Value system model (VSM) elements and relationships, or a computational model where a valid formalisation exists.</td></tr>
+<tr><th scope="row">Experiment</th><td>What changes if we intervene?</td><td>A variant compared with a preserved reference.</td></tr>
+<tr><th scope="row">Explore</th><td>What possibilities does the model open?</td><td>Reachable states, paths and candidate trajectories in the selected context.</td></tr>
+<tr><th scope="row">Evaluate</th><td>Which alternatives are relevant?</td><td>Observations by criterion, context and observer, with rationale and limitations.</td></tr>
+<tr><th scope="row">Realize</th><td>What happens when we follow a sequence or propose action?</td><td>A simulated trace or proposed plan; actual delivery requires separate recording and authorisation.</td></tr>
+<tr><th scope="row">Assess value</th><td>What does the outcome mean, and what have we learned?</td><td>Outcomes, contextual assessments and learning.</td></tr>
+</tbody>
+</table>
 
 Select an element on the canvas to inspect its properties in the context and inspector panel. Use **Fit** and **Zoom in** to examine graphs. Where an action requires confirmation, review the content before recording it. On narrow screens the instruments and inspector rearrange; you can also navigate by keyboard, activate controls with Enter or Space and cancel a dialog with Escape.
 
@@ -53,10 +59,13 @@ Select an element on the canvas to inspect its properties in the context and ins
 
 *The intervention preserves the reference and opens an additional trajectory.*
 
-| | Reference | Variant |
-| --- | ---: | ---: |
-| Reachable states from A | 3 | 4 |
-| Candidate trajectories towards D | 1 | 2 |
+<table tabindex="0" aria-label="Diamond comparison: reference and variant">
+<thead><tr><th scope="col">Indicator</th><th scope="col">Reference</th><th scope="col">Variant</th></tr></thead>
+<tbody>
+<tr><th scope="row">Reachable states from A</th><td>3</td><td>4</td></tr>
+<tr><th scope="row">Candidate trajectories towards D</th><td>1</td><td>2</td></tr>
+</tbody>
+</table>
 
 5. In **Explore**, select origin A and target D. Examine A → B → D and A → C → D. Change the target to C: A → C appears as a path to an intermediate state, not as a complete candidate towards D; the number of candidates ending in C is 0 in this example.
 
@@ -105,11 +114,14 @@ In LEARN / **Assess value**, select an indicator and change perspective between 
 
 *The values remain unchanged when perspective changes; limitations remain visible.*
 
-| Fictional indicator | Reference | Follow-up |
-| --- | ---: | ---: |
-| Delays | 28% (56/200) | 18% (36/200) |
-| Timely priority | 96% (48/50) | 96% (48/50) |
-| Returns | 15% (30/200) | 12% (24/200) |
+<table tabindex="0" aria-label="CLINIC-001 fictional indicators">
+<thead><tr><th scope="col">Fictional indicator</th><th scope="col">Reference</th><th scope="col">Follow-up</th></tr></thead>
+<tbody>
+<tr><th scope="row">Delays</th><td>28% (56/200)</td><td>18% (36/200)</td></tr>
+<tr><th scope="row">Timely priority</th><td>96% (48/50)</td><td>96% (48/50)</td></tr>
+<tr><th scope="row">Returns</th><td>15% (30/200)</td><td>12% (24/200)</td></tr>
+</tbody>
+</table>
 
 Two fictional four-week windows. The priority denominator is assumed; workload has no comparable measure and coverage and equity are undetermined. Do not treat these differences as empirical evidence, proof of safety or causal effects.
 
@@ -135,16 +147,19 @@ Record in A8 what you have learned, which questions remain open and what you wou
 
 The A1–A8 case record organises your reasoning; it does not replace the model or establish the value of an intervention by itself.
 
-| Document | Content |
-| --- | --- |
-| A1 | Value intention |
-| A2 | Value opportunity |
-| A3 | Value system model |
-| A4 | Hypotheses and alternatives |
-| A5 | Evidence record |
-| A6 | Value decision |
-| A7 | Delivery plan and record |
-| A8 | Learning record |
+<table tabindex="0" aria-label="A1–A8 case documents">
+<thead><tr><th scope="col">Document</th><th scope="col">Content</th></tr></thead>
+<tbody>
+<tr><th scope="row">A1</th><td>Value intention</td></tr>
+<tr><th scope="row">A2</th><td>Value opportunity</td></tr>
+<tr><th scope="row">A3</th><td>Value system model</td></tr>
+<tr><th scope="row">A4</th><td>Hypotheses and alternatives</td></tr>
+<tr><th scope="row">A5</th><td>Evidence record</td></tr>
+<tr><th scope="row">A6</th><td>Value decision</td></tr>
+<tr><th scope="row">A7</th><td>Delivery plan and record</td></tr>
+<tr><th scope="row">A8</th><td>Learning record</td></tr>
+</tbody>
+</table>
 
 Read the sections and edit those you need. Distinguish drafts, confirmed records and authorised decisions.
 
