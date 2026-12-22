@@ -1,0 +1,34 @@
+# R2-FID-006 rev. 4 · Puerta 2
+
+**Candidato presentado para cotejo integral.** SHA técnico `8b834bd08c4a1b0fa303401201593de4d2f37db9`, árbol `web` `49650ace161feae9eb2be83737c513f1d0c78b76`, árbol `.github` `19406d51a6c95dd9fc82062f57a3f38099f9e21d`. El producto continúa en la rama `web/pt4-demostrador-integrado-r6-conformidad`. Esta puerta precede a la validación acumulativa y a la recepción final. [Mandato rev. 4](https://github.com/jcarmonabastida-pixel/TGCV/blob/d073f2eca36659f6d16d292662a457a6c6a3470c/06_WEB/development/work-packages/EXEC-003/PT4.8/R2-FID-006-MANDATO-CORRECTIVO-CONFORMIDAD-R5.md)
+
+## Resultados focalizados
+
+Chromium en escritorio 1440 × 900, tableta 768 × 1024 y móvil 390 × 844. Tres recorridos por perfil, nueve ejecuciones satisfactorias. Las tres comprobaciones que figuran como omitidas en el último run corresponden a la captura del boceto. Se reutilizan las realizadas en el cotejo anterior. En ese primer run, el traslado a Realizar dejaba el encabezado fuera de vista en tableta. La verificación del candidato consolidado confirmó que el encabezado vuelve a quedar a la vista. [Run 50932286359](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50932286359) · [Run 50931390865](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50931390865)
+
+Las parejas conservan el área visible y la página completa en español, tema claro y zoom 100 %. Los PNG del candidato provienen del artefacto 17493899907, cuyo SHA-256 verificado es `ce0c0e80b1155ca49bcc9527ed3a4976ca315becfa23f06d1ee76e117613622f`. Los PNG del boceto provienen del run 50931390865, salvo Entrada, Experimentar y Explorar en escritorio y móvil, que se reutilizan del run 50866126188. El HTML del boceto corresponde al commit `bfa17dc7cff3bb2b394279ee9c1829e84b638615` y al blob `e8b4998438ea87fab00e6b28379e34812ef4efa6`. [Capturas y editores](CAPTURAS.md) · [Cotejo lado a lado](evidencia/puerta-2/index.html) · [Integridad de los archivos](evidencia/puerta-2/SHA256SUMS) · [Artefacto original](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/50932286359/artifacts/17493899907)
+
+## Matriz de cotejo
+
+| Criterio | Composición y operación verificable | Adaptación del boceto |
+| --- | --- | --- |
+| V00 | Cabecera de caso, navegación VALUE, instrumentos, superficie prioritaria e inspector. En tableta y móvil se reorganizan las regiones y las acciones auxiliares quedan disponibles. | La cabecera global y el pie pertenecen a la web integrada. El caso real añade escenario, modo, estado de guardado y procedencia. La fase activa corresponde a la sesión. Cambiar de instrumento conserva esa fase, por ejemplo DESIGN al abrir Modelizar o al trasladar una ruta a Realizar. |
+| V01 | Tres tarjetas, apertura inmediata de Diamond y acceso a recuperación. | Los CTA abren operaciones reales y el aviso diferencia ejemplos y evidencia empírica. |
+| V02 | Clic o teclado en estado, transición y elemento VSM. Inspector contextual y edición de transición precargada. Controles de representación y alternativas estructuradas. | Las tres representaciones se agrupan en un control nativo compacto. CLINIC-001 conserva VSM y formalización pendiente. |
+| V03 | Diamond pasa de 3/1 a 4/2 en vista previa. Escape repone los valores y el foco. La confirmación crea una variante con referencia preservada. | El diálogo accesible permite seleccionar, cancelar y confirmar. El boceto simula la alternancia sin persistencia. |
+| V04 | Selección de A → C → D, resaltado de dos aristas, inspector y transferencia directa. Recalcula desde escenario u origen, también en móvil tras el ajuste. | Los filtros usan datos y controles reales. El inspector distingue una candidata de una ejecución. La página completa conserva las métricas y candidatas por debajo del grafo. |
+| V05 | Comparación de alternativas, edición de criterio desde la celda, abstención disponible y A5 con retorno al objeto. | La ausencia de resultados se muestra como «Sin observación». Los ejemplos conceptuales del boceto quedan asociados a la propuesta y a sus límites, sin convertirse en observaciones registradas. |
+| V06 | A → C → D alcanza D en la variante y se bloquea en A en la referencia. A → B → D actúa como control. En CLINIC-001 se precarga y edita el responsable de A7 con autorización pendiente. | La traza usa pasos reales y distingue vista previa de registro. El escenario se mantiene en la cabecera y el inspector separa plan y resultado. |
+| V07 | Resultado sintético D precargado con unidad, fuente, fecha e incertidumbre. CLINIC muestra denominadores y diferencias −10/0/−3 pp. | Se distinguen resultados, valoración y aprendizaje. La incertidumbre y las dimensiones pendientes se conservan explícitas. |
+| V08 | A8 se abre en lectura, con procedencia. Se edita una sección, se cancela con foco restaurado, se confirma y se recupera el contexto de origen. A5 se consulta desde Evaluar. | Los segmentos usan el texto y los registros guardados. Las preguntas y acciones que aún carecen de registro se muestran pendientes. |
+| V09 | Caso con nombre mínimo, lienzo vacío, alta de dos actores, relación seleccionable y recuperación del modelo guardado. | El caso nace sin actores ficticios añadidos por el programa. El inspector enlaza A1 y la navegación conserva exportación y recuperación. |
+
+## Observaciones del cotejo visual
+
+- En móvil la cabecera web se reduce a identidad, idioma, tema y menú. La comparación de Evaluar cabe en el ancho disponible y los nombres largos envuelven en su columna. La cabecera integrada resta altura útil frente al boceto. En Explorar se ve el grafo al abrir y las métricas aparecen al seguir la lectura. En Realizar la traza precede al grafo, que queda debajo del primer viewport. En Caso propio la acción del lienzo queda también más abajo por los controles de representación.
+- En tableta, el texto del escenario de los dos grafos de Experimentar se solapa parcialmente con «Ajustar». Permanecen legibles los títulos, las métricas y el escenario de la cabecera. La acción de intervención sigue disponible. El ajuste localizado de la leyenda queda pendiente de consolidación antes de la validación final. [Captura a 768 px](evidencia/puerta-2/tablet/V03-candidato-viewport.png)
+- Se conservan los dos fallos históricos de geometría forzada de Puerta 1, con un 41,6 % de intersección del SVG móvil y un 33,1 % del botón de ruta en escritorio. El cotejo posterior evalúa la apertura efectiva y las tareas. [Acta de Puerta 1](PUERTA-1.md)
+
+## Cotejo humano y validación pendiente
+
+Abrir el SHA indicado con el [procedimiento WSL](WSL.md) y contrastar las nueve composiciones mediante la [guía de revisión](REVISION-HUMANA.md). La validación acumulativa, incluido Q28 con Firefox, queda pendiente de la conformidad de Dirección en esta puerta. Continúan vigentes los oráculos y reservas de R2-FID-005 y las condiciones de entrega de la revisión 4.
