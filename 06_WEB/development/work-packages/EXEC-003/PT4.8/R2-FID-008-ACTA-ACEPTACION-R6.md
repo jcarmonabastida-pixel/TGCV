@@ -39,3 +39,17 @@ Se mantiene la evidencia técnica del candidato por identidad de commit; no se r
 ## Siguiente actuación
 
 Elaborar la guía de uso ES/EN, integrarla en Starlight y habilitar los CTA correspondientes. Validar de manera focalizada los cambios de guía y navegación; reconciliar los WP y TRACK al cierre correspondiente. Aplicar DEC-WEB-GOV-004 (validación asíncrona y supervisión por Dirección). No se autoriza publicación a main mediante esta acta.
+
+## Reconciliación de cierre PT4.7 / PT4.9 / PT4.10 · 2026-12-22
+
+Dirección indica, tras la aceptación de R6 y de la guía bilingüe y su integración definitiva: «El demostrador ya está implementado e integrado por lo que habría que aceptarlas y cerrarlas». La petición se aplica a los tres WP de implementación que seguían en Autorizado únicamente por falta de conciliación administrativa.
+
+| WP | Objeto acreditado | Dictamen |
+|---|---|---|
+| PT4.7 | Motor Full Chain adaptado y pruebas, conforme al alcance R6 y la evidencia acumulada de esta acta | Aceptado y cerrado; integrado |
+| PT4.9 | Interfaz unificada Full Chain + VALUE: seis instrumentos, expediente, experiencias y persistencia; revisión humana y correctivos R6 | Aceptado y cerrado; integrado |
+| PT4.10 | Demostrador montado en Experimenta ES/EN, integrado por fast-forward; CTA, guía y refinamiento tipográfico posteriores aceptados | Aceptado y cerrado; integrado |
+
+Se mantiene el alcance y las reservas de las actas anteriores: no certificación general WCAG, límites científicos y de simulación, custodia incompleta de determinados artefactos temporales, mejora editorial no bloqueante de notación matemática. No se repiten pruebas ni se afirma PASS de ejecuciones fallidas. El SHA de la rama consolidada es `cc7a619746626fa142627fc7774f57032315dd12`; incluye R6 y las mejoras aprobadas de PT4.11 / PT2.7. [Acta de aceptación posterior](https://github.com/jcarmonabastida-pixel/TGCV/commit/dc60cac8f278354afbfb3bf900ba0dadcf6a8113). `main` y la publicación quedan fuera.
+
+Con esta conciliación no quedan WP de F4 abiertos; se conservan las reservas de sus paquetes previos (incluido Playground). Próximos WP formales: PT2.8 (aceptación integrada SP2), PT5.1 (validación y acta final de candidata). Dirección propone añadir dos o tres lecturas iniciales ES/EN en Aprende antes del cierre final; selección y alcance editorial pendientes de concretar, sin introducir WP adicionales ni atribuir aprobación a textos aún no elaborados.
