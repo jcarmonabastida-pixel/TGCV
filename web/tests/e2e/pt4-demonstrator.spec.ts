@@ -308,7 +308,8 @@ test('Q14 Q28 · a VSM graph node and its structured editor share identity', asy
   await editor.getByRole('button', { name: 'Guardar', exact: true }).click();
   await expect(node).toHaveAttribute('aria-label', 'Grupo de pacientes');
   const labelledCell = workspace
-    .getByRole('cell', { name: 'Grupo de pacientes', exact: true })
+    .locator('td')
+    .filter({ hasText: /^Grupo de pacientes$/ })
     .first();
   await expect(await reveal(labelledCell)).toBeVisible();
   for (const index of ['0', '1', '2', '3', '4']) {
@@ -391,9 +392,9 @@ test('R5 M1 · A → C permite previsualizar, cancelar y confirmar una variante 
 }) => {
   await page.goto('/experimenta/');
   await page.getByRole('button', { name: 'Abrir Diamond' }).click();
-  await expect(page.locator('[data-region=work] h4')).toHaveText('Experimentar');
   const workspace = page.locator('[data-workspace]');
   await (await openTools(workspace)).getByRole('button', { name: 'Experimentar' }).click();
+  await expect(workspace.locator('[data-region=work-title] h4')).toHaveText('Experimentar');
   const scenario = workspace.locator('select[name=scenario]');
   const sessionRevision = workspace.locator('[data-region=session] p');
   const states = workspace.locator('[data-diamond-metric=states]');

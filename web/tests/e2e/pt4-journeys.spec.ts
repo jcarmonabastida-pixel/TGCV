@@ -264,6 +264,7 @@ test('R4-E · formularios laterales contenidos y recuperación operable', async 
   await session.locator('form[data-command=createOwn] button').click();
   await expect(work.locator('[data-region=session] h3')).toContainText('QA · Caso');
   await openDetails(sidebar);
+  await reveal(session.locator(':scope > summary'));
   await openDetails(session);
 
   const downloadEvent = page.waitForEvent('download');
@@ -288,6 +289,7 @@ test('R4-E · formularios laterales contenidos y recuperación operable', async 
     await expect(recovery.locator('[data-recovery-file-name]')).toHaveText(filename);
   }
   await openDetails(sidebar);
+  await reveal(session.locator(':scope > summary'));
   await openDetails(session);
   await expect(recovery.locator('[data-recovery-file-name]')).toHaveText(filename);
   await expect.poll(checkContainment).toEqual({ outside: [], overlaps: false, reflow: true });

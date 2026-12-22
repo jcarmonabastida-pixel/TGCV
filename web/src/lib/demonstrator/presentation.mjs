@@ -1496,7 +1496,7 @@ export function presenter(lang) {
           ? `<div class="pt4-pair" data-compare-pair><section><header class="pt4-v00-graph-head"><h5>${t('Referencia', 'Reference')}</h5><span class="pt4-v00-tag">${t('Preservada', 'Preserved')}</span></header>
       ${stateGraph(state, t('Grafo de referencia', 'Reference graph'), reference, { reached: referenceResult?.reachable_states, concise: true, description: scenarioName(reference, state) })}</section><section>
       <header><div class="pt4-variant-title pt4-v00-graph-head"><h5>${t('Variante', 'Variant')}</h5>
-      ${diamond ? button(t('A → C · ', 'A → C · ') + (viewed.model.scenarios.find(({ id }) => id === viewedId)?.disabled_transitions?.includes('t_ac') ? t('Deshabilitada', 'Disabled') : t('Habilitada', 'Enabled')) + ' ▾', 'diamondToggle', `class="pt4-v00-inline" aria-label="${openEditor}" aria-haspopup="dialog" data-editor-trigger="diamond" data-editor-key="diamond-control"`) : ''}</div>
+      ${diamond ? button(t('A → C · ', 'A → C · ') + (viewed.model.scenarios.find(({ id }) => id === viewedId)?.disabled_transitions?.includes('t_ac') ? t('Deshabilitada', 'Disabled') : t('Habilitada', 'Enabled')) + ' ▾', 'diamondToggle', `class="pt4-v00-inline" title="${openEditor}" aria-haspopup="dialog" data-editor-trigger="diamond" data-editor-key="diamond-control"`) : ''}</div>
       ${!diamond ? `<div class="pt4-buttons" role="group" aria-label="${t('Editar transiciones', 'Edit transitions')}">${transitionControls}</div>` : ''}</header>
       ${stateGraph(viewed, t('Grafo alternativo', 'Alternative graph'), viewedId, {
         referenceId: reference,

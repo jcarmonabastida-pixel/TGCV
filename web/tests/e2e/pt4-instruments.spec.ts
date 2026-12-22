@@ -47,7 +47,7 @@ test('R4-C · Modelizar y Experimentar conservan la referencia y distinguen cond
 }) => {
   const work = await diamond(page);
   await instrument(work, 0);
-  await work.locator('svg [data-system-transition=t_ac]').click();
+  await work.locator('svg [data-system-transition=t_ac]').press('Enter');
   const model = await command(work, 'transition');
   await model.locator('[name=condition]').fill('prueba del modelo');
   await model.locator('button').click();

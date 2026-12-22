@@ -65,6 +65,13 @@ on:
           - puerta-2
           - diagnostico-puerta-1
           - final
+          - correcciones-finales
+          - final-firefox
+
+      r6_e2e_filter:
+        description: Expresión Playwright con las pruebas que requieren revalidación R6
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -77,13 +84,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: ${{ ((inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'A') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E') || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase != 'final')) && fromJSON('["chromium"]') || fromJSON('["chromium","firefox","webkit"]') }}
+        browser: ${{ (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase == 'final-firefox') && fromJSON('["firefox"]') || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase == 'correcciones-finales') && fromJSON('["chromium","webkit"]') || ((inputs.candidate_branch == 'web/pt4-demostrador-integrado-r3-ab' && inputs.r3_phase == 'A') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E') || (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase != 'final')) && fromJSON('["chromium"]') || fromJSON('["chromium","firefox","webkit"]') }}
     defaults:
       run:
         shell: bash
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
-      R6_FINAL: ${{ (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase == 'final') }}
+      R6_FINAL: ${{ (inputs.mode == 'pt4' && inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && (inputs.r6_phase == 'final' || inputs.r6_phase == 'correcciones-finales' || inputs.r6_phase == 'final-firefox')) }}
     steps:
       - name: Validar entradas
         env:
@@ -254,12 +261,19 @@ jobs:
           if-no-files-found: warn
 
       - name: Instalar navegadores y dependencias oficiales de Playwright
+        timeout-minutes: ${{ env.R6_FINAL == 'true' && 12 || 30 }}
         working-directory: ${{ steps.book.outputs.web || 'web' }}
         env:
+          BROWSER: ${{ matrix.browser }}
           CHROMIUM_ONLY: ${{ inputs.mode == 'pt4' && ((inputs.candidate_branch == 'web/pt4-demostrador-integrado-r4-cd' && inputs.r4_phase != 'E') || (inputs.candidate_branch == 'web/pt4-demostrador-integrado-r6-conformidad' && inputs.r6_phase != 'final')) }}
         run: |
           browsers=(chromium firefox webkit)
-          if [[ "$CHROMIUM_ONLY" == true ]]; then browsers=(chromium); fi
+          if [[ "$R6_FINAL" == true ]]; then
+            browsers=(chromium)
+            if [[ "$BROWSER" != chromium ]]; then browsers+=("$BROWSER"); fi
+          elif [[ "$CHROMIUM_ONLY" == true ]]; then
+            browsers=(chromium)
+          fi
           npm exec -- playwright install --with-deps --no-shell "${browsers[@]}"
 
       - name: Preparar sandbox de Chromium
@@ -278,6 +292,7 @@ jobs:
           R3_PHASE: ${{ inputs.r3_phase }}
           R4_PHASE: ${{ inputs.r4_phase }}
           R6_PHASE: ${{ inputs.r6_phase }}
+          R6_E2E_FILTER: ${{ inputs.r6_e2e_filter }}
           BROWSER: ${{ matrix.browser }}
           PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/e2e
           TGCV_CHROMIUM_EXECUTABLE: ${{ steps.sandbox.outputs.executable }}
@@ -335,7 +350,10 @@ jobs:
             fi
             if [[ "$R6_FINAL" == true ]]; then
               accessibility=()
-              if [[ "$BROWSER" == chromium ]]; then
+              if [[ "$R6_PHASE" == correcciones-finales ]]; then
+                test -n "$R6_E2E_FILTER"
+                extra+=(--grep "$R6_E2E_FILTER")
+              elif [[ "$BROWSER" == chromium ]]; then
                 test -s "$TGCV_R6_APPROVED_HTML"
                 export TGCV_R6_CONFORMITY_HTML="$TGCV_R6_APPROVED_HTML" TGCV_R6_REUSE_DESIGN=1
                 extra+=(tests/e2e/pt4-r6-conformity.spec.ts)

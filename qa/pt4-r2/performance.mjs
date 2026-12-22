@@ -53,13 +53,25 @@ try {
             .getByRole("heading", { name: "Diamond", exact: true })
             .waitFor();
           const openingMs = performance.now() - start;
+          const command = page.locator("button[data-action=explore]");
+          const direct = await command.isVisible();
+          if (!direct)
+            await page.locator("select[name=scenario]").selectOption("baseline");
           const startExplore = performance.now();
-          await page.locator("button[data-action=explore]").click();
-          await page
-            .locator("[data-workspace]")
-            .getByText("A, B, C, D", { exact: false })
-            .first()
-            .waitFor({ timeout: 10000 });
+          if (direct) {
+            await command.click();
+            await page
+              .locator("[data-workspace]")
+              .getByText("A, B, C, D", { exact: false })
+              .first()
+              .waitFor({ timeout: 10000 });
+          } else {
+            await page.locator("[data-region=instruments] nav [data-index='2']").click();
+            await page.locator("[data-diamond-metric=reach]").filter({ hasText: /^4$/ })
+              .waitFor({ timeout: 10000 });
+            await page.locator("[data-diamond-metric=candidates]").filter({ hasText: /^2$/ })
+              .waitFor({ timeout: 10000 });
+          }
           timings = {
             openingMs,
             explorationMs: performance.now() - startExplore,
