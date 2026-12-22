@@ -1,4 +1,5 @@
 ---
+import EditorialArrow from '../layout/EditorialArrow.astro';
 import { experiment } from '../../lib/experiment-content';
 import type { Locale } from '../../lib/site-navigation';
 const { lang } = Astro.props as { lang: Locale };
@@ -57,8 +58,13 @@ const labels =
 
 <div class="pt4-demo" data-pt4-demo data-language={lang}>
   <div class="pt4-entrance">
-    <h2>{t.question}</h2>
-    <p class="pt4-entry-intro">{introduction}</p>
+    <div class="pt4-entry-heading">
+      <div>
+        <h2>{t.question}</h2>
+        <p class="pt4-entry-intro">{introduction}</p>
+      </div>
+      <a class="pt4-guide-link" href={lang === 'es' ? '/library/guides/demonstrator/' : '/en/library/guides/demonstrator/'}>{t.guide}<EditorialArrow /></a>
+    </div>
     <div class="pt4-entries">
       {entries.map(([title, description], index) => (
         <article aria-labelledby={'pt4-entry-' + index}>
@@ -78,7 +84,6 @@ const labels =
         </article>
       ))}
     </div>
-    <p class="pt4-guide-link"><a href={lang === 'es' ? '/library/guides/demonstrator/' : '/en/library/guides/demonstrator/'}>{t.guide}</a></p>
     <p class="pt4-v00-callout pt4-v00-caution">{t.limits}</p>
     <noscript>
       <p>
@@ -136,3 +141,29 @@ const labels =
     });
   }
 </script>
+
+<style>
+  .pt4-entry-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+  .pt4-entry-heading > div {
+    flex: 1 1 25rem;
+    min-width: 0;
+  }
+  .pt4-guide-link {
+    color: var(--color-tg);
+    font-weight: 600;
+    font-size: 15px;
+    text-underline-offset: 0.2em;
+    max-width: 100%;
+  }
+  @media (max-width: 767px) {
+    .pt4-entry-heading > div {
+      flex-basis: 100%;
+    }
+  }
+</style>
