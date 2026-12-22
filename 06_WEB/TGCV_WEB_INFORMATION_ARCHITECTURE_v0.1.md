@@ -1645,3 +1645,10 @@ Mantener las cuatro áreas y etiquetas aprobadas; no añadir Contacto/Contact in
 - Las demás rutas principales y corpus vigentes no se cambian. Disponibilidad legal y contacto, infraestructura y publicación permanecen sujetas a sus gates propios.
 
 Fuentes: [acta R6 y cierre de F4](development/work-packages/EXEC-003/PT4.8/R2-FID-008-ACTA-ACEPTACION-R6.md) · [acta guía PT4.11/PT2.7](development/work-packages/EXEC-003/PT4.11/PT4.11-PT2.7-GUIA-001.md) · [propuesta Lecturas PT2.8](development/work-packages/EXEC-003/PT2.8/PT2.8-LECTURAS-001.md).
+
+
+## DEC-WEB-LECTURAS-CLOSE-001 · 2026-12-22
+
+Dirección considera conformes las lecturas, el estilo, la navegación y los metadatos, y condiciona la conformidad definitiva de la página a que la introducción de la portada aproveche el ancho útil de página. Se ejecuta exclusivamente ese cambio en [38f31802](https://github.com/jcarmonabastida-pixel/TGCV/commit/38f3180258319b301594fc4e8bcec35776d30b35): se elimina `max-width: 48rem` de `.index-heading` sin cambiar el límite de ancho de los artículos, el texto, las rutas, tarjetas, metadatos ni el resto de la web. Cotejo de diff: un archivo, una línea eliminada y sustituida por una, 0 commits divergentes. Condición documental satisfecha; Dirección autoriza integración definitiva. PASS de las cuatro pruebas de Lecturas ES/EN escritorio/móvil [run 51074994193](https://github.com/jcarmonabastida-pixel/TGCV/actions/runs/51074994193) corresponde al SHA 5901363ae43ab8fa5c08b7f8f540394496aa4126; no se atribuye ese PASS al ajuste CSS posterior ni se repiten pruebas automatizadas por el cambio tipográfico. Sin publicación ni main.
+
+Las ocho rutas de Lecturas recogidas en la adenda de reconciliación (dos índices, seis artículos) quedan aceptadas como arquitectura definitiva. Se elimina el carácter provisional de la previsión de Lecturas independiente de Starlight, sin añadir rutas a su biblioteca ni navegación global.
