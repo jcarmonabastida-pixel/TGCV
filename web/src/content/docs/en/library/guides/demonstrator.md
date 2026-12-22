@@ -17,9 +17,13 @@ You do not need to master the theory before starting. Choose a case, change a co
 | **Build value in context** · CLINIC-001 | How to connect intentions, alternatives, evidence, decisions and learning. |
 | **Work with your own models** · Own case | How to build a system model and develop your own case record. |
 
-<!-- CAPTURA:entrada -->
+![Three demonstrator entries: Diamond, clinical case and own case.](/assets/guide-demonstrator/en-entrada.png)
+
+*Three ways to begin, depending on the question you want to explore.*
 
 **Guided** mode supports a journey; **Free** mode lets you choose actions according to your question. In **Mode and detail**, Essential, Expanded and Technical offer different levels of information. Changing the detail level does not change the model or validate an outcome.
+
+The screenshots in this guide come from the accepted R6 version; they illustrate the instruments before the guide link was added.
 
 ALIGN, SENSE, CONNECT, DESIGN, DECIDE, ACT and LEARN orient VALUE work. They are not a compulsory linear procedure: you can return to an earlier phase when new information emerges.
 
@@ -45,7 +49,9 @@ Select an element on the canvas to inspect its properties in the context and ins
 3. In the variant, select **A → C · Disabled**. You can also open the intervention from the graph edge or inspector. Review the preview and confirm **Create variant**. Cancelling leaves the reference unchanged.
 4. Check the change: four reachable states and two trajectories towards D. The reference remains available in its original configuration.
 
-<!-- CAPTURA:diamond -->
+![Reference with A → C disabled and enabled variant, showing four reachable states and two paths towards D.](/assets/guide-demonstrator/en-diamond.png)
+
+*The intervention preserves the reference and opens an additional trajectory.*
 
 | | Reference | Variant |
 | --- | ---: | ---: |
@@ -54,11 +60,15 @@ Select an element on the canvas to inspect its properties in the context and ins
 
 5. In **Explore**, select origin A and target D. Examine A → B → D and A → C → D. Change the target to C: A → C appears as a path to an intermediate state, not as a complete candidate towards D; the number of candidates ending in C is 0 in this example.
 
-<!-- CAPTURA:explore -->
+![Diamond graph with origin A, goal D, two candidate paths and A → C → D selected.](/assets/guide-demonstrator/en-explore.png)
+
+*Explore distinguishes reachability from candidate paths towards the selected goal.*
 
 6. Return to target D, select A → C → D and choose **Open Realize**. The preview shows the result of simulating the sequence. In the variant it reaches D; in the reference the A → C transition is blocked. Confirm the simulation you want to record. Inspect the trace steps and the first blockage if present.
 
-<!-- CAPTURA:trace -->
+![Simulation preview of A → C → D, completed at D, with trace steps highlighted in the graph.](/assets/guide-demonstrator/en-trace.png)
+
+*The trace is a simulation; recording requires confirmation.*
 
 7. In **Assess value**, review the synthetic outcome: state D, model state as the unit, scenario, source, date, uncertainty and trace provenance. **Review and record synthetic outcome** lets you confirm the record. Recording an outcome is a separate decision from assessing its value.
 8. In A8 learning, save one section as a draft. You can later complete open questions and next action before choosing **Formalise learning**.
@@ -81,7 +91,9 @@ In DESIGN and DECIDE, examine the hypotheses and compare the options:
 
 In **Evaluate**, compare alternatives in terms of delays, timely priority, workload, equity and coverage. Select a matrix cell and add an observation; identify its unit, context and observer, and document rationale, uncertainty and A5 evidence. You can abstain if there is insufficient basis for assessment. Recording an observation does not select an alternative automatically.
 
-<!-- CAPTURA:clinic-matrix -->
+![Observation matrix for Maintain and measure and Daily review of pending requests, with four criteria and no observations.](/assets/guide-demonstrator/en-clinic-matrix.png)
+
+*Comparing alternatives does not select them: record observations when you have grounds to do so.*
 
 In A5, consult supporting, uncertain and contradicting evidence. A fictional reduction in delays supports a difference in the example, but does not identify a causal mechanism. The reported increase in workload warrants attention even though a comparable measure is unavailable.
 
@@ -89,7 +101,9 @@ In ACT / **Realize**, consult plan A7. Review scope, actions, owner, resources a
 
 In LEARN / **Assess value**, select an indicator and change perspective between organisation and patients. The fictional values do not change with the observer, but the questions and criteria used to interpret them do.
 
-<!-- CAPTURA:clinic-indicators -->
+![Fictional indicators from the patients perspective: delays 28 to 18%, priority 96%, returns 15 to 12%, with limitations.](/assets/guide-demonstrator/en-clinic-indicators.png)
+
+*The values remain unchanged when perspective changes; limitations remain visible.*
 
 | Fictional indicator | Reference | Follow-up |
 | --- | ---: | ---: |
@@ -110,7 +124,9 @@ Record in A8 what you have learned, which questions remain open and what you wou
 3. Select an actor or relationship on the map and examine the inspector. Adjust properties and distinguish what belongs to the current or proposed configuration. Extend the model with relevant needs, resources, capabilities or constraints.
 4. Open A1 and describe what you want to achieve and for whom; add evidence and make hypotheses requiring investigation explicit.
 
-<!-- CAPTURA:own -->
+![Own case map showing Operations team and Coordination team connected by a coordination relationship.](/assets/guide-demonstrator/en-own.png)
+
+*An initial contextual model built on the canvas.*
 
 5. If you want to perform computational operations, define or import a valid formalisation before computing. A contextual VSM is not automatically a graph of states and transitions.
 6. Record alternatives, decisions and learning as you progress. You do not need to complete all documents at once. Keep gaps marked as pending.

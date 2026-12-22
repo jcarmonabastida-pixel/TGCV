@@ -1,0 +1,64 @@
+{
+  "accepted": "3f0bf2b6e4d4dbb86af590b2f61066065fd77522",
+  "webTree": "f8248da068efc29068484cd22fd99bd3743e3716",
+  "browser": "162.0.1",
+  "viewport": "1440x900",
+  "files": [
+    {
+      "file": "es-entrada.png",
+      "sha256": "edc7a8689fed0159019b4e437d16c9d7ac0d4fc2ff9fb099ae61647be193571d"
+    },
+    {
+      "file": "es-diamond.png",
+      "sha256": "c448205821a31f0e2f9aca5bc3f8d92418018fd7fddf6692f025a817f6f923ed"
+    },
+    {
+      "file": "es-explore.png",
+      "sha256": "c7f88a6f6e3f04734f829b01ade6f47e0467d8e3a034e1fd618cb973e65ea386"
+    },
+    {
+      "file": "es-trace.png",
+      "sha256": "84bcdab9367bb644bf2bfe06afd74413ae6569c8c7f6594365cc4bb6c4f0ffa7"
+    },
+    {
+      "file": "es-clinic-matrix.png",
+      "sha256": "b4307bc09f666e17a4d737519ff5220d5167e77290885326f16ca7a734d0b4e8"
+    },
+    {
+      "file": "es-clinic-indicators.png",
+      "sha256": "9a7ce1cf23ac9ffce46062596f36ad65e3239c78b31101a8dcf9d6c8294edad4"
+    },
+    {
+      "file": "es-own.png",
+      "sha256": "b0c0dbbff0fa195296635a06c76f2c55c64301c76a3ee078ae083fea8bdb7cde"
+    },
+    {
+      "file": "en-entrada.png",
+      "sha256": "98e6b032b074992952268d54bb2b967da19ca3e1578a2546e99d83c968f91b8a"
+    },
+    {
+      "file": "en-diamond.png",
+      "sha256": "8e23cb2c419c52a6c221d6d4797e8ccc971ad37dace0076c0b387ffcf2050333"
+    },
+    {
+      "file": "en-explore.png",
+      "sha256": "fe6c6b5e56a7fe6ab2d037689e60adb369d3031a62cd68d91aace4930deebd2a"
+    },
+    {
+      "file": "en-trace.png",
+      "sha256": "2fa2153667149c903b71d0a5f9d2e1a3b7a833a2ae51d4305bc0710f1d4af820"
+    },
+    {
+      "file": "en-clinic-matrix.png",
+      "sha256": "545ef2b7795b3c38f47061b323ce038e735304c757a672f7702045795f58fc4d"
+    },
+    {
+      "file": "en-clinic-indicators.png",
+      "sha256": "40b2c1b33c7d875d619a468e891a3abe3a060fdfea50e56036e26b6d7aa2aa2c"
+    },
+    {
+      "file": "en-own.png",
+      "sha256": "192f44dbf5776a2a966d53cbd7f00c1b79cc56fabfa2c7af33214afbb1c928fa"
+    }
+  ]
+}

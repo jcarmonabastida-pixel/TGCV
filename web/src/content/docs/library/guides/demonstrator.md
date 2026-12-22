@@ -17,9 +17,13 @@ No es necesario dominar la teoría antes de comenzar. Elige un caso, modifica un
 | **Construir valor en contexto** · CLINIC-001 | Cómo relacionar intenciones, alternativas, evidencia, decisiones y aprendizaje. |
 | **Trabajar con tus modelos** · Caso propio | Cómo construir un modelo de un sistema y desarrollar tu propio expediente. |
 
-<!-- CAPTURA:entrada -->
+![Las tres entradas del demostrador: Diamond, caso clínico y caso propio.](/assets/guide-demonstrator/es-entrada.png)
+
+*Tres formas de comenzar, según la pregunta que quieras investigar.*
 
 La opción **Guiado** facilita el recorrido y **Libre** permite escoger acciones según tu pregunta. En **Modo y detalle**, los niveles Esencial, Ampliado y Técnico permiten consultar distinta profundidad de información. Cambiar de nivel no equivale a cambiar el modelo ni a validar un resultado.
+
+Las capturas de esta guía proceden de la versión R6 aceptada; ilustran los instrumentos antes de añadir el enlace a esta guía.
 
 Las fases ALIGN, SENSE, CONNECT, DESIGN, DECIDE, ACT y LEARN orientan el trabajo de VALUE. No son un procedimiento obligatorio y lineal: puedes volver a una fase anterior cuando aparezca nueva información.
 
@@ -45,7 +49,9 @@ Selecciona un elemento del lienzo para consultar sus propiedades en **Contexto e
 3. En la variante, pulsa el control **A → C · Deshabilitada**. También puedes abrir la intervención desde la arista del grafo o el inspector. Revisa la vista previa y confirma **Crear variante**. Si cancelas, no se modifica la referencia.
 4. Comprueba el cambio: cuatro estados alcanzables y dos trayectorias hacia D. La referencia permanece disponible, con su configuración original.
 
-<!-- CAPTURA:diamond -->
+![Comparación de la referencia con A → C deshabilitada y la variante habilitada: 4 estados alcanzables y 2 trayectorias hacia D.](/assets/guide-demonstrator/es-diamond.png)
+
+*La intervención conserva la referencia y abre una trayectoria adicional.*
 
 | | Referencia | Variante |
 | --- | ---: | ---: |
@@ -54,11 +60,15 @@ Selecciona un elemento del lienzo para consultar sus propiedades en **Contexto e
 
 5. En **Explorar**, selecciona origen A y objetivo D. Examina A → B → D y A → C → D. Cambia el objetivo a C: A → C aparece como ruta a un estado intermedio, no como una candidata completa hacia D; el contador de candidatas que terminan en C es 0 en este ejemplo.
 
-<!-- CAPTURA:explore -->
+![Grafo Diamond con origen A, objetivo D, dos candidatas y la trayectoria A → C → D seleccionada.](/assets/guide-demonstrator/es-explore.png)
+
+*Explorar diferencia la alcanzabilidad y las trayectorias hacia el objetivo elegido.*
 
 6. Vuelve al objetivo D, selecciona A → C → D y usa **Abrir Realizar**. La vista previa muestra el resultado de simular la secuencia. En la variante alcanza D; en la referencia la transición A → C se bloquea. Confirma la simulación que quieras registrar. Examina los pasos de la traza y el primer bloqueo si lo hay.
 
-<!-- CAPTURA:trace -->
+![Vista previa de la secuencia A → C → D, completada en D, con los pasos resaltados en el grafo.](/assets/guide-demonstrator/es-trace.png)
+
+*La traza es una simulación; el registro requiere confirmación.*
 
 7. En **Valorar**, revisa el resultado sintético: estado D, unidad «Estado del modelo», escenario, fuente, fecha, incertidumbre y procedencia de la traza. **Revisar y registrar resultado sintético** permite confirmar el registro. Registrar el resultado es una decisión distinta de valorarlo.
 8. En el aprendizaje de A8, guarda una sección como borrador. Puedes completar después las preguntas abiertas y la siguiente actuación antes de **Formalizar aprendizaje**.
@@ -81,7 +91,9 @@ En DESIGN y DECIDE, examina las hipótesis y compara las opciones:
 
 En **Evaluar**, contrasta alternativas mediante demoras, prioridad a tiempo, carga de trabajo, equidad y cobertura. Selecciona una celda de la matriz y añade una observación; identifica unidad, contexto y observador y documenta fundamento, incertidumbre y evidencia A5. Puedes abstenerte de valorar si no hay fundamento suficiente. El registro no selecciona una alternativa automáticamente.
 
-<!-- CAPTURA:clinic-matrix -->
+![Matriz de observaciones para Mantener y medir y Revisión diaria de pendientes, con cuatro criterios sin observación.](/assets/guide-demonstrator/es-clinic-matrix.png)
+
+*Comparar alternativas no equivale a elegirlas: registra observaciones cuando exista fundamento.*
 
 En A5 consulta la evidencia favorable, incierta y contradictoria. Una reducción de demoras ficticia respalda una diferencia observada en el ejemplo, pero no identifica el mecanismo causal. El aumento de carga comunicado merece atención aunque no exista una medida comparable.
 
@@ -89,7 +101,9 @@ En ACT / **Realizar**, consulta el plan A7. Revisa alcance, actuaciones, respons
 
 En LEARN / **Valorar**, selecciona un indicador y cambia la perspectiva entre organización y pacientes. Los valores ficticios no cambian al cambiar el observador, pero sí las preguntas y los criterios para interpretarlos.
 
-<!-- CAPTURA:clinic-indicators -->
+![Panel de indicadores ficticios desde la perspectiva de pacientes: demoras 28 a 18 %, prioridad 96 % y devoluciones 15 a 12 %, con límites.](/assets/guide-demonstrator/es-clinic-indicators.png)
+
+*Los indicadores conservan sus cifras al cambiar de perspectiva; las limitaciones siguen visibles.*
 
 | Indicador ficticio | Referencia | Seguimiento |
 | --- | ---: | ---: |
@@ -110,7 +124,9 @@ Registra en A8 qué has aprendido, qué preguntas permanecen abiertas y qué sig
 3. Selecciona el actor o la relación en el mapa y examina el inspector. Ajusta propiedades y distingue qué pertenece a la configuración actual y qué a la propuesta. Amplía el modelo con necesidades, recursos, capacidades o restricciones pertinentes.
 4. Abre A1 para describir qué quieres conseguir y para quién; añade evidencia y explicita las hipótesis que requieran contraste.
 
-<!-- CAPTURA:own -->
+![Mapa de un caso propio con Equipo operativo y Equipo de coordinación unidos mediante una relación de coordinación.](/assets/guide-demonstrator/es-own.png)
+
+*Un primer modelo contextual construido desde el lienzo.*
 
 5. Si deseas operar computacionalmente, define o importa una formalización válida antes de calcular. Un mapa contextual VSM no es automáticamente un grafo de estados y transiciones.
 6. Registra alternativas, decisiones y aprendizaje conforme avanzas. No es preciso rellenar todos los documentos a la vez. Conserva los vacíos como pendientes.
