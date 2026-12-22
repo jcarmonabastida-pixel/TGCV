@@ -38,6 +38,19 @@ async function assertSurface(page: Page, heading: string) {
   }));
   expect(box.width).toBeLessThanOrEqual(box.viewport);
   expect(box.main).toBeGreaterThan(box.layout / 2);
+  const railFits = await page.locator('[data-region="instruments"]').evaluate((rail) => {
+    const bounds = rail.getBoundingClientRect();
+    return [...rail.querySelectorAll('button, summary')].every((control) => {
+      if (!control.getClientRects().length) return true;
+      const box = control.getBoundingClientRect();
+      return (
+        box.left >= bounds.left - 1 &&
+        box.right <= bounds.right + 1 &&
+        control.scrollWidth <= control.clientWidth + 1
+      );
+    });
+  });
+  expect(railFits).toBe(true);
 }
 
 function instrument(page: Page, name: string) {
@@ -112,6 +125,20 @@ test('Diamond · modelo, intervención, alcance y simulación', async ({ page },
   await page.goto('/experimenta/');
   const entry = page.locator('.pt4-entrance');
   await expect(entry.locator('article')).toHaveCount(3);
+  if (!info.project.name.endsWith('mobile')) {
+    const alignedCompactActions = await entry
+      .locator('article > button:first-of-type')
+      .evaluateAll((buttons) => {
+        const bottoms = buttons.map((button) => button.getBoundingClientRect().bottom);
+        return (
+          Math.max(...bottoms) - Math.min(...bottoms) <= 1 &&
+          buttons.every(
+            (button) => button.getBoundingClientRect().width < button.parentElement!.clientWidth,
+          )
+        );
+      });
+    expect(alignedCompactActions).toBe(true);
+  }
   await capture(page, info, 'V01-candidato');
   await entry.getByRole('button', { name: 'Abrir Diamond' }).click();
   const work = page.locator('[data-region="work"]');
