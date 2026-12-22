@@ -1,0 +1,22 @@
+# PT2.8 · Lecturas iniciales ES/EN
+
+Fecha: 2026-12-22. Estado: candidato editorial para revisión de Dirección; no aceptación ni integración final. Dirección propone dos o tres lecturas iniciales en Aprende antes del cierre final y solicita una sección separada de Starlight, similar a un blog, si es sencilla de implementar. Se mantiene la WBS existente de 46 WP.
+
+## Diseño
+
+- Web principal y SiteLayout existentes (cabecera, pie, tema claro/oscuro, selector ES/EN y tokens TGCV); no nuevo motor de blog, no dependencia nueva, no cambios de Starlight, sin menú global nuevo.
+- Índice ES `/aprende/lecturas/`, EN `/en/learn/readings/`; tres artículos independientes por idioma, rutas localizadas y correspondencia directa al cambiar de lengua.
+- Aprende presenta las tres lecturas con enlaces y activa el CTA de índice ya previsto. Los artículos enlazan a fundamentos o demostrador/guía cuando procede; navegación de retorno y otras lecturas.
+- Primera colección sin fechas de publicación ni atribuciones inventadas; sin comentarios, suscripciones, RSS ni CMS. Las lecturas son textos originales divulgativos, no publicaciones científicas ni evidencia empírica.
+
+## Primer lote propuesto
+
+1. Más allá de optimizar: transformar sistemas / Beyond optimisation: transforming systems.
+2. El espacio de lo posible / The space of possibilities.
+3. Construir valor en sistemas cambiantes / Building value in changing systems.
+
+Los ejemplos de organización, Diamond y formación son hipotéticos. Separar transformación, accesibilidad, trayectoria, ejecución y valor contextual; la Inteligencia Transformacional es hipótesis de investigación y VALUE un marco en desarrollo. Enlaces a conceptos canónicos existentes. Revisión humana editorial ES/EN pendiente.
+
+## Candidato y validación
+
+Base consolidada `cc7a619746626fa142627fc7774f57032315dd12`; candidato `web/pt2-readings-001` en `34d86d81d5975785d823502b1581a3adee21785e`. Prueba focalizada `tests/e2e/readings.spec.ts`, modo `readings`, Chromium escritorio y móvil en ambos idiomas, compilación con libro PREVIEW_ONLY, rutas, selector de idioma por artículo, enlaces, foco, desbordamiento y axe del contenido. Sin ejecutar todavía. No repetir pruebas de R6 ni batería general. Revisar visualmente tableta y modo oscuro en revisión humana. Integración y aceptación final requieren conformidad. PT2.8 y PT5.1 permanecen pendientes.
