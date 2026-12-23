@@ -183,6 +183,9 @@
   details p {
     max-width: 80ch;
   }
+  [data-pg-method] > p {
+    max-width: none;
+  }
   .note {
     font-size: 14px;
     color: #455f62;
