@@ -643,7 +643,7 @@ html[data-theme='dark'] .pt4-demo {
     padding: 4px 7px;
   }
   .pt4-demo [data-r6-phase] nav button {
-    font-size: var(--pt4-type-meta);
+    font-size: var(--pt4-type-compact);
     flex: 0 1 auto;
     padding: 3px 5px;
     min-block-size: 27px;
@@ -1288,4 +1288,13 @@ html[data-theme='dark'] .pt4-demo {
   .pt4-demo {
     --pt4-type-title: 1.5rem;
   }
+}
+
+/* PT5.1 · Documentary and inspector content share the same reading size.
+   Distinguish section headings and disclosures by weight, not point size. */
+.pt4-demo [data-r6-layout] :is(.pt4-v00-sideblock, .pt4-v00-segment) :is(h5, h6, summary) {
+  font-size: var(--pt4-type-body);
+}
+.pt4-demo [data-r6-layout] .pt4-side details > summary {
+  font-weight: 500;
 }

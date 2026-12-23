@@ -1,11 +1,11 @@
 .pt4-demo {
   /* PT5.1 · Shared typographic scale (rem, respects the reader's font size). */
   --pt4-type-title: 1.625rem;
-  --pt4-type-section: 1.25rem;
-  --pt4-type-card: 1rem;
   --pt4-type-body: 0.875rem;
+  --pt4-type-section: var(--pt4-type-body);
+  --pt4-type-card: var(--pt4-type-body);
   --pt4-type-control: var(--pt4-type-body);
-  --pt4-type-meta: 0.8125rem;
+  --pt4-type-meta: var(--pt4-type-body);
   --pt4-type-compact: 0.75rem;
   --pt4-type-metric: 1.875rem;
   --pt4-leading-body: 1.5;
@@ -179,7 +179,7 @@
   margin-block: 0.7rem;
 }
 .pt4-demo summary {
-  font-weight: 600;
+  font-weight: 500;
   min-block-size: 2.75rem;
   padding-block: 0.55rem;
 }
