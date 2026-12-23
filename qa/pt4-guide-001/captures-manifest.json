@@ -1,92 +1,76 @@
 {
-  "accepted": "3f0bf2b6e4d4dbb86af590b2f61066065fd77522",
-  "webTree": "f8248da068efc29068484cd22fd99bd3743e3716",
-  "browser": "162.0.1",
+  "candidate": "3321be6a7b0bd86f583a92aab707f4df4282d9bb",
+  "accepted": "3321be6a7b0bd86f583a92aab707f4df4282d9bb",
+  "webTree": "25efeec4b1719a8b2d60ceadf2e4c02298e1d507",
+  "browser": "159.0",
   "viewport": "1440x900",
+  "scope": "PT5.1 final guide recapture",
   "files": [
     {
       "file": "es-entrada.png",
-      "sha256": "edc7a8689fed0159019b4e437d16c9d7ac0d4fc2ff9fb099ae61647be193571d",
-      "source": "accepted-r6"
+      "sha256": "b708e711e4769ea7aa69585567a39ffe28e6d94e32f689c51b9cad9baae03c1c"
     },
     {
       "file": "es-diamond.png",
-      "sha256": "c448205821a31f0e2f9aca5bc3f8d92418018fd7fddf6692f025a817f6f923ed",
-      "source": "accepted-r6"
+      "sha256": "8908cc30d1a7cd68a89f1eec593bd35d7005c0be2971e022a0504d8d9a0c03cd"
     },
     {
       "file": "es-explore.png",
-      "sha256": "c7f88a6f6e3f04734f829b01ade6f47e0467d8e3a034e1fd618cb973e65ea386",
-      "source": "accepted-r6"
+      "sha256": "edb736823645d576e9da3f4ac3e9466462158949a8ef3bcd73a6168c7de7e733"
     },
     {
       "file": "es-trace.png",
-      "sha256": "84bcdab9367bb644bf2bfe06afd74413ae6569c8c7f6594365cc4bb6c4f0ffa7",
-      "source": "accepted-r6"
+      "sha256": "10bc58231f8ad85cefd293dc7abd59c066adce2b6faee319471480ff9bd8d4b9"
     },
     {
       "file": "es-clinic-matrix.png",
-      "sha256": "b4307bc09f666e17a4d737519ff5220d5167e77290885326f16ca7a734d0b4e8",
-      "source": "accepted-r6"
+      "sha256": "8963ec499c254362a09c320fa8a34c18af0a7ee4806497bf6783d1c85908db1f"
     },
     {
       "file": "es-clinic-indicators.png",
-      "sha256": "8cdb67e739471517949d5e4de3f9e0854b64ebea8184fc02d2498e4d61efe329",
-      "previousSha256": "9a7ce1cf23ac9ffce46062596f36ad65e3239c78b31101a8dcf9d6c8294edad4",
-      "source": "pt5.1-refinement"
+      "sha256": "478dd9cb6775b8c204544e04f8d0ecd1ef651319692a55564e54b9f3c98914a8"
     },
     {
       "file": "es-own.png",
-      "sha256": "b0c0dbbff0fa195296635a06c76f2c55c64301c76a3ee078ae083fea8bdb7cde",
-      "source": "accepted-r6"
+      "sha256": "f16bc884e83b44330ffa00922d3e1916f29b76f101e5ea616bca1d66bbae7f61"
     },
     {
       "file": "en-entrada.png",
-      "sha256": "98e6b032b074992952268d54bb2b967da19ca3e1578a2546e99d83c968f91b8a",
-      "source": "accepted-r6"
+      "sha256": "814fadf0f8ed762ea0ef7583c496206d61365045038ecc4219140080050c96e7"
     },
     {
       "file": "en-diamond.png",
-      "sha256": "8e23cb2c419c52a6c221d6d4797e8ccc971ad37dace0076c0b387ffcf2050333",
-      "source": "accepted-r6"
+      "sha256": "68a7c9248b70c55b226b191a45d2a57a6a4c37444f2e7c94a4ec320efbbc0155"
     },
     {
       "file": "en-explore.png",
-      "sha256": "fe6c6b5e56a7fe6ab2d037689e60adb369d3031a62cd68d91aace4930deebd2a",
-      "source": "accepted-r6"
+      "sha256": "69213923eee25187c0ed3941c1406789d0e6855b251a2895515dd454d722fd0d"
     },
     {
       "file": "en-trace.png",
-      "sha256": "2fa2153667149c903b71d0a5f9d2e1a3b7a833a2ae51d4305bc0710f1d4af820",
-      "source": "accepted-r6"
+      "sha256": "8847988bce6cd2dee55d1ccb9bd6b43661e2dd02b9c72c45356e3b905b280f7b"
     },
     {
       "file": "en-clinic-matrix.png",
-      "sha256": "545ef2b7795b3c38f47061b323ce038e735304c757a672f7702045795f58fc4d",
-      "source": "accepted-r6"
+      "sha256": "d729b82a5ffdc28d2ebaf9c6c8fa1c0d498c94cd03d88a2055d44f36ab1ded71"
     },
     {
       "file": "en-clinic-indicators.png",
-      "sha256": "e6eb2534a6a4585b58f71f8401a71fe89e198fb88e0ad3cddd22d530e2ca2986",
-      "previousSha256": "40b2c1b33c7d875d619a468e891a3abe3a060fdfea50e56036e26b6d7aa2aa2c",
-      "source": "pt5.1-refinement"
+      "sha256": "380de10f3097de73c2baa0939b600247efc0f29047378ea8b26ed221985f3663"
     },
     {
       "file": "en-own.png",
-      "sha256": "192f44dbf5776a2a966d53cbd7f00c1b79cc56fabfa2c7af33214afbb1c928fa",
-      "source": "accepted-r6"
+      "sha256": "c6cc8046e61f43a004ca4ab08d88712a8db680b38733b96ed46bffe231972513"
     }
   ],
-  "refinement": {
-    "candidate": "1bf46997999980ee52a596d60a6f84c27e7b4e82",
-    "webTree": "4c140a382b0c8e1c3f49e56a66598feed7f11725",
-    "browser": "159.0",
-    "viewport": "1440x900",
+  "previousManifest": {
+    "commit": "3321be6a7b0bd86f583a92aab707f4df4282d9bb",
+    "path": "qa/pt4-guide-001/captures-manifest.json",
+    "note": "Historical R6 and intermediate PT5.1 images remain in the preceding commit."
+  },
+  "review": {
     "date": "2026-12-23",
-    "scope": [
-      "es-clinic-indicators.png",
-      "en-clinic-indicators.png"
-    ],
-    "review": "Visual and SHA-256 independent check PASS; only two clinical indicator captures replaced. Original accepted R6 metadata applies to the twelve retained images."
+    "integrity": "PASS SHA-256 14/14",
+    "visual": "All seven bilingual states visually reviewed; reference, variant, paths, trace, matrix, indicators and own case preserved."
   }
 }

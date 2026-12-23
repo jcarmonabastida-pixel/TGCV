@@ -26,7 +26,7 @@ You do not need to master the theory before starting. Choose a case, change a co
 
 **Guided** mode supports a journey; **Free** mode lets you choose actions according to your question. In **Mode and detail**, Essential, Expanded and Technical offer different levels of information. Changing the detail level does not change the model or validate an outcome.
 
-The screenshots illustrate the instruments of the accepted R6 version. The clinical indicator images were updated during the final PT5.1 review.
+The screenshots show the Demonstrator after the experience refinements and visual harmonisation accepted during the final PT5.1 review.
 
 ALIGN, SENSE, CONNECT, DESIGN, DECIDE, ACT and LEARN orient VALUE work. They are not a compulsory linear procedure: you can return to an earlier phase when new information emerges.
 

@@ -26,7 +26,7 @@ No es necesario dominar la teoría antes de comenzar. Elige un caso, modifica un
 
 La opción **Guiado** facilita el recorrido y **Libre** permite escoger acciones según tu pregunta. En **Modo y detalle**, los niveles Esencial, Ampliado y Técnico permiten consultar distinta profundidad de información. Cambiar de nivel no equivale a cambiar el modelo ni a validar un resultado.
 
-Las capturas ilustran los instrumentos de la versión R6 aceptada. Las imágenes de indicadores clínicos se actualizaron en la revisión final de PT5.1.
+Las capturas muestran el Demostrador tras los refinamientos de experiencia y la armonización visual aceptados durante la revisión final de PT5.1.
 
 Las fases ALIGN, SENSE, CONNECT, DESIGN, DECIDE, ACT y LEARN orientan el trabajo de VALUE. No son un procedimiento obligatorio y lineal: puedes volver a una fase anterior cuando aparezca nueva información.
 
