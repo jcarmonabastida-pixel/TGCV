@@ -125,7 +125,9 @@ for (const path of ['/', '/en/'])
     await page.goto(path);
     const pg = page.locator('.pg');
     const es = path === '/';
-    await expect(pg.locator('.pg-intro')).toContainText(es ? 'Experimento sintético' : 'Synthetic experiment');
+    await expect(pg.locator('.pg-title')).toHaveText(es ? 'Playground TGCV - Continuidad de admisión de un despliegue de servicio' : 'TGCV Playground - Admission continuity in a service deployment');
+    await expect(pg.locator('.pg-intro')).toContainText(es ? 'Más opciones no garantizan mayor Valor.' : 'More options do not guarantee greater Value.');
+    await expect(pg.locator('.pg-title')).toHaveCSS('font-weight', '700');
     await pg.locator('#pg-p1').click();
     const result = pg.locator('.pg-consequences');
     await expect(result.locator('.pg-consequence-plot')).toBeVisible();

@@ -384,8 +384,17 @@
 }
 
 /* PT5.1: give the result and its interpretation distinct reading space. */
+.pg > .pg-title {
+  color: var(--color-cv, #9c542f);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-block: 0 0.5rem;
+}
 .pg > .pg-intro {
-  margin-block: 0 var(--space-5);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-block: 0 1.75rem;
 }
 .pg .pg-consequences h4 {
   margin-block-start: 1rem;

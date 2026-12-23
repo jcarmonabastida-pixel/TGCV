@@ -7,10 +7,15 @@ const { lang } = Astro.props;
 ---
 
 <div class="pg" lang={lang}>
+  <h3 class="pg-title">
+    {lang === 'es'
+      ? 'Playground TGCV - Continuidad de admisión de un despliegue de servicio'
+      : 'TGCV Playground - Admission continuity in a service deployment'}
+  </h3>
   <p class="pg-intro">
     {lang === 'es'
-      ? 'Experimento sintético: el permiso permite solicitar un despliegue, pero no garantiza su ejecución.'
-      : 'Synthetic experiment: permission allows a deployment request but does not guarantee execution.'}
+      ? 'Un servicio sin permiso no puede solicitar el despliegue. Con permiso puede solicitarlo. Que se ejecute y mejore la continuidad depende de lo que ocurra después. Más opciones no garantizan mayor Valor.'
+      : 'A service without permission cannot request deployment. With permission it can. Whether deployment takes place and improves continuity depends on what happens next. More options do not guarantee greater Value.'}
   </p>
   <div data-app></div>
   <div class="pg-live" role="status"></div>
