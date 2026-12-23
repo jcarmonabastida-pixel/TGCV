@@ -26,7 +26,7 @@ You do not need to master the theory before starting. Choose a case, change a co
 
 **Guided** mode supports a journey; **Free** mode lets you choose actions according to your question. In **Mode and detail**, Essential, Expanded and Technical offer different levels of information. Changing the detail level does not change the model or validate an outcome.
 
-The screenshots in this guide come from the accepted R6 version; they illustrate the instruments before the guide link was added.
+The screenshots illustrate the instruments of the accepted R6 version. The clinical indicator images were updated during the final PT5.1 review.
 
 ALIGN, SENSE, CONNECT, DESIGN, DECIDE, ACT and LEARN orient VALUE work. They are not a compulsory linear procedure: you can return to an earlier phase when new information emerges.
 
@@ -83,7 +83,7 @@ Diamond offers a bounded computational walkthrough. VALUE phases open the guidan
 
 7. In **Assess value**, review the synthetic outcome: state D, model state as the unit, scenario, source, date, uncertainty and trace provenance. **Review and record synthetic outcome** lets you confirm the record. Recording an outcome is a separate decision from assessing its value.
 
-In the clinical case, evidence and sources use reader-friendly labels. Original codes remain in “Source, context and method”, “Technical references”, and the exported case record. The illustrative counterfactual sequence does not represent actual delivery.
+The illustrative counterfactual sequence does not represent actual delivery.
 8. In A8 learning, save one section as a draft. You can later complete open questions and next action before choosing **Formalise learning**.
 
 **What you have discovered:** enabling A → C opens an additional possibility. It does not by itself establish that the transformation creates value or that it can be delivered in a real system. Try returning to the reference or changing the origin: what information would you need to decide whether a new trajectory is worth pursuing?
@@ -107,6 +107,8 @@ In **Evaluate**, compare alternatives in terms of delays, timely priority, workl
 ![Observation matrix for Maintain and measure and Daily review of pending requests, with four criteria and no observations.](/assets/guide-demonstrator/en-clinic-matrix.png)
 
 *Comparing alternatives does not select them: record observations when you have grounds to do so.*
+
+In the clinical case, evidence and sources use reader-friendly labels. Original codes remain in “Source, context and method”, “Technical references”, and the exported case record.
 
 In A5, consult supporting, uncertain and contradicting evidence. A fictional reduction in delays supports a difference in the example, but does not identify a causal mechanism. The reported increase in workload warrants attention even though a comparable measure is unavailable.
 

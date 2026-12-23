@@ -26,7 +26,7 @@ No es necesario dominar la teoría antes de comenzar. Elige un caso, modifica un
 
 La opción **Guiado** facilita el recorrido y **Libre** permite escoger acciones según tu pregunta. En **Modo y detalle**, los niveles Esencial, Ampliado y Técnico permiten consultar distinta profundidad de información. Cambiar de nivel no equivale a cambiar el modelo ni a validar un resultado.
 
-Las capturas de esta guía proceden de la versión R6 aceptada; ilustran los instrumentos antes de añadir el enlace a esta guía.
+Las capturas ilustran los instrumentos de la versión R6 aceptada. Las imágenes de indicadores clínicos se actualizaron en la revisión final de PT5.1.
 
 Las fases ALIGN, SENSE, CONNECT, DESIGN, DECIDE, ACT y LEARN orientan el trabajo de VALUE. No son un procedimiento obligatorio y lineal: puedes volver a una fase anterior cuando aparezca nueva información.
 
@@ -83,7 +83,7 @@ Diamond ofrece un recorrido computacional acotado. Las fases VALUE abren la orie
 
 7. En **Valorar**, revisa el resultado sintético: estado D, unidad «Estado del modelo», escenario, fuente, fecha, incertidumbre y procedencia de la traza. **Revisar y registrar resultado sintético** permite confirmar el registro. Registrar el resultado es una decisión distinta de valorarlo.
 
-En el caso clínico se emplean denominaciones de lectura para las evidencias y sus fuentes. Los códigos originales permanecen en «Fuente, contexto y método», «Referencias técnicas» y el expediente exportado. La secuencia contrafactual ilustrativa no representa una ejecución realizada.
+La secuencia contrafactual ilustrativa no representa una ejecución realizada.
 8. En el aprendizaje de A8, guarda una sección como borrador. Puedes completar después las preguntas abiertas y la siguiente actuación antes de **Formalizar aprendizaje**.
 
 **Qué has descubierto:** habilitar A → C abre una posibilidad adicional. No demuestra por sí solo que la transformación cree valor, ni que pueda realizarse en un sistema real. Prueba a volver a la referencia o cambiar el origen: ¿qué información necesitarías para decidir si te interesa una nueva trayectoria?
@@ -107,6 +107,8 @@ En **Evaluar**, contrasta alternativas mediante demoras, prioridad a tiempo, car
 ![Matriz de observaciones para Mantener y medir y Revisión diaria de pendientes, con cuatro criterios sin observación.](/assets/guide-demonstrator/es-clinic-matrix.png)
 
 *Comparar alternativas no equivale a elegirlas: registra observaciones cuando exista fundamento.*
+
+En el caso clínico se emplean denominaciones comprensibles para las evidencias y sus fuentes. Los códigos originales permanecen en «Fuente, contexto y método», «Referencias técnicas» y el expediente exportado.
 
 En A5 consulta la evidencia favorable, incierta y contradictoria. Una reducción de demoras ficticia respalda una diferencia observada en el ejemplo, pero no identifica el mecanismo causal. El aumento de carga comunicado merece atención aunque no exista una medida comparable.
 
