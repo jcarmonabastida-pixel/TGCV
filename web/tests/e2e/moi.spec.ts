@@ -71,3 +71,28 @@ for (const lang of ['es','en'] as const) {
   await expect(map.locator('[data-results] h4')).toHaveText(query(catalog,{locale:lang,op:'OP-07'})[0].title);
  });
 }
+
+for(const lang of ['es','en'] as const){
+ test('PT5.1 MOI contextual cards, all 30 selections '+lang,async({page})=>{
+  test.setTimeout(90000);
+  const prefix=lang==='en'?'/en':'';
+  await page.goto(prefix+'/');
+  const home=page.locator('[data-moi-constellation]');
+  for(const need of catalog.needs){
+   await home.locator('[data-need='+need.id+']').click();
+   for(const area of catalog.areas){
+    await home.locator('[data-moi-area]').selectOption(area.id);
+    const preview=home.locator('[data-moi-preview]');
+    if(!await preview.evaluate(e=>(e as HTMLDetailsElement).open))await preview.locator('summary').first().click();
+    const expected=query(catalog,{need:need.id,area:area.id,locale:lang});
+    await expect(home.locator('[data-home-cards] h4')).toHaveText(expected.map(o=>o.title));
+    await expect(home.locator('[data-moi-applicability]')).toHaveText(expected.map(o=>o.contexts[0].justification[lang]));
+    await expect(home.locator('.moi-relationship')).toHaveText(expected.map(o=>o.contexts[0].kind==='direct'?(lang==='es'?'Relación directa':'Direct relationship'):(lang==='es'?'Relación complementaria':'Complementary relationship')));
+   }
+  }
+  await home.locator('[data-need=N6]').click();await home.locator('[data-moi-area]').selectOption('A4');
+  await home.locator('[data-moi-link]').click();
+  const expected=query(catalog,{need:'N6',area:'A4',locale:lang});
+  await expect(page.locator('[data-results] [data-moi-applicability]')).toHaveText(expected.map(o=>o.contexts[0].justification[lang]));
+ });
+}

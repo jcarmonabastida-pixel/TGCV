@@ -11,3 +11,7 @@
 .moi-results details+details{margin-top:.7rem}
 
 .moi-results{text-align:start}.moi-results summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* PT5.1: contextual relationship is distinct from maturity or evidence of value. */
+.moi-results .moi-applicability{margin:.5rem 0;line-height:1.55;overflow-wrap:break-word}
+.moi-results .moi-relationship{display:block;font-size:.8rem;margin:0 0 .65rem;color:var(--sl-color-text, currentColor)}

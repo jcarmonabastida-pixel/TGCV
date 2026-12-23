@@ -1,5 +1,5 @@
 {
-  "version": "0.2",
+  "version": "0.2.2",
   "status": "editorial-candidate",
   "sourceCommit": "47247a5141d35b569e6145648f4a287f8c544f3d",
   "needs": [
@@ -1314,14 +1314,14 @@
       "area": "A3",
       "kind": "complementary",
       "justification": {
-        "es": "Antes de ampliar recursos, conviene comprobar si una capacidad disponible en una etapa del proceso podría cubrir una necesidad en otra.",
-        "en": "Before adding resources, check whether a capability available at one stage of the process could meet a need at another."
+        "es": "Antes de ampliar recursos, examina si una capacidad ociosa de una etapa —por ejemplo, un equipo de inspección— podría utilizarse en otra. ¿Qué tareas nuevas habilitaría y qué condiciones exigiría?",
+        "en": "Before expanding resources, examine whether spare capacity at one stage—for example, an inspection team—could be used at another. Which new tasks could that enable and what conditions would be required?"
       },
       "scope": "specific",
       "status": "proposed",
       "contextNote": {
-        "es": "Antes de ampliar recursos, conviene comprobar si una capacidad disponible en una etapa del proceso podría cubrir una necesidad en otra.",
-        "en": "Before adding resources, check whether a capability available at one stage of the process could meet a need at another."
+        "es": "Antes de ampliar recursos, examina si una capacidad ociosa de una etapa —por ejemplo, un equipo de inspección— podría utilizarse en otra. ¿Qué tareas nuevas habilitaría y qué condiciones exigiría?",
+        "en": "Before expanding resources, examine whether spare capacity at one stage—for example, an inspection team—could be used at another. Which new tasks could that enable and what conditions would be required?"
       },
       "review": "editorial-approved"
     },
@@ -1365,14 +1365,14 @@
       "area": "A2",
       "kind": "complementary",
       "justification": {
-        "es": "Para evitar duplicar recursos al diseñar un servicio, conviene examinar qué funciones podría aportar un sistema asociado y en qué condiciones.",
-        "en": "To avoid duplicating resources when designing a service, consider which functions a partner system could provide and under what conditions."
+        "es": "Al diseñar un servicio, identifica qué funciones de otro sistema podrían reutilizarse mediante una integración. ¿Qué recursos evitarías duplicar y qué condiciones de interoperabilidad se necesitarían?",
+        "en": "When designing a service, identify which functions of another system could be reused through integration. Which resources might not need to be duplicated and what interoperability conditions would be needed?"
       },
       "scope": "specific",
       "status": "proposed",
       "contextNote": {
-        "es": "Para evitar duplicar recursos al diseñar un servicio, conviene examinar qué funciones podría aportar un sistema asociado y en qué condiciones.",
-        "en": "To avoid duplicating resources when designing a service, consider which functions a partner system could provide and under what conditions."
+        "es": "Al diseñar un servicio, identifica qué funciones de otro sistema podrían reutilizarse mediante una integración. ¿Qué recursos evitarías duplicar y qué condiciones de interoperabilidad se necesitarían?",
+        "en": "When designing a service, identify which functions of another system could be reused through integration. Which resources might not need to be duplicated and what interoperability conditions would be needed?"
       },
       "review": "editorial-approved"
     },
@@ -1586,14 +1586,14 @@
       "area": "A5",
       "kind": "complementary",
       "justification": {
-        "es": "Para valorar una inversión en una red de distribución, conviene identificar a qué poblaciones se podría llegar por primera vez y qué necesidades se podrían atender allí.",
-        "en": "To assess the value of investing in a distribution network, consider which communities it could reach for the first time and what needs it could meet there."
+        "es": "Examina qué localidades podría atender por primera vez una inversión en una red de distribución y bajo qué condiciones. Contrasta qué necesidades podría cubrir y qué costes y efectos tendrían las alternativas para sus habitantes.",
+        "en": "Examine which communities a distribution network investment could serve for the first time and under what conditions. Compare which needs it could meet and the costs and effects of the alternatives for residents."
       },
       "scope": "specific",
       "status": "proposed",
       "contextNote": {
-        "es": "Para valorar una inversión en una red de distribución, conviene identificar a qué poblaciones se podría llegar por primera vez y qué necesidades se podrían atender allí.",
-        "en": "To assess the value of investing in a distribution network, consider which communities it could reach for the first time and what needs it could meet there."
+        "es": "Examina qué localidades podría atender por primera vez una inversión en una red de distribución y bajo qué condiciones. Contrasta qué necesidades podría cubrir y qué costes y efectos tendrían las alternativas para sus habitantes.",
+        "en": "Examine which communities a distribution network investment could serve for the first time and under what conditions. Compare which needs it could meet and the costs and effects of the alternatives for residents."
       },
       "review": "editorial-approved"
     },
@@ -1722,14 +1722,14 @@
       "area": "A2",
       "kind": "complementary",
       "justification": {
-        "es": "Para valorar si merece la pena diseñar una batería reemplazable, conviene estimar cuánto tiempo más podría utilizar el cliente el producto y a qué coste.",
-        "en": "To decide whether a replaceable battery is worth designing, estimate how much longer customers could use the product and at what cost."
+        "es": "Compara una batería reemplazable y una fija: ¿qué posibilidades de reparación y prolongación de uso conservaría cada diseño, para qué clientes y a qué coste?",
+        "en": "Compare a replaceable and a fixed battery: which repair and longer-use options would each design preserve, for which customers and at what cost?"
       },
       "scope": "specific",
       "status": "proposed",
       "contextNote": {
-        "es": "Para valorar si merece la pena diseñar una batería reemplazable, conviene estimar cuánto tiempo más podría utilizar el cliente el producto y a qué coste.",
-        "en": "To decide whether a replaceable battery is worth designing, estimate how much longer customers could use the product and at what cost."
+        "es": "Compara una batería reemplazable y una fija: ¿qué posibilidades de reparación y prolongación de uso conservaría cada diseño, para qué clientes y a qué coste?",
+        "en": "Compare a replaceable and a fixed battery: which repair and longer-use options would each design preserve, for which customers and at what cost?"
       },
       "review": "editorial-approved"
     },
@@ -2113,14 +2113,14 @@
       "area": "A1",
       "kind": "complementary",
       "justification": {
-        "es": "Antes de pedir horas extra, revisa qué tareas pueden cambiar de turno. ¿Cuántas horas de trabajo podría cubrir así el equipo dentro de su jornada habitual?",
-        "en": "Before requesting overtime, check which tasks could move to another shift. How many hours of work could the team then cover within regular working hours?"
+        "es": "Ante picos de trabajo y capacidad libre en otros turnos, analiza qué tareas pueden reasignarse sin perder calidad ni incumplir plazos. ¿Qué horas adicionales podrían evitarse?",
+        "en": "When workload peaks and other shifts have spare capacity, examine which tasks could be reassigned without reducing quality or missing deadlines. How much additional work time might be avoided?"
       },
       "scope": "specific",
       "status": "proposed",
       "contextNote": {
-        "es": "Antes de pedir horas extra, revisa qué tareas pueden cambiar de turno. ¿Cuántas horas de trabajo podría cubrir así el equipo dentro de su jornada habitual?",
-        "en": "Before requesting overtime, check which tasks could move to another shift. How many hours of work could the team then cover within regular working hours?"
+        "es": "Ante picos de trabajo y capacidad libre en otros turnos, analiza qué tareas pueden reasignarse sin perder calidad ni incumplir plazos. ¿Qué horas adicionales podrían evitarse?",
+        "en": "When workload peaks and other shifts have spare capacity, examine which tasks could be reassigned without reducing quality or missing deadlines. How much additional work time might be avoided?"
       },
       "review": "editorial-approved"
     },
@@ -2283,14 +2283,14 @@
       "area": "A2",
       "kind": "direct",
       "justification": {
-        "es": "¿A quién le resultaría más útil poder cambiar una reserva sin llamar y quién seguiría necesitando ayuda para elegir otra fecha?",
-        "en": "Who would benefit most from being able to change a booking without calling, and who would still need help choosing another date?"
+        "es": "Compara permitir cambiar una reserva sin llamar con ofrecer ayuda por teléfono: ¿qué usuarios se beneficiarían de cada alternativa, qué esfuerzo exige y quién podría quedar excluido?",
+        "en": "Compare allowing people to change a booking without calling with providing phone assistance: which users would benefit from each option, what effort is required and who might be excluded?"
       },
       "scope": "specific",
       "status": "proposed",
       "contextNote": {
-        "es": "¿A quién le resultaría más útil poder cambiar una reserva sin llamar y quién seguiría necesitando ayuda para elegir otra fecha?",
-        "en": "Who would benefit most from being able to change a booking without calling, and who would still need help choosing another date?"
+        "es": "Compara permitir cambiar una reserva sin llamar con ofrecer ayuda por teléfono: ¿qué usuarios se beneficiarían de cada alternativa, qué esfuerzo exige y quién podría quedar excluido?",
+        "en": "Compare allowing people to change a booking without calling with providing phone assistance: which users would benefit from each option, what effort is required and who might be excluded?"
       },
       "review": "editorial-approved"
     },
@@ -2317,14 +2317,14 @@
       "area": "A4",
       "kind": "direct",
       "justification": {
-        "es": "Si un asistente de IA redacta las respuestas, ¿cuánto tiempo ahorra el equipo después de revisarlas y con qué frecuencia tiene que volver a escribir el cliente para resolver su consulta?",
-        "en": "If an AI assistant drafts replies, how much time does the team save after checking them, and how often do customers have to write back to get their issue resolved?"
+        "es": "Compara una atención con asistente de IA y otra sin él: ¿qué tiempo ahorra el equipo tras revisar las respuestas y con qué frecuencia debe volver a contactar el cliente?",
+        "en": "Compare customer support with and without an AI assistant: how much time does the team save after checking replies, and how often must customers contact support again?"
       },
       "scope": "specific",
       "status": "proposed",
       "contextNote": {
-        "es": "Si un asistente de IA redacta las respuestas, ¿cuánto tiempo ahorra el equipo después de revisarlas y con qué frecuencia tiene que volver a escribir el cliente para resolver su consulta?",
-        "en": "If an AI assistant drafts replies, how much time does the team save after checking them, and how often do customers have to write back to get their issue resolved?"
+        "es": "Compara una atención con asistente de IA y otra sin él: ¿qué tiempo ahorra el equipo tras revisar las respuestas y con qué frecuencia debe volver a contactar el cliente?",
+        "en": "Compare customer support with and without an AI assistant: how much time does the team save after checking replies, and how often must customers contact support again?"
       },
       "review": "editorial-approved"
     },
@@ -2351,14 +2351,14 @@
       "area": "A5",
       "kind": "direct",
       "justification": {
-        "es": "Con el mismo presupuesto, ¿qué ajustes podría hacer el equipo sin esperar a un técnico si recibiera formación? Si se comprara otra máquina, ¿qué pedidos podrían fabricarse en paralelo con el personal disponible?",
-        "en": "For the same budget, which adjustments could the team make without waiting for a technician if they received training? If the business bought a second machine instead, which orders could the available staff produce in parallel?"
+        "es": "Con un presupuesto dado, compara formar al equipo y añadir una máquina: ¿qué tareas podrían asumir sin esperar a un especialista y qué pedidos podrían fabricar en paralelo con los recursos disponibles?",
+        "en": "With a given budget, compare training the team with adding a machine: which tasks could staff take on without waiting for a specialist, and which orders could be produced in parallel with available resources?"
       },
       "scope": "specific",
       "status": "proposed",
       "contextNote": {
-        "es": "Con el mismo presupuesto, ¿qué ajustes podría hacer el equipo sin esperar a un técnico si recibiera formación? Si se comprara otra máquina, ¿qué pedidos podrían fabricarse en paralelo con el personal disponible?",
-        "en": "For the same budget, which adjustments could the team make without waiting for a technician if they received training? If the business bought a second machine instead, which orders could the available staff produce in parallel?"
+        "es": "Con un presupuesto dado, compara formar al equipo y añadir una máquina: ¿qué tareas podrían asumir sin esperar a un especialista y qué pedidos podrían fabricar en paralelo con los recursos disponibles?",
+        "en": "With a given budget, compare training the team with adding a machine: which tasks could staff take on without waiting for a specialist, and which orders could be produced in parallel with available resources?"
       },
       "review": "editorial-approved"
     },
@@ -2385,14 +2385,14 @@
       "area": "A1",
       "kind": "complementary",
       "justification": {
-        "es": "Para resolver reclamaciones en tienda, identifica primero qué decisiones podría tomar el personal tras recibir formación. ¿En qué casos evitaría así que el cliente tuviera que volver?",
-        "en": "To handle complaints in shops, first identify which decisions staff could make after training. When would that spare customers a return trip?"
+        "es": "¿Qué decisiones podría asumir el personal de tienda si se invirtiera en formación y delegación de autoridad? Compara qué reclamaciones podrían resolverse en una sola visita, con qué costes y salvaguardas.",
+        "en": "Which decisions could shop staff take if training and delegated authority were developed? Compare which complaints could be resolved in a single visit, with what costs and safeguards."
       },
       "scope": "specific",
       "status": "proposed",
       "contextNote": {
-        "es": "Para resolver reclamaciones en tienda, identifica primero qué decisiones podría tomar el personal tras recibir formación. ¿En qué casos evitaría así que el cliente tuviera que volver?",
-        "en": "To handle complaints in shops, first identify which decisions staff could make after training. When would that spare customers a return trip?"
+        "es": "¿Qué decisiones podría asumir el personal de tienda si se invirtiera en formación y delegación de autoridad? Compara qué reclamaciones podrían resolverse en una sola visita, con qué costes y salvaguardas.",
+        "en": "Which decisions could shop staff take if training and delegated authority were developed? Compare which complaints could be resolved in a single visit, with what costs and safeguards."
       },
       "review": "editorial-approved"
     },
@@ -2402,14 +2402,14 @@
       "area": "A4",
       "kind": "complementary",
       "justification": {
-        "es": "Antes de invertir en conectar los sistemas de pedidos y transporte, comprueba qué retrasos se podrían detectar a tiempo. ¿En cuáles podría el cliente cambiar la entrega antes de salir de casa?",
-        "en": "Before investing in a link between ordering and delivery systems, check which delays the team could detect early. In which cases could customers reschedule delivery before leaving home?"
+        "es": "¿Qué capacidades de IA o de integración de sistemas convendría desarrollar para habilitar nuevas prestaciones útiles? Compara lo que permitirían hacer una mejora de datos, una integración y la supervisión humana, considerando costes y necesidades de los usuarios.",
+        "en": "Which AI or system integration capabilities could be developed to enable useful new services? Compare what better data, integration and human oversight would make possible, considering costs and user needs."
       },
       "scope": "specific",
       "status": "proposed",
       "contextNote": {
-        "es": "Antes de invertir en conectar los sistemas de pedidos y transporte, comprueba qué retrasos se podrían detectar a tiempo. ¿En cuáles podría el cliente cambiar la entrega antes de salir de casa?",
-        "en": "Before investing in a link between ordering and delivery systems, check which delays the team could detect early. In which cases could customers reschedule delivery before leaving home?"
+        "es": "¿Qué capacidades de IA o de integración de sistemas convendría desarrollar para habilitar nuevas prestaciones útiles? Compara lo que permitirían hacer una mejora de datos, una integración y la supervisión humana, considerando costes y necesidades de los usuarios.",
+        "en": "Which AI or system integration capabilities could be developed to enable useful new services? Compare what better data, integration and human oversight would make possible, considering costs and user needs."
       },
       "review": "editorial-approved"
     },
@@ -2589,14 +2589,14 @@
       "area": "A1",
       "kind": "complementary",
       "justification": {
-        "es": "Mantener un equipo interno de soporte tiene un coste. Para valorar esa opción, conviene identificar qué servicios esenciales podría sostener si cambiara el contrato externo.",
-        "en": "Keeping an in-house support team has a cost. To assess its value, identify which essential services it could sustain if the external contract changed."
+        "es": "Mantener soporte interno tiene un coste. Examina qué opciones de continuidad conservaría la organización ante cambios del contrato externo y a quién beneficiaría poder mantener esos servicios.",
+        "en": "Retaining in-house support has a cost. Examine which continuity options the organisation would preserve if the external contract changed and who could benefit from maintaining those services."
       },
       "scope": "specific",
       "status": "proposed",
       "contextNote": {
-        "es": "Mantener un equipo interno de soporte tiene un coste. Para valorar esa opción, conviene identificar qué servicios esenciales podría sostener si cambiara el contrato externo.",
-        "en": "Keeping an in-house support team has a cost. To assess its value, identify which essential services it could sustain if the external contract changed."
+        "es": "Mantener soporte interno tiene un coste. Examina qué opciones de continuidad conservaría la organización ante cambios del contrato externo y a quién beneficiaría poder mantener esos servicios.",
+        "en": "Retaining in-house support has a cost. Examine which continuity options the organisation would preserve if the external contract changed and who could benefit from maintaining those services."
       },
       "review": "editorial-approved"
     },
@@ -2606,14 +2606,14 @@
       "area": "A5",
       "kind": "complementary",
       "justification": {
-        "es": "Para valorar una parcela con espacio para ampliar la planta, conviene comparar el sobrecoste actual con el coste de trasladarse si la producción crece.",
-        "en": "To assess the value of a site with room for expansion, compare the extra cost today with the cost of relocating if production grows."
+        "es": "Al comparar parcelas para una planta, considera qué opciones de ampliación conservaría cada una, su sobrecoste actual y qué costes y perturbaciones de servicio evitaría poder ampliar allí si crece la demanda.",
+        "en": "When comparing sites for a plant, consider the expansion options each would preserve, the extra cost today, and the costs and service disruption that on-site expansion could avoid if demand grows."
       },
       "scope": "specific",
       "status": "proposed",
       "contextNote": {
-        "es": "Para valorar una parcela con espacio para ampliar la planta, conviene comparar el sobrecoste actual con el coste de trasladarse si la producción crece.",
-        "en": "To assess the value of a site with room for expansion, compare the extra cost today with the cost of relocating if production grows."
+        "es": "Al comparar parcelas para una planta, considera qué opciones de ampliación conservaría cada una, su sobrecoste actual y qué costes y perturbaciones de servicio evitaría poder ampliar allí si crece la demanda.",
+        "en": "When comparing sites for a plant, consider the expansion options each would preserve, the extra cost today, and the costs and service disruption that on-site expansion could avoid if demand grows."
       },
       "review": "editorial-approved"
     },
@@ -2665,6 +2665,91 @@
       "contextNote": {
         "es": "¿Qué nuevos servicios podría probar el equipo si invirtiera en un entorno de pruebas compartido? Identifica qué experimentos serían viables allí y qué haría falta después para ofrecer el servicio al público.",
         "en": "Which new services could the team try out by investing in a shared test environment? Identify which experiments would be feasible there and what else it would take to offer the service to the public."
+      },
+      "review": "editorial-approved"
+    },
+    {
+      "op": "OP-12",
+      "need": "N2",
+      "area": "A1",
+      "kind": "direct",
+      "justification": {
+        "es": "Si un equipo clave queda temporalmente indisponible, identifica qué decisiones y servicios perderían sus alternativas de actuación. ¿Qué autorizaciones, sustituciones o conocimientos permitirían recuperarlas?",
+        "en": "If a key team becomes temporarily unavailable, identify which decisions and services would lose their fallback options. What authorisations, substitutes or knowledge could restore them?"
+      },
+      "scope": "specific",
+      "status": "proposed",
+      "contextNote": {
+        "es": "Si un equipo clave queda temporalmente indisponible, identifica qué decisiones y servicios perderían sus alternativas de actuación. ¿Qué autorizaciones, sustituciones o conocimientos permitirían recuperarlas?",
+        "en": "If a key team becomes temporarily unavailable, identify which decisions and services would lose their fallback options. What authorisations, substitutes or knowledge could restore them?"
+      },
+      "review": "editorial-approved"
+    },
+    {
+      "op": "OP-12",
+      "need": "N2",
+      "area": "A2",
+      "kind": "direct",
+      "justification": {
+        "es": "Si falla el canal principal de un servicio, analiza qué actuaciones del usuario seguirían disponibles y cuáles podría recuperar mediante un canal alternativo que conserve el estado de la solicitud.",
+        "en": "If the main service channel fails, examine which user actions would remain available and which could be recovered through a fallback channel that preserves the request's state."
+      },
+      "scope": "specific",
+      "status": "proposed",
+      "contextNote": {
+        "es": "Si falla el canal principal de un servicio, analiza qué actuaciones del usuario seguirían disponibles y cuáles podría recuperar mediante un canal alternativo que conserve el estado de la solicitud.",
+        "en": "If the main service channel fails, examine which user actions would remain available and which could be recovered through a fallback channel that preserves the request's state."
+      },
+      "review": "editorial-approved"
+    },
+    {
+      "op": "OP-16",
+      "need": "N6",
+      "area": "A4",
+      "kind": "direct",
+      "justification": {
+        "es": "Tras introducir un sistema de IA, compara los resultados para usuarios y equipos con los criterios previstos. ¿Qué errores, revisiones o efectos inesperados deberían orientar el siguiente cambio para mejorar el servicio?",
+        "en": "After introducing an AI system, compare outcomes for users and teams with the intended criteria. Which errors, reviews or unexpected effects should inform the next change to improve the service?"
+      },
+      "scope": "specific",
+      "status": "proposed",
+      "contextNote": {
+        "es": "Tras introducir un sistema de IA, compara los resultados para usuarios y equipos con los criterios previstos. ¿Qué errores, revisiones o efectos inesperados deberían orientar el siguiente cambio para mejorar el servicio?",
+        "en": "After introducing an AI system, compare outcomes for users and teams with the intended criteria. Which errors, reviews or unexpected effects should inform the next change to improve the service?"
+      },
+      "review": "editorial-approved"
+    },
+    {
+      "op": "OP-14",
+      "need": "N6",
+      "area": "A5",
+      "kind": "direct",
+      "justification": {
+        "es": "Compara invertir en formar al personal, integrar datos o ampliar instalaciones. ¿Qué servicios nuevos o mejoras habilitaría cada capacidad, para quién y con qué costes y condiciones de realización?",
+        "en": "Compare investment in staff training, data integration or facility expansion. Which new services or improvements could each capability enable, for whom, at what cost and under which implementation conditions?"
+      },
+      "scope": "specific",
+      "status": "proposed",
+      "contextNote": {
+        "es": "Compara invertir en formar al personal, integrar datos o ampliar instalaciones. ¿Qué servicios nuevos o mejoras habilitaría cada capacidad, para quién y con qué costes y condiciones de realización?",
+        "en": "Compare investment in staff training, data integration or facility expansion. Which new services or improvements could each capability enable, for whom, at what cost and under which implementation conditions?"
+      },
+      "review": "editorial-approved"
+    },
+    {
+      "op": "OP-05",
+      "need": "N5",
+      "area": "A5",
+      "kind": "direct",
+      "justification": {
+        "es": "Si se dispone de presupuesto para transformar un proceso productivo, compara intervenciones como una línea flexible o un entorno de prototipado. ¿Qué productos o experimentos antes inviables permitiría cada una y qué requisitos quedarían pendientes?",
+        "en": "If funding is available to transform a production process, compare interventions such as a flexible line or a prototyping environment. Which previously infeasible products or experiments could each enable, and what requirements would remain?"
+      },
+      "scope": "specific",
+      "status": "proposed",
+      "contextNote": {
+        "es": "Si se dispone de presupuesto para transformar un proceso productivo, compara intervenciones como una línea flexible o un entorno de prototipado. ¿Qué productos o experimentos antes inviables permitiría cada una y qué requisitos quedarían pendientes?",
+        "en": "If funding is available to transform a production process, compare interventions such as a flexible line or a prototyping environment. Which previously infeasible products or experiments could each enable, and what requirements would remain?"
       },
       "review": "editorial-approved"
     }

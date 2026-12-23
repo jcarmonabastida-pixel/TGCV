@@ -15,8 +15,8 @@ test('public projection is exact and excludes technical fields',()=>{
  assert.deepEqual(Object.keys(assets).sort(),publicData.opportunities.map(o=>o.id).sort());
  assert.equal(publicData.opportunities.length,16);
  assert.equal(new Set(publicData.opportunities.map(o=>o.id)).size,16);
- assert.equal(publicData.matches.length,83);
- assert.equal(publicData.matches.filter(m=>m.kind==='direct').length,59);
+ assert.equal(publicData.matches.length,88);
+ assert.equal(publicData.matches.filter(m=>m.kind==='direct').length,64);
  assert.equal(publicData.matches.filter(m=>m.kind==='complementary').length,24);
  assert.equal(publicData.characterizations.length,16);
 });
@@ -37,7 +37,7 @@ for(const locale of ['es','en']){
    }
    if(!selection.need&&!selection.area){
     assert.equal(actual.length,16);
-    assert.equal(actual.flatMap(x=>x.contexts).filter(m=>!m.characterization).length,67);
+    assert.equal(actual.flatMap(x=>x.contexts).filter(m=>!m.characterization).length,72);
    }
   });
  }
@@ -82,4 +82,20 @@ test('approved editorial catalogue is reproduced exactly',()=>{
  assert.equal(editorial.status,'editorial-approved');
  assert.deepEqual(publicData.matches,editorial.matches);
  assert.deepEqual(publicData.characterizations.map(({op,need,area,potential,maturity,partial})=>({op,need,area,potential,maturity,partial})),editorial.characterizations);
+});
+
+test('PT5.1 approved matrix and no inherited characterization',()=>{
+ const added=[['OP-12','A1','N2'],['OP-12','A2','N2'],['OP-16','A4','N6'],['OP-14','A5','N6'],['OP-05','A5','N5']];
+ const keys=publicData.matches.map(m=>[m.op,m.area,m.need].join('/'));
+ assert.equal(new Set(keys).size,88);
+ for(const [op,area,need] of added){
+  const match=publicData.matches.find(m=>m.op===op&&m.area===area&&m.need===need);
+  assert.equal(match.kind,'direct');
+  assert.ok(!publicData.characterizations.some(c=>c.op===op&&c.area===area&&c.need===need));
+ }
+ assert.equal(publicData.matches.find(m=>m.op==='OP-14'&&m.area==='A4'&&m.need==='N6').kind,'complementary');
+ for(const {need,area} of cases.filter(s=>s.need&&s.area))for(const lang of ['es','en']){
+  const rows=query(publicData,{need,area,locale:lang});assert.ok(rows.length);
+  for(const row of rows){assert.equal(row.contexts.length,1);assert.ok(row.contexts[0].justification[lang].trim());}
+ }
 });
