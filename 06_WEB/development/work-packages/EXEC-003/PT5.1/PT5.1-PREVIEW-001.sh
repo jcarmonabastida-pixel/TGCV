@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PT5.1 local private review only. Never publish or copy dist to a hosting service.
 set -euo pipefail
-SHA="2c804be8f07c9009b94cefa738b2078b9ec38c16"
+SHA="a66bba958ac354f17e61e32a521d91b535b9dd39"
 BASE="${1:?Provide clean web directory of exact candidate worktree}"
 PORT="${2:-4384}"
 [[ "$PORT" =~ ^[0-9]+$ ]]
