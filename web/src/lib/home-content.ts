@@ -127,7 +127,7 @@ export const homeContent = {
     possibilities: {
       heading: 'De las posibilidades al valor',
       description:
-        'Experimenta cómo un cambio en las condiciones de un sistema puede abrir nuevas posibilidades de transformación y descubre por qué no todas conducen necesariamente a construir valor.',
+        'Abre nuevas posibilidades y comprueba por qué no todas contribuyen a construir valor.',
     },
     pending: 'Destino pendiente. Vuelve al inicio.',
   },
@@ -259,7 +259,7 @@ export const homeContent = {
     possibilities: {
       heading: 'From possibilities to value',
       description:
-        "Experience how a change in a system's conditions can open up new transformation possibilities and discover why not all of them necessarily contribute to building value.",
+        "Open up new possibilities and discover why not all of them contribute to creating value.",
     },
     pending: 'Destination pending. Returns to the home page.',
   },

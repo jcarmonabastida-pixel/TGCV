@@ -70,10 +70,10 @@ export async function mount(
     );
   }
   const t = <T>(a: T, b: T) => (en ? b : a),
-    n = (x: number) =>
+    n = (x: number, precision = 6) =>
       (x > 0 ? '+' : '') +
       x
-        .toFixed(6)
+        .toFixed(precision)
         .replace('-', '−')
         .replace('.', en ? '.' : ','),
     btn = (id: string, title: string, active: boolean | null = null, cl = '') =>
@@ -107,20 +107,22 @@ export async function mount(
       '</select></label>'
     );
   }
-  function plot(key: string, r = 0.25) {
+  function plot(key: string, r = 0.25, compact = false) {
     const row = resolve(key, m === 2, revision, revision, assessment);
     if (typeof row === 'string') throw Error(row);
     const { estimate: x, lower: l, upper: u } = row,
       pos = (a: number) => 50 + (a * 50) / r;
     return (
       '<b>' +
-      n(x) +
+      n(x, compact ? 3 : 6) +
       '</b> · ' +
-      (l > 0
-        ? t('Positivo', 'Positive')
-        : u < 0
-          ? t('Negativo', 'Negative')
-          : t('Signo incierto', 'Uncertain sign')) +
+      (compact
+        ? t('unidades de efecto', 'effect units')
+        : l > 0
+          ? t('Positivo', 'Positive')
+          : u < 0
+            ? t('Negativo', 'Negative')
+            : t('Signo incierto', 'Uncertain sign')) +
       '<div class="axis" aria-hidden="true"><i style="left:' +
       pos(l) +
       '%;width:' +
@@ -134,9 +136,9 @@ export async function mount(
       '</span></div>' +
       t('Intervalo del 95 %', '95% interval') +
       ' [' +
-      n(l) +
+      n(l, compact ? 3 : 6) +
       ' … ' +
-      n(u) +
+      n(u, compact ? 3 : 6) +
       ']' +
       (r === 0.5 && direction(l, u) === 0
         ? t(
@@ -363,12 +365,12 @@ ${
 <p><b>${pending ? '' : a === 2 ? t('Cambio desconocido', 'Unknown change') : a ? t('+1 opción abierta · 0 cerradas', '+1 option opened · 0 closed') : t('Sin cambio · 0 abiertas', 'No change · 0 opened')}</b></p>
 <div class="note">${t('Servicio (+) y solicitud (documento). La flecha indica una posibilidad. No registra una ejecución ni predice un resultado real.', 'Service (+) and request (document). The arrow shows a possibility. It records no execution and predicts no real outcome.')}</div>`
 }</article>
-<article><h3>${c.observe}</h3><p>${c.observeHint}</p>
+<article class="pg-consequences"><h3>${c.observe}</h3>
 ${ready ? '<h4>' + c.continuity + '</h4>' : ''}
 <div class="cv result">${ready ? sign : none}</div>
 ${issue && (issue !== 'coverage' || structuralError) ? btn('retry', t('Volver a comprobar', 'Check again')) : ''}
-${ready ? plot(ids[i]) + '<p>' + names[i] + ' · ' + reasons[i] + '</p>' + (sign === t('Indeterminado', 'Uncertain') ? t('El intervalo incluye cero. No prueba ausencia de efecto.', 'The interval includes zero. It does not prove there is no effect.') : '') : ''}
-<p class="note">${ready ? t('La diferencia compara el permiso habilitado con su ausencia. No hay dos niveles individuales de Valor.', 'The estimate compares enabled permission against its absence. Individual before and after Value levels are unavailable.') : ''}</p></article></div>
+${ready ? '<div class="pg-consequence-plot">' + plot(ids[i], 0.25, true) + '</div><div class="pg-interpretation"><p>' + reasons[i] + '</p>' + (sign === t('Indeterminado', 'Uncertain') ? '<p class="note">' + t('El intervalo incluye cero; no prueba ausencia de efecto.', 'The interval includes zero; it does not prove there is no effect.') + '</p>' : '') + '<p class="note">' + t('Efecto sobre la continuidad, no sobre el valor global.', 'Effect on continuity, not on overall value.') + '</p></div>' : ''}
+</article></div>
 <details data-pg-process ${processOpen ? 'open' : ''}><summary>${c.understand}</summary><p>${c.understandHint}</p>
 <ol class="process">${stages.map((v, j) => '<li><strong>' + v + '</strong><span>' + step(j) + '</span>' + description[j] + '</li>').join('')}</ol></details>
 ${
@@ -392,7 +394,7 @@ ${
 }
 <details data-pg-method ${detailsOpen ? 'open' : ''}><summary>${t('Método, fuentes y límites', 'Method, sources and limits')}</summary>
 ${structuralError ? '' : `<p>${c.method} ${tip}</p>`}
-${ready ? `<p>${c.effect}${t(', en unidades de efecto. Intervalos simultáneos del 95 % condicionados a 20 mundos por caso, 10 asignaciones por mundo. La incertidumbre de asignación no cubre otros sistemas ni el Valor general.', ', in effect units. Simultaneous 95% intervals conditional on 20 worlds per case, 10 assignments per world. Assignment uncertainty does not cover other systems or general Value.')}</p>` : ''}
+${ready ? `<p>${c.effect}${t(', en unidades de efecto. Intervalos simultáneos del 95 % condicionados a 20 mundos por caso, 10 asignaciones por mundo. La incertidumbre de asignación no cubre otros sistemas ni el valor general.', ', in effect units. Simultaneous 95% intervals conditional on 20 worlds per case, 10 assignments per world. Assignment uncertainty does not cover other systems or general value.')}</p><p>${t('La diferencia compara el permiso habilitado con su ausencia. No hay dos niveles individuales de valor.', 'The estimate compares enabled permission against its absence. Individual before and after value levels are unavailable.')}</p><p class="note">${t('Gráfico principal: tres decimales; tabla: seis decimales.', 'Main chart: three decimal places; table: six decimal places.')}</p>` : ''}
 ${
   ready
     ? '<p>' +
@@ -422,7 +424,8 @@ ${
       '<p>' +
       plot(Object.keys(data)[9 + contrast], 0.5) +
       '</p>' +
-      table([ids[i], Object.keys(data)[9 + contrast]], [names[i], contrasts[contrast]]) +
+      '<h4>' + t('Nueve escenarios documentados y contraste seleccionado', 'Nine documented scenarios and selected contrast') + '</h4>' +
+      table([...ids, Object.keys(data)[9 + contrast]], [...names, t('Contraste: ', 'Contrast: ') + contrasts[contrast]]) +
       t(
         'Límites conservadores. Las diferencias entre perfiles no aíslan mecanismos por sí solas.',
         'Conservative bounds. Differences between profiles alone do not isolate mechanisms.',

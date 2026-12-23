@@ -379,3 +379,32 @@
   .axis i, .axis b { background: var(--color-cv); }
   .axis b { border-color: var(--color-paper); }
 }
+
+/* PT5.1: give the result and its interpretation distinct reading space. */
+.pg > .pg-intro {
+  margin-block: 0 var(--space-5);
+}
+.pg .pg-consequences h4 {
+  margin-block-start: 1rem;
+}
+.pg .pg-consequence-plot {
+  margin-block: 0.75rem 1.5rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+.pg .pg-consequence-plot .scale {
+  margin-block-end: 0.5rem;
+}
+.pg .pg-interpretation {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid #d5dfdc;
+}
+.pg .pg-interpretation p {
+  margin: 0 0 0.65rem;
+}
+.pg .pg-interpretation p:last-child {
+  margin-block-end: 0;
+}
+:root[data-theme='dark'] .pg .pg-interpretation {
+  border-color: #53636b;
+}

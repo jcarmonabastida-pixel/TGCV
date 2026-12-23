@@ -119,3 +119,24 @@ test('OBS-01 · corrupted draft permission suppresses structural claims', async 
   await expect(page.locator('.pg .pair')).toBeVisible();
   await expect(page.locator('.pg .axis')).toHaveCount(0);
 });
+
+for (const path of ['/', '/en/'])
+  test('PT5.1 · simplified Home playground ' + path, async ({ page }) => {
+    await page.goto(path);
+    const pg = page.locator('.pg');
+    const es = path === '/';
+    await expect(pg.locator('.pg-intro')).toContainText(es ? 'Experimento sintético' : 'Synthetic experiment');
+    await pg.locator('#pg-p1').click();
+    const result = pg.locator('.pg-consequences');
+    await expect(result.locator('.pg-consequence-plot')).toBeVisible();
+    await expect(result.locator('.pg-interpretation')).toBeVisible();
+    await expect(result).not.toContainText(es ? 'Descubre qué resultados pueden producirse' : 'Discover what outcomes are possible');
+    await pg.locator('[data-pg-method] > summary').click();
+    const table = pg.locator('[data-pg-method] table');
+    await expect(table.locator('tr')).toHaveCount(10);
+    await expect(table.locator('tr').first()).toContainText(es ? 'Sin error' : 'No error');
+    for (const row of catalog.rows.slice(0, 9))
+      await expect(table).toContainText(row.estimate.toFixed(6).replace('-', '−').replace('.', es ? ',' : '.'));
+    await pg.locator('#pg-m2').click();
+    await expect(pg.locator('table,.axis')).toHaveCount(0);
+  });

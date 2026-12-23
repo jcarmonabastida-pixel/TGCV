@@ -1,9 +1,8 @@
 {
   "es": {
     "explore": "01 — Explora las posibilidades",
-    "exploreHint": "Intervén sobre el sistema y observa qué cambia entre el antes y el después.",
+    "exploreHint": "Elige una situación y compara el antes y el después.",
     "observe": "02 — Observa las consecuencias",
-    "observeHint": "Descubre qué resultados pueden producirse y qué relación tienen con el valor.",
     "understand": "03 — Comprende el proceso",
     "understandHint": "Identifica las etapas y condiciones que conectan una nueva posibilidad con su realización y sus resultados.",
     "pending": "Pendiente de intervención",
@@ -34,9 +33,8 @@
   },
   "en": {
     "explore": "01 — Explore the possibilities",
-    "exploreHint": "Intervene in the system and compare what changes before and after.",
+    "exploreHint": "Choose a situation and compare before and after.",
     "observe": "02 — Observe the consequences",
-    "observeHint": "Discover what outcomes are possible and how they relate to value.",
     "understand": "03 — Understand the process",
     "understandHint": "Identify the stages and conditions that connect a new possibility to its realisation and outcomes.",
     "pending": "Awaiting intervention",
