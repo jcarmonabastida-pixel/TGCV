@@ -1,7 +1,20 @@
 .pt4-demo {
+  /* PT5.1 · Shared typographic scale (rem, respects the reader's font size). */
+  --pt4-type-title: 1.625rem;
+  --pt4-type-section: 1.25rem;
+  --pt4-type-card: 1rem;
+  --pt4-type-body: 0.9375rem;
+  --pt4-type-control: 0.875rem;
+  --pt4-type-meta: 0.8125rem;
+  --pt4-type-compact: 0.75rem;
+  --pt4-type-metric: 1.875rem;
+  --pt4-leading-body: 1.5;
+  --pt4-leading-heading: 1.3;
   color: var(--color-text);
   background: var(--color-paper);
   font-family: var(--font-family-base);
+  font-size: var(--pt4-type-body);
+  line-height: var(--pt4-leading-body);
   min-inline-size: 0;
   inline-size: 100%;
 }
@@ -11,6 +24,30 @@
   color: var(--color-tg);
 }
 
+.pt4-demo :is(h2, h3, h4, h5, h6) {
+  color: var(--v00-ink, var(--color-text));
+  font-weight: 600;
+  line-height: var(--pt4-leading-heading);
+}
+.pt4-demo :is(h2, h4) {
+  font-size: var(--pt4-type-title);
+}
+.pt4-demo h3 {
+  font-size: var(--pt4-type-section);
+}
+.pt4-demo h5 {
+  font-size: var(--pt4-type-card);
+}
+.pt4-demo h6 {
+  font-size: var(--pt4-type-control);
+}
+.pt4-demo :is(p, li, dd) {
+  font-size: inherit;
+}
+.pt4-demo :is(small, figcaption) {
+  font-size: var(--pt4-type-meta);
+  color: var(--v00-muted, var(--color-text-secondary));
+}
 .pt4-demo p {
   margin-block: 0.4rem 0.85rem;
   overflow-wrap: anywhere;
@@ -75,7 +112,11 @@
 }
 .pt4-demo :is(button, input, textarea, select, summary) {
   font: inherit;
+  font-size: var(--pt4-type-control);
   color: inherit;
+}
+.pt4-demo :is(input, textarea) {
+  font-size: var(--pt4-type-body);
 }
 .pt4-demo :is(button, input, textarea, select) {
   border: 1px solid var(--color-text-secondary);
@@ -107,6 +148,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
   min-inline-size: min(100%, 8rem);
+  font-size: var(--pt4-type-control);
   font-weight: 500;
 }
 .pt4-demo form {
@@ -149,6 +191,7 @@
   width: 100%;
   border-collapse: collapse;
   text-align: start;
+  font-size: var(--pt4-type-control);
   overflow-wrap: anywhere;
 }
 .pt4-demo :is(th, td) {
@@ -423,7 +466,7 @@ main:has(.pt4-active) > .hero,
 }
 .pt4-chain span {
   display: block;
-  font-size: 0.82rem;
+  font-size: var(--pt4-type-meta);
 }
 .pt4-demo fieldset {
   min-inline-size: 0;
@@ -444,7 +487,7 @@ main:has(.pt4-active) > .hero,
 }
 .pt4-activities span {
   display: block;
-  font-size: 0.82rem;
+  font-size: var(--pt4-type-meta);
 }
 @media (max-width: 479px) {
   .pt4-pair {
@@ -542,7 +585,7 @@ main:has(.pt4-active) > .hero,
 .pt4-demo .pt4-journey details details > summary {
   min-block-size: 1.8rem;
   padding-block: 0.25rem;
-  font-size: 0.875rem;
+  font-size: var(--pt4-type-control);
 }
 .pt4-demo .pt4-work-title {
   display: flex;
@@ -619,7 +662,7 @@ main:has(.pt4-active) > .hero,
 .pt4-demo .pt4-graph-controls button {
   min-block-size: 1.9rem;
   padding: 0.16rem 0.55rem;
-  font-size: 0.875rem;
+  font-size: var(--pt4-type-control);
 }
 .pt4-demo .pt4-graph-toolbar label {
   flex: 1 1 9rem;
@@ -870,8 +913,8 @@ main:has(.pt4-active) > .hero,
 .pt4-demo .pt4-metrics [data-diamond-metric] {
   margin-block: 0.1rem;
   color: var(--color-tg);
-  font-size: 1.65rem;
-  font-weight: 700;
+  font-size: var(--pt4-type-metric);
+  font-weight: 600;
 }
 
 .pt4-demo .pt4-variant-title {
@@ -1028,7 +1071,7 @@ main:has(.pt4-active) > .hero,
 
 .pt4-demo .pt4-indicators dt,
 .pt4-demo .pt4-indicator-delta {
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .pt4-demo .pt4-meter {

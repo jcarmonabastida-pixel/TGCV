@@ -3,8 +3,9 @@
 .pt4-demo {
   --v00-tg: #176b78;
   --v00-cv: #9c542f;
-  --v00-ink: #242b31;
-  --v00-muted: #59636b;
+  --v00-ink: var(--color-text);
+  --v00-secondary: #4b555c;
+  --v00-muted: var(--color-text-secondary);
   --v00-bg: #f7f7f4;
   --v00-surface: #fff;
   --v00-line: #dce1dd;
@@ -14,14 +15,15 @@
   --v00-context: #fafbf8;
   --v00-radius: 9px;
   width: 100%;
-  font-size: 15px;
-  line-height: 1.45;
+  font-size: var(--pt4-type-body);
+  line-height: var(--pt4-leading-body);
 }
 
 html[data-theme='dark'] .pt4-demo {
   --v00-tg: #8ed3dc;
   --v00-cv: #efb486;
-  --v00-ink: #edf2ef;
+  --v00-ink: var(--color-text);
+  --v00-secondary: var(--color-text-secondary);
   --v00-muted: #b6c2bf;
   --v00-bg: #202725;
   --v00-surface: #262e2c;
@@ -78,15 +80,15 @@ html[data-theme='dark'] .pt4-demo {
 .pt4-demo .pt4-entrance h2,
 .pt4-demo [data-r6-bar] h3,
 .pt4-demo [data-r6-layout] .pt4-work-title h4 {
-  font-size: 23px;
+  font-size: var(--pt4-type-title);
   font-weight: 600;
   margin: 0;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: var(--v00-ink);
 }
 
 .pt4-demo .pt4-entry-intro {
-  font-size: 13px;
+  font-size: var(--pt4-type-body);
   color: var(--v00-muted);
   margin: 0;
 }
@@ -119,13 +121,13 @@ html[data-theme='dark'] .pt4-demo {
   margin-bottom: 10px;
 }
 .pt4-demo .pt4-entrance .pt4-entries article h3 {
-  font-size: 20px;
+  font-size: var(--pt4-type-section);
   color: var(--v00-ink);
   margin: 0 0 8px;
 }
 .pt4-demo .pt4-entrance .pt4-entries article p {
   color: var(--v00-muted);
-  font-size: 14px;
+  font-size: var(--pt4-type-control);
   margin: 0 0 15px;
 }
 .pt4-demo .pt4-entrance .pt4-entries article > button:first-of-type {
@@ -138,7 +140,7 @@ html[data-theme='dark'] .pt4-demo {
   padding: 5px 0;
   margin-top: 5px;
   color: var(--v00-tg);
-  font-size: 13px;
+  font-size: var(--pt4-type-meta);
   align-self: start;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -151,7 +153,7 @@ html[data-theme='dark'] .pt4-demo {
   color: var(--v00-ink);
   padding: 10px 12px;
   margin-top: 10px;
-  font-size: 13px;
+  font-size: var(--pt4-type-meta);
 }
 
 .pt4-demo .pt4-v00-caution {
@@ -159,7 +161,7 @@ html[data-theme='dark'] .pt4-demo {
   background: var(--v00-warm);
 }
 .pt4-demo [data-demo-status]:not(:empty) {
-  font-size: 13px;
+  font-size: var(--pt4-type-meta);
   margin: 0 0 6px;
 }
 
@@ -180,10 +182,11 @@ html[data-theme='dark'] .pt4-demo {
   flex: 1 1 13rem;
 }
 .pt4-demo [data-r6-bar] h3 {
+  font-size: var(--pt4-type-section);
   overflow-wrap: anywhere;
 }
 .pt4-demo [data-r6-bar] > div:first-child > p {
-  font-size: 12px;
+  font-size: var(--pt4-type-meta);
   color: var(--v00-muted);
   margin: 0;
 }
@@ -205,14 +208,14 @@ html[data-theme='dark'] .pt4-demo {
   display: none;
 }
 .pt4-demo [data-r6-bar] .pt4-session-shortcuts button {
-  font-size: 13px;
+  font-size: var(--pt4-type-meta);
 }
 .pt4-demo :is([data-r6-bar], .pt4-v00-tools) > label {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   flex: 0 1 auto;
-  font-size: 12px;
+  font-size: var(--pt4-type-meta);
   min-width: 0;
   width: auto;
   color: var(--v00-muted);
@@ -255,7 +258,7 @@ html[data-theme='dark'] .pt4-demo {
 }
 .pt4-demo [data-r6-phase] nav button {
   flex: 1 1 76px;
-  font-size: 12px;
+  font-size: var(--pt4-type-meta);
   padding: 7px 5px;
   background: transparent;
   border-color: transparent;
@@ -267,7 +270,7 @@ html[data-theme='dark'] .pt4-demo {
   background: transparent;
 }
 .pt4-demo [data-r6-phase] > details:not([open]) > summary {
-  font-size: 12px;
+  font-size: var(--pt4-type-meta);
   font-weight: 400;
   color: var(--v00-muted);
   min-block-size: 26px;
@@ -336,10 +339,10 @@ html[data-theme='dark'] .pt4-demo {
   background: transparent;
   border-color: transparent;
   text-align: start;
-  font-size: 13px;
+  font-size: var(--pt4-type-meta);
 }
 .pt4-demo .pt4-v00-label {
-  font-size: 12px;
+  font-size: var(--pt4-type-meta);
   color: var(--v00-muted);
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -366,14 +369,14 @@ html[data-theme='dark'] .pt4-demo {
 .pt4-demo [data-r6-layout] .pt4-work-title p {
   grid-row: 2;
   grid-column: 1 / -1;
-  font-size: 13px;
+  font-size: var(--pt4-type-control);
   color: var(--v00-muted);
   margin: 0;
 }
 .pt4-demo [data-r6-layout] .pt4-work-title button {
   grid-row: 1;
   grid-column: 2;
-  font-size: 12px;
+  font-size: var(--pt4-type-meta);
   padding: 4px 8px;
   min-block-size: 30px;
 }
@@ -409,20 +412,20 @@ html[data-theme='dark'] .pt4-demo {
 
 .pt4-demo .pt4-v00-sideblock h5 {
   color: var(--v00-ink);
-  font-size: 15px;
+  font-size: var(--pt4-type-card);
 }
 .pt4-demo [data-r6-layout] .pt4-v00-sideblock p {
-  color: var(--v00-muted);
-  font-size: 13px;
+  color: var(--v00-secondary);
+  font-size: var(--pt4-type-control);
   margin-top: 6px;
 }
 .pt4-demo .pt4-v00-sideblock button {
   margin-top: 9px;
   width: 100%;
-  font-size: 13px;
+  font-size: var(--pt4-type-control);
 }
 .pt4-demo [data-r6-layout] details[data-region='case-context-extra'] summary {
-  font-size: 13px;
+  font-size: var(--pt4-type-meta);
 }
 .pt4-demo .pt4-v00-tools {
   display: flex;
@@ -449,12 +452,12 @@ html[data-theme='dark'] .pt4-demo {
 }
 
 .pt4-demo .pt4-v00-metric :is(dt, dd) {
-  font-size: 12px;
+  font-size: var(--pt4-type-meta);
   color: var(--v00-muted);
   margin: 0;
 }
 .pt4-demo [data-r6-layout] .pt4-v00-metric [data-diamond-metric] {
-  font-size: 31px;
+  font-size: var(--pt4-type-metric);
   letter-spacing: -0.04em;
   font-weight: 600;
   line-height: 1.2;
@@ -489,7 +492,7 @@ html[data-theme='dark'] .pt4-demo {
   margin: 0;
 }
 .pt4-demo [data-r6-layout] .pt4-graph-controls button {
-  font-size: 12px;
+  font-size: var(--pt4-type-meta);
   padding: 0 5px;
   min-height: 24px;
 }
@@ -509,7 +512,7 @@ html[data-theme='dark'] .pt4-demo {
   padding: 3px 4px;
 }
 .pt4-demo [data-r6-layout] :is(.pt4-v00-caption, .pt4-v00-legend) {
-  font-size: 12px;
+  font-size: var(--pt4-type-meta);
   color: var(--v00-muted);
   padding: 3px 4px;
   margin: 0;
@@ -532,14 +535,14 @@ html[data-theme='dark'] .pt4-demo {
   border-top: 2px dashed var(--v00-cv);
 }
 .pt4-demo .pt4-v00-tag {
-  font-size: 12px;
+  font-size: var(--pt4-type-meta);
   border: 1px solid var(--v00-line);
   padding: 4px 8px;
   border-radius: 5px;
   background: var(--v00-surface);
 }
 .pt4-demo [data-r6-layout] button.pt4-v00-inline {
-  font-size: 13px;
+  font-size: var(--pt4-type-meta);
   color: var(--v00-tg);
   font-weight: 600;
   padding: 5px 8px;
@@ -553,7 +556,7 @@ html[data-theme='dark'] .pt4-demo {
   margin-bottom: 12px;
 }
 .pt4-demo .pt4-v00-panel h5 {
-  font-size: 15px;
+  font-size: var(--pt4-type-card);
   margin: 0 0 8px;
 }
 .pt4-demo .pt4-v00-chips {
@@ -653,7 +656,7 @@ html[data-theme='dark'] .pt4-demo {
   .pt4-demo [data-r6-layout] .pt4-tools button {
     flex: 0 0 auto;
     inline-size: auto;
-    font-size: 12px;
+    font-size: var(--pt4-type-compact);
     padding: 3px 5px;
     min-height: 29px;
   }
@@ -669,7 +672,7 @@ html[data-theme='dark'] .pt4-demo {
   .pt4-demo .pt4-v00-rail-more > summary {
     padding: 3px 5px;
     min-block-size: 26px;
-    font-size: 12px;
+    font-size: var(--pt4-type-meta);
     color: var(--v00-muted);
   }
   .pt4-demo [data-r6-layout] .pt4-v00-rail-extra {
@@ -758,7 +761,7 @@ html[data-theme='dark'] .pt4-demo {
 .pt4-demo [data-r6-layout] .pt4-evaluation-matrix button {
   max-inline-size: 100%;
   min-block-size: 28px;
-  font-size: 12px;
+  font-size: var(--pt4-type-meta);
   padding: 3px 6px;
   text-align: start;
 }
@@ -774,7 +777,7 @@ html[data-theme='dark'] .pt4-demo {
 }
 
 .pt4-demo [data-r6-layout] .pt4-v00-segment h6 {
-  font-size: 14px;
+  font-size: var(--pt4-type-control);
 }
 
 .pt4-demo .pt4-v00-document-text {
@@ -789,7 +792,7 @@ html[data-theme='dark'] .pt4-demo {
 }
 
 .pt4-demo [data-r6-layout] .pt4-v00-tech > summary {
-  font-size: 13px;
+  font-size: var(--pt4-type-meta);
 }
 
 .pt4-demo [data-r6-layout] .pt4-graph-inspector {
@@ -864,7 +867,7 @@ html[data-theme='dark'] .pt4-demo {
 .pt4-demo [data-r6-layout] .pt4-indicators dl > div {
   grid-template-columns: minmax(5.5rem, 0.8fr) minmax(0, 2fr) minmax(2.8rem, auto);
   align-items: center;
-  font-size: 13px;
+  font-size: var(--pt4-type-meta);
   padding-block: 8px;
 }
 
@@ -887,7 +890,7 @@ html[data-theme='dark'] .pt4-demo {
 
 @media (max-width: 767px) {
   .pt4-demo [data-r6-layout] .pt4-evaluation-matrix :is(th, td) {
-    font-size: 12px;
+    font-size: var(--pt4-type-compact);
   }
 }
 
@@ -979,7 +982,7 @@ html[data-theme='dark'] .pt4-demo {
   flex-wrap: wrap;
   gap: 6px;
   color: var(--v00-muted);
-  font-size: 12px;
+  font-size: var(--pt4-type-meta);
 }
 
 .pt4-demo .pt4-evidence-card :is(h5, p) {
@@ -997,7 +1000,7 @@ html[data-theme='dark'] .pt4-demo {
   padding: 1px 12px;
   color: var(--v00-tg);
   background: var(--v00-wash);
-  font-size: 28px;
+  font-size: var(--pt4-type-metric);
 }
 
 .pt4-demo .pt4-outcome-heading small {
@@ -1039,7 +1042,7 @@ html[data-theme='dark'] .pt4-demo {
 
 .pt4-demo [data-r6-layout] .pt4-vsm-relations span {
   color: var(--v00-muted);
-  font-size: 12px;
+  font-size: var(--pt4-type-meta);
 }
 
 .pt4-demo .pt4-outcome-facts :is(dt, dd) {
@@ -1049,7 +1052,7 @@ html[data-theme='dark'] .pt4-demo {
 .pt4-demo .pt4-outcome-facts dt,
 .pt4-demo .pt4-matrix-design {
   color: var(--v00-muted);
-  font-size: 0.85em;
+  font-size: var(--pt4-type-meta);
 }
 
 .pt4-demo .pt4-indicators dt > button {
@@ -1135,7 +1138,7 @@ html[data-theme='dark'] .pt4-demo {
   }
   .pt4-demo .pt4-viewing-options > summary {
     padding: 3px 4px;
-    font-size: 12px;
+    font-size: var(--pt4-type-meta);
   }
   .pt4-demo[data-entry-open='false'] [data-r6-phase] nav button {
     min-width: 0;
@@ -1145,7 +1148,7 @@ html[data-theme='dark'] .pt4-demo {
     justify-content: start;
   }
   .pt4-demo [data-r6-layout] .pt4-tools button {
-    font-size: 11.5px;
+    font-size: var(--pt4-type-compact);
     padding-inline: 4px;
     min-block-size: 32px;
   }
@@ -1165,7 +1168,7 @@ html[data-theme='dark'] .pt4-demo {
 /* Etapas de cálculo: tipografía auxiliar y espacio útil de la lista numerada. */
 .pt4-demo [data-r6-layout] > .pt4-instrument-picker .pt4-chain {
   padding-inline-start: 1.1rem;
-  font-size: 13px;
+  font-size: var(--pt4-type-meta);
   line-height: 1.4;
 }
 
@@ -1183,7 +1186,7 @@ html[data-theme='dark'] .pt4-demo {
 }
 
 .pt4-demo [data-r6-layout] > .pt4-instrument-picker .pt4-chain > li > span {
-  font-size: 12px;
+  font-size: var(--pt4-type-meta);
   color: var(--v00-muted);
   overflow-wrap: anywhere;
 }
@@ -1191,7 +1194,7 @@ html[data-theme='dark'] .pt4-demo {
 @media (768px <= width < 1000px) {
   .pt4-demo [data-r6-layout] > .pt4-instrument-picker .pt4-chain {
     padding-inline-start: 1rem;
-    font-size: 12px;
+    font-size: var(--pt4-type-compact);
   }
   .pt4-demo [data-r6-layout] > .pt4-instrument-picker .pt4-chain > li > button {
     padding-inline: 2px;
@@ -1230,18 +1233,50 @@ html[data-theme='dark'] .pt4-demo {
 .pt4-demo :is(.pt4-side, .pt4-instrument-picker) .pt4-record-table td {
   border: 0;
   padding: 0.2rem 0;
-  font-size: 0.875rem;
+  font-size: var(--pt4-type-control);
   line-height: 1.45;
 }
 .pt4-demo :is(.pt4-side, .pt4-instrument-picker) .pt4-record-table td::before {
   content: attr(data-column);
   display: block;
-  color: var(--color-text-secondary);
+  color: var(--v00-muted);
   font-weight: 600;
-  font-size: 0.8rem;
+  font-size: var(--pt4-type-meta);
 }
 .pt4-demo .pt4-diamond-phase-note {
   margin-block: 0.25rem 0.45rem;
-  font-size: 0.875rem;
+  font-size: var(--pt4-type-control);
   color: var(--color-text-secondary);
+}
+
+/* PT5.1 · Shared reading hierarchy, scoped to the demonstrator. */
+.pt4-demo [data-r6-layout] .pt4-v00-panel h5,
+.pt4-demo .pt4-v00-sideblock h5 {
+  font-weight: 600;
+  line-height: var(--pt4-leading-heading);
+}
+.pt4-demo :is(.pt4-v00-caption, .pt4-v00-label, .pt4-v00-legend, .pt4-v00-tag) {
+  font-size: var(--pt4-type-meta);
+}
+.pt4-demo .pt4-v00-caption {
+  color: var(--v00-muted);
+}
+.pt4-demo .pt4-context-editor :is(h3, h4) {
+  font-size: var(--pt4-type-section);
+  color: var(--v00-tg);
+}
+.pt4-demo .pt4-context-editor :is(label, legend) {
+  font-size: var(--pt4-type-control);
+  font-weight: 500;
+}
+.pt4-demo .pt4-v00-chips {
+  font-size: var(--pt4-type-control);
+}
+.pt4-demo :is(.pt4-v00-metric, .pt4-indicators, .pt4-outcome-heading) {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 767px) {
+  .pt4-demo {
+    --pt4-type-title: 1.5rem;
+  }
 }
