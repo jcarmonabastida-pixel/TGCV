@@ -453,3 +453,19 @@
   font-size:inherit;
   font-weight:inherit;
 }
+
+/* PT5.1: authentic bilingual demonstrator captures matching the selected reading theme. */
+:root[data-theme='dark'] .sl-markdown-content img[src='/assets/guide-demonstrator/es-entrada.png'] { content: url('/assets/guide-demonstrator/es-entrada.dark.png'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/assets/guide-demonstrator/es-diamond.png'] { content: url('/assets/guide-demonstrator/es-diamond.dark.png'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/assets/guide-demonstrator/es-explore.png'] { content: url('/assets/guide-demonstrator/es-explore.dark.png'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/assets/guide-demonstrator/es-trace.png'] { content: url('/assets/guide-demonstrator/es-trace.dark.png'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/assets/guide-demonstrator/es-clinic-matrix.png'] { content: url('/assets/guide-demonstrator/es-clinic-matrix.dark.png'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/assets/guide-demonstrator/es-clinic-indicators.png'] { content: url('/assets/guide-demonstrator/es-clinic-indicators.dark.png'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/assets/guide-demonstrator/es-own.png'] { content: url('/assets/guide-demonstrator/es-own.dark.png'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/assets/guide-demonstrator/en-entrada.png'] { content: url('/assets/guide-demonstrator/en-entrada.dark.png'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/assets/guide-demonstrator/en-diamond.png'] { content: url('/assets/guide-demonstrator/en-diamond.dark.png'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/assets/guide-demonstrator/en-explore.png'] { content: url('/assets/guide-demonstrator/en-explore.dark.png'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/assets/guide-demonstrator/en-trace.png'] { content: url('/assets/guide-demonstrator/en-trace.dark.png'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/assets/guide-demonstrator/en-clinic-matrix.png'] { content: url('/assets/guide-demonstrator/en-clinic-matrix.dark.png'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/assets/guide-demonstrator/en-clinic-indicators.png'] { content: url('/assets/guide-demonstrator/en-clinic-indicators.dark.png'); }
+:root[data-theme='dark'] .sl-markdown-content img[src='/assets/guide-demonstrator/en-own.png'] { content: url('/assets/guide-demonstrator/en-own.dark.png'); }

@@ -1,0 +1,67 @@
+{
+  "candidate": "b6271824efa56fc9713a01a1a984d9f1d902521f",
+  "accepted": "b6271824efa56fc9713a01a1a984d9f1d902521f",
+  "webTree": "b70e5e520e233083605dc3a1756808c67240a156",
+  "browser": "159.0",
+  "viewport": "1440x900",
+  "scope": "PT5.1 guide dark theme captures",
+  "theme": "dark",
+  "files": [
+    {
+      "file": "es-entrada.dark.png",
+      "sha256": "130095cdb74ba99ba1acb52de02523faaf3a2ae4d4f7bac4314b58f4c2d9df88"
+    },
+    {
+      "file": "es-diamond.dark.png",
+      "sha256": "6a82d27935178e5d66a2ac286b5f8cc2bb3eb69fea2f2bda0d6d3132d3efb7c7"
+    },
+    {
+      "file": "es-explore.dark.png",
+      "sha256": "9121fd3df222923f75583d39ac82cf23142f4734586288102ddb226a25759b3a"
+    },
+    {
+      "file": "es-trace.dark.png",
+      "sha256": "1b7e19ad714fb8ea9be2ed278387ecab6a85e5eb9d81e287cf5f611ca2e7ad7e"
+    },
+    {
+      "file": "es-clinic-matrix.dark.png",
+      "sha256": "f6e966c431e29667499e0221fffae2d4a1ca30b0651e3f5cc555e74143851040"
+    },
+    {
+      "file": "es-clinic-indicators.dark.png",
+      "sha256": "63e4ea02a0923f849a8c932cc03c6eca7b424112c942013cd96d6a982fd235cf"
+    },
+    {
+      "file": "es-own.dark.png",
+      "sha256": "8955d32a4d204d15a71cd2a122f50b46ca0ef8d7f5e99c3756c6f5db6fe2b0d8"
+    },
+    {
+      "file": "en-entrada.dark.png",
+      "sha256": "d52de9f9529ec1335183fc99a3522b5a6182a564b0b6df8fef61f48713b1cce1"
+    },
+    {
+      "file": "en-diamond.dark.png",
+      "sha256": "9677addf62c82855a9ff1af43fb1d9d391474a3114b0e089b817c496910a866e"
+    },
+    {
+      "file": "en-explore.dark.png",
+      "sha256": "afea981c7ef7f222d640831a35c4e9bc9c799866202b30fadb170c8ec80ceaa4"
+    },
+    {
+      "file": "en-trace.dark.png",
+      "sha256": "28130d675234f4892fab9cd51719ab84da2d0414e34d5b72f81efce4e3aec463"
+    },
+    {
+      "file": "en-clinic-matrix.dark.png",
+      "sha256": "b01d1846ba2129321c68bf8fe3d65191c30ef22d891055ce88e6cc04a5063e70"
+    },
+    {
+      "file": "en-clinic-indicators.dark.png",
+      "sha256": "7be40cc4b0bb8dc4f8f5b827bb22329c17faaeb1adcfba69c4017011b8cb7ace"
+    },
+    {
+      "file": "en-own.dark.png",
+      "sha256": "2a513a0ca1a8d67e47b2c23f70f2d1c19aa153279666b01957d5d6fe86ba47ac"
+    }
+  ]
+}
