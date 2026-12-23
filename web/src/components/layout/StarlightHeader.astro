@@ -3,9 +3,11 @@ import Search from '@astrojs/starlight/components/Search.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 import Header from './Header.astro';
 import { documentSpace } from '../../lib/document-space.mjs';
+import { homeRoutes } from '../../lib/site-navigation';
 const lang = Astro.locals.starlightRoute.lang.startsWith('es') ? 'es' : 'en';
 const slug = Astro.url.pathname.replace(/^\/en\//, '/').replace(/\/?$/, '/');
-const routes = { es: slug, en: '/en' + slug };
+// The generated 404 has no localized counterpart: offer a safe recovery route.
+const routes = /^\/404(?:\.html)?\/$/.test(slug) ? homeRoutes : { es: slug, en: '/en' + slug };
 const space = documentSpace(slug) ?? 'library';
 const labels = { library: { es: 'Biblioteca', en: 'Library' }, book: { es: 'Libro', en: 'Book' }, guides: { es: 'Guías', en: 'Guides' }, legal: { es: 'Legal', en: 'Legal' } };
 const researchCv = /^\/library\/research\/(impact-transfer|opportunities|guide)\/$/.test(slug);
