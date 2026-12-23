@@ -1178,7 +1178,7 @@ html[data-theme='dark'] .pt4-demo {
   text-align: start;
   white-space: normal;
   word-break: normal;
-  hyphens: auto;
+  hyphens: none;
   overflow-wrap: normal;
 }
 
