@@ -447,6 +447,10 @@ for (const lang of ['es', 'en'] as const) {
     await openDetails(context.locator('[data-region=case-context-extra]'));
     const evidence = context.locator('details').filter({ has: page.locator('summary').filter({ hasText: lang === 'es' ? 'A5 · Evidencia transversal' : 'A5 · Shared evidence' }) }).last();
     await openDetails(evidence);
+    await expect(evidence.locator('table')).toContainText(lang === 'es' ? 'Evidencia sobre demoras' : 'Evidence on delays');
+    await expect(evidence.locator('table')).toContainText(lang === 'es' ? 'Datos de simulación clínica · v0.1' : 'Clinical simulation data · v0.1');
+    await expect(evidence.locator('table')).not.toContainText('EV-DELAY');
+    await expect(evidence.locator('table')).not.toContainText('SIM-CLINIC-001-DATA-v0.1');
     const cell = evidence.locator('.pt4-record-table td[data-column]').first();
     await expect(cell).toBeVisible();
     await expect(cell).toHaveCSS('display', 'block');

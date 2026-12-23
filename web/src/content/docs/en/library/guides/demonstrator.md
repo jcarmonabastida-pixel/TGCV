@@ -82,6 +82,8 @@ Diamond offers a bounded computational walkthrough. VALUE phases open the guidan
 *The trace is a simulation; recording requires confirmation.*
 
 7. In **Assess value**, review the synthetic outcome: state D, model state as the unit, scenario, source, date, uncertainty and trace provenance. **Review and record synthetic outcome** lets you confirm the record. Recording an outcome is a separate decision from assessing its value.
+
+In the clinical case, evidence and sources use reader-friendly labels. Original codes remain in “Source, context and method”, “Technical references”, and the exported case record. The illustrative counterfactual sequence does not represent actual delivery.
 8. In A8 learning, save one section as a draft. You can later complete open questions and next action before choosing **Formalise learning**.
 
 **What you have discovered:** enabling A → C opens an additional possibility. It does not by itself establish that the transformation creates value or that it can be delivered in a real system. Try returning to the reference or changing the origin: what information would you need to decide whether a new trajectory is worth pursuing?

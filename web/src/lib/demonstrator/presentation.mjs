@@ -20,6 +20,25 @@ export const caseDisplayName = (state, lang) =>
     ? (lang === 'es' ? 'Acceso a citas clínicas' : 'Access to clinical appointments')
     : state.name;
 
+// Reader labels are presentation-only. Never use them as record identifiers.
+const clinicalReferenceLabels = Object.freeze({
+  'VALUE-CASE-CLINIC-001 · v1.1': ['Caso clínico ficticio · versión 1.1', 'Fictional clinical case · version 1.1'],
+  'SIM-CLINIC-001-EXEC-v0.1': ['Secuencia contrafactual ilustrativa · v0.1', 'Illustrative counterfactual sequence · v0.1'],
+  'SIM-CLINIC-001-DATA-v0.1': ['Datos de simulación clínica · v0.1', 'Clinical simulation data · v0.1'],
+  'EV-DELAY': ['Evidencia sobre demoras', 'Evidence on delays'],
+  'EV-PRIORITY': ['Evidencia sobre prioridad', 'Evidence on priority'],
+  'EV-RETURN': ['Evidencia sobre devoluciones', 'Evidence on returns'],
+  'EV-LOAD': ['Evidencia sobre carga de trabajo', 'Evidence on workload'],
+  'CLINIC-001': ['Acceso a citas clínicas', 'Access to clinical appointments'],
+});
+export const clinicalReferenceName = (value, lang) =>
+  typeof value === 'string' && Object.hasOwn(clinicalReferenceLabels, value)
+    ? clinicalReferenceLabels[value][lang === 'es' ? 0 : 1]
+    : value;
+const clinicalReferencePattern = /(?<![\w-])(?:VALUE-CASE-CLINIC-001 · v1\.1|SIM-CLINIC-001-(?:EXEC|DATA)-v0\.1|EV-(?:DELAY|PRIORITY|RETURN|LOAD)|CLINIC-001)(?![\w-])/g;
+export const clinicalReferenceText = (value, lang) =>
+  typeof value === 'string' ? value.replace(clinicalReferencePattern, (id) => clinicalReferenceName(id, lang)) : value;
+
 export const escape = (value) =>
   String(value ?? '').replace(
     /[&<>"']/g,
@@ -356,10 +375,12 @@ export function presenter(lang) {
   };
   const clinicalName = t('Acceso a citas clínicas', 'Access to clinical appointments');
   const caseName = (state) => caseDisplayName(state, lang);
-  const sourceName = (source) =>
-    source === 'VALUE-CASE-CLINIC-001 · v1.1'
-      ? t('Caso clínico ficticio · versión 1.1', 'Fictional clinical case · version 1.1')
-      : source === 'CLINIC-001' ? clinicalName : source;
+  const sourceName = (source) => clinicalReferenceName(source, lang);
+  const readerText = (value) => clinicalReferenceText(value, lang);
+  const technicalReferences = (value) => {
+    const ids = [...new Set(String(value ?? '').match(clinicalReferencePattern) ?? [])];
+    return ids.length ? detail(t('Referencias técnicas', 'Technical references'), list(ids)) : '';
+  };
   const displayCode = (code) => vocabulary[code]?.[languageIndex] ?? sourceName(code);
   const scenarioName = (id, state) => {
     if (id === 'baseline') return t('Escenario inicial', 'Initial scenario');
@@ -406,9 +427,11 @@ export function presenter(lang) {
       collection.map((record) =>
         fields.map(([key]) => {
           const value = l(record[key]) ?? '';
-          return ['nature', 'direction', 'status', 'permission', 'conclusion', 'source'].includes(key)
-            ? displayCode(value)
-            : value;
+          return ['id', 'context'].includes(key)
+            ? sourceName(value)
+            : ['nature', 'direction', 'status', 'permission', 'conclusion', 'source'].includes(key)
+              ? displayCode(value)
+              : value;
         }),
       ),
     );
@@ -465,13 +488,14 @@ export function presenter(lang) {
   function evidenceCard(record) {
     return `<article class="pt4-evidence-card" id="pt4-evidence-${escape(record.id)}">
       <header><span class="pt4-v00-tag">${escape(displayCode(record.direction))}</span>
-        <span>${escape(displayCode(record.nature))} · ${escape(record.id)}</span></header>
+        <span>${escape(displayCode(record.nature))} · ${escape(sourceName(record.id))}</span></header>
       <h5>${escape(l(record.statement))}</h5>
       <p>${escape(l(record.limitations))}</p>
       ${detail(
         t('Fuente, contexto y método', 'Source, context and method'),
         `<dl class="pt4-outcome-facts">
         ${[
+          ['id', t('Identificador', 'Identifier')],
           ['source', t('Fuente', 'Source')],
           ['context', t('Contexto', 'Context')],
           ['method', t('Método', 'Method')],
@@ -544,7 +568,8 @@ export function presenter(lang) {
                   button(t('Cancelar edición', 'Cancel editing'), 'cancelArtifactSegment', target),
                 t('Guardar sección', 'Save section'),
               )
-            : `<p class="pt4-v00-document-text">${escape(body) || t('Sin contenido registrado.', 'No content recorded.')}</p>
+            : `<p class="pt4-v00-document-text">${escape(readerText(body)) || t('Sin contenido registrado.', 'No content recorded.')}</p>
+            ${technicalReferences(body)}
             ${button(
               t('Editar sección', 'Edit section'),
               'editArtifactSegment',
@@ -558,6 +583,7 @@ export function presenter(lang) {
     return `
       <p class="pt4-artifact-state">${escape(displayCode(artifact.status))} · ${t('Revisión documental', 'Document revision')} ${escape(artifact.revision)} · ${escape(displayCode(artifact.nature))}</p>
       <p class="pt4-v00-caption">${t('Procedencia', 'Provenance')} · ${escape(source)}</p>
+      ${state.source?.description !== source ? technicalReferences(state.source?.description) : ''}
       <p data-unsaved-document role="status"${draft ? '' : ' hidden'}>${
         staleDraft
           ? t(
@@ -3313,7 +3339,8 @@ export function presenter(lang) {
           ? `<section class="pt4-v00-segment pt4-indicator-detail" aria-live="polite">
         <h6>${selected.label} · ${perspectives[perspective][0]}</h6>
         <p>${escape(l(evidence.limitations))} ${perspectives[perspective][1]}</p>
-        <p class="pt4-v00-caption">${escape(l(evidence.source))} · ${escape(l(evidence.method))}</p>
+        <p class="pt4-v00-caption">${escape(sourceName(l(evidence.source)))} · ${escape(l(evidence.method))}</p>
+        ${technicalReferences(evidence.id + ' ' + l(evidence.source))}
         ${button(t('Consultar evidencia A5', 'Inspect A5 evidence'), 'artifactOpen', 'data-code="A5"')}
       </section>`
           : `<p class="pt4-v00-caption">${perspectives[perspective][1]}</p>`
@@ -3747,7 +3774,7 @@ export function presenter(lang) {
           ${detail(
             'A5 · ' + t('Evidencia transversal', 'Shared evidence'),
             recordList(state.evidence, [
-              ['id', 'ID'],
+              ['id', t('Registro', 'Record')],
               ['statement', t('Evidencia', 'Evidence')],
               ['direction', t('Relación', 'Relationship')],
               ['source', t('Fuente', 'Source')],

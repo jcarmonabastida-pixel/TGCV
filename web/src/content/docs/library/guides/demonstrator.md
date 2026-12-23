@@ -82,6 +82,8 @@ Diamond ofrece un recorrido computacional acotado. Las fases VALUE abren la orie
 *La traza es una simulación; el registro requiere confirmación.*
 
 7. En **Valorar**, revisa el resultado sintético: estado D, unidad «Estado del modelo», escenario, fuente, fecha, incertidumbre y procedencia de la traza. **Revisar y registrar resultado sintético** permite confirmar el registro. Registrar el resultado es una decisión distinta de valorarlo.
+
+En el caso clínico se emplean denominaciones de lectura para las evidencias y sus fuentes. Los códigos originales permanecen en «Fuente, contexto y método», «Referencias técnicas» y el expediente exportado. La secuencia contrafactual ilustrativa no representa una ejecución realizada.
 8. En el aprendizaje de A8, guarda una sección como borrador. Puedes completar después las preguntas abiertas y la siguiente actuación antes de **Formalizar aprendizaje**.
 
 **Qué has descubierto:** habilitar A → C abre una posibilidad adicional. No demuestra por sí solo que la transformación cree valor, ni que pueda realizarse en un sistema real. Prueba a volver a la referencia o cambiar el origen: ¿qué información necesitarías para decidir si te interesa una nueva trayectoria?

@@ -377,7 +377,12 @@ test('CLINIC-001 · comparación, plan A7, resultados y expediente A8', async ({
   await indicators.getByRole('combobox', { name: 'Perspectiva' }).selectOption('patients');
   await indicators.getByRole('button', { name: 'Demoras', exact: true }).click();
   await expect(indicators).toContainText('Demoras · Pacientes');
-  await expect(indicators).toContainText('SIM-CLINIC-001-DATA-v0.1');
+  await expect(indicators.locator('.pt4-indicator-detail > .pt4-v00-caption')).toContainText('Datos de simulación clínica · v0.1');
+  const sourceDetails = indicators.locator('.pt4-indicator-detail details');
+  await expect(sourceDetails).not.toHaveAttribute('open', '');
+  await sourceDetails.getByText('Referencias técnicas', { exact: true }).click();
+  await expect(sourceDetails.getByText('SIM-CLINIC-001-DATA-v0.1', { exact: true })).toBeVisible();
+  await sourceDetails.getByText('Referencias técnicas', { exact: true }).click();
   await capture(page, info, 'V07-candidato-indicador');
   await inspector.getByRole('button', { name: 'Revisar borrador A8' }).click();
   await expect(work.getByRole('heading', { name: /A8 ·/ })).toBeVisible();

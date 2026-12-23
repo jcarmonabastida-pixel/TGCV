@@ -27,7 +27,7 @@ import { caseTemplate } from './fixtures/cases.mjs';
 import { parseGraphText, parseNaturalLanguageSystem } from './graph-import.mjs';
 import { indexedPersistence } from './persistence.mjs';
 import { displaysResult, resultContext } from './result-context.mjs';
-import { caseDisplayName, presenter } from './presentation.mjs';
+import { caseDisplayName, clinicalReferenceName, presenter } from './presentation.mjs';
 import { createStore, newCase } from './store.mjs';
 import { learningSections, newId } from './value.mjs';
 import { clinicInstruments } from './value-orientation.mjs';
@@ -863,7 +863,7 @@ export async function mountDemo(root, lang) {
             const note = doc.createElement('p');
             const statement = item.statement?.[lang] ?? item.statement;
             const limit = item.limitations?.[lang] ?? item.limitations;
-            note.textContent = [item.id, statement, limit].filter(Boolean).join(' · ');
+            note.textContent = [clinicalReferenceName(item.id, lang), statement, limit].filter(Boolean).join(' · ');
             evidenceDetails.append(note);
           }
           form.append(evidenceDetails);
