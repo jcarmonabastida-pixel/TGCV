@@ -3,8 +3,8 @@
   --pt4-type-title: 1.625rem;
   --pt4-type-section: 1.25rem;
   --pt4-type-card: 1rem;
-  --pt4-type-body: 0.9375rem;
-  --pt4-type-control: 0.875rem;
+  --pt4-type-body: 0.875rem;
+  --pt4-type-control: var(--pt4-type-body);
   --pt4-type-meta: 0.8125rem;
   --pt4-type-compact: 0.75rem;
   --pt4-type-metric: 1.875rem;
