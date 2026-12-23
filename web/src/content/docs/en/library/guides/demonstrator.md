@@ -15,7 +15,7 @@ You do not need to master the theory before starting. Choose a case, change a co
 <thead><tr><th scope="col">Entry</th><th scope="col">What you can discover</th></tr></thead>
 <tbody>
 <tr><th scope="row"><strong>Discover new possibilities</strong> · Diamond</th><td>How an intervention changes the accessible possibilities of a model.</td></tr>
-<tr><th scope="row"><strong>Build value in context</strong> · CLINIC-001</th><td>How to connect intentions, alternatives, evidence, decisions and learning.</td></tr>
+<tr><th scope="row"><strong>Build value in context</strong> · Access to clinical appointments</th><td>How to connect intentions, alternatives, evidence, decisions and learning.</td></tr>
 <tr><th scope="row"><strong>Work with your own models</strong> · Own case</th><td>How to build a system model and develop your own case record.</td></tr>
 </tbody>
 </table>
@@ -49,6 +49,8 @@ Select an element on the canvas to inspect its properties in the context and ins
 ## Journey 1 · Diamond: opening transformation possibilities
 
 **Question:** what possibilities emerge when we enable a transition?
+
+Diamond offers a bounded computational walkthrough. VALUE phases open the guidance and, where available, a corresponding activity; ALIGN and SENSE have no dedicated Diamond activity. The clinical case develops the full cycle.
 
 1. In Experiment, choose **Open Diamond**. Open **Experiment**. The reference has A → C disabled.
 2. Observe the indicators: three states are reachable from A (including A) and there is one candidate trajectory towards D, A → B → D.
@@ -84,7 +86,7 @@ Select an element on the canvas to inspect its properties in the context and ins
 
 **What you have discovered:** enabling A → C opens an additional possibility. It does not by itself establish that the transformation creates value or that it can be delivered in a real system. Try returning to the reference or changing the origin: what information would you need to decide whether a new trajectory is worth pursuing?
 
-## Journey 2 · CLINIC-001: building value in context
+## Journey 2 · Access to clinical appointments: building value in context
 
 **Question:** how can we assess a possible improvement in appointment access without mistaking a hypothesis for a proven outcome?
 
@@ -114,7 +116,7 @@ In LEARN / **Assess value**, select an indicator and change perspective between 
 
 *The values remain unchanged when perspective changes; limitations remain visible.*
 
-<table tabindex="0" aria-label="CLINIC-001 fictional indicators">
+<table tabindex="0" aria-label="Access to clinical appointments fictional indicators">
 <thead><tr><th scope="col">Fictional indicator</th><th scope="col">Reference</th><th scope="col">Follow-up</th></tr></thead>
 <tbody>
 <tr><th scope="row">Delays</th><td>28% (56/200)</td><td>18% (36/200)</td></tr>

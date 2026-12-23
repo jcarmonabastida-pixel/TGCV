@@ -379,7 +379,7 @@ test('R4-E · siete copias guardadas distinguibles sin alterar sus expedientes',
   for (const kind of names) {
     await entry.locator(`[data-case=${kind}]`).click();
     await expect(work.locator('[data-region=session] h3')).toHaveText(
-      kind === 'diamond' ? 'Diamond' : 'CLINIC-001',
+      kind === 'diamond' ? 'Diamond' : 'Acceso a citas clínicas',
     );
     await work.locator('[data-region=session] [data-action=casePicker]').click();
   }
@@ -410,17 +410,54 @@ test('R4-E · siete copias guardadas distinguibles sin alterar sus expedientes',
     'Copia 03 · Diamond',
     'Copia 04 · Diamond',
     'Copia 05 · Diamond',
-    'Copia 06 · CLINIC-001',
-    'Copia 07 · CLINIC-001',
+    'Copia 06 · Acceso a citas clínicas',
+    'Copia 07 · Acceso a citas clínicas',
     'Caso propio 08 · Diamond',
   ]);
   await page.reload();
   expect(await listCases()).toEqual(initial);
   const recovery = work.locator('form[data-command=resumeCase]');
   await recovery.locator('select').selectOption(initial[5].id!);
-  await expect(recovery.locator('[data-saved-case-label]')).toHaveText('Copia 06 · CLINIC-001');
+  await expect(recovery.locator('[data-saved-case-label]')).toHaveText('Copia 06 · Acceso a citas clínicas');
   await recovery.locator('button').click();
-  await expect(work.locator('[data-region=session] h3')).toHaveText('CLINIC-001');
+  await expect(work.locator('[data-region=session] h3')).toHaveText('Acceso a citas clínicas');
   await work.locator('[data-region=session] [data-action=casePicker]').click();
   expect(await listCases()).toEqual(initial);
 });
+
+// PT5.1 reception: focalized navigation and narrow records, not a new R6 matrix.
+for (const lang of ['es', 'en'] as const) {
+  test('PT5.1 · final demonstrator presentation ' + lang, async ({ page }) => {
+    await page.goto(lang === 'es' ? '/experimenta/' : '/en/experiment/');
+    const work = page.locator('[data-workspace]');
+    await page.locator('[data-case=diamond]').click();
+    const guide = await activity(work, 2);
+    await expect(guide.locator('h5')).toBeFocused();
+    const phases = work.locator('[data-region=value] nav');
+    await phases.getByRole('button', { name: 'ALIGN', exact: true }).click();
+    await expect(work.locator('[data-region=value-instructions]')).toHaveAttribute('open', '');
+    await expect(work.locator('[data-region=value-instructions]')).toContainText(lang === 'es' ? 'no tiene una actividad Diamond específica' : 'no specific Diamond activity');
+    await phases.getByRole('button', { name: 'CONNECT', exact: true }).click();
+    await expect(work.locator('[data-diamond-guide]')).toHaveAttribute('data-diamond-guide', '0');
+    await work.locator('[data-region=session] [data-action=casePicker]').click();
+    await page.locator('[data-case=clinic]').click();
+    await expect(work.locator('[data-region=session] h3')).toHaveText(lang === 'es' ? 'Acceso a citas clínicas' : 'Access to clinical appointments');
+    const context = work.locator('[data-region=context]');
+    await openDetails(context);
+    await openDetails(context.locator('[data-region=case-context-extra]'));
+    const evidence = context.locator('details').filter({ has: page.locator('summary').filter({ hasText: lang === 'es' ? 'A5 · Evidencia transversal' : 'A5 · Shared evidence' }) }).last();
+    await openDetails(evidence);
+    const cell = evidence.locator('.pt4-record-table td[data-column]').first();
+    await expect(cell).toBeVisible();
+    await expect(cell).toHaveCSS('display', 'block');
+    await expect(cell).toHaveCSS('word-break', 'normal');
+    await work.getByRole('button', { name: 'DECIDE', exact: true }).click();
+    await work.locator('[data-region=work] .pt4-v00-panel [data-code="O1"]').click();
+    const hypothesis = context.locator('[data-alternative-comparison] details').first();
+    await openDetails(context);
+    await openDetails(hypothesis);
+    const wide = hypothesis.locator('.pt4-record-table tr').last();
+    await expect(wide.locator('td')).toHaveCount(6);
+    await expect(wide.locator('td').first()).toHaveCSS('display', 'block');
+  });
+}

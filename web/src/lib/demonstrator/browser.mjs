@@ -27,7 +27,7 @@ import { caseTemplate } from './fixtures/cases.mjs';
 import { parseGraphText, parseNaturalLanguageSystem } from './graph-import.mjs';
 import { indexedPersistence } from './persistence.mjs';
 import { displaysResult, resultContext } from './result-context.mjs';
-import { presenter } from './presentation.mjs';
+import { caseDisplayName, presenter } from './presentation.mjs';
 import { createStore, newCase } from './store.mjs';
 import { learningSections, newId } from './value.mjs';
 import { clinicInstruments } from './value-orientation.mjs';
@@ -833,7 +833,7 @@ export async function mountDemo(root, lang) {
           field('criterion0').readOnly = true;
           field('criterion0').closest('label').hidden = true;
         }
-        if (!field('context0').value) put('context0', state.name);
+        if (!field('context0').value) put('context0', caseDisplayName(state, lang));
         const doc = form.ownerDocument;
         const main = form.querySelector('fieldset');
         main.querySelector('legend').remove();
@@ -905,7 +905,7 @@ export async function mountDemo(root, lang) {
         if (!previous) {
           put('observer', interaction.perspective);
           put('criterion', interaction.assessmentCriterion);
-          put('context', state.name);
+          put('context', caseDisplayName(state, lang));
         }
       }
     };
@@ -1572,8 +1572,8 @@ export async function mountDemo(root, lang) {
   function failure(error) {
     const messages = {
       FORMALIZATION_REQUIRED: t(
-        'Registra y revisa una formalización antes de calcular en CLINIC-001.',
-        'Record and review a formalisation before computing in CLINIC-001.',
+        'Registra y revisa una formalización antes de calcular en el caso clínico.',
+        'Record and review a formalisation before computing in the clinical case.',
       ),
       COMPUTATIONAL_MODEL_REQUIRED: t(
         'Importa o define un modelo computacional antes de calcular.',
@@ -1809,7 +1809,14 @@ export async function mountDemo(root, lang) {
             ...(activity.representation ? representationChoice(activity.representation) : {}),
             ...(activity.exploreView ? { exploreView: activity.exploreView } : {}),
           });
-          panel.querySelector('[data-region="work"] h4')?.focus();
+          const guide = panel.querySelector('[data-diamond-guide]');
+          const target = guide?.querySelector('h5') ??
+            guide?.querySelector('button[data-action="activity"][aria-pressed="true"]');
+          if (target) {
+            if (target.closest('details')) target.closest('details').open = true;
+            target.focus({ preventScroll: true });
+            target.scrollIntoView({ block: 'center', behavior: 'instant' });
+          }
           return;
         }
         case 'guideHelp': {
@@ -2048,6 +2055,30 @@ export async function mountDemo(root, lang) {
         }
         case 'phase': {
           const phase = Number(button.dataset.index);
+          if (store.state().templateId === 'Diamond') {
+            local.artifactOpen = null;
+            artifactOrigin = null;
+            const current = store.current().interaction.caseActivity;
+            const index = diamondActivities[current]?.phase === phase
+              ? current
+              : diamondActivities.findIndex((item) => item.phase === phase);
+            if (index >= 0) {
+              const activity = diamondActivities[index];
+              navigateToInstrument({
+                phase, caseActivity: index, instrument: activity.instrument,
+                ...(activity.representation ? representationChoice(activity.representation) : {}),
+                ...(activity.exploreView ? { exploreView: activity.exploreView } : {}),
+              });
+            } else {
+              store.navigate({ phase });
+            }
+            const instructions = panel.querySelector('[data-region="value-instructions"]');
+            if (instructions) {
+              instructions.open = true;
+              revealFocus(instructions.querySelector('summary'));
+            }
+            return;
+          }
           if (store.state().templateId !== 'CLINIC-001') return store.navigate({ phase });
           local.artifactOpen = null;
           artifactOrigin = null;

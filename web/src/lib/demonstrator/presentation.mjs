@@ -14,6 +14,12 @@ import { clinicInstruments, orientation } from './value-orientation.mjs';
 import { resultContext } from './result-context.mjs';
 import { artifactIds, epistemic, phases, primaryArtifacts, views, vsmView } from './value.mjs';
 
+// The repository identifier remains unchanged for persistence and evidence.
+export const caseDisplayName = (state, lang) =>
+  state.templateId === 'CLINIC-001' && state.name === 'CLINIC-001'
+    ? (lang === 'es' ? 'Acceso a citas clínicas' : 'Access to clinical appointments')
+    : state.name;
+
 export const escape = (value) =>
   String(value ?? '').replace(
     /[&<>"']/g,
@@ -40,7 +46,7 @@ const form = (action, body, label, enabled = true) =>
   `<form data-command="${action}">${body}<button type="submit"${enabled ? '' : ' disabled'}>${escape(label)}</button></form>`;
 const table = (heads, rows) =>
   rows.length
-    ? `<div class="table-wrap"><table><thead><tr>${heads.map((head) => `<th scope="col">${escape(head)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+    ? `<div class="table-wrap pt4-record-table"><table role="table"><thead role="rowgroup"><tr role="row">${heads.map((head) => `<th scope="col" role="columnheader">${escape(head)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${rows.map((row) => `<tr role="row">${row.map((cell, index) => `<td role="cell" data-column="${escape(heads[index])}">${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
     : '';
 const detail = (title, body, open = false) =>
   `<details${open ? ' open' : ''}><summary>${escape(title)}</summary>${body}</details>`;
@@ -348,7 +354,13 @@ export function presenter(lang) {
       'No route in the TGCV graph',
     ],
   };
-  const displayCode = (code) => vocabulary[code]?.[languageIndex] ?? code;
+  const clinicalName = t('Acceso a citas clínicas', 'Access to clinical appointments');
+  const caseName = (state) => caseDisplayName(state, lang);
+  const sourceName = (source) =>
+    source === 'VALUE-CASE-CLINIC-001 · v1.1'
+      ? t('Caso clínico ficticio · versión 1.1', 'Fictional clinical case · version 1.1')
+      : source === 'CLINIC-001' ? clinicalName : source;
+  const displayCode = (code) => vocabulary[code]?.[languageIndex] ?? sourceName(code);
   const scenarioName = (id, state) => {
     if (id === 'baseline') return t('Escenario inicial', 'Initial scenario');
     if (state.templateId !== 'Diamond') return id;
@@ -383,8 +395,8 @@ export function presenter(lang) {
   const localized = (pairs) => pairs.map((pair) => pair[languageIndex]);
   const save = t('Guardar', 'Save');
   const modelRequired = t(
-    'Se requiere un modelo válido. CLINIC-001 conserva su formalización pendiente.',
-    'A valid model is required. CLINIC-001 remains unformalised.',
+    'Se requiere un modelo válido. La formalización del caso clínico sigue pendiente.',
+    'A valid model is required. The clinical case remains unformalised.',
   );
   const resultOr = (result, label) =>
     result ? `<div data-technical>${detail(label, dump(result))}</div>` : '';
@@ -394,7 +406,7 @@ export function presenter(lang) {
       collection.map((record) =>
         fields.map(([key]) => {
           const value = l(record[key]) ?? '';
-          return ['nature', 'direction', 'status', 'permission', 'conclusion'].includes(key)
+          return ['nature', 'direction', 'status', 'permission', 'conclusion', 'source'].includes(key)
             ? displayCode(value)
             : value;
         }),
@@ -506,7 +518,7 @@ export function presenter(lang) {
     const records =
       code === 'A5' ? state.evidence.filter(({ cycleId }) => cycleId === cycle.id) : [];
     const staleDraft = draft && draft.revision !== artifact.revision;
-    const source = state.source?.description ?? state.name;
+    const source = sourceName(state.source?.description ?? caseName(state));
     const paragraphs = artifactSegments(draft?.text ?? l(artifact.text));
     const history = new Map();
     for (const record of recordsHistory) {
@@ -1680,7 +1692,7 @@ export function presenter(lang) {
         : '';
     const inspector = `${view === 'access' ? diagnosticCard : selectedCard}
       ${contextCard(t('Límites', 'Limits'), `<p>${t('Una candidata expresa una posibilidad del modelo. La secuencia se comprueba en Realizar.', 'A candidate expresses a possibility in the model. The sequence is checked in Realize.')}${truncated ? ` ${t('La enumeración está truncada.', 'Enumeration is truncated.')}` : ''}</p>`)}
-      ${contextCard(t('Contexto', 'Context'), `<p>${escape(state.name)} · ${escape(scenarioName(i.scenario, state))}</p><p>${t('Las rutas parten del estado elegido sin historial previo. El diagnóstico local muestra la secuencia seguida.', 'Paths start at the selected state without prior history. Local diagnostics show the sequence followed.')}</p>`)}`;
+      ${contextCard(t('Contexto', 'Context'), `<p>${escape(caseName(state))} · ${escape(scenarioName(i.scenario, state))}</p><p>${t('Las rutas parten del estado elegido sin historial previo. El diagnóstico local muestra la secuencia seguida.', 'Paths start at the selected state without prior history. Local diagnostics show the sequence followed.')}</p>`)}`;
     const surface = `<div class="pt4-v00-tools">
       ${select('localState', t('Origen', 'Origin'), state.model.states, origin)}
       ${select('targetState', t('Objetivo', 'Goal'), [['', t('Todos', 'Any')], ...state.model.states], i.targetState ?? '')}
@@ -3188,7 +3200,7 @@ export function presenter(lang) {
           .join('')}</ol>`,
       )}
       ${
-        i.mode === 'guided' && i.instrument === activity.instrument
+        i.mode === 'guided' && i.instrument === activity.instrument && i.phase === activity.phase
           ? `<h5 tabindex="-1">${question}</h5><p>${instruction}</p>
         <div class="pt4-buttons">${actions[index]()}</div>
         ${finding ? `<p data-guide-finding>${escape(finding)}</p>` : ''}
@@ -3418,13 +3430,13 @@ export function presenter(lang) {
       }
     };
     return detail(
-      t('Recorrido CLINIC-001', 'CLINIC-001 walkthrough'),
+      t('Recorrido del caso clínico', 'Clinical case walkthrough'),
       `<section class="pt4-case-guide" data-clinic-phase="${phases[i.phase]}">
       <h5>${clinicPrompts[i.phase][languageIndex]}</h5>
       <p>${escape(l(currentCycle(state).artifacts[primaryArtifacts[i.phase]].text))}</p>
       ${walkthrough()}
       <div class="pt4-buttons">${artifact(primaryArtifacts[i.phase])}${artifact('A5')}</div>
-      ${i.depth !== 'essential' ? `<p>${t('Fuente', 'Source')} · CLINIC-001 v1.1. ${t('Caso ficticio y formalización computacional pendiente.', 'Fictional case with computational formalisation pending.')}</p>` : ''}
+      ${i.depth !== 'essential' ? `<p>${t('Fuente', 'Source')} · ${t('Caso clínico ficticio', 'Fictional clinical case')} · v1.1. ${t('Caso ficticio y formalización computacional pendiente.', 'Fictional case with computational formalisation pending.')}</p>` : ''}
       </section>`,
       i.mode === 'guided',
     );
@@ -3437,7 +3449,7 @@ export function presenter(lang) {
       if (instrument === i.instrument) return clinicReading(state, i);
       const phase = phaseTitles[i.phase][languageIndex];
       return detail(
-        t('Recorrido CLINIC-001', 'CLINIC-001 walkthrough'),
+        t('Recorrido del caso clínico', 'Clinical case walkthrough'),
         `<p>${escape(phase)} · ${escape(localized(instruments)[instrument])}</p>` +
           button(
             t('Retomar actividad de la fase', 'Resume phase activity'),
@@ -3456,7 +3468,7 @@ export function presenter(lang) {
       const kind = copy ? t('Copia', 'Copy') : t('Caso propio', 'Own case');
       return [
         item.id,
-        `${kind} ${String(index + 1).padStart(2, '0')} · ${item.name || t('Sin nombre', 'Unnamed')}`,
+        `${kind} ${String(index + 1).padStart(2, '0')} · ${caseName(item) || t('Sin nombre', 'Unnamed')}`,
       ];
     });
     const createCase = form(
@@ -3573,7 +3585,8 @@ export function presenter(lang) {
       i.instrument === 0 &&
       modelingRepresentation(state, i) === 'vsm' &&
       i.layer === 'compare';
-    const diamondConnect = state.templateId === 'Diamond' && i.phase === 2;
+    const isDiamond = state.templateId === 'Diamond';
+    const diamondConnect = isDiamond && i.phase === 2;
     const suggested = diamondConnect
       ? [i.instrument === 0 ? 2 : 0]
       : orientation[i.phase].instruments;
@@ -3625,7 +3638,7 @@ export function presenter(lang) {
         </div>`;
     const railStages = chainStages(state, i, local);
     return `
-      <div class="pt4-context" data-region="session" data-r6-bar><div><h3>${escape(state.name)}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
+      <div class="pt4-context" data-region="session" data-r6-bar><div><h3>${escape(caseName(state))}</h3><p>${t('Revisión', 'Revision')} ${escape(state.revision)} · ${escape(displayCode(state.nature))}
       <span class="pt4-save-state">${runtime.persistence === 'SAVED' ? t('Guardado local', 'Saved locally') : t('Cambios en memoria', 'Changes in memory')}</span></p>
       </div>
       <div class="pt4-buttons pt4-session-shortcuts">
@@ -3652,9 +3665,11 @@ export function presenter(lang) {
       </div>
       <section class="pt4-journey" data-r6-phase data-region="value" aria-label="VALUE">
         <nav aria-label="${t('Fases VALUE', 'VALUE phases')}">${phaseButtons}</nav>
+        ${isDiamond ? `<p class="pt4-diamond-phase-note">${t('Diamond es un recorrido computacional acotado: las fases VALUE orientan la exploración, pero no todas tienen una actividad propia.', 'Diamond is a bounded computational walkthrough: VALUE phases guide exploration, but not every phase has its own activity.')}</p>` : ''}
         <details data-region="value-instructions">
         <summary>${phaseTitles[i.phase][languageIndex]} <span>${phaseQuestions[i.phase][languageIndex]}</span></summary>
         <div class="pt4-phase-task">
+        ${isDiamond && !diamondActivities.some((item) => item.phase === i.phase) ? `<p>${t('Esta fase no tiene una actividad Diamond específica. Consulta su orientación o utiliza los instrumentos propuestos; el caso clínico desarrolla el ciclo VALUE completo.', 'This phase has no specific Diamond activity. Read its guidance or use the suggested instruments; the clinical case develops the full VALUE cycle.')}</p>` : ''}
         <p>${
           diamondConnect
             ? t(
@@ -3720,10 +3735,10 @@ export function presenter(lang) {
         <summary>${t('Contexto y expediente', 'Context and case records')}</summary>
         <aside aria-label="${t('Expediente y contexto', 'Case records and context')}">
           <div class="pt4-v00-label">${t('Contexto e inspector', 'Context and inspector')}</div>${inspector}<details data-region="case-context-extra"><summary>${t('Especialización y expediente', 'Case details and records')}</summary>
-          ${i.depth === 'detail' && state.source ? `<p>${t('Procedencia', 'Provenance')} · ${escape(state.source.description)} ${escape(String(state.source.revision ?? '').slice(0, 8))}</p>` : ''}
+          ${i.depth === 'detail' && state.source ? `<p>${t('Procedencia', 'Provenance')} · ${escape(sourceName(state.source.description))} ${escape(String(state.source.revision ?? '').slice(0, 8))}</p>` : ''}
           ${state.templateId === 'CLINIC-001' ? `<p>${t('Caso ficticio. Formalización computacional pendiente de revisión.', 'Fictional case. Computational formalisation is pending review.')}</p>` : ''}
           ${i.mode === 'guided' ? button(`${artifact} · ${titleOfArtifact(artifact)}`, 'artifactOpen', `data-code="${artifact}" aria-pressed="${openArtifact === artifact}"`) : ''}
-          ${state.templateId === 'Diamond' || state.templateId === 'CLINIC-001' ? detail(t('De posibilidades a valor', 'From possibilities to value'), `<p>${t('Diamond permite comprobar qué posibilidades abre un cambio. En CLINIC-001 el propósito, los criterios, la evidencia y las perspectivas orientan una decisión revisable. Los dos casos permiten examinar qué se aprende al comparar una referencia con una alternativa.', 'Diamond shows which possibilities a change opens. In CLINIC-001, purpose, criteria, evidence and perspectives guide a decision that can be revisited. Both cases let you examine what you learn by comparing a baseline with an alternative.')}</p>`) : ''}
+          ${state.templateId === 'Diamond' || state.templateId === 'CLINIC-001' ? detail(t('De posibilidades a valor', 'From possibilities to value'), `<p>${t('Diamond permite comprobar qué posibilidades abre un cambio. En el caso clínico, el propósito, los criterios, la evidencia y las perspectivas orientan una decisión revisable. Los dos casos permiten examinar qué se aprende al comparar una referencia con una alternativa.', 'Diamond shows which possibilities a change opens. In the clinical case, purpose, criteria, evidence and perspectives guide a decision that can be revisited. Both cases let you examine what you learn by comparing a baseline with an alternative.')}</p>`) : ''}
           <nav aria-label="${t('Continuar en la web integrada', 'Continue in the integrated site')}"><a href="${t('/aprende/', '/en/learn/')}">${t('Aprende', 'Learn')}</a> · <a href="${t('/investiga/', '/en/investigate/')}">${t('Investiga', 'Investigate')}</a> · <a href="${t('/library/foundations/', '/en/library/foundations/')}">${t('Fundamentos', 'Foundations')}</a></nav>
           <details data-region="records"${i.depth !== 'essential' ? ' open' : ''}>
             <summary>${t('Expediente A1–A8', 'Case records A1–A8')}</summary>

@@ -333,7 +333,7 @@ test('CLINIC-001 · comparación, plan A7, resultados y expediente A8', async ({
     .getByLabel('Observación', { exact: true })
     .fill('Observación ficticia para el cotejo');
   await editor.getByText('Unidad, contexto y fundamento').click();
-  await expect(editor.getByLabel('Contexto')).toHaveValue('CLINIC-001');
+  await expect(editor.getByLabel('Contexto')).toHaveValue('Acceso a citas clínicas');
   await editor.getByLabel('Unidad').fill('solicitudes');
   await editor.getByLabel('Observador').fill('Dirección de revisión');
   await editor.getByLabel('Fundamento y límites').fill('Ejemplo de prueba sin inferencia');

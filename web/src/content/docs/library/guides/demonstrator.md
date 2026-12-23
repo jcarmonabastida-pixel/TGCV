@@ -15,7 +15,7 @@ No es necesario dominar la teoría antes de comenzar. Elige un caso, modifica un
 <thead><tr><th scope="col">Entrada</th><th scope="col">Qué puedes descubrir</th></tr></thead>
 <tbody>
 <tr><th scope="row"><strong>Descubrir nuevas posibilidades</strong> · Diamond</th><td>Cómo una intervención altera las posibilidades accesibles de un modelo.</td></tr>
-<tr><th scope="row"><strong>Construir valor en contexto</strong> · CLINIC-001</th><td>Cómo relacionar intenciones, alternativas, evidencia, decisiones y aprendizaje.</td></tr>
+<tr><th scope="row"><strong>Construir valor en contexto</strong> · Acceso a citas clínicas</th><td>Cómo relacionar intenciones, alternativas, evidencia, decisiones y aprendizaje.</td></tr>
 <tr><th scope="row"><strong>Trabajar con tus modelos</strong> · Caso propio</th><td>Cómo construir un modelo de un sistema y desarrollar tu propio expediente.</td></tr>
 </tbody>
 </table>
@@ -49,6 +49,8 @@ Selecciona un elemento del lienzo para consultar sus propiedades en **Contexto e
 ## Recorrido 1 · Diamond: abrir posibilidades de transformación
 
 **Pregunta:** ¿qué posibilidades aparecen al habilitar una transición?
+
+Diamond ofrece un recorrido computacional acotado. Las fases VALUE abren la orientación y, cuando existe, una actividad correspondiente; ALIGN y SENSE no tienen actividad Diamond propia. El caso clínico desarrolla el ciclo completo.
 
 1. En Experimenta, pulsa **Abrir Diamond**. Abre **Experimentar**. La referencia tiene A → C deshabilitada.
 2. Observa los indicadores: desde A son alcanzables tres estados (incluido A) y existe una trayectoria candidata hacia D, A → B → D.
@@ -84,7 +86,7 @@ Selecciona un elemento del lienzo para consultar sus propiedades en **Contexto e
 
 **Qué has descubierto:** habilitar A → C abre una posibilidad adicional. No demuestra por sí solo que la transformación cree valor, ni que pueda realizarse en un sistema real. Prueba a volver a la referencia o cambiar el origen: ¿qué información necesitarías para decidir si te interesa una nueva trayectoria?
 
-## Recorrido 2 · CLINIC-001: construir valor en contexto
+## Recorrido 2 · Acceso a citas clínicas: construir valor en contexto
 
 **Pregunta:** ¿cómo valorar una posible mejora del acceso a citas sin confundir una hipótesis con un resultado probado?
 
@@ -114,7 +116,7 @@ En LEARN / **Valorar**, selecciona un indicador y cambia la perspectiva entre or
 
 *Los indicadores conservan sus cifras al cambiar de perspectiva; las limitaciones siguen visibles.*
 
-<table tabindex="0" aria-label="Indicadores ficticios CLINIC-001">
+<table tabindex="0" aria-label="Indicadores ficticios Acceso a citas clínicas">
 <thead><tr><th scope="col">Indicador ficticio</th><th scope="col">Referencia</th><th scope="col">Seguimiento</th></tr></thead>
 <tbody>
 <tr><th scope="row">Demoras</th><td>28 % (56/200)</td><td>18 % (36/200)</td></tr>

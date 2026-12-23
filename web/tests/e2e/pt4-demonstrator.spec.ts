@@ -62,7 +62,7 @@ for (const locale of locales) {
       await page.getByRole('button', { name: locale.clinic }).click();
       const workspace = page.locator('[data-workspace]');
       await expect(
-        workspace.getByRole('heading', { name: 'CLINIC-001', exact: true }),
+        workspace.getByRole('heading', { name: locale.lang === 'es' ? 'Acceso a citas clínicas' : 'Access to clinical appointments', exact: true }),
       ).toBeVisible();
       for (const phase of ['ALIGN', 'SENSE', 'CONNECT', 'DESIGN', 'DECIDE', 'ACT', 'LEARN']) {
         const button = workspace.getByRole('button', { name: phase, exact: true });
@@ -174,7 +174,7 @@ for (const locale of locales) {
         const workspace = page.locator('[data-workspace]');
         await expect(
           workspace.getByRole('heading', {
-            name: documentary ? 'CLINIC-001' : 'Diamond',
+            name: documentary ? (locale.lang === 'es' ? 'Acceso a citas clínicas' : 'Access to clinical appointments') : 'Diamond',
             exact: true,
           }),
         ).toBeVisible();

@@ -1175,9 +1175,11 @@ html[data-theme='dark'] .pt4-demo {
   font-size: inherit;
   line-height: inherit;
   vertical-align: top;
+  text-align: start;
+  white-space: normal;
   word-break: normal;
   hyphens: auto;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 
 .pt4-demo [data-r6-layout] > .pt4-instrument-picker .pt4-chain > li > span {
@@ -1194,4 +1196,52 @@ html[data-theme='dark'] .pt4-demo {
   .pt4-demo [data-r6-layout] > .pt4-instrument-picker .pt4-chain > li > button {
     padding-inline: 2px;
   }
+}
+
+/* PT5.1: narrow rails are records, not compressed multi-column matrices. */
+.pt4-demo :is(.pt4-side, .pt4-instrument-picker) .pt4-record-table {
+  overflow: visible;
+  min-inline-size: 0;
+  margin-block: 0.6rem;
+}
+.pt4-demo :is(.pt4-side, .pt4-instrument-picker) .pt4-record-table :is(table, tbody, tr, td) {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  text-align: start;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.pt4-demo :is(.pt4-side, .pt4-instrument-picker) .pt4-record-table thead {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pt4-demo :is(.pt4-side, .pt4-instrument-picker) .pt4-record-table tbody tr {
+  border: 1px solid color-mix(in srgb, var(--color-text-secondary) 35%, transparent);
+  border-radius: 0.4rem;
+  padding: 0.55rem 0.65rem;
+  margin-block: 0 0.55rem;
+  background: var(--color-paper);
+}
+.pt4-demo :is(.pt4-side, .pt4-instrument-picker) .pt4-record-table td {
+  border: 0;
+  padding: 0.2rem 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.pt4-demo :is(.pt4-side, .pt4-instrument-picker) .pt4-record-table td::before {
+  content: attr(data-column);
+  display: block;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+.pt4-demo .pt4-diamond-phase-note {
+  margin-block: 0.25rem 0.45rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
 }
