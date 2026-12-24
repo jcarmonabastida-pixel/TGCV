@@ -712,3 +712,6 @@ Se incorpora el requisito de Dirección de mostrar capturas reales del Demostrad
 
 
 **Prepublicación · Plan inicial custodiado (2026-12-23):** a petición de Dirección se deposita [TGCV-WEB-PREPUBLICACION-001 v0.1](prepublication/TGCV-WEB-PREPUBLICACION-001.md), propuesta independiente de las 46 WP cerradas. Incluye actuaciones PRE-01–08, prioridades, entregables, dependencias, secuencia/diagrama Mermaid, puertas legal/editorial/publicación, y diagnóstico inicial a partir de evidencia existente. No se inician actuaciones ni se modifica código, TRACK, main o producción; Dirección retomará la revisión y autorización al recuperar cuota.
+
+
+**Prepublicación · Ampliación PRE-09 (2026-12-24):** Dirección solicita integrar la línea de protección y gobernanza del patrimonio intelectual e industrial en [TGCV-WEB-PREPUBLICACION-001 v0.2](prepublication/TGCV-WEB-PREPUBLICACION-001.md). Nueve actuaciones PRE-01–09; PRE-09 incluye inventario, titularidad/licencias, marcas, obras, software, diseños, evaluación de posibles invenciones y divulgaciones, evidencias de aportación humana, expedientes y reconciliación PT2.6/PRE-08. Prioridad temprana y paralela; diagrama y puertas actualizados. Se autoriza la incorporación documental, no su ejecución, solicitudes registrales, promoción, publicación ni reabrir TRACK. 
