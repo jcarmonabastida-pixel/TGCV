@@ -1,8 +1,8 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.27  
-**Date:** 2026-12-10  
+**Version:** 0.28  
+**Date:** 2026-12-27  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
 **Related specification:** `TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md`  
@@ -987,3 +987,7 @@ The owner approved the design reconciliation and limited corrections on 2026-12-
 Decision and source-check evidence: [TV-PART-II-RECONCILIATION-001](metadata/reviews/TV_PART_II_SOURCE_TERMINOLOGY_CONTENT_RECONCILIATION_v0.1.md), approved proposal at `01058008a4b55b3b84f27223fbd033e94e1e2df3`. No new scientific or methodological claim, manuscript drafting, web integration or publication is authorised.
 
 Verification and closure (2026-12-27): correction commit `2d0903798f1ff903b7744bb60d63a763881d6d07` remotely verified, 12/12 file contents and blob identities exact; GitHub comparison confirms precisely the 12 intended files. P2-REC-001–003 and step 5 CLOSED within the approved documentary scope. Proceed to step 6; section-level source verification and separate publication gates remain open.
+
+## Part II detailed structural stabilisation — owner approval 2026-12-27
+
+Owner explicitly approved (“Sí”) [TV-PART-II-STRUCTURE-001](metadata/reviews/TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), proposal commit `79e623dd6df568637d569cbe5f5d49f425354b2e`. Implement the approved 103 stable numbered scope units, paired section headings and Chapter 7–17 priorities without redesigning Part I or Part III. Apply native ES/EN authoring by corresponding unit; share scope not literal translations. Each chapter requires a source/terminology map and approved didactic design before drafting, with explicit objectives, self-contained enriched explanations, justified definitions (link prior canonical terms), examples, illustrations where beneficial, an application exercise with reasoned solution, synthesis/reflection and linked references. Conduct holistic rereading of the first paired draft for completeness, enriched self-contained character, fidelity to design and editorial quality. Preserve all 17 transfer obligations, provenance, source limitations and separate verification gates; deep internal units in 7.6, 12.5–6, 13.2/4/9, 14.2–3, 15.6 and 16.3 remain proposals within approved scope, to be detailed and sourced during chapter design. Neither methods nor manuscripts nor publication are approved by this structural decision. Proceed to Chapter 7 editorial preparation after remote reconciliation.

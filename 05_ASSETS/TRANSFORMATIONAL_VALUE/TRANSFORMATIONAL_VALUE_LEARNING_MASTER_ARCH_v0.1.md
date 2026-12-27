@@ -1,8 +1,8 @@
 # TRANSFORMATIONAL VALUE — Book & Learning Master Architecture
 
 **Identifier:** TGCV-TV-LEARNING-MASTER-001  
-**Version:** 2.7  
-**Date:** 2026-12-10  
+**Version:** 2.8  
+**Date:** 2026-12-27  
 **Status:** STRATEGIC ARCHITECTURE — WORKING DOCUMENT; detailed contents proposal available for review  
 **Branch:** `strategy/transformational-value-learning`  
 **Canonical location:** `05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`
@@ -1052,3 +1052,7 @@ The owner approved the Part II design reconciliation and the three bounded docum
 Decision and source-check evidence: [TV-PART-II-RECONCILIATION-001](metadata/reviews/TV_PART_II_SOURCE_TERMINOLOGY_CONTENT_RECONCILIATION_v0.1.md), approved proposal at `01058008a4b55b3b84f27223fbd033e94e1e2df3`. No new scientific or methodological claim, manuscript drafting, web integration or publication is authorised.
 
 Verification and closure (2026-12-27): correction commit `2d0903798f1ff903b7744bb60d63a763881d6d07` remotely verified, 12/12 file contents and blob identities exact; GitHub comparison confirms precisely the 12 intended files. P2-REC-001–003 and step 5 CLOSED within the approved documentary scope. Proceed to step 6; section-level source verification and separate publication gates remain open.
+
+## Part II detailed structural stabilisation — owner approval 2026-12-27
+
+Owner explicitly approved (“Sí”) [TV-PART-II-STRUCTURE-001](metadata/reviews/TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), proposal commit `79e623dd6df568637d569cbe5f5d49f425354b2e`. The editorial architecture retains chapters 7–17 and all 103 section identities, the five didactic blocks, thirteen objectives, seven transversal axes, five narrative threads, single fictional case TV-CASE-001 and all 17 transfer destinations. The approved Part II structure, paired headings, shared scope and depth are incorporated in Detailed TOC v1.5 and the companion record. Preserve VALUE's six-phase VCF plus ALIGN entry/governance, A1–A8, G0–G6, A5 transversal, A7 design/execution distinction and explicit authorisation; CCV/IVS boundaries and Part III scope unchanged. This approves the structure only, not manuscript drafting, new definitions, Core/VALUE changes, methodological validation or publication. Step 7: prepare Chapter 7's section-level source/terminology map and didactic design for approval before parallel ES/EN drafting.

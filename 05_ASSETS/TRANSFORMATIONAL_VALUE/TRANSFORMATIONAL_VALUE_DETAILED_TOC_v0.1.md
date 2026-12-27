@@ -1,9 +1,9 @@
 # TRANSFORMATIONAL VALUE — Detailed Table of Contents (Working Proposal)
 
 **Identifier:** TGCV-TV-TOC-001  
-**Version:** 1.4  
-**Date:** 2026-11-26  
-**Status:** EDITORIAL PROPOSAL — FOR STRUCTURAL REVIEW  
+**Version:** 1.5  
+**Date:** 2026-12-27  
+**Status:** EDITORIAL DESIGN — Part II detailed structure owner-approved; other approvals and manuscript gates remain separate  
 **Governing document:** `05_ASSETS/TRANSFORMATIONAL_VALUE/TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
 **Branch:** `strategy/transformational-value-learning`
 
@@ -161,6 +161,8 @@ Each chapter should be independently addressable in Learning while retaining a c
 
 **Part purpose:** teach VALUE as an applied framework for understanding contexts and opportunities, connecting knowledge and evidence, designing alternatives, deciding, acting and learning. The method must remain usable without ValueLabOS or specialist software.
 
+**Structure approved by the owner (2026-12-27):** Chapters 7–17, all 103 numbered section identities, the 20 refined English headings below, their approved Spanish counterparts, shared section scopes, internal depth and complete transfer/objective/axis mapping are governed by [TV-PART-II-STRUCTURE-001](metadata/reviews/TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md). Its §3 is the paired ES/EN heading and scope authority; §§4–8 define the depth, boundaries and traceability. The numbered list below is the English TOC view. Section-level source maps and didactic designs remain prerequisites for drafting; approval is not manuscript, scientific or publication approval.
+
 ## Chapter 7 — Understanding Value Construction
 **Purpose:** introduce value construction before presenting the operational framework.
 
@@ -170,16 +172,16 @@ Each chapter should be independently addressable in Learning while retaining a c
 7.4 Individual, collective, organisational and system perspectives  
 7.5 Sustainable value and the renewal of capabilities  
 7.6 Value creation, capture, distribution and loss  
-7.7 The distinction between value construction and value measurement  
+7.7 Constructing, evaluating and measuring value: necessary distinctions  
 7.8 From understanding value to designing an intervention
 
 ## Chapter 8 — Introducing VALUE
 **Purpose:** establish the identity, purpose, principles and architecture of the VALUE framework.
 
 8.1 What VALUE is—and what it is not  
-8.2 The purpose of a structured value-construction framework  
+8.2 Purpose and architecture of a value-construction framework  
 8.3 The principles that guide VALUE  
-8.4 The lifecycle: ALIGN, SENSE, CONNECT, DESIGN, DECIDE, ACT and LEARN  
+8.4 The VCF lifecycle: ALIGN as entry and governance, followed by six phases  
 8.5 Iteration, feedback and non-linear progression  
 8.6 Decision gates and legitimate stopping points  
 8.7 Roles and responsibilities in a VALUE intervention  
@@ -191,8 +193,8 @@ Each chapter should be independently addressable in Learning while retaining a c
 
 9.1 Why alignment precedes discovery  
 9.2 Defining the purpose and the decision to be supported  
-9.3 Identifying stakeholders and affected groups  
-9.4 Establishing value criteria and desired outcomes  
+9.3 Identifying stakeholders, beneficiaries, evaluators and affected groups  
+9.4 Establishing and operationalising value criteria and desired outcomes  
 9.5 Scope, boundaries, constraints and assumptions  
 9.6 Authority, sponsorship and responsibilities  
 9.7 The A1 Value Intent artefact  
@@ -205,7 +207,7 @@ Each chapter should be independently addressable in Learning while retaining a c
 10.1 Signals, observations, needs and tensions  
 10.2 Distinguishing a problem statement from a proposed solution  
 10.3 Listening to affected people and relevant actors  
-10.4 Identifying opportunity hypotheses and potential impact  
+10.4 Opportunity hypotheses, potential value, and availability or option value  
 10.5 Evidence sources, uncertainty and unanswered questions  
 10.6 Opportunity framing and prioritisation considerations  
 10.7 The A2 Value Opportunity Brief  
@@ -218,7 +220,7 @@ Each chapter should be independently addressable in Learning while retaining a c
 11.1 Why opportunity understanding requires a system model  
 11.2 The Value System Model (VSM): purpose and components  
 11.3 Actors, needs, capabilities, resources and knowledge  
-11.4 Relationships, networks and collective perspectives  
+11.4 Relationships, networks, distributed knowledge and collective perspectives  
 11.5 Flows, hand-offs, dependencies and delays  
 11.6 Frictions, constraints, gaps and tensions  
 11.7 Current and desired system views  
@@ -233,34 +235,34 @@ Each chapter should be independently addressable in Learning while retaining a c
 12.2 Design principles and requirements  
 12.3 Alternative futures and intervention options  
 12.4 Capability changes and transformation requirements  
-12.5 Value hypotheses: expected outcomes and beneficiaries  
-12.6 Assumptions, dependencies, risks and unintended effects  
+12.5 Value hypotheses, causal mechanisms and theory of change  
+12.6 Assumptions, dependencies, risks, externalities and unintended effects  
 12.7 Feasibility, desirability, viability and system coherence  
 12.8 Designing tests and evidence requirements  
 12.9 The A4 Value Hypothesis & Options Record  
 12.10 The design state of A7 Value Blueprint & Delivery Plan  
-12.11 G3: deciding whether alternatives are sufficiently specified to evaluate
+12.11 G3: deciding whether alternatives are testable
 
 ## Chapter 13 — Evidence Across the VALUE Lifecycle
 **Purpose:** explain how evidence is gathered, qualified and connected to claims and decisions throughout the method.
 
 13.1 Evidence, data, information, knowledge and judgement  
-13.2 Observation, testimony, measurement, experiment and simulation  
+13.2 Evidence gathering and testing methods, including counterfactual evaluation  
 13.3 Source quality, provenance, relevance and timeliness  
-13.4 Hypothesis-to-evidence traceability  
+13.4 Linking hypotheses and evidence: contribution and triangulation  
 13.5 Supporting, contradicting and inconclusive evidence  
 13.6 Missing evidence and the difference between absence and zero  
 13.7 Uncertainty, bias, limitations and confidence  
 13.8 The A5 Evidence Record  
-13.9 Evidence thresholds depend on the decision at hand  
+13.9 Method selection and evidence sufficiency for the decision at hand  
 13.10 Validation is an activity, not an extra lifecycle phase
 
 ## Chapter 14 — DECIDE: Choosing and Authorising
 **Purpose:** distinguish option selection, decision justification and authority to proceed.
 
 14.1 Decision contexts and decision rights  
-14.2 Criteria, constraints and trade-offs  
-14.3 Comparing alternatives without false precision  
+14.2 Criteria, constraints, dominance, equity and trade-offs  
+14.3 Comparing alternatives: ex ante, multicriteria, economic and distributional appraisal  
 14.4 Prioritisation as a decision aid, not an automatic answer  
 14.5 Evidence sufficiency and residual uncertainty  
 14.6 Advance, test, reformulate, defer or stop  
@@ -273,12 +275,12 @@ Each chapter should be independently addressable in Learning while retaining a c
 ## Chapter 15 — ACT: Executing, Integrating and Adopting
 **Purpose:** translate an authorised decision into controlled action and observable results.
 
-15.1 From decision to delivery  
-15.2 The Value Blueprint & Delivery Plan  
+15.1 From an authorised decision to delivery  
+15.2 A7 Value Blueprint & Delivery Plan: execution state  
 15.3 Capabilities, resources, dependencies and responsibilities  
 15.4 Implementation, integration and operational transition  
 15.5 Adoption, use and behavioural change  
-15.6 Monitoring execution and recording deviations  
+15.6 Monitoring execution and benefits realisation  
 15.7 Intended and unintended outcomes  
 15.8 G5: confirming that execution is recorded and assessable  
 15.9 Why deployment does not by itself prove value
@@ -288,13 +290,13 @@ Each chapter should be independently addressable in Learning while retaining a c
 
 16.1 Comparing outcomes with Value Intent  
 16.2 What changed, for whom and over what period?  
-16.3 Expected, unexpected and absent outcomes  
+16.3 Expected, absent, indirect, delayed, unintended and unanticipated outcomes  
 16.4 Limits of attribution and causal interpretation  
 16.5 Lessons, adaptations and reusable knowledge  
 16.6 Changes in capabilities, relationships and practices  
 16.7 The A8 Value Learning Record  
 16.8 G6: deciding what to maintain, change, extend, repeat or stop  
-16.9 Returning to ALIGN and beginning another cycle
+16.9 Returning to ALIGN or reopening the relevant element
 
 ## Chapter 17 — CCV, IVS and the Development of Value Capability
 **Purpose:** explain the capacity objective and the exploratory measurement line without presenting unresolved instruments as validated.
@@ -730,3 +732,7 @@ The owner approved the Part II design reconciliation and limited documentary cor
 Decision and source-check evidence: [TV-PART-II-RECONCILIATION-001](metadata/reviews/TV_PART_II_SOURCE_TERMINOLOGY_CONTENT_RECONCILIATION_v0.1.md), approved proposal at `01058008a4b55b3b84f27223fbd033e94e1e2df3`. No new scientific or methodological claim, manuscript drafting, web integration or publication is authorised.
 
 Verification and closure (2026-12-27): correction commit `2d0903798f1ff903b7744bb60d63a763881d6d07` remotely verified, 12/12 file contents and blob identities exact; GitHub comparison confirms precisely the 12 intended files. P2-REC-001–003 and step 5 CLOSED within the approved documentary scope. Proceed to step 6; section-level source verification and separate publication gates remain open.
+
+## Part II detailed structural stabilisation — owner approval 2026-12-27
+
+Owner explicitly approved (“Sí”) [TV-PART-II-STRUCTURE-001](metadata/reviews/TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), proposal commit `79e623dd6df568637d569cbe5f5d49f425354b2e`: eleven chapters 7–17, 103 numbered sections, 20 refined EN headings and the paired ES headings, shared scope, internal depth, exercises as design proposals, 17 primary transfer destinations, thirteen objectives, seven transversal axes, five blocks and five narrative threads, TV-CASE-001 and boundaries with Part III. The Part II EN list above now implements the approved headings. All 17 obligations remain open for drafting, review and verification. The companion record is the authority for Spanish headings and detailed shared scopes. No other Part's section structure changes. Version 1.5 records this bounded Part II approval; section-level source verification and individual chapter design approval remain mandatory before drafting.

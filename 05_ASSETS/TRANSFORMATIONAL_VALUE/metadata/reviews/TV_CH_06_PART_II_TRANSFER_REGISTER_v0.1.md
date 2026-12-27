@@ -1,10 +1,10 @@
 # Chapter 6 — Part II content transfer register
 
-**Version:** 0.10
-**Date:** 2026-12-10
-**Status:** ACTIVE — owner-mandated collection; destination mapping provisional
+**Version:** 0.11
+**Date:** 2026-12-27
+**Status:** ACTIVE — primary destinations approved and structurally stabilised; all 17 obligations OPEN
 **Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.35, commit 3a7cf98abe9c196b342a251580d9593a600fd52c
-**Destination:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), v1.4; [Learning Master Architecture](../../TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md), v2.7.
+**Destination:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), v1.5; [Learning Master Architecture](../../TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md), v2.8.
 
 Owner instruction: collect and persist every concept, principle, method or other content deferred from Chapter 6 to Part II. Maintain this register as Chapter 6 preparation, drafting and review progress. No deferred item may disappear without a documented disposition. Preserve bilingual development and distinguish explicit deferrals from candidate operational elaborations inferred from source coverage. Proposed chapter destinations do not amend the approved architecture or establish a validated VALUE method.
 
@@ -100,3 +100,7 @@ Owner accepted the proposal to close the Part I preservation and traceability co
 ## Part II destination approval — 2026-12-11
 
 Owner accepted («de acuerdo») the proposed matrix and editorial depth criteria. Primary destinations 01–17 respectively: 9.4, 9.3, 10.4, 14.3, 15.6, 12.5, 13.2, 13.4, 14.2, 14.3, 14.3, 12.6, 16.3, 7.6, 14.3, 14.2, 13.9. All secondary links and refinements retained. All 17 obligations remain open for drafting, review and verification; destination approval is not content closure. VALUE lifecycle v0.4 and A1–A8 specs v0.1 contrasted; external bibliographic passage verification remains pending. Units 01,02,05,06,13,17 have canonical functional anchors with complementary methods; remaining units are complementary knowledge, not mandatory VALUE procedures. Preserve E/C provenance independently of this classification. Maintain provisional eleven-chapter structure. Teach concepts and practical procedures in the book with worked examples and exercises; advanced specialised formalism in linked supplements, manipulable scenarios in Learning, complete operational templates in VALUE resources. No mandatory monetisation, aggregation, IVS or universal causal method. No methodology change or public release authorised.
+
+## Part II structural stabilisation — 2026-12-27
+
+Owner explicitly approved (“Sí”) [TV-PART-II-STRUCTURE-001](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), proposal commit `79e623dd6df568637d569cbe5f5d49f425354b2e`. All 17 primary anchors are preserved exactly, exist in the 103-section approved structure, and maintain secondary links, refinements and E/C provenance. Primary destination sequence TR06-01–17: 9.4, 9.3, 10.4, 14.3, 15.6, 12.5, 13.2, 13.4, 14.2, 14.3, 14.3, 12.6, 16.3, 7.6, 14.3, 14.2, 13.9. Chapter 14's six obligations remain in 14.2/14.3, with internal didactic subdivisions and no renumbering. Structural coverage is not closure of a transfer; every one remains OPEN until bilingual drafting, review and verification. Chapter-level preparation includes source passage and terminology checks. No change to scientific or VALUE claims, chapter manuscripts or publication.

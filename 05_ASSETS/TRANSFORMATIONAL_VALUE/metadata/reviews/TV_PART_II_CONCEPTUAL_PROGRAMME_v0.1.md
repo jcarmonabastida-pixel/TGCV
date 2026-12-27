@@ -1,6 +1,6 @@
 # Parte II — Programación conceptual y objetivos de aprendizaje
 
-Versión 0.1 · 2026-12-11 · APROBADO POR DIRECCIÓN («Sí»). Paso 3 de 7. Documento de diseño, no manuscrito ni cambio de VALUE.
+Versión 0.2 · 2026-12-27 · APROBADO POR DIRECCIÓN («Sí»). Paso 3 de 7. Documento de diseño, no manuscrito ni cambio de VALUE.
 
 ## Propósito
 Aprender a pensar, diseñar, decidir, actuar y aprender desde una perspectiva de construcción deliberada de valor en sistemas cambiantes. VALUE integra estos aprendizajes. Base: [matriz aprobada](TV_PART_II_CONCEPTUAL_METHODOLOGICAL_MAPPING_v0.1.md), 17 obligaciones abiertas.
@@ -83,3 +83,7 @@ A3 evoluciona, A5 transversal, A7 comienza en DESIGN y ACT requiere autorizació
 ## Continuidad narrativa aprobada — 2026-12-27
 
 Paso 4 cerrado por la aprobación de Dirección («Sí») del [hilo conductor y continuidad narrativa](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md). Los cinco hilos narrativos complementan, no sustituyen, los siete ejes y los 13 objetivos de esta programación. Siguiente: reconciliar fuentes, terminología y contenidos. No cambia la estructura provisional ni se autoriza publicación o redacción de manuscritos.
+
+## Estructura detallada aprobada — 2026-12-27
+
+Dirección respondió «Sí» a la propuesta [TV-PART-II-STRUCTURE-001](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), commit `79e623dd6df568637d569cbe5f5d49f425354b2e`. Se preservan íntegramente los cinco bloques, trece objetivos, siete ejes y cinco hilos; OA-II-13 es transversal y se integrará en caso, ejercicios y síntesis. Los once capítulos y 103 apartados quedan estabilizados editorialmente; los 17 destinos de transferencia no cambian y las obligaciones siguen abiertas. Paso siguiente: preparación del mapa de fuentes y términos, objetivos y diseño didáctico del capítulo 7. No autoriza manuscritos ni publicación.

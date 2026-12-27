@@ -1,9 +1,9 @@
-# Parte II — Propuesta de estabilización de la estructura detallada
+# Parte II — Estabilización de la estructura detallada
 
 **ID:** TV-PART-II-STRUCTURE-001  
-**Versión:** 0.1  
+**Versión:** 0.2  
 **Fecha:** 2026-12-27  
-**Estado:** PROPUESTA PARA APROBACIÓN DE DIRECCIÓN — paso 6 de 7; no autoriza redacción.  
+**Estado:** APROBADO POR DIRECCIÓN — paso 6 de 7; cierre condicionado a verificación remota de la integración documental; no autoriza redacción.  
 **Baseline:** `f932976390e575e572999ceccce00f7340935517` (paso 5 cerrado, correctivos P2-REC-001–003 verificados).
 
 ## 1. Dictamen estructural y regla de revisión
@@ -388,3 +388,9 @@ Conservar la síntesis prevista por el TOC: ciclo y puertas; los ocho registros 
 ## 10. Decisión solicitada
 
 Aprobar: (1) mantener los capítulos 7–17 y los 103 identificadores de apartados; (2) los refinamientos de títulos ES/EN y alcance de cada apartado; (3) la organización interna y profundidad señaladas, en particular 14.2–3; (4) las matrices de continuidad y destino y la separación respecto a Parte III. Tras aprobación se persistirá en el TOC maestro y los documentos rectores, sin cerrar transferencias. El paso 7 será preparación del desarrollo editorial: mapa de fuentes y términos por apartado, objetivos y diseño didáctico de CH07, incluyendo ejemplos e ilustraciones justificadas, antes de autorizar su redacción bilingüe. Ningún manuscrito ni nuevo término canónico se aprueba mediante esta propuesta.
+
+## 11. Aprobación de Dirección e integración — 2026-12-27
+
+Dirección respondió «Sí» a la solicitud expresa de aprobación de la estabilización, refinamiento de contenidos y profundidad didáctica del dictamen v0.1, commit `79e623dd6df568637d569cbe5f5d49f425354b2e`. Se aprueban los capítulos 7–17, 103 apartados numerados, los 20 encabezados EN refinados y todos los títulos ES correspondientes, el alcance compartido y la organización interna, las matrices de continuidad y destino y la separación respecto a Partes I y III. Las §§1–10 conservan la evidencia y formulación de la propuesta sometida a aprobación.
+
+Integración: el TOC maestro v1.5 actualiza las 20 denominaciones EN in situ y enlaza este registro como autoridad de títulos ES/EN y alcance, sin duplicar la matriz completa. La arquitectura maestra v2.8 y el modelo editorial v0.28 registran el acuerdo; el registro de transferencias v0.11 conserva las 17 obligaciones abiertas; la programación conceptual v0.2 referencia el diseño aprobado. Comprobaciones de candidato: 103/103 IDs en orden, 20 títulos EN refinados y 83 exactos, los 17 destinos primarios coinciden con la matriz y están presentes, y la estructura numerada de las demás partes permanece intacta. Se preservan alcance, fuentes y límites; no se dan por comprobados los pasajes específicos ni autorizan manuscritos, nuevos términos canónicos, publicación o cambios a VALUE/Core. Tras la verificación remota, se cerrará el paso 6 y se abrirá el paso 7: preparar el mapa de fuentes y términos, objetivos y diseño didáctico de CH07 antes de su redacción bilingüe.
