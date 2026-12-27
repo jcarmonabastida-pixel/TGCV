@@ -5,7 +5,7 @@ title: "Understanding Value Construction"
 language: en
 content_type: chapter
 status: draft
-version: 0.5
+version: 0.6
 created: 2026-12-27
 updated: 2026-12-27
 authors: []
@@ -259,10 +259,108 @@ A reasoned response should recognise that acquiring the equipment does not demon
 
 Value construction calls for examining how elements of a system relate to contribute to valuable outcomes. In some circumstances, needs and intended outcomes help guide that combination; in others, the capabilities and constraints we discover require us to revisit what we intend to construct. Understanding these relationships will be the subject of the next section.
 
+## 7.3 Needs, outcomes, capabilities and constraints
+
+### From need to desired outcome
+
+In Section 7.1 we saw that a request for a solution can conceal different needs and objectives. In Section 7.2 we examined how [value construction](../../../glossary/en/value-construction.md) combines knowledge, capabilities and opportunities within a system. We now want to connect these two issues: what do we need to understand about a system if we want it to contribute to an outcome considered valuable?
+
+Suppose that the maintenance lead in our water network needs adequate information about a section of pipe before making a maintenance decision. If we frame the desired outcome as having sufficiently relevant and reliable diagnostic information available at that point, we can investigate different ways of obtaining it. The outcome is not defined as acquiring equipment, transmitting images or necessarily performing remote inspection.
+
+We begin with a need that matters, but it does not determine a unique desired outcome. Different aspects of the pipe's condition might need to be understood, depending on the decision to be made. Nor does specifying an outcome settle which means could achieve it. Adapting the current inspection modality or introducing another one might both merit investigation. In either case, we would need to understand the installation conditions, the needs of the maintenance lead and those of other stakeholders, including the people who perform inspections and those potentially affected by them.
+
+This way of reasoning builds on the contextual nature of value examined in [Chapter 6, Sections 6.1 and 6.2](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md), and on treatments of value and relevant objectives in innovation management and asset management standards ([ISO, 2025](../back-matter/bm-06-references-and-further-reading.md#tv-ref-021); [ISO, 2024](../back-matter/bm-06-references-and-further-reading.md#tv-ref-022)), within their respective domains. Our concern is how to move from understanding the intended outcome to examining what the system might need to contribute to it.
+
+### Which contributions could enable that outcome?
+
+One way to guide the investigation is to work back from the desired outcome and examine the contributions that could make it possible, rather than starting with the actions that might be performed. This is a way of organising questions, not deducing causes from an outcome or prescribing a compulsory sequence of actions.
+
+To have adequate diagnostic information before making a decision about the pipe's condition, for example, we might ask:
+
+- Which records or data would need to be obtained, and what characteristics should they have?
+- How could they be retained and made available to those who need to analyse them?
+- What knowledge and skills would help interpret them?
+- Under what conditions could the analysis results be made available to decision-makers at the required time?
+- What other contributions, conditions or relationships would need to be considered to respect relevant quality and safety requirements?
+
+These questions express possible system contributions in relation to the desired outcome. They do not yet identify a particular resource. Answering them may also require revisiting the evaluative framing, since we may not initially know enough about what matters to obtain.
+
+For example, retaining a record until it can be analysed is a contribution distinct from having a particular storage device. Several devices, procedures or combinations of resources might provide that contribution under the required conditions. Similarly, having a person who knows the relevant analytical techniques does not guarantee that the system can interpret and deliver the information on time.
+
+As we saw in [Chapter 1, Sections 1.4 and 1.8](../part-01-understanding-transformation/ch-01-thinking-in-systems.md), and [Chapter 4, Section 4.2](../part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md), a resource alone is not equivalent to a [system capability](../../../glossary/en/system-capability.md). To understand the capability required, we need to examine how means, knowledge, people, procedures and relationships are configured and under which conditions they could provide the relevant contributions. This understanding might reveal that an existing configuration is sufficient, needs adjustments or warrants investigation of other possibilities. It does not settle in advance which configuration will be appropriate.
+
+### From contribution to system configuration
+
+Consider two hypothetical configurations that might contribute to the same outcome of having diagnostic information available in time:
+
+- **Configuration A:** acquire records, transmit them and analyse them remotely at the appropriate time.
+- **Configuration B:** acquire records, store them locally and retrieve them for subsequent analysis, provided the interpreted information could be available before the decision.
+
+The distinction between the two configurations is not that one seeks an outcome more valuable than the other. We are examining different ways of providing a contribution in relation to the same desired outcome and applicable criteria. Remote transmission of records should not be confused with the modality used to inspect the pipe itself. Nor does “subsequent” in B necessarily mean that the information will be late: the relevant moment is when it is needed.
+
+| Contribution required for the outcome | A — Transmission and remote analysis | B — Local storage and subsequent analysis |
+|---|---|---|
+| Obtain adequate records | Compatibility of instruments, procedures, personnel and acquisition conditions; quality to be examined. | Examine the same aspects for this particular configuration without assuming equivalence. |
+| Retain records and make them available for analysis | Availability of connectivity and platform when required; integrity of transfer. | Storage capacity, integrity of records and how they could be retrieved. |
+| Interpret and deliver useful information before the decision | Availability of remote analysis and coordination with the maintenance lead. | Availability of subsequent analysis, retrieval or transfer of records, and actual time available before the decision. |
+| Meet relevant requirements | Verify applicable minimum conditions of quality, timing and safety for A. | Verify the same requirements under B's own conditions. |
+| What remains to be established | Actual conditions of communications, compatibility, analysis and timing coordination. | Actual conditions of retention, retrieval, timely analysis and timing coordination. |
+
+The comparison contains questions to investigate, not evaluation results. It makes some [dependencies](../../../glossary/en/dependency.md) apparent. In A, for example, remote analysis might depend on transferring the records when required. In B, information availability might depend on retrieving and analysing the records in time.
+
+Besides identifying the contributions, we would need to examine how they interact within each configuration. Obtaining adequate records and interpreting them are contributions that may be jointly necessary under the scenario considered, yet this does not establish complementarity between their components. Improved data acquisition might assist some kinds of analysis; it might also produce a volume or format of data beyond the system's processing capability. The interaction needs examination within that particular configuration.
+
+[Chapter 4, Section 4.7](../part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md) explored relationships between contributions, including joint necessity, complementarity, substitution and conflict. In reviewing empirical studies of organisational complementarities, [Ennen and Richter (2010)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-012) caution about the limits of predicting which elements will be complementary and under what conditions. This supports investigating specific interactions; it does not demonstrate that a particular combination will be complementary in our example.
+
+Timing between contributions also matters when examining a configuration in relation to a desired outcome. Examples of processes with delays in the systems-thinking literature, including inventory replenishment ([Meadows, 2008](../back-matter/bm-06-references-and-further-reading.md#tv-ref-007)), help explain why a response or contribution can arrive after it is needed. Here that observation guides a specific question: will the interpreted information be available when needed for the decision? It is not a prediction of either configuration's duration.
+
+### Constraints, requirements and assumptions: distinct limits
+
+Starting from the desired outcome helps us examine more precisely what limits the system's configuration and which conditions it needs to satisfy. Recall the distinctions between a [constraint](../../../glossary/en/constraint.md), a [requirement](../../../glossary/en/requirement.md), a [performance objective](../../../glossary/en/performance-objective.md), a [preference](../../../glossary/en/preference.md) and an [assumption](../../../glossary/en/assumption.md). Applying these distinctions to our hypothetical situation also helps distinguish them from the need, outcome and required capability.
+
+| Element | Illustrative formulation in the case |
+|---|---|
+| Need | Have knowledge of the section's condition to support a maintenance decision. |
+| Desired outcome | Adequate diagnostic information available to those responsible before the decision. |
+| Requirement | If agreed as mandatory, have information meeting specified minimum quality conditions available before the decision, while meeting applicable safety requirements. |
+| Criterion and performance objective | Adequacy of the information for the purpose as a criterion; improve coverage or reduce time and effort where relevant, while maintaining applicable requirements, as performance objectives. |
+| Capability | Ability of the system as a whole to acquire, retain, process and interpret relevant information under required conditions. |
+| Resources and relationships | Compatible instrument, personnel, procedure, storage or transmission medium, analysis and timing coordination. |
+| Constraint | Actual availability of access, time, communications, means or personnel where it limits a specific configuration under the conditions being examined. |
+| Assumption | Considering, without yet confirming, that analysis can be completed before the decision. |
+
+One dimension of a situation may play different roles in the analysis. Suppose that a requirement specifies that information must be available before the date on which a decision is needed. This is an acceptance condition for the outcome. If inspection of the installation is only possible during a particular access window, that condition may be an operational constraint delimiting the possibilities for performing the necessary tasks. Finally, stating that the available time will be sufficient to analyse the records may be an assumption still to be tested.
+
+Distinguishing these roles helps identify what needs to be addressed. Unavailable communications can limit a way of transmitting records; they do not in themselves establish failure to meet a quality requirement: another way of making records available for analysis might enable it to be met. Improving a performance objective—such as inspection coverage—does not automatically compensate for failure to meet a mandatory requirement for adequate, timely information. Better technical performance does not in itself establish that a modality is acceptable for the intended purpose. Other preferences might distinguish configurations that meet the relevant requirements; identifying those preferences requires understanding stakeholders.
+
+### Reasoning about what is possible and valuable without conflation
+
+If communications were unavailable when needed by A, that condition might limit its use. Before concluding that the required information is impossible to obtain, however, we would need to examine other configurations. B might offer another route, but the existence of local storage does not demonstrate that route is sufficient. Among other things, we would need to examine record integrity, retrieval and whether analysis could be completed before the decision.
+
+When investigating these configurations it is useful to distinguish what has been established from what is known not to be satisfied and what remains unknown. For example:
+
+- **Established condition:** there is relevant evidence that the condition is satisfied within the configuration and circumstances examined.
+- **Unsatisfied condition:** evidence shows that the condition is not met in those circumstances; the configuration may need to be revisited or alternatives examined.
+- **Undetermined condition:** there is not yet enough knowledge to establish whether it is satisfied; further investigation is needed.
+
+An undetermined condition should not be treated as either satisfied or unsatisfied. Nor does establishing a single condition establish the result of the whole configuration. Being able to store records, for instance, does not guarantee that they can be retrieved and interpreted in time.
+
+The distinctions between a [candidate transformation](../../../glossary/en/candidate-transformation.md), an [accessible transformation](../../../glossary/en/accessible-transformation.md), [reachability](../../../glossary/en/reachability.md) and a [trajectory](../../../glossary/en/trajectory.md) explored in [Chapter 5](../part-01-understanding-transformation/ch-05-from-accessible-possibilities-to-trajectories.md) are fundamental here. Examining a configuration helps identify transformations worth considering and which conditions must be checked to determine accessibility. That a transformation is accessible under particular conditions does not demonstrate that the intended state can be reached along a trajectory satisfying the relevant conditions. Nor does reachability mean that a state is realised, that the resulting information meets the needs or that the outcome contributes to value assessed as favourable. These are distinct questions that require evidence of their own.
+
+In particular, we will not claim that comparing A and B demonstrates that either is accessible, that it could necessarily achieve the outcome or that value has been realised. Nor will we equate obtaining diagnostic information with repairing the pipe or averting a failure. The analysis helps formulate questions about configurations and what still needs to be understood. It does not substitute for checking conditions or evaluating outcomes.
+
+**Short activity.** Consider three hypothetical pieces of information: the maintenance lead needs information about the pipe before a decision; the organisation has an acquisition device; and communications are intermittent. Formulate a desired outcome, a hypothetical requirement and an evaluation criterion. Identify two contributions that need to be examined, distinguish a potential constraint from an assumption, and propose an alternative configuration to investigate for the same outcome. Explain what additional information would be required to assert accessibility, reachability or value.
+
+A possible answer would start with the outcome of having adequate diagnostic information available on time. If delivery before the decision and minimum information quality are specified as mandatory, they constitute a requirement; adequacy of the information for the purpose would be an evaluation criterion. Owning a device does not demonstrate that the system can acquire relevant records, nor that it can transmit, retain, retrieve or analyse them. Intermittent communications could constitute a constraint if they limit a configuration dependent on them; that subsequent analysis could be completed in time would be an assumption to examine. A route involving local storage and later analysis might be worth investigating alongside one involving transmission, without presuming them equivalent. Relevant conditions would need to be checked, trajectories that could lead to the outcome examined and, if the outcome were obtained, its adequacy assessed against relevant criteria and evidence. The aim of the activity is not to select an alternative, but to justify what is known, what remains unknown and what needs to be investigated.
+
+The same desired outcome can guide questions about the capabilities, conditions and constraints of different configurations. However, the formulation of that outcome and the criteria for evaluating it also depend on stakeholders' perspectives. A configuration that seems appropriate from one perspective might raise important questions or consequences for others. We will examine these differences in the next section.
+
 ## References
 
+- Ennen, E., & Richter, A. (2010). [The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations](../back-matter/bm-06-references-and-further-reading.md#tv-ref-012). *Journal of Management, 36*(1), 207–233.
 - Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](../back-matter/bm-06-references-and-further-reading.md#tv-ref-025). University of California, Berkeley, Giannini Foundation, Working Paper 295.
 - ISO (2024). [Asset management — Vocabulary, overview and principles](../back-matter/bm-06-references-and-further-reading.md#tv-ref-022). ISO 55000:2024, 2nd edition.
 - ISO (2025). [Innovation management — Fundamentals and vocabulary](../back-matter/bm-06-references-and-further-reading.md#tv-ref-021). ISO 56000:2025, 2nd edition.
+- Meadows, D. H. (2008). [Thinking in Systems: A Primer](../back-matter/bm-06-references-and-further-reading.md#tv-ref-007) (D. Wright, Ed.). Chelsea Green Publishing.
 - OECD (2021). [Applying Evaluation Criteria Thoughtfully](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023). OECD Publishing, Paris.
 - Sen, A. (1993). [Capability and Well-Being](../back-matter/bm-06-references-and-further-reading.md#tv-ref-024). In M. C. Nussbaum and A. Sen (eds.), *The Quality of Life*, Oxford University Press, pp. 30–53.

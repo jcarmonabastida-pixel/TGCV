@@ -5,7 +5,7 @@ title: "Comprender la construcción de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.5
+version: 0.6
 created: 2026-12-27
 updated: 2026-12-27
 authors: []
@@ -259,10 +259,108 @@ Una respuesta razonada debería reconocer que adquirir el equipo no demuestra la
 
 La construcción de valor exige examinar cómo se relacionan los elementos del sistema para contribuir a resultados valiosos. En determinadas circunstancias, las necesidades y los resultados deseados ayudan a orientar esa combinación; en otras, las capacidades y las restricciones que se descubren obligan a revisar lo que se pretende construir. Comprender estas relaciones será el objeto del apartado siguiente.
 
+## 7.3 Necesidades, resultados, capacidades y restricciones
+
+### De la necesidad al resultado deseado
+
+En 7.1 vimos que una petición de solución puede ocultar necesidades y objetivos distintos. En 7.2 examinamos cómo la [construcción de valor](../../../glossary/es/construccion-de-valor.md) combina conocimiento, capacidades y oportunidades en el sistema. Ahora nos interesa conectar ambas cuestiones: ¿qué deberíamos comprender acerca del sistema si queremos que pueda contribuir a un resultado considerado valioso?
+
+Supongamos que el responsable de mantenimiento de nuestra red de agua necesita información adecuada sobre el estado de un tramo de tubería antes de adoptar una decisión de mantenimiento. Si tomamos como resultado deseado disponer de información diagnóstica suficientemente pertinente y fiable en ese momento, podemos examinar distintos modos de obtenerla. No estamos definiendo el resultado como adquirir un dispositivo, transmitir imágenes o realizar necesariamente una inspección remota.
+
+Partimos de una necesidad que importa atender, pero esa necesidad no determina un único resultado deseable. Podría requerirse conocer aspectos distintos del estado de la tubería, según la decisión que deba adoptarse. Por otra parte, formular un resultado no determina por sí solo con qué medios se puede conseguir. La adaptación de la modalidad actual de inspección y la incorporación de otra modalidad podrían ser posibilidades que mereciera la pena investigar. En ambos casos habría que comprender las condiciones de la instalación, las necesidades del responsable de mantenimiento y las de otras partes interesadas, incluidos quienes realizan las tareas de inspección y quienes podrían verse afectados por ellas.
+
+Este modo de razonar se apoya en el carácter contextual del valor estudiado en el [capítulo 6, apartados 6.1 y 6.2](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md), y en los enfoques de las normas de gestión de innovación y activos respecto del valor y de los objetivos pertinentes ([ISO, 2025](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-021); [ISO, 2024](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-022)), dentro de sus ámbitos de aplicación. La cuestión que abordaremos es cómo pasar de comprender el resultado que se persigue a examinar lo que el sistema podría necesitar para contribuir a él.
+
+### ¿Qué contribuciones harían posible ese resultado?
+
+Una forma de orientar la investigación es recorrer las preguntas en sentido inverso al de la realización: partir del resultado deseado y examinar qué contribuciones podrían hacerlo posible. Se trata de un razonamiento analítico, no de deducir causas a partir de un resultado ni de establecer una secuencia obligatoria de acciones.
+
+Para disponer de información diagnóstica adecuada antes de decidir sobre el estado de la tubería, cabría preguntarse, por ejemplo:
+
+- ¿Qué registros o datos tendríamos que obtener y qué características deberían reunir?
+- ¿Cómo podrían conservarse y quedar disponibles para quienes deban analizarlos?
+- ¿Qué conocimiento y competencias permitirían interpretarlos?
+- ¿En qué condiciones podrían ponerse los resultados del análisis a disposición de quienes deben decidir, en el momento oportuno?
+- ¿Qué otras contribuciones, condiciones o relaciones necesitaríamos examinar para respetar los requisitos pertinentes de calidad y seguridad?
+
+Estas preguntas expresan posibles contribuciones del sistema respecto del resultado deseado. No exigen todavía identificar un recurso concreto, y responderlas puede requerir revisar el encuadre de valoración, puesto que no siempre se dispone inicialmente de conocimiento suficiente sobre lo que importa obtener.
+
+Por ejemplo, conservar un registro hasta su análisis es una contribución diferente de disponer de un determinado dispositivo de almacenamiento. Varios dispositivos, procedimientos o combinaciones de recursos podrían proporcionar esa contribución en las condiciones requeridas. Del mismo modo, contar con una persona que conozca las técnicas de análisis no garantiza que el sistema pueda interpretar y entregar la información a tiempo.
+
+Como vimos en el [capítulo 1, apartados 1.4 y 1.8](../part-01-understanding-transformation/ch-01-pensar-en-sistemas.md), y en el [capítulo 4, apartado 4.2](../part-01-understanding-transformation/ch-04-condiciones-relaciones-y-restricciones.md), un recurso no equivale por sí solo a una [capacidad del sistema](../../../glossary/es/capacidad-del-sistema.md). Para comprender la capacidad que se necesita debemos examinar cómo se configuran los medios, conocimientos, personas, procedimientos y relaciones y bajo qué condiciones pueden proporcionar las contribuciones pertinentes. Esa comprensión puede revelar que una configuración existente es suficiente, que requiere ajustes o que conviene explorar otras posibilidades. No permite decidir por anticipado cuál de ellas será adecuada.
+
+### De las contribuciones a la configuración del sistema
+
+Consideremos dos configuraciones hipotéticas para contribuir al mismo resultado de disponer de información diagnóstica a tiempo:
+
+- **Configuración A:** captar registros, transmitirlos y analizarlos remotamente en el momento oportuno.
+- **Configuración B:** captar registros, almacenarlos localmente y recuperarlos para su análisis posterior, siempre que sea posible disponer de la información interpretada antes de la decisión.
+
+La diferencia entre ambas configuraciones no es que una persiga un resultado más valioso que la otra. Se trata de examinar maneras distintas de obtener una contribución respecto del mismo resultado deseado y de los criterios aplicables. La transmisión remota de registros no debe confundirse con la modalidad mediante la que se realiza la inspección de la tubería. El calificativo «posterior» en B tampoco implica necesariamente que la información llegue tarde: el momento relevante es aquel en que deba disponerse de ella.
+
+| Contribución que el resultado requiere | A — Transmisión y análisis remoto | B — Almacenamiento local y análisis posterior |
+|---|---|---|
+| Obtener registros adecuados | Compatibilidad del instrumento, procedimiento, personal y condiciones de captura; comprobar calidad. | Examinar los mismos aspectos respecto de esta configuración, sin dar por supuesta la equivalencia. |
+| Conservar y poner los registros a disposición del análisis | Disponibilidad de conectividad y plataforma cuando se requieran; integridad de la transferencia. | Capacidad de almacenamiento, integridad de los registros y modo de recuperarlos. |
+| Interpretar y entregar información útil antes de la decisión | Disponibilidad de análisis remoto y coordinación con el responsable de mantenimiento. | Disponibilidad del análisis posterior, recuperación o traslado de los registros y tiempo efectivo antes de la decisión. |
+| Respetar los requisitos pertinentes | Comprobar condiciones mínimas de calidad, tiempo y seguridad aplicables a A. | Comprobar los mismos requisitos en las condiciones propias de B. |
+| Qué falta conocer | Condiciones efectivas de comunicaciones, compatibilidad, análisis y coordinación temporal. | Condiciones efectivas de conservación, recuperación, análisis oportuno y coordinación temporal. |
+
+La comparación contiene preguntas que habría que resolver, no resultados de una evaluación. Permite poner de manifiesto algunas [dependencias](../../../glossary/es/dependencia.md): en A, por ejemplo, el análisis remoto podría depender de que los registros se transfieran en el momento requerido; en B, la disponibilidad de información podría depender de que los registros se recuperen y analicen a tiempo.
+
+Además de identificar las contribuciones, habría que examinar cómo interactúan dentro de cada configuración. Obtener registros adecuados e interpretarlos son contribuciones que, en el supuesto considerado, pueden ser necesarias conjuntamente, pero no se deduce de ello que exista complementariedad entre sus componentes. Una mejora de la captación podría facilitar determinados análisis; también podría generar un volumen o formato de datos que superara las posibilidades del sistema de procesamiento. Habría que evaluar la relación en esa configuración concreta.
+
+En el [capítulo 4, apartado 4.7](../part-01-understanding-transformation/ch-04-condiciones-relaciones-y-restricciones.md), se estudiaron diferentes relaciones entre contribuciones: necesidad conjunta, complementariedad, sustitución y conflicto, entre otras. En el contexto de la revisión de estudios sobre complementariedades en organizaciones, [Ennen y Richter (2010)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012) advierten sobre los límites de predecir qué elementos serán complementarios y en qué condiciones. Se trata de un apoyo a la conveniencia de investigar las interacciones concretas, no de una demostración de que una determinada combinación vaya a ser complementaria en nuestro caso.
+
+Al examinar las contribuciones a un resultado deseado también importa el tiempo que transcurre entre unas y otras. La literatura de pensamiento sistémico muestra, mediante ejemplos de procesos con retardos, como los relacionados con el abastecimiento de inventarios ([Meadows, 2008](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-007)), por qué una respuesta o contribución puede llegar después del momento en que se necesita. Aquí esa observación orienta una pregunta concreta: ¿se dispondrá de información interpretada cuando sea necesaria para decidir? No representa una predicción sobre la duración de ninguna de las dos configuraciones.
+
+### Restricciones, requisitos y supuestos: límites distintos
+
+Partir del resultado deseado permite examinar de manera más precisa qué limita la configuración del sistema y qué condiciones necesita satisfacer. Conviene recuperar las distinciones entre [restricción](../../../glossary/es/restriccion.md), [requisito](../../../glossary/es/requisito.md), [objetivo de rendimiento](../../../glossary/es/objetivo-de-rendimiento.md), [preferencia](../../../glossary/es/preferencia.md) y [supuesto](../../../glossary/es/supuesto.md). Su aplicación a esta situación hipotética ayuda también a distinguirlos de la necesidad, el resultado y la capacidad que se necesita.
+
+| Elemento | Formulación ilustrativa en el caso |
+|---|---|
+| Necesidad | Disponer de conocimiento sobre el estado del tramo para fundamentar una decisión de mantenimiento. |
+| Resultado deseado | Información diagnóstica adecuada disponible para los responsables antes de la decisión. |
+| Requisito | Si así se acuerda como obligatorio, disponer antes de la decisión de información que satisfaga determinadas condiciones mínimas de calidad, respetando los requisitos aplicables de seguridad. |
+| Criterio y objetivo de rendimiento | Adecuación de la información al propósito como criterio; mejorar la cobertura o reducir tiempo y esfuerzo cuando sea pertinente y manteniendo los requisitos aplicables, como objetivos de rendimiento. |
+| Capacidad | Aptitud del conjunto para captar, conservar, procesar e interpretar información pertinente en las condiciones requeridas. |
+| Recursos y relaciones | Instrumento compatible, personal, procedimiento, medio de almacenamiento o transmisión, análisis y coordinación temporal. |
+| Restricción | Disponibilidad efectiva de acceso, tiempo, comunicaciones, medios o personal, cuando limita una configuración concreta en las condiciones examinadas. |
+| Supuesto | Considerar, sin confirmarlo aún, que el análisis podrá completarse antes de la decisión. |
+
+Una misma dimensión de la situación puede tener funciones diferentes en el análisis. Supongamos que se establece como requisito disponer de la información antes de la fecha en que debe adoptarse una decisión. Ese requisito expresa una condición de aceptación del resultado. Si la instalación solo puede inspeccionarse dentro de una determinada ventana de acceso, esa condición puede constituir una restricción de operación que delimita las posibilidades de realizar las tareas necesarias. Por último, afirmar que el tiempo disponible bastará para analizar los registros puede ser un supuesto todavía pendiente de contraste.
+
+Distinguir estas funciones ayuda a identificar qué necesita resolverse. No disponer de comunicaciones puede limitar una forma de transmitir los registros; no demuestra por sí solo el incumplimiento de un requisito de calidad: podría existir otra forma de ponerlos a disposición del análisis que permita satisfacerlo. Mejorar un objetivo de rendimiento —por ejemplo, aumentar la cobertura de la inspección— tampoco compensa automáticamente el incumplimiento de un requisito obligatorio de disponer de la información adecuada a tiempo. Una modalidad de mayores prestaciones no tiene por ello que ser aceptable para el propósito establecido. Entre configuraciones que satisfagan los requisitos pertinentes podrían intervenir otras preferencias, cuya determinación exigiría comprender a las partes interesadas.
+
+### Razonar sobre lo posible y lo valioso sin confundirlos
+
+Si las comunicaciones no estuvieran disponibles en el momento en que A las necesita, esa condición podría limitar su utilización. Sin embargo, antes de concluir que es imposible obtener la información que se necesita, habría que examinar otras configuraciones. B podría ofrecer una vía distinta, pero la existencia de almacenamiento local no demuestra que esa vía sea suficiente. Habría que comprobar, entre otras condiciones, la integridad y recuperación de los registros y la posibilidad de analizarlos antes de la decisión.
+
+Al examinar estas configuraciones conviene distinguir lo que está comprobado de lo que se sabe que no se satisface y de lo que todavía se desconoce. Por ejemplo:
+
+- **Condición comprobada:** existe evidencia pertinente de que se satisface en la configuración y condiciones examinadas.
+- **Condición no satisfecha:** la evidencia muestra que no se cumple en esas condiciones; puede resultar necesario revisar la configuración o examinar alternativas.
+- **Condición no determinada:** aún no hay conocimiento suficiente para establecer si se satisface; precisa investigación adicional.
+
+Una condición no determinada no debería tratarse como cumplida ni como incumplida. Y comprobar una sola condición no permite determinar el resultado del conjunto. La posibilidad de almacenar registros, por ejemplo, no garantiza que puedan recuperarse e interpretarse oportunamente.
+
+Las distinciones entre [transformación candidata](../../../glossary/es/transformacion-candidata.md), [transformación accesible](../../../glossary/es/transformacion-accesible.md), [alcanzabilidad](../../../glossary/es/alcanzabilidad.md) y [trayectoria](../../../glossary/es/trayectoria.md), estudiadas en el [capítulo 5](../part-01-understanding-transformation/ch-05-de-las-posibilidades-accesibles-a-las-trayectorias.md), son aquí fundamentales. Examinar una configuración permite identificar transformaciones que tendría sentido considerar y qué condiciones habría que comprobar para determinar su accesibilidad. Que una de ellas sea accesible en determinadas condiciones no demuestra que pueda alcanzarse el estado deseado mediante una trayectoria que satisfaga las condiciones pertinentes. Y que un estado sea alcanzable no significa que se realice, que la información obtenida satisfaga las necesidades o que el resultado contribuya efectivamente a un valor evaluado como favorable. Estas son cuestiones diferentes que requieren sus propias evidencias.
+
+En particular, no afirmaremos que la comparación de A y B demuestra que una de ellas es accesible, que podría alcanzar necesariamente el resultado, o que se haya producido valor realizado. Tampoco equipararemos obtener información diagnóstica con reparar la tubería o haber evitado un fallo. El análisis permite formular preguntas sobre las configuraciones y sobre lo que todavía necesita comprenderse, no sustituir la comprobación de las condiciones ni la valoración de los resultados.
+
+**Actividad breve.** Considera tres datos hipotéticos: el responsable de mantenimiento necesita información sobre la tubería antes de una decisión; la organización dispone de un dispositivo de captación; y las comunicaciones son intermitentes. Formula un resultado deseado, un requisito hipotético y un criterio de valoración. Identifica dos contribuciones que necesitarían comprobarse, diferencia alguna posible restricción de un supuesto y propone una configuración alternativa para investigar bajo el mismo resultado. Explica qué información adicional sería necesaria para afirmar accesibilidad, alcanzabilidad o valor.
+
+Una posible respuesta partiría del resultado de disponer de información diagnóstica adecuada a tiempo. Si se establece como obligatorio entregar la información antes de la decisión y con una calidad mínima, se trataría de un requisito; la adecuación de la información al propósito sería un criterio de valoración. El hecho de poseer un dispositivo no demuestra que el sistema pueda captar registros pertinentes, ni que pueda transmitirlos, conservarlos, recuperarlos o analizarlos. Las comunicaciones intermitentes pueden constituir una restricción si limitan la configuración que depende de ellas; que un análisis posterior pudiera concluir a tiempo sería un supuesto que debe contrastarse. Una vía con almacenamiento local y análisis posterior merecería examinarse junto con una que utilice la transmisión, sin presuponer la equivalencia de ambas. Habría que comprobar las condiciones relevantes, examinar las trayectorias que podrían permitir alcanzar el resultado y contrastar, en caso de que se obtenga, su adecuación a los criterios y evidencias pertinentes. El objetivo de la actividad no es seleccionar una alternativa, sino justificar qué se sabe, qué se desconoce y qué habría que investigar.
+
+El mismo resultado deseado puede orientar las preguntas acerca de las capacidades, condiciones y restricciones de distintas configuraciones. Pero la formulación de ese resultado y los criterios que permiten valorarlo dependen también de las perspectivas de las partes interesadas. Una configuración que parezca adecuada desde una de ellas podría suscitar preguntas o consecuencias relevantes para otras. En el apartado siguiente examinaremos estas diferencias.
+
 ## Referencias
 
+- Ennen, E. y Richter, A. (2010). [The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012). *Journal of Management, 36*(1), 207–233.
 - Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-025). University of California, Berkeley, Giannini Foundation, Working Paper 295.
 - ISO (2024). [Asset management — Vocabulary, overview and principles](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-022). ISO 55000:2024, 2.ª edición.
 - ISO (2025). [Innovation management — Fundamentals and vocabulary](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-021). ISO 56000:2025, 2.ª edición.
+- Meadows, D. H. (2008). [Thinking in Systems: A Primer](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-007) (D. Wright, ed.). Chelsea Green Publishing.
 - OCDE (2021). [Applying Evaluation Criteria Thoughtfully](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-023). OECD Publishing, París.
 - Sen, A. (1993). [Capability and Well-Being](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-024). En M. C. Nussbaum y A. Sen (eds.), *The Quality of Life*, Oxford University Press, pp. 30–53.
