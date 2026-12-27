@@ -5,7 +5,7 @@ title: "Understanding Value Construction"
 language: en
 content_type: chapter
 status: draft
-version: 0.10
+version: 0.11
 created: 2026-12-27
 updated: 2026-12-28
 authors: []
@@ -768,6 +768,81 @@ When new evidence emerges, it may be appropriate to revisit indicators, criteria
 A possible answer would distinguish the process of acquiring, interpreting and making information available from the procedure for recording inspection completion and report availability. The criterion is timeliness; the indicator is the elapsed interval; the hypothetical reading is eight hours; and the thresholds are 24 and 4 hours respectively. The judgement is limited to whether each threshold is met. Among other evidence, we would need a diagnostic review of the report for the maintenance decision-maker, records of the analysis team's working hours during inspection, and relevant costs of the modality over a defined period. Absence of these data does not justify assuming zero values. Without a comparable reference, the other evaluation dimensions and appropriate evidence about causes, there is insufficient basis for claiming either an overall improvement or an attributable effect.
 
 Distinguishing construction, measurement and evaluation helps us understand what we need to know before designing an intervention. In the next section we integrate the questions developed throughout this chapter to move from understanding what is considered valuable to formulating justified questions about how it might be constructed.
+
+## 7.8 From understanding value to designing an intervention
+
+### From understanding to the intervention question
+
+In the [Part I synthesis](../part-01-understanding-transformation/synthesis-and-reflection.md) we saw that understanding a system requires more than describing its current functioning and outcomes. We are also interested in the transformations it might perform, the conditions that make them accessible and the trajectories that might enable particular states to be reached. In this chapter we have added a fundamental question: what might make those states, possibilities and outcomes valuable to stakeholders?
+
+Suppose that a remote analysis modality were proposed for the pipe inspection system. Before investigating its design, we should understand the need behind the proposal. Is the intention to increase knowledge of the installation's condition, obtain information before making a maintenance decision, change working conditions or achieve another outcome? Who considers that outcome important, and under what circumstances?
+
+How the question is formulated matters. If the sole purpose were to implement remote analysis, the initial proposal would predetermine the answer without establishing which outcomes are needed or whether other changes might contribute to obtaining them. Instead, we could ask:
+
+**How might we obtain timely, adequate diagnostic information for a maintenance decision, taking account of stakeholders' relevant needs and requirements?**
+
+The question identifies an outcome worth investigating, but does not presuppose an inspection modality or technology. The possibility of using remote analysis might become relevant when examined in relation to that purpose. Maintaining or improving another modality, reorganising particular contributions or reconsidering the initial need as more knowledge becomes available might also be relevant.
+
+Understanding what we intend to achieve enables us to guide the enquiry and recognise what information is still needed. It does not in itself provide an optimal design. Recall how the distinctions studied relate to one another:
+
+- Value depends on context, who evaluates, the criteria, the reference situation and the time horizon.
+- [Value construction](../../../glossary/en/value-construction.md) involves considering how the system combines knowledge, capabilities and opportunities; having resources available or recognising a possibility is not equivalent to obtaining an outcome.
+- An outcome can have different consequences for different actors, and its benefits, costs and risks do not necessarily fall on those who contributed to producing it.
+- Benefit continuation and the system's capability to respond to new needs require attention in their own right.
+- Measuring, evaluating and substantiating a causal claim are distinct questions. Evidence must be adequate for the conclusion it is intended to support.
+
+These considerations help determine what warrants examination and against which criteria. They also show why recognising an apparently valuable possibility is not the same as identifying an intervention that ought to be designed or carried out.
+
+### Comparing alternatives and recognising what remains to be understood
+
+Return to candidate configurations A and B in section 7.3. The first involves acquiring records of the pipe, transmitting them and interpreting them remotely. The second involves acquiring and retaining records for subsequent retrieval and analysis. Both are directed towards obtaining adequate diagnostic information before a maintenance decision is made.
+
+Alongside these two configurations, it is useful to consider the modality that would be used if the proposed change were not introduced. This reference situation needs to be characterised in its own right: we do not yet know enough about its conditions, costs, risks or capability to provide the required information. Not introducing the change does not mean that the initial situation will remain unchanged, is satisfactory or is free of adverse consequences.
+
+The existence of a [candidate transformation](../../../glossary/en/candidate-transformation.md) does not establish that the conditions for realising it are satisfied. As explored in Chapters 4 and 5, we would need to establish whether it is an [accessible transformation](../../../glossary/en/accessible-transformation.md). Separately, we would need to examine the [reachability](../../../glossary/en/reachability.md) of the desired state and possible [trajectories](../../../glossary/en/trajectory.md). Even if an outcome were established as reachable under particular conditions, that would not mean that a transformation had been chosen or realised, or that the outcome would be evaluated favourably by all affected parties.
+
+The following table relates the questions developed in the chapter to those that would need to be examined before progressing towards design. We formulate them for the pipe case, without attributing facts, opinions or outcomes to it that have not been established.
+
+| Analytical dimension | Questions worth examining in the case | What cannot yet be concluded |
+|---|---|---|
+| Contextual value (§7.1) | What decision requires information? Who needs it and within what horizon? Which relevance, quality, timeliness criteria and safeguards should be considered? | Neither a degree of urgency nor a technical threshold has been justified, and no shared evaluation has been established. |
+| Construction and possibilities (§§7.2–7.3) | What knowledge and capabilities might contribute to the outcome? In A, transmission and the availability of analysis would need checking; in B, retention, retrieval and timely analysis. How do these compare with the reference modality? | Accessibility of A or B, reachability of the outcome, selection and realisation have not been established. |
+| Perspectives and distribution (§§7.4 and 7.6) | What benefits, costs, workloads and risks might affect the maintenance decision-maker, field workers, the analysis team, service users and others? | No stakeholder judgements have been elicited, and no consensus, fair allocation or joint balance has been established. |
+| Continuation and renewal (§7.5) | What maintenance, availability of means and skills, and learning conditions would enable subsequent needs to be met? | A hypothetical initial contribution establishes neither continuation nor renewed capability. |
+| Evidence (§7.7 and Chapter 6) | What records and technical review would enable evaluation of report quality and timeliness? What remains unknown about the reference situation, costs, risks and consequences? What evidence would be required to compare or attribute an effect? | No improvement has been observed or causal attribution substantiated. One measure cannot resolve all these questions. |
+| Next decision | Is the current understanding sufficient to justify examining a candidate design? Is more knowledge needed, should the purpose be reframed, or should the change be deferred or not introduced? Who can authorise each step? | The analysis constitutes neither selection, authorisation of design, testing or execution, nor a declaration of a realised intervention. |
+
+The variants used throughout this chapter have been constructed to explore particular distinctions; they do not describe successive observations of the same intervention. In particular, the eight hours in the example of 7.7 are not a measure of the performance of A or B and do not enable comparison. Nor do we know whether the resources and relationships needed by each configuration are available under the required conditions.
+
+Examining alternatives requires more than listing their possible advantages. It is also important to identify adverse consequences that might arise, who would be affected and what conditions would enable relevant safeguards to be maintained. For instance, if a modality removed certain on-site tasks by shifting work to those analysing the information, we would need to check its effect on the team's workload and ability to respond. We should not presume that the transfer would produce a joint benefit or that a disadvantage has to be accepted to obtain it.
+
+Where evidence about a condition is insufficient, we must neither turn an [assumption](../../../glossary/en/assumption.md) into a fact nor treat a knowledge gap as an unfavourable conclusion. There may be grounds for regarding an opportunity for value construction as worth investigating without yet having sufficient grounds for selecting a modality. This is a defensible conclusion in the example: the relevance of having adequate information available on time would need to be checked against stakeholders' needs and criteria, and conditions and evidence still need to be established before a choice can be justified.
+
+### Distinguishing decisions and learning from what we understand
+
+Recognising a plausible possibility raises questions about what to do next. It may be justified to increase understanding of the situation, reframe the value question, examine a possible design, defer a decision or not intervene. These responses do not constitute a mandatory sequence, and none can be selected solely because of the number of possibilities identified or a favourable partial evaluation.
+
+It is also important to distinguish considering an option, selecting it and authorising the activities required to develop or execute it. For instance, regarding configuration A as worthy of more detailed investigation does not imply that it has been selected as an intervention. And selecting an option does not in itself authorise developing its design, preparing for implementation or executing it. Authorisations must be explicit and issued by those with the authority to decide; their scope and conditions delimit the activities permitted.
+
+The issue is not simply to ensure that a proposal proceeds consistently with the original intention. Investigating the conditions might reveal new needs, previously unknown relationships, overlooked requirements or alternatives that alter our understanding of the situation. Learning can lead us to revisit the value question, the capabilities needed or the forms of collaboration, rather than merely confirm the initial proposal.
+
+How can this effort be organised so that different people can share knowledge, examine possibilities, develop arguments grounded in evidence and coordinate decisions responsibly? VALUE is proposed as an applied methodology directed towards developing the capability to construct value deliberately, repeatedly and sustainably. Its methodological architecture is intended to address these questions in a coordinated way, without substituting for the judgement of those responsible or predetermining which intervention should be carried out.
+
+**Transition micro-activity.** Reframe the proposal “implement remote analysis” as a question about the value to be constructed. Identify which modalities should be considered alongside the reference situation and two knowledge gaps that need clarification. Explain what conclusion is justified and what kind of next step warrants examination. Could we assert that broadening transformation possibilities will necessarily enable more value to be constructed?
+
+A possible answer would frame the question around having timely, adequate diagnostic information available for the maintenance decision-maker, taking account of relevant requirements and affected parties' needs. It would examine configurations A and B and the reference modality. For example, the possibility of completing remote analysis with the necessary reliability would depend on capabilities and conditions whose availability still needs to be checked; comparable data about the quality and timeliness of reports from the different modalities would also be missing. It might be justified to explore these questions if their relevance were confirmed, without selecting or authorising action. Broadening possibilities would not establish improvement in outcomes or value: the conditions, trajectories, consequences and pertinent evidence would need to be examined.
+
+### The bridge to VALUE
+
+In [Chapter 6](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md), we distinguished the questions raised by the TGCV research programme from the conclusions that can currently be supported. The general causal relationship between transformation accessibility and value, identified as C10, remains an open research question. Understanding transformation possibilities may help identify new questions or alternatives for constructing value, but does not demonstrate that such understanding, or broadening possibilities, necessarily produces better outcomes.
+
+VALUE addresses the applied dimension: how to orient and coordinate a deliberate effort to construct value. Examining transformation possibilities and their conditions might contribute to understanding opportunities and justifying decisions. That potential connection between research and methodology requires justification and testing; we will not assume that VALUE is formally derived from TGCV or that applying it in itself validates the programme's scientific hypotheses.
+
+Let us briefly introduce a different situation that we will encounter later. A fictional outpatient clinic receives complaints about delays in appointment allocation. Its management suspects difficulties in coordination between teams, but does not know the cause of the delays. It wants to study how to enable timely access to appointments while preserving quality of care, priority according to clinical needs and a sustainable workload for staff. What would it need to understand before designing or deciding on a change?
+
+We do not yet know whether management's suspected explanation is correct or which intervention would be relevant. This fictional context, independent of the pipe case, illustrates how the foundations we have studied can raise questions in systems of a different nature. It is not evidence about the functioning of a real clinic.
+
+In Chapter 8 we will study the methodological architecture of VALUE: how to guide understanding of a situation, connect distributed knowledge, formulate and test alternatives, and substantiate decisions, action and learning. The aim will not be to provide a predetermined answer for each system, but to understand how to structure the effort to construct value without confusing its possibility with its realisation.
 
 ## References
 

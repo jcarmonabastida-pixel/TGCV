@@ -5,7 +5,7 @@ title: "Comprender la construcción de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.10
+version: 0.11
 created: 2026-12-27
 updated: 2026-12-28
 authors: []
@@ -768,6 +768,81 @@ Cuando se adquiere nueva evidencia puede resultar pertinente revisar los indicad
 Una posible respuesta distinguiría el proceso de captar, interpretar y hacer disponible la información del procedimiento de registrar los instantes de fin de inspección y disponibilidad del informe. El criterio es la oportunidad temporal; el indicador, el intervalo transcurrido; la lectura hipotética, ocho horas; y los umbrales, 24 y 4 horas, respectivamente. El juicio se limita al cumplimiento o incumplimiento de cada umbral. Harían falta, entre otras evidencias, una revisión diagnóstica del informe para el responsable de mantenimiento, registros de horas de trabajo del equipo de análisis durante la inspección y los costes pertinentes de la modalidad en un periodo definido. La falta de estos datos no permite suponer que sean nulos. Sin una referencia comparable, las demás dimensiones de valoración y evidencia apropiada sobre las causas, no hay base suficiente para afirmar ni una mejora global ni un efecto atribuible.
 
 Distinguir la construcción, la medición y la evaluación permite comprender mejor qué necesitamos conocer antes de diseñar una intervención. En el siguiente apartado integraremos las cuestiones de este capítulo para pasar de comprender aquello que se considera valioso a formular preguntas justificadas sobre cómo podría construirse.
+
+## 7.8 De comprender el valor a diseñar una intervención
+
+### De la comprensión a la pregunta de intervención
+
+En la [síntesis de la Parte I](../part-01-understanding-transformation/synthesis-and-reflection.md) vimos que comprender un sistema exige algo más que describir su funcionamiento y sus resultados actuales. También interesa conocer las transformaciones que podría realizar, las condiciones que las hacen accesibles y las trayectorias que podrían permitir alcanzar determinados estados. En este capítulo hemos añadido una cuestión fundamental: qué podría hacer valiosos esos estados, posibilidades y resultados para las partes interesadas.
+
+Supongamos que en el sistema de inspección de la tubería se propusiera implantar una modalidad de análisis remoto. Antes de estudiar el diseño de esa modalidad, deberíamos comprender qué necesidad motiva la propuesta. ¿Se desea ampliar el conocimiento del estado de la instalación, disponer de información antes de decidir sobre su mantenimiento, modificar las condiciones de trabajo o conseguir algún otro resultado? ¿Para quién tiene importancia ese resultado y en qué condiciones?
+
+La formulación de la pregunta importa. Si el propósito fuese únicamente implantar análisis remoto, la propuesta inicial estaría predeterminando la respuesta, sin haber establecido qué resultados se necesitan ni si otros cambios podrían contribuir a obtenerlos. En cambio, podríamos formular la siguiente pregunta:
+
+**¿Cómo podríamos disponer de información diagnóstica adecuada a tiempo para una decisión de mantenimiento, teniendo en cuenta las necesidades y los requisitos pertinentes de las partes interesadas?**
+
+La pregunta identifica un resultado que interesa estudiar, pero no presupone una modalidad de inspección ni una tecnología. La posibilidad de utilizar análisis remoto podría adquirir relevancia al examinarla en relación con el propósito. También podría resultar pertinente mantener o mejorar otra modalidad, reorganizar determinadas contribuciones o reconsiderar la necesidad inicial cuando se disponga de más conocimiento.
+
+Entender qué se pretende conseguir permite orientar la indagación y reconocer qué información todavía hace falta. No proporciona por sí solo un diseño óptimo. Recordemos cómo se relacionan las distinciones estudiadas:
+
+- El valor depende del contexto, de quién valora, de los criterios, de la situación de referencia y del horizonte temporal.
+- La [construcción de valor](../../../glossary/es/construccion-de-valor.md) implica considerar cómo el sistema combina conocimiento, capacidades y oportunidades; disponer de recursos o reconocer una posibilidad no equivale a conseguir un resultado.
+- Un resultado puede tener consecuencias diferentes para distintos actores, y sus beneficios, costes y riesgos no necesariamente recaen sobre quienes han contribuido a producirlo.
+- La continuidad de los beneficios y la capacidad del sistema para responder a nuevas necesidades requieren atención propia.
+- Medir, evaluar y fundamentar una afirmación causal son cuestiones distintas. Las evidencias deben ser adecuadas para la conclusión que se pretende sostener.
+
+Estos elementos ayudan a determinar qué merece ser examinado y con qué criterios. A la vez, muestran por qué reconocer una posibilidad que parece valiosa no equivale a haber identificado una intervención que convenga diseñar o realizar.
+
+### Contrastar alternativas y reconocer lo que todavía falta comprender
+
+Volvamos a las configuraciones candidatas A y B del apartado 7.3. La primera contempla captar registros de la tubería, transmitirlos e interpretarlos de forma remota. La segunda contempla captar y conservar los registros para recuperarlos y analizarlos posteriormente. En ambos casos se pretende obtener información diagnóstica adecuada antes de adoptar una decisión de mantenimiento.
+
+Además de estas dos configuraciones, conviene considerar la modalidad que se utilizaría si no se introdujera el cambio propuesto. Esa situación de referencia requiere su propia caracterización: no conocemos suficientemente sus condiciones, sus costes, sus riesgos ni su capacidad para proporcionar la información requerida. No introducir el cambio no implica que la situación de partida permanezca invariable, sea satisfactoria o esté exenta de consecuencias adversas.
+
+La existencia de una [transformación candidata](../../../glossary/es/transformacion-candidata.md) no acredita que estén satisfechas las condiciones para realizarla. Como vimos en los capítulos 4 y 5, habría que comprobar si se trata de una [transformación accesible](../../../glossary/es/transformacion-accesible.md). De manera diferenciada, habría que examinar la [alcanzabilidad](../../../glossary/es/alcanzabilidad.md) del estado deseado y las posibles [trayectorias](../../../glossary/es/trayectoria.md). Incluso si se estableciera que un resultado es alcanzable bajo determinadas condiciones, ello no significaría que la transformación se haya elegido ni realizado, o que el resultado vaya a ser valorado favorablemente por todas las partes afectadas.
+
+La siguiente tabla relaciona las cuestiones del capítulo con las preguntas que habría que examinar antes de avanzar hacia el diseño. Se formulan para el caso de la tubería, sin atribuirle hechos, opiniones o resultados que no se hayan establecido.
+
+| Dimensión del análisis | Preguntas que conviene examinar en el caso | Qué no podemos concluir todavía |
+|---|---|---|
+| Valor contextual (§7.1) | ¿Qué decisión necesita información? ¿Quién la requiere y en qué horizonte? ¿Qué criterios de pertinencia, calidad, oportunidad temporal y salvaguardas deben considerarse? | No se ha justificado un grado de urgencia ni un umbral técnico, ni se ha establecido una valoración compartida. |
+| Construcción y posibilidades (§§7.2–7.3) | ¿Qué conocimiento y capacidades podrían contribuir al resultado? En A habría que contrastar transmisión y disponibilidad de análisis; en B, conservación, recuperación y oportunidad del análisis. ¿Cómo se comparan con la modalidad de referencia? | No se ha establecido la accesibilidad de A o B, la alcanzabilidad del resultado, su elección ni su realización. |
+| Perspectivas y distribución (§§7.4 y 7.6) | ¿Qué beneficios, costes, cargas y riesgos podrían afectar al responsable de mantenimiento, al personal de campo, al equipo de análisis, a los usuarios del servicio y a otros afectados? | No hay valoraciones de los participantes recogidas, consenso, reparto equitativo ni saldo conjunto demostrado. |
+| Continuidad y renovación (§7.5) | ¿Qué condiciones de mantenimiento, disponibilidad de medios y competencias y aprendizaje permitirían responder a necesidades posteriores? | Una contribución inicial hipotética no demuestra continuidad ni capacidad renovada. |
+| Evidencia (§7.7 y capítulo 6) | ¿Qué registros y revisión técnica permitirían evaluar calidad y oportunidad del informe? ¿Qué falta conocer sobre la situación de referencia, los costes, los riesgos y las consecuencias? ¿Qué evidencias se necesitarían para comparar o atribuir un efecto? | No se ha observado una mejora ni se ha fundamentado una atribución causal. Una sola medida no permite resolver todas estas preguntas. |
+| Próxima decisión | ¿Lo comprendido justifica estudiar un diseño candidato? ¿Se requiere ampliar el conocimiento, reformular el propósito, aplazar o no introducir el cambio? ¿Quién puede autorizar cada paso? | El análisis no constituye selección, autorización de diseño, prueba o ejecución, ni declaración de una intervención realizada. |
+
+Las variantes que hemos utilizado en el capítulo han sido construidas para estudiar distinciones concretas; no describen sucesivas observaciones de una misma intervención. En particular, las ocho horas del ejemplo de 7.7 no son una medida del rendimiento de A ni de B y no permiten compararlas. Tampoco sabemos si los recursos y relaciones que necesitaría cada configuración están disponibles en las condiciones requeridas.
+
+Al examinar las alternativas no basta con enumerar sus posibles ventajas. Conviene identificar también qué consecuencias adversas podrían aparecer, quiénes quedarían afectados y qué condiciones permitirían mantener las salvaguardas pertinentes. Por ejemplo, si una modalidad redujera determinadas tareas presenciales al trasladar trabajo a quienes analizan la información, habría que comprobar cómo afectaría a la carga y capacidad de respuesta del equipo. No se debe presuponer que ese traslado produciría un beneficio conjunto ni que existe un perjuicio que deba aceptarse para conseguirlo.
+
+Cuando no existe evidencia suficiente sobre una condición, no debemos convertir un [supuesto](../../../glossary/es/supuesto.md) en un hecho ni una laguna de conocimiento en una conclusión desfavorable. Puede haber razones para considerar una oportunidad de construcción de valor digna de indagación, sin que aún existan razones suficientes para elegir una de las modalidades. Esta es una conclusión defendible en el ejemplo: la pertinencia de disponer de información adecuada y oportuna habría de contrastarse con las necesidades y criterios de las partes interesadas, y hay condiciones y evidencias aún por determinar antes de fundamentar una elección.
+
+### Distinguir las decisiones y aprender de lo que se comprende
+
+Reconocer una posibilidad plausible nos sitúa ante preguntas sobre qué hacer a continuación. Puede estar justificado ampliar el conocimiento de la situación, reformular la cuestión de valor, estudiar un posible diseño, aplazar una decisión o no intervenir. Estas respuestas no constituyen una secuencia obligatoria, y ninguna puede elegirse únicamente por el número de posibilidades identificadas o por una valoración parcial favorable.
+
+También conviene distinguir entre considerar una alternativa, seleccionarla y autorizar las actividades que permitirían desarrollarla o ejecutarla. Por ejemplo, considerar que la configuración A merece estudiarse con más detalle no implica que se haya seleccionado como intervención. Y seleccionar una alternativa no autoriza por sí solo a desarrollar su diseño, preparar su implantación o ejecutarla. Las autorizaciones deben ser explícitas y corresponder a quien tenga competencia para decidir; su alcance y condiciones delimitan las actividades permitidas.
+
+No se trata solo de asegurar que una propuesta avanza de manera coherente con la intención inicial. Al examinar las condiciones, podrían aparecer nuevas necesidades, relaciones desconocidas, requisitos que no se habían considerado o alternativas que modifiquen la comprensión de la situación. Aprender puede llevar a revisar la pregunta de valor, las capacidades que se necesitan o las formas de colaboración, en lugar de limitarse a confirmar la propuesta inicial.
+
+¿Cómo organizar este esfuerzo de modo que diferentes personas puedan compartir conocimiento, examinar posibilidades, construir argumentos basados en evidencias y coordinar las decisiones de manera responsable? VALUE se propone como una metodología aplicada orientada a desarrollar la capacidad de construir valor de forma deliberada, repetible y sostenible. Su arquitectura metodológica está concebida para abordar de forma articulada estas cuestiones, sin sustituir el juicio de las personas responsables ni predeterminar qué intervención conviene realizar.
+
+**Microactividad de transición.** Reformula la propuesta «implantar análisis remoto» como una pregunta acerca del valor que se pretende construir. Identifica qué modalidades habría que considerar, junto con la situación de referencia, y dos lagunas de conocimiento que sería necesario aclarar. Explica qué conclusión está justificada y qué tipo de próximo paso merecería examinarse. ¿Podríamos afirmar que ampliar las posibilidades de transformación permitirá necesariamente construir más valor?
+
+Una posible respuesta formularía la pregunta en torno a disponer de información diagnóstica adecuada a tiempo para el responsable de mantenimiento, considerando los requisitos y las necesidades de los afectados. Examinaría las configuraciones A y B y la modalidad de referencia. Por ejemplo, la posibilidad de completar el análisis remoto con la fiabilidad necesaria dependería de capacidades y condiciones cuya disponibilidad todavía habría que comprobar; además, faltarían datos comparables sobre la calidad y oportunidad de los informes de las distintas modalidades. Podría justificarse explorar esas cuestiones si se confirmara su relevancia, sin haber seleccionado ni autorizado una actuación. La ampliación de las posibilidades no demostraría una mejora de resultados o valor: habría que contrastar las condiciones, las trayectorias, las consecuencias y las evidencias pertinentes.
+
+### El puente hacia VALUE
+
+En el [capítulo 6](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md) distinguimos las preguntas que plantea el programa de investigación TGCV de las conclusiones que hasta ahora pueden sostenerse. La relación causal general entre accesibilidad de las transformaciones y valor, identificada como C10, continúa siendo una cuestión abierta de investigación. Comprender las posibilidades de transformación puede ayudar a identificar nuevas preguntas o alternativas para construir valor, pero no demuestra que esa comprensión, o la ampliación de las posibilidades, produzca necesariamente mejores resultados.
+
+VALUE aborda la dimensión aplicada: cómo orientar y coordinar un esfuerzo deliberado de construcción de valor. Examinar las posibilidades de transformación y sus condiciones podría contribuir a la comprensión de oportunidades y a fundamentar decisiones. Esa posible articulación entre investigación y metodología necesita justificarse y contrastarse; no asumiremos que VALUE deriva formalmente de TGCV ni que su aplicación valida por sí sola las hipótesis científicas del programa.
+
+Introduzcamos brevemente una situación distinta que nos acompañará más adelante. Una clínica ambulatoria ficticia recibe quejas por demoras en la asignación de citas. Su dirección sospecha dificultades de coordinación entre los equipos, pero desconoce la causa de las demoras. Desea estudiar cómo facilitar un acceso oportuno a las citas preservando la calidad asistencial, la prioridad de las necesidades clínicas y una carga de trabajo sostenible para el personal. ¿Qué tendría que comprender antes de diseñar o decidir un cambio?
+
+No sabemos todavía si la explicación que sospecha la dirección es correcta, ni qué intervención sería pertinente. Este contexto ficticio, independiente del caso de la tubería, ilustra cómo los fundamentos estudiados pueden suscitar preguntas también en sistemas de otra naturaleza. No constituye evidencia sobre el funcionamiento de una clínica real.
+
+En el capítulo 8 estudiaremos la arquitectura metodológica de VALUE: cómo orientar la comprensión de una situación, conectar conocimiento distribuido, formular y contrastar alternativas y fundamentar las decisiones, la acción y el aprendizaje. El propósito no será proporcionar una respuesta preestablecida para cada sistema, sino comprender cómo estructurar el esfuerzo de construir valor sin confundir la posibilidad de hacerlo con su realización.
 
 ## Referencias
 
