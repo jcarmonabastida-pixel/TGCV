@@ -1,9 +1,9 @@
 # Chapter 7 — Didactic Design / Capítulo 7 — Diseño didáctico
 
 **ID:** TV-CH-07-DESIGN-001  
-**Version:** 0.12  
+**Version:** 0.13  
 **Date:** 2026-12-27  
-**Status:** §§2.1–2.4 (all eight §§7.1–7.8 and integrated examples and graphic plan) APPROVED BY OWNER; TV-TERM-044 APPROVED; §2.5 (application exercise) CANDIDATE FOR OWNER APPROVAL; §§2.6–2.7 pending. No manuscript drafting.  
+**Status:** §§2.1–2.5 (all eight §§7.1–7.8, integrated examples and graphic plan, application exercise) APPROVED BY OWNER; TV-TERM-044 APPROVED; §2.6 (synthesis and reflection) CANDIDATE FOR OWNER APPROVAL; §2.7 pending. No manuscript drafting.  
 **Baseline:** `43bedf0ff0aaec38a28bd00561fc98ad3ce0720a`; owner-approved [source map and terminology scope](TV_CH_07_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1 and subsequent approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC v1.5](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow v0.28](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 6 didactic design precedent](TV_CH_06_DIDACTIC_DESIGN_v0.1.md).
 
@@ -1414,3 +1414,112 @@ Nueve comprobaciones alineadas con los objetivos aprobados, sin agregarlas como 
 **Pregunta de salida / Exit question:** ¿Qué preguntas, evidencias y relaciones tendríamos que coordinar para pasar de este argumento de construcción de valor al diseño responsable de una posible intervención? / Which questions, evidence and relationships would need to be coordinated to move from this value-construction argument to the responsible design of a possible intervention? Puente a CH08, sin introducir el procedimiento ni responderlo anticipadamente. / Bridge to CH08, without introducing or anticipating its procedure.
 
 **Decisión solicitada / Decision requested:** aprobar el diseño del ejercicio, incluidos el caso conductor y los juegos económicos independientes, los ocho bloques, la guía razonada de respuestas y las nueve comprobaciones de autoevaluación. Tras aprobación registrar §2.5; proceder a §2.6 síntesis/reflexión y §2.7 verificación integrada y puerta de redacción. No autorizar manuscrito, producción gráfica o implementación. / Approve the application exercise design, guiding case and independent economic games, eight blocks, reasoned solution guide and nine self-assessment checks. Then register §2.5 and proceed to §§2.6–2.7; no drafting, graphic production or implementation authorised.
+
+### 2.5 — Owner approval / Aprobación de Dirección (2026-12-27)
+
+Dirección respondió «Sí» a la solicitud expresa de aprobación del diseño del ejercicio, incluidos el caso conductor y los juegos económicos independientes, los ocho bloques, la guía razonada de soluciones y los nueve criterios de autoevaluación (v0.12, commit `967e5ea6fa28149f40eddaccb3fb319bb5f412cc`). Se aprueba el diseño autocontenido, no la redacción del manuscrito, producción gráfica, implementación de exploradores ni procedimiento VALUE. Se preservan las aprobaciones anteriores, TV-TERM-044 y las 17 obligaciones OPEN. / Owner replied “Sí” to the explicit request approving the application exercise design, guiding case and independent economic games, eight task blocks, reasoned solution guide and nine self-assessment criteria. Approval is for the self-contained design, not manuscript drafting, final graphic production, explorer implementation or application of VALUE. Preserve all earlier approvals and open obligations.
+
+§2.5 CLOSED; proceed to §2.6.
+
+## 2.6 — Synthesis and reflection / Síntesis y reflexión
+
+**Estado / Status:** candidato a aprobación de Dirección; diseño y texto de transición propuesto, no manuscrito definitivo. / Owner approval candidate; design and proposed transition passage, not final manuscript.
+
+**Función / Function:** cerrar la contribución propia de CH07: pasar de comprender las distinciones de Parte I a usarlas conjuntamente para analizar la construcción deliberada de valor. No repetir el cierre global de Parte I, el ejercicio ni los apartados del capítulo; sintetizar relaciones y preguntas que permiten al lector transferir el razonamiento a otros sistemas. Preparar CH08, sin anticipar arquitectura operativa, artefactos, secuencias, autoridades o eficacia de VALUE. / Close CH07's distinct contribution: moving from Part I distinctions to using them together to analyse deliberate value construction. Do not repeat the Part I synthesis, exercise or sections; synthesise relationships and questions that support transfer to other systems. Prepare CH08, without anticipating VALUE's operational architecture, artefacts, sequences, authorities or effectiveness.
+
+**Título ES:** Síntesis: comprender la construcción de valor para orientar la transformación.  
+**Title EN:** Synthesis: understanding value construction to guide transformation.
+
+### 2.6.1 — Essential synthesis / Síntesis esencial
+
+Se propone articular seis ideas relacionadas, no una lista de ocho resúmenes ni nuevas definiciones/axiomas. Cada idea remitirá a las secciones que la fundamentan. / Organise six related insights, rather than eight section summaries or new definitions/axioms. Link each insight to its supporting sections.
+
+| Idea y trazabilidad / Insight and trace | Desarrollo ES / EN |
+|---|---|
+| 1. Intención contextual / Contextual intention — §§7.1,7.3; OA7.1,7.3 | Delimitar qué se pretende construir, para quién, respecto de qué referencia, con qué criterios y horizonte permite transformar una solicitud de solución en una cuestión examinable. Las necesidades y los resultados deseados ayudan a orientar la búsqueda de alternativas; no prueban que la alternativa exista o sea realizable. / Delimiting intended value, beneficiaries, reference, criteria and horizon helps turn a requested solution into an analysable question. Needs and intended outcomes guide the search for alternatives but do not prove an alternative exists or can be realised. |
+| 2. Construcción y posibilidades / Construction and possibilities — §§7.2–3; OA7.2–3 | Construir valor supone combinar conocimiento, capacidades y oportunidades; el proceso no se identifica con su resultado ni con su evaluación. Disponibilidad, acción, resultado y evidencia se distinguen, conservando accesibilidad, alcanzabilidad y trayectorias de Parte I. El valor de disponer de una posibilidad no equivale automáticamente al de utilizarla ni justifica contar dos veces el mismo beneficio. / Value construction combines knowledge, capabilities and opportunities; the process is distinct from its outcome and evaluation. Distinguish availability, action, outcome and evidence, retaining Part I's accessibility, reachability and trajectories. The value of having a possibility is not automatically that of using it, and does not justify counting the same benefit twice. |
+| 3. Perspectivas y relaciones / Perspectives and relationships — §§7.4,7.6; OA7.4,7.7 | Una transformación puede producir consecuencias diversas para distintos interesados o funciones. Las lentes individual, colectiva, organizativa y del sistema permiten examinar efectos cruzados, posibles compromisos, distribución y representación; no garantizan una valoración común ni autorizan agregar criterios heterogéneos. / A transformation may have different consequences for stakeholders or functions. Individual, collective, organisational and system lenses help examine cross-effects, possible trade-offs, distribution and representation; they guarantee neither shared valuation nor aggregation of heterogeneous criteria. |
+| 4. Continuidad y renovación / Continuity and renewal — §7.5; OA7.5 | Obtener un resultado favorable, conservar sus beneficios y poder volver a construir valor son cuestiones relacionadas pero diferentes. Examinar condiciones, recursos, costes, riesgos, aprendizaje y adaptación en distintos horizontes, sin inferir sostenibilidad o capacidad renovada de un resultado inicial. / Achieving a favourable outcome, sustaining its benefits and being able to construct value again are related but distinct. Examine conditions, resources, costs, risks, learning and adaptation over different horizons without inferring sustainability or renewed capability from an initial outcome. |
+| 5. Creación, apropiación y aportación / Creation, capture and contribution — §7.6; OA7.6–7 | La lógica del modelo económico simplificado permite comprender por qué un mismo máximo de creación conjunta admite repartos diferentes y por qué una aportación marginal puede condicionar la apropiación bajo supuestos específicos. Distinguir cambio de máximo, redistribución, pérdida efectivamente evaluada, asignación real y equidad. No exportar el cálculo a valor no monetario sin justificación ni confundir una cota con predicción. / The simplified economic model explains why the same maximum joint creation can admit different allocations and why marginal contribution can bound capture under specific assumptions. Distinguish change in maximum, redistribution, actually evaluated loss, realised allocation and fairness. Do not transfer the calculation to non-monetary value without justification or treat a bound as prediction. |
+| 6. Evidencia y decisión / Evidence and decision — §§7.7–8; OA7.8–9 | Medir una propiedad proporciona información, no un juicio completo sobre el valor ni una atribución causal. La evaluación depende de criterios, referencia, evidencias, afectados y contexto; integrar el análisis permite identificar qué se sabe, qué falta saber y cuál es el próximo paso razonable. Puede ser investigar, reencuadrar, explorar una alternativa o aplazar, sin equivaler a decidir o autorizar una intervención. / Measurement provides information, not a complete value judgement or causal attribution. Evaluation depends on criteria, reference, evidence, stakeholders and context; integrating analysis establishes what is known, what remains unknown and a reasonable next analytical step. This could be investigation, reframing, exploring an alternative or deferring, without implying a decision or authorisation to intervene. |
+
+**Relación integradora / Integrating relationship:** intención de valor ↔ posibilidades y capacidades ↔ perspectivas y consecuencias ↔ criterios y evidencia ↔ preguntas y decisiones pendientes. Estas son dimensiones de razonamiento que pueden revisarse recíprocamente, no eslabones causales, un algoritmo ni una versión simplificada de VALUE. Reutilizar Fig.7.9 si facilita el cierre; no añadir otro diagrama. / Value intention ↔ possibilities and capabilities ↔ perspectives and consequences ↔ criteria and evidence ↔ questions and pending decisions. These are mutually revisable dimensions of reasoning, not causal links, an algorithm or a simplified VALUE cycle. Refer to Fig.7.9 if useful; no new diagram.
+
+### 2.6.2 — Reflection and transfer questions / Preguntas de reflexión y transferencia
+
+Doce preguntas agrupadas por función, con equivalencia semántica y dificultad ES/EN. No repetir los cálculos del ejercicio ni trasladar sus datos a otros casos. Las preguntas pueden responderse con sistemas que el lector conozca, razonando sobre contextos, supuestos, límites y posibles contraejemplos. No son test de memoria ni sustituyen el ejercicio aprobado. / Twelve grouped questions with equivalent meaning and difficulty in ES/EN, without repeating exercise calculations or transferring its data. Readers may use familiar systems and reason about contexts, assumptions, limits and counterexamples. Not a memory test or replacement for the approved exercise.
+
+**A. Orientar la construcción de valor / Guiding value construction**
+
+| # | ES | EN | Trace |
+|---|---|---|---|
+| 1 | Cuando una organización propone incorporar una tecnología, ¿cómo podríamos distinguir la solución solicitada de la necesidad y del valor que se pretende construir? | When an organisation proposes adopting a technology, how could we distinguish the requested solution from the need and the value it aims to construct? | OA7.1,3 |
+| 2 | ¿Por qué disponer de recursos y conocimiento relevantes no garantiza que un sistema tenga la capacidad efectiva de producir el resultado deseado? ¿Qué condiciones adicionales habría que examinar? | Why does having relevant resources and knowledge not guarantee that a system has the effective capability to produce the intended outcome? What additional conditions should be examined? | OA7.2,3 |
+| 3 | ¿Cómo puede influir en una decisión de construcción de valor el disponer de una alternativa que luego no se utiliza? ¿Qué evitaría contar dos veces sus posibles beneficios? | How might having an alternative that is never used influence a value-construction decision? What would prevent double-counting its possible benefits? | OA7.2 |
+
+**B. Perspectivas, efectos y persistencia / Perspectives, effects and persistence**
+
+| # | ES | EN | Trace |
+|---|---|---|---|
+| 4 | ¿En qué circunstancias una mejora para una persona o equipo puede trasladar cargas o riesgos a otros? ¿Cómo podríamos reconocer efectos relevantes que el encuadre inicial no contempla? | When might an improvement for a person or team shift burdens or risks to others? How could we recognise relevant effects omitted from the initial framing? | OA7.4 |
+| 5 | ¿Por qué una mejora desde la perspectiva de una organización no basta para afirmar que también mejora el sistema en su conjunto? ¿Qué afectados y relaciones habría que considerar? | Why is an improvement from an organisation's perspective insufficient to establish improvement for the system as a whole? Which affected parties and relationships should be considered? | OA7.4 |
+| 6 | Escoge un resultado favorable en un sistema que conozcas. ¿De qué condiciones depende mantener sus beneficios y cuáles permitirían que el sistema volviera a construir valor si cambiase el contexto? | Choose a favourable outcome in a system you know. Which conditions would sustain its benefits, and which might enable the system to construct value again if the context changed? | OA7.5 |
+
+**C. Creación, distribución y valoración / Creation, distribution and evaluation**
+
+| # | ES | EN | Trace |
+|---|---|---|---|
+| 7 | ¿En qué sentido pueden variar los beneficios económicos de los participantes sin que varíe el valor económico conjunto bajo los supuestos del modelo? ¿Qué preguntas sobre equidad quedarían sin resolver? | In what sense can participants' economic benefits change without changing joint economic value under the model's assumptions? What questions of fairness would remain unresolved? | OA7.6 |
+| 8 | ¿Por qué, al aparecer una alternativa factible que sustituya la contribución de un participante, podría reducirse su aportación marginal sin que disminuyera necesariamente el máximo económico disponible para el conjunto? ¿Qué no permite predecir esa aportación? | Why might a feasible alternative replacing a participant's contribution reduce its marginal contribution without necessarily reducing the maximum economic value available to all? What does that contribution not allow us to predict? | OA7.7 |
+| 9 | ¿Cómo pueden dos valoraciones razonables diferir aun compartiendo exactamente la misma medición? ¿Qué evidencia necesitarías si además quisieras afirmar que una intervención causó una mejora? | How can two reasoned evaluations differ while sharing exactly the same measurement? What evidence would you need to claim an intervention caused an improvement? | OA7.8 |
+
+**D. Integrar y preparar la acción / Integrating and preparing for action**
+
+| # | ES | EN | Trace |
+|---|---|---|---|
+| 10 | ¿Cómo examinarías conjuntamente resultados, consecuencias, costes, riesgos y posibilidades que no admiten una unidad común de medida, sin ignorar desacuerdos entre los interesados? | How would you examine outcomes, consequences, costs, risks and possibilities lacking a common unit of measurement without ignoring stakeholder disagreements? | OA7.1,4,7,8 |
+| 11 | ¿En qué situaciones podría ser más razonable investigar, reformular la necesidad, explorar otra alternativa o aplazar una decisión, aunque una transformación parezca prometedora? ¿Cómo justificarías ese próximo paso? | When might investigation, reframing the need, exploring another alternative or deferring a decision be more reasonable, even if a transformation looks promising? How would you justify that next step? | OA7.3,8,9 |
+| 12 | Elige una intención de construcción de valor en un sistema que conozcas. ¿Qué preguntas, conocimientos, capacidades, perspectivas y evidencias habría que coordinar para pasar de comprender esa intención a diseñar responsablemente una posible intervención? | Choose a value-construction intention in a familiar system. Which questions, knowledge, capabilities, perspectives and evidence would need to be coordinated to move from understanding that intention to responsibly designing a possible intervention? | OA7.9; OA-II-13 introductory |
+
+**Orientación formativa / Formative guidance:** las preguntas no tienen una única respuesta necesariamente válida. Una respuesta razonada precisa objeto, contexto y alcance; distingue hipótesis de hechos; considera afectados, condiciones y alternativas; señala evidencia o contraejemplos; reconoce cuestiones no resueltas y no formula conclusiones más fuertes que los supuestos. No convertirlas en otra guía de soluciones exhaustiva ni puntuación; el ejercicio ya incluye la guía de soluciones y la autoevaluación. La pregunta 12 desarrolla la pregunta de salida del ejercicio aplicada a un contexto del lector, sin repetir literalmente su respuesta; es la transición intelectual hacia CH08. / Questions need not have a unique valid answer. A reasoned response specifies object, context and scope; distinguishes hypotheses from facts; considers affected parties, conditions and alternatives; identifies evidence or counterexamples; acknowledges unresolved matters and matches conclusions to assumptions. Not a second exhaustive answer guide or score; the exercise already has its solution and self-assessment. Question 12 transfers the exercise's exit question into a reader's own setting and bridges to CH08.
+
+### 2.6.3 — Proposed transition passage / Texto de transición propuesto
+
+**ES (candidato, sujeto a revisión en redacción):**
+
+Comprender la construcción de valor exige relacionar las necesidades y los resultados que se pretenden alcanzar con las posibilidades del sistema, las capacidades y condiciones que permitirían materializarlas y las consecuencias que podrían tener para quienes se ven afectados.
+
+Estas relaciones nos ayudan a formular preguntas, examinar alternativas y fundamentar valoraciones. Pero comprenderlas no equivale a disponer de una intervención adecuada: puede faltar conocimiento sobre el sistema, sobre la viabilidad de las transformaciones, sobre sus consecuencias o sobre los criterios y evidencias necesarios para decidir. También puede ser razonable reconsiderar la intención inicial o no intervenir.
+
+¿Cómo podemos organizar ese trabajo, conectar conocimientos y perspectivas, contrastar las alternativas y fundamentar las decisiones y el aprendizaje que acompañan a la construcción de valor?
+
+El capítulo siguiente introduce VALUE como una arquitectura metodológica de referencia para orientar y coordinar ese esfuerzo, apoyándose en las distinciones desarrolladas hasta aquí.
+
+**EN (candidate, subject to drafting review):**
+
+Understanding value construction involves relating needs and intended outcomes to a system's possibilities, the capabilities and conditions that could make them attainable, and their potential consequences for those affected.
+
+These relationships help us formulate questions, examine alternatives and support evaluations. Understanding them, however, does not amount to having a suitable intervention: knowledge about the system, the feasibility of transformations, their consequences, or the criteria and evidence needed for a decision may be incomplete. Reconsidering the initial intention or choosing not to intervene may also be reasonable.
+
+How can we organise this work, connect knowledge and perspectives, examine alternatives and support the decisions and learning that accompany value construction?
+
+The next chapter introduces VALUE as a methodological reference architecture intended to guide and coordinate that effort, building on the distinctions developed so far.
+
+**Scope:** VALUE se presenta por su propósito metodológico, no como prueba de eficacia, equivalencia con TGCV, teoría científica cerrada ni garantía de valor construido. Mantener el puente ficticio CLINIC-001 v1.1 en §7.8 según diseño aprobado; no recontar el caso en la síntesis ni atribuirle ejecución o resultados. / VALUE is introduced by methodological purpose, without claiming effectiveness, equivalence to TGCV, a closed scientific theory or guaranteed value. Retain the approved fictional CLINIC-001 bridge in §7.8 without retelling it in the synthesis or attributing execution or results.
+
+### 2.6.4 — Editorial order and integrated control / Orden editorial y control integrado
+
+1. Objetivos e introducción; §§7.1–7.8 (incluido su puente conceptual y contextualización ficticia de CLINIC-001). / Objectives and introduction; §§7.1–7.8 including conceptual bridge and fictional CLINIC-001 contextualisation.
+2. Ejercicio de aplicación aprobado, guía razonada y autoevaluación. / Approved application exercise, reasoned solution and self-assessment.
+3. Síntesis de seis ideas, doce preguntas de reflexión y transferencia y transición breve a CH08. / Six-insight synthesis, twelve reflection/transfer questions and brief transition to CH08.
+4. Referencias bilingües del capítulo, con citas enlazadas a la entrada correspondiente según el flujo editorial; enlaces a glosario y contenido previo al punto de uso y a recursos verificados cuando aporten valor. Ni nuevos IDs terminológicos ni fuentes candidatas por esta fase. No tratar recursos aún no producidos/publicados como disponibles. / Bilingual chapter references with citations linked to corresponding entries per editorial workflow; glossary/prior content linked at point of use; verified resources where useful. No new term IDs or source candidates in this phase. Do not represent unproduced/unpublished resources as available.
+
+| Comprobación / Check | Resultado de diseño / Design result |
+|---|---|
+| Alineación / Alignment | 9/9 OA reflejados en síntesis/preguntas; doce preguntas ES/EN. OA7.9 orienta transición. |
+| Continuidad / Continuity | No repetir síntesis Parte I ni actividad cuantitativa de CH07; conservar CH06, §7.8, CLINIC-001 y alcance de CH08. |
+| Anclajes / Anchors | 17 OPEN; TR06-14 principal 7.6 y destino 14.3, TR06-16 y otros según mapa, C10 abierta; no transferencia cerrada por síntesis. |
+| Producción / Production | Nueve figuras/18 SVG previstos, 18 PNG de propuesta y TV-INT-CH07-01 opcional sin cambios; no nueva figura, recurso interactivo, definición o modelo. |
+| Alcance / Scope | Diseño conforme a flujo editorial y precedentes, no manuscrito, Core, intervención, implementación, publicación ni certificación empírica. |
+
+**Decisión solicitada / Decision requested:** aprobar el diseño de síntesis, las seis ideas, las doce preguntas, el orden editorial de cierre y el texto de transición bilingüe propuesto. Al aprobar, registrar §2.6 y proceder a §2.7 — Integrated design verification and approval, puerta explícita previa a cualquier redacción del manuscrito. / Approve synthesis design, six insights, twelve questions, closing editorial order and proposed bilingual transition. Upon approval, register §2.6 and proceed to §2.7 integrated verification and explicit gate before manuscript drafting.
