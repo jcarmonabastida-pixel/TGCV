@@ -1,9 +1,9 @@
 # Chapter 7 — Didactic Design / Capítulo 7 — Diseño didáctico
 
 **ID:** TV-CH-07-DESIGN-001  
-**Version:** 0.3  
+**Version:** 0.4  
 **Date:** 2026-12-27  
-**Status:** §§2.1–2.2 APPROVED BY OWNER; §2.3.1 — §7.1 CANDIDATE FOR OWNER APPROVAL; §§2.3.2–2.7 pending. No manuscript drafting.  
+**Status:** §§2.1–2.2 AND §2.3.1 (§7.1) APPROVED BY OWNER; §2.3.2 (§7.2) AND C7-TERM-CAND-01 — CANDIDATES FOR OWNER APPROVAL; §§2.3.3–2.7 pending. No manuscript drafting.  
 **Baseline:** `43bedf0ff0aaec38a28bd00561fc98ad3ce0720a`; owner-approved [source map and terminology scope](TV_CH_07_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1 and subsequent approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC v1.5](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow v0.28](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 6 didactic design precedent](TV_CH_06_DIDACTIC_DESIGN_v0.1.md).
 
@@ -361,3 +361,132 @@ Se aplican los pasajes ya inspeccionados y las reservas de lectura del mapa; no 
 | Producción | Solo propuesta particular; pendiente aprobación, sin manuscrito ni assets. |
 
 **Decisión solicitada / Decision requested:** aprobar el diseño de §7.1, su secuencia, la aplicación hipotética comparativa y la propuesta C7-ILL-PROP-01. Tras registrar aprobación explícita se diseñará §2.3.2 — §7.2, incluida la revisión específica de la formulación candidata de construcción de valor prevista en el mapa aprobado. El resto del diseño particular y las puertas §2.4–2.7 siguen pendientes.
+
+
+#### 7. Registro de aprobación de §2.3.1 / Approval record — 2026-12-27
+
+Dirección respondió «Sí» a la solicitud expresa de aprobación del diseño de §7.1, incluida la secuencia, la aplicación hipotética comparativa y la propuesta C7-ILL-PROP-01 (v0.3, commit `d51fd8b1730f088294be5f6cc2b9106203e1b849`). Se aprueba el diseño, no la producción gráfica, registro definitivo de assets, manuscrito ni publicación. Se conservan las aprobaciones §§2.1–2.2 y las obligaciones abiertas. Se abre §2.3.2.
+
+### 2.3.2 — §7.2 La construcción de valor como proceso, no como una métrica única / Value construction as a process, not a single metric
+
+**Estado:** candidato a aprobación de Dirección; incluye decisión terminológica específica C7-TERM-CAND-01. No es manuscrito ni cambio del estándar metodológico. Las unidades internas son agrupaciones didácticas, sin nueva numeración de TOC.
+
+#### 1. Propósito y evidencia / Purpose and learning evidence
+
+**ES:** Comprender qué significa construir valor a través de la combinación contextual de conocimiento, capacidades y oportunidades, y distinguir esa actividad de reconocer posibilidades, formular expectativas, intervenir, obtener resultados y evaluar el valor efectivamente obtenido. Aprender a reconocer cómo se relacionan esas dimensiones sin suponer una secuencia rígida, una relación causal automática o una medida única.
+
+**EN:** Understand what it means to construct value by combining knowledge, capabilities and opportunities in context, and distinguish this activity from recognising possibilities, forming expectations, intervening, obtaining outcomes and evaluating the value actually realised. Learn to recognise how these dimensions relate without assuming a rigid sequence, automatic causation or a single measure.
+
+**OA7.2 (aprobado, sin modificación):** Explicar cómo la construcción de valor combina conocimiento, capacidades y oportunidades, distinguiendo el proceso de sus resultados y de su valoración, y relacionando el valor potencial, el esperado y el realizado sin suponer relaciones automáticas. / Explain how value construction combines knowledge, capabilities and opportunities, distinguishing the process from its outcomes and their evaluation, and relating potential, anticipated and realised value without assuming automatic connections.
+
+**Evidencia de aprendizaje:** Un esquema razonado separa posibilidad, acción, resultado y evidencia; explica por qué disponibilidad y uso no deben contabilizarse dos veces. No identifica valor esperado con esperanza matemática.
+
+**Aportación adicional respecto de la Parte I y §7.1:** CH06 §§6.3–6.6 ya explica las perspectivas del valor, disponibilidad, acción, resultados, atribución y relevancia de las posibilidades; §§6.9–6.10 anuncia su relación con construir valor. 7.1 ha enmarcado qué es valioso y para quién. El nuevo apartado debe enseñar cómo un sistema puede combinar efectivamente elementos antes estudiados para orientar el proceso hacia resultados valiosos, y examinar su relación con el valor evaluado, incluyendo el caso en que el resultado buscado no se produce. Recuperar las distinciones mediante enlaces y ejemplos breves, no reiterar sus definiciones, cálculos, secuencias ni ilustraciones. No anticipar la arquitectura o las fases de VALUE (CH08).
+
+#### 2. Decisión terminológica propuesta — C7-TERM-CAND-01
+
+Se ha recuperado de la rama canónica y cotejado [VALUE — Diseño integrado del estándar metodológico v0.4, §§2–3](../../../Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md) (blob `668870ae63d91c97813404f0356a6c639bb5ec75`) con [arquitectura de identidad TGCV–VALUE–ValueLabOS, §§3–4](../../../Business_Translation/TGCV_VALUE_VALUELABOS_IDENTITY_ARCH_v0.1.md) (blob `938c3e1766f29b0bc6e4b4276ad9d0bfb5f354f2`), la caracterización del valor de CH06 §6.1 y el [mapa de CH07 aprobado](TV_CH_07_SECTION_SOURCE_MAP_v0.1.md). Coincide literalmente la definición ES del estándar con la propuesta del mapa. Se propone **conservar** la formulación, sin sustituir el concepto rector ni añadir rasgos ajenos a la fuente.
+
+**Definición de trabajo propuesta para el libro — Construcción de valor**
+
+> Proceso por el que un sistema combina conocimiento, capacidades y oportunidades para producir resultados considerados valiosos en un contexto.
+
+**Proposed working definition for the book — Value construction**
+
+> The process by which a system combines knowledge, capabilities and opportunities to produce outcomes considered valuable in a given context.
+
+La redacción ES procede de Lifecycle §2; la redacción EN conserva el equivalente del mapa de fuentes aprobado, cuya adopción terminológica se solicita expresamente ahora. Alcance M, definición de trabajo metodológica, no nueva definición ontológica o teorema TGCV. Una vez aprobada específicamente, se podrá registrar como término bilingüe, con fuente, distinciones y enlaces de glosario, respetando numeración y gobierno editorial; en esta versión no se reserva ni asigna un TV-TERM definitivo, no se cambian el registro y glosario, ni las fuentes de VALUE.
+
+**Precisiones para la explicación, no adiciones a la definición:**
+
+- «Proceso» designa una actividad de combinación situada, no una unidad de medida, una suma de recursos, un resultado aislado o una sucesión de etapas obligatorias.
+- «Combina» expresa la conexión y utilización pertinente de conocimiento, capacidades y oportunidades en el sistema; su mera presencia ni una lista de recursos garantizan una combinación eficaz. No postular una función matemática, condición necesaria/suficiente universal ni mecanismo causal demostrado.
+- «Para producir» expresa la orientación hacia resultados valiosos; diferenciar actividad o intento de construir, resultado observado y construcción de valor efectivamente evaluada. Si no existen efectos valorados positivamente con criterios y evidencia, no afirmar éxito por la intención, inversión, actividad, disponibilidad o entrega. Puede haber efectos favorables no previstos, perjuicios o resultados neutros; tampoco todos necesitan una intervención deliberada.
+- «Considerados valiosos en un contexto» remite a la caracterización ya aprobada de valor (CH06 §6.1), al encuadre de 7.1 y a las partes interesadas, criterios y horizonte pertinentes. No implica consenso, monetización, agregación o valoración realizada a priori; un resultado informacional puede ser valioso por sí mismo sin demostrar efectos posteriores.
+- El carácter deliberado, repetible y sostenible es **la orientación que VALUE pretende desarrollar** (Lifecycle §2), no tres requisitos necesarios de toda construcción de valor. No enseñar todavía VCF, VSM, Value Architecture, A1–A8, CCV o IVS. El concepto no requiere software ni IA. TGCV aporta fundamentos sobre transformaciones, pero C10 sigue abierta: no afirmar que aumentar accesibilidad produzca automáticamente valor ni que VALUE haya demostrado eficacia general.
+- “Oportunidades” se usa aquí en el sentido explicativo de posibilidades contextualizadas de contribuir a resultados valiosos; no se introduce una definición de Value Opportunity ni se equipara a transformación accesible. Su tratamiento operativo corresponde a CH08/10. Conocimiento se explica en relación con comprensión, experiencia y evidencia sin postular una nueva definición canónica.
+
+#### 3. Secuencia interna y profundidad / Internal progression
+
+| Unidad interna ES / EN | Desarrollo propuesto |
+|---|---|
+| De reconocer qué es valioso a tratar de construirlo / From recognising what is valuable to seeking to construct it | Retomar el encuadre de 7.1: comprender una necesidad y reconocer una posibilidad no equivale a realizar una transformación o lograr un resultado valioso. Pregunta de apertura: ¿qué debe conectar el sistema para que una posibilidad pueda contribuir a un resultado? Presentar la definición de trabajo con estatus explícito. |
+| Conectar conocimiento, capacidades y oportunidades / Connecting knowledge, capabilities and opportunities | Explicar la contribución diferenciada e interdependiente de comprender situación, condiciones y posible mecanismo; disponer y organizar las capacidades pertinentes; reconocer una posibilidad relevante en ese contexto. Ilustrar cómo su combinación permite plantear un curso de acción evaluable, no cómo tres ingredientes producen necesariamente valor. El conocimiento puede ser insuficiente, las capacidades pueden no combinarse o las oportunidades pueden no ser utilizables. Dejar 7.3 para analizar necesidades, recursos, capacidades, relaciones y restricciones con más detalle. |
+| Distinguir proceso, acción, resultado y valoración / Distinguishing process, action, outcome and evaluation | Recuperar distinciones CH06 §§6.4–5 con la aplicación nueva: un proceso de construcción puede requerir configurar, coordinar, utilizar o renovar capacidades; una acción es parte de ese esfuerzo, no todo el proceso; un resultado es aquello que se obtiene; un juicio de valor se formula respecto de criterios y evidencia. Una acción completada o una medición favorable no es por sí sola evidencia de efecto valioso atribuible. Conocimiento y valoración informan el proceso, no lo sustituyen. Desarrollar la revisión de supuestos si la experiencia cambia la comprensión del sistema. 7.7 profundiza medición/evaluación; 7.5 continuidad/renovación; CH13/16 causalidad/evidencia operativas. |
+| Relacionar perspectivas del valor, sin convertirlas en etapas / Relating value perspectives without turning them into stages | Aplicar los enlaces a valor potencial, esperado y realizado de CH06 §6.3 a preguntas que el proceso debe responder: ¿qué podría aportar?, ¿qué estimamos, con qué información e incertidumbre?, ¿qué se ha obtenido, bajo qué criterios y evidencia? Pueden revisarse simultáneamente; no son magnitudes ordenadas, transiciones inevitables ni simples etiquetas de fechas. Mantener anticipated value, no expected value en el sentido de esperanza matemática; distinguir disponer de una posibilidad de obtener un resultado mediante su uso. |
+| Reconocer valor de disponibilidad sin doble contabilización / Recognising availability value without double counting | Examinar el posible valor actual de una capacidad de respuesta, la relevancia de sus condiciones, los costes de mantenerla y cualquier efecto de uso posterior. Contrastar dos descripciones que incluyan el mismo beneficio futuro condicionado (solapamiento) y dos efectos genuinamente distintos (posible diferenciación con evidencia), sin sumar magnitudes heterogéneas ni fijar regla de agregación. Una oportunidad no utilizada no implica ausencia de valor; tampoco toda disponibilidad tiene valor positivo por sí sola. Referir al tratamiento económico específico de valor de opción y TR06-03, destino primario 10.4. Cerrar preguntando qué necesidades, capacidades, relaciones y restricciones hacen plausible la combinación en un sistema real (7.3). |
+
+#### 4. Aplicación conductora / Guiding application
+
+**Variante hipotética, no datos del caso original:** la modalidad remota del sistema de inspección de tuberías de CH06 §6.10 y 7.1 se considera por su posible contribución a obtener información diagnóstica adecuada para situaciones de acceso físico difícil. No se presupone que sea accesible o alcanzable sin comprobar las condiciones, que se autorice su adopción, ni que funcione mejor que una modalidad de referencia. Se recupera el encuadre de 7.1 para el criterio de calidad de información, sin descartar los demás criterios y afectados pertinentes.
+
+| Dimensión / Dimension | Pregunta en el caso y tratamiento propuesto |
+|---|---|
+| Conocimiento / Knowledge | ¿Qué se conoce del estado de la tubería, las condiciones de inspección, los requisitos de información y las limitaciones de las modalidades? Distinguir observación disponible, hipótesis sobre adecuación y laguna de evidencia. |
+| Capacidades / Capabilities | ¿Podría el sistema adquirir y procesar registros pertinentes? Instrumentos, operadores, coordinación, comunicación o almacenamiento y análisis son componentes a examinar; no confundir disponibilidad aislada de un equipo con capacidad operativa del conjunto. |
+| Oportunidad / Opportunity | ¿Existe la posibilidad contextual de obtener información útil allí donde el acceso físico dificulta una modalidad convencional? Considerar alternativas; no confundir la oportunidad con «comprar un dispositivo». |
+| Combinación en el sistema / Combination in the system | ¿Qué relaciones deben establecerse entre conocimiento del activo, procedimiento, medios de captación y análisis para que la información pueda satisfacer un criterio pertinente? Mostrar conexión plausible, no prescripción tecnológica. |
+| Actividad y posibles resultados / Activity and possible outcomes | Si las condiciones se cumplen y se realiza una inspección autorizada, podrían obtenerse registros adecuados, incompletos o inutilizables. La adecuación de la información para decidir sobre el estado de la tubería requeriría comprobarse; inspección no equivale a reparación, ni información a fallo evitado. |
+| Evaluación, evidencia y revisión / Evaluation, evidence and revision | Contrastar calidad y pertinencia de los registros con criterio y referencia; revisar supuestos sobre condiciones, capacidad, posibilidad y criterio si la evidencia lo exige. Cualquier afirmación sobre un efecto causal posterior requiere evidencia adicional. No se declara que ninguno de estos eventos haya ocurrido. |
+
+**Contraste de perspectivas:** el valor potencial se examina mediante el posible beneficio de obtener información adecuada en ciertas situaciones; el esperado exige una estimación anticipada informada y condicionada (sin probabilidad o magnitud inventada); el realizado solo se afirmaría respecto a un resultado efectivamente obtenido y evaluado, si existiera evidencia. Formar capacidad y disponer de una modalidad que reúna condiciones puede ser un resultado evaluable propio, mientras que obtener información mediante el uso sería otro objeto de valoración. No equiparar estas perspectivas al progreso del proyecto o a tres cifras sumables.
+
+**Microcaso de solapamiento, sin cifras:** supongamos que en una valoración de disponer de la modalidad remota se contabiliza el beneficio futuro condicionado de poder obtener información en un tramo difícil; en otra valoración de su uso se vuelve a incluir exactamente ese mismo beneficio esperado, para el mismo resultado, actor, referencia y horizonte. No añadir ambas partidas como efectos independientes. Si además existe un efecto distinto y demostrable sobre la preparación organizativa actual (por ejemplo, evidencia de mejor conocimiento de qué modos de respuesta pueden utilizarse en distintas condiciones), podría evaluarse por separado, con criterio explícito y examen de solapamientos, costes y posibles efectos negativos. No afirmar que esa preparación tenga valor por sí sola ni añadirla automáticamente a una suma monetaria. El valor de disponer de una posibilidad y los conceptos económicos de valor de opción no son sinónimos universales. Si se comparan previsión y realización del mismo beneficio, son perspectivas distintas sobre él, no beneficios acumulables. Si la posibilidad nunca se usa, no se obtiene el beneficio de ese uso; sigue siendo pertinente preguntar si la disponibilidad fue valiosa, costosa o neutra. Desarrollar valoración económica de opción, supuestos, contabilización y técnicas en 10.4; no introducir fórmula, probabilidades, descuento, umbrales o valoración cuantitativa en este ejemplo.
+
+**Actividad breve incluida en 7.2:** dar al lector una situación ficticia con (i) un equipo adquirido, (ii) personal aún no preparado, (iii) una necesidad de información y (iv) un beneficio anticipado, y pedir un esquema de cómo podrían conectarse conocimiento, capacidad y oportunidad, identificando un supuesto por comprobar, un resultado concreto y qué evidencia sería necesaria para evaluarlo. Añadir la pregunta de si contar la posibilidad de obtener la información y la información futura esperada como dos beneficios resulta justificado. Respuesta esperada: reconocer que el equipo no demuestra capacidad operativa, la necesidad no demuestra oportunidad accesible, el beneficio anticipado no prueba realización y el solapamiento debe examinarse antes de atribuir dos beneficios. La definición de trabajo orienta la explicación, no sirve de lista de verificación mecánica. No sustituir el ejercicio integrado §2.5. Ambas lenguas reproducirán contenido, supuestos, preguntas, criterios y límites con redacción nativa equivalente.
+
+#### 5. Glosario y reutilización / Glossary reuse
+
+| Términos aprobados — enlaces contextuales, sin repetir definición | Registro y enlaces |
+|---|---|
+| capacidad del sistema / system capability | TV-TERM-007 · [ES](../../glossary/es/capacidad-del-sistema.md) · [EN](../../glossary/en/system-capability.md) |
+| supuesto / assumption | TV-TERM-010 · [ES](../../glossary/es/supuesto.md) · [EN](../../glossary/en/assumption.md) |
+| transformación / transformation | TV-TERM-020 · [ES](../../glossary/es/transformacion.md) · [EN](../../glossary/en/transformation.md) |
+| transformación candidata / candidate transformation | TV-TERM-023 · [ES](../../glossary/es/transformacion-candidata.md) · [EN](../../glossary/en/candidate-transformation.md) |
+| transformación accesible / accessible transformation | TV-TERM-024 · [ES](../../glossary/es/transformacion-accesible.md) · [EN](../../glossary/en/accessible-transformation.md) |
+| alcanzabilidad / reachability | TV-TERM-025 · [ES](../../glossary/es/alcanzabilidad.md) · [EN](../../glossary/en/reachability.md) |
+| trayectoria / trajectory | TV-TERM-026 · [ES](../../glossary/es/trayectoria.md) · [EN](../../glossary/en/trajectory.md) |
+| valor potencial / potential value | TV-TERM-029 · [ES](../../glossary/es/valor-potencial.md) · [EN](../../glossary/en/potential-value.md) |
+| valor esperado / anticipated value | TV-TERM-030 · [ES](../../glossary/es/valor-esperado.md) · [EN](../../glossary/en/anticipated-value.md) |
+| valor realizado / realised value | TV-TERM-031 · [ES](../../glossary/es/valor-realizado.md) · [EN](../../glossary/en/realised-value.md) |
+| contribución causal / causal contribution | TV-TERM-033 · [ES](../../glossary/es/contribucion-causal.md) · [EN](../../glossary/en/causal-contribution.md) |
+| atribución causal / causal attribution | TV-TERM-034 · [ES](../../glossary/es/atribucion-causal.md) · [EN](../../glossary/en/causal-attribution.md) |
+
+Única propuesta de definición nueva: C7-TERM-CAND-01, con decisión específica pendiente. El texto usará las entradas aprobadas según relevancia, sin forzar su aparición simultánea. Valor de disponibilidad, valor de opción, oportunidad, resultado, beneficio, conocimiento y evidencia se explican con el alcance del apartado y remisiones; no se proponen altas adicionales por este diseño ni se modifica la caracterización general de valor.
+
+#### 6. Fundamentación y transferencias / Source coverage and transfer anchors
+
+| Unidad de cobertura | Fuente y alcance del [mapa aprobado](TV_CH_07_SECTION_SOURCE_MAP_v0.1.md) | Aplicación y límite |
+|---|---|---|
+| C7-S02a (M) | Lifecycle v0.4 §§2–3; identidad §§3–4; CH06 §§6.9–10. | Definición fuente exacta y propósito de VALUE; conectar conocimiento, capacidades y oportunidades; proceso distinto de cifra. Los principios orientan la explicación, no prueban una ley causal, eficacia o algoritmo. |
+| C7-S02b (F) | CH06 §§6.3–6.6; Lifecycle §3 principios 5,7,10; identidad §4. | Potencial, esperado, realizado y disponibilidad como perspectivas diferenciadas; no inferir realización, valor o atribución por mera posibilidad, actividad o resultado. |
+| C7-S02c (K) | CH06 §6.3; TV-REF-021 §3.7.7 notas 2–5 (ámbito innovación); TV-REF-024 §§2–3 (ámbito oportunidades humanas y objetos evaluativos); TV-REF-025 introducción y revisión histórica registrada. | Pertinencia evaluativa de una posibilidad, contexto y no doble cómputo de consecuencias solapadas. No universalizar teorías sectoriales, equiparar capabilities de Sen con capacidad del sistema ni derivar una valoración de opción TGCV. Hanemann 025: acceso directo al PDF falló en preparación del mapa; solo advertencia de ámbito y remisión, no afirmar relectura completa ni derivación de ecuación. |
+| TR06-03 (secundario 7.2, primario 10.4) | [Registro de transferencias](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md). | Disponibilidad, opción, supuestos y doble contabilización; introducción didáctica y contraste conceptual, no evaluación operativa ni cierre de la obligación. Mantener destino de comparación en 14.3. |
+
+Pasajes externos ya inspeccionados y límites documentados, no nueva validación científica ni ampliación bibliográfica. Se verificaron las dos fuentes canónicas directas de VALUE contra sus blobs fijados en el mapa. Las referencias usadas deberán aparecer con sus enlaces en la sección final de referencias de cada manuscrito ES/EN, no meros IDs visibles en el texto. C10 y TR06-03 siguen abiertas.
+
+#### 7. Propuesta de ilustración / Illustration proposal
+
+**C7-ILL-PROP-02 (identificador provisional, no TV-DIA): Construir valor: conectar elementos, actuar, contrastar y revisar / Constructing value: connecting elements, acting, assessing and revisiting.**
+
+Una composición relacional situada dentro del contexto de valoración de 7.1: conocimiento, capacidades y oportunidades como tres elementos conectados de una misma configuración del sistema (no tres etapas ni factores cuantitativos). Etiquetar relaciones con ejemplos de inspección: conocimiento de las condiciones del activo, capacidad de captación y análisis, posibilidad contextual de obtener información. Desde su combinación, representar de forma explícitamente condicional la posibilidad de una actuación y de obtener información diagnóstica adecuada o insuficiente; añadir un área lateral de examen de resultados y evidencia respecto del criterio (incluido el caso de ausencia de evidencia o resultado). Retornos punteados desde nueva información a conocimiento, capacidades, oportunidades o pregunta de valoración muestran revisión posible, no algoritmo ni mandato de intervención. Rótulos: «si las condiciones lo permiten», «resultado por comprobar», «revisar cuando proceda». Evitar flecha directa desde la triada hacia “valor” como resultado asegurado, diagrama de VCF, puntuación, agregación, orden fijo o mera enumeración de recursos. No repetir las figuras 6.7–6.12, 6.29–6.33: el aporte visual específico es el modo en que la combinación y la revisión dentro del sistema orientan un esfuerzo situado, no volver a ilustrar las tres perspectivas, la trayectoria estructural o la transición de Parte I.
+
+- **Pie ES (propuesta):** La construcción de valor combina conocimiento, capacidades y oportunidades en un contexto. La actuación y sus resultados dependen de condiciones que deben comprenderse, y su valoración requiere criterios y evidencias; nueva información puede llevar a revisar la combinación.
+- **Caption EN (proposal):** Value construction combines knowledge, capabilities and opportunities in context. Action and its outcomes depend on conditions that need to be understood, and evaluating them requires criteria and evidence; new information may prompt a revision of the combination.
+- **Texto alternativo ES:** Dentro de un contexto de valoración se conectan conocimiento de las condiciones del activo, capacidades de captación y análisis y posibilidad de obtener información diagnóstica. Una actuación condicionada puede obtener información adecuada o insuficiente; el examen de resultados y evidencias permite reconsiderar las conexiones. No se afirma que la actuación o el valor estén garantizados.
+- **Alt text EN:** Within an evaluation context, knowledge of asset conditions, data acquisition and analysis capabilities, and the possibility of obtaining diagnostic information are connected. Conditional action may yield adequate or inadequate information; examining outcomes and evidence can prompt reconsideration of the connections. Neither action nor value is guaranteed.
+
+Única propuesta gráfica específica de 7.2; el microcaso de solapamiento queda como tabla o ejemplo textual para no repetir la figura 6.9. Composición, ajuste gráfico, registro, producción, inspección y anclaje finales en §2.4 y fase de ilustraciones. No se asigna un TV-DIA ni se crean assets.
+
+#### 8. Control de diseño y siguiente puerta / Design control and next gate
+
+| Control | Resultado de propuesta |
+|---|---|
+| OA7.2 | Esquema razonado que diferencia elementos, posibilidad, acción, resultado, valoración y evidencia; contraste explícito de solapamientos. |
+| C7-TERM-CAND-01 | Fuente directa reconciliada con mapa y CH06; definición de trabajo ES exacta y EN equivalente propuesta. Alta bilingüe pendiente de aprobación expresa. |
+| Anclajes | C7-S02a–c; TR06-03 secundario, OPEN; destino primario 10.4 intacto. |
+| No duplicación | Parte I enlazada; aporte de combinación contextual y retorno de evidencia; 7.3 estudia condiciones, 7.5 continuidad, 7.7 juicio/medición, CH08 arquitectura. |
+| Alcance y paridad | Misma lógica, caso, microactividad, figura y límites ES/EN; sin nueva teoría TGCV, regla causal, técnica económica, algoritmo, diseño operativo VALUE ni ejecución del caso. |
+| Producción | Solo propuesta particular; pendiente aprobación; sin manuscrito, assets o modificación de fuentes canónicas. |
+
+**Decisión solicitada / Decision requested:** aprobar (1) expresamente la definición de trabajo bilingüe C7-TERM-CAND-01 de construcción de valor, su alcance metodológico y su posterior incorporación controlada al registro y glosario; y (2) el diseño de §7.2, secuencia, aplicación hipotética, tratamiento de solapamientos y propuesta gráfica C7-ILL-PROP-02. Si se aprueban ambas decisiones, se registrarán, se verificará la incorporación terminológica conforme al procedimiento editorial y se pasará a §2.3.3 — §7.3 Necesidades, resultados, capacidades y restricciones / Needs, outcomes, capabilities and constraints. Quedan pendientes los otros diseños §2.3.3–8 y §§2.4–2.7. La aprobación no autoriza manuscritos, producción gráfica o publicación.
