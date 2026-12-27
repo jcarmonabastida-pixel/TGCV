@@ -390,6 +390,7 @@ content:
       - TV-REF-036
       - TV-REF-037
     # 2026-12-27: paired v0.1 learning objectives and introduction drafted after approval of the integrated design; remaining sections, exercise, synthesis, references and figures not yet written or produced. Reference and glossary IDs record approved chapter scope, not claims that all have been cited or linked in this first unit. No Part II overview registered yet; do not create a placeholder or dangling parent_id. Owner review of first paired unit pending.
+    # 2026-12-27: paired v0.2 editorial revision at owner request; nine objective scopes unchanged, wording refined; opening examples, distinctions and links corrected. Both draft; owner review pending.
 
   - content_id: TV-P1-SYN
     content_type: synthesis
