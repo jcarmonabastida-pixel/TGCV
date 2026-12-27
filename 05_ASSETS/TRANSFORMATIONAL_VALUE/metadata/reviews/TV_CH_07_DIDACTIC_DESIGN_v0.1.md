@@ -1,9 +1,9 @@
 # Chapter 7 — Didactic Design / Capítulo 7 — Diseño didáctico
 
 **ID:** TV-CH-07-DESIGN-001  
-**Version:** 0.26  
+**Version:** 0.27  
 **Date:** 2026-12-27  
-**Status:** §§2.1–2.7 — COMPLETE DIDACTIC DESIGN APPROVED BY OWNER; TV-TERM-044 APPROVED; integrated documentary/design verification PASS; parallel native ES/EN drafting EXPLICITLY AUTHORISED, first paired unit v0.3 (learning objectives and introduction) accepted for continuation by owner; §7.1 paired text v0.4 APPROVED BY OWNER; §7.2 paired text v0.5 APPROVED BY OWNER; §7.3 paired text v0.6 APPROVED BY OWNER; §7.4 paired text drafted v0.7, owner review pending. Manuscript and production acceptance pending.  
+**Status:** §§2.1–2.7 — COMPLETE DIDACTIC DESIGN APPROVED BY OWNER; TV-TERM-044 APPROVED; integrated documentary/design verification PASS; parallel native ES/EN drafting EXPLICITLY AUTHORISED, first paired unit v0.3 (learning objectives and introduction) accepted for continuation by owner; §7.1 paired text v0.4 APPROVED BY OWNER; §7.2 paired text v0.5 APPROVED BY OWNER; §7.3 paired text v0.6 APPROVED BY OWNER; §7.4 paired text v0.7 APPROVED BY OWNER; §7.5 drafting authorised. Manuscript and production acceptance pending.  
 **Baseline:** `43bedf0ff0aaec38a28bd00561fc98ad3ce0720a`; owner-approved [source map and terminology scope](TV_CH_07_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1 and subsequent approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC v1.5](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow v0.28](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 6 didactic design precedent](TV_CH_06_DIDACTIC_DESIGN_v0.1.md).
 
@@ -1703,3 +1703,8 @@ Dirección respondió «Sí» a la pregunta expresa «¿Apruebas la redacción d
 - **Next gate:** owner review of paired §7.4 before advancing to §7.5; complete first draft holistic review and final asset checks remain mandatory.
 
 **Localización / Location:** [ES](../../book/es/part-02-designing-value/ch-07-comprender-la-construccion-de-valor.md) · [EN](../../book/en/part-02-designing-value/ch-07-understanding-value-construction.md); [content registry](../content-registry.yml).
+
+
+### Owner approval of §7.4 / Aprobación de Dirección — 2026-12-27
+
+Dirección respondió «Sí» a la pregunta expresa «¿Apruebas la redacción del apartado 7.4?» tras recibir los manuscritos ES/EN v0.7 (commit `6cd348a2e307410e81b0f81fcb7b872e0f8a4a85`). Se aprueba el texto pareado, incluido el contraste de perspectivas, los efectos cruzados, los límites de agregación y la actividad de aprendizaje. Continuar con §7.5 según su diseño aprobado. Fig.7.1–7.4 permanecen pendientes de producción, inspección e integración; no se aprueba el manuscrito completo ni se cierra ninguna transferencia. / Owner replied “Sí” to explicit approval of §7.4 paired text v0.7, including the comparison of perspectives, cross-effects, aggregation limits and learning activity. Proceed to §7.5 under its approved design. Final artwork, whole-manuscript acceptance and transfer closure remain pending.
