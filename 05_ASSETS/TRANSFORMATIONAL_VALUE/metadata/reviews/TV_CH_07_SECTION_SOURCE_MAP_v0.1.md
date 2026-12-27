@@ -1,7 +1,7 @@
 # Capítulo 7 — Mapa de fuentes, alcance y reconciliación terminológica / Chapter 7 — Source map, scope and terminology reconciliation
 
 **ID:** TV-CH-07-SOURCE-MAP-001  
-**Versión:** 0.2  
+**Versión:** 0.3  
 **Fecha:** 2026-12-27  
 **Estado:** APROBADO POR DIRECCIÓN — mapa de fuentes y orientación terminológica inicial; preparación editorial, paso 7 de 7; no manuscrito.  
 **Baseline:** `913fa1d89801eae84959dd4f031e993ec6ebb44c` — Parte II estructura aprobada y verificada.  
@@ -172,3 +172,8 @@ Las demás unidades conservan su ubicación aprobada y vínculos pertinentes (ev
 ## 9. Aprobación editorial — 2026-12-27
 
 Dirección respondió «Sí» a la solicitud expresa de aprobación del mapa de fuentes, alcance conceptual y orientación terminológica de CH07 v0.1, commit `43bedf0ff0aaec38a28bd00561fc98ad3ce0720a`. Se aprueba la cobertura de 7.1–7.8, el alcance acotado y la trazabilidad de TR06-14, las reservas de lectura, la reutilización de 31 pares terminológicos pertinentes y la disposición de candidatos. La definición de trabajo propuesta para construcción de valor se revisará expresamente al diseñar 7.2; no se autoriza aún su alta en el registro o glosario ni se altera la caracterización del valor en CH06. Se registra únicamente la mejora de acceso y procedencia de pasajes inspeccionados de TV-REF-036, conservando el DOI, los metadatos bibliográficos, todas las referencias y la evidencia histórica. TR06-14 y las otras 16 obligaciones siguen OPEN. Se procede a la propuesta de propósito y objetivos de aprendizaje en [TV_CH_07_DIDACTIC_DESIGN_v0.1.md](TV_CH_07_DIDACTIC_DESIGN_v0.1.md); aprobación de diseño y redacción son puertas independientes. No se autoriza manuscrito, nuevo término canónico, publicación, modificación de Core/VALUE ni ejecución metodológica.
+
+
+## Resolución de C7-TERM-CAND-01 — 2026-12-27
+
+Dirección respondió «Sí» a la solicitud conjunta explícita de aprobación de la definición bilingüe de construcción de valor, su incorporación al registro terminológico y glosario, y el diseño de 7.2 incluida la propuesta gráfica, presentada en [TV-CH-07-DESIGN-001 v0.4](TV_CH_07_DIDACTIC_DESIGN_v0.1.md), commit `bfea27446891fe9a0a1f360f885739f6234b17f2`, tras la presentación de las dos vistas previas gráficas. C7-TERM-CAND-01 queda resuelto como **TV-TERM-044**, con la formulación fuente ES exacta y el equivalente EN aprobado. Véanse [registro](../terminology.yml), [registro de contenidos](../content-registry.yml), [glosario ES](../../glossary/es/construccion-de-valor.md) y [glosario EN](../../glossary/en/value-construction.md). Los 43 términos anteriores se conservan; el total es 44 pares. El nuevo término es una definición de trabajo metodológica del libro (M), no una definición Core, validación científica ni publicación. Se añade al alcance terminológico de CH07, con primera explicación y enlace en 7.2; el enlace en front matter y registro de capítulo se realizará al abrir el manuscrito según §8 del flujo editorial. El inventario y los dictámenes de lectura de la preparación anterior permanecen históricos, incluida la formulación candidata original; este registro lo resuelve sin cambiar las fuentes ni los destinos de las 17 transferencias, que siguen OPEN.

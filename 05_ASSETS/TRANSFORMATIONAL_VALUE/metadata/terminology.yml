@@ -1270,3 +1270,36 @@ terms:
     related_terms: []
     status: approved
     notes: "Explicitly approved 2026-12-09; not a Core definition. Publication pending."
+
+  - term_id: TV-TERM-044
+    concept: value_construction
+    preferred:
+      es: "construcción de valor"
+      en: "value construction"
+    definition:
+      es: "Proceso por el que un sistema combina conocimiento, capacidades y oportunidades para producir resultados considerados valiosos en un contexto."
+      en: "The process by which a system combines knowledge, capabilities and opportunities to produce outcomes considered valuable in a given context."
+    accepted_synonyms:
+      es: []
+      en: []
+    review_status: author_approved
+    avoid_or_distinctions:
+      es:
+        - "Es un proceso, no una medida única, un resultado aislado ni una suma de recursos."
+        - "Intentar construir valor no demuestra que se haya obtenido valor; distinguir acción, resultado, valoración y evidencia."
+        - "El carácter deliberado, repetible y sostenible es la orientación que VALUE pretende desarrollar, no una condición de toda construcción de valor."
+        - "No equivale a VCF, VSM, Value Architecture, CCV ni IVS; no presupone eficacia demostrada ni una relación causal TGCV validada."
+      en:
+        - "It is a process, not a single measure, an isolated outcome or a sum of resources."
+        - "Seeking to construct value does not demonstrate that value has been realised; distinguish action, outcome, evaluation and evidence."
+        - "Deliberate, repeatable and sustainable value construction is what VALUE seeks to develop, not a condition of all value construction."
+        - "It is not equivalent to VCF, VSM, Value Architecture, CCV or IVS; it does not presuppose demonstrated effectiveness or a validated TGCV causal relationship."
+    first_use_guidance:
+      es: "Introducir como definición de trabajo explícita en 7.2 y enlazar el glosario; enlazar su caracterización contextual de valor a 6.1 y 7.1."
+      en: "Introduce as an explicit working definition in 7.2 and link the glossary; relate its contextual characterisation of value to 6.1 and 7.1."
+    source_and_review:
+      source: "VALUE-STANDARD-ARCH-001 v0.4, 05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md, §2 (ES exact), §3; TV-CH-07-SOURCE-MAP-001 candidate C7-TERM-CAND-01 (EN equivalent); TV-CH-07-DESIGN-001 §2.3.2, approved proposal commit bfea27446891fe9a0a1f360f885739f6234b17f2"
+      review_status: author_approved
+    related_terms: [TV-TERM-005, TV-TERM-007, TV-TERM-020, TV-TERM-028, TV-TERM-029, TV-TERM-030, TV-TERM-031]
+    status: approved
+    notes: "Owner-approved bilingual methodological working definition for the book, 2026-12-27; not a new Core ontological definition, scientific validation, or publication approval. Chapter 7 first-use and chapter-record links pending manuscript drafting."

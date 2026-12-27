@@ -2048,6 +2048,18 @@ content:
       es: approved
       en: approved
 
+  - content_id: TV-TERM-044
+    content_type: glossary_entry
+    term:
+      es: "construcción de valor"
+      en: "value construction"
+    paths:
+      es: glossary/es/construccion-de-valor.md
+      en: glossary/en/value-construction.md
+    status:
+      es: approved
+      en: approved
+
   - content_id: TV-CASE-001
     content_type: case_study
     title:
