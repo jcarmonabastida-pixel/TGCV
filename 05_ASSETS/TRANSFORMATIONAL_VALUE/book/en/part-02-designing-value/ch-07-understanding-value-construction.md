@@ -5,9 +5,9 @@ title: "Understanding Value Construction"
 language: en
 content_type: chapter
 status: draft
-version: 0.9
+version: 0.10
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 authors: []
 reviewers: []
 summary: "Examines how value construction can be guided by considering needs, possibilities, capabilities, perspectives, distribution, continuity and evidence."
@@ -663,6 +663,111 @@ As guidance, both initial allocations total 120, with changes of +15, −25 and 
 | Users or other affected parties | Possible effects on service continuity or risks to third parties. | Relevant service period: information on decisions, actions and consequences for third parties. | Protection of rights and relevant needs. |
 
 These consequences have not been established. For example, a monetary cost reduction should not be added to a change in risk exposure and qualitative judgements about service continuity without justifying their comparability and the relevant criteria. Economic and distributional analysis will be revisited in Chapter 14. For now, what matters is recognising what is intended to be constructed, what is being evaluated, and what evidence would be required to support each judgement. The next section explores the distinction between constructing, evaluating and measuring value.
+
+## 7.7 Constructing, evaluating and measuring value: necessary distinctions
+
+### Distinguishing the process, measurement and evaluation
+
+How do we know whether what we intended to achieve has been obtained and is valuable? In the preceding sections we examined the needs, possibilities and capabilities that may contribute to producing outcomes, and the consequences those outcomes may have for different stakeholders. To answer this question, it is useful to distinguish three related but non-equivalent activities.
+
+[Value construction](../../../glossary/en/value-construction.md) concerns the process through which a system combines knowledge, capabilities and opportunities to produce outcomes considered valuable in a context. Measurement and evaluation can inform that process and help examine its outcomes, but neither establishes by itself that the process has produced value.
+
+- **Constructing value** concerns the process directed towards producing valuable outcomes. In the pipe case, obtaining the information needed for a decision would require different acquisition, interpretation and communication activities to contribute jointly to the outcome. Identifying those activities or setting them in motion does not guarantee that the outcome will be obtained.
+- **Measurement** involves obtaining a numerical value for a property through a specified procedure. For example, we could determine how many hours elapse between completion of inspection and the report becoming available to the maintenance decision-maker. We need to know the property measured, the unit, the recording conditions and the period to which it refers.
+- **Evaluation** involves forming a reasoned judgement about an object in relation to relevant criteria and the available evidence. For instance, to judge the timeliness of report availability we would need to know when the information is required. To judge its usefulness for the decision, we would also need to examine its contents and the diagnostic needs.
+
+ISO standards on innovation management ([ISO 56000:2025](../back-matter/bm-06-references-and-further-reading.md#tv-ref-021)) and asset management ([ISO 55000:2024](../back-matter/bm-06-references-and-further-reading.md#tv-ref-022)) provide, within their respective fields, references for distinguishing evaluation from measurement and a numerical value from an evaluation of value. We use these distinctions without adopting sector-specific definitions as a general theory of value measurement in TGCV.
+
+Obtaining evidence can also help identify opportunities and change decisions: it is useful to examine criteria and information needs before an intervention, observe what happens during its development, and evaluate outcomes and consequences when appropriate. We are not describing three rigid VALUE phases or a causal sequence. An evaluation can draw on qualitative evidence as well as measurements, and may reveal the need for a better understanding of a situation. Reliable measurement informs an evaluative judgement; it does not replace it.
+
+### Criterion, indicator, reading, threshold and reference situation
+
+Suppose we want to examine whether an inspection's diagnostic report arrives in time for a maintenance decision. Timely availability of information is a relevant aspect of the outcome, but to evaluate it we need to clarify how it will be examined.
+
+We will use the following working distinctions:
+
+| Element | Role in the analysis | Example |
+|---|---|---|
+| Evaluation criterion | Specifies the aspect of the object that matters for evaluation. | Timeliness of information for the decision. |
+| Indicator | Represents a property or provides a relevant signal for examining the criterion. | Elapsed time from inspection completion to report availability for the maintenance decision-maker. |
+| Reading | The datum obtained according to the specified procedure. | A recorded duration of 8 hours. |
+| Threshold | Specifies, where justified, a level or condition of acceptability for a reading or state. | A maximum time specified according to when the report is needed. |
+| Reference situation | Provides the frame relative to which a difference or change can be examined. | An inspection modality against which the outcome is to be compared, under relevant conditions. |
+| Time horizon | Delimits the period to which the judgement refers and over which consequences matter. | The inspection and decision period, or a later maintenance period. |
+
+An indicator represents a dimension that matters for the enquiry; it does not necessarily represent the entire criterion to which it relates. The duration until a report becomes available informs us about timeliness, but does not establish whether the contents address the questions the maintenance decision-maker needs to resolve. It is also important to distinguish when inspection ends, what it means for the report to be available, and how these times are recorded. Without a common definition, two durations expressed in hours can refer to different intervals.
+
+A threshold should be justified in the light of the purpose, conditions and stakeholders. Not every criterion needs a numerical threshold. Nor do all thresholds serve the same function: a desired performance level can be distinguished from a mandatory [requirement](../../../glossary/en/requirement.md). A threshold does not in itself constitute a non-compensable constraint; the status of the criterion would need to be established. It is not the reference situation either: meeting a threshold does not establish an improvement relative to another modality.
+
+The importance of applying evaluation criteria in context and in relation to the purpose of evaluation is developed in guidance from the [OECD (2021)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023) in the field of intervention evaluation.
+
+**Example: one reading, two evaluation contexts.** Consider didactic variant D of the pipe case. Suppose an inspection produced a reliable record of eight elapsed hours from its completion until the report was available to the person responsible for deciding on maintenance. We are not assuming that the inspection has taken place. We use exactly the same indicator definition, unit and reading in two alternative hypothetical contexts, distinguished by when the information is needed.
+
+| Element | Context A: planning | Context B: priority decision |
+|---|---|---|
+| Stakeholder making the judgement | Maintenance decision-maker. | Maintenance decision-maker. |
+| Criterion | Timeliness of information for the decision. | The same criterion. |
+| Indicator | Hours from inspection completion to report availability. | The same indicator. |
+| Hypothetical reading | 8 h | 8 h |
+| Contextual threshold specified in advance | Maximum of 24 h. | Maximum of 4 h. |
+| Judgement limited to the threshold | 8 ≤ 24: meets the threshold. | 8 > 4: does not meet the threshold. |
+| Information still unknown | Diagnostic quality, usefulness for the decision, comparable reference situation, costs, risks, effects on third parties and continuation. | The same dimensions to investigate. |
+
+The 24-hour and 4-hour times are fictitious thresholds specified in advance for the exercise. They are not recommended technical deadlines, safety criteria or inspection standards.
+
+The reading is unchanged; what differs is the threshold for timeliness established according to the needs of each decision. In Context A we can state, under the exercise's assumption, that the recorded duration meets that threshold. We cannot state that the report enables an appropriate decision. If the information were inadequate for diagnosis, timely availability would be insufficient to meet that need. In Context B we can state that the time threshold is not met, without concluding that the modality has no value in any other context or that it should simply be discarded.
+
+This comparison describes neither two completed inspections nor a revision of the threshold after seeing the reading. Nor does it enable us to calculate how much report delivery time has improved: a comparable reference situation is missing. The judgement supported by the evidence is limited to the aspect examined and the explicit conditions of each context.
+
+### Plurality of evidence and consequences
+
+The preceding example deliberately isolates one quantifiable property to distinguish measurement from evaluation. But in examining a transformation of the inspection system, timeliness would not be the only relevant dimension. As we saw in 7.4–7.6, the adequacy of information for needs, consequences for participants and third parties, resources used and conditions for sustaining benefits and capabilities also matter.
+
+Different types of evidence can help substantiate these judgements:
+
+- **Qualitative evidence.** For instance, a reasoned technical review of a report's contents may identify shortcomings, conditions of use or aspects requiring clarification. Collecting and analysing that information does not necessarily require expressing it as a numerical score.
+- **Non-monetary quantitative measurements.** For instance, process durations, working hours by role or time of exposure to particular conditions. Measuring a duration is not equivalent to establishing what risk, benefit or harm it represents.
+- **Monetary records.** For instance, relevant economic costs of acquisition, maintenance or service provision within a specified boundary and horizon. A recorded cost is not the same as a saving, nor does it enable all other consequences to be monetised automatically.
+
+The UK public appraisal guidance, the [Green Book (2026)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-028), provides, within its specific field, a reference for distinguishing monetisable and non-monetisable effects and considering the distribution of consequences. We do not need to convert every effect into money for it to be part of an evaluation. Nor does assigning a score to each effect suffice to establish a common magnitude of value.
+
+The following table illustrates questions that could guide the enquiry, without prescribing a definitive set of indicators or claiming outcomes of the case:
+
+| Evaluation question | Evidence that could help answer it |
+|---|---|
+| Does the report address the diagnostic question? | Technical review of its contents, adequacy criteria, shortcomings and conditions of use; quality measurements where relevant. |
+| What exposure and workload do different workers bear? | Non-monetary records of tasks, exposure duration and workload by role, alongside qualitative risk assessment. |
+| What economic resources does the process consume? | Monetary records of relevant costs, specifying boundary, reference and time horizon, without double counting. |
+| Did the change produce an attributable difference? | Comparison with a relevant reference, examination of alternative explanations and evidence appropriate to the causal question. |
+
+The relevance of evidence depends on the question we need to answer. A time record may be precise and suitable for checking process duration, but insufficient for examining diagnostic quality. A technical report may be relevant and yet not establish whether each person's workload has increased or decreased. Before drawing conclusions, we should consider the reliability of the source and procedure, comparability between observations, relevance of the information and whether it is sufficient to support the judgement made.
+
+It is equally important to distinguish the evidence we have from what is missing. If there are no workload records for the analysis team, we should not record their workload as zero or conclude that the transformation has not affected them. It is an undetermined question. Similarly, if effects on users are unknown, absence of information cannot be treated as evidence of absence of effects.
+
+Consequences may affect different actors and emerge at different times. Preserving that information is necessary to examine [value distribution](../../../glossary/en/value-distribution.md) and formulate questions of [equity](../../../glossary/en/equity.md). If outcomes from different indicators are to be combined, their comparability and the criteria used need justification. Differences in an economic measure must not be presumed to compensate for failure to meet a requirement or for adverse consequences to a stakeholder.
+
+### Scope and limits of conclusions
+
+Recall the distinctions in [Chapter 6](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md), particularly section 6.5. Observing an outcome, evaluating it against a criterion and establishing what produced it are different questions. Even if we could verify the eight-hour duration, interpreting it would require distinguishing several questions:
+
+| Question | Scope of what can be supported |
+|---|---|
+| What has been observed? | An interval of eight hours, if the record and its conditions have been checked. |
+| Does it meet the time threshold? | An evaluation limited to the threshold specified for the context, without establishing the quality of the entire outcome. |
+| Has there been an improvement? | A comparable reference situation and explicit criteria are needed to interpret the difference. A favourable comparison in time does not establish improvement in quality or in the full range of consequences. |
+| What effect did the transformation produce? | Additional evidence is required to examine alternatives, contributions and assumptions relevant to a causal claim. |
+
+Comparison against a threshold does not itself provide the relevant [counterfactual](../../../glossary/en/counterfactual.md) for establishing [causal attribution](../../../glossary/en/causal-attribution.md). If a new modality provided a report in eight hours and an earlier observation indicated a longer duration, inspection complexity, skills or available resources might also have changed. A causal explanation must consider the conditions and alternative explanations rather than relying solely on temporal succession.
+
+This caution is consistent with the methodological purpose of VALUE: decisions should be grounded in criteria and evidence, and implementing or adopting a modality is not equivalent to obtaining the intended outcome. Neither increased activity nor a single reading demonstrates the effectiveness of the methodology.
+
+When new evidence emerges, it may be appropriate to revisit indicators, criteria or thresholds. A different maintenance need might justify a new evaluation frame. In that case, we should explain what has changed, why it has changed and which judgements remain comparable. A threshold must not be changed retrospectively to turn failure to meet it into success or to present an anticipated improvement as a realised one.
+
+**Short activity.** Return to the hypothetical eight-hour reading. Identify which elements concern the value construction process, what would be measured and what evaluative judgement could be made. Distinguish the criterion, indicator, reading, threshold and reference situation. Explain why the same reading supports different judgements in Contexts A and B. Propose qualitative evidence, a non-monetary measure and a monetary record, identifying affected parties, the time horizon and what information is still missing. Would the eight hours establish that the new modality is better or that it has produced an improvement?
+
+A possible answer would distinguish the process of acquiring, interpreting and making information available from the procedure for recording inspection completion and report availability. The criterion is timeliness; the indicator is the elapsed interval; the hypothetical reading is eight hours; and the thresholds are 24 and 4 hours respectively. The judgement is limited to whether each threshold is met. Among other evidence, we would need a diagnostic review of the report for the maintenance decision-maker, records of the analysis team's working hours during inspection, and relevant costs of the modality over a defined period. Absence of these data does not justify assuming zero values. Without a comparable reference, the other evaluation dimensions and appropriate evidence about causes, there is insufficient basis for claiming either an overall improvement or an attributable effect.
+
+Distinguishing construction, measurement and evaluation helps us understand what we need to know before designing an intervention. In the next section we integrate the questions developed throughout this chapter to move from understanding what is considered valuable to formulating justified questions about how it might be constructed.
 
 ## References
 

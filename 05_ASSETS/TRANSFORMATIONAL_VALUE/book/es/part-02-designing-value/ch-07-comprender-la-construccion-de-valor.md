@@ -5,9 +5,9 @@ title: "Comprender la construcción de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.9
+version: 0.10
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 authors: []
 reviewers: []
 summary: "Analiza cómo orientar la construcción de valor considerando necesidades, posibilidades, capacidades, perspectivas, distribución, continuidad y evidencias."
@@ -663,6 +663,111 @@ Como orientación, los dos primeros repartos suman 120, con cambios de +15, −2
 | Usuarios u otros afectados | Posibles efectos sobre continuidad del servicio o riesgos para terceros. | Periodo pertinente de servicio: información sobre decisiones, actuaciones y consecuencias para terceros. | Protección de derechos y necesidades relevantes. |
 
 Las consecuencias anteriores no están demostradas. No se debería sumar, por ejemplo, una reducción monetaria de costes con una variación de exposición a riesgos y con juicios cualitativos sobre la continuidad del servicio sin justificar su comparabilidad y los criterios correspondientes. El análisis económico y distributivo se retomará en el capítulo 14. Por ahora es importante reconocer qué se pretende construir, qué se está valorando y qué evidencias serían necesarias para sostener cada juicio. En el siguiente apartado profundizaremos en la distinción entre construir, evaluar y medir valor.
+
+## 7.7 Construir, evaluar y medir valor: distinciones necesarias
+
+### Distinguir el proceso, la medición y la evaluación
+
+¿Cómo sabemos si aquello que pretendíamos conseguir se ha obtenido y es valioso? En los apartados anteriores hemos estudiado las necesidades, las posibilidades y las capacidades que pueden contribuir a producir resultados, así como las consecuencias que estos pueden tener para distintas partes interesadas. Para responder a la pregunta conviene diferenciar tres actividades relacionadas, pero no equivalentes.
+
+La [construcción de valor](../../../glossary/es/construccion-de-valor.md) se refiere al proceso por el que un sistema combina conocimiento, capacidades y oportunidades para producir resultados considerados valiosos en un contexto. La medición y la evaluación pueden informar ese proceso y permitir examinar sus resultados, pero ninguna demuestra por sí sola que dicho proceso haya producido valor.
+
+- **Construir valor** remite al proceso orientado a producir resultados valiosos. En el caso de la tubería, obtener la información que se necesita para una decisión exigiría que distintas actividades de captación, interpretación y comunicación pudieran contribuir conjuntamente al resultado. Identificar esas actividades o ponerlas en marcha no garantiza que el resultado se obtenga.
+- **Medir** supone obtener un valor numérico de una propiedad mediante un procedimiento definido. Por ejemplo, podríamos determinar cuántas horas transcurren desde que finaliza la inspección hasta que el informe está disponible para el responsable de mantenimiento. Deben conocerse la propiedad medida, la unidad, las condiciones del registro y el periodo al que se refiere.
+- **Evaluar** consiste en formular un juicio fundamentado sobre un objeto atendiendo a criterios pertinentes y a la evidencia disponible. Para juzgar la oportunidad de disponer del informe, por ejemplo, necesitaríamos conocer en qué momento se requiere la información. Para juzgar su utilidad para la decisión, tendríamos que examinar también su contenido y las necesidades diagnósticas.
+
+Las normas ISO sobre gestión de la innovación ([ISO 56000:2025](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-021)) y gestión de activos ([ISO 55000:2024](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-022)) ofrecen, dentro de sus respectivos ámbitos, referencias para distinguir la evaluación de la medición y diferenciar un valor numérico de una valoración. Empleamos estas distinciones sin adoptar las definiciones sectoriales como una teoría general de la medición del valor en TGCV.
+
+La obtención de evidencia también puede contribuir a reconocer oportunidades y a modificar las decisiones: conviene examinar los criterios y la información necesaria antes de una intervención, observar lo que sucede durante su desarrollo y valorar los resultados y consecuencias cuando sea pertinente. No estamos describiendo tres fases rígidas de VALUE ni una secuencia causal. Una evaluación puede basarse en información cualitativa además de mediciones y puede poner de manifiesto la necesidad de comprender mejor una situación. Una medición fiable informa la valoración; no la sustituye.
+
+### Criterio, indicador, lectura, umbral y situación de referencia
+
+Supongamos que deseamos examinar si el informe diagnóstico de una inspección llega a tiempo para una decisión de mantenimiento. La oportunidad de disponer de la información es un aspecto relevante del resultado, pero para poder valorarla necesitamos aclarar cómo se examinará.
+
+Utilizaremos las siguientes distinciones de trabajo:
+
+| Elemento | Función en el análisis | Ejemplo |
+|---|---|---|
+| Criterio de valoración | Explicita qué aspecto del objeto interesa valorar. | Oportunidad temporal de la información para decidir. |
+| Indicador | Representa una propiedad o proporciona una señal pertinente para examinar el criterio. | Tiempo transcurrido desde que finaliza la inspección hasta que el informe está disponible para el responsable de mantenimiento. |
+| Lectura | Es el dato obtenido según el procedimiento establecido. | Una duración registrada de 8 horas. |
+| Umbral | Establece, cuando está justificado, un nivel o condición de aceptabilidad para una lectura o un estado. | Un tiempo máximo establecido en función de cuándo se necesita el informe. |
+| Situación de referencia | Proporciona el marco respecto del que se puede estudiar la diferencia o el cambio. | Modalidad de inspección con la que se desea comparar el resultado, en condiciones pertinentes. |
+| Horizonte temporal | Delimita el periodo al que se refiere el juicio y en el que interesa examinar las consecuencias. | Periodo de inspección y decisión, o periodo posterior de mantenimiento. |
+
+Un indicador representa una dimensión que interesa examinar; no necesariamente representa todo el criterio al que se vincula. La duración hasta disponer del informe informa sobre la oportunidad temporal, pero no establece si el contenido responde a las preguntas que debe resolver el responsable de mantenimiento. También es importante distinguir cuándo termina la inspección, qué significa que el informe esté disponible y cómo se registran esos momentos. Sin una definición común, dos duraciones expresadas en horas pueden referirse a intervalos distintos.
+
+El umbral debe justificarse atendiendo al propósito, a las condiciones y a las partes interesadas. No todos los criterios precisan un umbral numérico. Y no todos los umbrales tienen la misma función: un nivel deseado de rendimiento puede distinguirse de un [requisito](../../../glossary/es/requisito.md) cuyo cumplimiento sea obligatorio. Un umbral no constituye por sí solo una restricción no compensable; habría que conocer el estatuto de ese criterio. Tampoco es la situación de referencia: cumplir un umbral no demuestra que se haya mejorado respecto de otra modalidad.
+
+La importancia de emplear los criterios de evaluación de manera contextual y atendiendo al propósito de la evaluación se desarrolla en la guía de la [OCDE (2021)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-023), en el ámbito de la evaluación de intervenciones.
+
+**Ejemplo: una misma lectura, dos contextos de valoración.** Consideremos la variante didáctica D del caso de la tubería. Supongamos que una inspección produjera un registro fiable de ocho horas desde su finalización hasta que el informe estuviera disponible para quien debe decidir sobre el mantenimiento. No suponemos que la inspección haya tenido lugar. Utilizaremos exactamente la misma definición del indicador, unidad y lectura en dos contextos hipotéticos alternativos, distinguidos por el momento en que se necesita la información.
+
+| Elemento | Contexto A: planificación | Contexto B: decisión prioritaria |
+|---|---|---|
+| Parte interesada que formula el juicio | Responsable de mantenimiento. | Responsable de mantenimiento. |
+| Criterio | Oportunidad temporal de la información para decidir. | El mismo criterio. |
+| Indicador | Horas desde el fin de la inspección hasta la disponibilidad del informe. | El mismo indicador. |
+| Lectura hipotética | 8 h | 8 h |
+| Umbral contextual establecido previamente | Máximo de 24 h. | Máximo de 4 h. |
+| Juicio limitado al umbral | 8 ≤ 24: cumple el umbral. | 8 > 4: no cumple el umbral. |
+| Información aún desconocida | Calidad diagnóstica, utilidad para decidir, situación de referencia comparable, costes, riesgos, efectos sobre terceros y continuidad. | Las mismas dimensiones por examinar. |
+
+Los tiempos de 24 y 4 horas son umbrales ficticios establecidos de antemano para el ejercicio. No son recomendaciones de plazos técnicos, criterios de seguridad ni normas de inspección.
+
+La lectura no ha cambiado; lo que cambia es el umbral de oportunidad temporal establecido según las necesidades de cada decisión. En el contexto A podemos afirmar, bajo el supuesto del ejercicio, que la duración registrada satisface ese umbral. No podemos afirmar que el informe permita tomar una decisión adecuada. Si la información fuera insuficiente para el diagnóstico, la disponibilidad a tiempo no bastaría para satisfacer esa necesidad. En el contexto B podemos afirmar que no se satisface el umbral temporal, sin concluir que la modalidad carezca de valor en cualquier otro contexto o que deba ser descartada sin más.
+
+Esta comparación no describe dos inspecciones realizadas ni una revisión del umbral después de conocer la lectura. Tampoco permite calcular cuánto ha mejorado el tiempo de entrega del informe: falta una situación de referencia comparable. El juicio sustentado por la evidencia se limita al aspecto examinado y a las condiciones explícitas de cada contexto.
+
+### Pluralidad de evidencias y consecuencias
+
+El ejemplo anterior aísla deliberadamente una propiedad cuantificable para distinguir medición y evaluación. Sin embargo, al examinar una transformación del sistema de inspección, la oportunidad temporal no sería la única dimensión relevante. Como vimos en 7.4–7.6, también interesan la adecuación de la información a las necesidades, las consecuencias para los participantes y terceros, los recursos empleados y las condiciones para mantener beneficios y capacidades.
+
+Distintos tipos de evidencia pueden ayudar a fundamentar estos juicios:
+
+- **Evidencia cualitativa.** Por ejemplo, una revisión técnica razonada de los contenidos de un informe que permita identificar carencias, condiciones de utilización o aspectos que requieren aclaración. Recabar y analizar esa información no exige expresarla necesariamente mediante una puntuación numérica.
+- **Mediciones cuantitativas no monetarias.** Por ejemplo, duraciones del proceso, horas de trabajo según la función desempeñada o tiempos de exposición a determinadas condiciones. Medir una duración no equivale a determinar qué riesgo, beneficio o daño representa.
+- **Registros monetarios.** Por ejemplo, los costes económicos pertinentes de adquisición, mantenimiento o prestación de servicios, dentro de una frontera y un horizonte especificados. Un coste registrado no es lo mismo que un ahorro, ni permite monetizar automáticamente las demás consecuencias.
+
+La guía británica de evaluación pública [Green Book (2026)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-028) proporciona, en su propio ámbito, una referencia para distinguir efectos monetizables y no monetizables y considerar la distribución de consecuencias. No necesitamos convertir todos los efectos en dinero para que puedan formar parte de una evaluación. Tampoco basta con asignar una puntuación a cada uno para establecer una magnitud común de valor.
+
+La siguiente tabla muestra preguntas que podrían orientar el examen, sin prescribir un conjunto definitivo de indicadores ni afirmar resultados del caso:
+
+| Pregunta de valoración | Evidencia que podría ayudar a responderla |
+|---|---|
+| ¿Permite el informe responder a la pregunta diagnóstica? | Revisión técnica de su contenido, criterios de adecuación, carencias y condiciones de uso; mediciones de calidad cuando sean pertinentes. |
+| ¿Qué exposición y carga soportan distintos trabajadores? | Registros no monetarios de tareas, duración de exposición y carga de trabajo por función, junto con una evaluación cualitativa de riesgos. |
+| ¿Qué recursos económicos consume el proceso? | Registros monetarios de los costes relevantes, especificando frontera, referencia y horizonte, sin doble contabilización. |
+| ¿El cambio produjo una diferencia atribuible? | Comparación con una referencia pertinente, examen de explicaciones alternativas y evidencia apropiada para la pregunta causal. |
+
+La pertinencia de una evidencia depende de la pregunta que necesitamos responder. Un registro de tiempos puede ser preciso y adecuado para comprobar la duración del proceso, pero insuficiente para examinar la calidad diagnóstica. Un informe técnico puede ser pertinente y, sin embargo, no permitir establecer si la carga de trabajo de cada persona ha aumentado o disminuido. Antes de concluir conviene preguntar por la fiabilidad de la fuente y el procedimiento, la comparabilidad entre observaciones, la relevancia de la información y si es suficiente para sustentar el juicio formulado.
+
+Es igualmente importante distinguir qué evidencia se posee y qué falta. Si no existen registros de la carga del equipo de análisis, no deberíamos anotarla como cero ni concluir que la transformación no les ha afectado. Es una cuestión no determinada. Del mismo modo, si no se conocen los efectos sobre los usuarios, no se puede tratar la ausencia de información como evidencia de ausencia de efectos.
+
+Las consecuencias pueden afectar a distintos actores y manifestarse en momentos diferentes. Preservar esta información es necesario para examinar la [distribución del valor](../../../glossary/es/distribucion-del-valor.md) y para formular preguntas de [equidad](../../../glossary/es/equidad.md). Si se pretende combinar resultados de distintos indicadores, habrá que justificar su comparabilidad y los criterios utilizados. No se debe presuponer que las diferencias en una medida económica compensan el incumplimiento de un requisito o las consecuencias adversas para una parte interesada.
+
+### Alcance y límites de las conclusiones
+
+Recordemos las distinciones del [capítulo 6](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md), en particular el apartado 6.5. Observar un resultado, evaluarlo respecto de un criterio y establecer qué lo ha producido son cuestiones diferentes. Incluso si pudiéramos comprobar la duración de ocho horas, su interpretación requeriría distinguir varias preguntas:
+
+| Pregunta | Alcance de lo que puede sostenerse |
+|---|---|
+| ¿Qué se ha observado? | Un intervalo de ocho horas, si el registro y sus condiciones se han comprobado. |
+| ¿Cumple el umbral temporal? | Una evaluación limitada al umbral definido para el contexto, sin acreditar la calidad del resultado completo. |
+| ¿Hay una mejora? | Se necesita una situación de referencia comparable y criterios explícitos para interpretar la diferencia. Una comparación favorable en tiempo no demuestra una mejora en calidad o en el conjunto de consecuencias. |
+| ¿Qué efecto produjo la transformación? | Se requiere evidencia adicional que permita examinar las alternativas, contribuciones y supuestos pertinentes para una afirmación causal. |
+
+La comparación con un umbral no proporciona por sí sola el [contrafactual](../../../glossary/es/contrafactual.md) pertinente para establecer la [atribución causal](../../../glossary/es/atribucion-causal.md). Si la nueva modalidad proporcionara un informe en ocho horas y una observación anterior indicara una duración mayor, podrían haber cambiado también la complejidad de la inspección, las competencias o los recursos disponibles. Una explicación causal debe considerar las condiciones y explicaciones alternativas, no apoyarse únicamente en la sucesión temporal.
+
+Esta cautela es coherente con el propósito metodológico de VALUE: las decisiones deben estar fundamentadas en criterios y evidencia, y la ejecución o adopción de una modalidad no equivale a obtener el resultado que se perseguía. Ningún aumento de actividad ni una lectura aislada demuestra la eficacia de la metodología.
+
+Cuando se adquiere nueva evidencia puede resultar pertinente revisar los indicadores, los criterios o los umbrales. Una necesidad de mantenimiento diferente podría justificar un nuevo encuadre. En tal caso, convendría explicar qué ha cambiado, por qué y qué juicios siguen siendo comparables. No debe modificarse retrospectivamente un umbral para convertir su incumplimiento en éxito o presentar como realizada una mejora que únicamente se esperaba.
+
+**Actividad breve.** Retoma la lectura hipotética de ocho horas. Identifica qué corresponde al proceso de construcción de valor, qué se mediría y qué juicio de evaluación podría formularse. Distingue el criterio, el indicador, la lectura, el umbral y la situación de referencia. Explica por qué la misma lectura permite juicios distintos en los contextos A y B. Propón una evidencia cualitativa, una medida no monetaria y un registro monetario, indicando las partes afectadas, el horizonte y qué información todavía falta. ¿Permitirían las ocho horas afirmar que la nueva modalidad es mejor o que ha producido una mejora?
+
+Una posible respuesta distinguiría el proceso de captar, interpretar y hacer disponible la información del procedimiento de registrar los instantes de fin de inspección y disponibilidad del informe. El criterio es la oportunidad temporal; el indicador, el intervalo transcurrido; la lectura hipotética, ocho horas; y los umbrales, 24 y 4 horas, respectivamente. El juicio se limita al cumplimiento o incumplimiento de cada umbral. Harían falta, entre otras evidencias, una revisión diagnóstica del informe para el responsable de mantenimiento, registros de horas de trabajo del equipo de análisis durante la inspección y los costes pertinentes de la modalidad en un periodo definido. La falta de estos datos no permite suponer que sean nulos. Sin una referencia comparable, las demás dimensiones de valoración y evidencia apropiada sobre las causas, no hay base suficiente para afirmar ni una mejora global ni un efecto atribuible.
+
+Distinguir la construcción, la medición y la evaluación permite comprender mejor qué necesitamos conocer antes de diseñar una intervención. En el siguiente apartado integraremos las cuestiones de este capítulo para pasar de comprender aquello que se considera valioso a formular preguntas justificadas sobre cómo podría construirse.
 
 ## Referencias
 
