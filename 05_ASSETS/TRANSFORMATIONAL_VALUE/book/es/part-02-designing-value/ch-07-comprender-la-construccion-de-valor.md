@@ -5,7 +5,7 @@ title: "Comprender la construcción de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.4
+version: 0.5
 created: 2026-12-27
 updated: 2026-12-27
 authors: []
@@ -174,8 +174,94 @@ Una respuesta razonada podría considerar al responsable que necesita utilizar l
 
 Comprender qué se considera valioso y por qué permite formular una intención de construcción de valor. Pero aún debemos comprender cómo podría materializarse esa intención: qué conocimiento, capacidades y oportunidades podrían contribuir a producir resultados considerados valiosos. Esta es la cuestión que abordaremos a continuación.
 
+## 7.2 La construcción de valor como proceso, no como una métrica única
+
+### De reconocer qué es valioso a tratar de construirlo
+
+En el apartado anterior hemos aprendido a formular preguntas de valoración que permiten aclarar qué se pretende conseguir y qué importancia podría tener para distintas partes interesadas. Supongamos que, en el sistema de inspección de tuberías, el propósito de obtener información diagnóstica adecuada y oportuna está suficientemente delimitado. Sigue pendiente una cuestión: ¿cómo podría el sistema llegar a producir esa información en las condiciones que interesan?
+
+Reconocer una necesidad, identificar una posibilidad de transformación y estimar lo que podría aportar son actividades importantes, pero ninguna equivale a conseguir el resultado deseado. Para ello intervienen elementos del sistema cuya contribución depende de cómo puedan relacionarse y utilizarse en el contexto de la situación.
+
+**Definición de trabajo — [Construcción de valor](../../../glossary/es/construccion-de-valor.md)**
+
+> Proceso por el que un sistema combina conocimiento, capacidades y oportunidades para producir resultados considerados valiosos en un contexto.
+
+Esta es la definición de trabajo metodológica adoptada por VALUE. La expresión «para producir» indica la orientación del proceso hacia resultados considerados valiosos; no significa que todo intento de construir valor consiga los resultados que persigue. El proceso tampoco es una magnitud, una suma de recursos ni una sucesión de etapas obligatorias. Su valoración requiere precisar los criterios, las partes interesadas, la situación de referencia y el horizonte pertinentes, como hemos visto en 7.1.
+
+VALUE pretende desarrollar la capacidad de construir valor de forma deliberada, repetible y sostenible. Estas características expresan la orientación de la metodología, no unas condiciones necesarias para que se produzca cualquier construcción de valor. Un sistema también puede generar consecuencias favorables no previstas. La metodología no constituye el valor producido ni requiere por definición el uso de una tecnología determinada. La introduciremos en el capítulo siguiente.
+
+### Conectar conocimiento, capacidades y oportunidades
+
+El conocimiento, las capacidades y las oportunidades no son tres ingredientes que, por encontrarse presentes, produzcan necesariamente valor. Interesa comprender qué aporta cada elemento y qué relaciones permitirían que actuaran conjuntamente.
+
+Retomemos la inspección de tuberías. Consideremos una situación hipotética en la que el acceso físico a parte de una tubería es difícil y la información disponible sobre su estado podría resultar insuficiente para decidir sobre su mantenimiento. La posibilidad de realizar una inspección remota podría contribuir a responder a esa necesidad. No suponemos todavía que las transformaciones necesarias para introducirla o utilizarla sean accesibles, que el resultado deseado sea alcanzable, que su adopción esté autorizada ni que sea mejor que el modo de inspección de referencia.
+
+| Elemento | Qué habría que examinar en esta situación |
+|---|---|
+| Conocimiento | Qué se sabe sobre el estado de la tubería, las condiciones de inspección, los requisitos de información y las limitaciones de las modalidades. Qué información se ha comprobado y qué son todavía hipótesis o lagunas. |
+| Capacidades | Si el sistema puede obtener registros pertinentes y procesarlos de forma útil. Qué papel desempeñan los instrumentos, las personas, los procedimientos, la comunicación o almacenamiento de los registros y su análisis, y cómo se coordinan. |
+| Oportunidad | Si, dadas las necesidades y circunstancias, podría existir una manera de obtener información diagnóstica útil en lugares donde el acceso físico dificulta la inspección convencional, y qué otras posibilidades deberían considerarse. |
+
+El conocimiento contribuye a comprender la situación y a distinguir lo que es razonable plantear de lo que todavía hay que comprobar. La [capacidad del sistema](../../../glossary/es/capacidad-del-sistema.md) no se deduce de la presencia de un equipo; exige examinar si el conjunto puede realizar las funciones necesarias. La oportunidad se utiliza aquí en el sentido de una posibilidad contextualizada de contribuir a un resultado valioso. No equivale por sí misma a una [transformación accesible](../../../glossary/es/transformacion-accesible.md) ni a una solución. Reconocer una situación en la que una modalidad podría ser útil no demuestra que esa modalidad pueda utilizarse en ella.
+
+La combinación de los elementos se aprecia al relacionar sus contribuciones. Conocer las características del tramo que se quiere inspeccionar permitiría identificar qué registros sería pertinente obtener; esa información ayudaría a precisar qué capacidades de captación y análisis deben examinarse. La posibilidad de obtener información de otra forma orientaría la búsqueda de alternativas, mientras que las limitaciones de los medios disponibles podrían llevar a revisar qué transformaciones cabe considerar. El interés está en estas relaciones, no en enumerar por separado los recursos o las expectativas.
+
+En este ejemplo, tratar de conectar conocimiento, capacidades y oportunidad permite formular una hipótesis sobre cómo podría obtenerse información útil. La hipótesis requiere comprobar las condiciones de accesibilidad y [alcanzabilidad](../../../glossary/es/alcanzabilidad.md) pertinentes. Incluso si existen capacidades, pueden no estar coordinadas o no producir información adecuada para una necesidad concreta. En el siguiente apartado examinaremos con mayor detalle estas condiciones del sistema.
+
+### Distinguir proceso, acción, resultado y valoración
+
+Supongamos que la organización examina la posibilidad de realizar una inspección remota. Podría ser necesario conocer mejor las condiciones de la tubería, comprobar la adecuación de los instrumentos, preparar a quienes los utilizarían y organizar la forma de acceder a los registros y analizarlos. Estas actividades formarían parte del trabajo encaminado a producir información útil. Comprar un equipo o realizar una inspección son acciones posibles dentro de ese trabajo, pero no constituyen por sí solas todo el proceso de construcción de valor.
+
+Si se confirmaran las condiciones pertinentes y se realizara una inspección autorizada, podrían obtenerse imágenes adecuadas, registros incompletos o incluso información inutilizable. El hecho de completar la inspección no establecería la adecuación de los registros para decidir sobre el estado de la tubería. Y si finalmente se obtuviera información diagnóstica adecuada, cabría valorar ese resultado informacional sin confundirlo con las acciones de mantenimiento que pudieran decidirse a partir de él, ni con una mejora efectiva del servicio.
+
+Conviene, por tanto, distinguir:
+
+- **El proceso:** cómo se combinan y organizan el conocimiento, las capacidades y las oportunidades para tratar de producir resultados valiosos.
+- **Las acciones:** qué actividades se realizan efectivamente como parte de ese esfuerzo.
+- **Los resultados:** qué se obtiene mediante las acciones, o qué deja de obtenerse.
+- **La valoración:** qué importancia tienen esos resultados o consecuencias para las partes interesadas según criterios, contexto, referencia, horizonte y evidencias pertinentes.
+
+Las distinciones entre posibilidad, acción, resultado y [atribución causal](../../../glossary/es/atribucion-causal.md) desarrolladas en el [capítulo 6, apartados 6.4 y 6.5](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md), son esenciales en este punto. Un resultado informacional favorable puede ser valioso por sí mismo; no demuestra que una intervención posterior haya evitado fallos. Para sostener esa última afirmación serían necesarias otras evidencias.
+
+Además, la información que se obtiene al examinar o utilizar una posibilidad puede cambiar el modo en que comprendemos el problema. Si los registros obtenidos en la situación hipotética resultaran insuficientes para el propósito previsto, podría ser necesario reconsiderar qué información se necesita, qué capacidades deben combinarse, qué oportunidad se está examinando o incluso los criterios de valoración. La evaluación no sustituye al proceso de construir valor: aporta conocimiento para contrastar y, cuando proceda, revisar sus [supuestos](../../../glossary/es/supuesto.md). Tampoco es preciso esperar a una intervención completa para revisar una estimación; pueden encontrarse razones para revisar la combinación sin iniciar ninguna actuación.
+
+### Relacionar las perspectivas del valor sin convertirlas en etapas
+
+Las perspectivas del [valor potencial](../../../glossary/es/valor-potencial.md), el [valor esperado](../../../glossary/es/valor-esperado.md) y el [valor realizado](../../../glossary/es/valor-realizado.md), estudiadas en el [capítulo 6, apartado 6.3](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md), ayudan a formular preguntas diferentes durante la construcción de valor.
+
+| Perspectiva | Pregunta en la situación hipotética |
+|---|---|
+| Valor potencial | ¿Qué podría aportar la posibilidad de obtener información adecuada en tramos de difícil acceso, en determinadas condiciones y para las partes interesadas pertinentes? |
+| Valor esperado | A partir de la información disponible, ¿qué valor estimamos que podría obtenerse? ¿En qué supuestos e incertidumbres se sustenta esa estimación? |
+| Valor realizado | Si se hubiera generado una capacidad o se hubiera obtenido información pertinente, ¿qué valor se podría afirmar que se ha obtenido, con qué criterios y evidencias y respecto a qué referencia y horizonte? |
+
+Las tres preguntas están relacionadas, pero no reproducen tres etapas consecutivas de un proceso. Podemos revisar el valor potencial o el esperado después de obtener nueva información; podemos evaluar un resultado efectivamente obtenido y al mismo tiempo examinar otras posibilidades, o reconocer consecuencias que no habíamos anticipado. No cabe presuponer que el valor realizado sea menor o mayor que el esperado. El valor esperado, por otra parte, es una estimación que puede expresarse de manera cualitativa o cuantitativa; no equivale necesariamente a una esperanza matemática.
+
+Disponer de una modalidad que reúna las condiciones para utilizarse podría ser un resultado de la actividad de desarrollar capacidades, susceptible de valoración por sí mismo. Obtener información adecuada mediante el uso de esa modalidad sería otro posible objeto de valoración. Ninguno está demostrado por el mero reconocimiento inicial de una posibilidad. Al describir qué valor se ha producido es necesario precisar, por tanto, si se habla de disponer de una posibilidad, de utilizarla o de sus consecuencias. No basta con afirmar que un proyecto ha progresado o que una oportunidad se ha identificado.
+
+### Reconocer el posible valor de la disponibilidad sin contabilizar dos veces el mismo beneficio
+
+La pertinencia de disponer de posibilidades depende de las necesidades, los objetivos y el contexto de quienes las valoran. Los tratamientos del valor en el ámbito de la innovación ([ISO, 2025](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-021)) y de la importancia de las oportunidades humanas para valorar el bienestar ([Sen, 1993](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-024)) permiten considerar la relevancia de objetos de valoración diferentes de los resultados inmediatos, dentro de sus respectivos ámbitos. No implica identificar las oportunidades humanas de Sen con la accesibilidad de transformaciones de un sistema, ni derivar una valoración universal de toda posibilidad disponible.
+
+Supongamos ahora, como variante hipotética independiente de las condiciones aún no comprobadas, que una organización dispone efectivamente de la modalidad remota en las condiciones necesarias para utilizarla. Al evaluar lo que supone disponer de esa posibilidad, se considera el beneficio futuro condicionado de poder obtener información adecuada en un tramo de acceso difícil. En otra valoración, dedicada a estudiar el posible uso de la modalidad, se vuelve a considerar exactamente el mismo beneficio futuro.
+
+Para examinar si ambas valoraciones podrían sumarse, no basta con que una se refiera a la disponibilidad y otra al uso. Hay que comprobar qué resultado o consecuencia se está valorando, para quién, respecto de qué referencia y en qué horizonte. Si las dos descripciones incluyen la misma información futura, para el mismo interesado y en las mismas condiciones de valoración, se está representando el mismo beneficio condicionado de dos formas. Presentarlo como dos beneficios independientes conduciría a una doble contabilización.
+
+Podría haber, además, un efecto distinto en el presente: por ejemplo, que la organización hubiera adquirido un conocimiento mejor fundamentado de qué modalidades puede utilizar según las condiciones de acceso. Si ese resultado presente estuviera respaldado por evidencias y un criterio pertinente, podría evaluarse por separado. Sin embargo, también habría que examinar si parte de esa valoración ya incorpora beneficios de uso, qué costes exige mantener la capacidad y qué consecuencias adversas podrían aparecer. La diferenciación de efectos no implica que deban agregarse en una única magnitud.
+
+De igual modo, si la modalidad permanece disponible y nunca se utiliza, no se han obtenido los resultados de ese uso. Ello no impide examinar el posible valor actual de mantener la capacidad de respuesta, ni garantiza que su disponibilidad tenga valor positivo. Contrastar el beneficio previsto con lo que se obtuvo efectivamente tampoco significa que ambos sean beneficios acumulables.
+
+En economía existen distintos conceptos de valor de opción, como los analizados por [Hanemann (1984)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-025), en el contexto de decisiones bajo incertidumbre. No utilizaremos aquí «valor de disponibilidad» como sinónimo de una medida económica concreta de opción. Su tratamiento económico y los supuestos que requiere se abordarán en 10.4. Por ahora interesa reconocer qué se está valorando y evitar la duplicación de consecuencias.
+
+**Actividad breve.** Una organización ha adquirido un equipo que podría utilizarse para obtener información sobre la tubería. El personal no está aún preparado para utilizarlo y se anticipa que disponer de información diagnóstica ayudaría al mantenimiento. Esboza cómo podrían conectarse conocimiento, capacidades y oportunidad; identifica un supuesto que deba comprobarse, un resultado que sería relevante obtener y la evidencia necesaria para evaluarlo. ¿Es razonable contabilizar como dos beneficios distintos la posibilidad de obtener esa información y la información futura esperada?
+
+Una respuesta razonada debería reconocer que adquirir el equipo no demuestra la capacidad operativa del sistema. Conocer la necesidad de información orienta la búsqueda, pero no demuestra que exista una oportunidad accesible. Sería necesario, entre otras cuestiones, comprobar si el sistema puede coordinar el uso del equipo y el análisis de los registros y si estos serían adecuados para el propósito. Un resultado relevante podría ser obtener un informe diagnóstico que satisficiera los criterios pertinentes, pero el beneficio anticipado no permite afirmar que se haya obtenido. Antes de contabilizar dos beneficios habría que contrastar su contenido, referencia, actores, horizonte y posible solapamiento.
+
+La construcción de valor exige examinar cómo se relacionan los elementos del sistema para contribuir a resultados valiosos. En determinadas circunstancias, las necesidades y los resultados deseados ayudan a orientar esa combinación; en otras, las capacidades y las restricciones que se descubren obligan a revisar lo que se pretende construir. Comprender estas relaciones será el objeto del apartado siguiente.
+
 ## Referencias
 
+- Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-025). University of California, Berkeley, Giannini Foundation, Working Paper 295.
 - ISO (2024). [Asset management — Vocabulary, overview and principles](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-022). ISO 55000:2024, 2.ª edición.
 - ISO (2025). [Innovation management — Fundamentals and vocabulary](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-021). ISO 56000:2025, 2.ª edición.
 - OCDE (2021). [Applying Evaluation Criteria Thoughtfully](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-023). OECD Publishing, París.

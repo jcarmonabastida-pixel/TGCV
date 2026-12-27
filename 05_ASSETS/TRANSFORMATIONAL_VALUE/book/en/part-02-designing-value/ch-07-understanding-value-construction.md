@@ -5,7 +5,7 @@ title: "Understanding Value Construction"
 language: en
 content_type: chapter
 status: draft
-version: 0.4
+version: 0.5
 created: 2026-12-27
 updated: 2026-12-27
 authors: []
@@ -174,8 +174,94 @@ A reasoned response might consider the person who needs to use the information a
 
 Understanding what is valued and why helps us formulate an intention for value construction. We still need to understand how that intention could be realised: which knowledge, capabilities and opportunities might contribute to outcomes considered valuable. That is the question we turn to next.
 
+## 7.2 Value construction as a process, not a single metric
+
+### From recognising what is valuable to seeking to construct it
+
+In the previous section we learned to frame evaluative questions that clarify what we intend to achieve and why it might matter to different stakeholders. Suppose that, in the pipe inspection system, we have adequately framed the aim of obtaining sufficient and timely diagnostic information. A question remains: how might the system actually produce that information under the conditions that matter?
+
+Recognising a need, identifying a possibility of transformation and estimating what it might contribute are important activities, but none amounts to achieving the intended outcome. Producing that outcome involves elements of the system whose contributions depend on how they can be related and used in context.
+
+**Working definition — [Value construction](../../../glossary/en/value-construction.md)**
+
+> The process by which a system combines knowledge, capabilities and opportunities to produce outcomes considered valuable in a given context.
+
+This is the methodological working definition adopted by VALUE. The phrase “to produce” expresses the orientation of the process towards outcomes considered valuable; it does not mean that every attempt at value construction achieves its intended outcomes. Nor is the process a magnitude, a sum of resources or a compulsory sequence of stages. Evaluating it requires specifying the relevant criteria, stakeholders, reference situation and time horizon, as discussed in Section 7.1.
+
+VALUE seeks to develop the ability to construct value deliberately, repeatedly and sustainably. These characteristics express the methodological aim, not necessary conditions for all value construction. A system can also generate unanticipated favourable consequences. The methodology is not the value produced, nor does its definition require a particular technology. We will introduce it in the next chapter.
+
+### Connecting knowledge, capabilities and opportunities
+
+Knowledge, capabilities and opportunities are not three ingredients whose presence necessarily produces value. What matters is understanding how each contributes and what relationships could enable them to work together.
+
+Return to the pipe inspection example. Consider a hypothetical situation in which physical access to a section of pipe is difficult and the information available about its condition might be insufficient for a maintenance decision. Remote inspection might help address that need. We do not yet assume that the transformations required to introduce or use it are accessible, that the intended outcome is reachable, that its adoption has been authorised or that it is better than the reference inspection mode.
+
+| Element | What would need to be examined in this situation |
+|---|---|
+| Knowledge | What is known about the pipe's condition, inspection conditions, information requirements and the limitations of available modalities? Which information has been substantiated, and what remains a hypothesis or gap in knowledge? |
+| Capabilities | Can the system obtain relevant records and process them usefully? What roles do instruments, people, procedures, record transmission or storage and analysis play, and how are they coordinated? |
+| Opportunity | Given the needs and circumstances, might there be a way of obtaining useful diagnostic information where physical access makes conventional inspection difficult? What other possibilities should be explored? |
+
+Knowledge helps us understand the situation and distinguish what can reasonably be proposed from what still needs to be examined. A [system capability](../../../glossary/en/system-capability.md) cannot be inferred merely from the presence of equipment; we need to examine whether the system as a whole can perform the necessary functions. Opportunity is used here to mean a contextualised possibility of contributing to a valuable outcome. It is not in itself an [accessible transformation](../../../glossary/en/accessible-transformation.md) or a solution. Seeing circumstances in which an inspection modality might be useful does not establish that it can be used there.
+
+We can appreciate the combination of these elements by examining their relationships. Knowledge of the section of pipe to be inspected would help determine which records are relevant; that understanding, in turn, would help identify the data acquisition and analysis capabilities that need to be examined. The possibility of obtaining information in a different way would guide the exploration of alternatives, while limitations of the available means might prompt us to reconsider which transformations to investigate. The interest lies in how the contributions relate, rather than in separately listing resources or expectations.
+
+Seeking to connect knowledge, capabilities and opportunity in this example enables a hypothesis about how useful information might be obtained. The relevant accessibility and [reachability](../../../glossary/en/reachability.md) conditions would need to be examined. Even if capabilities exist, they may not be coordinated or may fail to produce information adequate for the particular need. We will examine these system conditions in greater depth in the next section.
+
+### Distinguishing process, action, outcome and evaluation
+
+Suppose that the organisation explores the possibility of remote inspection. It might need to learn more about the pipe's condition, examine the suitability of the instruments, prepare the people who would use them, and organise how the records can be accessed and analysed. These activities would form part of the effort to produce useful information. Purchasing equipment or carrying out an inspection are possible actions within that effort, but neither in itself constitutes the whole process of value construction.
+
+If the relevant conditions were established and an authorised inspection took place, it might yield adequate images, incomplete records or even unusable information. The fact of completing the inspection would not establish that the records were adequate for making a decision about the pipe's condition. And if adequate diagnostic information were obtained, that informational outcome could be evaluated without confusing it with any subsequent maintenance actions that might be decided upon or an actual improvement in the service.
+
+It is useful, therefore, to distinguish:
+
+- **Process:** how knowledge, capabilities and opportunities are combined and organised in an effort to produce valuable outcomes.
+- **Actions:** which activities are actually undertaken as part of that effort.
+- **Outcomes:** what is obtained through the actions, or what is not obtained.
+- **Evaluation:** what significance those outcomes or consequences have for stakeholders, given the relevant criteria, context, reference, horizon and evidence.
+
+The distinctions between possibility, action, outcome and [causal attribution](../../../glossary/en/causal-attribution.md) established in [Chapter 6, Sections 6.4 and 6.5](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md) are essential here. A favourable informational outcome may be valuable in its own right; it does not demonstrate that a subsequent intervention prevented failures. Other evidence would be required to support the latter claim.
+
+Moreover, information acquired when examining or using a possibility may alter our understanding of the problem. If the records obtained in the hypothetical situation proved inadequate for the intended purpose, we might need to reconsider what information is needed, which capabilities should be combined, which opportunity is being examined or even the evaluation criteria. Evaluation is not a substitute for the process of constructing value: it provides knowledge for testing and, where appropriate, revising its [assumptions](../../../glossary/en/assumption.md). Nor is it necessary to wait for a complete intervention to revise an estimate; grounds for revisiting the combination may emerge without any action being undertaken.
+
+### Relating value perspectives without turning them into stages
+
+The perspectives of [potential value](../../../glossary/en/potential-value.md), [anticipated value](../../../glossary/en/anticipated-value.md) and [realised value](../../../glossary/en/realised-value.md), explored in [Chapter 6, Section 6.3](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md), help us ask different questions during value construction.
+
+| Perspective | Question in the hypothetical situation |
+|---|---|
+| Potential value | What might the possibility of obtaining adequate information about hard-to-access sections of pipe contribute, under particular conditions and for the relevant stakeholders? |
+| Anticipated value | Given the available information, what value do we estimate might be obtained? What assumptions and uncertainties underpin that estimate? |
+| Realised value | If a capability had been developed or relevant information obtained, what value could we say had actually been realised, on the basis of which criteria and evidence, and against which reference and horizon? |
+
+These questions are related, but do not describe three successive stages of a process. Potential or anticipated value can be reassessed when new information emerges. We can evaluate an outcome already obtained while examining other possibilities, or recognise unanticipated consequences. We cannot assume that realised value is lower or higher than anticipated value. Anticipated value is an estimate, which may be qualitative or quantitative; it does not necessarily mean a mathematical expectation.
+
+Having an inspection modality available under the conditions needed for its use could itself be an outcome of capability development and an object of evaluation. Obtaining adequate information by using that modality could be another. Neither is demonstrated merely by initially recognising a possibility. In describing what value has been constructed, we therefore need to specify whether we are considering the availability of a possibility, its use or its consequences. It is not sufficient to say that a project has progressed or an opportunity has been identified.
+
+### Recognising the possible value of availability without counting the same benefit twice
+
+The relevance of having possibilities available depends on the needs, objectives and context of those evaluating them. Treatments of value in innovation management ([ISO, 2025](../back-matter/bm-06-references-and-further-reading.md#tv-ref-021)) and of the importance of human opportunities in evaluating well-being ([Sen, 1993](../back-matter/bm-06-references-and-further-reading.md#tv-ref-024)) help us consider the relevance of objects of evaluation other than immediate outcomes, within their respective domains. This does not equate Sen's human opportunities with the accessibility of a system's transformations or establish a universal valuation of all available possibilities.
+
+Suppose now, as a separate hypothetical variant from the conditions not yet established, that an organisation actually has the remote modality available under the conditions needed for its use. In evaluating what it means to have that possibility available, the organisation considers the contingent future benefit of being able to obtain adequate information about a hard-to-access section. In another evaluation concerning the modality's possible use, it includes exactly that same future benefit again.
+
+To examine whether the two valuations could be combined, it is not enough to observe that one concerns availability and the other use. We need to check which outcome or consequence is valued, for whom, relative to which reference and over which horizon. If both descriptions include the same future information, for the same stakeholder under the same evaluation conditions, they represent the same contingent benefit in two ways. Treating them as independent benefits would lead to double counting.
+
+There might also be a distinct present effect: for example, the organisation might have gained better-substantiated knowledge about which modalities it could use under different access conditions. If that present outcome were supported by evidence and a relevant criterion, it could be evaluated separately. Still, we would need to examine whether part of that evaluation already incorporates benefits of use, what costs maintaining the capability entails and what adverse consequences might arise. Distinguishing effects does not imply that they should be aggregated into a single magnitude.
+
+Similarly, if the modality remains available but is never used, the outcomes of such use have not been obtained. This does not preclude examining the possible present value of maintaining the ability to respond, nor does it guarantee that availability has positive value. Comparing the anticipated benefit with what was actually realised likewise does not make them cumulative benefits.
+
+Economics contains several concepts of option value, such as those examined by [Hanemann (1984)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-025) in the context of decisions under uncertainty. We do not use “availability value” here as a synonym for any particular economic measure of option value. Its economic appraisal and the assumptions it requires will be addressed in Section 10.4. For now, what matters is recognising what is being valued and avoiding duplication of consequences.
+
+**Short activity.** An organisation has acquired equipment that might be used to obtain information about the pipe. Staff are not yet prepared to use it, and diagnostic information is anticipated to help maintenance. Outline how knowledge, capabilities and opportunity might be connected; identify an assumption to examine, a relevant outcome to seek and the evidence needed to evaluate it. Is it reasonable to count the possibility of obtaining information and the anticipated future information as two distinct benefits?
+
+A reasoned response should recognise that acquiring the equipment does not demonstrate the system's operational capability. Knowing the information need guides the search, but does not demonstrate an accessible opportunity. Among other things, we would need to examine whether the system could coordinate the use of equipment and analysis of the records, and whether those records would be adequate for the purpose. Obtaining a diagnostic report meeting the relevant criteria might be a desirable outcome, but the anticipated benefit does not establish that it has been obtained. Before counting two benefits, we would need to examine their content, reference, affected parties, horizon and potential overlap.
+
+Value construction calls for examining how elements of a system relate to contribute to valuable outcomes. In some circumstances, needs and intended outcomes help guide that combination; in others, the capabilities and constraints we discover require us to revisit what we intend to construct. Understanding these relationships will be the subject of the next section.
+
 ## References
 
+- Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](../back-matter/bm-06-references-and-further-reading.md#tv-ref-025). University of California, Berkeley, Giannini Foundation, Working Paper 295.
 - ISO (2024). [Asset management — Vocabulary, overview and principles](../back-matter/bm-06-references-and-further-reading.md#tv-ref-022). ISO 55000:2024, 2nd edition.
 - ISO (2025). [Innovation management — Fundamentals and vocabulary](../back-matter/bm-06-references-and-further-reading.md#tv-ref-021). ISO 56000:2025, 2nd edition.
 - OECD (2021). [Applying Evaluation Criteria Thoughtfully](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023). OECD Publishing, Paris.
