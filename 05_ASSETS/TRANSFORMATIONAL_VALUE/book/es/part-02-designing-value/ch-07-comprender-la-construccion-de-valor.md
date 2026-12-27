@@ -5,7 +5,7 @@ title: "Comprender la construcción de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.7
+version: 0.8
 created: 2026-12-27
 updated: 2026-12-27
 authors: []
@@ -424,6 +424,84 @@ Si se plantea una cuestión de [equidad](../../../glossary/es/equidad.md), hay q
 Una posible respuesta examinaría el cambio de tareas para cada persona y su valoración según las condiciones concretas. Preguntaría si la disminución de trabajo presencial modifica la carga de interpretación y si los recursos y la coordinación permiten concluir el análisis a tiempo. Podrían existir desacuerdos acerca de la nueva distribución del trabajo dentro del equipo; faltaría, entre otras, la perspectiva de los usuarios que dependen del servicio. Para valorar el resultado del conjunto habría que comparar con la situación de referencia, comprobar la calidad y oportunidad de la información y, si el criterio incluye continuidad del servicio, examinar también las decisiones y actuaciones posteriores. No se puede deducir de los tres datos ni una mejora global ni un perjuicio probado para una persona o un colectivo.
 
 Las perspectivas permiten comprender mejor las consecuencias de las posibilidades que estamos considerando y las condiciones bajo las que podrían resultar valiosas. Pero esas consecuencias pueden variar con el tiempo: una modalidad que hoy contribuyera al resultado deseado podría modificar las capacidades y las posibilidades futuras del sistema. Esta dimensión temporal será objeto del apartado siguiente.
+
+## 7.5 Valor sostenible y renovación de capacidades
+
+### De un resultado valioso a su evolución
+
+En los apartados anteriores hemos examinado cómo se pueden formular resultados deseados, estudiar las contribuciones que permitirían obtenerlos y comprender sus posibles consecuencias desde distintas perspectivas. Ahora nos preguntamos qué ocurre con los resultados y con las capacidades del sistema a lo largo del tiempo.
+
+Supongamos, únicamente a efectos de este ejemplo, que mediante la configuración A de la inspección de la tubería se obtuviera información diagnóstica que cumpliera los requisitos de calidad y estuviera disponible antes de la decisión de mantenimiento. Si la evidencia confirmara este supuesto, podríamos valorar ese resultado respecto al propósito establecido, la situación de referencia, el horizonte considerado y las partes interesadas. La conclusión no demostraría que se evitó un fallo o una interrupción del servicio ni que las futuras inspecciones fueran a proporcionar información igualmente útil.
+
+Como estudiamos en el [capítulo 6](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md), el horizonte temporal forma parte del encuadre de valoración, y el [valor realizado](../../../glossary/es/valor-realizado.md) no debe confundirse con el [valor esperado](../../../glossary/es/valor-esperado.md). Aplicar estas distinciones a la evolución de un beneficio permite plantear tres preguntas:
+
+- **¿Qué beneficio se ha obtenido?** La valoración se refiere al resultado efectivamente comprobado y sus consecuencias en el horizonte examinado.
+- **¿Se ha mantenido el beneficio?** Es una pregunta sobre la continuidad observada durante un periodo posterior determinado. Requiere evidencia pertinente de ese periodo.
+- **¿En qué condiciones podría mantenerse?** Es una pregunta prospectiva: exige examinar si existen razones suficientes para esperar continuidad, considerando condiciones, costes, riesgos e incertidumbre.
+
+En la evaluación de intervenciones, la [OCDE (2021)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-023) distingue el examen de la continuación de los beneficios netos y el de las perspectivas de que continúen, atendiendo a las capacidades y condiciones que los sustentan. Utilizamos esta distinción temporal sin presuponer que las consecuencias de una intervención puedan expresarse en una única magnitud neta de valor.
+
+Un resultado no tiene por qué seguir siendo valioso indefinidamente. La información sobre el estado de una tubería puede ser adecuada para una decisión puntual y dejar de serlo para otra que debe adoptarse después de que cambien las condiciones de la instalación. Que ese beneficio tenga un alcance temporal limitado no invalida necesariamente la valoración inicial. También existen resultados cuyo propósito requiere que se mantengan o se vuelvan a obtener durante un periodo más prolongado. La duración pertinente depende de qué se pretende conseguir y de las condiciones de valoración.
+
+### Condiciones, costes y riesgos de continuidad
+
+Examinar la sostenibilidad de un beneficio supone preguntarse qué condiciones deberán concurrir para que ese beneficio continúe siendo pertinente y pueda mantenerse en el horizonte considerado. En el caso de la inspección, si se necesitan resultados diagnósticos de forma recurrente, no basta con conservar los equipos de captación: habrá que estudiar la disponibilidad de personas capaces de utilizarlos e interpretar los registros, el estado de los instrumentos, la compatibilidad de los datos, los servicios de transmisión o las alternativas y la coordinación con las decisiones de mantenimiento.
+
+Algunas de estas condiciones pueden mantenerse mediante determinadas actuaciones; otras dependen de circunstancias externas al control de la organización. Conviene distinguir las condiciones cuya satisfacción se ha comprobado de los [supuestos](../../../glossary/es/supuesto.md) acerca de su continuidad. Un servicio de comunicación disponible durante la primera inspección no garantiza su disponibilidad posterior. Tampoco una sola condición satisfecha demuestra que el conjunto pueda proporcionar los resultados requeridos.
+
+Sostener un beneficio puede exigir recursos y producir nuevas consecuencias. Por ejemplo, se necesitaría examinar el esfuerzo y el coste de mantener los instrumentos, la formación de las personas o las obligaciones asociadas a un servicio contratado. Podrían cambiar los riesgos de dependencia tecnológica, las cargas de los equipos, la utilización de recursos o las consecuencias ambientales. Un resultado favorable en un periodo no basta para justificar esas consecuencias en otro, ni permite deducir que recaigan sobre las mismas partes interesadas o que sean compensables entre sí.
+
+La norma de gestión de activos [ISO 55000:2024](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-022) ofrece, en su propio ámbito, una referencia para considerar el valor en el tiempo y los efectos positivos y negativos, financieros y no financieros. Esta atención a las distintas consecuencias es coherente con las preguntas de valoración de 7.1 y 7.4, sin convertir la norma sectorial en un criterio universal de valor.
+
+En este apartado, hablar de **valor sostenible** supone examinar en qué medida los beneficios pertinentes pueden mantenerse a lo largo del horizonte considerado, dadas las condiciones y consecuencias de sostenerlos. No equivale a perpetuar una solución, a demostrar su rentabilidad ni a evaluar exclusivamente su impacto ambiental. Los aspectos económicos, sociales y ambientales pueden ser relevantes conjuntamente, según el contexto y los criterios; su mera consideración no acredita sostenibilidad.
+
+### Mantener beneficios no equivale a conservar la capacidad de construir valor
+
+Imaginemos que los registros de una inspección siguieran siendo útiles durante el periodo en que se prepara una decisión de mantenimiento. Esa utilidad podría mantenerse aun cuando las personas que realizaron la interpretación dejaran de estar disponibles para nuevas inspecciones. El sistema podría conservar el beneficio del resultado anterior sin conservar todas las capacidades que permitieron obtenerlo.
+
+Cabe también la situación inversa: las capacidades de captar e interpretar los registros podrían mantenerse, pero la información obtenida para una decisión ya adoptada dejar de ser necesaria. La aptitud para producir nuevos resultados no prolonga automáticamente el beneficio del anterior. Y, si surge una necesidad diferente, habrá que comprobar qué capacidades serán pertinentes en las nuevas condiciones.
+
+Distinguir estas dos cuestiones es importante para la [construcción de valor](../../../glossary/es/construccion-de-valor.md). No solo interesa conocer si continúa el beneficio de un resultado existente, sino también comprender si el sistema conserva o puede desarrollar la aptitud de responder a futuras necesidades. Obtener un resultado en una ocasión no garantiza que pueda volver a obtenerse, y conservar una capacidad no implica que deba ejercerse permanentemente ni que todo ejercicio de ella genere valor.
+
+La sostenibilidad de los beneficios y la capacidad de construir valor de nuevo son cuestiones relacionadas, pero cada una requiere sus propias evidencias. La primera puede exigir, por ejemplo, comprobar si la información sigue siendo adecuada para el propósito para el que se obtuvo. La segunda requiere estudiar las contribuciones y condiciones que permitirían producir resultados pertinentes cuando vuelvan a necesitarse.
+
+### Aprender, adaptar y renovar capacidades
+
+En el [capítulo 4](../part-01-understanding-transformation/ch-04-condiciones-relaciones-y-restricciones.md) y el [capítulo 5](../part-01-understanding-transformation/ch-05-de-las-posibilidades-accesibles-a-las-trayectorias.md) vimos cómo los cambios en las condiciones y en la configuración del sistema pueden modificar las posibilidades que tiene a su alcance. Desde la perspectiva de la construcción de valor nos interesa también conocer qué puede hacer el sistema para mantener o renovar las capacidades que le permitirían responder a las necesidades.
+
+Conservar una [capacidad del sistema](../../../glossary/es/capacidad-del-sistema.md) puede requerir mantenimiento, práctica de los procedimientos, disponibilidad de medios o continuidad de relaciones de cooperación. Renovarla puede requerir incorporar conocimiento, modificar una configuración, cambiar procedimientos o desarrollar otras formas de coordinación. Por ejemplo, si cambia el formato de los registros y la interpretación deja de poder realizarse mediante el procedimiento anterior, adquirir una nueva herramienta sería solo una posible contribución: habría que comprobar si las personas disponen de los conocimientos, los medios compatibles y las condiciones para producir información pertinente.
+
+También puede aprenderse de la comparación de los resultados con lo que se pretendía conseguir. Si los registros de una inspección indicaran que una parte del análisis llegó después del momento en que era necesaria la información, esa observación podría motivar la revisión de tareas y de su coordinación. Si las modificaciones introducidas influyeran a su vez en los resultados de posteriores inspecciones y estos orientaran nuevas revisiones, existiría una relación de retorno que podría estudiarse como un [bucle de realimentación](../../../glossary/es/bucle-de-realimentacion.md). Los retardos entre cambios, resultados e información son relevantes al analizar estas relaciones, como muestra [Meadows (2008)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-007) en su tratamiento de la dinámica de sistemas. No se presupone que una revisión produzca una mejora ni que los efectos sean inmediatos.
+
+Documentar una experiencia, impartir formación o incorporar una herramienta no acredita por sí solo el aprendizaje que interesa para renovar una capacidad. Es preciso examinar si, como consecuencia de los cambios, el sistema puede actuar de una manera pertinente que antes no podía, o puede seguir actuando en condiciones que han cambiado. La renovación puede incluir sustituir o retirar una modalidad que ha dejado de responder a las necesidades, sin que necesariamente aumente el número de posibilidades accesibles.
+
+Esta atención a la renovación es parte del propósito de VALUE: desarrollar la capacidad del sistema para construir valor de forma deliberada, repetible y sostenible. Expresa una orientación de la metodología, no una eficacia demostrada. El capítulo 17 profundizará en esa capacidad y en su desarrollo; por ahora, nos interesa reconocer por qué conservar resultados y renovar las condiciones que permitirían obtener otros son cuestiones distintas.
+
+### Comparar horizontes, revisar condiciones y decidir qué sigue abierto
+
+Retomemos la situación hipotética inicial. Para organizar el análisis distinguimos un primer horizonte (H1), que abarca la inspección y la decisión a la que debe servir la información, y un horizonte posterior (H2), correspondiente a un periodo delimitado en el que surgirían nuevas necesidades de inspección y mantenimiento. H1 es un supuesto didáctico, no una inspección realizada; H2 es una previsión por contrastar. Utilizamos criterios comparables de adecuación y oportunidad de la información, sin suponer que las necesidades futuras sean idénticas.
+
+| Dimensión | H1: inspección y decisión inicial (hipótesis) | H2: nuevas inspecciones y mantenimiento (previsión por contrastar) |
+|---|---|---|
+| Resultado y beneficio | ¿Se obtendría información adecuada a tiempo para la decisión? ¿Cuál sería su utilidad comprobable? | ¿Sigue siendo útil la información inicial dentro de su alcance? ¿Se podría obtener nueva información pertinente cuando se necesite? |
+| Condiciones de continuidad | Instrumentos, competencias, comunicación, procedimiento y coordinación pertinentes, por verificar. | ¿Se mantendrán los instrumentos y los servicios? ¿Serán compatibles los registros? ¿Estarán disponibles las personas y los recursos? ¿Cambiarán las condiciones o los requisitos? |
+| Costes, riesgos y afectados | Recursos y esfuerzo para la captación y el análisis, condiciones de seguridad y cargas para quienes intervienen. | Costes de mantenimiento y formación, cambios de dependencia, riesgo de pérdida de conocimientos u obsolescencia y posibles efectos sobre equipos, usuarios o medio ambiente. |
+| Capacidad de construir valor de nuevo | ¿Puede el conjunto captar, interpretar y entregar la información bajo las condiciones de la inspección? Un resultado no prueba una aptitud repetible. | ¿Podría conservar o renovar la capacidad de responder a nuevas necesidades mediante mantenimiento, aprendizaje, alternativas de análisis o actualización de procedimientos? |
+| Evidencia | Criterios, registros de inspección y análisis, momento de entrega, referencia y utilización de la información, si existieran. | Para examinar continuidad observada, resultados documentados en el periodo pertinente; para estimarla, evidencia de condiciones, capacidades, costes, riesgos y lagunas de conocimiento. |
+
+Consideremos tres situaciones hipotéticas independientes que ayudan a interpretar la comparación:
+
+- **Condiciones y criterios que se mantienen.** El mantenimiento, la coordinación y la actualización podrían contribuir a conservar la capacidad requerida. Aun así, habría que verificar los resultados y las consecuencias durante H2 antes de afirmar que los beneficios continúan.
+- **Cambio de condiciones.** Si cambiara la interfaz de análisis o dejaran de estar disponibles ciertas competencias, la información inicial podría seguir siendo útil para la decisión a la que servía, mientras que la aptitud para una nueva inspección quedaría por comprobar. Podría investigarse la adaptación del procedimiento u otra configuración.
+- **Cambio de necesidades.** Aunque se conservara o renovara la capacidad de inspección, una nueva pregunta de mantenimiento podría requerir características diferentes de la información. Continuar utilizando la misma modalidad no garantiza su pertinencia: habría que revisar el propósito y los criterios.
+
+Estas situaciones no describen etapas sucesivas ni un pronóstico. Muestran por qué la continuidad del beneficio, las condiciones de continuidad y la capacidad del sistema merecen un examen diferenciado. Si el contexto cambia, debemos precisar qué sigue siendo comparable y qué exige otro encuadre de valoración. La revisión podría justificar mantener, adaptar, sustituir o dejar de perseguir una configuración, sin que ello equivalga todavía a seleccionarla o autorizar una actuación.
+
+**Actividad breve.** Supón que la primera inspección pudiera proporcionar información que se consideraría pertinente si se comprobara su calidad y oportunidad. Para una inspección posterior, todavía no se sabe si estarán disponibles las competencias de interpretación ni si los nuevos registros serán compatibles. Define dos horizontes de análisis, identifica una condición de continuidad, un coste o riesgo y una perspectiva afectada. Explica qué permitiría concluir la evaluación inicial, qué evidencia distinguiría la continuidad observada de la sostenibilidad prevista y qué capacidad sería necesario estudiar para determinar si puede conservarse o renovarse.
+
+Una posible respuesta limitaría la valoración inicial a la utilidad comprobada de la información respecto de la primera decisión. En el periodo posterior habría que examinar la compatibilidad de los registros y la disponibilidad efectiva de las personas que pueden interpretarlos. Actualizar los conocimientos del personal sobre los procedimientos podría implicar tiempo de formación y nuevas cargas para el equipo de análisis. La continuidad observada exigiría evidencia de la pertinencia del beneficio durante el periodo definido; una previsión requeriría justificar las condiciones, los costes, riesgos y supuestos de los que depende. La capacidad de obtener e interpretar nueva información tendría que contrastarse en su configuración y contexto, sin presentar un presupuesto de formación o la compra de un instrumento como prueba de renovación. Si cambian las necesidades, también habría que reconsiderar qué resultado se pretende obtener.
+
+Al estudiar la evolución de los beneficios y las condiciones de la construcción de valor hemos encontrado consecuencias que pueden recaer en distintas personas, equipos y organizaciones a lo largo del tiempo. ¿Quién contribuye a generar el valor, quién puede apropiárselo, cómo se distribuye y en qué circunstancias puede perderse? Estas preguntas orientan el siguiente apartado.
 
 ## Referencias
 

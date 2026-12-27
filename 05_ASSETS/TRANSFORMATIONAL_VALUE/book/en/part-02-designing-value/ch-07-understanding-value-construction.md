@@ -5,7 +5,7 @@ title: "Understanding Value Construction"
 language: en
 content_type: chapter
 status: draft
-version: 0.7
+version: 0.8
 created: 2026-12-27
 updated: 2026-12-27
 authors: []
@@ -424,6 +424,84 @@ If a question of [equity](../../../glossary/en/equity.md) arises, the normative 
 A possible answer would examine the changes in tasks for each person and how they might evaluate them given their circumstances. It would ask whether the reduction in on-site work affects the analytical workload and whether the resources and coordination enable analysis to be completed in time. There might be disagreement about the new distribution of work within the team; among others, the perspective of users who depend on the service is missing. To evaluate the outcome of the whole, it would be necessary to compare it with the reference situation, check the quality and timeliness of the information, and, if service continuity is part of the evaluation criterion, examine subsequent decisions and actions. The three pieces of information establish neither an overall improvement nor a proven disadvantage for any individual or group.
 
 These perspectives help us understand the consequences of possibilities under consideration and the conditions under which they might prove valuable. Yet these consequences may change over time: a modality that contributes to today's desired outcome could alter the system's future capabilities and possibilities. The next section examines this temporal dimension.
+
+## 7.5 Sustainable value and the renewal of capabilities
+
+### From a valuable outcome to its evolution
+
+In the preceding sections we examined how to formulate desired outcomes, investigate the contributions that might enable them to be obtained and understand their potential consequences from different perspectives. We now ask what happens to outcomes and to system capabilities over time.
+
+Suppose, solely for the purposes of this example, that using configuration A for the pipe inspection provided diagnostic information meeting quality requirements and available before the maintenance decision. If evidence confirmed this assumption, we could evaluate that outcome against the established purpose, the reference situation, the time horizon considered and the relevant stakeholders. The conclusion would not demonstrate that a failure or disruption had been averted, or that future inspections would provide equally useful information.
+
+As we studied in [Chapter 6](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md), the time horizon is part of the evaluation frame, and [realised value](../../../glossary/en/realised-value.md) should not be confused with [anticipated value](../../../glossary/en/anticipated-value.md). Applying these distinctions to the evolution of a benefit raises three questions:
+
+- **What benefit has been obtained?** Evaluation concerns the outcome actually established and its consequences within the horizon examined.
+- **Has the benefit continued?** This is a question about observed continuation during a defined subsequent period. It requires relevant evidence from that period.
+- **Under what conditions might it continue?** This is a prospective question: it involves examining whether there are sufficient reasons to expect continuation, taking account of conditions, costs, risks and uncertainty.
+
+In intervention evaluation, the [OECD (2021)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023) distinguishes examining the continuation of net benefits from their prospects for continuing, attending to the capabilities and conditions that support them. We use this temporal distinction without presuming that the consequences of an intervention can be expressed as a single net magnitude of value.
+
+An outcome does not have to remain valuable indefinitely. Information about the condition of a pipe may be adequate for a particular decision and become unsuitable for a later decision if the circumstances of the installation have changed. The limited duration of that benefit does not necessarily invalidate the initial evaluation. Other outcomes serve a purpose that requires them to be sustained or obtained repeatedly over a longer period. The relevant duration depends on what is intended and the conditions of evaluation.
+
+### Conditions, costs and risks of continuation
+
+Examining the sustainability of a benefit involves asking which conditions must hold for it to remain relevant and continue over the horizon considered. In the inspection case, if diagnostic outcomes are needed repeatedly, retaining the acquisition equipment is insufficient: we would need to investigate the availability of people able to use it and interpret the records, instrument condition, data compatibility, transmission services or alternatives, and coordination with maintenance decisions.
+
+Some of these conditions may be maintained through particular actions; others depend on circumstances outside the organisation's control. It is important to distinguish conditions that have been established from [assumptions](../../../glossary/en/assumption.md) about their continuation. A communications service available during the first inspection does not guarantee its later availability. Nor does establishing a single condition demonstrate that the system as a whole can provide the required outcomes.
+
+Sustaining a benefit may require resources and have new consequences. For instance, the effort and cost of maintaining instruments, training personnel or meeting the obligations of a contracted service would need to be examined. Technological dependency risks, team workloads, resource use or environmental consequences might change. A favourable outcome in one period does not suffice to justify those consequences in another, or demonstrate that they affect the same stakeholders or can compensate for one another.
+
+The asset management standard [ISO 55000:2024](../back-matter/bm-06-references-and-further-reading.md#tv-ref-022) provides, within its own field, a reference for considering value over time and positive and negative, financial and non-financial effects. Attending to different consequences in this way is consistent with the evaluative questions in 7.1 and 7.4, without treating a sector-specific standard as a universal value criterion.
+
+In this section, discussing **sustainable value** means examining the extent to which relevant benefits can continue over the horizon considered, given the conditions and consequences of sustaining them. It is not equivalent to perpetuating a solution, demonstrating its profitability or evaluating its environmental impact alone. Economic, social and environmental aspects may all be relevant, depending on context and criteria; merely considering them does not establish sustainability.
+
+### Continuing benefits is not the same as retaining the capability to construct value
+
+Imagine that inspection records remained useful during the period in which a maintenance decision was being prepared. That usefulness might continue even if the people who interpreted the records were no longer available for new inspections. The system might retain the benefit of the previous outcome without retaining all the capabilities that enabled it to obtain that outcome.
+
+The reverse is also possible: the capabilities for acquiring and interpreting records might be retained, but information obtained for a decision already made might no longer be needed. The aptitude to produce new outcomes does not automatically prolong the benefit of the previous one. And if a different need arises, it will be necessary to establish which capabilities are relevant under the new conditions.
+
+Distinguishing these questions matters for [value construction](../../../glossary/en/value-construction.md). We are interested not only in whether the benefit of an existing outcome continues, but also in whether the system retains or can develop the aptitude to respond to future needs. Obtaining an outcome once does not guarantee that it can be obtained again, and retaining a capability does not mean that it must be exercised continually or that exercising it always produces value.
+
+Sustaining benefits and retaining the capability to construct value again are related questions, but each requires evidence of its own. The former may require checking whether information remains adequate for the purpose for which it was obtained. The latter requires examining the contributions and conditions that might enable relevant outcomes to be produced when they are needed again.
+
+### Learning, adapting and renewing capabilities
+
+In [Chapter 4](../part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md) and [Chapter 5](../part-01-understanding-transformation/ch-05-from-accessible-possibilities-to-trajectories.md), we saw how changes in the conditions and configuration of a system can alter its accessible possibilities. From the perspective of value construction, we are also interested in what the system can do to maintain or renew the capabilities that would enable it to respond to needs.
+
+Retaining a [system capability](../../../glossary/en/system-capability.md) may require maintenance, practice of procedures, the availability of means or continuing cooperative relationships. Renewing it may require incorporating knowledge, changing a configuration, modifying procedures or developing other forms of coordination. For instance, if the record format changed and the previous procedure no longer enabled interpretation, acquiring a new tool would be only one possible contribution: we would need to establish whether people had the knowledge, compatible means and conditions to produce relevant information.
+
+Learning may also arise from comparing outcomes with what was intended. If inspection records indicated that part of the analysis was completed after the information was needed, that observation might prompt a review of tasks and their coordination. If changes made in turn influenced the outcomes of later inspections and those outcomes informed subsequent reviews, there would be a return relationship that could be examined as a [feedback loop](../../../glossary/en/feedback-loop.md). Delays between changes, outcomes and information matter in analysing such relationships, as [Meadows (2008)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-007) illustrates in her treatment of system dynamics. We do not presume that a review produces an improvement or that effects are immediate.
+
+Documenting an experience, providing training or introducing a tool does not in itself establish the learning needed to renew a capability. We must examine whether, as a consequence of changes, the system is able to act in a relevant way that was previously unavailable or continue acting under changed conditions. Renewal may include replacing or withdrawing a modality that no longer meets needs, without necessarily increasing the number of accessible possibilities.
+
+This attention to renewal is part of VALUE's purpose: developing the capability of a system to construct value deliberately, repeatedly and sustainably. It expresses the orientation of the methodology, not demonstrated effectiveness. Chapter 17 will explore that capability and its development in greater depth; for now, the aim is to recognise why retaining outcomes and renewing the conditions for obtaining others are distinct questions.
+
+### Comparing horizons, revisiting conditions and identifying open questions
+
+Let us return to the initial hypothetical situation. To organise the analysis, we distinguish a first horizon (H1), covering the inspection and the decision that requires the information, and a later horizon (H2), covering a defined period in which new inspection and maintenance needs would arise. H1 is a didactic assumption, not a completed inspection; H2 is a prospective assessment to be tested. We use comparable criteria of information adequacy and timeliness, without assuming that future needs are identical.
+
+| Dimension | H1: initial inspection and decision (hypothesis) | H2: subsequent inspections and maintenance (prospective assessment to be tested) |
+|---|---|---|
+| Outcome and benefit | Would adequate information be obtained on time for the decision? What would its demonstrable usefulness be? | Does the initial information remain useful within its scope? Could new relevant information be obtained when needed? |
+| Conditions for continuation | Relevant instruments, skills, communications, procedure and coordination, to be verified. | Will instruments and services be maintained? Will records be compatible? Will people and resources be available? Will conditions or requirements change? |
+| Costs, risks and affected parties | Resources and effort for acquisition and analysis, safety conditions and workloads for participants. | Maintenance and training costs, changes in dependency, risks of knowledge loss or obsolescence, and possible consequences for teams, users or the environment. |
+| Capability to construct value again | Can the whole acquire, interpret and deliver information under the inspection conditions? One outcome does not demonstrate a repeatable aptitude. | Could the capability to respond to new needs be retained or renewed through maintenance, learning, alternative means of analysis or updated procedures? |
+| Evidence | Criteria, inspection and analysis records, time of delivery, reference situation and use of information, if available. | For observed continuation, documented outcomes during the relevant period; for a prospective assessment, evidence of conditions, capabilities, costs, risks and gaps in knowledge. |
+
+Consider three independent hypothetical situations that help interpret the comparison:
+
+- **Conditions and criteria remain unchanged.** Maintenance, coordination and updating might contribute to retaining the required capability. Even so, outcomes and consequences in H2 would need to be verified before claiming that benefits continue.
+- **Conditions change.** If the analytical interface changed or particular skills ceased to be available, the initial information might remain useful for the decision it served, while the aptitude for a further inspection would still need to be established. Adaptation of the procedure or another configuration could be investigated.
+- **Needs change.** Even if inspection capability were retained or renewed, a new maintenance question might require different characteristics of information. Continuing to use the same modality does not guarantee its relevance: the purpose and criteria would need to be revisited.
+
+These situations are neither successive stages nor a forecast. They show why benefit continuation, the conditions for continuation and the system's capability merit separate examination. If the context changes, we must specify what remains comparable and what requires a different evaluation frame. Review might justify retaining, adapting, replacing or ceasing to pursue a configuration, without yet selecting it or authorising action.
+
+**Short activity.** Suppose that the first inspection provided information that would be considered relevant if its quality and timeliness were established. For a subsequent inspection, it is not yet known whether the necessary interpretation skills will be available or whether new records will be compatible. Define two analytical horizons, identify a condition for continuation, a cost or risk and an affected perspective. Explain what the initial evaluation would establish, what evidence would distinguish observed continuation from prospective sustainability, and what capability would need to be examined to determine whether it can be retained or renewed.
+
+A possible answer would limit the initial evaluation to the established usefulness of the information for the first decision. In the later period, the compatibility of the records and the actual availability of people able to interpret them would need to be examined. Updating their knowledge of procedures might require training time and create new workloads for the analysis team. Observed continuation would require evidence of the relevance of the benefit over the defined period; a prospective assessment would need to justify the conditions, costs, risks and assumptions on which it depends. The capability to obtain and interpret new information would need to be tested in its configuration and context, without presenting a training budget or instrument purchase as evidence of renewal. If needs change, the desired outcome would also need reconsideration.
+
+In examining how benefits and the conditions for value construction evolve, we have encountered consequences that may fall on different individuals, teams and organisations over time. Who contributes to creating value, who can capture it, how is it distributed and under what circumstances might it be lost? These questions guide the next section.
 
 ## References
 
