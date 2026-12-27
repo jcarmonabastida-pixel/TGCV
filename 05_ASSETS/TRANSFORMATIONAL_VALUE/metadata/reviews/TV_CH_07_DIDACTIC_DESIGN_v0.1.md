@@ -1,9 +1,9 @@
 # Chapter 7 — Didactic Design / Capítulo 7 — Diseño didáctico
 
 **ID:** TV-CH-07-DESIGN-001  
-**Version:** 0.8  
+**Version:** 0.9  
 **Date:** 2026-12-27  
-**Status:** §§2.1–2.2 AND §§2.3.1–2.3.5 (§§7.1–7.5) APPROVED BY OWNER; TV-TERM-044 APPROVED; §2.3.6 (§7.6) CANDIDATE FOR OWNER APPROVAL; §§2.3.7–2.7 pending. No manuscript drafting.  
+**Status:** §§2.1–2.2 AND §§2.3.1–2.3.6 (§§7.1–7.6) APPROVED BY OWNER; TV-TERM-044 APPROVED; §2.3.7 (§7.7) CANDIDATE FOR OWNER APPROVAL; §§2.3.8, 2.4–2.7 pending. No manuscript drafting.  
 **Baseline:** `43bedf0ff0aaec38a28bd00561fc98ad3ce0720a`; owner-approved [source map and terminology scope](TV_CH_07_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1 and subsequent approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC v1.5](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow v0.28](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 6 didactic design precedent](TV_CH_06_DIDACTIC_DESIGN_v0.1.md).
 
@@ -938,3 +938,131 @@ Las dos vistas aportan aprendizajes complementarios y no deben combinarse en un 
 | Producción | Solo propuesta particular; pendiente aprobación; sin manuscrito, assets definitivos, ejecución o publicación. |
 
 **Decisión solicitada / Decision requested:** aprobar diseño de §7.6, cuatro subunidades, ejemplos A/A3/B, actividad y propuestas de ilustraciones C7-ILL-PROP-06A/B. Tras aprobación se registrará y diseñará §2.3.7 — §7.7 Construir, evaluar y medir valor: distinciones necesarias / Constructing, evaluating and measuring value: necessary distinctions. Resto de §§2.3.7–2.7 pendientes; no autoriza manuscrito, producción gráfica definitiva, ejecución ni publicación.
+
+
+#### 8. Registro de aprobación de §2.3.6 / Owner approval record
+
+**2026-12-27 — APPROVED.** Dirección responde «Aprobado 7.6» a la solicitud expresa de aprobación del diseño v0.8 (commit `ae63aac808bbdc24a77fe0db7ac146c02afcf00a`), incluidos cuatro subunidades, ejemplos A/A3/B, actividad y propuestas de ilustración C7-ILL-PROP-06A/B cuyas vistas previas ES/EN fueron entregadas. Se conserva el alcance del modelo económico, sus reservas y TR06-14 principal abierto. Aprobación del diseño, no del manuscrito, producción gráfica definitiva, ejecución o publicación. / Owner approves §7.6 design, examples, activity and bilingual illustration proposals; the model's scope and reservations and the open primary transfer TR06-14 are preserved. No manuscript, final artwork, execution or publication authorised.
+
+### 2.3.7 §7.7 — Construir, evaluar y medir valor: distinciones necesarias / Constructing, evaluating and measuring value: necessary distinctions
+
+**Estado / Status:** CANDIDATE FOR OWNER APPROVAL. C7-S07a–c; OA7.8; TR06-01/11/16 secondary.
+
+#### 1. Propósito y evidencia / Purpose and evidence
+
+**ES:** Enseñar al lector a distinguir el proceso de construcción de valor, la medición de propiedades o resultados y su evaluación contextual, reconociendo que una medición fiable informa un juicio pero no lo sustituye. Comprender qué se está midiendo, con qué referencia, criterio y umbral (cuando proceda), qué evidencia falta y qué puede concluirse de ella. Integrar efectos cualitativos, cuantitativos no monetarios y monetarios sin exigir una unidad común ni deducir atribución causal de datos observados.
+
+**EN:** Enable readers to distinguish the process of value construction, the measurement of properties or outcomes and their contextual evaluation, recognising that reliable measurement informs but does not replace judgement. Understand what is being measured, with what reference, criterion and threshold (where appropriate), what evidence is missing and what it can support. Integrate qualitative, non-monetary quantitative and monetary effects without requiring a common unit or inferring causal attribution from observations.
+
+**OA7.8 (approved, maintained):** Interpreta valores observados, umbrales y datos faltantes; explica por qué idéntico indicador puede sustentar valoraciones distintas y cuáles requieren evaluación adicional. / Interprets observed values, thresholds and missing data; explains why an identical indicator reading may support different evaluations and which questions require additional evaluation.
+
+#### 2. Secuencia conceptual / Conceptual sequence
+
+| Cobertura | ES | EN |
+|---|---|---|
+| C7-S07a (F/M) | **Construcción, medición y evaluación.** Recuperar TV-TERM-044 y CH06 §§6.1–5. Construcción: proceso de combinar conocimiento, capacidades y oportunidades para producir resultados valiosos en contexto; la acción no garantiza éxito. Medición: obtención de valor numérico de una propiedad mediante procedimiento definido; el dato operacional debe interpretarse respecto a la propiedad, unidad, alcance y momento. Evaluación: juicio fundamentado respecto a criterios, evidencia, afectados, referencia y horizonte. Estos procesos pueden interactuar antes, durante y después de una intervención; no son tres fases rígidas de VALUE ni una cadena de causalidad. | **Construction, measurement and evaluation.** Recall TV-TERM-044 and CH06 §§6.1–5. Construction: process of combining knowledge, capabilities and opportunities to produce outcomes valued in context; action does not guarantee success. Measurement: obtaining a numerical value for a property through a specified procedure; interpret operational data in relation to property, unit, scope and time. Evaluation: reasoned judgement against criteria, evidence, affected parties, reference and time horizon. These processes may interact before, during and after an intervention; not three rigid VALUE phases or a causal chain. |
+| C7-S07a (F/M) | **Criterio, indicador y umbral.** El criterio explicita qué aspecto del resultado importa para la valoración (p. ej., oportunidad temporal); el indicador representa una propiedad o señal pertinente (p. ej., duración hasta disponibilidad del informe); una lectura es el dato obtenido, no el criterio; un umbral, si se justifica, establece una condición o nivel de aceptabilidad para una lectura o estado. No todo criterio exige umbral, un umbral no es por defecto restricción no compensable, ni todos los indicadores representan íntegramente el criterio. Separar situación de referencia, horizonte y objetivo/umbral. | **Criterion, indicator and threshold.** The criterion specifies the aspect of an outcome that matters to evaluation (e.g. timeliness); the indicator represents a relevant property or signal (e.g. duration until the report is available); a reading is the obtained datum, not the criterion; a threshold, if justified, specifies an acceptability condition or level for a reading or state. Not every criterion requires a threshold, thresholds are not inherently non-compensable constraints, and indicators need not fully represent the criterion. Separate reference situation, time horizon and objective/threshold. |
+| C7-S07b (K) | **Pluralidad de evidencias.** Ejemplificar datos de tipo cualitativo, cuantitativo no monetario y monetario; distinguir medir una propiedad y recabar evidencia cualitativa; el dato faltante no es cero ni prueba de ausencia de efecto. Evaluar fiabilidad, pertinencia, comparabilidad y suficiencia de evidencia respecto de la pregunta; desagregar efectos por afectados, horizonte y criterio, reconocer incertidumbre y restricciones, sin monetización ni agregación universal. | **Plurality of evidence.** Illustrate qualitative, non-monetary quantitative and monetary evidence; distinguish measuring a property from collecting qualitative evidence; missing data are not zero or proof of no effect. Consider reliability, relevance, comparability and sufficiency of evidence for the question; disaggregate effects by affected party, horizon and criterion, acknowledge uncertainty and constraints without universal monetisation or aggregation. |
+| C7-S07c (F) | **Límites de la conclusión.** Una lectura no acredita la calidad de la totalidad del resultado, una mejora respecto a referencia ni impacto atribuible sin evidencia adicional. Recuperar CH06 §6.5 (asociación, contrafactual, contribución y atribución causal). No volver a enseñar métodos causales ni inferir la eficacia de VALUE. Criterios y medidas podrán revisarse con evidencia justificada; no ajustar umbrales retroactivamente para declarar éxito. | **Limits of the conclusion.** A reading does not establish overall outcome quality, an improvement over a reference, or attributable impact without additional evidence. Recall CH06 §6.5 (association, counterfactual, causal contribution and attribution). Do not reteach causal methods or infer VALUE effectiveness. Criteria and measures can be revisited with justified evidence; do not retrospectively shift thresholds to declare success. |
+
+No crear nuevos apartados numerados ni nueva teoría de medición; la primera cobertura se despliega en dos momentos didácticos para distinguir conceptos y su uso. / No new numbered sections or measurement theory; the first coverage is presented in two didactic steps to distinguish concepts and their use.
+
+#### 3. Aplicación comparativa al caso conductor / Comparative application to the running case
+
+**Variante sintética D, no hecho observado, no plazo técnico recomendado.** Retomar el informe de inspección de la tubería. Sea la hipótesis didáctica de registro válido de 8 horas transcurridas desde la finalización de la inspección hasta la disponibilidad del informe para el responsable de mantenimiento. Ambas situaciones comparadas emplean exactamente esa definición, unidad y lectura; se supone el registro fiable solo para el ejercicio. No se presupone calidad diagnóstica, utilidad efectiva o decisión de mantenimiento. Se contrasta el mismo dato en dos contextos hipotéticos alternativos, no dos eventos reales ni un cambio retroactivo de criterio. Los umbrales ilustrativos se fijan antes de evaluar y son tiempos máximos elegidos para cada decisión, no normas ni límites de seguridad. / Synthetic didactic variant, no observed fact, no recommended technical deadline. Recall the pipeline inspection report. Assume a valid record of 8 elapsed hours from completion of inspection until the report is available to the maintenance decision-maker. Both compared situations use the exact same definition, unit and reading; assume a reliable record only for the exercise. Do not assume diagnostic quality, effective usefulness or a maintenance decision. Compare the same datum in two hypothetical alternative contexts, not two actual events or retrospectively changed criteria. Illustrative thresholds are specified before evaluation and are maximum times selected for each decision, not standards or safety limits.
+
+| Elemento / Element | Contexto A: planificación / Context A: planning | Contexto B: decisión prioritaria / Context B: priority decision |
+|---|---|---|
+| Actor / Actor | Responsable de mantenimiento / Maintenance decision-maker | Responsable de mantenimiento / Maintenance decision-maker |
+| Criterio / Criterion | Oportunidad temporal para decidir / Timeliness for decision-making | Oportunidad temporal para decidir / Timeliness for decision-making |
+| Indicador / Indicator | Horas desde fin de inspección hasta informe disponible / Hours from inspection completion to report availability | El mismo / The same |
+| Lectura supuesta / Assumed reading | 8 h | 8 h |
+| Umbral contextual / Contextual threshold | ≤24 h | ≤4 h |
+| Juicio limitado / Limited judgement | Cumple ese umbral / Meets that threshold | No cumple ese umbral / Does not meet that threshold |
+| Lo que no se conoce / What remains unknown | Calidad del diagnóstico, comparador previo, utilidad para decidir, costes, riesgos, efectos sobre terceros, continuidad. / Diagnostic quality, previous comparator, usefulness for decision, costs, risks, effects on third parties, continuation. | Las mismas preguntas, sin prescribir actuación. / Same questions, without prescribing action. |
+
+8 ≤ 24 y 8 > 4: comparaciones correctas, no valoraciones completas. El tiempo es un indicador pertinente de un aspecto del criterio; la calidad de información, por ejemplo, es una dimensión distinta. Una decisión en el contexto A podría no ser adecuada si el informe es inservible; B no prueba que la transformación deba descartarse universalmente. El resultado evaluable depende del contexto, no del porcentaje de cumplimiento agregado ni de una etiqueta absoluta de éxito. No hay observación de referencia o contrafactual: no expresar mejora, ahorro o efecto causal medido. / Correct comparisons, not complete evaluations. Time is a relevant indicator of an aspect of the criterion; information quality, for example, is a different dimension. A decision in context A might not be adequate if the report is unusable; B does not prove that the transformation should be universally rejected. The evaluable outcome depends on context, not an aggregated compliance percentage or absolute success label. No reference observation or counterfactual: do not express a measured improvement, savings or causal effect.
+
+**Extensión de la evidencia / Evidence extension:** ¿Qué proceso se pretende realizar o mejorar? ¿Qué registros confirmarían la duración (marcas temporales y definición de inicio/fin)? ¿Qué información adicional permitiría juzgar esos resultados y sus efectos? Recuperar 7.3–7.6 para aportar las siguientes dimensiones, todas hipotéticas o por precisar. / What process is intended or being improved? What records would confirm the duration (timestamps and start/end definition)? What additional information could support evaluation of outcomes and effects? Recall 7.3–7.6 for the following dimensions, all hypothetical or to be specified.
+
+| Pregunta / Question | Tipo de evidencia pertinente, no resultado / Relevant evidence type, not result |
+|---|---|
+| ¿Permite el informe responder la pregunta diagnóstica? / Does the report address the diagnostic question? | Evidencia cualitativa: revisión técnica del contenido, carencias y condiciones de uso; criterios explícitos de adecuación, además de medidas de calidad si proceden. / Qualitative evidence: technical review of contents, shortcomings and conditions of use; explicit adequacy criteria, plus quality measurements where appropriate. |
+| ¿Qué exposición y carga soportan distintos trabajadores? / What exposure and workload do different workers bear? | Registros cuantitativos no monetarios, p. ej., duración de exposición o carga de trabajo por rol, y evaluación cualitativa de riesgos; no equiparar horas a daño o trasladar riesgos mediante simple compensación. / Non-monetary quantitative records, e.g. exposure time or workload by role, and qualitative risk assessment; do not equate hours with harm or assume risks can be compensated by transfers. |
+| ¿Qué recursos económicos consume el proceso? / What economic resources does the process consume? | Registros monetarios de costes relevantes, especificando frontera, referencia y horizonte; no presuponer ahorro, doble contabilización ni monetización de todos los efectos. / Monetary records of relevant costs, specifying boundary, reference and horizon; do not assume savings, double-count or monetise all effects. |
+| ¿El cambio produjo una diferencia atribuible? / Did the change produce an attributable difference? | Comparación con referencia pertinente, explicación de alternativas y evidencia acorde con la pregunta causal; no basta el dato de 8 h ni comparación con el umbral. / Relevant reference comparison, explanation of alternatives and evidence appropriate to the causal question; neither the 8 h reading nor threshold comparison suffices. |
+
+No convertir este cuadro en una matriz de evaluación operativa ni conjunto de indicadores definitivo: §§9.4,13–14 determinan operacionalización, evidencia y evaluación. / Do not convert this table into an operational appraisal matrix or definitive indicator set: §§9.4,13–14 address operationalisation, evidence and evaluation.
+
+#### 4. Actividad de aprendizaje / Learning activity
+
+| Tarea / Task | Evidencia de comprensión / Evidence of understanding |
+|---|---|
+| Clasificar construcción, medición y evaluación en el ejemplo. / Classify construction, measurement and evaluation in the example. | Distingue proceso que habilita/proporciona información, procedimiento y lectura de tiempo, y juicio sobre el criterio; no confunde la disponibilidad del informe con calidad o valor demostrado. / Distinguishes process enabling/providing information, procedure and time reading, and judgement against the criterion; does not confuse report availability with quality or demonstrated value. |
+| Distinguir criterio, indicador, lectura, umbral y referencia; explicar por qué A y B difieren. / Distinguish criterion, indicator, reading, threshold and reference; explain why A and B differ. | El dato 8 h es el mismo; 8≤24 cumple y 8>4 incumple únicamente el umbral respectivo. La referencia comparativa aún falta; umbral no es comparador ni valor agregado. / The reading 8 h is unchanged; 8≤24 meets and 8>4 fails only the respective threshold. Comparative reference is still missing; threshold is neither comparator nor aggregate value. |
+| Señalar una evidencia cualitativa, una medida no monetaria y un registro monetario, actores afectados y horizonte. / Identify qualitative evidence, a non-monetary measure and a monetary record, affected actors and horizon. | Propone información pertinente, señala qué faltaría y distingue naturaleza de efectos; no asigna cero a datos faltantes ni pesos universales. / Proposes relevant information, states what is missing and distinguishes effect types; does not assign zero to missing data or universal weights. |
+| ¿Permite concluir que la nueva modalidad es mejor o produjo la diferencia? / Can one conclude the new modality is better or caused the difference? | No; exige comparar referencia, otras dimensiones, criterios y evidencia de atribución adecuada; comunicar límites sin presumir eficacia. / No; requires reference comparison, other dimensions, criteria and appropriate attribution evidence; communicate limits without assuming effectiveness. |
+
+#### 5. Terminología, fuentes y anclajes / Terminology, sources and anchors
+
+Tratamiento contextual de criterio, indicador, medición, evaluación y umbral para este ejemplo. Se enlazan los términos aprobados, sin nueva definición canónica de valor ni IDs de glosario; eventual candidato recurrente se considerará en diseño 9.4/13 previa aprobación específica. / Contextual treatment of criterion, indicator, measurement, evaluation and threshold for this example. Link approved terms, no new canonical definition of value or glossary IDs; any recurring candidate will be examined in 9.4/13 design subject to specific approval.
+
+| ES | EN |
+|---|---|
+| [construcción de valor](../../glossary/es/construccion-de-valor.md) | [value construction](../../glossary/en/value-construction.md) |
+| [supuesto](../../glossary/es/supuesto.md) | [assumption](../../glossary/en/assumption.md) |
+| [requisito](../../glossary/es/requisito.md) | [requirement](../../glossary/en/requirement.md) |
+| [objetivo de rendimiento](../../glossary/es/objetivo-de-rendimiento.md) | [performance objective](../../glossary/en/performance-objective.md) |
+| [preferencia](../../glossary/es/preferencia.md) | [preference](../../glossary/en/preference.md) |
+| [parte interesada](../../glossary/es/parte-interesada.md) | [stakeholder](../../glossary/en/stakeholder.md) |
+| [valor potencial](../../glossary/es/valor-potencial.md) | [potential value](../../glossary/en/potential-value.md) |
+| [valor esperado](../../glossary/es/valor-esperado.md) | [anticipated value](../../glossary/en/anticipated-value.md) |
+| [valor realizado](../../glossary/es/valor-realizado.md) | [realised value](../../glossary/en/realised-value.md) |
+| [contrafactual](../../glossary/es/contrafactual.md) | [counterfactual](../../glossary/en/counterfactual.md) |
+| [contribución causal](../../glossary/es/contribucion-causal.md) | [causal contribution](../../glossary/en/causal-contribution.md) |
+| [atribución causal](../../glossary/es/atribucion-causal.md) | [causal attribution](../../glossary/en/causal-attribution.md) |
+| [identificación causal](../../glossary/es/identificacion-causal.md) | [causal identification](../../glossary/en/causal-identification.md) |
+| [distribución del valor](../../glossary/es/distribucion-del-valor.md) | [value distribution](../../glossary/en/value-distribution.md) |
+| [equidad](../../glossary/es/equidad.md) | [equity](../../glossary/en/equity.md) |
+
+| Cobertura | Fuente y límite |
+|---|---|
+| C7-S07a (F/M) | CH06 §§6.1–5,6.9; Lifecycle v0.4 §§2–3, principios 6,7,10 como compromisos metodológicos y no leyes probadas; TV-REF-021 ISO 56000:2025 §§3.8.2–4 y nota 5 a §3.7.7 (innovación); TV-REF-022 ISO 55000:2024 §3.3.24 nota 1 (gestión de activos, valor numérico vs valoración); TV-REF-023 OECD (2021) caps.2–4 sobre uso contextual de criterios de evaluación. No adoptar estándares sectoriales como definiciones TGCV o normas VALUE; no introducir escala universal. |
+| C7-S07b (K) | CH06 §§6.2,6.7; TV-REF-023 caps.2–4; TV-REF-028 Green Book cap.6 tipos de costes y beneficios, cap.7 efectos distributivos (evaluación pública ex ante en su ámbito); distingue tipos de efecto y criterios, sin obligación de monetizar, tasa, suma común, pesos universales o prueba observacional de impacto. |
+| C7-S07c (F) | CH06 §§6.4–5,6.9; Lifecycle §3 principio 10; TV-REF-023 alcance de criterios, no demostración causal. Preservar referencia, procedencia de la observación, pertinencia y suficiencia, distinguir resultados e impacto. No anticipar técnicas de CH13–14 ni resolver C10. |
+
+Mapa aprobado v0.3 §4, pasajes y reservas de acceso anteriores se conservan; se contrastaron su blob `eda0c8ec52acc9fd35c81c10361f777c9522aa7b`, Lifecycle v0.4 `668870ae63d91c97813404f0356a6c639bb5ec75` y registro de transferencias `f2e1e1692eda4b77aa2b5ca7653f8d2b9686f457` en la base aprobada. No se declara nueva lectura íntegra de las fuentes externas ni alta bibliográfica. Manuscrito ES/EN deberá vincular referencias finales según regla aprobada.
+
+| Transferencia | Primaria / Primary | 7.7 (secundario / secondary) |
+|---|---|---|
+| TR06-01 | 9.4 | Diferenciar criterio, indicador y umbral; no fijar método operativo. / Distinguish criterion, indicator and threshold; no operational method. |
+| TR06-11 | 14.3 | Distintas clases de consecuencias y evidencia; no tasa, monetización obligatoria ni agregado. / Different types of effects and evidence; no rate, mandatory monetisation or aggregate. |
+| TR06-16 | 14.2 | Considerar afectados, distribución, pluralidad y límites de agregación/compensación; no fórmula normativa. / Consider affected parties, distribution, plurality and aggregation/compensation limits; no normative formula. |
+
+Sin cierre ni reasignación de transferencias; 17 abiertas, C10 abierta, TR06-14 permanece 7.6 y aplicación 14.3. No se anticiparán A1, técnicas de evidencia, índices CCV/IVS ni procedimientos de valoración de CH13–14. / No transfers closed or reassigned; all 17 and C10 open; TR06-14 stays in 7.6 with application in 14.3. Do not anticipate A1, evidence methods, CCV/IVS indices or appraisal procedures of CH13–14.
+
+#### 6. Propuesta de ilustración / Illustration proposal
+
+**C7-ILL-PROP-07 (identificador provisional, no TV-DIA): Una misma medida, dos juicios contextuales / One measurement, two contextual judgements.**
+
+Una lectura hipotética compartida de 8 h, definida como tiempo desde fin de inspección hasta disponibilidad del informe, correspondiente al mismo indicador de oportunidad temporal, se contrasta en dos contextos. Representar las dos comparaciones en escalas lineales idénticas 0–24 h, con marca de lectura de 8 h (misma posición), umbral A en 24 h y B en 4 h, etiquetados con unidades y texto «cumple ese umbral» y «no cumple ese umbral». No sombrear como zonas de valor total, peligro o autorización; usar formas/etiquetas además del color. Nota inferior: «El dato no basta para valorar la calidad, los costes, los riesgos o la atribución causal». No mostrar métrica universal ni semáforo de valor global. Diferente de Fig. 7.1 propuesta de perspectivas, 7.2 propuesta de proceso, 7.4 efectos por actores, 7.5 horizontes y 7.6A reparto: aquí se aísla deliberadamente una misma lectura, criterio, umbral contextual y juicio limitado. Los tiempos se indican como supuestos didácticos y no recomendaciones técnicas o de seguridad.
+
+- **Pie ES:** La misma lectura de un indicador puede cumplir un umbral en un contexto y no cumplirlo en otro. La evaluación depende del criterio, el contexto y la evidencia; cumplir el umbral no demuestra que se haya construido valor ni que el resultado sea atribuible a la intervención.
+- **Caption EN:** The same indicator reading may meet a threshold in one context and fail to meet it in another. Evaluation depends on the criterion, context and evidence; meeting the threshold does not demonstrate value construction or that the outcome is attributable to the intervention.
+- **Alt ES:** Se comparan dos escalas de tiempo idénticas con lectura hipotética de ocho horas desde fin de inspección hasta informe disponible. En planificación, el umbral de 24 horas se cumple; en decisión prioritaria, el umbral de 4 horas no se cumple. No son plazos técnicos reales y no se conoce la calidad del informe, costes, riesgos ni atribución causal.
+- **Alt EN:** Two identical time scales compare a hypothetical reading of eight hours from inspection completion to report availability. For planning, a 24-hour threshold is met; for a priority decision, a 4-hour threshold is not met. These are not actual technical deadlines and report quality, costs, risks and attribution are unknown.
+
+Única propuesta particular de 7.7. La figura complementa el cuadro de otras evidencias sin duplicarlo. Previews ES/EN, numeración/registro TV-DIA, producción accesible, anclaje y verificación en §2.4 y fase de ilustraciones pendientes. / One section-specific proposal. Figure complements the evidence table without duplicating it. Bilingual previews only; final ID, production, anchoring and verification pending.
+
+#### 7. Control de diseño y siguiente puerta / Design control and next gate
+
+| Control | Resultado de propuesta |
+|---|---|
+| OA7.8 | Distinciones verificadas mediante lectura 8 h, umbrales 24/4, evidencia faltante, muestra no monetaria/monetaria/cualitativa y límites causales. |
+| C7-S07a–c | Trazados al mapa, fuente y alcance explícitos; ejemplo D. |
+| Continuidad y novedad | Respeta 7.2 proceso y 7.6 distribución; distingue dato y juicio condicionado, previene confusión con valor global, resultado atribuible o métrica CCV. |
+| Anclajes | TR06-01/11/16 secundarios; destinos primarios estables, 17 OPEN, C10 abierta. |
+| Equivalencia | ES/EN misma lectura, escalas, dimensiones, límites, actividad, pies y alt. |
+| Producción | Solo propuesta particular; pendiente aprobación; sin manuscrito, assets definitivos, ejecución o publicación. |
+
+**Decisión solicitada / Decision requested:** aprobar el diseño de §7.7, secuencia, comparación hipotética y actividad, y propuesta C7-ILL-PROP-07. Después de registrar la aprobación se diseñará §2.3.8 — §7.8 De comprender el valor a diseñar una intervención / From understanding value to designing an intervention. Resto de §§2.3.8, 2.4–2.7 pendientes; no autoriza manuscrito, producción gráfica definitiva, ejecución ni publicación.
