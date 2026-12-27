@@ -79,3 +79,7 @@ flowchart TD
  A8 -. nueva iteración .-> A1
 ```
 A3 evoluciona, A5 transversal, A7 comienza en DESIGN y ACT requiere autorización explícita. A8 puede reabrir cualquier elemento previo. Reformular, aplazar o no intervenir puede ser resultado adecuado; no se garantiza valor ni ejecución. Mantener paridad ES/EN en el libro. Siguiente: hilo conductor y continuidad.
+
+## Continuidad narrativa aprobada — 2026-12-27
+
+Paso 4 cerrado por la aprobación de Dirección («Sí») del [hilo conductor y continuidad narrativa](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md). Los cinco hilos narrativos complementan, no sustituyen, los siete ejes y los 13 objetivos de esta programación. Siguiente: reconciliar fuentes, terminología y contenidos. No cambia la estructura provisional ni se autoriza publicación o redacción de manuscritos.

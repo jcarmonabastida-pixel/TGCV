@@ -3,7 +3,7 @@
 **Identificador:** TV-PART-II-NARRATIVE-001  
 **Versión:** 0.1  
 **Fecha:** 2026-12-27  
-**Estado:** PROPUESTA PARA REVISIÓN DE DIRECCIÓN — paso 4 de 7; no manuscrito.  
+**Estado:** APROBADO POR DIRECCIÓN — paso 4 de 7 cerrado; no manuscrito.  
 **Baseline editorial:** `5861c6e4f302f49efa07b39ab5acf3c3c5cffc1f`.
 
 Dirección respondió «De acuerdo» a la propuesta de retomar el hilo conductor, reconciliar fuentes, terminología y contenidos, estabilizar la estructura detallada y diseñar el capítulo 7 antes de su redacción. Esta conformidad autoriza la secuencia de trabajo, no la aprobación anticipada del diseño narrativo ni la modificación de VALUE. No se modifican los manuscritos aprobados de la Parte I.
@@ -111,3 +111,7 @@ Además del caso conductor, ejemplos variados y ejercicios permitirán transferi
 ## 9. Siguiente paso propuesto
 
 Revisión de Dirección de la tesis, continuidad entre capítulos, cinco hilos y papel del caso integral. Tras aprobación y persistencia de la decisión, reconciliar fuentes, términos canónicos y aspectos pendientes, refinar el índice sin perder anclajes y preparar el diseño didáctico del capítulo 7. No iniciar redacción de manuscritos hasta que se apruebe el diseño pertinente.
+
+## 10. Aprobación editorial — 2026-12-27
+
+Dirección respondió «Sí» a la solicitud expresa de aprobación del hilo conductor y la continuidad narrativa de la Parte II, incluido el papel del caso integral, para proceder a la reconciliación de fuentes, terminología y contenidos. Queda aprobado el diseño v0.1 del commit `2230ecf41580e16dc737634114c97aadc9b1d28f`, incluidos los cinco hilos narrativos y la continuidad de los once capítulos, sin cerrar las 17 obligaciones ni modificar VALUE. Las decisiones y limitaciones de las secciones anteriores se mantienen. Paso 4 cerrado; paso 5: reconciliación de fuentes, terminología y contenidos. La estructura detallada continúa provisional y la redacción requiere diseño pertinente aprobado.

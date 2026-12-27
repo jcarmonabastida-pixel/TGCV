@@ -1040,3 +1040,7 @@ Full approved [Part II conceptual and methodological correspondence matrix](meta
 ## Part II conceptual programme — owner approval 2026-12-11
 
 Approved five didactic blocks (7–8, 9–11, 12–14, 15–16, 17), thirteen global learning objectives OA-II-01–13, seven transversal axes and integrated application outcome. See [complete approved programme, matrices and diagrams](metadata/reviews/TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md). Chapter design and review must trace objectives and axes, preserve all 17 transfer obligations, bilingual parity and canonical VALUE boundaries. Blocks are didactic, not new formal divisions or mandatory lifecycle sequence. Step 3 approved; next step: narrative continuity. No publication or methodology change.
+
+## Part II narrative continuity — owner approval 2026-12-27
+
+Owner explicitly approved the [Part II narrative continuity design v0.1](metadata/reviews/TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), reviewed at `2230ecf41580e16dc737634114c97aadc9b1d28f`: thesis, chapter-to-chapter progression, five narrative threads, and the role of the single transversal fictional case TV-CASE-001. Preserve the existing five blocks, thirteen objectives, seven transversal axes, all 17 transfers and VALUE authority boundaries. Step 4 closed; proceed to step 5, reconciliation of sources, terminology and contents. Detailed chapter structure remains provisional; no manuscript drafting, methodological change, scientific upgrade or publication is authorised by this decision.
