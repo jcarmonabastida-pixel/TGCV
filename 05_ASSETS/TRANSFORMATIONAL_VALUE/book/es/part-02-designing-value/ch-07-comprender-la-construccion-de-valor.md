@@ -5,7 +5,7 @@ title: "Comprender la construcción de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.8
+version: 0.9
 created: 2026-12-27
 updated: 2026-12-27
 authors: []
@@ -503,12 +503,175 @@ Una posible respuesta limitaría la valoración inicial a la utilidad comprobada
 
 Al estudiar la evolución de los beneficios y las condiciones de la construcción de valor hemos encontrado consecuencias que pueden recaer en distintas personas, equipos y organizaciones a lo largo del tiempo. ¿Quién contribuye a generar el valor, quién puede apropiárselo, cómo se distribuye y en qué circunstancias puede perderse? Estas preguntas orientan el siguiente apartado.
 
+## 7.6 Creación, apropiación, distribución y pérdida de valor
+
+### Creación y pérdida de valor respecto de una situación de referencia
+
+El análisis de la continuidad de los beneficios y la renovación de capacidades nos conduce a distinguir el valor que se genera mediante las actividades de un sistema, el que pueden obtener o retener sus distintos participantes y las consecuencias que unos y otros pueden experimentar. Estas distinciones nos ayudan a comprender que una transformación puede favorecer determinados resultados y, al mismo tiempo, deteriorar otros.
+
+En el [capítulo 6](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md) introdujimos la [apropiación de valor](../../../glossary/es/apropiacion-de-valor.md) y la [distribución del valor](../../../glossary/es/distribucion-del-valor.md). Conviene relacionarlas con la [construcción de valor](../../../glossary/es/construccion-de-valor.md), estudiada en 7.2:
+
+- La construcción de valor nos remite al proceso por el que se combinan conocimiento, capacidades y oportunidades para producir resultados considerados valiosos.
+- La creación de valor se examina atendiendo al valor generado respecto de una situación de referencia, conforme a los criterios y perspectivas pertinentes.
+- La pérdida de valor se examina atendiendo al deterioro de aquello que se considera valioso respecto de esa referencia. Puede afectar, por ejemplo, a un resultado, a una capacidad o a las condiciones de las que depende una posibilidad valorada.
+- La apropiación de valor permite analizar qué beneficios obtiene o retiene un actor, mientras que la distribución permite examinar cómo recaen los beneficios, costes y demás consecuencias relevantes entre las partes interesadas.
+
+La transformación de una actividad puede cambiar quién obtiene determinados beneficios sin aumentar necesariamente los beneficios conjuntos. También puede posibilitar nuevos beneficios a costa de deteriorar capacidades, condiciones o resultados relevantes para otros actores. Para establecer qué se ha creado o perdido y para quién es necesario explicitar los criterios, la frontera del sistema, el contexto, el horizonte y la situación de referencia. No siempre existe una magnitud común en la que expresar todas esas consecuencias.
+
+En su ámbito específico de gestión de la innovación, [ISO 56000:2025](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-021) reconoce que el valor puede generarse, perderse o distribuirse de maneras distintas. Introduciremos ahora un modelo económico en el que sí es posible calcular un excedente conjunto y distinguirlo de su reparto. Su utilidad reside en hacer explícitas ciertas relaciones, no en convertir toda construcción de valor en un problema de maximización monetaria.
+
+### Creación de valor económico conjunto
+
+#### Caso A: una cadena económica, dos repartos del mismo excedente
+
+El modelo de [Brandenburger y Stuart (1996)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-036), en las secciones 2–4 de su artículo *Value-Based Business Strategy*, permite estudiar la creación y apropiación de valor económico en una cadena de relaciones entre proveedores, empresas y compradores. Consideraremos primero una versión simplificada con un proveedor, una empresa y un comprador.
+
+El proveedor aporta un recurso que la empresa utiliza para ofrecer una unidad de un bien o servicio al comprador. Supondremos una única transacción, un único recurso relevante, ninguna otra contribución que suponga un coste económico, una referencia y un horizonte comunes y consecuencias monetarias contabilizadas una sola vez. Las cifras de este ejemplo son ficticias, independientes del caso de inspección de la tubería. No proceden de una medición de preferencias ni de los ejemplos numéricos del artículo.
+
+| Símbolo | Magnitud y significado en el modelo |
+|---|---|
+| $W$ | Disposición a pagar del comprador: máximo importe que estaría dispuesto a pagar por esa unidad en el contexto supuesto. |
+| $O$ | Coste de oportunidad del proveedor: valor monetario de la alternativa externa relevante a la que renunciaría al aportar el recurso al juego. No es el pago que negocia con la empresa. |
+| $P$ | Precio que paga el comprador a la empresa. |
+| $R$ | Pago que efectúa la empresa al proveedor. |
+| $V$ | Excedente económico conjunto respecto de la referencia: diferencia entre la disposición a pagar y el coste de oportunidad. |
+
+La disposición a pagar y el coste de oportunidad delimitan la diferencia de valor económico que es posible generar mediante la transacción, bajo los supuestos indicados:
+
+$$
+V = W - O.
+$$
+
+La disposición a pagar no es necesariamente un precio que se llegue a pagar. El coste de oportunidad tampoco equivale necesariamente a un desembolso o un coste contable: aquí representa aquello a lo que renuncia el proveedor. Los dos pagos negociados son transferencias internas entre los tres participantes incluidos en la frontera del modelo.
+
+Para comprender el reparto, examinemos las apropiaciones económicas:
+
+- **Comprador:** $W-P$. La diferencia entre lo que estaría dispuesto a pagar y lo que paga representa su excedente.
+- **Empresa:** $P-R$. La empresa recibe el precio del comprador y paga al proveedor. En este modelo no hay otros costes; por tanto, la diferencia representa su apropiación económica, no una fórmula general de beneficio empresarial.
+- **Proveedor:** $R-O$. De lo que recibe por aportar el recurso se deduce el valor de la alternativa externa a la que renuncia.
+
+Al sumar estas tres magnitudes, cada pago interno aparece una vez con signo positivo y otra con signo negativo:
+
+$$
+(W-P)+(P-R)+(R-O)=W-O=V.
+$$
+
+Esta igualdad permite comprobar el balance del modelo. También muestra que modificar los precios negociados, manteniéndose iguales la disposición a pagar, el coste de oportunidad y los demás supuestos, modifica el reparto, pero no el excedente conjunto.
+
+Supongamos que la disposición a pagar del comprador es de 160 unidades monetarias y que el coste de oportunidad del proveedor es de 40. Se consideran dos repartos hipotéticos, A1 y A2, que se diferencian por los pagos acordados.
+
+| Magnitud | Reparto A1 (u. m.) | Reparto A2 (u. m.) |
+|---|---:|---:|
+| Disposición a pagar, $W$ | 160 | 160 |
+| Coste de oportunidad, $O$ | 40 | 40 |
+| Precio del comprador, $P$ | 110 | 95 |
+| Pago al proveedor, $R$ | 65 | 75 |
+| Apropiación del comprador, $W-P$ | 50 | 65 |
+| Apropiación de la empresa, $P-R$ | 45 | 20 |
+| Apropiación del proveedor, $R-O$ | 25 | 35 |
+| Excedente conjunto, $V$ | **120** | **120** |
+
+En A1, el comprador obtiene un excedente de $160-110=50$; la empresa, de $110-65=45$; y el proveedor, de $65-40=25$. En A2, las diferencias respectivas son $160-95=65$, $95-75=20$ y $75-40=35$.
+
+El comprador se apropia de 15 unidades más en A2 que en A1; la empresa, de 25 menos; y el proveedor, de 10 más. La suma de esas variaciones es cero:
+
+$$
+15-25+10=0.
+$$
+
+No existe una creación adicional de valor económico conjunto al pasar de A1 a A2. Se ha modificado el reparto de un excedente de 120 unidades monetarias. Tampoco se trata de una [mejora de Pareto](../../../glossary/es/mejora-de-Pareto.md) respecto de A1 si se evalúan únicamente estas tres apropiaciones, pues la empresa empeora en esa comparación. De ello no se deduce que uno de los repartos sea injusto ni que alguno vaya a resultar de la negociación.
+
+La separación entre generación y reparto del excedente es analítica: no significa que la creación de valor y la negociación de su apropiación sean necesariamente dos etapas temporales independientes. La fórmula no determina los precios, ni garantiza que se acuerde la transacción. Si hubiera otros costes relevantes, varias cantidades, restricciones de capacidad o efectos externos al juego, habría que examinar cómo incorporarlos, en lugar de aplicar sin más este balance.
+
+#### Contraste A3: una disminución del excedente conjunto
+
+En una comparación independiente, supongamos que, permaneciendo factible la misma transacción, la disposición a pagar cambia de 160 a 140 unidades monetarias y que el coste de oportunidad continúa siendo 40. Todos los demás supuestos se mantienen. El excedente pasaría de 120 a:
+
+$$
+V'=140-40=100.
+$$
+
+En este caso no estamos describiendo una mera redistribución, sino una disminución de 20 unidades monetarias de excedente conjunto respecto de la referencia de 120. No sabemos cómo se repartirían las 100 unidades ni cuál sería la situación de cada actor. Tampoco podemos interpretar la disminución como una medida universal de daño social: es una comparación económica dentro de las condiciones del modelo.
+
+### Contribución marginal y negociación
+
+#### Caso B: un juego con una empresa alternativa
+
+¿Qué sucede si algunos participantes tienen alternativas para relacionarse y construir valor económico? La existencia de una alternativa puede modificar las posibilidades de acuerdo y, con ello, las condiciones que afectan a la apropiación. Para analizar esta cuestión introduciremos un juego distinto del caso A, conforme a las secciones 4–5 del modelo de [Brandenburger y Stuart (1996)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-036).
+
+Mantendremos el comprador, el proveedor y el mismo recurso, con un coste de oportunidad de 40 unidades monetarias. La empresa original ofrece una modalidad para la cual el comprador tiene una disposición a pagar de 160. Introducimos una empresa alternativa cuya modalidad corresponde a una disposición a pagar de 130. Supondremos que ambas modalidades están disponibles en los conjuntos de actores correspondientes y que, debido a la cantidad del recurso y la demanda consideradas, solo puede realizarse una transacción. No hay otros costes en este nuevo juego.
+
+Una **coalición**, en este contexto de teoría de juegos cooperativos, es un conjunto de actores considerado en función de los acuerdos compatibles que pueden alcanzar dentro de las reglas y límites del juego. El interés de formular coaliciones es examinar qué valor económico conjunto puede conseguir cada conjunto de actores, teniendo presentes las alternativas disponibles; no presuponer que se constituirán o que sus integrantes compartirán una intención común.
+
+Denotaremos por $S$ un conjunto de actores y por $v(S)$ el máximo valor económico conjunto factible que puede conseguir ese conjunto según el modelo. En particular, $N$ representa el conjunto de todos los actores y $f$ la empresa original. La **aportación marginal** o **valor añadido de un actor** se define aquí como la diferencia entre el máximo valor conjunto con él disponible y el máximo que el resto podría obtener sin él:
+
+$$
+AV(f)=v(N)-v(N\setminus\{f\}).
+$$
+
+No es una magnitud observada. Para calcularla debemos examinar dos posibilidades alternativas: el máximo conjunto cuando la empresa original está disponible y el máximo que sería factible cuando no lo está. En ambos casos se conservan la frontera y los supuestos del juego, salvo la exclusión del actor considerado.
+
+Con ambas empresas disponibles, el máximo factible se obtiene comparando las dos transacciones posibles. No se suman porque el juego solo permite una:
+
+$$
+v(N)=\max(160-40,\;130-40)=120.
+$$
+
+Si excluimos a la empresa original, permanece la empresa alternativa, capaz de ofrecer la modalidad valorada en 130. El máximo conjunto factible en esas condiciones es:
+
+$$
+v(N\setminus\{f\})=130-40=90.
+$$
+
+La aportación marginal de la empresa original es:
+
+$$
+AV(f)=120-90=30.
+$$
+
+Las 30 unidades monetarias expresan la diferencia de excedente máximo factible que introduce la disponibilidad de la empresa original. No representan su aportación contable, su ingreso negociado ni una estimación causal del efecto de una actividad realizada.
+
+Esta distinción tiene una consecuencia para la negociación, siempre bajo los supuestos correspondientes. Si el resto de actores puede conseguir conjuntamente 90 unidades sin la empresa original y suponemos una negociación sin restricciones, en el sentido de que no se desaprovechan los acuerdos rentables contemplados por el modelo, la empresa original no podría apropiarse de más de 30 unidades del excedente conjunto de 120. Si recibiera más de 30, el conjunto restante obtendría menos de 90, a pesar de disponer de la alternativa que permite alcanzar esa cantidad sin contar con ella.
+
+Por tanto, 30 es una **cota superior condicional** de su apropiación económica, no su apropiación efectiva. La empresa original no tiene asegurado recibir esa cantidad, ni siquiera recibir una cantidad positiva. Los participantes pueden llegar a diferentes acuerdos bajo las condiciones de negociación. La formulación de un juego mediante coaliciones y valores conjuntos no determina una regla única de reparto: esta diferencia es importante en el estudio de las soluciones cooperativas (véase [Fleurbaey, 2026](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-037), como referencia secundaria).
+
+Es posible advertir ahora por qué no debemos transportar los repartos del caso A al caso B. La apropiación de 45 unidades por la empresa en A1 supera la cota de 30 del nuevo juego. Una apropiación de 20 como en A2 no la supera, pero esto no demuestra que dicho reparto sea compatible con todas las condiciones del juego B ni que sea un acuerdo estable o alcanzable. Tampoco se suman los excedentes de los dos casos ni los máximos de coaliciones alternativas. Si calculáramos la aportación marginal de todos los actores, la suma de esas diferencias tampoco tendría necesariamente que coincidir con el valor conjunto.
+
+La aplicabilidad de la cota depende de que las alternativas consideradas sean factibles y de los supuestos de negociación. Costes de negociación, dificultades de coordinación, limitaciones de información, incompatibilidades o cambios en las relaciones externas al juego pueden requerir una reformulación. No es lícito concluir que la cota de un juego idealizado se cumple necesariamente en un sistema real. Asimismo, una diferencia entre máximos de un modelo no demuestra por sí sola cuál es el efecto causal de un actor sobre los resultados de una intervención.
+
+### Apropiación y distribución: más allá del excedente monetario
+
+Volvamos ahora a la posible reorganización de la inspección de la tubería. El modelo económico ayuda a comprender por qué no deben confundirse creación, contribución y apropiación. Sin embargo, para estudiar las consecuencias de la reorganización no basta con calcular un excedente monetario.
+
+Supongamos que pudiera mejorarse la información diagnóstica y reducirse la exposición del personal de campo, pero también desplazarse trabajo de revisión al equipo que interpreta los registros. Estas son hipótesis de efectos que habría que contrastar respecto de la modalidad de referencia. Un posible ahorro de tiempo para unos no demostraría la reducción del tiempo total, ni una mejora de la información garantizaría la continuidad del servicio. Y un cambio de exposición a riesgos no es necesariamente conmensurable con el coste de la inspección.
+
+La evaluación de intervenciones presta atención a efectos diferenciales entre grupos ([OCDE, 2021](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-023)). En el ámbito de la evaluación pública británica, el [Green Book (2026)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-028) distingue la consideración de efectos y su distribución, incluidos los que no pueden monetizarse adecuadamente. Estas referencias orientan preguntas de análisis, no una regla universal de agregación o de decisión para TGCV.
+
+Debemos preguntar quién obtiene los beneficios, quién soporta los costes y los riesgos, qué consecuencias podrían recaer sobre terceros y qué evidencia respalda cada afirmación. No todo efecto sobre terceros es una [externalidad](../../../glossary/es/externalidad.md), según vimos en el capítulo 6. Para emplear ese término habría que comprobar si el efecto queda o no plenamente incorporado en los costes, beneficios o mecanismos de compensación de quienes lo originan. También conviene reconocer posibles [efectos no intencionados](../../../glossary/es/efecto-no-intencionado.md) o [no anticipados](../../../glossary/es/efecto-no-anticipado.md); su identificación requiere distinguir qué se perseguía y qué se había contemplado en el momento de referencia.
+
+La [equidad](../../../glossary/es/equidad.md) plantea una cuestión normativa diferente. La elección de qué consecuencias se consideran relevantes para el bienestar y cómo se juzga su distribución requiere justificación (véanse [Sen, 1993](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-024) y [Fleurbaey, 2026](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-037)). Podría resultar pertinente examinar derechos y responsabilidades, la distribución de riesgos o la protección de personas especialmente afectadas. Una mejora económica agregada no acredita equidad, ni basta afirmar que quienes se benefician podrían compensar a quienes soportan perjuicios. Una compensación hipotética no elimina las pérdidas; una compensación efectivamente realizada requiere evidencia, y existen requisitos, derechos o consecuencias cuya compensabilidad no puede darse por supuesta.
+
+**Actividad breve.** Utiliza los casos A, A3 y B para explicar la diferencia entre creación de valor económico, reparto y aportación marginal. Comprueba los balances A1 y A2, explica qué cambia en A3 y calcula los máximos del juego B con y sin la empresa original. ¿Por qué una apropiación de 45 unidades supera la cota del juego B mientras que una de 30 no está garantizada? Identifica los supuestos que hacen posibles estas conclusiones. Después, vuelve al caso de la inspección y formula preguntas de valoración que no deberían reducirse a una única magnitud monetaria.
+
+Como orientación, los dos primeros repartos suman 120, con cambios de +15, −25 y +10; A3 reduce el excedente a 100 sin especificar reparto. En B, los máximos son 120 y 90; su diferencia, 30, es un límite bajo los supuestos de disponibilidad de las alternativas y negociación sin restricciones. No se acredita un acuerdo de reparto. Para la inspección, una posible respuesta distinguiría las siguientes preguntas:
+
+| Parte interesada | Posible consecuencia respecto de la modalidad de referencia | Horizonte y evidencia por examinar | Criterio distributivo o requisito que habría que considerar |
+|---|---|---|---|
+| Personal de campo | Cambio en tareas y exposición a riesgos. | Durante la inspección: condiciones reales de trabajo y exposición. | Seguridad y protección de las personas. |
+| Equipo de análisis | Variación de la carga de trabajo y posibilidades de responder a tiempo. | Hasta la decisión y en inspecciones posteriores: registros de tareas, tiempos y competencias disponibles. | Distribución de cargas y condiciones adecuadas de trabajo. |
+| Operadora | Adecuación de la información, costes y recursos de coordinación. | Inspección, decisión y mantenimiento: criterios de calidad, entrega y costes. | Cumplimiento de obligaciones y utilización justificada de recursos. |
+| Usuarios u otros afectados | Posibles efectos sobre continuidad del servicio o riesgos para terceros. | Periodo pertinente de servicio: información sobre decisiones, actuaciones y consecuencias para terceros. | Protección de derechos y necesidades relevantes. |
+
+Las consecuencias anteriores no están demostradas. No se debería sumar, por ejemplo, una reducción monetaria de costes con una variación de exposición a riesgos y con juicios cualitativos sobre la continuidad del servicio sin justificar su comparabilidad y los criterios correspondientes. El análisis económico y distributivo se retomará en el capítulo 14. Por ahora es importante reconocer qué se pretende construir, qué se está valorando y qué evidencias serían necesarias para sostener cada juicio. En el siguiente apartado profundizaremos en la distinción entre construir, evaluar y medir valor.
+
 ## Referencias
 
 - Barringer, B. R. y Harrison, J. S. (2000). [Walking a Tightrope: Creating Value Through Interorganizational Relationships](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-013). *Journal of Management, 26*(3), 367–403.
+- Brandenburger, A. M. y Stuart, H. W., Jr. (1996). [Value-Based Business Strategy](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-036). *Journal of Economics & Management Strategy, 5*(1), 5–24.
 - Ennen, E. y Richter, A. (2010). [The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012). *Journal of Management, 36*(1), 207–233.
 - Fleurbaey, M. (2026). [Normative Economics and Economic Justice](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-037). En E. N. Zalta y U. Nodelman (eds.), *The Stanford Encyclopedia of Philosophy*, Summer 2026 Edition.
 - Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-025). University of California, Berkeley, Giannini Foundation, Working Paper 295.
+- HM Treasury (2026). [The Green Book (2026)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-028).
 - ISO (2024). [Asset management — Vocabulary, overview and principles](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-022). ISO 55000:2024, 2.ª edición.
 - ISO (2025). [Innovation management — Fundamentals and vocabulary](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-021). ISO 56000:2025, 2.ª edición.
 - Meadows, D. H. (2008). [Thinking in Systems: A Primer](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-007) (D. Wright, ed.). Chelsea Green Publishing.

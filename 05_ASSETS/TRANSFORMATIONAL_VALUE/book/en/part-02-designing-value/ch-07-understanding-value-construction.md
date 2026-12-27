@@ -5,7 +5,7 @@ title: "Understanding Value Construction"
 language: en
 content_type: chapter
 status: draft
-version: 0.8
+version: 0.9
 created: 2026-12-27
 updated: 2026-12-27
 authors: []
@@ -503,12 +503,175 @@ A possible answer would limit the initial evaluation to the established usefulne
 
 In examining how benefits and the conditions for value construction evolve, we have encountered consequences that may fall on different individuals, teams and organisations over time. Who contributes to creating value, who can capture it, how is it distributed and under what circumstances might it be lost? These questions guide the next section.
 
+## 7.6 Value creation, capture, distribution and loss
+
+### Creation and loss of value relative to a reference situation
+
+Examining the continuation of benefits and the renewal of capabilities leads us to distinguish the value generated through a system's activities, the value its participants can obtain or retain, and the consequences that different participants may experience. These distinctions help us understand that a transformation can favour certain outcomes while adversely affecting others.
+
+In [Chapter 6](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md) we introduced [value capture](../../../glossary/en/value-capture.md) and [value distribution](../../../glossary/en/value-distribution.md). It is useful to relate them to [value construction](../../../glossary/en/value-construction.md), explored in 7.2:
+
+- Value construction concerns the process of combining knowledge, capabilities and opportunities to produce outcomes considered valuable.
+- Value creation is examined in terms of value generated relative to a reference situation, according to relevant criteria and perspectives.
+- Value loss is examined in terms of deterioration of what is considered valuable relative to that reference. It may affect, for instance, an outcome, a capability or conditions on which a valued possibility depends.
+- Value capture enables us to examine which benefits an actor obtains or retains, whereas distribution concerns how benefits, costs and other relevant consequences fall on stakeholders.
+
+Transforming an activity may change who obtains particular benefits without necessarily increasing joint benefits. It may also make new benefits possible while adversely affecting capabilities, conditions or outcomes relevant to others. Establishing what has been created or lost, and for whom, requires explicit criteria, a system boundary, context, time horizon and reference situation. There is not always a common magnitude in which all these consequences can be expressed.
+
+Within its specific field of innovation management, [ISO 56000:2025](../back-matter/bm-06-references-and-further-reading.md#tv-ref-021) recognises that value may be generated, lost or distributed in different ways. We will now introduce an economic model in which a joint surplus can be calculated and distinguished from its allocation. The model's usefulness lies in making certain relationships explicit, not turning all value construction into a monetary maximisation problem.
+
+### Joint economic value creation
+
+#### Case A: one economic chain, two allocations of the same surplus
+
+The model developed by [Brandenburger and Stuart (1996)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-036), in sections 2–4 of their article *Value-Based Business Strategy*, enables examination of economic value creation and capture in a chain of relationships between suppliers, firms and buyers. We begin with a simplified version involving one supplier, one firm and one buyer.
+
+The supplier contributes a resource that the firm uses to offer one unit of a good or service to the buyer. We assume a single transaction, a single relevant resource, no other contribution involving an economic cost, a common reference and time horizon, and monetary consequences counted once. The figures in this example are fictitious and independent of the pipe inspection case. They are neither measurements of preferences nor taken from the article's numerical examples.
+
+| Symbol | Magnitude and meaning in the model |
+|---|---|
+| $W$ | Buyer's willingness to pay: the maximum amount the buyer would be willing to pay for that unit in the stipulated context. |
+| $O$ | Supplier's opportunity cost: the monetary value of the relevant outside alternative forgone by contributing the resource to the game. It is not the payment negotiated with the firm. |
+| $P$ | Price paid by the buyer to the firm. |
+| $R$ | Payment made by the firm to the supplier. |
+| $V$ | Joint economic surplus relative to the reference: the difference between willingness to pay and opportunity cost. |
+
+Willingness to pay and opportunity cost determine the difference in economic value that can be generated through the transaction, under the stated assumptions:
+
+$$
+V = W - O.
+$$
+
+Willingness to pay is not necessarily a price that will actually be paid. Nor is opportunity cost necessarily an expense or an accounting cost: here it represents what the supplier forgoes. The two negotiated payments are internal transfers between the three participants within the model's boundary.
+
+To understand the allocation, consider the respective economic captures:
+
+- **Buyer:** $W-P$. The difference between what the buyer would be willing to pay and what is paid represents the buyer's surplus.
+- **Firm:** $P-R$. The firm receives the buyer's price and pays the supplier. There are no other costs in this model; the difference therefore represents its economic capture, not a general formula for business profit.
+- **Supplier:** $R-O$. The value of the outside alternative forgone is deducted from the payment received for contributing the resource.
+
+When these three magnitudes are added together, each internal payment appears once with a positive sign and once with a negative sign:
+
+$$
+(W-P)+(P-R)+(R-O)=W-O=V.
+$$
+
+This equality enables us to check the model's balance. It also shows that changing negotiated prices, while keeping willingness to pay, opportunity cost and the other assumptions unchanged, alters the allocation but not the joint surplus.
+
+Suppose that the buyer's willingness to pay is 160 monetary units and the supplier's opportunity cost is 40. Two hypothetical allocations, A1 and A2, are considered; they differ in their agreed payments.
+
+| Magnitude | Allocation A1 (m.u.) | Allocation A2 (m.u.) |
+|---|---:|---:|
+| Willingness to pay, $W$ | 160 | 160 |
+| Opportunity cost, $O$ | 40 | 40 |
+| Buyer's price, $P$ | 110 | 95 |
+| Payment to the supplier, $R$ | 65 | 75 |
+| Buyer's capture, $W-P$ | 50 | 65 |
+| Firm's capture, $P-R$ | 45 | 20 |
+| Supplier's capture, $R-O$ | 25 | 35 |
+| Joint surplus, $V$ | **120** | **120** |
+
+In A1, the buyer obtains a surplus of $160-110=50$; the firm, $110-65=45$; and the supplier, $65-40=25$. In A2, the respective differences are $160-95=65$, $95-75=20$ and $75-40=35$.
+
+The buyer captures 15 more units in A2 than in A1; the firm captures 25 fewer; and the supplier captures 10 more. These changes sum to zero:
+
+$$
+15-25+10=0.
+$$
+
+Moving from A1 to A2 creates no additional joint economic value. It changes the allocation of a surplus of 120 monetary units. Nor is it a [Pareto improvement](../../../glossary/en/Pareto-improvement.md) over A1 if only these three captures are evaluated, since the firm is worse off in that comparison. This does not imply that either allocation is unfair or that either will result from bargaining.
+
+The separation between surplus generation and allocation is analytical: it does not mean that value creation and bargaining over its capture necessarily occur as two independent temporal stages. The formula does not determine prices or guarantee that the transaction will be agreed. If there were other relevant costs, several quantities, capacity constraints or effects outside the game, we would need to examine how to incorporate them rather than apply this balance without qualification.
+
+#### Contrast A3: a reduction in joint surplus
+
+In a separate comparison, suppose that the same transaction remains feasible, but willingness to pay changes from 160 to 140 monetary units while opportunity cost remains 40. All the other assumptions are unchanged. The surplus would change from 120 to:
+
+$$
+V'=140-40=100.
+$$
+
+Here we are describing not merely a redistribution but a reduction of 20 monetary units in joint surplus relative to the reference of 120. We do not know how the 100 units would be allocated or what the situation of each actor would be. Nor can we interpret the reduction as a universal measure of social harm: it is an economic comparison within the conditions of the model.
+
+### Marginal contribution and bargaining
+
+#### Case B: a game with an alternative firm
+
+What happens if some participants have alternative ways of relating to others and constructing economic value? An alternative may change the possibilities for agreement and hence the conditions affecting capture. To examine this question we introduce a game distinct from Case A, following sections 4–5 of the model by [Brandenburger and Stuart (1996)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-036).
+
+We retain the buyer, the supplier and the same resource, with an opportunity cost of 40 monetary units. The original firm offers a modality for which the buyer's willingness to pay is 160. We introduce an alternative firm whose modality corresponds to willingness to pay of 130. We assume that both modalities are available in the corresponding sets of actors and that, given the resource quantity and demand considered, only one transaction can take place. There are no other costs in this new game.
+
+A **coalition**, in this context of cooperative game theory, is a set of actors considered in terms of the compatible agreements they can reach within the rules and limits of the game. The reason for formulating coalitions is to examine what joint economic value each set of actors can obtain, taking account of available alternatives; it is not to presume that coalitions will form or that their members share a common intention.
+
+We denote a set of actors by $S$ and the maximum feasible joint economic value that set can obtain under the model by $v(S)$. In particular, $N$ represents the set of all actors and $f$ the original firm. An actor's **marginal contribution** or **added value** is defined here as the difference between maximum joint value with the actor available and the maximum the remaining actors could obtain without it:
+
+$$
+AV(f)=v(N)-v(N\setminus\{f\}).
+$$
+
+This is not an observed magnitude. Calculating it entails examining two alternative possibilities: the joint maximum when the original firm is available and the feasible maximum when it is not. The boundary and assumptions of the game are retained in both cases except for the exclusion of the actor in question.
+
+With both firms available, the feasible maximum is obtained by comparing the two possible transactions. They are not added together because the game permits only one:
+
+$$
+v(N)=\max(160-40,\;130-40)=120.
+$$
+
+If the original firm is excluded, the alternative firm remains available and can offer the modality valued at 130. The feasible joint maximum under those conditions is:
+
+$$
+v(N\setminus\{f\})=130-40=90.
+$$
+
+The original firm's marginal contribution is:
+
+$$
+AV(f)=120-90=30.
+$$
+
+The 30 monetary units express the difference in maximum feasible surplus introduced by the availability of the original firm. They represent neither its accounting contribution nor its negotiated income nor a causal estimate of the effect of an activity that has been performed.
+
+This distinction has an implication for bargaining, provided the relevant assumptions hold. If the remaining actors can jointly obtain 90 units without the original firm and we assume unrestricted bargaining, in the sense that profitable agreements contemplated by the model are not left unexploited, the original firm could capture no more than 30 units of the joint surplus of 120. If it received more than 30, the remaining set would obtain less than 90 despite having an alternative enabling it to obtain that amount without the firm.
+
+Thus 30 is a **conditional upper bound** on the firm's economic capture, not its actual capture. The original firm is not assured of receiving that amount, or even a positive amount. Participants may reach different agreements under the bargaining conditions. Formulating a game through coalitions and joint values does not determine a unique allocation rule: this distinction matters in the study of cooperative solutions (see [Fleurbaey, 2026](../back-matter/bm-06-references-and-further-reading.md#tv-ref-037), as secondary background).
+
+We can now see why the allocations of Case A should not be transferred to Case B. The firm's capture of 45 units in A1 exceeds the upper bound of 30 in the new game. A capture of 20 as in A2 does not exceed it, but that does not establish that the allocation is compatible with every condition in Case B or that it is a stable or attainable agreement. Nor should we add together the surpluses of the two cases or the maxima of alternative coalitions. If we calculated the marginal contributions of all actors, the sum of those differences would not necessarily equal joint value either.
+
+The applicability of the bound depends on the feasibility of the alternatives under consideration and the bargaining assumptions. Bargaining costs, coordination difficulties, limited information, incompatibilities or changes in relationships outside the game may require reformulation. We cannot conclude that the bound of an idealised game necessarily holds in a real system. Likewise, a difference between maxima in a model does not itself demonstrate an actor's causal effect on an intervention's outcomes.
+
+### Capture and distribution: beyond monetary surplus
+
+Let us return to the possible reorganisation of pipe inspection. The economic model helps explain why value creation, contribution and capture should not be conflated. But calculating a monetary surplus is insufficient to examine the consequences of the reorganisation.
+
+Suppose diagnostic information could be improved and field workers' risk exposure reduced, but review work could also shift to the team interpreting records. These are hypothetical effects to be tested against the reference modality. A possible time saving for some would not demonstrate a reduction in total working time, nor would improved information guarantee continuity of service. A change in risk exposure is not necessarily commensurable with the cost of inspection.
+
+Intervention evaluation attends to differential effects across groups ([OECD, 2021](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023)). Within the field of UK public appraisal, the [Green Book (2026)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-028) distinguishes consideration of effects and their distribution, including effects that cannot be adequately monetised. These references inform questions for analysis, rather than a universal aggregation or decision rule for TGCV.
+
+We should ask who obtains the benefits, who bears the costs and risks, what consequences might fall on third parties and what evidence supports each claim. Not every effect on a third party is an [externality](../../../glossary/en/externality.md), as we saw in Chapter 6. Using that term would require checking whether the effect is fully incorporated into the costs, benefits or compensation mechanisms of those who cause it. Possible [unintended effects](../../../glossary/en/unintended-effect.md) or [unanticipated effects](../../../glossary/en/unanticipated-effect.md) also deserve consideration; identifying them requires distinguishing what was intended and what was contemplated at the reference time.
+
+[Equity](../../../glossary/en/equity.md) raises a distinct normative question. Selecting the consequences considered relevant to well-being and how their distribution is judged requires justification (see [Sen, 1993](../back-matter/bm-06-references-and-further-reading.md#tv-ref-024) and [Fleurbaey, 2026](../back-matter/bm-06-references-and-further-reading.md#tv-ref-037)). Rights and responsibilities, the distribution of risks or protection of particularly affected people might be relevant. An aggregate economic improvement does not establish equity, nor is it sufficient to say that those who benefit could compensate those who are disadvantaged. Hypothetical compensation does not eliminate losses; actual compensation requires evidence, and there are requirements, rights or consequences whose compensability cannot be taken for granted.
+
+**Short activity.** Use Cases A, A3 and B to explain the difference between economic value creation, allocation and marginal contribution. Check balances A1 and A2, explain what changes in A3 and calculate the maxima of game B with and without the original firm. Why does a capture of 45 units exceed the bound in game B while a capture of 30 is not guaranteed? Identify the assumptions that enable these conclusions. Then return to the inspection case and formulate evaluation questions that should not be reduced to a single monetary magnitude.
+
+As guidance, both initial allocations total 120, with changes of +15, −25 and +10; A3 reduces the surplus to 100 without specifying an allocation. In B, the maxima are 120 and 90; their difference, 30, is a bound under the assumptions of feasible alternatives and unrestricted bargaining. No allocation agreement is established. For inspection, a possible answer would distinguish the following questions:
+
+| Stakeholder | Potential consequence relative to the reference modality | Time horizon and evidence to examine | Distributional criterion or requirement to consider |
+|---|---|---|---|
+| Field workers | Change in tasks and risk exposure. | During inspection: actual working conditions and exposure. | Safety and protection of people. |
+| Analysis team | Change in workload and ability to respond on time. | Until the decision and during later inspections: task records, timing and available skills. | Allocation of workloads and adequate working conditions. |
+| Operating organisation | Adequacy of information, costs and coordination resources. | Inspection, decision and maintenance: quality criteria, delivery and costs. | Fulfilment of obligations and justified use of resources. |
+| Users or other affected parties | Possible effects on service continuity or risks to third parties. | Relevant service period: information on decisions, actions and consequences for third parties. | Protection of rights and relevant needs. |
+
+These consequences have not been established. For example, a monetary cost reduction should not be added to a change in risk exposure and qualitative judgements about service continuity without justifying their comparability and the relevant criteria. Economic and distributional analysis will be revisited in Chapter 14. For now, what matters is recognising what is intended to be constructed, what is being evaluated, and what evidence would be required to support each judgement. The next section explores the distinction between constructing, evaluating and measuring value.
+
 ## References
 
 - Barringer, B. R. & Harrison, J. S. (2000). [Walking a Tightrope: Creating Value Through Interorganizational Relationships](../back-matter/bm-06-references-and-further-reading.md#tv-ref-013). *Journal of Management, 26*(3), 367–403.
+- Brandenburger, A. M. & Stuart, H. W., Jr. (1996). [Value-Based Business Strategy](../back-matter/bm-06-references-and-further-reading.md#tv-ref-036). *Journal of Economics & Management Strategy, 5*(1), 5–24.
 - Ennen, E., & Richter, A. (2010). [The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations](../back-matter/bm-06-references-and-further-reading.md#tv-ref-012). *Journal of Management, 36*(1), 207–233.
 - Fleurbaey, M. (2026). [Normative Economics and Economic Justice](../back-matter/bm-06-references-and-further-reading.md#tv-ref-037). In E. N. Zalta & U. Nodelman (Eds.), *The Stanford Encyclopedia of Philosophy*, Summer 2026 Edition.
 - Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](../back-matter/bm-06-references-and-further-reading.md#tv-ref-025). University of California, Berkeley, Giannini Foundation, Working Paper 295.
+- HM Treasury (2026). [The Green Book (2026)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-028).
 - ISO (2024). [Asset management — Vocabulary, overview and principles](../back-matter/bm-06-references-and-further-reading.md#tv-ref-022). ISO 55000:2024, 2nd edition.
 - ISO (2025). [Innovation management — Fundamentals and vocabulary](../back-matter/bm-06-references-and-further-reading.md#tv-ref-021). ISO 56000:2025, 2nd edition.
 - Meadows, D. H. (2008). [Thinking in Systems: A Primer](../back-matter/bm-06-references-and-further-reading.md#tv-ref-007) (D. Wright, Ed.). Chelsea Green Publishing.
