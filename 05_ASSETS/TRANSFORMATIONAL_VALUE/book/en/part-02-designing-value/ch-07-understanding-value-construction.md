@@ -5,7 +5,7 @@ title: "Understanding Value Construction"
 language: en
 content_type: chapter
 status: draft
-version: 0.6
+version: 0.7
 created: 2026-12-27
 updated: 2026-12-27
 authors: []
@@ -355,9 +355,81 @@ A possible answer would start with the outcome of having adequate diagnostic inf
 
 The same desired outcome can guide questions about the capabilities, conditions and constraints of different configurations. However, the formulation of that outcome and the criteria for evaluating it also depend on stakeholders' perspectives. A configuration that seems appropriate from one perspective might raise important questions or consequences for others. We will examine these differences in the next section.
 
+## 7.4 Individual, collective, organisational and system perspectives
+
+### Changing the perspective or unit of analysis
+
+In 7.3 we examined how different configurations might contribute to obtaining adequate diagnostic information on time for a maintenance decision. If one of them changed the way records of the pipe were acquired and interpreted, what would that mean for the people involved in inspection, for teams, for the organisation operating the installation or for the wider set of activities that depend on it?
+
+As we saw in [Chapter 1](../part-01-understanding-transformation/ch-01-thinking-in-systems.md), defining the [system of interest](../../../glossary/en/system-of-interest.md) and selecting a unit of analysis are decisions related to the purpose of the enquiry. To understand the consequences of a possible reorganisation, it is useful to distinguish four elements:
+
+- **Who evaluates:** the person, group or organisational representative expressing a judgement in the light of their knowledge, criteria and circumstances.
+- **What is examined:** the object of evaluation (for instance, a change in tasks or the timely availability of information) and the unit of analysis through which it is studied (a person, team, organisation or relevant set of relationships).
+- **From which perspective:** the analytical viewpoint from which particular features and consequences of that object are considered.
+- **At what level of aggregation:** how observations or measures from different units are brought together or summarised, where appropriate.
+
+There is no necessary correspondence between who evaluates and the unit being examined. A person on the inspection team can evaluate the functioning of the whole, and an organisation can examine the consequences of a change for each individual. The four perspectives explored here are analytical lenses, not mutually exclusive classes of actors or an ascending scale of value. Examining the same change through these lenses helps identify effects and criteria that a single perspective might overlook.
+
+The choice also matters for what is considered relevant. In his work on human well-being, [Sen (1993)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-024) highlights the importance of distinguishing objects of evaluation and attending to people's genuine opportunities. This contribution helps explain why observing a single outcome is insufficient; it does not equate human opportunities with the TGCV accessible transformation space.
+
+### Individual and collective perspectives
+
+An individual perspective examines what a change would mean for a particular person. Their needs, knowledge, preferences, working conditions, exposure to risks or opportunities for action may all be relevant. If an inspection modality reduced certain on-site tasks, its consequences would depend, among other things, on which tasks were actually removed and which new responsibilities arose. Two people performing similar roles might experience different changes and evaluate them differently.
+
+A collective perspective examines what people can achieve together, what they need from one another and how contributions and consequences are distributed among them. An inspection team might share the objective of obtaining useful diagnostic records while disagreeing about how to organise the work. A modality that facilitates certain acquisition tasks might demand more time from those who interpret the records. The quality of the joint outcome may depend on how well these functions are coordinated, rather than solely on the performance of each in isolation.
+
+A shared objective does not imply unanimous value judgements, and membership of a group does not mean all its members have the same needs. A spokesperson's account may be useful for understanding an agreed position, but it does not substitute for knowledge of internal experiences and disagreements. Nor does an average of working times, on its own, show how workloads have changed for each member. In the field of intervention evaluation, the [OECD (2021)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023) emphasises the importance of examining differential outcomes across groups. Here it is useful to extend that question to relevant differences within groups.
+
+### Organisational and system perspectives
+
+An organisation can establish objectives, requirements and decision criteria within a framework of responsibilities and governance. For the pipe operator, having adequate diagnostic information available before a decision might matter because of its implications for maintenance planning. It would also be necessary to examine changes in resources used, costs, responsibilities, information quality and relationships with other participants. Organisational evaluation should refer to objectives and criteria that have actually been established; satisfying them does not necessarily meet the needs of everyone affected.
+
+The system perspective asks a different question: what does examining the relationships between activities, participants and conditions relevant to the purpose reveal? If inspection is studied in relation to operation, maintenance and service provision, we should investigate how information flows between those activities and what its availability may mean for other stakeholders. The [system boundary](../../../glossary/en/system-boundary.md) delimits the elements and relationships included in the analysis; it also helps identify potentially relevant interactions with the environment. If the organisation itself is the system of interest, the system and organisational perspectives may overlap.
+
+Timely availability of information or continuity of service can be examined as outcomes of the whole. However, the system in the abstract does not express preferences: people and organisations evaluate such outcomes using explicit criteria. ISO standards on innovation management ([ISO, 2025](../back-matter/bm-06-references-and-further-reading.md#tv-ref-021)) and asset management ([ISO, 2024](../back-matter/bm-06-references-and-further-reading.md#tv-ref-022)) provide guidance, within their respective fields, on attending to different perspectives and financial and non-financial consequences. They are not used here to establish a general measure of system value.
+
+Let us return to configuration A from 7.3: acquiring records, transmitting them and interpreting them remotely. The following table explores questions raised by a possible reorganisation of work relative to a comparable reference situation, keeping the desired outcome and its requirements the same. It does not presume that A is accessible, has been selected or produces the effects discussed.
+
+| Perspective | Unit of analysis and who might inform or evaluate | What needs to be examined and tested |
+|---|---|---|
+| Individual | People acquiring records and people interpreting them; each can describe their circumstances. | Which on-site tasks would change? What training needs, exposure to risks or analytical workload would each person have? |
+| Collective | Team responsible for acquiring and interpreting records; its members and representatives, as appropriate. | What contributions and coordination does the joint outcome require? How would tasks be distributed? Where do members agree or disagree? |
+| Organisational | Operating organisation and, where relevant, service provider; people responsible for the pertinent functions. | Would information requirements be met? What resources, costs, responsibilities and relationships would be needed? What service-delivery conditions would each organisation need to satisfy? |
+| System | Inspection, operation and maintenance activities and relationships with the provider and users, according to the defined boundary; analysts and stakeholders. | Would adequate information arrive on time for the decision? Which other activities depend on it? What wider effects and affected parties would need to be investigated? |
+
+### Examining interdependencies, complementarities and cross-effects
+
+The table identifies different questions, but comparing perspectives does more than list them. As explored in [Chapter 4](../part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md), relationships and dependencies can condition a system's possibilities.
+
+Suppose that under configuration A some people's on-site tasks were reduced and some interpretation of records moved to another team. Could that reorganisation contribute to making diagnostic information available before the decision?
+
+If the second team received relevant records, had the capabilities needed to interpret them and could coordinate with those acquiring them in good time, the two contributions might reinforce one another. Conversely, if the new analytical workload exceeded the available means and time, information might be delayed even though records were acquired more quickly. It would be necessary to check the conditions of each activity, their relationships and the timing of the whole process, rather than infer an overall outcome from a local improvement.
+
+The enquiry can extend to relationships between organisations. Collaboration with a provider might offer complementary means or knowledge, but could also introduce a [dependency](../../../glossary/en/dependency.md) on the availability of its service. The review of organisational complementarities by [Ennen and Richter (2010)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-012) and the review of interorganisational relationships by [Barringer and Harrison (2000)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-013) inform these questions within the limited scope of their abstracts consulted here; they cannot predict complementarity or justify recommending an alliance in this case.
+
+Some people might welcome a reduction in on-site work, whereas others might regard an increase in analytical tasks unfavourably. The organisation might value the timely availability of information, and service users might regard its implications for continuity as relevant. The availability of information does not demonstrate that an appropriate decision will be made, that an intervention will be carried out or that disruption will be avoided: these consequences require examining additional actions and conditions.
+
+As we saw in [Chapter 6](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md), it is important to distinguish identifying cross-effects from demonstrating a [trade-off](../../../glossary/en/trade-off.md). The coexistence of favourable and unfavourable consequences does not establish that improving one dimension requires sacrificing another; alternatives and the circumstances under which the relationship arises would need to be investigated. Nor is every effect on another [stakeholder](../../../glossary/en/stakeholder.md) an [externality](../../../glossary/en/externality.md); the criteria that characterise an externality would need to be checked.
+
+### Preserving differences and making unknowns visible
+
+A comparison of perspectives should preserve the information needed to understand areas of agreement, disagreements and effects on affected parties who have not participated in the evaluation. In the pipe case, there might be shared questions concerning the quality and timeliness of records, alongside differing concerns about working conditions, organisational resources or service continuity. We have not interviewed participants: these concerns are hypotheses to guide enquiry, not observed value judgements.
+
+Where measures are comparable and there is a justification for combining them, summarisation can be useful. But knowing the total working time does not reveal its distribution or establish that everyone values the change favourably. Still less is it appropriate to add together qualitative judgements about heterogeneous dimensions or to interpret an improvement in the overall outcome as compensation for every individual disadvantage.
+
+If a question of [equity](../../../glossary/en/equity.md) arises, the normative criterion for judging the situation must be stated and justified. The discussion of economic justice by [Fleurbaey (2026)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-037) provides philosophical background for distinguishing such judgements from a description of outcomes. Uniform allocation, efficiency or a benefit to an organisation do not, on their own, establish that a distribution is fair. We will explore [value distribution](../../../glossary/en/value-distribution.md) further in 7.6 and return to evaluation and decision questions arising from the comparison of criteria later in the book.
+
+**Short activity.** Consider three hypothetical pieces of information about the same reorganisation of inspection: one person performs fewer on-site tasks, another must review more records, and it is not yet known whether the information will be available before the decision. Identify the object, unit of analysis, perspective and potential evaluator in each situation. Formulate two questions connecting the consequences of different tasks, identify a possible disagreement within the team and name an affected party whose perspective is not yet represented. Explain what you would need to know to judge an improvement in the whole.
+
+A possible answer would examine the changes in tasks for each person and how they might evaluate them given their circumstances. It would ask whether the reduction in on-site work affects the analytical workload and whether the resources and coordination enable analysis to be completed in time. There might be disagreement about the new distribution of work within the team; among others, the perspective of users who depend on the service is missing. To evaluate the outcome of the whole, it would be necessary to compare it with the reference situation, check the quality and timeliness of the information, and, if service continuity is part of the evaluation criterion, examine subsequent decisions and actions. The three pieces of information establish neither an overall improvement nor a proven disadvantage for any individual or group.
+
+These perspectives help us understand the consequences of possibilities under consideration and the conditions under which they might prove valuable. Yet these consequences may change over time: a modality that contributes to today's desired outcome could alter the system's future capabilities and possibilities. The next section examines this temporal dimension.
+
 ## References
 
+- Barringer, B. R. & Harrison, J. S. (2000). [Walking a Tightrope: Creating Value Through Interorganizational Relationships](../back-matter/bm-06-references-and-further-reading.md#tv-ref-013). *Journal of Management, 26*(3), 367–403.
 - Ennen, E., & Richter, A. (2010). [The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations](../back-matter/bm-06-references-and-further-reading.md#tv-ref-012). *Journal of Management, 36*(1), 207–233.
+- Fleurbaey, M. (2026). [Normative Economics and Economic Justice](../back-matter/bm-06-references-and-further-reading.md#tv-ref-037). In E. N. Zalta & U. Nodelman (Eds.), *The Stanford Encyclopedia of Philosophy*, Summer 2026 Edition.
 - Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](../back-matter/bm-06-references-and-further-reading.md#tv-ref-025). University of California, Berkeley, Giannini Foundation, Working Paper 295.
 - ISO (2024). [Asset management — Vocabulary, overview and principles](../back-matter/bm-06-references-and-further-reading.md#tv-ref-022). ISO 55000:2024, 2nd edition.
 - ISO (2025). [Innovation management — Fundamentals and vocabulary](../back-matter/bm-06-references-and-further-reading.md#tv-ref-021). ISO 56000:2025, 2nd edition.

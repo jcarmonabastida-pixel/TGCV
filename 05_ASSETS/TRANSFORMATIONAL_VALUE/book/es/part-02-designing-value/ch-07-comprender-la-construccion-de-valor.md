@@ -5,7 +5,7 @@ title: "Comprender la construcción de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.6
+version: 0.7
 created: 2026-12-27
 updated: 2026-12-27
 authors: []
@@ -355,9 +355,81 @@ Una posible respuesta partiría del resultado de disponer de información diagn�
 
 El mismo resultado deseado puede orientar las preguntas acerca de las capacidades, condiciones y restricciones de distintas configuraciones. Pero la formulación de ese resultado y los criterios que permiten valorarlo dependen también de las perspectivas de las partes interesadas. Una configuración que parezca adecuada desde una de ellas podría suscitar preguntas o consecuencias relevantes para otras. En el apartado siguiente examinaremos estas diferencias.
 
+## 7.4 Perspectivas individuales, colectivas, organizativas y del sistema
+
+### Cambiar la perspectiva o la unidad de análisis
+
+En 7.3 hemos examinado cómo distintas configuraciones podrían contribuir a obtener información diagnóstica adecuada a tiempo para una decisión de mantenimiento. Si una de ellas modificara la forma de captar e interpretar los registros de la tubería, ¿qué cambiaría para las personas que participan en la inspección, para los equipos, para la organización que opera la instalación o para el conjunto de actividades que dependen de ella?
+
+Como vimos en el [capítulo 1](../part-01-understanding-transformation/ch-01-pensar-en-sistemas.md), delimitar el [sistema de interés](../../../glossary/es/sistema-de-interes.md) y elegir una unidad de análisis son decisiones relacionadas con el propósito de la investigación. Para comprender las consecuencias de una posible reorganización, conviene diferenciar cuatro elementos:
+
+- **Quién valora:** la persona, el colectivo o el representante de una organización que expresa un juicio según sus conocimientos, criterios y circunstancias.
+- **Qué se examina:** el objeto de valoración (por ejemplo, un cambio en las tareas o la oportunidad de disponer de información) y la unidad de análisis en la que se estudia (una persona, un equipo, una organización o el conjunto de relaciones relevante).
+- **Desde qué perspectiva:** el enfoque desde el cual se consideran determinadas características y consecuencias de ese objeto.
+- **Con qué nivel de agregación:** cómo se reúnen o resumen, cuando procede hacerlo, las observaciones o medidas de distintas unidades.
+
+No hay una correspondencia necesaria entre quien valora y la unidad que se examina. Una persona del equipo de inspección puede valorar el funcionamiento del conjunto, y una organización puede analizar las consecuencias de un cambio para cada persona. Las cuatro perspectivas que estudiaremos son enfoques analíticos, no categorías excluyentes de actores ni una escala ascendente de valor. Examinar un mismo cambio mediante ellas ayuda a identificar qué efectos y criterios quedarían fuera de una única perspectiva.
+
+La elección tampoco es neutral respecto a lo que se considera relevante. En sus trabajos sobre bienestar humano, [Sen (1993)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-024) subraya la importancia de distinguir los objetos de valoración y de atender a las posibilidades efectivas de las personas. Esta aportación nos ayuda a comprender por qué no basta con observar un único resultado; no identifica esas posibilidades humanas con el espacio de transformaciones accesibles de TGCV.
+
+### Perspectivas individuales y colectivas
+
+Desde una perspectiva individual, interesa comprender qué significaría un cambio para una persona concreta. Pueden ser relevantes sus necesidades, conocimientos, preferencias, condiciones de trabajo, exposición a riesgos o posibilidades de actuación. Si una modalidad de inspección redujera ciertas tareas presenciales, sus consecuencias dependerían, entre otros aspectos, de las tareas efectivamente suprimidas y de las nuevas responsabilidades. Dos personas que desempeñan funciones similares podrían experimentar cambios diferentes y valorarlos de forma distinta.
+
+La perspectiva colectiva permite examinar lo que las personas pueden lograr conjuntamente, lo que precisan unas de otras y cómo se distribuyen las contribuciones y las consecuencias entre ellas. Un equipo de inspección podría compartir el objetivo de obtener registros útiles para el diagnóstico y, sin embargo, discrepar acerca de cómo organizar el trabajo. Una modalidad que facilita ciertas tareas de captación podría requerir más tiempo de quienes interpretan los registros. La calidad del resultado conjunto puede depender de que ambas funciones estén coordinadas, no solo del rendimiento de cada una por separado.
+
+Un objetivo compartido no supone unanimidad en las valoraciones, ni la pertenencia a un colectivo implica que todos sus integrantes tengan las mismas necesidades. La opinión de un portavoz puede ser relevante para conocer una posición acordada, pero no sustituye el conocimiento de las experiencias y desacuerdos internos. Tampoco una media de tiempos de trabajo permite saber, por sí sola, cómo ha cambiado la carga para cada integrante. En el ámbito de la evaluación de intervenciones, la [OCDE (2021)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-023) destaca precisamente la importancia de examinar diferencias en los resultados entre grupos. Aquí interesa extender esa pregunta a las diferencias pertinentes dentro de ellos.
+
+### Perspectiva organizativa y perspectiva del sistema
+
+Una organización puede establecer objetivos, requisitos y criterios de decisión en un marco de responsabilidades y gobernanza. Para la operadora de la tubería, disponer de información diagnóstica adecuada antes de decidir podría ser relevante por sus efectos sobre la planificación del mantenimiento. También habría que examinar cómo cambiarían los recursos utilizados, los costes, las responsabilidades, la calidad de la información y las relaciones con otros participantes. La valoración organizativa debe referirse a objetivos y criterios efectivamente definidos; que se satisfagan no significa necesariamente que se satisfagan las necesidades de todas las personas afectadas.
+
+La perspectiva del sistema plantea otra pregunta: ¿qué revela considerar las relaciones entre las actividades, los participantes y las condiciones relevantes para el propósito? Si se estudia la inspección en relación con la operación, el mantenimiento y la prestación de un servicio, conviene investigar cómo la información circula entre esas actividades y qué consecuencias puede tener su disponibilidad para otras partes interesadas. La [frontera del sistema](../../../glossary/es/frontera-del-sistema.md) delimita los elementos y relaciones que se incluyen en el análisis; también permite reconocer interacciones con el entorno que podrían resultar relevantes. Si la propia organización es el sistema de interés, la perspectiva del sistema y la organizativa pueden solaparse.
+
+La oportunidad de disponer de información o la continuidad del servicio pueden examinarse como resultados del conjunto. Sin embargo, el sistema, considerado en abstracto, no expresa preferencias: son las personas y organizaciones quienes evalúan esos resultados según criterios explícitos. Las normas ISO sobre gestión de la innovación ([ISO, 2025](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-021)) y gestión de activos ([ISO, 2024](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-022)) ofrecen, dentro de sus respectivos ámbitos, referencias para atender a distintas perspectivas y consecuencias financieras y no financieras. No establecen aquí una medida general de valor del sistema.
+
+Retomemos la configuración A de 7.3: captar registros, transmitirlos e interpretarlos de forma remota. La siguiente tabla explora preguntas que suscitaría una posible reorganización del trabajo respecto de una situación de referencia comparable, conservando el resultado deseado y sus requisitos. No presupone que A sea accesible, que haya sido seleccionada ni que produzca los efectos descritos.
+
+| Perspectiva | Unidad de análisis y quién podría informar o valorar | Qué interesa examinar y contrastar |
+|---|---|---|
+| Individual | Personas que captan los registros y personas que los interpretan; cada una puede informar de sus condiciones. | ¿Qué tareas presenciales cambiarían? ¿Qué formación, exposición a riesgos o carga de análisis tendría cada persona? |
+| Colectiva | Equipo encargado de captar e interpretar registros; sus integrantes y representantes, según corresponda. | ¿Qué contribuciones y coordinación exige el resultado conjunto? ¿Cómo se repartirían las tareas? ¿En qué coinciden o discrepan sus integrantes? |
+| Organizativa | Organización operadora y, cuando corresponda, proveedor de servicios; responsables de las funciones pertinentes. | ¿Se satisfarían los requisitos de información? ¿Qué recursos, costes, responsabilidades y relaciones serían necesarios? ¿Qué condiciones de prestación del servicio debería cumplir cada organización? |
+| Del sistema | Actividades de inspección, operación y mantenimiento y sus relaciones con el proveedor y los usuarios, según la frontera definida; analistas y partes interesadas. | ¿Llegaría la información adecuada a tiempo para decidir? ¿Qué otras actividades dependen de ella? ¿Qué efectos más amplios y sobre qué afectados habría que investigar? |
+
+### Examinar interdependencias, complementariedades y efectos cruzados
+
+La tabla identifica preguntas distintas, pero el interés de contrastar las perspectivas no termina en enumerarlas. Como estudiamos en el [capítulo 4](../part-01-understanding-transformation/ch-04-condiciones-relaciones-y-restricciones.md), las relaciones y dependencias pueden condicionar las posibilidades del sistema.
+
+Supongamos que en la configuración A se redujeran las tareas presenciales de algunas personas y que parte de la interpretación de los registros pasara a otro equipo. ¿Podría contribuir esa reorganización a disponer de información diagnóstica antes de decidir?
+
+Si el segundo equipo recibiera registros pertinentes, contara con las capacidades necesarias para interpretarlos y pudiera coordinarse oportunamente con quienes los captan, ambas contribuciones podrían reforzarse. Si, por el contrario, la nueva carga de análisis excediera los medios y el tiempo disponibles, la información podría demorarse, incluso aunque se captaran registros más rápidamente. Sería necesario comprobar las condiciones de cada actividad, sus relaciones y los tiempos del conjunto, no inferir el resultado a partir de una mejora local.
+
+El examen se puede ampliar a la relación entre organizaciones. La colaboración con un proveedor podría ofrecer medios o conocimientos complementarios, pero también introducir una [dependencia](../../../glossary/es/dependencia.md) respecto de la disponibilidad de su servicio. La revisión de complementariedades en organizaciones de [Ennen y Richter (2010)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012) y la revisión de relaciones interorganizativas de [Barringer y Harrison (2000)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-013) orientan estas preguntas, dentro del alcance consultado de sus resúmenes; no permiten predecir que se producirá complementariedad ni recomendar una alianza para el caso.
+
+La posible reducción del trabajo presencial podría ser apreciada por algunas personas, mientras otras podrían considerar desfavorable un aumento de sus tareas de análisis. La organización podría valorar la oportunidad de disponer de información, y los usuarios del servicio, las consecuencias para la continuidad del servicio. Que la información esté disponible no demuestra que se adopte una decisión adecuada, se ejecute una intervención o se evite una interrupción: esas consecuencias requieren investigar otras acciones y condiciones.
+
+Conviene distinguir, como vimos en el [capítulo 6](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md), entre identificar efectos cruzados y demostrar un [compromiso entre objetivos](../../../glossary/es/compromiso-entre-objetivos.md). La coexistencia de consecuencias favorables y desfavorables no basta para afirmar que mejorar una dimensión exige sacrificar otra; habría que examinar las alternativas y las condiciones en las que se produce esa relación. Tampoco todo efecto sobre otra [parte interesada](../../../glossary/es/parte-interesada.md) constituye una [externalidad](../../../glossary/es/externalidad.md); sería necesario comprobar los criterios que caracterizan a esta última.
+
+### Conservar las diferencias y hacer visible lo desconocido
+
+Una comparación de perspectivas debe conservar la información necesaria para entender las coincidencias, los desacuerdos y los efectos sobre partes afectadas que no hayan participado en la valoración. En el caso de la tubería, podrían existir preguntas compartidas sobre la calidad y oportunidad de los registros y, a la vez, distintas preocupaciones por las condiciones de trabajo, los recursos de la organización o la continuidad del servicio. No hemos entrevistado a los participantes: esas preocupaciones son hipótesis para orientar el examen, no valoraciones recogidas.
+
+Cuando las medidas son comparables y existe una justificación para combinarlas, resumirlas puede ser útil. Pero conocer un tiempo total de trabajo no revela su distribución ni permite concluir que todos valoren favorablemente el cambio. Menos aún cabe sumar juicios cualitativos sobre dimensiones heterogéneas o interpretar la mejora de un resultado del conjunto como compensación de cualquier perjuicio individual.
+
+Si se plantea una cuestión de [equidad](../../../glossary/es/equidad.md), hay que explicitar y justificar el criterio normativo que permite juzgar una situación. La reflexión sobre justicia económica de [Fleurbaey (2026)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-037) proporciona una referencia filosófica para distinguir este tipo de juicios de una mera descripción de resultados. La uniformidad de un reparto, la eficiencia o el beneficio de una organización no demuestran, por sí solos, que el reparto sea justo. Profundizaremos en la [distribución del valor](../../../glossary/es/distribucion-del-valor.md) en 7.6 y en las cuestiones de valoración y decisión que plantea la comparación de criterios más adelante.
+
+**Actividad breve.** Considera tres datos hipotéticos sobre una misma reorganización de la inspección: una persona realiza menos tareas presenciales, otra debe revisar más registros y todavía no se sabe si la información estará disponible antes de la decisión. Identifica el objeto, la unidad de análisis, la perspectiva y quién podría valorar cada situación. Formula dos preguntas que relacionen las consecuencias de distintas tareas, identifica un posible desacuerdo dentro del equipo y señala un afectado cuya perspectiva aún no esté representada. Explica qué necesitarías conocer para juzgar una mejora del conjunto.
+
+Una posible respuesta examinaría el cambio de tareas para cada persona y su valoración según las condiciones concretas. Preguntaría si la disminución de trabajo presencial modifica la carga de interpretación y si los recursos y la coordinación permiten concluir el análisis a tiempo. Podrían existir desacuerdos acerca de la nueva distribución del trabajo dentro del equipo; faltaría, entre otras, la perspectiva de los usuarios que dependen del servicio. Para valorar el resultado del conjunto habría que comparar con la situación de referencia, comprobar la calidad y oportunidad de la información y, si el criterio incluye continuidad del servicio, examinar también las decisiones y actuaciones posteriores. No se puede deducir de los tres datos ni una mejora global ni un perjuicio probado para una persona o un colectivo.
+
+Las perspectivas permiten comprender mejor las consecuencias de las posibilidades que estamos considerando y las condiciones bajo las que podrían resultar valiosas. Pero esas consecuencias pueden variar con el tiempo: una modalidad que hoy contribuyera al resultado deseado podría modificar las capacidades y las posibilidades futuras del sistema. Esta dimensión temporal será objeto del apartado siguiente.
+
 ## Referencias
 
+- Barringer, B. R. y Harrison, J. S. (2000). [Walking a Tightrope: Creating Value Through Interorganizational Relationships](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-013). *Journal of Management, 26*(3), 367–403.
 - Ennen, E. y Richter, A. (2010). [The Whole Is More Than the Sum of Its Parts—Or Is It? A Review of the Empirical Literature on Complementarities in Organizations](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012). *Journal of Management, 36*(1), 207–233.
+- Fleurbaey, M. (2026). [Normative Economics and Economic Justice](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-037). En E. N. Zalta y U. Nodelman (eds.), *The Stanford Encyclopedia of Philosophy*, Summer 2026 Edition.
 - Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-025). University of California, Berkeley, Giannini Foundation, Working Paper 295.
 - ISO (2024). [Asset management — Vocabulary, overview and principles](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-022). ISO 55000:2024, 2.ª edición.
 - ISO (2025). [Innovation management — Fundamentals and vocabulary](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-021). ISO 56000:2025, 2.ª edición.
