@@ -1,9 +1,9 @@
 # Capítulo 7 — Mapa de fuentes, alcance y reconciliación terminológica / Chapter 7 — Source map, scope and terminology reconciliation
 
 **ID:** TV-CH-07-SOURCE-MAP-001  
-**Versión:** 0.1  
+**Versión:** 0.2  
 **Fecha:** 2026-12-27  
-**Estado:** CANDIDATO PARA APROBACIÓN DE DIRECCIÓN — preparación editorial, paso 7 de 7 (fundamentación y términos); no manuscrito.  
+**Estado:** APROBADO POR DIRECCIÓN — mapa de fuentes y orientación terminológica inicial; preparación editorial, paso 7 de 7; no manuscrito.  
 **Baseline:** `913fa1d89801eae84959dd4f031e993ec6ebb44c` — Parte II estructura aprobada y verificada.  
 **Capítulo:** 7 — Comprender la construcción de valor / Understanding Value Construction (TV-CH-07, identidad de planificación; no se crea entrada de contenido todavía).
 
@@ -168,3 +168,7 @@ Las demás unidades conservan su ubicación aprobada y vínculos pertinentes (ev
 - **Terminología:** 31/31 pares pertinentes registrados, sin cambios a 43 definiciones ni a glosario; una definición de trabajo candidata de Value Construction y términos contextuales delimitados. No crear registros por inferencia.
 - **Persistencia:** este documento únicamente; no cambiar el Core, VALUE, referencias/glosario, TOC ni manuscritos. Proponer actualizar nota de acceso en TV-REF-036 a inspección facsimilar de páginas seleccionadas cuando se apruebe el alcance; no alterar DOI ni metadatos históricos. El mapa actual registra la mejora de evidencia.
 - **Decisión solicitada:** aprobar mapa de fuentes y límites por apartado, cobertura acotada de TR06-14 y disposición terminológica inicial. La propuesta de definición se revisará expresamente al diseñar 7.2; su registro definitivo queda pendiente. Tras la aprobación, formular objetivos específicos y diseño didáctico del capítulo (hilo, ejemplos, ilustraciones, actividad, síntesis y referencias) como siguiente puerta de revisión, en paralelo ES/EN; antes de redactar comprobar la suficiencia de fuentes para cada diseño. Ningún texto del capítulo ni término nuevo queda aprobado automáticamente.
+
+## 9. Aprobación editorial — 2026-12-27
+
+Dirección respondió «Sí» a la solicitud expresa de aprobación del mapa de fuentes, alcance conceptual y orientación terminológica de CH07 v0.1, commit `43bedf0ff0aaec38a28bd00561fc98ad3ce0720a`. Se aprueba la cobertura de 7.1–7.8, el alcance acotado y la trazabilidad de TR06-14, las reservas de lectura, la reutilización de 31 pares terminológicos pertinentes y la disposición de candidatos. La definición de trabajo propuesta para construcción de valor se revisará expresamente al diseñar 7.2; no se autoriza aún su alta en el registro o glosario ni se altera la caracterización del valor en CH06. Se registra únicamente la mejora de acceso y procedencia de pasajes inspeccionados de TV-REF-036, conservando el DOI, los metadatos bibliográficos, todas las referencias y la evidencia histórica. TR06-14 y las otras 16 obligaciones siguen OPEN. Se procede a la propuesta de propósito y objetivos de aprendizaje en [TV_CH_07_DIDACTIC_DESIGN_v0.1.md](TV_CH_07_DIDACTIC_DESIGN_v0.1.md); aprobación de diseño y redacción son puertas independientes. No se autoriza manuscrito, nuevo término canónico, publicación, modificación de Core/VALUE ni ejecución metodológica.
