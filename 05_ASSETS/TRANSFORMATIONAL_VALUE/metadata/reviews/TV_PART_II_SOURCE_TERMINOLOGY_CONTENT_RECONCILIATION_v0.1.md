@@ -3,7 +3,7 @@
 **ID:** TV-PART-II-RECONCILIATION-001  
 **Versión:** 0.2  
 **Fecha:** 2026-12-27  
-**Estado:** APROBADA POR DIRECCIÓN — reconciliación documental de diseño con reservas de comprobación por apartado; correctivos autorizados. Paso 5 de 7, cierre condicionado a verificación remota del cambio. No autorización de redacción.  
+**Estado:** APROBADA POR DIRECCIÓN — reconciliación documental de diseño con reservas de comprobación por apartado; correctivos autorizados. Paso 5 de 7 CERRADO, correctivos verificados en GitHub. No autorización de redacción.  
 **Baseline:** `6464af8ae0917f5a5e40002d845e9df10db8f674` (aprobación del hilo conductor).
 
 ## 1. Alcance y fuentes
@@ -144,3 +144,7 @@ Dirección aprobó explícitamente («Aprobada») el dictamen v0.1 persistido en
 El estado `author_approved` significa aquí aprobación interna editorial, no revisión científica, evaluación independiente por pares ni autorización de publicación. BM-06 permanece en borrador hasta la revisión bibliográfica del libro completo. Las comprobaciones son de documentos fuente, no del HTML publicado ni de accesibilidad en navegador. No se ha recuperado el PDF actual enlazado desde la página de los autores de TV-REF-031; se mantiene la evidencia de la revisión histórica. Las verificaciones detalladas de pasajes por apartado siguen siendo requisito de diseño de cada capítulo.
 
 Se conserva el cierre editorial de Parte I, los once capítulos propuestos (7–17), cinco bloques didácticos, trece objetivos, siete ejes, cinco hilos narrativos, TV-CASE-001 y las 17 obligaciones de transferencia abiertas para desarrollo y verificación. Tras verificar el cambio contra GitHub, el paso 5 podrá darse por cerrado dentro de sus límites documentales y se procederá al paso 6: estabilización de la estructura detallada de Parte II. No se autoriza redactar el capítulo 7, alterar VALUE/Core, ampliar afirmaciones científicas ni publicar mediante esta decisión.
+
+## 10. Verificación remota y cierre del paso 5 — 2026-12-27
+
+Commit de ejecución `2d0903798f1ff903b7744bb60d63a763881d6d07` sobre `01058008a4b55b3b84f27223fbd033e94e1e2df3`: comparación GitHub PASS (1 commit por delante, 0 por detrás; 12 archivos modificados, exactamente los previstos). Relectura de la rama editorial: 12/12 contenidos idénticos al candidato y 12/12 SHA de blob coincidentes. P2-REC-001–003 cerrados en el alcance aprobado; paso 5 cerrado. Las reservas por apartado, revisión científica, HTML, accesibilidad y publicación permanecen separadas. Siguiente paso: estabilización de la estructura detallada de Parte II (6/7).
