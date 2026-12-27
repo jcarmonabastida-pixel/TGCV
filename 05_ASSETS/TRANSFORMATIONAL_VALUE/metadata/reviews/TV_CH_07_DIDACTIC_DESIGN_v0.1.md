@@ -1,9 +1,9 @@
 # Chapter 7 — Didactic Design / Capítulo 7 — Diseño didáctico
 
 **ID:** TV-CH-07-DESIGN-001  
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 2026-12-27  
-**Status:** CANDIDATE FOR OWNER APPROVAL — §2.1 purpose and learning objectives; §§2.2–2.7 pending. No manuscript drafting.  
+**Status:** §2.1 APPROVED BY OWNER; §2.2 CONCEPTUAL PROGRESSION AND NARRATIVE THREAD — CANDIDATE FOR OWNER APPROVAL; §§2.3–2.7 pending. No manuscript drafting.  
 **Baseline:** `43bedf0ff0aaec38a28bd00561fc98ad3ce0720a`; owner-approved [source map and terminology scope](TV_CH_07_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1 and subsequent approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC v1.5](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow v0.28](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 6 didactic design precedent](TV_CH_06_DIDACTIC_DESIGN_v0.1.md).
 
@@ -23,7 +23,7 @@ In particular, move from the conceptual distinctions established in Part I towar
 
 **Progression:** CH06 teaches what must be distinguished and why; CH07 teaches how to use those distinctions to analyse value construction in a concrete setting; CH08 introduces the coordinated applied framework. The global learning objective is **OA-II-01**, with an introductory contribution to **OA-II-13**. No regression to a universal value measure, validated causal law, obligatory monetary appraisal or automated ranking.
 
-### Proposed learning objectives / Objetivos propuestos
+### Approved learning objectives / Objetivos aprobados
 
 Al finalizar el capítulo, el lector debería ser capaz de / By the end of the chapter, readers should be able to:
 
@@ -152,3 +152,113 @@ Retain the Chapter 6 characterisation of value and all 31 relevant approved glos
 ### Decision requested / Decisión solicitada
 
 Approve the purpose, guiding question and nine paired objectives in §2.1, including appropriate learning outputs, progression from CH06 to CH08, and bounded economic literacy under TR06-14. This decision does not approve detailed contents, illustration production, exercises/solutions or manuscript drafting. After explicit approval, persist it and proceed to **§2.2 conceptual progression and narrative thread**, followed by detailed §2.3 section designs, §2.4 examples and graphic plan, §2.5 application exercise, §2.6 synthesis/reflection and §2.7 integrated design verification and authorisation gate, following the approved Chapter 6 precedent. Each source limit will be verified against the content actually proposed. The first paired manuscript will receive holistic rereading before approval, in accordance with the editorial workflow.
+
+### Owner approval of §2.1 / Aprobación de Dirección — 2026-12-27
+
+Dirección respondió «Sí» a la solicitud expresa de aprobación del propósito y los nueve objetivos específicos de aprendizaje de CH07, incluidos su encuadre, resultados de aprendizaje y cobertura de TR06-14; candidato v0.1 en commit `2b34a213778796c46f4aaee13239a6596b158885`. Se aprueba §2.1 sin alterar ninguna formulación ES/EN de los objetivos OA7.1–OA7.9, sus anclajes ni los límites de fuente. Se conserva OA-II-01 como objetivo principal y OA-II-13 como contribución inicial transversal. No se aprueban nuevos términos, contenidos de §2.3, ilustraciones, ejercicios, manuscritos o ejecución. Siguiente: propuesta §2.2.
+
+## 2.2 Conceptual progression and narrative thread / Programación conceptual e hilo conductor
+
+**Status:** proposal for owner approval · 2026-12-27. Governed by approved §2.1 and the [approved source map](TV_CH_07_SECTION_SOURCE_MAP_v0.1.md). Eight sections, nine approved objectives, one primary transfer; no new sections or obligations. Planning scope only, not chapter prose, visual production or definite §2.4 case selection.
+
+### 2.2.1 Tesis y pregunta conductora / Thesis and guiding question
+
+ES — Propuesta de argumento: comprender qué puede ser valioso y qué transformaciones son posibles no basta para construir valor deliberadamente. Es necesario comprender cómo articular conocimiento, capacidades, oportunidades y acciones en condiciones concretas; quién se beneficiaría y quién podría verse perjudicado; cómo pueden mantenerse los beneficios y renovarse las capacidades; y qué información permitiría justificar una valoración. El proceso de construcción no se reduce a producir un resultado, repartir un excedente o medir un indicador. El propósito de la intervención orienta el razonamiento, no determina por sí solo ni la solución ni el impacto.
+
+EN — Proposed central argument: understanding what may be valuable and which transformations are possible is not sufficient for deliberately constructing value. We must understand how knowledge, capabilities, opportunities and actions might be connected under specified conditions; who could benefit and who might bear adverse consequences; how benefits might continue and capabilities might be renewed; and what evidence would support an evaluation. Value construction cannot be reduced to producing an outcome, allocating a surplus or measuring an indicator. The purpose of an intervention guides reasoning without determining its solution or impact in advance.
+
+La pregunta aprobada de §2.1 permanece: ¿Qué necesitamos comprender para orientar deliberadamente un sistema hacia la construcción de valor, sin confundir posibilidades, resultados, distribución, persistencia y valoración? / What do we need to understand to deliberately orient a system towards value construction without conflating possibilities, outcomes, distribution, persistence and evaluation?
+
+La Parte I ha establecido la caracterización del valor y las distinciones entre acceso, realización, resultado, valoración y atribución. CH07 desplaza el foco de la **distinción analítica** al **razonamiento orientado a construir valor**; usa los conceptos existentes para formular preguntas nuevas. Este desplazamiento es didáctico, no una nueva teoría causal, una función de valor, un principio de optimización universal ni una fase del marco VALUE. Se preserva la definición de trabajo de VALUE Lifecycle §2 como fuente para 7.2, pendiente de decisión terminológica específica. Las afirmaciones empíricas acotadas y preguntas abiertas de Parte I conservan su estatuto.
+
+### 2.2.2 Cinco movimientos conceptuales / Five conceptual movements
+
+| Movimiento | Apartados | Objetivos | Progresión en el aprendizaje |
+|---|---|---|---|
+| I. Orientar la construcción de valor / Orienting value construction | 7.1–7.2 | OA7.1–2 | De la valoración contextual al encuadre explícito y a la comprensión de la construcción como proceso. |
+| II. Comprender condiciones y perspectivas / Understanding conditions and perspectives | 7.3–7.4 | OA7.3–4 | Del propósito a las condiciones de posibilidad, capacidades y pluralidad de perspectivas, sin confundir necesidad con viabilidad ni añadir juicios heterogéneos. |
+| III. Incorporar el tiempo y la renovación / Accounting for time and renewal | 7.5 | OA7.5 | Del resultado inmediato a los costes, riesgos, continuidad y renovación de capacidades en condiciones cambiantes. |
+| IV. Comprender creación, pérdidas y distribución / Understanding creation, loss and distribution | 7.6 | OA7.6–7 | De la comprensión plural al análisis de aportaciones, apropiación y distribución; modelo económico restringido y regreso explícito a la pluralidad de dimensiones. |
+| V. Fundamentar la valoración y preparar una intervención / Grounding evaluation and preparing an intervention | 7.7–7.8 | OA7.8–9 | Distinguir construcción, medición y evaluación; integrar las preguntas, límites y criterios para introducir VALUE en CH08. |
+
+```mermaid
+flowchart TD
+ P1["CH06: What must be distinguished? / ¿Qué debemos distinguir?"]
+ M1["7.1–2: Orientar / Orient"]
+ M2["7.3–4: Condiciones y perspectivas / Conditions and perspectives"]
+ M3["7.5: Continuidad y renovación / Continuity and renewal"]
+ M4["7.6: Creación, pérdida y reparto / Creation, loss and allocation"]
+ M5["7.7–8: Evaluar y preparar / Evaluate and prepare"]
+ P2["CH08: Introducing VALUE / Introducción a VALUE"]
+ P1 --> M1 --> M2 --> M3 --> M4 --> M5 --> P2
+ M2 -. revisar el encuadre / reframe .-> M1
+ M5 -. revisar condiciones y criterios / revisit conditions and criteria .-> M2
+```
+
+Las flechas son dependencias didácticas entre ideas, no una cadena causal, trayectoria formal, orden obligatorio de intervención, ciclo VCF ni representación del funcionamiento real de un sistema. Se propone la presencia de retornos conceptuales porque el propósito, la información, las condiciones y la evaluación pueden cambiar; no convertirlos en una prescripción. Los cinco movimientos **no son divisiones formales adicionales**. El horizonte y la continuidad se abordan antes de la distribución para que 7.6 no reduzca valor a excedente inmediato. La medición y la evaluación se explicitan desde 7.1 como preguntas y se integran en 7.7, no se reservan cronológicamente para el final de una intervención.
+
+### 2.2.3 Programación por apartado / Section-by-section conceptual programme
+
+| Apartado y título aprobado ES/EN | Objetivos | Pregunta que impulsa la lectura ES/EN | Aportación nueva y límites de alcance | Salida intelectual del lector | Transición | Trazabilidad |
+|---|---|---|---|---|---|---|
+| 7.1 — El valor es contextual: ¿quién valora qué, cuándo y bajo qué condiciones? / Value is contextual: who values what, when and under which conditions? | OA7.1 | ¿Qué queremos contribuir a mejorar, para quién y con qué referencia? / What do we seek to improve, for whom and against what reference? | Pasar de reconocer que el valor es contextual (CH06) a encuadrar deliberadamente el objeto de valoración, necesidades, perspectivas, criterios, referencia y horizonte. Evitar convertir esta ficha analítica en A1. | Encuadre explícito revisable: objeto, partes interesadas, necesidad/resultado, criterio, referencia, horizonte y dudas. | Una vez explicitado qué podría ser valioso, es posible preguntar cómo se podría construir, en vez de seleccionar de inmediato una tecnología. | C7-S01a/b; TR06-01 secundario. |
+| 7.2 — La construcción de valor como proceso, no como una métrica única / Value construction as a process, not a single metric | OA7.2 | ¿Cómo se construye valor, en vez de limitarse a medirlo o esperarlo? / How is value constructed, rather than merely measured or anticipated? | Presentar el proceso de combinar conocimiento, capacidades y oportunidades (definición de trabajo VALUE a revisar en §2.3.2); separar construcción, propósito, actividad, resultado y valoración. Recuperar valor potencial/esperado/realizado como perspectivas sobre la posibilidad y la realización, no fases necesarias. | Representación razonada del proceso y sus retornos posibles, con incertidumbre y diferencia entre disponibilidad y uso. | Comprender la lógica del proceso conduce a preguntar qué condiciones del sistema permiten realizarlo y qué faltaría comprender. | C7-S02a–c; TR06-03 secundario. |
+| 7.3 — Necesidades, resultados, capacidades y restricciones / Needs, outcomes, capabilities and constraints | OA7.3 | ¿Qué tendría que poder hacer el sistema para abordar la necesidad? / What would the system need to be able to do to address the need? | Relacionar necesidades y resultados deseados con capacidades, recursos, conocimiento, relaciones, restricciones, supuestos y condiciones. Distinguir existencia de recurso, capacidad, transformación candidata, accesibilidad y alcanzabilidad; no deducir una de otra. | Esquema de condiciones y lagunas para una posible intervención (no modelo VSM formal ni diagnóstico cerrado). | El resultado y las condiciones no tienen el mismo significado para todos los actores; hay que ampliar la perspectiva. | C7-S03a–c. |
+| 7.4 — Perspectivas individuales, colectivas, organizativas y del sistema / Individual, collective, organisational and system perspectives | OA7.4 | ¿Para quién importa el resultado y qué cambia al cambiar el nivel de análisis? / For whom does the outcome matter, and what changes when the level of analysis changes? | Pasar de listado de interesados a contraste de perspectivas individuales, colectivas, organizativas y del sistema. Analizar conflictos, complementariedades, interdependencias y posibles efectos cruzados sin atribuir preferencias al sistema como tal ni asumir suma de juicios. | Comparación cualitativa de perspectivas: coincidencias, desacuerdos, afectados ausentes y efectos que requieren evidencia. | Los beneficios y costes no solo difieren entre actores; también pueden cambiar con el tiempo y depender de capacidades de continuidad. | C7-S04a/b; prepara la comprensión de equidad para los anclajes ya aprobados de TR06-16 (sin nuevo destino). |
+| 7.5 — Valor sostenible y renovación de capacidades / Sustainable value and the renewal of capabilities | OA7.5 | ¿Qué permitiría mantener beneficios y construir valor de nuevo cuando cambien las condiciones? / What could allow benefits to continue and value to be constructed again as conditions change? | Distinguir persistencia de beneficios, condiciones/costes de continuidad y capacidad de repetir o renovar; examinar sostenibilidad observada frente a prevista, riesgos, dependencias, realimentación y adaptación. No afirmar que continuidad equivale a sostenibilidad en todas las dimensiones o que aprender garantiza renovación. | Comparación de horizontes y condiciones de continuidad, con evidencias requeridas y necesidad de revisión. | Comprender continuidad y renovación plantea quién aporta, obtiene o soporta costes y qué puede perderse a lo largo del proceso. | C7-S05a–c. |
+| 7.6 — Creación, apropiación, distribución y pérdida de valor / Value creation, capture, distribution and loss | OA7.6, OA7.7 | ¿Qué valor se genera, quién puede apropiárselo, quién soporta pérdidas y cómo se distribuye? / What value is created, who may capture it, who bears losses, and how is it distributed? | Distinguir creación/pérdida, apropiación y distribución; desarrollar cuatro subunidades aprobadas: 1) creación/pérdida; 2) creación económica conjunta; 3) aportación marginal/negociación; 4) apropiación/distribución. Usar modelo monetario simple, modelar exclusión de un actor por separado y explicar límites de negociación sin restricciones. Volver a pluralidad y equidad sin universalizar. | Resultado razonado: cálculo e interpretación del excedente y repartos; comparación del valor conjunto con/sin actor, cota condicional; tabla de efectos no monetarios y riesgos sin agregación forzada. | La diversidad de efectos, supuestos y repartos demuestra la necesidad de distinguir qué se ha construido de cómo se mide o evalúa. | C7-S06a–d; TR06-14 primario; TR06-16 secundario. |
+| 7.7 — Construir, evaluar y medir valor: distinciones necesarias / Constructing, evaluating and measuring value: necessary distinctions | OA7.8 | ¿Qué observaciones y criterios permiten sostener una valoración, y qué no pueden demostrar? / Which observations and criteria can support an evaluation, and what can they not establish? | Integrar criterio, indicador, medición, evaluación, conocimiento y juicio. Diferenciar construcción frente a observación de resultados, datos, valoración e inferencia causal. No volver a presentar valor como una métrica única ni imponer cuantificación, monetización o método de evidencia. | Lectura de una tabla de evidencia, indicadores y criterios, con valoraciones condicionadas, incertidumbres, efectos no medidos y cuestiones de atribución. | La valoración orienta la siguiente indagación y las decisiones; hace falta una estructura que conecte comprensión, diseño, decisión, ejecución y aprendizaje. | C7-S07a–c; TR06-01, TR06-11 y TR06-16 secundarios. |
+| 7.8 — De comprender el valor a diseñar una intervención / From understanding value to designing an intervention | OA7.9 | ¿Qué debemos comprender todavía antes de diseñar una intervención orientada a construir valor? / What else must we understand before designing an intervention aimed at constructing value? | Integrar encuadre, proceso, condiciones, perspectivas, sostenibilidad, distribución y evidencias en una situación concreta. Formular preguntas y criterios para la siguiente actuación; distinguir oportunidad plausible, elección y ejecución. No enseñar todavía fases/artefactos ni presumir autorización. | Argumento integrador: oportunidad/pregunta, qué se valora, para quién, cómo podría construirse, qué condiciones y riesgos existen, cómo comprobar y qué decidir después. | CH08: VALUE ofrece una arquitectura de referencia para orientar y coordinar el esfuerzo, sin convertirlo en ley causal ni resolver de antemano qué conviene hacer. | C7-S08a–c; OA-II-13 transversal. |
+
+### 2.2.4 Hilos integrados (continuidad sin duplicación) / Integrated threads
+
+| Hilo aprobado en Parte II | Apariciones específicas CH07 y progresión |
+|---|---|
+| Valor contextual y distribución | 7.1 define el encuadre, 7.4 identifica diferencias, 7.5 añade la dimensión temporal, 7.6 analiza creación/efectos/reparto y 7.7 integra criterios y evidencia. 7.4 no repite los cálculos de 7.6; 7.6 no reduce valor contextual a disposición a pagar. |
+| Posibilidades, condiciones y trayectorias | 7.2 distingue proceso y perspectivas de valor, 7.3 analiza requisitos/capacidades/condiciones (reusa CH01–05), 7.5 considera cambios y renovación de capacidades, 7.8 formula preguntas para intervenir. Nunca deducir valor o resultado a partir de accesibilidad. |
+| Evidencia e incertidumbre | 7.1 encuadre y desconocidos; 7.2 hipótesis y no doble cómputo; 7.3 condiciones/supuestos; 7.5 continuidad observada frente a estimada; 7.6 límites del modelo y diferencias no medibles; 7.7 evidencia y juicio. Se explicita desde el comienzo, no como apéndice o fase. |
+| Decisión y responsabilidad | 7.1 identifica actores y propósito; 7.3 explicita condiciones y restricciones; 7.4/7.6 muestran afectados, compromisos y límites de agregación/compensación; 7.7 contrasta criterios; 7.8 formula la siguiente pregunta, no una autorización. |
+| Aprendizaje y capacidad | 7.2 conocimiento y proceso; 7.3 capacidades y relaciones; 7.5 mantenimiento y adaptación; 7.7 evidencia revisable; 7.8 preguntas y retorno. No desarrollar todavía CCV, IVS, escala o técnicas de aprendizaje organizativo que carezcan de fuente específica. |
+
+Los siete ejes del programa conceptual de Parte II se mantienen: perspectiva sistémica (7.2–4); construcción de valor (7.1–8); conocimiento/evidencia (7.2–3,7.7); incertidumbre/causalidad (7.2–3,7.5,7.7); actores/responsabilidades (7.1,7.4,7.6,7.8); capacidades/aprendizaje (7.3,7.5,7.8); trazabilidad/iteración (7.1,7.2,7.7–8). Son anclajes ilustrativos, no nuevas intensidades ni una matriz de valoración. Se preserva el objetivo integrado OA-II-13 como iniciación en CH07, no dominio del ciclo.
+
+### 2.2.5 Continuidad del ejemplo conductor / Continuity of the guiding example
+
+**Propuesta de hilo ilustrativo general, pendiente de diseño y selección detallada en §2.4:** retomar el sistema de inspección de tuberías de CH06 §6.10 para mantener continuidad intelectual. El objeto de estudio aprobado en CH06 incluye activo, personas, instrumentos, procedimientos y relaciones para obtener información sobre su estado. Las variantes son hipotéticas, no necesariamente etapas sucesivas de una única intervención. No se incorporan nuevos hechos ni se identifica este caso con CLINIC-001.
+
+Pregunta de aplicación progresiva: no solo si una modalidad remota puede estar disponible, sino cómo podría contribuir a construir valor para el operador, trabajadores, proveedores, usuarios u otros afectados, qué condiciones serían necesarias, cómo podrían mantenerse o deteriorarse sus beneficios, qué consecuencias podrían distribuirse y cómo valorar el resultado. Se diferencia información sobre un posible defecto de confirmación y reparación; no se supone que una modalidad se seleccionó, autorizó, ejecutó o produjo resultados reales. La continuidad del servicio, la seguridad, la calidad de la información y los costes son ejemplos ya planteados en CH06, no indicadores o efectos observados.
+
+| Apartado | Función ilustrativa propuesta (no datos nuevos ni secuencia de ejecución) |
+|---|---|
+| 7.1 | Recuperar objeto de valoración (información, posibilidad o resultado), perspectivas y horizonte. |
+| 7.2 | Preguntar cómo conocimiento de inspección, capacidades, condiciones y oportunidades podrían conectarse para producir resultados valiosos; no deducir valor por la disponibilidad de inspección remota. |
+| 7.3 | Analizar relaciones y condiciones relevantes de comunicación, almacenamiento, capacidad de análisis y procedimientos, considerando alternativas y restricciones; no inferir bloqueo por una única dependencia. |
+| 7.4 | Contrastar perspectivas del operador, trabajadores, proveedores y usuarios; explicitar discrepancias y terceros afectados, no sumar sus juicios. |
+| 7.5 | Examinar hipotéticamente mantenimiento, capacidades, continuidad del servicio, costes, tiempo y cambios de condiciones. No afirmar persistencia observada. |
+| 7.6 | Volver a la pluralidad de efectos sobre actores y emplear un ejemplo económico **separado** de cadena proveedor–empresa–comprador, basado en el control aritmético D de §5 del mapa. Mantener aparte el segundo escenario con competidor; no transportar cifras a la inspección o a la clínica. |
+| 7.7 | Mostrar cómo datos sobre la inspección y criterios de seguridad, continuidad, calidad o coste pueden informar evaluaciones sin ser equivalentes a valor ni atribución. Los datos se crearían solo como material explícitamente sintético en el diseño. |
+| 7.8 | Recuperar el problema inicial y formular qué preguntas quedan por resolver para una intervención, no dar respuesta tecnológica ni autorizar acción. Breve contextualización de la clínica como otro sistema que permite reconocer transferibilidad de preguntas, sin iniciar A1–A8. |
+
+TV-CASE-001 mantiene identidad única de [CLINIC-001 v1.1](../../../Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md). En 7–8 solo contextualización breve; su recorrido operativo empieza en el segundo bloque. No se inventan cifras, hechos clínicos, ejecución ni resultados. Los ejemplos variados y ejercicio final pueden transferir el razonamiento a otro sistema, sin resolverlos aún. La selección de ejemplos por sección, diagramas, pies y textos alternativos, referencias de assets y ejercicio/soluciones se acordarán posteriormente; diagrama de programación no es ilustración de libro aprobada.
+
+### 2.2.6 Progresión, dependencias y controles de alcance
+
+- **Contra repetición de Parte I:** los términos y la caracterización de valor ya aprobados se enlazan, no se reintroducen como nuevas definiciones. Se construye autonomía de cada apartado mediante recordatorios y distinciones operativas pertinentes, no mediante copia de CH06. §7.1 encuadra una valoración deliberada; §7.2 aplica perspectivas de valor al proceso; §7.6 profundiza en el modelo económico que fue diferido. Ninguna cuestión científica resuelta por simple reformulación.
+- **Contra anticipación de VALUE:** se introduce Value Construction como concepto rector (formulación candidata a revisar en §7.2); no se presentan ALIGN, SENSE, VSM, A1–A8, puertas, flujos de decisión o procedimientos detallados como estructura del capítulo 7. CH08 explica arquitectura; CH09–17 aplican las respectivas funciones. En §7.8 se identifican necesidades de estructuración, no se diseñan los artefactos.
+- **Contra duplicación de Parte III:** 7.5 aporta la dimensión temporal y la capacidad de renovación como condición de construcción situada; CH17 trata CCV; CH18 sintetiza la evaluación transversal y las capas de gobernanza/aprendizaje. No desarrollar un índice, escala o norma.
+- **Contra reducción monetaria:** 7.6 conserva el modelo económico y sus límites (WTP, oportunidad, excedente, repartos, exclusión de actor y cota bajo negociación sin restricciones), con retorno a beneficios/costes/riesgos no conmensurables. Compromisos, equidad, compensación y agregación se preparan aquí y se desarrollan en CH14. No utilizar el cálculo como recomendación real, causalidad o regla universal.
+- **Contra exceso de afirmación:** se preservan los límites del mapa (012/013 abstract; 025 fragmento e historial; 036 facsímil de pasajes; 037 fuente secundaria). Nuevas afirmaciones o procedimientos fuera de alcance requieren verificar sus pasajes antes de diseñar/redactar. No registrar fuentes o definiciones nuevas por este solo diseño.
+- **Paridad:** títulos, preguntas centrales y objetivos ES/EN, mismos ejemplos, razonamientos, criterios, evidencias, límites y profundidad en ambas versiones. Las precisiones de diseño son compartidas; no traducir mecánicamente un manuscrito ya terminado.
+
+### 2.2.7 Verificación de cobertura y siguiente decisión
+
+| Control | Propuesta de resultado |
+|---|---|
+| Objetivos aprobados | OA7.1–9 trazados, sin modificaciones; OA7.6–7 comparten 7.6. |
+| Apartados | Ocho títulos/números en mismo orden, 7.1–8, sin renumerar. |
+| Transferencias | TR06-14 en 7.6, TR06-01 (7.1/7.7), TR06-03 (7.2), TR06-11 (7.7) y TR06-16 (7.1/7.6–7; 7.4 solo contexto, no nuevo destino) como enlaces secundarios; no reasignar, no cerrar ninguna, todas continúan OPEN. |
+| Hilo conductor | Cinco movimientos didácticos, cinco hilos narrativos y siete ejes preservados. |
+| Ejemplo | Continuidad hipotética de inspección, modelo económico separado, breve contexto de TV-CASE-001 sin ejecución o resultados observados; selección y detalle aún pendientes. |
+| Calidad editorial | Profundidad enriquecida y autocontenida, sin duplicar Parte I o convertir capítulo en manual de VALUE/monetización; ejemplos, ilustraciones, soluciones, síntesis y referencias en diseños posteriores. |
+
+**Decisión solicitada / Decision requested:** aprobar la programación de cinco movimientos, la aportación y enlace de cada uno de los ocho apartados, los hilos integrados y el criterio de continuidad ilustrativa (inspección hipotética como puente, modelo económico independiente y clínica solo como contextualización breve), sin fijar todavía producción, cifras o artefactos. Tras aprobación explícita se registrará y comenzará el diseño particular **§2.3.1 — §7.1 El valor es contextual: ¿quién valora qué, cuándo y bajo qué condiciones?** Los diseños §2.3.2–8, plan gráfico, ejercicio, síntesis y revisión integrada permanecerán pendientes. No se autorizan manuscritos ni publicación por la aprobación de §2.2.
