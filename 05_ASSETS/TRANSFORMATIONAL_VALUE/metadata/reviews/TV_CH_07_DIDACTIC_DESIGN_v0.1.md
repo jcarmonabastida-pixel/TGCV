@@ -1,9 +1,9 @@
 # Chapter 7 — Didactic Design / Capítulo 7 — Diseño didáctico
 
 **ID:** TV-CH-07-DESIGN-001  
-**Version:** 0.2  
+**Version:** 0.3  
 **Date:** 2026-12-27  
-**Status:** §2.1 APPROVED BY OWNER; §2.2 CONCEPTUAL PROGRESSION AND NARRATIVE THREAD — CANDIDATE FOR OWNER APPROVAL; §§2.3–2.7 pending. No manuscript drafting.  
+**Status:** §§2.1–2.2 APPROVED BY OWNER; §2.3.1 — §7.1 CANDIDATE FOR OWNER APPROVAL; §§2.3.2–2.7 pending. No manuscript drafting.  
 **Baseline:** `43bedf0ff0aaec38a28bd00561fc98ad3ce0720a`; owner-approved [source map and terminology scope](TV_CH_07_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1 and subsequent approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC v1.5](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow v0.28](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 6 didactic design precedent](TV_CH_06_DIDACTIC_DESIGN_v0.1.md).
 
@@ -262,3 +262,102 @@ TV-CASE-001 mantiene identidad única de [CLINIC-001 v1.1](../../../Business_Tra
 | Calidad editorial | Profundidad enriquecida y autocontenida, sin duplicar Parte I o convertir capítulo en manual de VALUE/monetización; ejemplos, ilustraciones, soluciones, síntesis y referencias en diseños posteriores. |
 
 **Decisión solicitada / Decision requested:** aprobar la programación de cinco movimientos, la aportación y enlace de cada uno de los ocho apartados, los hilos integrados y el criterio de continuidad ilustrativa (inspección hipotética como puente, modelo económico independiente y clínica solo como contextualización breve), sin fijar todavía producción, cifras o artefactos. Tras aprobación explícita se registrará y comenzará el diseño particular **§2.3.1 — §7.1 El valor es contextual: ¿quién valora qué, cuándo y bajo qué condiciones?** Los diseños §2.3.2–8, plan gráfico, ejercicio, síntesis y revisión integrada permanecerán pendientes. No se autorizan manuscritos ni publicación por la aprobación de §2.2.
+
+
+### 2.2.8 Registro de aprobación / Approval record — 2026-12-27
+
+Dirección respondió «Sí» a la solicitud explícita de aprobación de §2.2 (propuesta v0.2, commit `12fabca27ea572493e746c72c9f5ec1f1a35a511`). Se aprueban los cinco movimientos, la aportación y enlace de 7.1–8, los hilos integrados y el criterio de continuidad ilustrativa, sujeto al posterior diseño y selección detallada. Se mantiene la aprobación de §2.1, sin cambios. No quedan autorizados nuevos términos, producción gráfica, manuscritos, ejecución metodológica ni publicación. Se abre §2.3.1.
+
+## 2.3 Detailed section design / Diseño particular por apartado
+
+### 2.3.1 — §7.1 El valor es contextual: ¿quién valora qué, cuándo y bajo qué condiciones? / Value is contextual: who values what, when and under which conditions?
+
+**Estado:** candidato a aprobación de Dirección. No es manuscrito. Las cinco unidades siguientes son una organización didáctica interna, no nuevos epígrafes numerados de la TOC aprobada.
+
+#### Propósito y evidencia / Purpose and learning evidence
+
+**ES:** Aprender a encuadrar deliberadamente una valoración a partir de una situación que suscita la necesidad de decidir, sin convertir la solución inicialmente sugerida en el objeto o criterio obligado de la valoración. Hacer explícitas las perspectivas, el objeto, las necesidades y objetivos, los criterios, la comparación de referencia, el contexto y el horizonte pertinentes, de modo que distintos encuadres sean comprensibles, justificables y revisables.
+
+**EN:** Learn to frame an evaluation deliberately when a situation calls for a decision, without turning an initially suggested solution into the mandatory object or criterion of evaluation. Make the relevant perspectives, object, needs and objectives, criteria, reference comparison, context and time horizon explicit so that different framings can be understood, justified and revisited.
+
+**OA7.1 (aprobado, sin modificación):** Formular el encuadre de una valoración, identificando qué se valora, desde qué perspectivas, para qué partes interesadas, con qué criterios, respecto de qué situación de referencia y durante qué horizonte temporal. / Frame an evaluation by identifying what is valued, from which perspectives, for which stakeholders, using which criteria, against which reference situation and over what time horizon.
+
+**Evidencia de aprendizaje:** Una ficha de encuadre distingue actor, objeto, criterio, referencia y horizonte, sin confundir necesidades con preferencias ni anticipar A1. La ficha es una herramienta pedagógica abierta, no un artefacto VALUE nuevo o un procedimiento obligatorio.
+
+**Aportación adicional respecto de la Parte I:** CH06 §§6.1–2 ya caracteriza el valor, sus posibles objetos, sus perspectivas y contextos; enlazar estas explicaciones y recuperar solo las distinciones necesarias para resolver la pregunta práctica de este apartado. La novedad consiste en **formular y revisar encuadres de valoración**, explicitando por qué importan y qué información exigirían, no volver a enseñar la definición general ni repetir las figuras sobre objeto, actores, contexto, comparación u horizonte. El lector distinguirá el objeto de valoración de la solución sugerida, la necesidad del criterio, el criterio del indicador y el juicio de valor de la observación.
+
+#### 1. Secuencia interna y tratamiento didáctico / Internal progression
+
+| Unidad interna ES / EN | Desarrollo propuesto y control de profundidad |
+|---|---|
+| De una petición de solución a una pregunta de valoración / From a proposed solution to an evaluative question | Abrir con la variante explícitamente hipotética de CH06 §6.10: «Hay que introducir la inspección remota». Convertirla en una pregunta sobre qué sería valioso y para quién, no aceptar la tecnología como objetivo o solución necesaria. Distinguir propósito de evaluar y resultado perseguido, sin prescribir aún un proceso. |
+| Delimitar qué se valora y con qué propósito / Defining what is evaluated and for what purpose | Considerar si se está valorando una característica actual, una posibilidad accesible, una intervención candidata, un resultado o un efecto. Referir al lector a §§6.1–2 y §§6.9–10 para evitar confundir disponibilidad, realización y valor. Especificar pregunta y situación comparativa; valorar la posibilidad de inspección remota no presupone alcanzabilidad, uso o beneficio. |
+| Explicitar perspectivas y afectados / Making perspectives and affected groups explicit | Identificar quién formula el juicio, quién puede aportar conocimiento, quién se beneficiaría y quién podría soportar cargas, riesgos o efectos indirectos. Los papeles pueden coincidir o no. Explicitar desacuerdos y perspectivas aún no representadas; no inferir prioridad normativa, autoridad de decisión ni un juicio conjunto por mera identificación de actores. |
+| Criterios, referencia, contexto y horizonte / Criteria, reference, context and time horizon | Relacionar necesidad, objetivo, criterio y pregunta de evidencia. Distinguir requisitos, objetivos de rendimiento y preferencias según CH04/06 y glosario; no convertir automáticamente seguridad, calidad o continuidad en preferencias compensables. Definir contra qué situación y bajo qué condiciones se evaluaría, y qué horizonte responde a la pregunta. Una situación de referencia explícita no establece por sí sola el contrafactual causal. No fijar indicadores definitivos, umbrales, ponderaciones, agregación o A1; TR06-01 continúa hacia 9.4. |
+| Integrar y revisar el encuadre / Integrating and revisiting the framing | Comparar dos encuadres coherentes sobre una misma petición hipotética. Mostrar qué preguntas, actores y evidencia cambian. Registrar supuestos y lagunas (p. ej., disponibilidad de datos, afectados no consultados, condiciones de comparación); explicar qué cambios justificarían revisar el encuadre. No seleccionar una modalidad ni asignar valor observado. Concluir: comprender qué se considera valioso y por qué no explica todavía cómo podría construirse ese valor (7.2). |
+
+#### 2. Aplicación conductora / Guiding application
+
+Retomar la inspección de tuberías de CH06 §6.10: activo, personas, instrumentos, procedimientos y relaciones para obtener información sobre su estado. Las modalidades de inspección se consideran bajo sus condiciones respectivas; no se presupone que una modalidad remota sea viable, utilizada, mejor o autorizada. La petición inicial es una variante ficticia didáctica introducida en CH07, no un hecho añadido al caso de CH06.
+
+**Pregunta A — eficiencia de la inspección / Framing A — inspection efficiency:** ¿Qué valor tendría una modalidad de inspección que pudiera reducir el tiempo y esfuerzo de la operación, para las personas responsables y participantes, respecto de la modalidad comparable actual, durante una inspección y manteniendo las condiciones de calidad y seguridad requeridas?
+
+**Pregunta B — calidad, seguridad y continuidad / Framing B — quality, safety and continuity:** ¿Cómo se evaluaría una modalidad respecto de la calidad de la información para decidir sobre el estado de la tubería, la exposición del personal y la continuidad del servicio, para el operador, trabajadores y usuarios potencialmente afectados, frente a la misma referencia comparable, durante la inspección y el periodo de mantenimiento pertinente?
+
+| Perspectiva ilustrativa / Illustrative perspective | Necesidad o propósito que se debería verificar / Need or purpose to establish | Criterio y pregunta de evidencia / Criterion and evidence question | Referencia y horizonte / Reference and horizon |
+|---|---|---|---|
+| Responsable de mantenimiento / Maintenance lead (A) | Organizar una inspección eficaz con los medios disponibles. | Tiempo y esfuerzo necesarios; ¿qué recursos exigiría cada modalidad en tareas y condiciones comparables? | Modalidad de referencia comparable; una inspección. |
+| Personal que realiza la inspección / Inspection workers (B) | Realizar las tareas en condiciones adecuadas de seguridad. | Exposición a riesgos y condiciones requeridas; ¿qué actividades y circunstancias deberían comprobarse? | Misma referencia; periodo de realización de la inspección. |
+| Responsable de mantenimiento / Maintenance lead (B) | Obtener información adecuada para decisiones posteriores. | Calidad de la información; ¿qué evidencia permitiría contrastar su adecuación para el propósito? | Misma referencia; inspección y momento de utilización pertinente de la información. |
+| Usuarios potencialmente afectados / Potentially affected service users (B) | Disponer del servicio en las condiciones necesarias. | Continuidad del servicio; ¿qué interrupciones y efectos deberían investigarse? | Misma referencia, condiciones comparables; periodo de inspección y mantenimiento pertinente. |
+
+La tabla es un ejemplo de preguntas —no de resultados, necesidades confirmadas, requisitos normativos identificados ni datos observados—. Las perspectivas A y B no constituyen opciones tecnológicas ni categorías excluyentes de valor. Un encuadre acotado puede ser adecuado para un propósito limitado; uno más amplio tampoco es automáticamente superior. Incluso en A deben preservarse los requisitos relevantes de calidad y seguridad que correspondan, sin presumir que un ahorro permite incumplirlos; en B también podrían importar tiempo y esfuerzo. Diferenciar efectos hipotéticos en la inspección de efectos sobre el servicio; información de un posible defecto no equivale a confirmación, reparación o mejora efectiva. La elección del horizonte y comparación depende de la pregunta y las condiciones; se documentarán incertidumbres y posibles afectados no representados. No inventar cifras, normativa aplicable específica, umbrales, consecuencias observadas ni una elección final.
+
+**Aplicación breve incluida en el apartado (propuesta):** pedir que se reformule la petición inicial con un propósito distinto, indicando al menos dos perspectivas pertinentes, objeto, criterios, referencia, horizonte y un dato o supuesto por comprobar. El aprendizaje se evidencia si se justifica cada delimitación, se diferencia necesidad, requisito o preferencia cuando corresponda y se explica qué queda sin decidir; no se puntúa la elección de tecnología. La actividad no sustituye al ejercicio integrado de §2.5. Ambas lenguas tendrán el mismo razonamiento, tabla, actividad y límites con redacción nativa equivalente.
+
+#### 3. Orientación terminológica / Terminology scope
+
+| Términos aprobados a enlazar en su contexto | Registro y enlaces |
+|---|---|
+| contexto / context | TV-TERM-005 · [ES](../../glossary/es/contexto.md) · [EN](../../glossary/en/context.md) |
+| parte interesada / stakeholder | TV-TERM-028 · [ES](../../glossary/es/parte-interesada.md) · [EN](../../glossary/en/stakeholder.md) |
+| requisito / requirement | TV-TERM-014 · [ES](../../glossary/es/requisito.md) · [EN](../../glossary/en/requirement.md) |
+| objetivo de rendimiento / performance objective | TV-TERM-015 · [ES](../../glossary/es/objetivo-de-rendimiento.md) · [EN](../../glossary/en/performance-objective.md) |
+| preferencia / preference | TV-TERM-016 · [ES](../../glossary/es/preferencia.md) · [EN](../../glossary/en/preference.md) |
+| equidad / equity, cuando sea pertinente al explicar la necesidad de criterios explícitos | TV-TERM-042 · [ES](../../glossary/es/equidad.md) · [EN](../../glossary/en/equity.md) |
+
+Recuperar mediante enlace la caracterización didáctica de valor de CH06 §6.1 sin nueva entrada ni nueva definición; mantener intacto su alcance. «Encuadre de una valoración / framing an evaluation» es una expresión explicativa para la actividad, no candidato de término canónico por este solo uso. Recuperar criterio e indicador de CH06 §6.2 para distinguirlos en situación, dejando su desarrollo operativo para §9.4. No convertir equidad en suma de preferencias o en regla de prioridad, agregación o compensación (TR06-16; destino primario 14.2). No introducir construcción de valor como nueva definición hasta §7.2.
+
+#### 4. Fundamentación y transferencias / Source coverage and transfer anchors
+
+| Unidad de cobertura | Soporte contrastado en el [mapa aprobado](TV_CH_07_SECTION_SOURCE_MAP_v0.1.md) | Aplicación y límite |
+|---|---|---|
+| C7-S01a (F) | CH06 §§6.1–2; Lifecycle §3 principio 2; TV-REF-021 §3.7.7 notas 1–3; TV-REF-022 §3.3.28 nota 1; TV-REF-024 §§2–3; TV-REF-023 relevancia/efectividad. | Caracterización y selección explícita del objeto, actor, necesidad, criterio, referencia, contexto y horizonte. Las fuentes sectoriales y de evaluación no se convierten en definición TGCV universal. |
+| C7-S01b (K) | CH06 §§6.1–2; TV-REF-021 y 022 pasajes anteriores; TV-REF-024 §§2–3; TV-REF-023 relevancia y resultados diferenciales. | Perspectivas y afectados, pertinencia contextual y potencial divergencia de juicios. No deducir prioridades, obligación normativa ni valor agregado. |
+| TR06-01 (secundario 7.1/7.7) | [Registro de transferencias](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), fuente y destino primario 9.4. | Introducción contextual criterio/indicador y evidencia requerida; no operacionalización ni cierre. |
+| TR06-16 (secundario 7.1/7.6–7) | Mismo registro; destino primario 14.2. | Perspectivas y criterios distributivos explícitos, sin agregación automática ni inferir prioridad o compensación. No cierre. |
+
+Se aplican los pasajes ya inspeccionados y las reservas de lectura del mapa; no se amplía aquí la verificación bibliográfica ni se afirma evidencia empírica del caso didáctico. Las referencias usadas deberán aparecer en la sección final de referencias de cada manuscrito con sus enlaces, no como meros IDs visibles en el texto. Las dos transferencias permanecen OPEN.
+
+#### 5. Propuesta de ilustración / Illustration proposal
+
+**C7-ILL-PROP-01 (identificador provisional de diseño, no TV-DIA): Dos encuadres de valoración de una misma petición / Two evaluation framings of the same request.** Una composición comparativa parte de la misma petición hipotética de inspección remota y muestra, en paralelo, A (tiempo y esfuerzo para una operación comparable) y B (calidad de información, exposición y continuidad para varios afectados y horizontes pertinentes). Cada panel identifica directamente perspectivas, objeto/criterio, referencia y horizonte, con las condiciones de calidad y seguridad relevantes explícitas en ambos; los resultados gráficos son *preguntas y necesidades de evidencia diferentes*, no conclusiones de valor, flechas causales, decisión o ranking. Referencia comparable y carácter hipotético claramente visibles; no presentar B como superior mediante tamaño, color o posición evaluativa. La tabla complementa el gráfico sin reproducir sus mismos textos de forma íntegra. No repetir diagramas de CH06 sobre contexto, roles, referencia o tiempo (TV-DIA-013, 015–018).
+
+- **Pie ES (propuesta):** Una misma petición puede dar lugar a encuadres de valoración distintos según el propósito, las perspectivas, los criterios y el horizonte. Ninguno demuestra por sí solo el valor de una modalidad de inspección.
+- **Caption EN (proposal):** The same request may lead to different evaluation framings depending on the purpose, perspectives, criteria and time horizon. Neither demonstrates the value of an inspection modality on its own.
+- **Texto alternativo ES:** Una petición hipotética de inspección remota conduce a dos encuadres paralelos: tiempo y esfuerzo en una inspección comparable; calidad de la información, exposición y continuidad del servicio desde varias perspectivas y horizontes. Ambos conservan la referencia y condiciones pertinentes y generan preguntas de evidencia, sin elegir modalidad.
+- **Alt text EN:** A hypothetical remote inspection request leads to two parallel evaluation framings: time and effort for a comparable inspection; information quality, exposure and service continuity across several perspectives and time horizons. Both retain the relevant reference and conditions and generate evidence questions without selecting a modality.
+
+Única propuesta gráfica específica de 7.1; diagramación final bilingüe, legibilidad, numeración/registro, producción, revisión y anclaje se decidirán en §2.4 y fase de ilustraciones. No se asigna un nuevo TV-DIA ni se crean assets en esta aprobación.
+
+#### 6. Control de diseño y siguiente puerta / Design control and next gate
+
+| Control | Resultado de propuesta |
+|---|---|
+| OA7.1 y aporte específico | Una pregunta de valoración reformulada y ficha revisable; CH06 enlazado, no duplicado. |
+| Anclajes | C7-S01a/b; TR06-01 y TR06-16 secundarios, OPEN; sin reubicar destinos. |
+| Paridad y autonomía | Misma progresión, ejemplo, aplicación, ilustración y alcance ES/EN; recordatorios suficientes y enlaces para profundizar. |
+| Límite | Sin nueva definición general de valor, inferencia de valor por accesibilidad, elección de intervención, medición definitiva, agregación, diagnóstico causal o A1. |
+| Producción | Solo propuesta particular; pendiente aprobación, sin manuscrito ni assets. |
+
+**Decisión solicitada / Decision requested:** aprobar el diseño de §7.1, su secuencia, la aplicación hipotética comparativa y la propuesta C7-ILL-PROP-01. Tras registrar aprobación explícita se diseñará §2.3.2 — §7.2, incluida la revisión específica de la formulación candidata de construcción de valor prevista en el mapa aprobado. El resto del diseño particular y las puertas §2.4–2.7 siguen pendientes.
