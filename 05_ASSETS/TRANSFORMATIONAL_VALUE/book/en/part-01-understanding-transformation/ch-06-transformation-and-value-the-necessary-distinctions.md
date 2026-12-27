@@ -5,9 +5,9 @@ title: "Transformation and Value: The Necessary Distinctions"
 language: en
 content_type: chapter
 status: approved
-version: 0.24
+version: 0.25
 created: 2026-12-09
-updated: 2026-12-10
+updated: 2026-12-27
 authors: []
 reviewers: []
 summary: "Distinguishes transformation possibilities, their consequences and the contextual evaluation of systems."
@@ -91,7 +91,7 @@ This book uses the following didactic characterisation of value:
 
 > Importance or benefit attributed to the characteristics, possibilities, outcomes or effects of a system, considering stakeholders' needs, objectives and criteria in a given context and time horizon.
 
-This characterisation is compatible with contextual treatments of value in innovation and asset management ([ISO, 2025](#ref-iso-56000); [ISO, 2024](#ref-iso-55000)). It does not establish a universal value function or introduce a new ontological element into TGCV.
+This characterisation is compatible with contextual treatments of value in innovation and asset management ([ISO, 2025](../back-matter/bm-06-references-and-further-reading.md#tv-ref-021); [ISO, 2024](../back-matter/bm-06-references-and-further-reading.md#tv-ref-022)). It does not establish a universal value function or introduce a new ontological element into TGCV.
 
 
 
@@ -126,13 +126,13 @@ These consequences are illustrative hypotheses, not demonstrated outcomes. Stake
 | Environmental | Resource consumption and environmental effects. |
 | Strategic | Flexibility and ability to respond to future needs. |
 
-These perspectives are illustrative, overlapping and non-exhaustive. Evaluation may require complementary criteria ([OECD, 2021](#ref-oecd)). [Sen's (1993)](#ref-sen) human capability approach offers another perspective on the significance of opportunities, without equating those capabilities with TGCV accessible transformations.
+These perspectives are illustrative, overlapping and non-exhaustive. Evaluation may require complementary criteria ([OECD, 2021](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023)). [Sen's (1993)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-024) human capability approach offers another perspective on the significance of opportunities, without equating those capabilities with TGCV accessible transformations.
 
 ### The value of characteristics, possibilities and outcomes
 
 We may evaluate the current reliability of equipment, the availability of an inspection modality or the information obtained by performing it. We may also evaluate subsequent consequences, such as a possible reduction in service interruptions.
 
-An emergency generator may matter for service continuity even if it is never used. Its availability must be considered alongside the conditions that enable its use and the costs of keeping it available. Economic literature on option value distinguishes different concepts and assumptions ([Hanemann, 1984](#ref-hanemann)); not every available possibility necessarily has positive value.
+An emergency generator may matter for service continuity even if it is never used. Its availability must be considered alongside the conditions that enable its use and the costs of keeping it available. Economic literature on option value distinguishes different concepts and assumptions ([Hanemann, 1984](../back-matter/bm-06-references-and-further-reading.md#tv-ref-025)); not every available possibility necessarily has positive value.
 
 ### From recognising value to assessing it
 
@@ -164,7 +164,7 @@ This distinction matters: a change in context can change evaluation without chan
 
 In the broad sense, beneficiaries are a subset of affected parties. An evaluator may belong to either group or may not directly experience the consequences. For example, a maintenance manager may evaluate an inspection modality, workers may benefit from reduced exposure, and users may be affected by changes in supply continuity.
 
-A stakeholder's influence over decisions is not equivalent to the magnitude of the consequences they experience. Research on stakeholder salience to organisational management ([Mitchell, Agle and Wood, 1997](#ref-mitchell)) and social responsibility guidance ([ISO, 2010](#ref-iso-26000)) help explain the need to consider different perspectives within their respective domains.
+A stakeholder's influence over decisions is not equivalent to the magnitude of the consequences they experience. Research on stakeholder salience to organisational management ([Mitchell, Agle and Wood, 1997](../back-matter/bm-06-references-and-further-reading.md#tv-ref-026)) and social responsibility guidance ([ISO, 2010](../back-matter/bm-06-references-and-further-reading.md#tv-ref-027)) help explain the need to consider different perspectives within their respective domains.
 
 ![Beneficiaries nested within affected parties; evaluators partially overlap both sets.](../../../assets/diagrams/TV-DIA-016/source/stakeholder-roles.en.svg)
 
@@ -184,7 +184,7 @@ To avoid ambiguity, distinguish what is evaluated from the criteria used and the
 
 An outcome can itself become an object of evaluation: reliable diagnostic information may matter before any repair is performed. An indicator provides information about an aspect of a criterion; it is not necessarily equivalent to the entire criterion or to overall value.
 
-Criteria should reflect relevant needs and objectives. Lower costs may be favourable economically while safety deteriorates. Complementary evaluation criteria and their contextual application are discussed in the intervention evaluation domain by [OECD (2021)](#ref-oecd).
+Criteria should reflect relevant needs and objectives. Lower costs may be favourable economically while safety deteriorates. Complementary evaluation criteria and their contextual application are discussed in the intervention evaluation domain by [OECD (2021)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023).
 
 A need expresses what matters and should be addressed; an objective specifies an intended situation; a criterion enables judgement of how far a characteristic or consequence meets that objective; and an indicator provides information for applying the criterion. For example, the need to protect personnel may lead to an objective of reducing hazardous exposure. Exposure hours are a relevant indicator, but do not by themselves describe the severity or probability of harm.
 
@@ -214,7 +214,7 @@ Equipment acquisition and training may require resources before an inspection mo
 
 An evaluation restricted to the acquisition period may therefore differ from one considering several years of operation. Extending the horizon does not guarantee a more favourable evaluation: maintenance costs, obsolescence or new needs may emerge.
 
-Intertemporal evaluation requires explicit horizons, assumptions and treatment of costs and benefits occurring at different times. The [Green Book (HM Treasury, 2026)](#ref-green-book) develops appraisal methods in the UK public sector. Their application and other appraisal techniques will be addressed in Part II; here the purpose is to understand why time matters.
+Intertemporal evaluation requires explicit horizons, assumptions and treatment of costs and benefits occurring at different times. The [Green Book (HM Treasury, 2026)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-028) develops appraisal methods in the UK public sector. Their application and other appraisal techniques will be addressed in Part II; here the purpose is to understand why time matters.
 
 ![Illustrative timeline: acquisition and training, potential inspection improvements and potential failures avoided; no quantitative scale.](../../../assets/diagrams/TV-DIA-018/source/time-horizons.en.svg)
 
@@ -257,7 +257,7 @@ Potential value is not equivalent to the accessible transformation space: the la
 
 Before introducing an inspection modality, an organisation may estimate possible savings, coverage improvements or safety consequences. These estimates help compare alternatives but depend on assumptions about inspection frequency, costs, reliability and actual use.
 
-Anticipated value may be expressed qualitatively, through scenarios or through quantitative estimates. In this book it does not necessarily mean mathematical expectation, which would require a probability distribution and a defined quantity. The [Green Book (HM Treasury, 2026)](#ref-green-book) provides guidance on prospective appraisal and uncertainty in the UK public sector.
+Anticipated value may be expressed qualitatively, through scenarios or through quantitative estimates. In this book it does not necessarily mean mathematical expectation, which would require a probability distribution and a defined quantity. The [Green Book (HM Treasury, 2026)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-028) provides guidance on prospective appraisal and uncertainty in the UK public sector.
 
 ### Realised value
 
@@ -269,7 +269,7 @@ Completing an inspection does not necessarily mean that anticipated value has be
 
 The information obtained may itself have value if it meets knowledge needs and relevant evidence supports that assessment. A repair need not take place before this informational outcome can be evaluated. Claiming that inspection has reduced failures, by contrast, requires additional evidence.
 
-The [Australian benefits management guidance](#ref-benefits-guidance) addresses benefit monitoring in public investment. The [Magenta Book (HM Treasury and Evaluation Task Force, 2026)](#ref-magenta-book) distinguishes benefits management from evaluation. Recording an observed benefit does not by itself establish which transformation caused it.
+The [Australian benefits management guidance](../back-matter/bm-06-references-and-further-reading.md#tv-ref-029) addresses benefit monitoring in public investment. The [Magenta Book (HM Treasury and Evaluation Task Force, 2026)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-030) distinguishes benefits management from evaluation. Recording an observed benefit does not by itself establish which transformation caused it.
 
 ### Relationships and distinctions between the three perspectives
 
@@ -299,7 +299,7 @@ An emergency generator can provide response capability even if a power interrupt
 
 Availability may be valued in the present for the preparedness it provides, provided that relevant criteria and evidence support that assessment. If the generator is used, benefits associated with actual supply may also occur. If it is not used, those use-related benefits have not occurred, but this does not imply that availability has no value.
 
-Keeping a possibility available may also require investment, maintenance, training or resources that could serve other purposes. Evaluation may be favourable, adverse or neutral. The economic concepts of option value studied by [Hanemann (1984)](#ref-hanemann) offer a specific perspective on decisions under uncertainty; they are not synonymous with every evaluation of availability. Asset management also considers value in relation to objectives and stakeholders ([ISO, 2024](#ref-iso-55000)).
+Keeping a possibility available may also require investment, maintenance, training or resources that could serve other purposes. Evaluation may be favourable, adverse or neutral. The economic concepts of option value studied by [Hanemann (1984)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-025) offer a specific perspective on decisions under uncertainty; they are not synonymous with every evaluation of availability. Asset management also considers value in relation to objectives and stakeholders ([ISO, 2024](../back-matter/bm-06-references-and-further-reading.md#tv-ref-022)).
 
 Availability value and conditional benefits of use should not automatically be added: they may partly represent the same consequences. Part II will address their evaluation and the risk of double counting.
 
@@ -374,7 +374,7 @@ An outcome becomes relevant to value assessment when examined in relation to sta
 
 A possible reduction in failures or interruptions, however, also depends on subsequent decisions, maintenance execution and other conditions. The value of those consequences should not automatically be attributed to inspection.
 
-The contextual evaluation criteria of the [OECD (2021)](#ref-oecd), the [Australian benefits management guidance](#ref-benefits-guidance) and the [Magenta Book](#ref-magenta-book) offer complementary perspectives within their domains of application. Observing outcomes, evaluating consequences and establishing causal contribution are related but distinct questions.
+The contextual evaluation criteria of the [OECD (2021)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023), the [Australian benefits management guidance](../back-matter/bm-06-references-and-further-reading.md#tv-ref-029) and the [Magenta Book](../back-matter/bm-06-references-and-further-reading.md#tv-ref-030) offer complementary perspectives within their domains of application. Observing outcomes, evaluating consequences and establishing causal contribution are related but distinct questions.
 
 ### Integrating structural, dynamic and evaluative perspectives
 
@@ -396,7 +396,7 @@ Distinguishing possibilities, realisation, outcomes and evaluation prepares us f
 
 Return to the fictional example in 6.3. Annual inspection costs fall from €100,000 to €82,000 after introducing a remote modality. The observed difference is a saving of €18,000. Under a cost-reduction criterion and with comparable cost items, this is a favourable outcome. It does not establish how much saving the new modality caused or whether overall value increased: diagnostic quality, safety and other criteria also matter.
 
-The [OECD (2021)](#ref-oecd) uses impact to examine significant higher-level effects, including unintended effects. In causal evaluation, impact may denote a difference attributable to an intervention. The intended meaning must be specified: the significance of a consequence does not establish its causal origin.
+The [OECD (2021)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023) uses impact to examine significant higher-level effects, including unintended effects. In causal evaluation, impact may denote a difference attributable to an intervention. The intended meaning must be specified: the significance of a consequence does not establish its causal origin.
 
 ### Association and causality
 
@@ -412,7 +412,7 @@ Observing savings after introducing remote inspection establishes temporal order
 
 > A situation or outcome that would have occurred under an alternative condition or intervention to the one under consideration, within an explicitly specified comparison framework.
 
-The causal question is not simply how much inspection cost before, but how much it would have cost during the same subsequent period without introducing the new modality. Following [Hernán and Robins (2020)](#ref-hernan-robins) and [Pearl (2009)](#ref-pearl), the contrast must specify the intervention, outcome and comparison framework.
+The causal question is not simply how much inspection cost before, but how much it would have cost during the same subsequent period without introducing the new modality. Following [Hernán and Robins (2020)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-031) and [Pearl (2009)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-032), the contrast must specify the intervention, outcome and comparison framework.
 
 Suppose, solely for illustration, that without the intervention the subsequent period's cost would have been €90,000. The causal saving conditional on that hypothesis would be 90,000 − 82,000 = €8,000, compared with the observed saving of €18,000. The €90,000 is neither an observation nor a validated estimate. If the counterfactual cost were €82,000, the effect would be zero; if lower, the intervention would have increased costs relative to that alternative.
 
@@ -432,7 +432,7 @@ How could the counterfactual cost be substantiated? One possibility would be to 
 
 > The evidence-based determination of which outcome, effect or difference in an outcome can be causally attributed to a factor or intervention within a specified analytical scope and set of conditions.
 
-Technology, knowledge and organisation may jointly contribute to improving a maintenance decision. None need be the sole cause, and their contributions need not be separately additive. Contribution analysis examines proposed mechanisms, assumptions, outcomes and rival explanations ([Mayne, 2012](#ref-mayne); [Magenta Book](#ref-magenta-book)). Contribution and attribution overlap; they are not mandatory stages, and attribution need not always be numerical.
+Technology, knowledge and organisation may jointly contribute to improving a maintenance decision. None need be the sole cause, and their contributions need not be separately additive. Contribution analysis examines proposed mechanisms, assumptions, outcomes and rival explanations ([Mayne, 2012](../back-matter/bm-06-references-and-further-reading.md#tv-ref-033); [Magenta Book](../back-matter/bm-06-references-and-further-reading.md#tv-ref-030)). Contribution and attribution overlap; they are not mandatory stages, and attribution need not always be numerical.
 
 ### Causal identification and limitations of evidence
 
@@ -475,7 +475,7 @@ These comparisons require explicit and comparable accessibility criteria and sys
 
 Having remote inspection alongside conventional inspection may enable inspection of previously inaccessible areas, reduce staff exposure or provide greater flexibility in responding to an incident. These are possible benefits, not guaranteed outcomes. They depend on coverage, information quality, training, operating conditions and stakeholder needs.
 
-As discussed in 6.3, having an alternative may be valuable even without using it, for example if it improves the capacity to respond to a contingency. The literature on option value ([Hanemann, 1984](#ref-hanemann)) helps distinguish this consideration from benefits derived from actual use.
+As discussed in 6.3, having an alternative may be valuable even without using it, for example if it improves the capacity to respond to a contingency. The literature on option value ([Hanemann, 1984](../back-matter/bm-06-references-and-further-reading.md#tv-ref-025)) helps distinguish this consideration from benefits derived from actual use.
 
 There is also an important distinction. If a set of feasible alternatives is expanded while preserving all previous alternatives, their consequences and a fixed evaluation criterion, without additional costs, the best attainable value under that criterion cannot worsen, provided that optimum is defined. The reason is that the previous alternative remains available for selection. This comparison property does not guarantee that the alternative is selected, that a particular trajectory is realised or that realised value increases. Nor does it automatically apply when costs, dependencies or criteria change.
 
@@ -499,7 +499,7 @@ In a fictional scenario independent of the economic example in 6.3 and 6.5, supp
 
 *Figure 6.17. Benefits and costs of expanding possibilities.* Incremental benefits of €12,000 and costs of €20,000, with an annual balance of −€8,000 in an independent fictional scenario.
 
-This unfavourable balance is not a causal estimate and does not establish a loss of overall value. There may be non-monetised safety benefits or effects on other stakeholders. Evaluation must specify what it includes and excludes, as illustrated by the evaluation guidance of the [OECD (2021)](#ref-oecd) and the [Green Book](#ref-green-book).
+This unfavourable balance is not a causal estimate and does not establish a loss of overall value. There may be non-monetised safety benefits or effects on other stakeholders. Evaluation must specify what it includes and excludes, as illustrated by the evaluation guidance of the [OECD (2021)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023) and the [Green Book](../back-matter/bm-06-references-and-further-reading.md#tv-ref-028).
 
 ### The value of restricting or reconfiguring possibilities
 
@@ -527,7 +527,7 @@ Analysis of possibilities complements outcome evaluation but does not replace it
 
 In pipe inspection, increasing coverage may require more resources. However, the coexistence of costs and benefits does not demonstrate an unavoidable trade-off. A new modality may provide greater coverage at lower cost than a previous alternative. This comparison is limited to those two criteria; it establishes neither an efficiency frontier nor the feasibility of intermediate configurations.
 
-Evaluation of alternatives against explicit criteria is discussed in the [Green Book](#ref-green-book).
+Evaluation of alternatives against explicit criteria is discussed in the [Green Book](../back-matter/bm-06-references-and-further-reading.md#tv-ref-028).
 
 ![Fictional plot of cost versus coverage. D costs 40 units and covers 75%; B costs 55 and covers 55%. D improves on both criteria without establishing an efficiency frontier.](../../../assets/diagrams/TV-DIA-031/source/trade-offs.en.svg)
 
@@ -541,7 +541,7 @@ Understanding a trade-off requires comparing specific alternatives. If one modal
 
 Inspection that enables earlier detection of a possible leak could reduce environmental risks for third parties; it could also generate nuisance during operations. These are externalities in the economic sense only if those effects are not fully incorporated or compensated by those responsible. Not every indirect effect or stakeholder effect is an externality.
 
-This distinction is consistent with the economic treatment of externalities in the [System of National Accounts](#ref-sna).
+This distinction is consistent with the economic treatment of externalities in the [System of National Accounts](../back-matter/bm-06-references-and-further-reading.md#tv-ref-034).
 
 ![Inspection may lower environmental risk for third parties while causing operational nuisance. These are externalities when they are not fully incorporated or compensated.](../../../assets/diagrams/TV-DIA-032/source/externalities.en.svg)
 
@@ -553,9 +553,9 @@ This distinction is consistent with the economic treatment of externalities in t
 
 **Definition — [unanticipated effect](../../../glossary/en/unanticipated-effect.md).** A consequence of an action, decision or transformation whose possible occurrence had not been considered by the actor or actors under consideration at the reference time of the analysis.
 
-The operator may seek greater coverage and anticipate additional energy consumption without seeking it. Subsequent image reuse that had not been contemplated would be an unanticipated effect. For the same actor, outcome and reference time, an intended outcome must have been contemplated. Unintended effects may be beneficial or adverse, indirect or delayed. [Merton (1936)](#ref-merton) examines limits to anticipation in purposive social action.
+The operator may seek greater coverage and anticipate additional energy consumption without seeking it. Subsequent image reuse that had not been contemplated would be an unanticipated effect. For the same actor, outcome and reference time, an intended outcome must have been contemplated. Unintended effects may be beneficial or adverse, indirect or delayed. [Merton (1936)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-035) examines limits to anticipation in purposive social action.
 
-Evaluation of intended and unintended effects is also addressed by the [OECD (2021)](#ref-oecd) and the [Magenta Book](#ref-magenta-book).
+Evaluation of intended and unintended effects is also addressed by the [OECD (2021)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023) and the [Magenta Book](../back-matter/bm-06-references-and-further-reading.md#tv-ref-030).
 
 ![Intention and anticipation matrix: greater coverage is intended and anticipated; energy consumption is unintended and anticipated; image reuse is unintended and unanticipated. Intended and unanticipated is incompatible for the same actor, outcome and reference time.](../../../assets/diagrams/TV-DIA-033/source/intention-anticipation.en.svg)
 
@@ -579,7 +579,7 @@ Contributing to value construction does not guarantee proportional capture. Cons
 
 B improves the aggregate but worsens the situation of workers and users relative to A. This does not establish that B is preferable. Distribution also encompasses risks and non-monetary consequences that need not be additive or transferable.
 
-The distinction between creation and capture has an economic antecedent in [Brandenburger and Stuart (1996)](#ref-brandenburger-stuart); it is used here with a broader analytical scope.
+The distinction between creation and capture has an economic antecedent in [Brandenburger and Stuart (1996)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-036); it is used here with a broader analytical scope.
 
 ![In the fictional example, B totals 120 versus 100 in A. The operator rises from 40 to 100 and suppliers from 10 to 30; workers fall from 30 to −20 and users from 20 to 10.](../../../assets/diagrams/TV-DIA-034/source/stakeholder-distribution.en.svg)
 
@@ -593,7 +593,7 @@ Suppose two actors have initial values (40,40). A=(60,60) and B=(90,30) both tot
 
 A hypothetical transfer of 10 units from the first actor in B to the second would produce (80,40), a Pareto improvement if units were transferable without cost. Arithmetic possibility does not establish that compensation is accessible, agreed or actually realised.
 
-The distinction between Pareto improvement and hypothetical compensation is discussed in [Kornhauser (2024)](#ref-kornhauser).
+The distinction between Pareto improvement and hypothetical compensation is discussed in [Kornhauser (2024)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-038).
 
 ![Initial point (40, 40), A (60, 60) and B (90, 30). A and B total 120; only A improves both stakeholders. The shaded region requires at least 40 for each stakeholder.](../../../assets/diagrams/TV-DIA-035/source/pareto-improvement.en.svg)
 
@@ -607,7 +607,7 @@ Hypothetical compensation enables redistribution to be explored, but does not re
 
 If two communities have resource needs of 30 and 70 units, dividing 100 units equally (50,50) differs from allocating them proportionally to needs (30,70). Proportionality is one possible normative criterion, not a universal rule of justice. A Pareto improvement does not guarantee equity either: it may preserve existing inequalities. TGCV does not prescribe a single normative criterion.
 
-The diversity of normative criteria is examined by [Fleurbaey (2026)](#ref-fleurbaey) and [Sen (1993)](#ref-sen).
+The diversity of normative criteria is examined by [Fleurbaey (2026)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-037) and [Sen (1993)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-024).
 
 ![Communities 1 and 2 need 30 and 70 units. Equal allocation gives 50 to each; proportional allocation gives 30 and 70. Proportionality is one possible normative criterion.](../../../assets/diagrams/TV-DIA-036/source/resource-equity.en.svg)
 
@@ -710,7 +710,7 @@ These orientations help formulate value hypotheses: for example, that remote ins
 
 The structure of possibilities does not by itself provide the knowledge needed to determine whether an intervention is feasible, safe or valuable. Analysis requires domain knowledge, reliable information and data, stakeholder knowledge, evaluation methods, explicit criteria and principles, and relevant empirical evidence.
 
-For example, determining whether remote inspection meets diagnostic requirements requires knowledge of asset integrity and the instruments used. Evaluating its consequences also requires cost, safety and continuity data and an understanding of their distribution among stakeholders. The choice of criteria and methods depends on context ([evaluation criteria](#ref-oecd); [alternative appraisal](#ref-green-book)).
+For example, determining whether remote inspection meets diagnostic requirements requires knowledge of asset integrity and the instruments used. Evaluating its consequences also requires cost, safety and continuity data and an understanding of their distribution among stakeholders. The choice of criteria and methods depends on context ([evaluation criteria](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023); [alternative appraisal](../back-matter/bm-06-references-and-further-reading.md#tv-ref-028)).
 
 ![Domain knowledge, data, stakeholders, methods, criteria and evidence complement TGCV analysis](../../../assets/diagrams/TV-DIA-042/source/required-knowledge.en.svg)
 
@@ -857,58 +857,58 @@ Chapter 7 will explore this question before VALUE is introduced in Chapter 8.
 ## References
 
 <a id="ref-iso-56000"></a>
-- ISO (2025). [Innovation management — Fundamentals and vocabulary (ISO 56000:2025)](https://www.iso.org/standard/84436.html).
+- ISO (2025). [Innovation management — Fundamentals and vocabulary (ISO 56000:2025)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-021).
 
 <a id="ref-iso-55000"></a>
-- ISO (2024). [Asset management — Vocabulary, overview and principles (ISO 55000:2024)](https://www.iso.org/standard/83053.html).
+- ISO (2024). [Asset management — Vocabulary, overview and principles (ISO 55000:2024)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-022).
 
 <a id="ref-oecd"></a>
-- OECD (2021). [Applying Evaluation Criteria Thoughtfully](https://doi.org/10.1787/543e84ed-en).
+- OECD (2021). [Applying Evaluation Criteria Thoughtfully](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023).
 
 <a id="ref-sen"></a>
-- Sen, A. (1993). [Capability and Well-Being](https://academic.oup.com/book/9949/chapter/157296473). In M. C. Nussbaum & A. Sen (eds.), The Quality of Life, pp. 30–53. Oxford University Press.
+- Sen, A. (1993). [Capability and Well-Being](../back-matter/bm-06-references-and-further-reading.md#tv-ref-024). In M. C. Nussbaum & A. Sen (eds.), The Quality of Life, pp. 30–53. Oxford University Press.
 
 <a id="ref-hanemann"></a>
-- Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](https://escholarship.org/uc/item/81w7290x). Giannini Foundation Working Paper 295.
+- Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](../back-matter/bm-06-references-and-further-reading.md#tv-ref-025). Giannini Foundation Working Paper 295.
 
 <a id="ref-mitchell"></a>
-- Mitchell, R. K., Agle, B. R., & Wood, D. J. (1997). [Toward a Theory of Stakeholder Identification and Salience: Defining the Principle of Who and What Really Counts](https://doi.org/10.5465/amr.1997.9711022105). Academy of Management Review, 22(4), 853–886.
+- Mitchell, R. K., Agle, B. R., & Wood, D. J. (1997). [Toward a Theory of Stakeholder Identification and Salience: Defining the Principle of Who and What Really Counts](../back-matter/bm-06-references-and-further-reading.md#tv-ref-026). Academy of Management Review, 22(4), 853–886.
 
 <a id="ref-iso-26000"></a>
-- ISO (2010). [Guidance on social responsibility (ISO 26000:2010)](https://www.iso.org/standard/42546.html).
+- ISO (2010). [Guidance on social responsibility (ISO 26000:2010)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-027).
 
 <a id="ref-green-book"></a>
-- HM Treasury (2026). [The Green Book (2026)](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026).
+- HM Treasury (2026). [The Green Book (2026)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-028).
 
 <a id="ref-benefits-guidance"></a>
-- Australian Government (n.d.). [Benefits Management Policy guidance](https://www.digital.gov.au/policy/benefits-management-policy/guidance).
+- Australian Government (n.d.). [Benefits Management Policy guidance](../back-matter/bm-06-references-and-further-reading.md#tv-ref-029).
 
 <a id="ref-magenta-book"></a>
-- HM Treasury & Evaluation Task Force (2026). [The Magenta Book: Central Government Guidance on Evaluation](https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html).
+- HM Treasury & Evaluation Task Force (2026). [The Magenta Book: Central Government Guidance on Evaluation](../back-matter/bm-06-references-and-further-reading.md#tv-ref-030).
 
 <a id="ref-hernan-robins"></a>
-- Hernán, M. A., & Robins, J. M. (2020). [Causal Inference: What If](https://miguelhernan.org/whatifbook). Chapman & Hall/CRC. Online revision consulted: January 2024.
+- Hernán, M. A., & Robins, J. M. (2020). [Causal Inference: What If](../back-matter/bm-06-references-and-further-reading.md#tv-ref-031). Chapman & Hall/CRC. Online revision consulted: January 2024.
 
 <a id="ref-pearl"></a>
-- Pearl, J. (2009). [Causal inference in statistics: An overview](https://doi.org/10.1214/09-SS057). Statistics Surveys, 3, 96–146.
+- Pearl, J. (2009). [Causal inference in statistics: An overview](../back-matter/bm-06-references-and-further-reading.md#tv-ref-032). Statistics Surveys, 3, 96–146.
 
 <a id="ref-mayne"></a>
-- Mayne, J. (2012). [Contribution Analysis: Coming of Age?](https://doi.org/10.1177/1356389012451663). Evaluation, 18(3), 270–280.
+- Mayne, J. (2012). [Contribution Analysis: Coming of Age?](../back-matter/bm-06-references-and-further-reading.md#tv-ref-033). Evaluation, 18(3), 270–280.
 
 <a id="ref-sna"></a>
-- European Commission, IMF, OECD, United Nations & World Bank (2009). [System of National Accounts 2008](https://doi.org/10.5089/9789211615227.071), §29.42.
+- European Commission, IMF, OECD, United Nations & World Bank (2009). [System of National Accounts 2008](../back-matter/bm-06-references-and-further-reading.md#tv-ref-034), §29.42.
 
 <a id="ref-merton"></a>
-- Merton, R. K. (1936). [The Unanticipated Consequences of Purposive Social Action](https://doi.org/10.2307/2084615). American Sociological Review, 1(6), 894–904.
+- Merton, R. K. (1936). [The Unanticipated Consequences of Purposive Social Action](../back-matter/bm-06-references-and-further-reading.md#tv-ref-035). American Sociological Review, 1(6), 894–904.
 
 <a id="ref-brandenburger-stuart"></a>
-- Brandenburger, A. M., & Stuart, H. W., Jr. (1996). [Value-Based Business Strategy](https://doi.org/10.1111/j.1430-9134.1996.00005.x). Journal of Economics & Management Strategy, 5(1), 5–24.
+- Brandenburger, A. M., & Stuart, H. W., Jr. (1996). [Value-Based Business Strategy](../back-matter/bm-06-references-and-further-reading.md#tv-ref-036). Journal of Economics & Management Strategy, 5(1), 5–24.
 
 <a id="ref-fleurbaey"></a>
-- Fleurbaey, M. (2026). [Normative Economics and Economic Justice](https://plato.stanford.edu/archives/sum2026/entries/economic-justice/). Stanford Encyclopedia of Philosophy, Summer 2026.
+- Fleurbaey, M. (2026). [Normative Economics and Economic Justice](../back-matter/bm-06-references-and-further-reading.md#tv-ref-037). Stanford Encyclopedia of Philosophy, Summer 2026.
 
 <a id="ref-kornhauser"></a>
-- Kornhauser, L. (2024). [Economic Analysis of Law](https://plato.stanford.edu/archives/spr2024/entries/legal-econanalysis/). Stanford Encyclopedia of Philosophy, Spring 2024, §6.2.
+- Kornhauser, L. (2024). [Economic Analysis of Law](../back-matter/bm-06-references-and-further-reading.md#tv-ref-038). Stanford Encyclopedia of Philosophy, Spring 2024, §6.2.
 
 ### TGCV research records
 

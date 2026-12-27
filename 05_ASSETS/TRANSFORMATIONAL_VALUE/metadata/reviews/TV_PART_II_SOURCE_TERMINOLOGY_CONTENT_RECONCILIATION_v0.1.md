@@ -1,9 +1,9 @@
 # Parte II — Reconciliación de fuentes, terminología y contenidos
 
 **ID:** TV-PART-II-RECONCILIATION-001  
-**Versión:** 0.1  
+**Versión:** 0.2  
 **Fecha:** 2026-12-27  
-**Estado:** RECONCILIACIÓN DOCUMENTAL DE DISEÑO COMPLETADA CON RESERVAS — propuesta para aprobación de Dirección; no autorización de redacción. Paso 5 de 7.  
+**Estado:** APROBADA POR DIRECCIÓN — reconciliación documental de diseño con reservas de comprobación por apartado; correctivos autorizados. Paso 5 de 7, cierre condicionado a verificación remota del cambio. No autorización de redacción.  
 **Baseline:** `6464af8ae0917f5a5e40002d845e9df10db8f674` (aprobación del hilo conductor).
 
 ## 1. Alcance y fuentes
@@ -130,3 +130,17 @@ Los 35 identificadores bibliográficos usados por los capítulos son 001–003,0
 ## 8. Propuesta de decisión
 
 Aprobar la reconciliación documental de diseño y el mapa de cobertura por capítulo, con reservas de verificación de fuentes por apartado. Autorizar separadamente P2-REC-001–003 como correctivo editorial/documental acotado, manteniendo el cierre de Parte I; señalizar explícitamente el alcance editorial. Una vez corregidos y verificados los desajustes, estabilizar la estructura detallada de la Parte II (paso 6) y elaborar el mapa y diseño didáctico del capítulo 7. No autorizar redacción por este solo dictamen.
+
+## 9. Aprobación y ejecución acotada — 2026-12-27
+
+Dirección aprobó explícitamente («Aprobada») el dictamen v0.1 persistido en `01058008a4b55b3b84f27223fbd033e94e1e2df3` y la ejecución de P2-REC-001–003. Las observaciones de §§1–8 describen el estado anterior al correctivo y se conservan como evidencia histórica.
+
+| Correctivo | Actuación | Comprobación del candidato fuente |
+|---|---|---|
+| P2-REC-001 | Registro terminológico: 43 estados de concepto y 49 campos `review_status` pendientes (16 principales y 33 anidados) reconciliados con la aprobación editorial de los 43 pares; no cambia ninguna definición, nota ni página de glosario. | 43/43 conceptos aprobados; 0 pendientes de los campos reconciliados; igualdad íntegra del contenido original al revertir únicamente los metadatos modificados y el comentario explicativo. |
+| P2-REC-002 | BM-06 ES y EN v0.2: 18 entradas y anclajes añadidos a los 17 previos; registro y metadatos de BM-06 sincronizados con los 6 capítulos y sus 35 referencias. Capítulo 6 ES y EN v0.25: 36 enlaces de cita y 18 enlaces de bibliografía por idioma al destino consolidado; se preservan los 18 anclajes locales de cada versión, las fuentes y el texto aprobado. | 35/35 destinos únicos y presentes en cada idioma; los 35 identificadores y 6 relaciones coinciden; enlaces nuevos resuelven al anclaje fuente; contenido original recuperable revirtiendo únicamente los cambios de enlaces y metadatos. |
+| P2-REC-003 | TV-REF-031: página del autor en lugar de URL directa obsoleta; conserva la revisión consultada de enero de 2024. TV-REF-025 y 036: registrar accesos alternativos al documento original; se conservan registro primario y DOI cuando existe. | 38 registros existentes conservados, sin alta o eliminación; únicamente los tres registros previstos modificados. |
+
+El estado `author_approved` significa aquí aprobación interna editorial, no revisión científica, evaluación independiente por pares ni autorización de publicación. BM-06 permanece en borrador hasta la revisión bibliográfica del libro completo. Las comprobaciones son de documentos fuente, no del HTML publicado ni de accesibilidad en navegador. No se ha recuperado el PDF actual enlazado desde la página de los autores de TV-REF-031; se mantiene la evidencia de la revisión histórica. Las verificaciones detalladas de pasajes por apartado siguen siendo requisito de diseño de cada capítulo.
+
+Se conserva el cierre editorial de Parte I, los once capítulos propuestos (7–17), cinco bloques didácticos, trece objetivos, siete ejes, cinco hilos narrativos, TV-CASE-001 y las 17 obligaciones de transferencia abiertas para desarrollo y verificación. Tras verificar el cambio contra GitHub, el paso 5 podrá darse por cerrado dentro de sus límites documentales y se procederá al paso 6: estabilización de la estructura detallada de Parte II. No se autoriza redactar el capítulo 7, alterar VALUE/Core, ampliar afirmaciones científicas ni publicar mediante esta decisión.

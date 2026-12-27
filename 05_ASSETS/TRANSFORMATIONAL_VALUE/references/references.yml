@@ -1,5 +1,5 @@
 schema_version: 0.1
-last_updated: 2026-12-09
+last_updated: 2026-12-27
 references:
   - id: TV-REF-001
     type: impact_evaluation_report
@@ -308,7 +308,7 @@ references:
     publication: "University of California, Berkeley, Giannini Foundation, Working Paper 295"
     url: "https://escholarship.org/uc/item/81w7290x"
     language: en
-    note: "Chapter 6.1, 6.3 and 6.6 bounded economic background. Indexed original sections 1–3 independently recovered 2026-12-09; direct repository opening blocked by JavaScript challenge. Alternate original PDF https://ageconsearch.umn.edu/record/6279/files/wp840295.pdf. Distinct option-value measures, uncertainty and irreversibility; no universal positive value implication."
+    note: "Chapter 6.1, 6.3 and 6.6 bounded economic background. Indexed original sections 1–3 independently recovered 2026-12-09; direct repository opening blocked by JavaScript challenge. Alternate original PDF https://ageconsearch.umn.edu/record/6279/files/wp840295.pdf. Distinct option-value measures, uncertainty and irreversibility; no universal positive value implication. P2-REC-003 (2026-12-27): alternate university repository PDF inspected; option price and equation (5) located. Retain original repository URL and scope; ISBN/edition or other new bibliographic facts not inferred."
 
   - id: TV-REF-026
     type: journal_article
@@ -374,9 +374,9 @@ references:
     year: 2020
     title: "Causal Inference: What If"
     publication: "Chapman & Hall/CRC"
-    url: "https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/01/hernanrobins_WhatIf_2jan24.pdf"
+    url: "https://miguelhernan.org/whatifbook"
     language: en
-    note: "Original book citation year 2020; consulted January 2024 online revision, sections 1.1–1.2. Author-recommended citation year 2020 confirmed at https://miguelhernan.org/whatifbook on 2026-12-09; January 2024 consulted revision retained separately. Scoped excerpts only."
+    note: "Original book citation year 2020; consulted January 2024 online revision, sections 1.1–1.2. Author-recommended citation year 2020 confirmed at https://miguelhernan.org/whatifbook on 2026-12-09; January 2024 consulted revision retained separately. Scoped excerpts only. P2-REC-003 (2026-12-27): author landing verified; former January 2024 PDF URL https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/01/hernanrobins_WhatIf_2jan24.pdf redirected to a faculty profile. Retain historical consulted revision; current linked PDF not retrieved during reconciliation."
 
   - id: TV-REF-032
     type: journal_article
@@ -439,7 +439,7 @@ references:
     doi: "10.1111/j.1430-9134.1996.00005.x"
     url: "https://doi.org/10.1111/j.1430-9134.1996.00005.x"
     language: en
-    note: "Scoped abstract and transcription excerpts recorded in source map v0.23; no full facsimile verification."
+    note: "Scoped abstract and transcription excerpts recorded in source map v0.23; no full facsimile verification. P2-REC-003 (2026-12-27): original article copy recovered at https://www.columbia.edu/~hws7/VBBS.pdf; selected passages in sections 2–5 and 7.1–7.2 inspected. Keep DOI and prior review provenance; monetary vertical-chain model and unrestricted-bargaining assumption bound the findings; no full scientific validation."
 
   - id: TV-REF-037
     type: book_chapter

@@ -5,9 +5,9 @@ title: "References and further reading"
 language: en
 content_type: back_matter
 status: draft
-version: 0.1
+version: 0.2
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-27
 authors: []
 reviewers: []
 summary: "Consolidated references cited and further reading identified in the available chapter manuscripts."
@@ -18,8 +18,11 @@ concepts: []
 prerequisites: []
 related:
   - TV-CH-01
+  - TV-CH-02
   - TV-CH-03
   - TV-CH-04
+  - TV-CH-05
+  - TV-CH-06
 references:
   - TV-REF-001
   - TV-REF-002
@@ -34,6 +37,28 @@ references:
   - TV-REF-013
   - TV-REF-014
   - TV-REF-015
+  - TV-REF-016
+  - TV-REF-017
+  - TV-REF-018
+  - TV-REF-019
+  - TV-REF-021
+  - TV-REF-022
+  - TV-REF-023
+  - TV-REF-024
+  - TV-REF-025
+  - TV-REF-026
+  - TV-REF-027
+  - TV-REF-028
+  - TV-REF-029
+  - TV-REF-030
+  - TV-REF-031
+  - TV-REF-032
+  - TV-REF-033
+  - TV-REF-034
+  - TV-REF-035
+  - TV-REF-036
+  - TV-REF-037
+  - TV-REF-038
 epistemic_status:
   - established_external_knowledge
 source_assets:
@@ -131,6 +156,66 @@ This appendix consolidates the references cited or recommended in the chapter ma
 - Pierson, P. (2000). “Increasing Returns, Path Dependence, and the Study of Politics”. *American Political Science Review, 94*(2), 251–267. https://doi.org/10.2307/2586011
 
   Examines path dependence and increasing-returns mechanisms in political analysis. Does not establish a universal definition for TGCV.
+
+## Value construction and evaluation
+
+<a id="tv-ref-021"></a>
+- ISO (2025). [Innovation management — Fundamentals and vocabulary (ISO 56000:2025)](https://www.iso.org/standard/84436.html).
+
+<a id="tv-ref-022"></a>
+- ISO (2024). [Asset management — Vocabulary, overview and principles (ISO 55000:2024)](https://www.iso.org/standard/83053.html).
+
+<a id="tv-ref-023"></a>
+- OECD (2021). [Applying Evaluation Criteria Thoughtfully](https://doi.org/10.1787/543e84ed-en).
+
+<a id="tv-ref-024"></a>
+- Sen, A. (1993). [Capability and Well-Being](https://academic.oup.com/book/9949/chapter/157296473). In M. C. Nussbaum & A. Sen (eds.), The Quality of Life, pp. 30–53. Oxford University Press.
+
+<a id="tv-ref-025"></a>
+- Hanemann, W. M. (1984). [On Reconciling Different Concepts of Option Value](https://escholarship.org/uc/item/81w7290x). Giannini Foundation Working Paper 295.
+
+  Alternative access to the [original working paper](https://ageconsearch.umn.edu/record/6279/files/wp840295.pdf) at AgEcon Search; the original repository may require additional verification.
+
+<a id="tv-ref-026"></a>
+- Mitchell, R. K., Agle, B. R., & Wood, D. J. (1997). [Toward a Theory of Stakeholder Identification and Salience: Defining the Principle of Who and What Really Counts](https://doi.org/10.5465/amr.1997.9711022105). Academy of Management Review, 22(4), 853–886.
+
+<a id="tv-ref-027"></a>
+- ISO (2010). [Guidance on social responsibility (ISO 26000:2010)](https://www.iso.org/standard/42546.html).
+
+<a id="tv-ref-028"></a>
+- HM Treasury (2026). [The Green Book (2026)](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026).
+
+<a id="tv-ref-029"></a>
+- Australian Government (n.d.). [Benefits Management Policy guidance](https://www.digital.gov.au/policy/benefits-management-policy/guidance).
+
+<a id="tv-ref-030"></a>
+- HM Treasury & Evaluation Task Force (2026). [The Magenta Book: Central Government Guidance on Evaluation](https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html).
+
+<a id="tv-ref-031"></a>
+- Hernán, M. A., & Robins, J. M. (2020). [Causal Inference: What If](https://miguelhernan.org/whatifbook). Chapman & Hall/CRC. Online revision consulted: January 2024.
+
+<a id="tv-ref-032"></a>
+- Pearl, J. (2009). [Causal inference in statistics: An overview](https://doi.org/10.1214/09-SS057). Statistics Surveys, 3, 96–146.
+
+<a id="tv-ref-033"></a>
+- Mayne, J. (2012). [Contribution Analysis: Coming of Age?](https://doi.org/10.1177/1356389012451663). Evaluation, 18(3), 270–280.
+
+<a id="tv-ref-034"></a>
+- European Commission, IMF, OECD, United Nations & World Bank (2009). [System of National Accounts 2008](https://doi.org/10.5089/9789211615227.071), §29.42.
+
+<a id="tv-ref-035"></a>
+- Merton, R. K. (1936). [The Unanticipated Consequences of Purposive Social Action](https://doi.org/10.2307/2084615). American Sociological Review, 1(6), 894–904.
+
+<a id="tv-ref-036"></a>
+- Brandenburger, A. M., & Stuart, H. W., Jr. (1996). [Value-Based Business Strategy](https://doi.org/10.1111/j.1430-9134.1996.00005.x). Journal of Economics & Management Strategy, 5(1), 5–24.
+
+  [Copy of the article](https://www.columbia.edu/~hws7/VBBS.pdf) hosted at Columbia; the DOI remains the reference identifier.
+
+<a id="tv-ref-037"></a>
+- Fleurbaey, M. (2026). [Normative Economics and Economic Justice](https://plato.stanford.edu/archives/sum2026/entries/economic-justice/). Stanford Encyclopedia of Philosophy, Summer 2026.
+
+<a id="tv-ref-038"></a>
+- Kornhauser, L. (2024). [Economic Analysis of Law](https://plato.stanford.edu/archives/spr2024/entries/legal-econanalysis/). Stanford Encyclopedia of Philosophy, Spring 2024, §6.2.
 
 ## Datasets
 

@@ -16,3 +16,7 @@ Canonical registry approval commit: 893c12ec930bb35c5c2c0804d3ae8cd74db5ece2.
 
 ## Lifecycle
 Canonical registry marks TV-TERM-001–043 approved in ES and EN. Individual entry frontmatter reconciliation is complete at a1ebacedda2a4f847a3d860c04cd4eede326a8bb. Independent comparison against 3f55b5371c70924d41728d3ba4250bff7f7a971e verified all 86 expected files, exactly one addition and deletion per file, and full content equality after replacing only `status: draft` with `status: approved` (86/86 PASS; 43 ES and 43 EN). No other files changed in that comparison. Lifecycle reconciliation CLOSED. Manuscripts unchanged. No public release, main modification or workflow execution authorized. Part I synthesis and transfer obligations remain separate closure controls.
+
+## Follow-up metadata reconciliation — 2026-12-27
+
+P2-REC-001, explicitly authorised by the owner in the [Part II documentary reconciliation](TV_PART_II_SOURCE_TERMINOLOGY_CONTENT_RECONCILIATION_v0.1.md), aligns the dedicated terminology registry with this already approved internal editorial closure. The 43 term states and 49 previously pending review_status fields are aligned without modifying definitions, notes or the 86 glossary pages. Historic source and review notes remain intact. This is administrative/editorial reconciliation, not scientific validation, peer review or publication approval.

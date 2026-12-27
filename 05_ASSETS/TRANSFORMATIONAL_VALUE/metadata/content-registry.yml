@@ -325,6 +325,7 @@ content:
     # 2026-12-10: final structural verification PASS; transfer register v0.9 reconciled (17/17 retained open for Part II); final editorial verification favourable for owner decision. See reviews/TV_CH_06_FINAL_EDITORIAL_VERIFICATION_v0.1.md. Owner closure approval pending; draft status retained; publication not authorised.
     # 2026-12-10: Dirección explicitly approved internal editorial closure of paired Chapter 6 v0.24. Controls 1–7 closed within recorded scope; 17 transfer units remain open for Part II. No public release or Part I closure authorised.
     # 2026-12-10: Registry reconciliation: TV-DIA-013–045 marked approved to reflect the existing owner-approved illustration integration and final Chapter 6 closure; no asset or manuscript changes.
+    # 2026-12-27: owner-authorized P2-REC-002, paired v0.25 bibliographic-link-only correction to consolidated TV-BM-06 anchors; all legacy anchors, wording, figures and approval preserved.
 
 
   - content_id: TV-P1-SYN
@@ -742,8 +743,11 @@ content:
       en: draft
     related:
       - TV-CH-01
+      - TV-CH-02
       - TV-CH-03
       - TV-CH-04
+      - TV-CH-05
+      - TV-CH-06
     references:
       - TV-REF-001
       - TV-REF-002
@@ -759,6 +763,28 @@ content:
       - TV-REF-014
       - TV-REF-015
       - TV-REF-016
+      - TV-REF-017
+      - TV-REF-018
+      - TV-REF-019
+      - TV-REF-021
+      - TV-REF-022
+      - TV-REF-023
+      - TV-REF-024
+      - TV-REF-025
+      - TV-REF-026
+      - TV-REF-027
+      - TV-REF-028
+      - TV-REF-029
+      - TV-REF-030
+      - TV-REF-031
+      - TV-REF-032
+      - TV-REF-033
+      - TV-REF-034
+      - TV-REF-035
+      - TV-REF-036
+      - TV-REF-037
+      - TV-REF-038
+    # 2026-12-27: P2-REC-002 reconciles the 35 reference identities and chapter relations for the complete approved Part I; bilingual back matter remains draft for whole-book publication.
 
   - content_id: TV-TERM-017
     content_type: glossary_entry

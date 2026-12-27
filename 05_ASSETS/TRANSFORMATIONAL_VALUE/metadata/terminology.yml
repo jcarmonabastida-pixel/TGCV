@@ -1,4 +1,5 @@
 schema_version: 0.1
+# 2026-12-27 P2-REC-001: status/review_status reconciled with owner-approved internal Part I bilingual glossary closure (2026-12-10/11); editorial approval only, not scientific validation, independent peer review or publication. Historical source and definition notes preserved.
 terms:
   - term_id: TV-TERM-001
     concept: accessible_transformation_space
@@ -11,7 +12,7 @@ terms:
     symbols:
       - "T_acc"
     related_terms: []
-    status: draft
+    status: approved
     source_basis:
       - "TGCV Core current"
       - "Chapter 3 source-readiness record"
@@ -28,7 +29,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Distinguir el sistema de interés de la unidad de análisis: el primero es el sistema seleccionado para comprender o estudiar; la segunda es la unidad sobre la que se realiza una observación, medición o análisis."
@@ -49,7 +50,7 @@ terms:
       historical_definition_review: "Previously recorded as author-approved in review log §5.69."
       metadata_review_status: author_approved
     related_terms: [TV-TERM-003, TV-TERM-004, TV-TERM-005]
-    status: draft
+    status: approved
     notes: "Chapter 1. Distinguish the system of interest from the unit of analysis and the analytical perspective."
 
   - term_id: TV-TERM-003
@@ -63,7 +64,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No usar «entorno» como equivalente de «frontera del sistema»."
@@ -78,7 +79,7 @@ terms:
       source: "Chapter 1, §1.2"
       review_status: author_approved
     related_terms: [TV-TERM-002, TV-TERM-004, TV-TERM-005]
-    status: draft
+    status: approved
     notes: "Chapter 1. The boundary is purpose-dependent and may be revised when relevant dependencies or interfaces become apparent."
 
   - term_id: TV-TERM-004
@@ -92,7 +93,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No confundir entorno con contexto; la distinción es una convención editorial operativa del capítulo 1, no una separación universal entre disciplinas."
@@ -109,7 +110,7 @@ terms:
       source: "Chapter 1, §1.2"
       review_status: author_approved
     related_terms: [TV-TERM-002, TV-TERM-003, TV-TERM-005]
-    status: draft
+    status: approved
     notes: "Chapter 1 editorial convention. The term is used in a specific operational distinction from context; this distinction is not claimed to be universal across disciplines."
 
   - term_id: TV-TERM-005
@@ -123,7 +124,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No utilizar contexto como sinónimo de entorno: contexto permite situar e interpretar el problema, propósito o situación analizada."
@@ -140,7 +141,7 @@ terms:
       source: "Chapter 1, §1.2"
       review_status: author_approved
     related_terms: [TV-TERM-002, TV-TERM-003, TV-TERM-004]
-    status: draft
+    status: approved
     notes: "Chapter 1 editorial convention. Preserve the distinction from environment without implying that it is universally standardised."
 
   - term_id: TV-TERM-006
@@ -154,7 +155,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "El comportamiento emergente corresponde al sistema considerado como conjunto, no a la conducta aislada de un elemento."
@@ -170,7 +171,7 @@ terms:
       accepted:
         es: []
         en: []
-      review_status: pending
+      review_status: author_approved
     distinctions_to_preserve:
       es:
         - "Se refiere al comportamiento o patrón del sistema considerado como conjunto, no simplemente a la conducta aislada de uno de sus componentes."
@@ -189,7 +190,7 @@ terms:
       source: "Chapter 1, §1.1"
       review_status: author_approved
     related_terms: []
-    status: draft
+    status: approved
     notes: "Chapter 1. Explain emergence through interactions and system organisation; do not conflate it with isolated component behaviour or assume that emergent behaviour is inherently unpredictable or inexplicable."
 
   - term_id: TV-TERM-007
@@ -203,7 +204,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "La capacidad corresponde al sistema considerado como conjunto, no necesariamente a un elemento o componente individual."
@@ -224,7 +225,7 @@ terms:
       source: "Chapter 1, §1.4"
       review_status: author_approved
     related_terms: [TV-TERM-008]
-    status: draft
+    status: approved
     notes: "Chapter 1. Distinguish system capability from individual competence, resources, component-level capability and observed performance. Capability is conditional and does not imply continuous availability."
 
   - term_id: TV-TERM-008
@@ -238,7 +239,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Es más específica que una relación genérica: no toda relación constituye una dependencia."
@@ -257,7 +258,7 @@ terms:
       source: "Chapter 1, §1.4"
       review_status: author_approved
     related_terms: [TV-TERM-007]
-    status: draft
+    status: approved
     notes: "Chapter 1. Dependency is more specific than a generic relationship, may be asymmetric, and may vary in extent, criticality and substitutability."
   
   - term_id: TV-TERM-009
@@ -271,7 +272,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Un bucle de realimentación es una estructura cerrada de relaciones causales; una flecha de retorno aislada no basta para demostrar su existencia."
@@ -288,7 +289,7 @@ terms:
       source: "Chapter 1, §1.5"
       review_status: author_approved
     related_terms: [TV-TERM-006]
-    status: draft
+    status: approved
     notes: "Chapter 1. Preserve the causal-closure criterion; reinforcing/balancing describe loop behaviour, not desirability. Balancing does not by itself establish stable equilibrium."
   
   - term_id: TV-TERM-010
@@ -302,7 +303,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Un supuesto es una proposición adoptada para el análisis, no un hecho demostrado por el mero hecho de utilizarse."
@@ -323,7 +324,7 @@ terms:
       source: "Chapter 1, §1.7"
       review_status: author_approved
     related_terms: [TV-TERM-011]
-    status: draft
+    status: approved
     notes: "Chapter 1. Make consequential assumptions explicit; do not conflate them with measured/estimated inputs or quantified uncertainty. Assumptions may simplify the analysis while also introducing uncertainty or bias."
   
   - term_id: TV-TERM-011
@@ -337,7 +338,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Distinguir la omisión deliberada de la información desconocida o no disponible: la primera supone excluir conscientemente algo conocido o reconocido; la segunda no implica una decisión de exclusión."
@@ -360,7 +361,7 @@ terms:
       historical_definition_review: "Previously recorded as author-approved in review log §5.78."
       metadata_review_status: author_approved
     related_terms: [TV-TERM-003, TV-TERM-010]
-    status: draft
+    status: approved
     notes: "Chapter 1. Preserve the distinction between deliberate exclusion and lack of knowledge or availability; absence from a model does not establish non-existence."
   - term_id: TV-TERM-012
     concept: constraint
@@ -374,7 +375,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Una restricción reduce las alternativas, acciones o condiciones disponibles; su efecto depende del propósito y las condiciones del análisis."
@@ -394,7 +395,7 @@ terms:
     source_and_review:
       source: "Chapter 1, §1.8"
       review_status: author_approved
-    status: draft
+    status: approved
     notes: "Chapter 1. A constraint is not necessarily the dominant limiting factor or a bottleneck."
 
   - term_id: TV-TERM-013
@@ -409,7 +410,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Un cuello de botella se identifica en relación con un resultado y unas condiciones determinados; no es una propiedad absoluta de un elemento."
@@ -429,7 +430,7 @@ terms:
     source_and_review:
       source: "Chapter 1, §1.8"
       review_status: author_approved
-    status: draft
+    status: approved
     notes: "Author-approved bilingual definition broadened for Chapter 4 use: bottlenecks may constrain system performance, operational capacity or flow relative to a specified transformation or objective; not every constraint is a bottleneck."
 
   - term_id: TV-TERM-014
@@ -444,7 +445,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Un requisito establece una condición, capacidad o característica que debe satisfacerse para que una solución o alternativa sea aceptable según el marco de decisión y los criterios aplicables."
@@ -466,7 +467,7 @@ terms:
     source_and_review:
       source: "Chapter 1, §1.8"
       review_status: author_approved
-    status: draft
+    status: approved
     notes: "Chapter 1. Whether a requirement is mandatory depends on the applicable decision framework and conditions; stronger performance elsewhere does not automatically compensate for a mandatory requirement failure."
 
   - term_id: TV-TERM-015
@@ -481,7 +482,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Un objetivo de rendimiento expresa un resultado o nivel de desempeño que se pretende alcanzar o mejorar; no establece por sí mismo una condición de aceptación."
@@ -501,7 +502,7 @@ terms:
     source_and_review:
       source: "Chapter 1, §1.8"
       review_status: author_approved
-    status: draft
+    status: approved
     notes: "Chapter 1. Distinguish from requirements that define acceptability and from preferences used to compare alternatives."
 
   - term_id: TV-TERM-016
@@ -516,7 +517,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "La preferencia expresa qué atributos, condiciones o resultados se valoran más al comparar alternativas; no define por sí misma las condiciones mínimas de aceptabilidad."
@@ -538,7 +539,7 @@ terms:
     source_and_review:
       source: "Chapter 1, §1.8"
       review_status: author_approved
-    status: draft
+    status: approved
     notes: "Chapter 1. Use to compare alternatives that meet applicable requirements; preferences do not by themselves override mandatory requirements."
 
   - term_id: TV-TERM-017
@@ -552,7 +553,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Un cambio puede afectar a un elemento o al entorno y no implica necesariamente una acción del sistema ni identifica su causa."
@@ -563,9 +564,9 @@ terms:
       en: "Introduce and explain in Chapter 2, §2.1; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 2, §2.1"
-      review_status: pending
+      review_status: author_approved
     related_terms: [TV-TERM-018, TV-TERM-019, TV-TERM-020]
-    status: draft
+    status: approved
     notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
 
   - term_id: TV-TERM-018
@@ -579,7 +580,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Una acción describe actividad de un actor o elemento, no el resultado del sistema. Puede no ejecutarse o no producir el efecto esperado; varias acciones pueden integrarse en una operación."
@@ -590,9 +591,9 @@ terms:
       en: "Introduce and explain in Chapter 2, §2.1; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 2, §2.1"
-      review_status: pending
+      review_status: author_approved
     related_terms: [TV-TERM-017, TV-TERM-019, TV-TERM-020]
-    status: draft
+    status: approved
     notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
 
   - term_id: TV-TERM-019
@@ -606,7 +607,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Una operación es actividad organizada del sistema que puede integrar varias acciones y recursos. Puede mantener condiciones existentes o producir cambios; no equivale por sí misma a la transformación resultante."
@@ -617,9 +618,9 @@ terms:
       en: "Introduce and explain in Chapter 2, §2.1; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 2, §2.1"
-      review_status: pending
+      review_status: author_approved
     related_terms: [TV-TERM-018, TV-TERM-020, TV-TERM-022]
-    status: draft
+    status: approved
     notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
 
   - term_id: TV-TERM-020
@@ -633,7 +634,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Una transformación es una modificación identificable del sistema, descrita comparando una situación inicial y otra resultante. No implica que el resultado sea deseado, beneficioso, permanente o creador de valor."
@@ -644,9 +645,9 @@ terms:
       en: "Introduce and explain in Chapter 2, §§2.1–2.3; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 2, §§2.1–2.3"
-      review_status: pending
+      review_status: author_approved
     related_terms: [TV-TERM-017, TV-TERM-018, TV-TERM-019, TV-TERM-021, TV-TERM-022]
-    status: draft
+    status: approved
     notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
 
   - term_id: TV-TERM-021
@@ -660,7 +661,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "El estado es una descripción selectiva y dependiente del propósito, no una representación completa del sistema. Debe distinguirse de las observaciones utilizadas para conocerlo; un valor desconocido no equivale a cero."
@@ -671,9 +672,9 @@ terms:
       en: "Introduce and explain in Chapter 2, §2.2; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 2, §2.2"
-      review_status: pending
+      review_status: author_approved
     related_terms: [TV-TERM-020, TV-TERM-022]
-    status: draft
+    status: approved
     notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
 
   - term_id: TV-TERM-022
@@ -687,7 +688,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Una transición expresa el paso entre estados descritos con criterios comparables. No identifica automáticamente el mecanismo o la causa que produjo el paso; una secuencia temporal no demuestra por sí sola causalidad."
@@ -698,9 +699,9 @@ terms:
       en: "Introduce and explain in Chapter 2, §2.2; link to this canonical definition and preserve the distinction in subsequent uses."
     source_and_review:
       source: "Chapter 2, §2.2"
-      review_status: pending
+      review_status: author_approved
     related_terms: [TV-TERM-020, TV-TERM-021]
-    status: draft
+    status: approved
     notes: "Canonical concept identified during the chapter learning-design compliance pass; draft definition pending normal terminology review."
 
   - term_id: TV-TERM-023
@@ -714,7 +715,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Una transformación candidata es un objeto de análisis formulado con suficiente concreción. Su identificación no demuestra viabilidad técnica, posibilidad bajo condiciones especificadas ni accesibilidad."
@@ -727,7 +728,7 @@ terms:
       source: "Chapter 3, §3.1"
       review_status: author_approved
     related_terms: [TV-TERM-020, TV-TERM-024]
-    status: draft
+    status: approved
     notes: "Author-approved bilingual analytical definition; glossary wording aligned with the central terminology record. Content status remains draft; synonym review remains pending."
 
   - term_id: TV-TERM-024
@@ -741,7 +742,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Una transformación accesible satisface un criterio explícito bajo condiciones especificadas. La condición se evalúa con independencia de lo que después se seleccione, intente, ejecute o consiga; la evidencia insuficiente deja el estado de conocimiento indeterminado."
@@ -754,7 +755,7 @@ terms:
       source: "Chapter 3, §3.2"
       review_status: author_approved
     related_terms: [TV-TERM-001, TV-TERM-020, TV-TERM-023]
-    status: draft
+    status: approved
     notes: "Author-approved bilingual analytical definition; glossary wording aligned with the central terminology record. Content status remains draft; synonym review remains pending."
 
   - term_id: TV-TERM-025
@@ -768,7 +769,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "La alcanzabilidad no garantiza la realización."
@@ -781,7 +782,7 @@ terms:
       source: "Chapter 5 terminology preparation; owner approval 2026-12-07"
       review_status: author_approved
     related_terms: [TV-TERM-001, TV-TERM-021, TV-TERM-024]
-    status: draft
+    status: approved
     notes: "Author-approved bilingual definition; publication remains pending."
 
   - term_id: TV-TERM-026
@@ -795,7 +796,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Distinguir trayectorias admisibles, previstas y realizadas. La sucesión temporal no demuestra causalidad."
@@ -808,7 +809,7 @@ terms:
       source: "Chapter 5 terminology preparation; owner approval 2026-12-07"
       review_status: author_approved
     related_terms: [TV-TERM-021, TV-TERM-022, TV-TERM-025]
-    status: draft
+    status: approved
     notes: "Author-approved bilingual definition; publication remains pending."
 
   - term_id: TV-TERM-027
@@ -822,7 +823,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-      review_status: pending
+      review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No equivale a mera sucesión temporal, bloqueo permanente ni irreversibilidad."
@@ -835,7 +836,7 @@ terms:
       source: "Chapter 5 section 5.3 design; owner approval 2026-12-08"
       review_status: author_approved
     related_terms: [TV-TERM-021, TV-TERM-025, TV-TERM-026]
-    status: draft
+    status: approved
     notes: "Author-approved bilingual analytical definition; no new Core primitive; publication pending."
 
   - term_id: TV-TERM-028
@@ -849,7 +850,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "La influencia no equivale a la magnitud de los efectos recibidos."
@@ -862,7 +863,7 @@ terms:
       source: "Chapter 6 block B; TV-REF-026 and TV-REF-027"
       review_status: author_approved
     related_terms: []
-    status: draft
+    status: approved
     notes: "Editorial bilingual adaptation; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-029
@@ -876,7 +877,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No equivale al espacio de transformaciones accesibles."
@@ -889,7 +890,7 @@ terms:
       source: "Chapter 6 block C; TV-REF-028, TV-REF-029, TV-REF-030"
       review_status: author_approved
     related_terms: [TV-TERM-028, TV-TERM-030, TV-TERM-031]
-    status: draft
+    status: approved
     notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-030
@@ -903,7 +904,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No implica necesariamente esperanza matemática."
@@ -916,7 +917,7 @@ terms:
       source: "Chapter 6 block C; TV-REF-028, TV-REF-029, TV-REF-030"
       review_status: author_approved
     related_terms: [TV-TERM-028, TV-TERM-029, TV-TERM-031]
-    status: draft
+    status: approved
     notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-031
@@ -930,7 +931,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No demuestra por sí mismo atribución causal."
@@ -943,7 +944,7 @@ terms:
       source: "Chapter 6 block C; TV-REF-028, TV-REF-029, TV-REF-030"
       review_status: author_approved
     related_terms: [TV-TERM-028, TV-TERM-029, TV-TERM-030]
-    status: draft
+    status: approved
     notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-032
@@ -957,7 +958,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No equivale al estado anterior ni a una situación meramente imaginada."
@@ -970,7 +971,7 @@ terms:
       source: "Chapter 6 block D; TV-REF-031, TV-REF-032"
       review_status: author_approved
     related_terms: [TV-TERM-033, TV-TERM-034, TV-TERM-035]
-    status: draft
+    status: approved
     notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-033
@@ -984,7 +985,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "La asociación no demuestra contribución causal."
@@ -997,7 +998,7 @@ terms:
       source: "Chapter 6 block D; TV-REF-032, TV-REF-033"
       review_status: author_approved
     related_terms: [TV-TERM-032, TV-TERM-034, TV-TERM-035]
-    status: draft
+    status: approved
     notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-034
@@ -1011,7 +1012,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No exige una causa única ni necesariamente una magnitud cuantitativa."
@@ -1024,7 +1025,7 @@ terms:
       source: "Chapter 6 block D; TV-REF-030, TV-REF-031, TV-REF-033"
       review_status: author_approved
     related_terms: [TV-TERM-032, TV-TERM-033, TV-TERM-035]
-    status: draft
+    status: approved
     notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-035
@@ -1038,7 +1039,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No equivale a precisión de estimación ni a validez de los supuestos."
@@ -1051,7 +1052,7 @@ terms:
       source: "Chapter 6 block D; TV-REF-031, TV-REF-032"
       review_status: author_approved
     related_terms: [TV-TERM-032, TV-TERM-033, TV-TERM-034]
-    status: draft
+    status: approved
     notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-036
@@ -1065,7 +1066,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Depende de las alternativas disponibles y puede modificarse mediante una transformación del sistema."
@@ -1078,7 +1079,7 @@ terms:
       source: "Chapter 6 block E; TV-REF-009, TV-REF-028"
       review_status: author_approved
     related_terms: [TV-TERM-037, TV-TERM-038, TV-TERM-039]
-    status: draft
+    status: approved
     notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-037
@@ -1092,7 +1093,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No todo efecto sobre el entorno u otra parte interesada constituye una externalidad."
@@ -1105,7 +1106,7 @@ terms:
       source: "Chapter 6 block E; TV-REF-028, TV-REF-034"
       review_status: author_approved
     related_terms: [TV-TERM-036, TV-TERM-038, TV-TERM-039]
-    status: draft
+    status: approved
     notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-038
@@ -1119,7 +1120,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "Puede haber sido anticipado y aceptado."
@@ -1132,7 +1133,7 @@ terms:
       source: "Chapter 6 block E; TV-REF-023, TV-REF-030"
       review_status: author_approved
     related_terms: [TV-TERM-036, TV-TERM-037, TV-TERM-039]
-    status: draft
+    status: approved
     notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-039
@@ -1146,7 +1147,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No implica que fuera imposible anticiparlo ni que sea desfavorable."
@@ -1159,7 +1160,7 @@ terms:
       source: "Chapter 6 block E; TV-REF-035"
       review_status: author_approved
     related_terms: [TV-TERM-036, TV-TERM-037, TV-TERM-038]
-    status: draft
+    status: approved
     notes: "Editorial analytical definition; explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-040
@@ -1173,7 +1174,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No implica una contribución proporcional a la construcción de valor."
@@ -1186,7 +1187,7 @@ terms:
       source: "Chapter 6 block F; TV-REF-036"
       review_status: author_approved
     related_terms: []
-    status: draft
+    status: approved
     notes: "Explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-041
@@ -1200,7 +1201,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No presupone una magnitud total aditiva."
@@ -1213,7 +1214,7 @@ terms:
       source: "Chapter 6 block F; TV-REF-023, TV-REF-027, TV-REF-028"
       review_status: author_approved
     related_terms: []
-    status: draft
+    status: approved
     notes: "Explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-042
@@ -1227,7 +1228,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No equivale necesariamente a igualdad."
@@ -1240,7 +1241,7 @@ terms:
       source: "Chapter 6 block F; TV-REF-024, TV-REF-028, TV-REF-037"
       review_status: author_approved
     related_terms: []
-    status: draft
+    status: approved
     notes: "Explicitly approved 2026-12-09; not a Core definition. Publication pending."
 
   - term_id: TV-TERM-043
@@ -1254,7 +1255,7 @@ terms:
     accepted_synonyms:
       es: []
       en: []
-    review_status: pending
+    review_status: author_approved
     avoid_or_distinctions:
       es:
         - "No equivale a una mejora agregada ni garantiza equidad."
@@ -1267,5 +1268,5 @@ terms:
       source: "Chapter 6 block F; TV-REF-038"
       review_status: author_approved
     related_terms: []
-    status: draft
+    status: approved
     notes: "Explicitly approved 2026-12-09; not a Core definition. Publication pending."

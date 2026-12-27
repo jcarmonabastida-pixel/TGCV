@@ -979,3 +979,9 @@ Approved five didactic blocks (7–8, 9–11, 12–14, 15–16, 17), thirteen gl
 ## Part II narrative continuity — owner approval 2026-12-27
 
 Owner explicitly approved the [Part II narrative continuity design v0.1](metadata/reviews/TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), reviewed at `2230ecf41580e16dc737634114c97aadc9b1d28f`: thesis, chapter-to-chapter progression, five narrative threads, and the role of the single transversal fictional case TV-CASE-001. Preserve the existing five blocks, thirteen objectives, seven transversal axes, all 17 transfers and VALUE authority boundaries. Step 4 closed; proceed to step 5, reconciliation of sources, terminology and contents. Detailed chapter structure remains provisional; no manuscript drafting, methodological change, scientific upgrade or publication is authorised by this decision.
+
+## Part II documentary reconciliation — owner approval 2026-12-27
+
+The owner approved the design reconciliation and limited corrections on 2026-12-27. Terminology approval applies to the internal editorial scope only; preserve scientific and publication gates. Consolidated BM-06 now covers the 35 reference IDs used in Part I, with paired canonical anchors; preserve Chapter 6 legacy local anchors and approved wording. BM-06 remains draft for whole-book publication. Record bounded alternate consultation routes without replacing primary source identity. Step 5 closure requires remote verification; each later chapter must have a section-level source map, terminology fit and clear evidential scope before drafting.
+
+Decision and source-check evidence: [TV-PART-II-RECONCILIATION-001](metadata/reviews/TV_PART_II_SOURCE_TERMINOLOGY_CONTENT_RECONCILIATION_v0.1.md), approved proposal at `01058008a4b55b3b84f27223fbd033e94e1e2df3`. No new scientific or methodological claim, manuscript drafting, web integration or publication is authorised.
