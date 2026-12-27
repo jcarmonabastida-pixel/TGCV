@@ -5,7 +5,7 @@ title: "Understanding Value Construction"
 language: en
 content_type: chapter
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-12-27
 updated: 2026-12-27
 authors: []
@@ -78,7 +78,7 @@ By the end of this chapter, readers should be able to:
 3. Relate needs and intended outcomes to the resources, capabilities, relationships and conditions that could make them attainable. Identify constraints and assumptions without confusing a possibility with a feasible transformation or an achieved outcome.
 4. Analyse how individual, collective, organisational and system perspectives can reveal different interests, effects and trade-offs, without assuming that belonging to the same system implies a shared valuation.
 5. Examine the conditions needed to sustain benefits and renew the capabilities that enable value construction over time. Distinguish observed continuity from prospective sustainability, considering risks, costs and changes in context.
-6. Apply the simplified model of joint economic value creation to distinguish willingness to pay, opportunity cost and negotiated prices; calculate the surplus and explain, under the model’s assumptions, why its allocation can vary without changing joint economic value.
+6. Apply the simplified model of joint economic value creation to distinguish willingness to pay, opportunity cost and negotiated prices, calculate the surplus and explain how its allocation can vary without changing joint economic value under the model’s assumptions.
 7. Interpret an actor’s marginal contribution and the upper bound on capture that may follow from it under the assumption of unrestricted bargaining. Distinguish both from the actual allocation, losses and distributional fairness, and recognise the limits of extending the model to non-monetary value.
 8. Distinguish value construction, measurement and evaluation using appropriate criteria, indicators and evidence. Recognise the limitations of interpreting outcomes and effects through a single measure and the need for evidence to attribute them to an intervention.
 9. Integrate these distinctions in a specific situation to formulate well-founded questions about the intended value, the conditions that might make it possible, those affected, the potential consequences and the evidence needed before designing an intervention.

@@ -1,9 +1,9 @@
 # Chapter 7 — Didactic Design / Capítulo 7 — Diseño didáctico
 
 **ID:** TV-CH-07-DESIGN-001  
-**Version:** 0.17  
+**Version:** 0.18  
 **Date:** 2026-12-27  
-**Status:** §§2.1–2.7 — COMPLETE DIDACTIC DESIGN APPROVED BY OWNER; TV-TERM-044 APPROVED; integrated documentary/design verification PASS; parallel native ES/EN drafting EXPLICITLY AUTHORISED, first paired draft v0.2 (learning objectives and introduction) editorially revised at owner request; owner review pending before §7.1. Manuscript and production acceptance pending.  
+**Status:** §§2.1–2.7 — COMPLETE DIDACTIC DESIGN APPROVED BY OWNER; TV-TERM-044 APPROVED; integrated documentary/design verification PASS; parallel native ES/EN drafting EXPLICITLY AUTHORISED, first paired draft v0.3 (learning objectives and introduction) with OA7.6 syntactic correction at owner request; owner review pending before §7.1. Manuscript and production acceptance pending.  
 **Baseline:** `43bedf0ff0aaec38a28bd00561fc98ad3ce0720a`; owner-approved [source map and terminology scope](TV_CH_07_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1 and subsequent approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC v1.5](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow v0.28](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 6 didactic design precedent](TV_CH_06_DIDACTIC_DESIGN_v0.1.md).
 
@@ -1627,3 +1627,12 @@ Dirección pidió «Revisa au redacción» tras recibir la primera unidad v0.1 (
 | Alcance | Ambos manuscritos v0.2 draft; no §7.1, nueva fuente, ilustración o cambio en anclajes; 17 OPEN. |
 
 **Siguiente decisión / Next decision:** aprobación editorial de los objetivos y la introducción v0.2 en ambas lenguas antes de comenzar el apartado 7.1. / Review and approve both revised first units before §7.1.
+
+### OA7.6 targeted editorial correction / Corrección puntual OA7.6 — 2026-12-27
+
+Dirección indicó que los verbos del objetivo 6 no se visualizaban correctamente (v0.2, commit `dd1ddf511ad5ed1d03f6425c9659cbb35b5a09ae`). En el texto fuente comprobado constaban «Aplicar», «calcular» y «explicar» en infinitivo; se elimina ahora el punto y coma y se coordinan los tres infinitivos bajo «para» (EN: “to”), evitando una posible lectura como formas exhortativas independientes. Formulación de manuscrito v0.3:
+
+- ES: Aplicar el modelo económico simplificado de creación conjunta de valor para distinguir la disposición a pagar, el coste de oportunidad y los precios negociados, calcular el excedente y explicar cómo puede variar su reparto sin que cambie el valor económico conjunto bajo los supuestos del modelo.
+- EN: Apply the simplified model of joint economic value creation to distinguish willingness to pay, opportunity cost and negotiated prices, calculate the surplus and explain how its allocation can vary without changing joint economic value under the model’s assumptions.
+
+Mismo alcance de aprendizaje de OA7.6, modelo y supuestos; objetivos 1–5 y 7–9 e introducción intactos; ambas versiones draft pendientes de revisión de Dirección. No se avanza a 7.1. / Same approved learning scope; coordinate the infinitive verbs in both languages; no other reader-facing changes, progression or approval inferred.

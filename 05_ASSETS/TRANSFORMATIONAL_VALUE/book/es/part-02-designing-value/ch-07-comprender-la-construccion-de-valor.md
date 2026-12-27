@@ -5,7 +5,7 @@ title: "Comprender la construcción de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-12-27
 updated: 2026-12-27
 authors: []
@@ -78,7 +78,7 @@ Al finalizar el capítulo, el lector debería ser capaz de:
 3. Relacionar las necesidades y los resultados deseados con los recursos, las capacidades, las relaciones y las condiciones que podrían permitir alcanzarlos. Identificar las restricciones y los supuestos, sin confundir una posibilidad con una transformación realizable ni con un resultado alcanzado.
 4. Analizar cómo las perspectivas individuales, colectivas, organizativas y del sistema pueden revelar intereses, efectos y compromisos diferentes, sin suponer que la pertenencia al mismo sistema implica una valoración común.
 5. Examinar las condiciones necesarias para mantener los beneficios y renovar las capacidades que permiten construir valor a lo largo del tiempo. Distinguir la continuidad observada de la sostenibilidad prevista, considerando los riesgos, los costes y los cambios de contexto.
-6. Aplicar el modelo económico simplificado de creación conjunta de valor para distinguir la disposición a pagar, el coste de oportunidad y los precios negociados; calcular el excedente y explicar, bajo los supuestos del modelo, por qué su reparto puede variar sin que cambie el valor económico conjunto.
+6. Aplicar el modelo económico simplificado de creación conjunta de valor para distinguir la disposición a pagar, el coste de oportunidad y los precios negociados, calcular el excedente y explicar cómo puede variar su reparto sin que cambie el valor económico conjunto bajo los supuestos del modelo.
 7. Interpretar la aportación marginal de un actor y el límite de apropiación que puede derivarse de ella bajo el supuesto de negociación sin restricciones. Distinguir ambos conceptos del reparto efectivo, las pérdidas y la equidad de la distribución, y reconocer los límites de la extensión del modelo al valor no monetario.
 8. Distinguir la construcción, la medición y la evaluación del valor mediante criterios, indicadores y evidencias adecuados. Reconocer los límites de interpretar resultados y efectos mediante una única medida y la necesidad de evidencias para atribuirlos a una intervención.
 9. Integrar estas distinciones en una situación concreta para formular preguntas justificadas sobre el valor que se pretende construir, las condiciones que podrían hacerlo posible, las partes afectadas, las posibles consecuencias y las evidencias necesarias antes de diseñar una intervención.
