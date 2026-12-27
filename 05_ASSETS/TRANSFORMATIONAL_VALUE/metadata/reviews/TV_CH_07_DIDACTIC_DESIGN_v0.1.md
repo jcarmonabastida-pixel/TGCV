@@ -1,9 +1,9 @@
 # Chapter 7 — Didactic Design / Capítulo 7 — Diseño didáctico
 
 **ID:** TV-CH-07-DESIGN-001  
-**Version:** 0.7  
+**Version:** 0.8  
 **Date:** 2026-12-27  
-**Status:** §§2.1–2.2 AND §§2.3.1–2.3.4 (§§7.1–7.4) APPROVED BY OWNER; TV-TERM-044 APPROVED; §2.3.5 (§7.5) CANDIDATE FOR OWNER APPROVAL; §§2.3.6–2.7 pending. No manuscript drafting.  
+**Status:** §§2.1–2.2 AND §§2.3.1–2.3.5 (§§7.1–7.5) APPROVED BY OWNER; TV-TERM-044 APPROVED; §2.3.6 (§7.6) CANDIDATE FOR OWNER APPROVAL; §§2.3.7–2.7 pending. No manuscript drafting.  
 **Baseline:** `43bedf0ff0aaec38a28bd00561fc98ad3ce0720a`; owner-approved [source map and terminology scope](TV_CH_07_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1 and subsequent approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC v1.5](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow v0.28](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 6 didactic design precedent](TV_CH_06_DIDACTIC_DESIGN_v0.1.md).
 
@@ -803,3 +803,138 @@ Propuesta comparativa de dos horizontes con tres filas analíticas de igual peso
 | Producción | Solo propuesta particular; pendiente aprobación; sin manuscrito, assets definitivos, ejecución o publicación. |
 
 **Decisión solicitada / Decision requested:** aprobar el diseño de 7.5, secuencia, aplicación comparativa de horizontes, actividad y propuesta de ilustración C7-ILL-PROP-05. Tras aprobación se registrará y se diseñará §2.3.6 — §7.6 Creación, apropiación, distribución y pérdida de valor / Value creation, capture, distribution and loss, preservando su desarrollo económico separado y reservas de fuente, TR06-14 principal y cuatro subunidades aprobadas. Resto de §§2.3.6–8 y §§2.4–2.7 pendientes; no autoriza manuscrito, producción gráfica definitiva, ejecución ni publicación.
+
+
+#### 8. Registro de aprobación de §2.3.5 / Owner approval record
+
+**2026-12-27 — APPROVED.** El titular responde «Sí» a la propuesta completa de §7.5, tras la presentación de las vistas previas ES/EN C7-ILL-PROP-05. Se registra la aprobación del diseño v0.7 (commit `17cc271f8b345a425e26d5033a1a3d003a1b99a8`), la secuencia, comparación temporal, actividad, límites y propuesta de ilustración. No constituye aprobación del manuscrito, de assets definitivos, de ejecución ni de publicación. / Owner approves §7.5 didactic design and bilingual illustration proposal; no manuscript drafting, final artwork, execution or publication authorised.
+
+### 2.3.6 §7.6 — Creación, apropiación, distribución y pérdida de valor / Value creation, capture, distribution and loss
+
+**Estado / Status:** CANDIDATE FOR OWNER APPROVAL. C7-S06a–d; OA7.6–7; TR06-14 primary and explicit E refinement, TR06-16 secondary. 
+
+#### 1. Propósito y evidencia / Purpose and evidence
+
+**ES:** Desarrollar las distinciones de CH06 §6.7 hasta que el lector pueda distinguir construcción como proceso, creación y pérdida respecto de una referencia, apropiación por diferentes actores y distribución de beneficios, costes y riesgos. Introducir un modelo económico acotado y resuelto, primero de excedente y reparto y después de aportación marginal en un juego diferente, y recuperar explícitamente las dimensiones no monetarias y los criterios distributivos. No presuponer que toda transformación crea valor ni que los actores que más se apropian contribuyen más.
+
+**EN:** Develop the distinctions in CH06 §6.7 so that readers can distinguish construction as a process, creation and loss relative to a reference, capture by different actors, and the distribution of benefits, costs and risks. Introduce a bounded worked economic model, first of surplus and allocation, then of marginal contribution in a different game, and explicitly return to non-monetary dimensions and distributional criteria. Do not assume that every transformation creates value or that actors capturing more necessarily contribute more.
+
+- OA7.6: resolver y comprobar el balance de una cadena, diferenciando disposición a pagar, coste de oportunidad y precios negociados; explicar dos repartos de un excedente fijo y declarar supuestos y costes omitidos. / Solve and check the balance of a chain, distinguishing willingness to pay, opportunity cost and negotiated prices; explain two allocations of fixed surplus and state assumptions and omitted costs.
+- OA7.7: comparar máximos conjuntos con y sin un actor; explicar la cota condicional y distinguirla de apropiación efectiva, causalidad, pérdidas, equidad y consecuencias no monetarias. / Compare maximum joint value with and without an actor; explain the conditional bound and distinguish it from actual capture, causality, losses, equity and non-monetary consequences.
+
+#### 2. Secuencia conceptual y subunidades / Conceptual sequence and subunits
+
+Las cuatro subunidades internas aprobadas no constituyen nuevos apartados numerados de la TOC. / The four approved internal subunits are not new numbered TOC sections.
+
+| Cobertura | ES | EN |
+|---|---|---|
+| C7-S06a (F/K) | **Creación y pérdida.** Recuperar CH06 §6.7 y TV-TERM-044: construcción es proceso; creación y pérdida se evalúan respecto de criterios, referencia, actores, horizonte y límites. No toda consecuencia de una transformación se valora positivamente. Redistribución no implica por sí sola creación/pérdida conjunta; explicar con el modelo posterior, sin universalizar saldo escalar. | **Creation and loss.** Recall CH06 §6.7 and TV-TERM-044: construction is a process; creation and loss are assessed relative to criteria, reference, actors, horizon and boundary. Not every consequence of a transformation is evaluated positively. Redistribution does not in itself entail joint creation/loss; illustrate with the subsequent model without generalising a scalar balance. |
+| C7-S06b (K) | **Creación de valor económico conjunto.** Introducir la cadena proveedor–empresa–comprador; definir W, O, P, R, excedente y apropiaciones dentro de los supuestos; cálculo resuelto, cancelación de transferencias y dos repartos; contrastar una reducción de excedente en comparación independiente. | **Joint economic value creation.** Introduce supplier–firm–buyer chain; define W, O, P, R, surplus and captures within assumptions; worked calculation, cancellation of transfers and two allocations; contrast a surplus reduction in a separate comparison. |
+| C7-S06c (K) | **Contribución marginal y negociación.** Introducir coalición, máximo conjunto y aportación marginal por exclusión, no atribuida por causalidad. Incorporar una empresa alternativa en un juego nuevo y calcular la cota superior condicional. Distinguir formulación, reparto, existencia de alternativas, fricciones y criterio normativo; no presentar solución única. | **Marginal contribution and bargaining.** Introduce coalition, maximum joint value and marginal contribution by exclusion, not causal attribution. Add an alternative firm in a distinct game and calculate the conditional upper bound. Distinguish formulation, allocation, availability of alternatives, frictions and normative criteria; do not present a unique solution. |
+| C7-S06d (K) | **Apropiación y distribución.** Volver al caso conductor de inspección y a TV-TERM-040–043: beneficios, costes, riesgos, efectos sobre terceros; hacer explícitos criterios de equidad, comparabilidad y compensabilidad. El valor monetario conjunto no determina el reparto ni su justicia; transferencias hipotéticas no son compensaciones efectivas. Preparar §§7.7,14.2–3. | **Capture and distribution.** Return to the inspection case and TV-TERM-040–043: benefits, costs, risks, effects on third parties; make equity, comparability and compensability criteria explicit. Joint monetary value does not determine allocation or its fairness; hypothetical transfers are not actual compensation. Prepare §§7.7,14.2–3. |
+
+#### 3. Modelo resuelto y casos contrastados / Worked model and contrasted cases
+
+**Caso A / Case A — una cadena, mismo excedente, dos repartos / one chain, same surplus, two allocations.** Ejemplo sintético independiente del caso de inspección. Un proveedor, una empresa y un comprador; una unidad (una transacción), un recurso relevante, misma referencia y horizonte, sin otros costes, efectos contados una sola vez. No inferir preferencias observadas ni estimar disposición a pagar en el caso conductor. Los pagos son transferencias internas de la frontera del juego. / Synthetic example independent of the inspection case. One supplier, firm and buyer; one unit (one transaction), one relevant resource, same reference and horizon, no other costs, effects counted once. Do not infer observed preferences or estimate willingness to pay for the running case. Payments are internal transfers within the game boundary.
+
+| Símbolo | Definición operativa ES | Operational definition EN |
+|---|---|---|
+| W | Disposición a pagar del comprador: máximo que estaría dispuesto a pagar por esa unidad en el contexto supuesto. | Buyer's willingness to pay: maximum they would be willing to pay for that unit in the stipulated context. |
+| O | Coste de oportunidad del proveedor: valor monetario de su alternativa externa relevante al aportar el recurso al juego, no el pago negociado ni una regla universal de coste contable. | Supplier's opportunity cost: monetary value of the relevant outside alternative to contributing the resource to the game, not the negotiated payment or a universal accounting-cost rule. |
+| P | Precio que paga el comprador a la empresa. | Price paid by the buyer to the firm. |
+| R | Pago que realiza la empresa al proveedor. | Payment by the firm to the supplier. |
+| V | Excedente económico conjunto del modelo, V = W − O. | Joint economic surplus in the model, V = W − O. |
+
+Reparto / Allocation: comprador / buyer = W − P; empresa / firm = P − R; proveedor / supplier = R − O. Por cancelación de P y R, (W − P) + (P − R) + (R − O) = W − O. / P and R cancel. Esto no establece dos etapas temporales independientes ni garantiza precios, acuerdos o equilibrios. / This establishes neither independent temporal stages nor guaranteed prices, agreements or equilibria.
+
+| Variable / actor | Reparto A1 / Allocation A1 (u.m. / m.u.) | Reparto A2 / Allocation A2 (u.m. / m.u.) |
+|---|---:|---:|
+| W | 160 | 160 |
+| O | 40 | 40 |
+| P | 110 | 95 |
+| R | 65 | 75 |
+| Comprador / Buyer | 50 | 65 |
+| Empresa / Firm | 45 | 20 |
+| Proveedor / Supplier | 25 | 35 |
+| Excedente / Surplus | **120** | **120** |
+
+Cambios A2 − A1: comprador +15, empresa −25, proveedor +10; suma 0. La empresa captura menos y los otros más sin cambiar el excedente conjunto. No es una mejora de Pareto desde A1 si se evalúan solamente estas tres apropiaciones; no inferir injusticia ni regla distributiva de ello. / Firm captures less and others capture more without altering joint surplus. This is not a Pareto improvement over A1 when evaluating only the three captures; no injustice or distributional rule follows.
+
+**Contraste A3 (no mera redistribución) / Contrast A3 (not merely redistribution).** Si en una comparación hipotética separada W pasa de 160 a 140, O permanece 40, la misma transacción sigue siendo factible y los demás supuestos no cambian, V pasa de 120 a 100: diferencia −20 respecto de la referencia. No se especifica nuevo reparto; no es una pérdida observada, no equivale por sí misma a medida de daño social y no se suma al caso B. / If in a separate hypothetical comparison W falls from 160 to 140, O remains 40, the same transaction remains feasible and other assumptions are unchanged, V moves from 120 to 100: −20 relative to the reference. No new allocation is specified; this is not observed loss or necessarily a measure of social harm and must not be added to Case B.
+
+**Caso B / Case B — nuevo juego con opción alternativa / new game with an alternative option.** Mantener comprador, proveedor, recurso, O = 40 y una sola transacción factible; introducir una empresa alternativa que permite W = 130. La empresa original permite W = 160. Ambas alternativas permanecen factibles en los conjuntos relevantes, sin otros costes ni efectos. Para introducir el fundamento cooperativo, definir coalición como conjunto de actores que pueden alcanzar acuerdos compatibles dentro de los límites del juego; v(S) significa el máximo valor económico conjunto factible del conjunto S en el modelo, no su valor observado. Si N es el conjunto de todos los actores y f la empresa original, el valor añadido de f se define operacionalmente como AV(f) = v(N) − v(N sin f). / Keep buyer, supplier, resource, O = 40 and a single feasible transaction; add an alternative firm enabling W = 130. The original firm enables W = 160. Both alternatives remain feasible in the relevant sets, without other costs or effects. Introduce a coalition as a set of actors able to reach compatible agreements within the game's boundary; v(S) means the maximum feasible joint economic value of set S in the model, not its observed value. If N denotes all actors and f the original firm, define its added value operationally as AV(f) = v(N) − v(N without f).
+
+- Con empresa original disponible / with original firm available: v(N) = max(160 − 40, 130 − 40) = 120.
+- Sin empresa original, con alternativa / without original firm, with alternative: v(N without f) = 130 − 40 = 90.
+- Aportación marginal / marginal contribution = 120 − 90 = 30 u.m. / m.u. No es aportación contable, cuota ni prueba de causalidad.
+
+Bajo negociación sin restricciones en el sentido de TV-REF-036 (no se desaprovechan acuerdos rentables), si el resto puede obtener 90 sin f, no se puede atribuir a f más de 30 del valor conjunto de 120 sin dejar al resto por debajo de esa alternativa. Este es un límite bajo supuestos; no indica que f obtenga 30, ni que siempre obtenga algo, ni asegura equidad, estabilidad o precio concreto. La suma de los valores añadidos individuales no tiene por qué igualar V. Con fricciones, incompatibilidades, costes o cambios de fronteras debe reconsiderarse la aplicabilidad. El reparto A1 (45 para la empresa) no satisface la cota del juego B; A2 (20) no viola esa cota, pero eso no demuestra que sea un reparto alcanzable o estable en B. No transportar las asignaciones del caso A al B ni sumar V=120 y V=90. / Under unrestricted bargaining as in TV-REF-036 (no profitable agreements left unexploited), if the others can obtain 90 without f, giving f more than 30 of the joint 120 would leave them below that alternative. This is a bound under assumptions; it does not imply f obtains 30 or any positive amount, guarantee fairness, stability or a particular price. Individual added values need not sum to V. Frictions, incompatibilities, costs or boundary changes require reconsideration of applicability. Allocation A1 (45 to the firm) does not satisfy the bound in game B; A2 (20) does not violate it but this does not demonstrate a feasible or stable allocation in B. Do not transfer allocations from Case A to B or add V=120 and V=90.
+
+**Retorno al caso conductor / Return to the running case.** Una propuesta hipotética de inspección de la tubería podría mejorar la información y reducir la exposición del personal de campo, pero también desplazar trabajo de revisión al equipo analista o afectar el tiempo hasta la decisión. No se presupone que tales efectos existan, que todos sean monetizables, que el valor se pueda sumar ni que el cambio favorezca a todos. Distinguir quién recibe un beneficio, quién soporta coste/riesgo, a quién se transfiere un efecto y si cumple condiciones de externalidad; referencia y horizonte; qué evidencia se necesita; criterios explícitos de equidad, derechos y restricciones no compensables. No sustituir análisis de efectos por excedente económico, ni determinar equidad por saldo monetario o Pareto. / A hypothetical pipeline inspection proposal might improve information and reduce field-worker exposure, yet shift review workload to analysts or affect time to decision. Do not assume the effects exist, all are monetisable, value can be summed, or all actors benefit. Distinguish who receives benefit, who bears cost/risk, transfers and whether externality conditions apply; reference and horizon; required evidence; explicit equity criteria, rights and non-compensable constraints. Do not replace effect analysis with economic surplus or determine equity from a monetary balance or Pareto.
+
+#### 4. Actividad de aprendizaje / Learning activity
+
+Lectura activa tras el ejemplo resuelto, no ejecución de VALUE ni evaluación real. / Active reading after the worked example, not VALUE execution or actual evaluation.
+
+| Tarea / Task | Respuesta esperada / Expected response |
+|---|---|
+| A: identificar diferencia entre W, O, P y R; justificar balance y quién gana/pierde con el nuevo reparto. / Identify differences between W, O, P and R; justify the balance and who gains/loses in the new allocation. | 120 en ambos, +15, −25, +10; pagos cancelan, referencia y supuestos; no mejora de Pareto según esas apropiaciones. / 120 in both, +15, −25, +10; payments cancel, reference and assumptions; no Pareto improvement on those captures. |
+| A3: ¿es reducción de V o alteración del reparto? / Is it a reduction in V or change in allocation? | V=100 vs 120, −20 por cambio de W bajo supuestos; no reparto conocido, ni pérdida social universal. / V=100 vs 120, −20 due to changed W under assumptions; no known allocation or universal social loss. |
+| B: calcular máximo con/sin f; explicar si puede recibir 45 o si está asegurado recibir 30. / Calculate maximum with/without f; explain whether it can capture 45 or is assured 30. | 120, 90, 30; 45 supera cota bajo supuestos de B; 30 no garantizado; 20 no prueba equilibrio. / 120, 90, 30; 45 exceeds bound under B assumptions; 30 not guaranteed; 20 does not establish equilibrium. |
+| Aplicación: en la inspección, elaborar cuadro breve actor–efecto–referencia/horizonte–evidencia–criterio de equidad y señalar qué no se debe sumar. / Inspection: produce brief actor–effect–reference/horizon–evidence–equity-criterion table and identify what should not be summed. | Beneficios/costes/riesgos hipotéticos desagregados, datos no aportados, criterios separados, sin monetización forzada ni conclusión sobre equidad. / Disaggregated hypothetical benefits/costs/risks, missing data, separate criteria, no forced monetisation or fairness conclusion. |
+
+#### 5. Terminología y fuentes / Terminology and sources
+
+Definiciones operativas contextuales de W, O, excedente, coalición, negociación y valor añadido de un actor según mapa §6.1. No registrar nuevo término canónico en 7.6; eventual glosario antes de 14.3 requiere revisión. Usar los enlaces aprobados, no repetir definiciones de CH06. / Contextual operational definitions of W, O, surplus, coalition, bargaining and actor added value per map §6.1. No new canonical term in 7.6; possible glossary entry before 14.3 requires review. Reuse approved links, not duplicate CH06 definitions.
+
+| ES | EN |
+|---|---|
+| [parte interesada](../../glossary/es/parte-interesada.md) | [stakeholder](../../glossary/en/stakeholder.md) |
+| [apropiación de valor](../../glossary/es/apropiacion-de-valor.md) | [value capture](../../glossary/en/value-capture.md) |
+| [distribución del valor](../../glossary/es/distribucion-del-valor.md) | [value distribution](../../glossary/en/value-distribution.md) |
+| [equidad](../../glossary/es/equidad.md) | [equity](../../glossary/en/equity.md) |
+| [mejora de Pareto](../../glossary/es/mejora-de-Pareto.md) | [Pareto improvement](../../glossary/en/Pareto-improvement.md) |
+| [compromiso entre objetivos](../../glossary/es/compromiso-entre-objetivos.md) | [trade-off](../../glossary/en/trade-off.md) |
+| [externalidad](../../glossary/es/externalidad.md) | [externality](../../glossary/en/externality.md) |
+| [efecto no intencionado](../../glossary/es/efecto-no-intencionado.md) | [unintended effect](../../glossary/en/unintended-effect.md) |
+| [efecto no anticipado](../../glossary/es/efecto-no-anticipado.md) | [unanticipated effect](../../glossary/en/unanticipated-effect.md) |
+| [construcción de valor](../../glossary/es/construccion-de-valor.md) | [value construction](../../glossary/en/value-construction.md) |
+
+| Cobertura | Fuente y límite |
+|---|---|
+| C7-S06a | CH06 §6.7; TV-REF-021 ISO §3.7.7 nota 3 dentro de su alcance; TV-REF-036 §§2–3. Creación/pérdida vs reparto, sin universalizar magnitud conjunta. |
+| C7-S06b | TV-REF-036 Brandenburger & Stuart (1996), §§2–4 pp.7–12, DOI 10.1111/j.1430-9134.1996.00005.x. [Facsímil de la fuente primaria](https://www.columbia.edu/~hws7/VBBS.pdf); aritmética original del mapa aprobado §5, no reconstrucción de ejemplos publicados. |
+| C7-S06c | TV-REF-036 §§4–5,7.1–7.3 pp.11–15,18–20; TV-REF-037 Fleurbaey §§5.1–5.2, soporte secundario. Modelo, coaliciones y límites de negociación; ni atribución causal ni solución formal avanzada. |
+| C7-S06d | CH06 §6.7; TV-REF-037 §§1.1,5.1–5.2; TV-REF-023 OECD (resultados diferenciales); TV-REF-028 Green Book capítulos 7–8; TV-REF-024 Sen §§2–3. Juicio distributivo, compensación real vs hipotética, restricciones: no función de bienestar, ponderación o compensación universal. Se preserva reserva de acceso a originales Kaldor/Hicks; no se desarrolla test formal. |
+
+Conservar pasajes y reservas de acceso del [mapa de fuentes aprobado v0.3](TV_CH_07_SECTION_SOURCE_MAP_v0.1.md), §5 inspección acotada de fuente primaria. Fuente primaria accesible en facsímil, sin afirmar nueva lectura integral. IDs bibliográficos en documento de diseño; manuscritos ES/EN incluirán enlaces contextuales a referencias finales y la trazabilidad específica. TR06-14 principal en 7.6, aplicación en 14.3; TR06-16 primario 14.2, secundario 7.6–7, sin cierre ni reasignación. Los 17 anclajes permanecen OPEN y C10 abierta. No se incorpora teoría avanzada de juegos, solución Shapley ni formalización normativa universal; posibles recursos complementarios sujetos a aprobación y fuentes.
+
+#### 6. Propuestas de ilustraciones / Illustration proposals
+
+**C7-ILL-PROP-06A — Mismo excedente, diferentes repartos / Same surplus, different allocations.** Propuesta de dos barras horizontales apiladas en escala común 0–120, roles consistentes por color y etiqueta: comprador, empresa, proveedor. W=160, O=40, V=120; A1 P=110/R=65 y segmentos 50/45/25; A2 P=95/R=75 y segmentos 65/20/35. Mostrar etiquetas numéricas dentro de segmentos y totales con extremos alineados. Pie explicita supuestos, no un equilibrio ni equidad asegurada. No incluir diagrama de área que confunda precios y excedente. Contraste A3 mediante texto, no tercera barra necesaria.
+
+- **Pie ES:** En una cadena económica simplificada, dos repartos posibles del mismo excedente ilustran que una modificación de precios negociados puede alterar la apropiación de cada actor sin alterar el valor económico conjunto, si W y O permanecen constantes y se mantienen los demás supuestos del modelo.
+- **Caption EN:** In a simplified economic chain, two possible allocations of the same surplus illustrate that changed negotiated prices can alter each actor's capture without changing joint economic value, if W and O remain constant and the other model assumptions hold.
+- **Alt ES:** Dos barras en escala común suman 120 unidades monetarias. El reparto A1 asigna 50 al comprador, 45 a la empresa y 25 al proveedor; A2 asigna 65, 20 y 35, respectivamente. W=160 y O=40 no cambian, pero P y R pasan de 110 y 65 a 95 y 75. No se afirma equidad ni equilibrio.
+- **Alt EN:** Two bars on a common scale total 120 monetary units. Allocation A1 assigns 50 to the buyer, 45 to the firm and 25 to the supplier; A2 assigns 65, 20 and 35, respectively. W=160 and O=40 are unchanged, while P and R move from 110 and 65 to 95 and 75. Neither fairness nor equilibrium is asserted.
+
+**C7-ILL-PROP-06B — Aportación marginal de un actor y límite de apropiación / An actor's marginal contribution and upper bound on capture.** Dos barras horizontales con origen común de máximos factibles del juego B: v(N)=120 y v(N sin f)=90. Representar diferencia 30 mediante corchete y etiqueta, no como segmento de reparto, con advertencia de que es cota condicional, no apropiación efectiva. Identificar W=160 vs 130, O=40 en ambos, juego distinto del A, alternativa disponible sin original; no representar las barras como estados observados de un sistema. 
+
+- **Pie ES:** En un juego con una empresa alternativa factible y una única transacción, la aportación marginal de la empresa original es la diferencia entre el máximo valor conjunto con ella y sin ella. En el modelo, bajo negociación sin restricciones, dicha diferencia acota su apropiación; no predice el reparto.
+- **Caption EN:** In a game with a feasible alternative firm and a single transaction, the original firm's marginal contribution is the difference between maximum joint value with and without it. In the model, under unrestricted bargaining, that difference bounds its capture; it does not predict the allocation.
+- **Alt ES:** Dos barras comparan máximos: 120 unidades monetarias cuando se dispone de la empresa original y 90 cuando se excluye y permanece la alternativa. La diferencia es 30, límite superior condicional bajo negociación sin restricciones, no apropiación efectiva. El juego es distinto del ejemplo de reparto.
+- **Alt EN:** Two bars compare maxima: 120 monetary units when the original firm is available and 90 when it is excluded and the alternative remains. The difference is 30, a conditional upper bound under unrestricted bargaining, not actual capture. The game differs from the allocation example.
+
+Las dos vistas aportan aprendizajes complementarios y no deben combinarse en un mismo gráfico que confunda reparto con máximo de coalición; los valores no se suman entre juegos. Previews ES/EN de diseño, sin IDs TV-DIA definitivos. Numeración, registro, producción, inspección, anclajes y accesibilidad pendientes de §2.4 y fase de ilustraciones. / Two complementary views, not combined in a chart conflating allocation with coalition maximum. Bilingual design previews only; final production and verification pending.
+
+#### 7. Control de diseño y siguiente puerta / Design control and next gate
+
+| Control | Resultado de propuesta |
+|---|---|
+| OA7.6–7 | Dos casos resueltos independientes, A3 contraste de pérdida; actividad verifica balance, cota y límites, y retorno a ejemplo no monetario. |
+| C7-S06a–d | Cuatro subunidades, profundidad económica de TR06-14, soporte y reservas explícitos; no fórmula general TGCV. |
+| Continuidad y anclajes | CH06 §6.7 y TV-TERM-044, §§7.1–5; TR06-14 principal 7.6 y 14.3 aplicación, TR06-16 secundario y primario 14.2. Sin cierre de transferencias. |
+| Equivalencia | ES/EN mismos datos, cálculos, alcance, ejemplos, pies, textos alternativos y preguntas. |
+| Producción | Solo propuesta particular; pendiente aprobación; sin manuscrito, assets definitivos, ejecución o publicación. |
+
+**Decisión solicitada / Decision requested:** aprobar diseño de §7.6, cuatro subunidades, ejemplos A/A3/B, actividad y propuestas de ilustraciones C7-ILL-PROP-06A/B. Tras aprobación se registrará y diseñará §2.3.7 — §7.7 Construir, evaluar y medir valor: distinciones necesarias / Constructing, evaluating and measuring value: necessary distinctions. Resto de §§2.3.7–2.7 pendientes; no autoriza manuscrito, producción gráfica definitiva, ejecución ni publicación.
