@@ -5,7 +5,7 @@ title: "Understanding Value Construction"
 language: en
 content_type: chapter
 status: draft
-version: 0.11
+version: 0.12
 created: 2026-12-27
 updated: 2026-12-28
 authors: []
@@ -834,7 +834,7 @@ A possible answer would frame the question around having timely, adequate diagno
 
 ### The bridge to VALUE
 
-In [Chapter 6](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md), we distinguished the questions raised by the TGCV research programme from the conclusions that can currently be supported. The general causal relationship between transformation accessibility and value, identified as C10, remains an open research question. Understanding transformation possibilities may help identify new questions or alternatives for constructing value, but does not demonstrate that such understanding, or broadening possibilities, necessarily produces better outcomes.
+In [Chapter 6](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md), we distinguished the questions raised by the TGCV research programme from the conclusions that can currently be supported. The general causal relationship between transformation accessibility and value remains an open research question. Understanding transformation possibilities may help identify new questions or alternatives for constructing value, but does not demonstrate that such understanding, or broadening possibilities, necessarily produces better outcomes.
 
 VALUE addresses the applied dimension: how to orient and coordinate a deliberate effort to construct value. Examining transformation possibilities and their conditions might contribute to understanding opportunities and justifying decisions. That potential connection between research and methodology requires justification and testing; we will not assume that VALUE is formally derived from TGCV or that applying it in itself validates the programme's scientific hypotheses.
 

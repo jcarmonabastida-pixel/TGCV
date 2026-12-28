@@ -400,6 +400,7 @@ content:
     # 2026-12-27: §7.5 paired text approved by owner; §7.6 paired v0.9 draft, eleven cited references to date, checked economic worked examples A/A3/B, primary TR06-14 drafting coverage recorded but open. Both draft; §7.6 owner review pending. Figures 7.1–7.5 and 7.6A/B production and integration pending.
     # 2026-12-28: §7.6 paired text approved by owner; §7.7 paired v0.10 draft, eleven cited references retained. TR06-01/11/16 secondary scope addressed, primary destinations and all 17 open statuses retained. Both draft; §7.7 owner review pending. Figures through §7.7 production and integration pending.
     # 2026-12-28: §7.7 paired text approved by owner; §7.8 paired v0.11 draft, all eight numbered sections now drafted, eleven cited references retained. Both draft; §7.8 owner review pending. Integrated exercise/solution/self-assessment, synthesis/reflection and nine paired final illustrations still pending; full first-draft reread required.
+    # 2026-12-28: paired v0.12 editorial correction at owner request: internal research label removed from reader-facing §7.8 in both languages; open research question and internal traceability preserved. Owner review of corrected §7.8 pending.
 
   - content_id: TV-P1-SYN
     content_type: synthesis

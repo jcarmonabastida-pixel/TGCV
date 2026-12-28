@@ -5,7 +5,7 @@ title: "Comprender la construcción de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.11
+version: 0.12
 created: 2026-12-27
 updated: 2026-12-28
 authors: []
@@ -834,7 +834,7 @@ Una posible respuesta formularía la pregunta en torno a disponer de informació
 
 ### El puente hacia VALUE
 
-En el [capítulo 6](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md) distinguimos las preguntas que plantea el programa de investigación TGCV de las conclusiones que hasta ahora pueden sostenerse. La relación causal general entre accesibilidad de las transformaciones y valor, identificada como C10, continúa siendo una cuestión abierta de investigación. Comprender las posibilidades de transformación puede ayudar a identificar nuevas preguntas o alternativas para construir valor, pero no demuestra que esa comprensión, o la ampliación de las posibilidades, produzca necesariamente mejores resultados.
+En el [capítulo 6](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md) distinguimos las preguntas que plantea el programa de investigación TGCV de las conclusiones que hasta ahora pueden sostenerse. La relación causal general entre accesibilidad de las transformaciones y valor continúa siendo una cuestión abierta de investigación. Comprender las posibilidades de transformación puede ayudar a identificar nuevas preguntas o alternativas para construir valor, pero no demuestra que esa comprensión, o la ampliación de las posibilidades, produzca necesariamente mejores resultados.
 
 VALUE aborda la dimensión aplicada: cómo orientar y coordinar un esfuerzo deliberado de construcción de valor. Examinar las posibilidades de transformación y sus condiciones podría contribuir a la comprensión de oportunidades y a fundamentar decisiones. Esa posible articulación entre investigación y metodología necesita justificarse y contrastarse; no asumiremos que VALUE deriva formalmente de TGCV ni que su aplicación valida por sí sola las hipótesis científicas del programa.
 
