@@ -4,7 +4,7 @@ language_pair_id: TV-CH-07
 title: "Understanding Value Construction"
 language: en
 content_type: chapter
-status: draft
+status: approved
 version: 0.15
 created: 2026-12-27
 updated: 2026-12-28

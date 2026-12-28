@@ -1,7 +1,7 @@
 # Chapter 6 — Part II content transfer register
 
-**Version:** 0.11
-**Date:** 2026-12-27
+**Version:** 0.12
+**Date:** 2026-12-28
 **Status:** ACTIVE — primary destinations approved and structurally stabilised; all 17 obligations OPEN
 **Source:** [Chapter 6 source map](TV_CH_06_SECTION_SOURCE_MAP_v0.1.md), v0.35, commit 3a7cf98abe9c196b342a251580d9593a600fd52c
 **Destination:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), v1.5; [Learning Master Architecture](../../TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md), v2.8.
@@ -104,3 +104,16 @@ Owner accepted («de acuerdo») the proposed matrix and editorial depth criteria
 ## Part II structural stabilisation — 2026-12-27
 
 Owner explicitly approved (“Sí”) [TV-PART-II-STRUCTURE-001](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), proposal commit `79e623dd6df568637d569cbe5f5d49f425354b2e`. All 17 primary anchors are preserved exactly, exist in the 103-section approved structure, and maintain secondary links, refinements and E/C provenance. Primary destination sequence TR06-01–17: 9.4, 9.3, 10.4, 14.3, 15.6, 12.5, 13.2, 13.4, 14.2, 14.3, 14.3, 12.6, 16.3, 7.6, 14.3, 14.2, 13.9. Chapter 14's six obligations remain in 14.2/14.3, with internal didactic subdivisions and no renumbering. Structural coverage is not closure of a transfer; every one remains OPEN until bilingual drafting, review and verification. Chapter-level preparation includes source passage and terminology checks. No change to scientific or VALUE claims, chapter manuscripts or publication.
+
+
+## Chapter 7 editorial closure — 2026-12-28
+
+Owner approved and closed the illustrated paired Chapter 7 v0.15 after review at `6e1fe591fc386181b724117e46bae80b123df399`. Progress against Part I transfer obligations (not a change to the approved primary anchors):
+
+| Unit | Chapter 7 treatment accepted | Remaining work / status |
+|---|---|---|
+| TR06-03 | §7.2 conceptual treatment of value potential, availability, use and avoidance of double counting | OPEN: primary §10.4 and secondary §§12.5,14.3. |
+| TR06-14 | §7.6 primary destination completed and bilingually approved: simplified economic joint creation, willingness to pay, opportunity cost, agreed prices and allocation, bounded cooperative-game marginal contribution and bargaining; worked example and exercise | OPEN: application §14.3 (including refinement E), advanced material only if justified and approved. Do not equate primary-text completion with transfer closure. |
+| TR06-16 | §§7.1,7.6–7 secondary treatment of equity, contextual/distributional judgement and aggregation limits | OPEN: primary §14.2, secondary §9.4 and §§14.3–5; actual/hypothetical compensation, weighting and remaining specified depth. |
+
+All 17 units remain OPEN pending the full agreed coverage and verification of their retained anchors; no change to other units, scope or provenance. There is no primary transfer anchor in Chapter 8; its methodological role and boundary remain mandatory. No Core or VALUE amendment and no publication.
