@@ -2301,6 +2301,58 @@ content:
       es: approved
       en: approved
 
+  - content_id: TV-CH-08
+    content_type: chapter
+    title:
+      es: "Introducción a VALUE"
+      en: "Introducing VALUE"
+    paths:
+      es: book/es/part-02-designing-value/ch-08-introduccion-a-value.md
+      en: book/en/part-02-designing-value/ch-08-introducing-value.md
+    status:
+      es: draft
+      en: draft
+    source_readiness: bounded_drafting_ready
+    prerequisites:
+      - TV-CH-07
+      - TV-CH-06
+      - TV-P1-SYN
+    glossary_terms:
+      - TV-TERM-002
+      - TV-TERM-003
+      - TV-TERM-004
+      - TV-TERM-005
+      - TV-TERM-007
+      - TV-TERM-008
+      - TV-TERM-009
+      - TV-TERM-010
+      - TV-TERM-012
+      - TV-TERM-014
+      - TV-TERM-020
+      - TV-TERM-023
+      - TV-TERM-024
+      - TV-TERM-025
+      - TV-TERM-026
+      - TV-TERM-028
+      - TV-TERM-029
+      - TV-TERM-030
+      - TV-TERM-031
+      - TV-TERM-033
+      - TV-TERM-034
+      - TV-TERM-035
+      - TV-TERM-036
+      - TV-TERM-037
+      - TV-TERM-044
+      - TV-TERM-045
+      - TV-TERM-046
+      - TV-TERM-047
+    references:
+      - TV-REF-039
+      - TV-REF-040
+      - TV-REF-041
+      - TV-REF-042
+    # 2026-12-28: owner drafting authorisation verified at 19b87795f6db14e74e6655db5f953a939126bb90; paired v0.1 objectives and introduction awaiting review before §8.1. Term and reference lists describe approved chapter scope; no final illustrations or reserved IDs. No unregistered Part II parent or publication approval.
+
   - content_id: TV-CASE-001
     content_type: case_study
     title:
