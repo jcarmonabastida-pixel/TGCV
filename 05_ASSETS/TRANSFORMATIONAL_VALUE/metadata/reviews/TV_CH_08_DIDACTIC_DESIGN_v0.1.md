@@ -1,9 +1,9 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.6  
+**Version:** 0.7  
 **Date:** 2026-12-28  
-**Status:** §§2.1–2.2 and §§2.3.1–2.3.3 APPROVED BY OWNER; three paired methodological terms approved and incorporated (TV-TERM-045–047); §2.3.4 PROPOSED FOR OWNER REVIEW (VCF lifecycle, phase/artefact names and relationships, application and paired graphic proposal). Remaining detailed designs, illustration production, integrated exercise, manuscript and publication not yet authorised.  
+**Status:** §§2.1–2.2 and §§2.3.1–2.3.4 APPROVED BY OWNER; three paired methodological terms approved and incorporated (TV-TERM-045–047); §2.3.5 PROPOSED FOR OWNER REVIEW (iteration, feedback, selective review, traceability and paired graphic proposal). Remaining detailed designs, illustration production, integrated exercise, manuscript and publication not yet authorised.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 7 didactic design precedent](TV_CH_07_DIDACTIC_DESIGN_v0.1.md), [source authority reconciliation](TV_VALUE_SOURCE_AUTHORITY_RECONCILIATION_v0.1.md).
 
@@ -665,7 +665,7 @@ Dirección respondió «Sí» a la solicitud expresa de aprobación del diseño 
 
 ### 2.3.4 — §8.4 El ciclo VCF: ALIGN como entrada y gobernanza, seguido de seis fases / The VCF lifecycle: ALIGN as entry and governance, followed by six phases
 
-**Estado:** PROPUESTA PARA REVISIÓN DE DIRECCIÓN — 2026-12-28. Fuente: [mapa 8.4](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 y 8.1–3 aprobados; incluye denominaciones descriptivas bilingües de entrada, fases y artefactos, mapa didáctico, actividad y propuesta gráfica. No es manuscrito ni cambio de VALUE.
+**Estado:** APROBADO POR DIRECCIÓN — 2026-12-28. Fuente: [mapa 8.4](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 y 8.1–3 aprobados; incluye denominaciones descriptivas bilingües de entrada, fases y artefactos, mapa didáctico, actividad y propuesta gráfica. No es manuscrito ni cambio de VALUE.
 
 #### Propósito y evidencia / Purpose and learning evidence
 
@@ -852,3 +852,181 @@ Los bocetos son especificaciones de relaciones, aún no inspección gráfica fin
 | Continuidad | Preserva 47 términos, 17 transferencias, 9 títulos y objetivos; el carácter iterativo se desarrolla en 8.5, puertas y autoridad en 8.6–7. |
 
 **Decisión solicitada:** aprobar el diseño de 8.4, las denominaciones explicativas de entrada/fases y ocho artefactos, funciones, salidas, relaciones transversales, regla de autorización, aplicación y actividad breve y propuesta de ilustración C8-ILL-PROP-02. Si se aprueba, persistir y pasar a **§2.3.5 — Iteración, realimentación y progresión no lineal / Iteration, feedback and non-linear progression**. No autorizar registros nuevos, modificación del método, manuscritos, producción gráfica, intervención o publicación.
+
+#### 9. Registro de aprobación de §2.3.4 / Approval record — 2026-12-28
+
+Dirección respondió «Sí» a la solicitud expresa de aprobación del diseño de 8.4, incluida su propuesta de ilustración, para continuar con 8.5 (candidato v0.6, commit `afa88ca5863619182bf8150acd2c2c0cb477112e`). Se aprueban la normalización de ALIGN como entrada y gobernanza y las seis fases de VCF, sus preguntas, funciones y salidas mínimas, denominaciones descriptivas bilingües de fases y A1–A8, modelo A3 evolutivo, A5 transversal, A7 único con estados diferenciados, condición de autorización de ACT, caso conductor, actividad breve y propuesta C8-ILL-PROP-02 en las dos lenguas. El boceto no es figura de producción validada; no se asigna ID definitivo. Se conservan 47 pares de términos, los objetivos y el hilo aprobados, y los 17 anclajes heredados. No se autoriza redacción, producción gráfica, modificación de Core/VALUE, intervención ni publicación.
+
+### 2.3.5 — §8.5 Iteración, realimentación y progresión no lineal / Iteration, feedback and non-linear progression
+
+**Estado:** PROPUESTA PARA REVISIÓN DE DIRECCIÓN — 2026-12-28. Fuente: [mapa 8.5](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 y 8.1–4 aprobados. Incluye diseño particular, actividad formativa y propuesta de representación gráfica; no es manuscrito ni cambio de VALUE.
+
+#### Propósito y evidencia / Purpose and learning evidence
+
+**ES:** Comprender que el VCF organiza un trabajo que puede revisarse a medida que se construye conocimiento, cambian las condiciones o se cuestionan los supuestos que sostienen hipótesis y decisiones. Identificar cuándo la nueva información afecta a una pregunta, modelo, alternativa, propósito, plan o decisión; determinar qué trabajo conviene reconsiderar y cómo conservar evidencia, identidad, versiones, vínculos e historial sin multiplicar registros ni presumir que toda revisión exige volver al origen. Distinguir la realimentación sobre el razonamiento metodológico de un bucle causal de realimentación del sistema estudiado, y la posibilidad de avanzar de la justificación de hacerlo.
+
+**EN:** Understand that VCF organises work that may need to be revisited as knowledge develops, conditions change or the assumptions behind hypotheses and decisions are challenged. Identify when new information affects a question, model, alternative, purpose, plan or decision; determine which work needs reconsidering and how to preserve evidence, identity, versions, links and history without multiplying records or assuming that every revision requires restarting. Distinguish feedback into methodological reasoning from a causal feedback loop within the system under study, and distinguish the possibility of progressing from the justification for doing so.
+
+**OA8.5 (aprobado, sin modificación):** Justificar cuándo y por qué resulta necesario revisar una fase, modificar un registro o reconsiderar una decisión ante nueva evidencia, cambios de contexto o supuestos que dejan de sostenerse, manteniendo la coherencia y trazabilidad del trabajo sin duplicar registros ni presuponer una progresión lineal. / Justify when and why a phase needs to be revisited, a record updated or a decision reconsidered in light of new evidence, changing context or assumptions that no longer hold, preserving coherence and traceability without duplicating records or presuming linear progression.
+
+**Evidencia de aprendizaje:** Ante un cambio explícito, distinguir lo que realmente modifica de lo que continúa siendo válido, identificar qué afirmación, supuesto o condición se ve afectado, qué función/fase interesa reabrir, qué registros necesitan actualización o revisión y qué decisión o autorización podría verse comprometida. Mostrar cómo conservar las versiones y fundamentos previos, distinguir cambios realizados de revisiones pendientes y justificar la posibilidad de seguir, volver, aplazar o detenerse sin presumir beneficio ni ejecución.
+
+**Aportación adicional respecto de 8.4:** En 8.4 se presenta el mapa de referencia del VCF, así como A3 evolutivo, A5 transversal, A7 único y posibilidad de retornos. Aquí se desarrolla el razonamiento que determina cuándo tiene sentido un retorno y cómo tratar sus repercusiones sin perder trazabilidad. No volver a enumerar las seis fases ni los ocho artefactos como contenido nuevo, ni crear un segundo ciclo o algoritmo de iteración, ni enseñar aún los criterios detallados de las puertas G0–G6 (8.6).
+
+#### 1. Fundamentación: iteración y realimentación sin equivalencia / Iteration and feedback without equivalence
+
+Se han recuperado y contrastado [Lifecycle v0.4 §§4.2,4.4,4.5,7](../../../Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md) (blob `668870ae63d91c97813404f0356a6c639bb5ec75`), [fichas A1–A8 v0.1 §§1–2,7–11,12](../../../Business_Translation/VALUE_ARTIFACT_MASTER_SPECS_v0.1.md) (blob `01330ae01e1265a22c5e4947f620fb883b860af9`), [caso ficticio v1.1 §§5,8–9,12](../../../Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md) (blob `8959089a7d9b3ec316137453737476fa85059c14`) y las entradas aprobadas de [bucle de realimentación ES](../../glossary/es/bucle-de-realimentacion.md) / [feedback loop EN](../../glossary/en/feedback-loop.md) (blobs `199dc444ac04c491cb2c30214c630fa6f9673d4e`, `217eab946d087842c05c0e28acba30bd3162b45c`) y supuesto.
+
+Lifecycle §4.2 establece literalmente que el proceso es iterativo y que una fase puede reabrirse si aparece evidencia nueva, cambia el contexto o deja de sostenerse un supuesto crítico. §7 exige conservar razones, responsables, enlaces y evidencia de las decisiones; fichas §§1–2,11 desarrollan registros con identidad estable, versión, estado y procedencia, evolución de A3, uso transversal de A5, identidad de A7 y posible revisión desde A8. Casos y fuentes documentales ilustran trazabilidad bidireccional, no una ley de convergencia o eficacia.
+
+**Distinciones que debe comprender el lector:**
+
+- **Iteración metodológica:** volver a examinar una pregunta, registro, modelo, hipótesis o decisión a la luz de conocimiento o condiciones diferentes. Un retorno puede afectar solo a una parte del trabajo; no equivale a repetir todos los pasos ni a empezar otro proyecto. «No lineal» califica la progresión del trabajo, no una función matemática ni una trayectoria formal TGCV.
+- **Realimentación en el trabajo:** incorporar información, observaciones, discrepancias o aprendizaje para reconsiderar los fundamentos y el curso del razonamiento. Puede ocurrir durante descubrimiento o diseño, sin necesidad de ejecución; si hubo intervención real, la evidencia de sus resultados puede informar revisiones posteriores.
+- **Bucle causal de realimentación del sistema:** recuperar la definición canónica de Parte I, §1.5 y glosario 009, sin redefinirla. Es una estructura cerrada de relaciones causales en la que efectos repercuten en los procesos/condiciones de los que surgen. Una flecha de retorno metodológico no demuestra por sí sola la existencia de un bucle causal, reforzador o compensador; la revisión de A3 no constituye una transformación del sistema estudiado ni demuestra que cambió su comportamiento.
+
+**EN equivalent conceptual orientation:** revisiting methodological work and feeding information back into reasoning do not in themselves establish a causal feedback loop in the system. Non-linear progression refers to the order in which work is reconsidered, not to a mathematical mapping or a formal TGCV trajectory. Keep the approved analytical definition of feedback loop intact.
+
+No convertir las tres distinciones en definiciones nuevas de registro; explicarlas de manera contextual y enlazar los términos ya aprobados. Iterar más, disponer de más información, modificar registros o reabrir una decisión no garantizan progreso, mejor conocimiento, nueva capacidad o construcción de valor. Un problema puede seguir sin resolverse o justificar terminar el trabajo.
+
+#### 2. Secuencia interna y tratamiento didáctico / Internal progression
+
+| Unidad interna ES / EN | Desarrollo propuesto y control de profundidad |
+|---|---|
+| Del recorrido de referencia al trabajo revisable / From a reference route to revisable work | Retomar la figura de §8.4: conserva funciones y relaciones, no una cascada. Introducir diferencia entre recorrido de referencia, retorno de razonamiento y una eventual nueva iteración de intervención. Distinguir descubrir/diseñar/aprender de ejecución y resultados. Recuperar la noción de realimentación de Parte I y hacer explícito que una flecha de retorno no acredita una relación causal del sistema. |
+| Cuándo es pertinente reconsiderar / When reconsideration is appropriate | Desarrollar los tres disparadores explícitos de Lifecycle §4.2: evidencia nueva o contradictoria, contexto/condiciones cambiantes y supuesto crítico que deja de sostenerse. La nueva información puede confirmar, ampliar, matizar, cuestionar o no afectar materialmente a la decisión. No prescribir que todo dato nuevo provoca siempre una reapertura. Determinar relevancia respecto de propósito, criterios, hipótesis, incertidumbre, alcance y fecha/condiciones previos. |
+| Revisar la función y los registros afectados / Revisiting the affected function and records | Desde una afirmación o condición afectada, examinar sus dependencias documentales: A1 intención/criterios; A2 encuadre y preguntas; A3 modelo y vistas; A4 hipótesis/alternativas; A5 evidencia; A6 decisión; A7 diseño o plan; A8 aprendizaje. Identificar qué información sigue válida y qué necesita contraste o revisión, sin reiniciar todo el ciclo ni producir otros A3/A5. Reabrir SENSE, CONNECT, DESIGN, ALIGN u otra función según el contenido afectado, no automáticamente la fase anterior. |
+| Versionar sin borrar razones / Versioning without erasing reasons | Mantener ID del mismo artefacto cuando se actualiza, versión/estado, fuente, responsable y fecha, qué cambió y por qué, enlaces a registros afectados, razones de decisiones previas y condiciones de reapertura. Distinguir actualizar, marcar pendiente/en revisión, retirar o sustituir una decisión con constancia de su sucesión; una nueva revisión no obliga a modificar todo lo relacionado. Referencia a una versión anterior no equivale a duplicar el registro. Las vistas se revisan desde la misma base documental; diferencias y evidencia contradictoria quedan visibles. Sin prescribir sistema informático, esquema JSON o gestión de Git al lector. |
+| Decidir qué procede y qué no / Deciding what is and is not warranted | Examinar si se puede continuar dentro de un alcance ya autorizado, revisar/contrastar más, reformular, aplazar o detener el esfuerzo; si una condición material de una autorización cambia, revisar sus límites con quien tenga autoridad antes de presumir que sigue habilitando trabajo diferente. No sobrescribir A6, inferir nuevas autorizaciones ni iniciar ACT por una revisión documental. A7 puede mantenerse como propuesta; distinguir decisiones documentales y resultados observados. 8.6 desarrolla puertas y suficiencia, 8.7 responsabilidades. |
+| Aprendizaje, retornos y límites / Learning, returns and limits | Si se aprende durante SENSE, CONNECT o DESIGN, el aprendizaje puede cambiar preguntas y supuestos sin afirmar ejecución. Si existen resultados observados, A8 puede informar revisión de A1–A4 u otra decisión con trazabilidad y límites de atribución. No toda retroalimentación exige nueva intervención, ni todo retorno implica progreso. Cierre: ¿qué condiciones justifican avanzar, revisar o detenerse? Transición a las puertas de decisión en 8.6. |
+
+#### 3. Tres disparadores y alcance de la revisión / Three triggers and scope of reconsideration
+
+| Disparador de fuente ES / EN | Ejemplo condicional en la clínica, no hecho nuevo / Conditional clinic example, not a new finding | Preguntas y posibles registros a revisar (no ruta obligatoria) |
+|---|---|---|
+| Evidencia nueva / New evidence | Si al examinar legítimamente la calidad de unos registros se encontraran solicitudes de las que no puede reconstruirse su estado o momento de traspaso entre tareas. / If an authorised examination of record quality found requests whose state or hand-off time could not be reconstructed. | Información sobre cobertura/calidad, no prueba de demora o causa. Registrar fuente, alcance y limitación en A5; revisar las preguntas de descubrimiento (A2) y la representación de flujo/información en el VSM (A3) donde dependen de esa cobertura; examinar A4/A6 si dependían de los datos. No actualizar todo por defecto. |
+| Cambio de contexto / Change in context | Si variara de manera significativa la disponibilidad de personal administrativo para el proceso de citas durante el horizonte considerado. / If the availability of administrative staff for appointment management changed materially within the relevant horizon. | ¿Cambió una condición del alcance, capacidad, coste o restricción? Revisar A3 y A4 en lo material; reconsiderar A1 si cambian condiciones o criterios y A6/A7 si la decisión o plan dependen de la condición previa. No presumir que se redujo la calidad asistencial ni que se necesita otra alternativa concreta. |
+| Supuesto crítico que deja de sostenerse / Critical assumption no longer supported | El caso v1.1 §5 formula explícitamente como supuesto de trabajo no verificado la gestión adecuada de ausencias planificadas y no planificadas. Si surgiera información pertinente que lo cuestionara, habría que examinar su alcance. / The case explicitly includes adequate handling of planned and unplanned absences as an unverified working assumption. If relevant information challenged it, its scope would need examination. | A5 conserva origen, alcance y dudas; A2 actualiza el supuesto/preguntas; A3 reconsidera capacidades e interdependencias; A4 y decisión si una hipótesis/opción dependía materialmente de aquella condición. Cuestionar el supuesto no demuestra lo contrario, una causa raíz o que toda la hipótesis queda refutada. |
+
+Las tres situaciones son ilustrativas de disparadores distintos, no observaciones nuevas, datos de pacientes ni acciones autorizadas; pueden solaparse en una intervención (p. ej., evidencia nueva cuestiona un supuesto). No inventar magnitudes, meses exactos, umbrales, cambios de reglas clínicas ni una decisión final. No es una tabla de enrutamiento automático fase–disparador. 
+   
+#### 4. Aplicación conductora: un retorno razonado, no reiniciar el ciclo / Guiding application: a reasoned return, not restarting the lifecycle
+
+**Situación propuesta en ES:** En el estudio ficticio de la clínica, antes de elegir una intervención, el equipo trabaja con la pregunta de en qué puntos se acumulan solicitudes pendientes. Supone provisionalmente que los registros permitirían identificar su estado en las etapas pertinentes. Imaginemos que una revisión legítima y acotada de su calidad advierte que parte de esa información no permite reconstruir la situación de determinadas solicitudes. ¿Qué ha cambiado en la comprensión del problema? ¿Qué registros o preguntas conviene revisar, y qué conclusiones o decisiones no sería legítimo adoptar todavía?
+
+**Equivalent EN situation:** In the fictional clinic study, before choosing an intervention, the team is investigating where pending requests accumulate. It provisionally assumes that the records would allow request status to be identified at relevant stages. Suppose a legitimate, limited review of data quality reveals that some of that information cannot be used to reconstruct the situation of certain requests. What has changed in our understanding of the problem? Which records or questions should be revisited, and what conclusions or decisions would not yet be justified?
+
+La fuente de partida explicita que disponibilidad, integridad, consistencia y fiabilidad deben comprobarse (§5) y mantiene lagunas de evidencia (§8). **El hallazgo concreto del ejercicio es una variante condicional nueva**, no un hecho añadido al caso CLINIC-001 ni la recuperación de datos sanitarios reales. No se presupone que los registros de la clínica real existan o sean accesibles. Lo que cambia en el ejemplo es la posibilidad de sostener una inferencia con una fuente supuestamente adecuada, no la prueba de que exista un bloqueo en una etapa determinada. No diagnosticar, modificar prioridad clínica, automatizar decisiones, elegir opción o calcular resultados. 
+
+| Antes de considerar la nueva información / Before considering new information | Revisión justificada o cuestión pendiente / Justified revision or open question | Historial a conservar / History to retain |
+|---|---|---|
+| A5 contiene fuentes que se pretende comprobar y el supuesto provisional de cobertura de registros. / A5 identifies sources to check and the provisional coverage assumption. | Incorporar revisión de calidad, procedencia, alcance y limitación; distinguir qué permite sostener y qué queda sin confirmar. / Add the quality review, provenance, scope and limitation; distinguish supported from unconfirmed claims. | Mismo A5; versión anterior, fuente, responsable y fecha de revisión, razón y enlace a supuestos afectados. |
+| A2 pregunta en qué puntos se acumulan solicitudes; A3/VSM representa el flujo y la información necesaria para comprenderlo. / A2 asks where requests accumulate; A3/VSM represents flows and information needed to understand them. | Reabrir una pregunta en SENSE y la representación pertinente en CONNECT: precisar qué datos faltan, qué partes del modelo se apoyan provisionalmente en ellos y qué fuentes o preguntas permitirían contrastarlas; actualizar A2/A3 cuando proceda. / Revisit a SENSE question and relevant CONNECT representation; identify missing records, model dependencies and possible avenues for checking. | No crear otro VSM. Mantener identidad, vistas e historial; anotar las lagunas y no eliminar las preguntas previas. |
+| Una hipótesis o alternativa puede depender de que se identifiquen los estados y traspasos. / A hypothesis or option may depend on identifying status and hand-offs. | Examinar A4 en DESIGN si descansa en ese supuesto; marcar qué requiere contraste adicional, sin refutar automáticamente todas las opciones. / Review A4 in DESIGN if it relies on the assumption; mark what needs further testing without automatically rejecting all options. | Mantener la formulación inicial, fuente y razón de modificación; distinguir hipótesis revisada de válida o inválida. |
+| Puede existir una decisión previa o una propuesta A7; aquí no se ha seleccionado ni autorizado una intervención. / A prior decision or A7 proposal might exist; in this example no intervention has been selected or authorised. | No presuponer A6/A7 completos ni iniciar ACT. Si en un caso hubiese una decisión que dependiera materialmente de los datos, revisar A6 y el alcance autorizado con quien responde de decidir; ajustar A7 únicamente si procede y dentro de autorización. / Do not presume completed A6/A7 or begin ACT; if an existing decision materially depended on the data, review it and its authorisation scope before revising A7 as appropriate. | No sobrescribir una decisión previa; conservar antecedentes, condiciones y límites, o documentar que la decisión sigue pendiente. |
+
+**Salida intelectual de la aplicación:** Formular una revisión acotada y razonada, no un procedimiento rígido. Determinar si el propósito y criterios A1 permanecen adecuados (solo revisar si efectivamente se ven afectados). A5 y el VSM no se duplican; la revisión de una fuente no acredita por sí misma una transformación real. Es legítimo seguir comprendiendo si existe mandato para ello, pedir otra evidencia adecuada, aplazar decisión o detener trabajo según contexto y autoridad. Si no existen datos suficientes, expresarlo y no forzar conclusión. No se crean estados, fechas, responsables de personas, versiones numéricas del caso ni decisiones ficticias adicionales como si provinieran de la fuente.
+
+**Microactividad ES propuesta:** Dada la situación hipotética anterior, solicitar que el lector: (i) separe hallazgo, supuesto y conclusión no fundamentada; (ii) identifique la dependencia de dos o más registros y qué preguntas conviene reabrir; (iii) explique qué información se añade, qué se conserva y qué decisión no está autorizada; (iv) explique si ha identificado un bucle causal o una revisión metodológica y por qué. **EN:** Given the hypothetical situation above, distinguish the finding, assumption and unsupported conclusion; identify dependencies among at least two records and the questions to revisit; explain what information is added, retained and what action is not authorised; explain whether a causal feedback loop has been established or methodological work is being revised.
+
+**Respuesta razonada esperada:** La comprobación hipotética limita qué puede inferirse de la fuente, sin confirmar causa, viabilidad o beneficio. A5 documenta y vincula la limitación; A2/A3 pueden revisarse con identidad e historial, A4/A6 solo si dependen materialmente de aquello; A1 no se reformula salvo cambio que lo justifique. El esfuerzo puede reabrir preguntas de SENSE–CONNECT y tratar hipótesis en DESIGN según la necesidad, sin seguir un camino obligatorio. El cambio no autoriza ACT; sin resultados observados no se pretende aprendizaje empírico de ejecución. Se trata de revisión metodológica informada, no demostración de un bucle causal en el sistema. Son válidas otras respuestas razonadas que especifiquen el alcance, dependencia, revisión y evidencia pertinente. La microactividad no sustituye al ejercicio integrado §2.5. 
+
+#### 5. Orientación terminológica y fundamentación / Terminology and source coverage
+
+Reutilizar [bucle de realimentación ES](../../glossary/es/bucle-de-realimentacion.md) / [EN](../../glossary/en/feedback-loop.md) (Parte I §1.5), [supuesto ES](../../glossary/es/supuesto.md) / [EN](../../glossary/en/assumption.md), [contexto ES](../../glossary/es/contexto.md) / [EN](../../glossary/en/context.md), [oportunidad de valor ES](../../glossary/es/oportunidad-de-valor.md) / [EN](../../glossary/en/value-opportunity.md), [VCF ES](../../glossary/es/marco-de-construccion-de-valor.md) / [EN](../../glossary/en/value-construction-framework.md), [VSM ES](../../glossary/es/modelo-del-sistema-de-valor.md) / [EN](../../glossary/en/value-system-model.md). Cuando corresponda referir a capacidad, restricciones, trayectoria y valor realizado de Parte I; no equiparar trayectorias formales con recorridos metodológicos. Iteración, progresión no lineal, trazabilidad y revisión se explican con el alcance del apartado; no constituyen nuevos términos canónicos por su uso contextual. No modificar el registro de 47 pares ni revelar códigos internos de investigación. A1–A8 y las fases VCF son denominaciones funcionales aprobadas.
+
+| Unidad de cobertura | Soporte contrastado | Aplicación y límite |
+|---|---|---|
+| Carácter iterativo y disparadores | Lifecycle §4.2, §4.4; fichas §11. | Retornos debido a evidencia nueva, contexto o supuesto crítico; relevancia depende de condiciones del caso. No condición de convergencia, causalidad o eficacia por reiterar. |
+| Realimentación y no linealidad | Glosario 009 y CH01 §1.5; Lifecycle §§4.2,7; fichas §11. | Realimentación del razonamiento y bucle causal del sistema no equivalentes; flecha/versión no demuestra causalidad, trayectoria o transformación del sistema. |
+| Versionado, revisión y relaciones | Lifecycle §§6–7; fichas §§1–2,7,11–12. | Mismo registro por función, preservar ID, versión, estado, procedencia, cambios y razones; no copiar historial como fuentes paralelas, ni atribuir datos ausentes a evidencia favorable. |
+| Revisión de decisión y ejecución | Lifecycle §§4.4–4.5,6 A6/A7,7; fichas §§8–9,11. | Reapertura y revisión de autorización, no extender alcance; no ACT sin autorización explícita. No desarrollar tabla G0–G6 todavía. |
+| Aprendizaje y caso único | Fichas §§10–11; caso v1.1 §§5,8–9,11–12. | Aprendizaje puede afectar A1–A4 y decisiones; caso fuente ficticia, calidad/alcance de datos pendiente, supuestos/variantes hipotéticas, no observaciones ni atribución empírica. |
+| Transferencias de Parte I | Registro vigente y mapa aprobado. | Sin destino primario de transferencia en §8.5. Recuperar fundamentos sin redefinirlos; las 17 obligaciones y profundidades se mantienen abiertas e intactas. |
+
+Fuentes metodológicas internas de referencia, no publicaciones empíricas. Las citas de los documentos efectivamente usados se coordinarán con el registro bibliográfico y la bibliografía final de ambos idiomas antes de comenzar los manuscritos. Ninguna ampliación bibliográfica, científica o de protocolo real se declara resuelta en esta propuesta.
+
+#### 6. Propuesta de ilustración / Illustration proposal
+
+**C8-ILL-PROP-03 (ID provisional de diseño, no TV-DIA): Revisión selectiva ante nueva evidencia / Selective review in light of new evidence.**
+
+La figura propuesta complementa el mapa del VCF de 8.4, no lo repite. Comparar dos estados del razonamiento en la situación hipotética de registros de solicitudes incompletos: antes, A5 registra supuesto de cobertura, A2/A3 preguntas y representación provisional; después, se añade la limitación a A5, se revisan preguntas A2/modelo A3 si están afectados y se reconsidera A4/A6 **solo si se apoyan en el supuesto**. Mostrar gráficamente que el registro conserva identidad, historial y razones. Una banda de conjunto indica “misma identidad · conservar versiones y procedencia”, y otra “revisiones condicionales · no autorización de ejecución”. Evitar flechas sin semántica que aparenten causalidad real, un orden de fases obligatorio o crear varios VSM. Los conectores expresan actualización o necesidad de examinar dependencia, no efectos sobre la clínica; la variante es ficticia, no dato real. No dibujar una nueva fase A5 ni añadir todas las puertas (8.6).
+
+**Boceto conceptual ES para revisión (Mermaid en GitHub; no arte final ni validación de renderizado):**
+
+```mermaid
+flowchart TD
+ H["Antes · supuesto provisional<br/>Los registros permitirían reconstruir estados"]
+ NEW["Nueva información hipotética<br/>Hay estados que no pueden reconstruirse con esa fuente"]
+ H --> NEW
+ subgraph REV["Revisión selectiva del trabajo"]
+ direction TB
+ E["A5 · actualizar evidencia y limitación"]
+ M["A2 / A3 · revisar preguntas y el mismo VSM<br/>si dependen de la cobertura"]
+ Q["A4 · reconsiderar hipótesis<br/>si el supuesto les afecta"]
+ D["A6 · reconsiderar decisión previa (si existe)<br/>si depende de la información"]
+ E -->|"examinar dependencia"| M
+ E -.->|"si afecta"| Q
+ E -.->|"si afecta"| D
+ end
+ NEW -->|"registrar procedencia y alcance"| E
+ HIST["Conservar identidad, versiones, fuente,<br/>responsable, fecha y motivo de los cambios"]
+ E --- HIST
+ M --- HIST
+ D --- HIST
+ NEXT["Seguir comprendiendo, revisar, aplazar o detener<br/>No implica autorización de ACT"]
+ Q -.-> NEXT
+ D -.-> NEXT
+ M -.-> NEXT
+```
+
+**Conceptual EN sketch for review:**
+
+```mermaid
+flowchart TD
+ H["Before · provisional assumption<br/>Records would allow request states to be reconstructed"]
+ NEW["Hypothetical new information<br/>Some states cannot be reconstructed from that source"]
+ H --> NEW
+ subgraph REV["Selective review of the work"]
+ direction TB
+ E["A5 · update evidence and limitation"]
+ M["A2 / A3 · revisit questions and the same VSM<br/>if relying on the coverage"]
+ Q["A4 · reconsider hypotheses<br/>if affected by the assumption"]
+ D["A6 · review prior decision (if any)<br/>if relying on the information"]
+ E -->|"examine dependency"| M
+ E -.->|"if affected"| Q
+ E -.->|"if affected"| D
+ end
+ NEW -->|"record provenance and scope"| E
+ HIST["Retain identity, versions, source,<br/>responsible person, date and reason"]
+ E --- HIST
+ M --- HIST
+ D --- HIST
+ NEXT["Continue understanding, revisit, defer or stop<br/>Does not authorise ACT"]
+ Q -.-> NEXT
+ D -.-> NEXT
+ M -.-> NEXT
+```
+
+Para el arte definitivo, reconsiderar disposición de carriles y banda de historial para minimizar cruces; todas las revisiones condicionales han de quedar claramente vinculadas al supuesto, incluidas actualizaciones de A4 si procede. La banda de historial aplica también a A4 y a cualquier registro modificado, no solo a las flechas de ejemplo. El cierre representa alternativas legítimas y no un paso obligatorio hacia todas ellas. El estado anterior y el posterior son dos versiones o estados del mismo conjunto de registros, no dos fuentes de verdad ni representaciones numéricas de la clínica. Los códigos de artefactos son etiquetas metodológicas, no IDs internos de caso o investigación. No registrar ID gráfico definitivo ni producir SVG/PNG aquí.
+
+- **Pie ES (propuesta):** Una nueva información puede cuestionar un supuesto y exigir revisar determinadas preguntas, modelos, hipótesis o decisiones. El retorno es selectivo y conserva procedencia, identidad, versiones y motivos; no obliga a reiniciar el ciclo ni autoriza a ejecutar.
+- **Caption EN (proposal):** New information can call an assumption into question and require particular questions, models, hypotheses or decisions to be revisited. Review is selective, retaining provenance, identity, versions and reasons; it neither requires restarting the lifecycle nor authorises execution.
+- **Texto alternativo ES:** Una suposición sobre la cobertura de registros se contrasta con nueva información hipotética de estados no reconstruibles. A5 registra la limitación; al examinar sus dependencias se revisan preguntas y el mismo VSM en A2/A3 y, si dependen del supuesto, hipótesis A4 o una decisión A6. Se conservan identidades, versiones, fuentes y motivos. Es posible seguir comprendiendo, volver, aplazar o detenerse sin que ello autorice ejecución.
+- **Alt text EN:** An assumption about record coverage is confronted with hypothetical new information that some request states cannot be reconstructed. A5 records the limitation; examining dependencies may prompt revisiting questions and the same VSM in A2/A3 and, if dependent on the assumption, A4 hypotheses or an A6 decision. Identities, versions, sources and reasons are retained. The work may continue investigating, be revisited, deferred or stopped without authorising execution.
+
+Única propuesta de figura autónoma de §8.5; no representar otro ciclo íntegro de fases ni duplicar los futuros controles de §8.6. Los bocetos son especificaciones conceptuales para revisión; la diagramación definitiva, legibilidad ES/EN, identificadores, renderizado, inspección gráfica y registro de evidencia quedan pendientes de la aprobación global de ilustraciones §2.4 y autorización de producción.
+
+#### 7. Control de diseño y siguiente puerta / Design control and next gate
+
+| Control | Resultado de propuesta |
+|---|---|
+| OA8.5 | Tres disparadores explícitos, alcance material de revisión, fase/función, registros y versiones, decisiones y límites; microactividad con razonamiento. |
+| Realimentación | Retorno metodológico no demuestra bucle causal del sistema; recuperar definición 009 y distinguir no linealidad de trabajo de formalismo. |
+| A3/A5 y trazabilidad | Registros únicos y revisables, evidencia transversal, historial, procedencia y enlaces; no copias divergentes ni reescritura silenciosa de decisiones. |
+| A6/A7 / ACT | Revisión de condiciones no equivale a nuevo mandato; preservar autorización y consultar a la autoridad; sin autorización explícita de ejecución no ACT. |
+| Caso e incertidumbre | Variante explícitamente hipotética, sin nuevos datos ni causas, selección, pruebas o resultados reales; preservar las 17 transferencias. |
+| Figura y paridad | Un boceto relacional selectivo ES/EN, no segundo ciclo; diagramación y validación gráfica final pendientes. |
+| Continuidad | Enlaza 8.4 y prepara 8.6 sin repetir todo el mapa de fases o anticipar puertas. |
+
+**Decisión solicitada:** aprobar el diseño de 8.5, las distinciones entre iteración metodológica y realimentación causal, los tres disparadores y sus ejemplos, la revisión selectiva del caso, el tratamiento de versiones/historial, la microactividad con solución y propuesta de ilustración C8-ILL-PROP-03. Si se aprueba, persistir y continuar con **§2.3.6 — 8.6 Puertas de decisión y puntos legítimos de detención / Decision gates and legitimate stopping points**. No autorizar cambios terminológicos, redacción, producción de figuras definitivas o publicación.
