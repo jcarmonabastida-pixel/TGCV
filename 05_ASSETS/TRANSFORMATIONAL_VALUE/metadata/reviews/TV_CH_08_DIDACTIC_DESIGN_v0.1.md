@@ -1,9 +1,9 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.15  
+**Version:** 0.16  
 **Date:** 2026-12-28  
-**Status:** §§2.1–2.6 APPROVED BY OWNER; §2.7 DOCUMENTARY AND DESIGN PASS, pending explicit owner drafting authorisation. Three paired methodological terms and four internal methodological references registered. Illustration production, manuscript and publication not yet authorised.  
+**Status:** §§2.1–2.7 APPROVED BY OWNER; documentary and design PASS, drafting explicitly authorised. Three paired methodological terms and four internal methodological references registered. First paired manuscript unit authorised; editorial acceptance, final illustration production and publication not yet approved.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 7 didactic design precedent](TV_CH_07_DIDACTIC_DESIGN_v0.1.md), [source authority reconciliation](TV_VALUE_SOURCE_AUTHORITY_RECONCILIATION_v0.1.md).
 
@@ -2043,3 +2043,9 @@ Comprobación reproducible de bibliografía: parseo YAML correcto de registro de
 4. Producir e inspeccionar figuras conforme al procedimiento solo en sus puertas correspondientes; realizar relectura completa del primer draft y validación editorial/técnica por pares antes de proponer cierre. / Graphic production and whole-draft review remain separate gates.
 
 **Decisión solicitada / Decision requested:** aprobar el dictamen integral de diseño y autorizar expresamente la redacción bilingüe de Chapter 8 — Introducción a VALUE / Introducing VALUE, comenzando por objetivos de aprendizaje e introducción. / Approve the integrated design verdict and explicitly authorise parallel drafting starting with the learning objectives and introduction.
+
+## 2.7 — Owner approval and drafting authorisation / Aprobación de Dirección y autorización de redacción — 2026-12-28
+
+Dirección respondió «Sí» a la decisión expresa de aprobar el diseño didáctico integral de CH08 y autorizar el inicio de su redacción nativa paralela ES/EN comenzando por objetivos de aprendizaje e introducción, después de la verificación documental/didáctica favorable de nueve controles (v0.15, commit `d0195992280ca730f5106a0652b7555717392021`). Se registra y cierra la puerta de diseño dentro del alcance aprobado. Las obligaciones de §2.7.3 permanecen vigentes; las 17 transferencias siguen OPEN, con sus destinos intactos. Se autoriza comenzar la primera unidad pareada exclusivamente en `strategy/transformational-value-learning`, para revisión antes de 8.1. No se infiere aprobación del manuscrito futuro, ilustraciones definitivas, publicación, modificación de Core/VALUE, main, web, derechos de acceso o validación científica.
+
+Owner replied “Sí” to the explicit decision approving the integrated Chapter 8 design and authorising native parallel ES/EN drafting, starting with learning objectives and introduction, following the favourable nine-control verification of v0.15. The design gate is CLOSED within its scope; §2.7.3 obligations remain binding. Begin the first paired unit on the editorial branch only; review before §8.1. No future manuscript, final art, publication, access rights, scientific validation, or changes to Core/VALUE, main or web are inferred.
