@@ -5,7 +5,7 @@ title: "Introducción a VALUE"
 language: es
 content_type: chapter
 status: draft
-version: 0.4
+version: 0.5
 created: 2026-12-28
 updated: 2026-12-28
 authors: []
@@ -404,6 +404,138 @@ Identifica al menos cuatro principios de VALUE que sean relevantes, explica qué
 Una siguiente actuación razonable sería delimitar y comprender mejor la oportunidad, contrastar la información disponible y determinar qué evidencia falta para justificar una decisión. No se puede todavía concluir que deba adquirirse la herramienta, ni afirmar que se ha mejorado el acceso. El ejemplo muestra que los diez principios pueden orientar conjuntamente el trabajo, sin establecer una correspondencia exclusiva con fases determinadas.
 
 Una vez entendido qué criterios metodológicos orientan VALUE, necesitamos examinar de qué manera el [VCF](../../../glossary/es/marco-de-construccion-de-valor.md) organiza las preguntas, los registros, el proceso de trabajo y las decisiones. Ese será el propósito del apartado siguiente.
+
+## 8.4 El ciclo VCF: ALIGN como entrada y gobernanza, seguido de seis fases
+
+Los principios que acabamos de estudiar orientan el razonamiento durante una intervención VALUE. El [Value Construction Framework (VCF)](../../../glossary/es/marco-de-construccion-de-valor.md) convierte esa orientación en un ciclo de trabajo que ayuda a relacionar las preguntas que se plantean, el conocimiento que se adquiere, las alternativas que se consideran y las decisiones que se adoptan.
+
+Para comprenderlo conviene distinguir dos aspectos: las **funciones del trabajo**, organizadas mediante la entrada ALIGN y seis fases de referencia, y los **registros metodológicos**, que permiten conservar y relacionar la información y las razones que sustentan el trabajo. Una fase no consiste simplemente en completar un registro, y la existencia de un registro no demuestra que la función correspondiente se haya realizado adecuadamente.
+
+### ALIGN: alinear antes de comprometerse
+
+Retomemos la clínica ficticia. Antes de iniciar una indagación sobre las demoras necesitamos aclarar qué se pretende conseguir, cuáles son los límites del trabajo, qué personas deberían participar y quién puede adoptar las decisiones que se necesitarán.
+
+**ALIGN — Alinear valor** establece la entrada y el marco de gobernanza del trabajo: ¿qué valor buscamos, para quién y qué decisión hay que apoyar? Alinear significa explicitar y acordar suficientemente el propósito, el alcance, los actores clave y grupos afectados, los criterios de valor, las restricciones y la responsabilidad de decidir. En la clínica, el propósito de facilitar el acceso a las citas debe convivir con la calidad asistencial, los criterios clínicos de priorización vigentes y unas condiciones de trabajo sostenibles.
+
+Este acuerdo proporciona una referencia para orientar las preguntas y juzgar si una alternativa o una decisión responde al propósito. No implica que se haya determinado la oportunidad con suficiente profundidad, que exista una solución acordada ni que se autorice su ejecución. El propósito y las condiciones del trabajo pueden requerir revisión cuando se adquiere conocimiento o cambian las circunstancias.
+
+ALIGN se documenta mediante un único registro, **A1 — Value Intent**, que mantiene esa intención de valor y sus condiciones a lo largo del trabajo. No es una séptima fase del recorrido ni una actividad de la que desaparezca la necesidad una vez iniciada la indagación. En el capítulo 9 estudiaremos cómo se establece, documenta y revisa ese mandato.
+
+### Seis preguntas, seis funciones del trabajo
+
+El [diseño integrado de VALUE (versión 0.4)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039) establece seis fases de referencia del VCF, conservando explícitamente la función de decisión entre el diseño y la eventual ejecución. La tabla presenta la pregunta que guía cada fase y la información mínima que se pretende obtener mediante su trabajo.
+
+| Fase | Pregunta guía | Función y salida mínima |
+|---|---|---|
+| **SENSE — Percibir y descubrir** | ¿Qué está ocurriendo y qué oportunidad merece atención? | Examinar señales, necesidades, contexto, personas afectadas y preguntas abiertas; delimitar una oportunidad contextualizada que merezca ser comprendida. |
+| **CONNECT — Comprender e integrar** | ¿Cómo funciona el sistema y qué conocimiento debe conectarse? | Construir una representación compartida del sistema pertinente: actores, capacidades, relaciones, flujos, fricciones y lagunas de conocimiento y evidencia. |
+| **DESIGN — Diseñar alternativas** | ¿Qué opciones plausibles podrían responder a la oportunidad? | Formular alternativas, hipótesis de valor, supuestos, riesgos y diseños preliminares, explicitando las condiciones que habría que contrastar. |
+| **DECIDE — Decidir con evidencia** | ¿Qué opción o prueba está justificada ahora? | Adoptar y documentar una decisión justificada a partir de criterios, evidencia, incertidumbre y autoridad: investigar más, seguir diseñando, probar si se autoriza, reformular, aplazar o no continuar. |
+| **ACT — Ejecutar y adoptar** | ¿Qué hace falta para llevar la decisión a la práctica? | Solo cuando exista autorización explícita de ejecución, concretar el plan y los responsables, y registrar lo realizado, las condiciones, las desviaciones, la adopción y los resultados observables. |
+| **LEARN — Aprender y renovar** | ¿Qué hemos aprendido y qué debe cambiar en la capacidad del sistema? | Revisar lo aprendido respecto de la intención y los criterios, los resultados observados si los hay, las limitaciones, las capacidades a renovar y la decisión sobre cómo continuar. |
+
+El orden **SENSE → CONNECT → DESIGN → DECIDE → ACT → LEARN** describe un recorrido de referencia. No implica que todas las intervenciones deban recorrerlo entero ni que una fase quede definitivamente cerrada al comenzar otra. Por ejemplo, al diseñar una alternativa puede advertirse que aún no se comprenden algunas relaciones del sistema y sea necesario volver a CONNECT.
+
+En documentos anteriores aparece también el *Value Construction Loop*, una síntesis comunicativa de cinco pasos: SENSE, CONNECT, DESIGN, ACT y LEARN. Esta síntesis no constituye un proceso operativo alternativo ni un catálogo adicional de entregables. La normalización del VCF mantiene DECIDE como fase propia; diseñar una alternativa no equivale a decidir que conviene realizarla ni a autorizar su ejecución.
+
+En la clínica ficticia, los principios del apartado 8.3 orientan conjuntamente las seis funciones. Comprender la dificultad de acceso ayuda a identificar qué sistema estudiar; su representación permite formular alternativas atendiendo a las relaciones y restricciones pertinentes; el contraste de hipótesis informa la decisión. Si se justificase y autorizase una intervención, podrían observarse sus resultados y aprender de ellos. El aprendizaje adquirido durante el estudio también puede justificar reconsiderar la oportunidad o detener el trabajo antes de ejecutar.
+
+### Los ocho artefactos canónicos: qué conocimiento se conserva
+
+El ciclo necesita conservar información que pueda ser examinada, actualizada y relacionada. Llamaremos **artefacto**, en este contexto metodológico, al registro que mantiene la información y el razonamiento correspondiente a una función del trabajo, con identidad y trazabilidad. No es necesariamente un archivo, una ficha impresa, una pantalla ni un documento de un formato determinado.
+
+Una ficha de trabajo puede ayudar a crear o consultar un registro; un mapa puede representar parte de su contenido. Lo importante es que se conserve una referencia común a la información. Por ejemplo, una intención de valor puede expresarse en una plantilla visual y consultarse en un documento, sin necesidad de mantener dos intenciones independientes.
+
+VALUE normaliza ocho artefactos por sus funciones de gestión. La tabla conserva sus nombres originales, identifica su denominación descriptiva en español y explica qué información mantienen y qué relación guardan con el ciclo.
+
+| Artefacto | Función | Relación con el VCF |
+|---|---|---|
+| **A1 — Value Intent** (intención de valor) | Explicitar qué se pretende conseguir y para quién, los criterios, el alcance, las condiciones y restricciones y la decisión que se necesita apoyar. | ALIGN; referencia revisable para comprender la oportunidad, comparar alternativas y examinar resultados y aprendizaje. |
+| **A2 — Value Opportunity Brief** (ficha de oportunidad de valor) | Describir la oportunidad en su contexto: señales, necesidades, personas afectadas, fuentes, posibles efectos, preguntas abiertas y supuestos. | SENSE; informa las preguntas y el alcance del modelo del sistema. |
+| **A3 — Value System Model** (modelo del sistema de valor, VSM) | Representar el sistema pertinente a la oportunidad, sus elementos y relaciones, capacidades, perspectivas, flujos, condiciones y lagunas, distinguiendo situación actual y propuesta. | Principalmente CONNECT; evoluciona durante todo el ciclo, mediante un modelo único con vistas compartidas. |
+| **A4 — Value Hypothesis & Options Record** (registro de hipótesis de valor y alternativas) | Conservar alternativas, hipótesis de valor, supuestos, capacidades requeridas, condiciones de descarte, riesgos y efectos esperados. | DESIGN; relaciona oportunidad y modelo con el contraste de alternativas mediante evidencia. |
+| **A5 — Evidence Record** (registro de evidencia) | Relacionar las afirmaciones e hipótesis con las fuentes, métodos, calidad, limitaciones, contradicciones, estados y lagunas de la evidencia. | Transversal a todas las fases, especialmente DESIGN y DECIDE. No constituye una fase adicional. |
+| **A6 — Value Decision Record** (registro de decisión) | Conservar los criterios, las alternativas consideradas, la evidencia y la incertidumbre pertinentes, las razones, el responsable, el alcance autorizado y las condiciones de revisión. | DECIDE; documenta qué decisión se ha adoptado y qué siguiente actuación, en su caso, está expresamente autorizada. |
+| **A7 — Value Blueprint & Delivery Plan** (diseño de la intervención y plan de ejecución) | Desarrollar el diseño de la alternativa cuando corresponda y se autorice, especificando cambios, capacidades, recursos, dependencias, responsables, riesgos y medidas previstas. Con autorización de ejecución explícita, mantener el plan y el registro de lo realizado y sus desviaciones. | DESIGN y ACT, con estados distintos y un único registro que conserva su identidad e historial. |
+| **A8 — Value Learning Record** (registro de aprendizaje) | Recoger lo aprendido, contrastar los resultados observados si los hay con la intención y los criterios, examinar efectos y límites de atribución, y fundamentar qué capacidades necesitan renovación y cómo continuar. | LEARN; el aprendizaje puede llevar a revisar otros registros y decisiones. |
+
+La correspondencia es funcional, no una asignación rígida de un artefacto a cada fase. No se crean ocho tareas que deban cumplimentarse en orden. Los registros pueden ser parciales o estar en revisión; lo importante es qué permiten comprender y con qué fundamento apoyan la decisión pertinente.
+
+Según las [especificaciones de los artefactos (versión 0.1)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040), cada registro debe poder identificarse de manera estable, con su versión, estado, responsable, fecha, procedencia, relaciones con otros registros e historial de cambios relevantes. También debe distinguir la observación, su fuente, la inferencia, la hipótesis, el supuesto, la decisión y el resultado observado. Estos controles permiten recuperar qué conocimiento estaba disponible y qué se desconoce, sin convertir un registro documentado o aceptado para el caso en una afirmación validada universalmente.
+
+La normalización evita que las técnicas o los formatos de trabajo se conviertan en nuevas fuentes independientes de información. Por ejemplo, *Value Radar* es una técnica para explorar señales que alimenta A2; *AI Value Simulator* es una posible herramienta para explorar escenarios, no una simulación validada ni un entregable obligatorio; *Opportunity Prioritization Matrix* es una técnica o vista para comparar opciones dentro de A6; y *Executive Value Report* es un formato de comunicación que puede elaborarse a partir de los registros canónicos. No constituyen artefactos adicionales.
+
+### Un modelo que evoluciona y evidencia transversal
+
+Dos artefactos permiten apreciar por qué el ciclo no debe interpretarse como una cadena de documentos que se cierran sucesivamente.
+
+El **A3 — VSM** adquiere especial protagonismo en CONNECT, cuando se necesita comprender el sistema. Pero el [modelo del sistema de valor](../../../glossary/es/modelo-del-sistema-de-valor.md) no queda fijado al pasar a DESIGN. Puede necesitar revisión al identificar una capacidad requerida por alguna alternativa, examinar una hipótesis, adoptar una decisión o aprender de una intervención. Las vistas del modelo, estudiadas en 8.2, reutilizan los elementos subyacentes; una actualización pertinente modifica el modelo compartido, no genera un nuevo VSM para cada fase.
+
+En la clínica, supongamos que una relación de coordinación entre dos equipos se hubiera incluido inicialmente en el VSM como hipótesis. Si durante el estudio apareciera información que la contradijera, habría que conservar esa evidencia y revisar la relación representada, así como las hipótesis o alternativas que dependen de ella. El modelo y las decisiones se benefician de conservar la procedencia y el estado del conocimiento.
+
+El **A5 — Evidence Record** cumple precisamente una función transversal. Puede relacionar una afirmación sobre la oportunidad con una fuente desde SENSE, informar la representación del sistema en CONNECT, apoyar o contradecir hipótesis en DESIGN, sustentar decisiones en DECIDE y documentar observaciones de una ejecución o aprendizaje posterior cuando los haya. No es una fase llamada VALIDATE que se inicia al terminar DESIGN. El examen de evidencia es una actividad que puede realizarse durante todo el ciclo.
+
+La trazabilidad relaciona los registros. Por ejemplo, la cadena documental mínima de referencia puede expresarse así:
+
+**A1 → A2 → A3 → A4 ↔ A5 → A6 → A7 → A8**
+
+Estas conexiones indican procedencia y dependencias de información, no temporalidad estricta ni causalidad. A4 relaciona alternativas e hipótesis con la oportunidad y el modelo; A5 permite examinar qué evidencia las apoya o contradice; A6 fundamenta la decisión con los criterios y la evidencia pertinentes; A7 remite a la decisión que autoriza el trabajo que se pueda llevar a cabo; y A8 relaciona lo aprendido con la intención y los criterios iniciales, las decisiones y lo efectivamente observado. A5 puede informar cualquier artefacto, A3 evoluciona y el aprendizaje puede motivar una nueva revisión de A1, A2, A3 u otros registros.
+
+En particular, no se debe interpretar la posición de A5 en el esquema como el momento en que comienza a recabarse evidencia. Una ausencia de información no se registra como evidencia favorable y una conexión documental entre una decisión y un resultado no demuestra que la decisión haya causado ese resultado.
+
+### Diseño, autorización, realización y aprendizaje
+
+La relación entre DECIDE y ACT merece especial atención. Una alternativa puede haber sido seleccionada porque resulta pertinente desarrollar su diseño, pero esa selección no autoriza por sí misma ninguna actividad posterior. La autoridad competente debe especificar qué actuación habilita, con qué alcance y condiciones.
+
+El **A6 — Value Decision Record** conserva esta distinción. El registro **A7 — Value Blueprint & Delivery Plan** mantiene un único diseño y plan cuya disposición depende de lo autorizado. Podemos distinguir:
+
+| Situación | Implicación para A7 y el trabajo |
+|---|---|
+| Se selecciona una alternativa, sin autorización de trabajo posterior | La selección queda registrada en A6; no se presume autorización para desarrollar el diseño, realizar preparativos operativos ni ejecutar. |
+| Se autoriza expresamente el desarrollo del diseño | A7 puede mantenerse como propuesta documental dentro del alcance concedido. No se inicia ACT. |
+| Se autorizan determinados preparativos operativos | Solo pueden realizarse los preparativos incluidos expresamente en la autorización; no equivalen a un permiso general de ejecución. A7 sigue siendo una propuesta en ausencia de autorización de ejecución. |
+| Se autoriza expresamente la ejecución de la intervención | A7 mantiene el diseño y el plan autorizado, con su identidad e historial; ACT puede realizarse dentro del alcance, los recursos, las condiciones, las salvaguardas y los límites concedidos. |
+| Si se realiza la intervención | A7 se actualiza con lo realmente realizado, las desviaciones respecto del plan, las condiciones, la adopción y la evidencia de aceptación. Completar tareas no demuestra por sí solo un resultado valioso. |
+
+Mantener un único A7 permite reconocer la continuidad entre lo propuesto, lo autorizado y lo realizado sin volver a crear una copia del diseño que pierda sus relaciones y razones. Un plan autorizado no constituye un registro de ejecución completada; y lo realizado, aun cuando se haya aceptado conforme al plan, requiere examinar sus resultados y valor.
+
+El aprendizaje se documenta en A8. Si en la clínica se llegara a una comprensión más fundada de la oportunidad durante la indagación, ese aprendizaje podría utilizarse aunque no se hubiera ejecutado una intervención. Pero no habría resultados observados de una intervención inexistente. Si se realizara una intervención autorizada, interesaría contrastar sus resultados con la intención y los criterios, examinar efectos previstos y no previstos y sus límites de atribución, y decidir qué mantener, adaptar, revisar o detener.
+
+### Comprueba tu comprensión
+
+Considera las siguientes preguntas relativas al estudio de la clínica ficticia. Están deliberadamente desordenadas. Relaciona cada una con el artefacto canónico que mantiene la información pertinente y con su función en el ciclo.
+
+| Pregunta |
+|---|
+| **a.** ¿Qué siguiente actuación se justifica, con qué evidencia y límites, y qué está expresamente autorizado? |
+| **b.** ¿Qué elementos, reglas existentes, relaciones y flujos de solicitudes intervienen y qué información falta para comprenderlos? |
+| **c.** ¿Qué se quiere mejorar, para quién, con qué criterios y quién podría decidir? |
+| **d.** ¿Qué conocimiento se ha adquirido del estudio y, si hubiera resultados realmente observados, qué podrían enseñar respecto de los criterios? |
+| **e.** ¿Qué afirmaciones tienen respaldo, de qué fuente procede, qué contradicciones y lagunas quedan? |
+| **f.** ¿En qué consiste la dificultad de acceso, qué se sabe, quién está afectado y qué preguntas conviene investigar? |
+| **g.** ¿Cómo se especificaría una posible prueba y qué trabajo se podría realizar únicamente si la autoridad competente lo autorizara? |
+| **h.** ¿Qué alternativas podrían contribuir a la oportunidad y bajo qué hipótesis, condiciones y riesgos? |
+
+Supongamos además que en esta situación hipotética se hubiera seleccionado una alternativa y que la autoridad competente hubiera autorizado expresamente solo el desarrollo de su diseño documental. Quedan lagunas de evidencia y no se ha autorizado la ejecución. ¿Qué registros podrían mantenerse o desarrollarse, cuáles podrían requerir revisión y qué no se podría realizar ni afirmar?
+
+**Respuesta razonada.**
+
+| Pregunta | Registro y función |
+|---|---|
+| a | A6 — DECIDE. Conservar la decisión, su fundamento y el alcance autorizado. |
+| b | A3 — principalmente CONNECT. Comprender el sistema mediante un modelo que puede revisarse durante todo el ciclo. |
+| c | A1 — ALIGN. Establecer la intención de valor y las condiciones del trabajo. |
+| d | A8 — LEARN. Registrar el aprendizaje y distinguirlo de los resultados observados de una eventual intervención. |
+| e | A5 — transversal. Relacionar evidencias con las afirmaciones de cualquier fase. |
+| f | A2 — SENSE. Delimitar la oportunidad y las preguntas que merecen comprensión. |
+| g | A7 — diseño y, solo bajo autorización de ejecución, plan y registro de lo realizado. |
+| h | A4 — DESIGN. Formular alternativas e hipótesis contrastables. |
+
+La autorización limitada permite desarrollar A7 como propuesta documental dentro del alcance concedido. Si las lagunas de conocimiento afectan a las hipótesis sobre la alternativa, deben examinarse en A5 y revisarse las hipótesis en A4; si afectan a la comprensión del sistema, puede necesitar actualizarse A3. La nueva información puede requerir reconsiderar la oportunidad, la intención o la decisión registrada en A6. No hace falta duplicar el modelo o crear otra fuente de evidencia para realizar esas revisiones.
+
+En esta situación no cabe inferir autorización de preparativos operativos ni iniciar ACT. Tampoco se pueden registrar en A8 resultados de ejecución que no existen. Sí puede registrarse lo aprendido durante el estudio y plantearse, con sus razones, qué trabajo adicional merece realizarse o si conviene reformular, aplazar o detener la intervención.
+
+El ejercicio muestra que reconstruir el ciclo no consiste solamente en recordar una secuencia de nombres. Es necesario comprender cómo se relacionan las preguntas, los registros y las decisiones, y cómo se pueden reconsiderar cuando cambia el conocimiento disponible. En el apartado siguiente profundizaremos en la iteración, la realimentación y la progresión no lineal del VCF.
 
 ## Referencias
 

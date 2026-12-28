@@ -5,7 +5,7 @@ title: "Introducing VALUE"
 language: en
 content_type: chapter
 status: draft
-version: 0.4
+version: 0.5
 created: 2026-12-28
 updated: 2026-12-28
 authors: []
@@ -404,6 +404,138 @@ Identify at least four relevant VALUE principles, explain which claims are unsup
 A reasonable next action would be to frame and understand the opportunity better, examine the available information and determine what evidence is missing to justify a decision. We cannot yet conclude that the tool should be purchased or claim that access has improved. The example shows how all ten principles can guide the work together, rather than belonging exclusively to particular phases.
 
 Having understood the methodological principles that guide VALUE, we need to examine how the [VCF](../../../glossary/en/value-construction-framework.md) organises questions, records, the working process and decisions. That is the purpose of the next section.
+
+## 8.4 The VCF lifecycle: ALIGN as entry and governance, followed by six phases
+
+The principles we have just examined guide reasoning throughout a VALUE intervention. The [Value Construction Framework (VCF)](../../../glossary/en/value-construction-framework.md) expresses that orientation as a lifecycle that helps connect the questions asked, the knowledge acquired, the alternatives considered and the decisions made.
+
+To understand it, we should distinguish two aspects: the **functions of the work**, organised through ALIGN as entry and six reference phases, and the **methodological records**, which preserve and connect the information and reasoning supporting the work. A phase does not simply consist of completing a record, and having a record does not demonstrate that the corresponding function has been performed adequately.
+
+### ALIGN: align before committing
+
+Return to the fictional clinic. Before beginning an inquiry into the delays, we need to clarify what we intend to achieve, the limits of the work, who should participate and who may make the decisions that will be needed.
+
+**ALIGN — Align on value** establishes entry and governance for the work: what value are we seeking, for whom, and what decision needs to be supported? Alignment means making explicit and sufficiently agreeing the purpose, scope, key stakeholders and affected groups, value criteria, constraints and decision responsibility. In the clinic, the purpose of improving appointment access needs to coexist with quality of care, existing clinical prioritisation criteria and sustainable working conditions.
+
+This agreement provides a reference for guiding questions and judging whether an alternative or decision serves the purpose. It does not imply that the opportunity has been adequately understood, that a solution has been agreed or that its execution has been authorised. The purpose and conditions of the work may need to be revisited as knowledge develops or circumstances change.
+
+ALIGN is documented through a single record, **A1 — Value Intent**, which maintains that intent and its conditions throughout the work. ALIGN is not a seventh phase of the lifecycle, nor does the need for alignment disappear once inquiry begins. Chapter 9 examines how the mandate is established, documented and revisited.
+
+### Six questions, six functions of the work
+
+The [integrated VALUE design (version 0.4)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) establishes six reference phases of the VCF, explicitly retaining decision-making between design and possible execution. The table presents the guiding question for each phase and the minimum information its work aims to produce.
+
+| Phase | Guiding question | Function and minimum output |
+|---|---|---|
+| **SENSE — Sense and discover** | What is happening, and which opportunity deserves attention? | Examine signals, needs, context, affected people and open questions; frame a contextualised opportunity worth understanding. |
+| **CONNECT — Understand and integrate** | How does the system work, and what knowledge needs to be connected? | Develop a shared representation of the relevant system: actors, capabilities, relationships, flows, frictions and gaps in knowledge and evidence. |
+| **DESIGN — Design alternatives** | What plausible options could address the opportunity? | Formulate alternatives, value hypotheses, assumptions, risks and preliminary designs, making explicit the conditions that need testing. |
+| **DECIDE — Decide with evidence** | What option or test is justified now? | Make and document a justified decision in light of criteria, evidence, uncertainty and authority: investigate further, continue designing, test if authorised, reformulate, defer or stop. |
+| **ACT — Act and adopt** | What is needed to put the decision into practice? | Only with explicit execution authorisation, specify the plan and responsibilities, and record delivery, conditions, deviations, adoption and observable outcomes. |
+| **LEARN — Learn and renew** | What have we learnt, and what needs to change in the system's capability? | Review learning against intent and criteria, observed outcomes if any, limitations, capabilities to renew and the decision about how to proceed. |
+
+The order **SENSE → CONNECT → DESIGN → DECIDE → ACT → LEARN** describes a reference path. It does not imply that every intervention must complete it or that a phase is definitively closed when another begins. While designing an alternative, for example, we may find that some system relationships are not yet understood and need to revisit CONNECT.
+
+Earlier documents also present the *Value Construction Loop*, a communicative summary of five steps: SENSE, CONNECT, DESIGN, ACT and LEARN. This summary is not an alternative operational process or an additional catalogue of deliverables. The normalised VCF retains DECIDE as a distinct phase: designing an alternative is not equivalent to deciding that it should be undertaken or authorising its execution.
+
+In the fictional clinic, the principles examined in Section 8.3 guide all six functions together. Understanding the access difficulty helps identify which system to study; representing it helps formulate alternatives in light of relevant relationships and constraints; testing hypotheses informs the decision. If an intervention were justified and authorised, its outcomes could be observed and learnt from. Learning acquired during inquiry may also justify reconsidering the opportunity or stopping work before execution.
+
+### The eight canonical artefacts: what knowledge is retained
+
+The lifecycle needs to retain information that can be examined, updated and connected. In this methodological context, an **artefact** is the record that maintains the information and reasoning associated with a function of the work, with identity and traceability. It need not be a file, printed form, screen or document of any particular format.
+
+A working template can help create or consult a record; a map may represent part of its content. What matters is retaining a common reference to that information. A value intent, for instance, may be expressed through a visual template and consulted in a document without maintaining two independent intents.
+
+VALUE normalises eight artefacts according to their management functions. The table retains their canonical names and explains what information they maintain and how they relate to the lifecycle.
+
+| Artefact | Function | Relationship to the VCF |
+|---|---|---|
+| **A1 — Value Intent** | Make explicit what is sought and for whom, the criteria, scope, conditions and constraints, and the decision to be supported. | ALIGN; a revisable reference for understanding the opportunity, comparing alternatives and examining outcomes and learning. |
+| **A2 — Value Opportunity Brief** | Frame the opportunity in context: signals, needs, affected people, sources, possible effects, open questions and assumptions. | SENSE; informs the questions and scope of the system model. |
+| **A3 — Value System Model (VSM)** | Represent the system relevant to the opportunity, its elements and relationships, capabilities, perspectives, flows, conditions and gaps, distinguishing current and proposed situations. | Mainly CONNECT; evolves throughout the lifecycle through one model with shared views. |
+| **A4 — Value Hypothesis & Options Record** | Retain alternatives, value hypotheses, assumptions, required capabilities, disconfirmation conditions, risks and anticipated effects. | DESIGN; connects the opportunity and model with examination of alternatives through evidence. |
+| **A5 — Evidence Record** | Relate claims and hypotheses to evidence sources, methods, quality, limitations, contradictions, states and gaps. | Transversal to all phases, especially DESIGN and DECIDE. It is not an additional phase. |
+| **A6 — Value Decision Record** | Retain criteria, alternatives considered, relevant evidence and uncertainty, reasons, the accountable person, authorised scope and review conditions. | DECIDE; documents what has been decided and which next action, if any, is explicitly authorised. |
+| **A7 — Value Blueprint & Delivery Plan** | Develop the option's design where appropriate and authorised, specifying changes, capabilities, resources, dependencies, responsibilities, risks and intended measures. With explicit execution authorisation, maintain the plan and the record of actual delivery and deviations. | DESIGN and ACT, with different states and a single record retaining identity and history. |
+| **A8 — Value Learning Record** | Record learning, compare observed outcomes if any with intent and criteria, examine effects and attribution limits, and inform which capabilities require renewal and how to proceed. | LEARN; learning may prompt revision of other records and decisions. |
+
+The correspondence is functional, not a rigid assignment of one artefact to each phase. It does not create eight tasks that must be completed in order. Records may be partial or under review; what matters is what they allow us to understand and the grounds on which they support the relevant decision.
+
+According to the [artefact specifications (version 0.1)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040), each record must have a stable identity, with its version, state, accountable person, date, provenance, relationships to other records and history of material changes. It also needs to distinguish an observation, its source, an inference, a hypothesis, an assumption, a decision and an observed outcome. These controls allow us to recover what knowledge was available and what remains unknown, without turning a documented record or one accepted for the case into a universally validated claim.
+
+Normalisation prevents working techniques and formats from becoming new independent information sources. For example, *Value Radar* is a technique for exploring signals that informs A2; *AI Value Simulator* is a possible tool for exploring scenarios, not a validated simulation or compulsory deliverable; *Opportunity Prioritization Matrix* is a technique or view for comparing options within A6; and *Executive Value Report* is a communication format that can be derived from canonical records. They are not additional artefacts.
+
+### An evolving model and transversal evidence
+
+Two artefacts show why the lifecycle should not be understood as a chain of documents closed in succession.
+
+**A3 — VSM** is particularly important in CONNECT, when work focuses on understanding the system. But the [Value System Model](../../../glossary/en/value-system-model.md) is not fixed when DESIGN begins. It may need revising when a required capability is identified for an alternative, a hypothesis is examined, a decision is made or learning occurs from an intervention. The model's views, examined in Section 8.2, reuse the underlying elements; a relevant update changes the shared model rather than creating a new VSM for each phase.
+
+In the clinic, suppose a coordination relationship between two teams had initially been included in the VSM as a hypothesis. If information emerged during the study that contradicted it, that evidence should be retained and the represented relationship reconsidered, along with the hypotheses or alternatives that depend on it. The model and decisions benefit from preserving the provenance and state of knowledge.
+
+**A5 — Evidence Record** serves precisely this transversal function. It can connect a claim about the opportunity to a source from SENSE, inform the system representation in CONNECT, support or contradict hypotheses in DESIGN, inform decisions in DECIDE, and document observations from execution or subsequent learning when available. It is not a phase called VALIDATE that begins after DESIGN. Examining evidence is an activity that can occur throughout the lifecycle.
+
+Traceability connects the records. The minimum documentary reference chain, for example, can be expressed as follows:
+
+**A1 → A2 → A3 → A4 ↔ A5 → A6 → A7 → A8**
+
+These connections show provenance and information dependencies, not strict temporal order or causality. A4 connects alternatives and hypotheses with the opportunity and the model; A5 allows the evidence supporting or contradicting them to be examined; A6 grounds the decision in the relevant criteria and evidence; A7 refers to the decision authorising the work that may be carried out; and A8 connects learning to the original intent and criteria, decisions and what was actually observed. A5 may inform any artefact, A3 evolves and learning may prompt a new review of A1, A2, A3 or other records.
+
+In particular, A5's position in this reference chain must not be interpreted as the point at which evidence starts being gathered. Missing information is not recorded as favourable evidence, and a documentary link between a decision and an outcome does not establish that the decision caused the outcome.
+
+### Design, authorisation, delivery and learning
+
+The relationship between DECIDE and ACT deserves particular attention. An option may have been selected because developing its design seems worthwhile, but selection alone does not authorise any subsequent activity. The competent authority must specify what action is permitted, within which scope and under what conditions.
+
+**A6 — Value Decision Record** preserves this distinction. **A7 — Value Blueprint & Delivery Plan** maintains a single design and plan whose status depends on what has been authorised. We can distinguish the following situations:
+
+| Situation | Implication for A7 and the work |
+|---|---|
+| An option is selected without authorisation for further work | Record the selection in A6; do not infer authorisation to develop the design, undertake operational preparations or execute. |
+| Development of the design is explicitly authorised | A7 may be maintained as a documentary proposal within the permitted scope. ACT does not begin. |
+| Specified operational preparations are authorised | Only preparations explicitly included in the authorisation may be undertaken; they do not constitute general permission to execute. A7 remains a proposal without execution authorisation. |
+| Execution of the intervention is explicitly authorised | A7 maintains the design and authorised plan, retaining identity and history; ACT can proceed within the authorised scope, resources, conditions, safeguards and limits. |
+| If the intervention is carried out | Update A7 with what was actually done, deviations from the plan, conditions, adoption and acceptance evidence. Completing tasks does not in itself demonstrate a valuable outcome. |
+
+Maintaining one A7 allows continuity between what was proposed, authorised and delivered to be recognised without recreating a copy of the design that loses its relationships and rationale. An authorised plan is not a record of completed execution; and delivery, even when accepted against the plan, requires examination of its outcomes and value.
+
+Learning is documented in A8. If the clinic team developed a better-founded understanding of the opportunity during inquiry, that learning could be used even without executing an intervention. But there would be no observed outcomes of an intervention that had not taken place. If an authorised intervention were carried out, we would want to examine its outcomes against intent and criteria, consider intended and unintended effects and attribution limits, and decide what to maintain, adapt, revisit or stop.
+
+### Check your understanding
+
+Consider the following questions about the fictional clinic study. They are deliberately out of order. Match each question to the canonical artefact that maintains the relevant information and its function in the lifecycle.
+
+| Question |
+|---|
+| **a.** What next action is justified, based on what evidence and constraints, and what is explicitly authorised? |
+| **b.** Which elements, existing rules, relationships and request flows are involved, and what information is missing? |
+| **c.** What should improve, for whom, using which criteria, and who could decide? |
+| **d.** What has been learnt from investigating the opportunity and, if there were genuinely observed outcomes, what could they teach us against the criteria? |
+| **e.** Which claims are supported, by which sources, and what contradictions and gaps remain? |
+| **f.** What is the access difficulty, what is known, who is affected, and what needs investigating? |
+| **g.** How would a possible test be specified, and what work could be carried out only if the competent authority authorised it? |
+| **h.** What alternatives might address the opportunity and under what hypotheses, conditions and risks? |
+
+Suppose also that, in this hypothetical situation, an option had been selected and the competent authority had explicitly authorised only development of its documentary design. Evidence gaps remain and execution has not been authorised. Which records could be maintained or developed, which might need revising, and what actions or claims would not be warranted?
+
+**Reasoned answer.**
+
+| Question | Record and function |
+|---|---|
+| a | A6 — DECIDE. Retain the decision, its grounds and authorised scope. |
+| b | A3 — mainly CONNECT. Understand the system through a model that can be revisited throughout the lifecycle. |
+| c | A1 — ALIGN. Establish the value intent and working conditions. |
+| d | A8 — LEARN. Record learning and distinguish it from observed outcomes of a possible intervention. |
+| e | A5 — transversal. Relate evidence to claims from any phase. |
+| f | A2 — SENSE. Frame the opportunity and the questions worth understanding. |
+| g | A7 — design and, only with execution authorisation, the plan and record of delivery. |
+| h | A4 — DESIGN. Formulate testable alternatives and hypotheses. |
+
+The limited authorisation permits development of A7 as a documentary proposal within the permitted scope. If knowledge gaps affect hypotheses about the option, they need to be examined in A5 and the hypotheses revisited in A4; if they affect the understanding of the system, A3 may need updating. New information may require reconsideration of the opportunity, value intent or decision recorded in A6. Revisiting those records does not require duplicating the model or creating another evidence source.
+
+In this situation, authorisation for operational preparations cannot be inferred, nor can ACT begin. Execution outcomes that do not exist cannot be recorded in A8. Learning acquired during the study can be recorded, however, and reasons given for further work or for reformulating, deferring or stopping the intervention.
+
+The exercise shows that reconstructing the lifecycle involves more than remembering a sequence of names. It requires understanding how questions, records and decisions relate, and how they can be revisited as available knowledge changes. The next section examines iteration, feedback and non-linear progression in the VCF in more depth.
 
 ## References
 

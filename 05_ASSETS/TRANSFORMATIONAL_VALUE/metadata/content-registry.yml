@@ -2355,6 +2355,7 @@ content:
     # 2026-12-28: owner approved paired objectives and introduction v0.1 (commit e9c28840172a28429fb0183834091cfc3763306a); §8.1 drafted in paired v0.2, for owner review before §8.2. No new terms, references, figures or asset IDs.
     # 2026-12-28: owner confirmed continuation to §8.2 after reaffirming enriched self-contained depth (design v0.19, commit 1e2939960759a387be5dbc8a210bd8c3a57d2661); paired v0.3 §8.2 drafted with three previously approved working definitions, architecture components and example. No new terms/references/assets; graphic production deferred; review before §8.3.
     # 2026-12-28: owner explicitly approved §8.2 (paired v0.3, commit a62d3260ca2ff500712134009695b5c8bf781528); paired v0.4 §8.3 drafted with ten complete source principles, practical implications, example and reasoned activity. No new terms/references/assets; no autonomous figure; review before §8.4.
+    # 2026-12-28: owner explicitly approved §8.3 (paired v0.4, commit 5b88e2fbf632b34e5485c0f4682588cbebb86922); paired v0.5 §8.4 drafted with ALIGN plus six phases, complete eight artefacts, traceability and explicit execution authorisation, application and solution. No new terms/references/assets; approved figure production deferred; review before §8.5.
 
   - content_id: TV-CASE-001
     content_type: case_study
