@@ -5,7 +5,7 @@ title: "Comprender la construcción de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.12
+version: 0.13
 created: 2026-12-27
 updated: 2026-12-28
 authors: []
@@ -843,6 +843,229 @@ Introduzcamos brevemente una situación distinta que nos acompañará más adela
 No sabemos todavía si la explicación que sospecha la dirección es correcta, ni qué intervención sería pertinente. Este contexto ficticio, independiente del caso de la tubería, ilustra cómo los fundamentos estudiados pueden suscitar preguntas también en sistemas de otra naturaleza. No constituye evidencia sobre el funcionamiento de una clínica real.
 
 En el capítulo 8 estudiaremos la arquitectura metodológica de VALUE: cómo orientar la comprensión de una situación, conectar conocimiento distribuido, formular y contrastar alternativas y fundamentar las decisiones, la acción y el aprendizaje. El propósito no será proporcionar una respuesta preestablecida para cada sistema, sino comprender cómo estructurar el esfuerzo de construir valor sin confundir la posibilidad de hacerlo con su realización.
+
+## Ejercicio de aplicación
+
+### De una necesidad a una propuesta fundamentada de construcción de valor
+
+El propósito de este ejercicio es integrar las distinciones estudiadas en el capítulo para elaborar un argumento que permita orientar la construcción de valor antes de diseñar una intervención. No se trata de elegir una tecnología ni de completar un proyecto, sino de justificar qué se pretende conseguir, para quién, cómo podría conseguirse, qué consecuencias habría que considerar y qué falta conocer para fundamentar una decisión.
+
+Puede realizarse individualmente o en grupo. Dedica, de forma orientativa, entre 45 y 60 minutos. Intenta responder a las ocho tareas antes de consultar la solución razonada y utiliza después la autoevaluación para revisar tus respuestas. No necesitas herramientas informáticas ni información externa.
+
+### Información del caso
+
+#### Caso I. La inspección de una tubería: una situación previa a la decisión
+
+En una red de agua, el responsable de mantenimiento necesita información diagnóstica adecuada y disponible a tiempo para fundamentar una decisión sobre el mantenimiento de una tubería. Se ha formulado la petición de «introducir inspección remota».
+
+Consideramos el modo actualmente utilizado, sin el cambio propuesto, como la situación de referencia que todavía debe delimitarse. Mantener ese modo no equivale a interrumpir el mantenimiento ni a prescindir de las medidas de seguridad existentes.
+
+Se identifican dos configuraciones candidatas para obtener y tratar imágenes:
+
+| Configuración | Actividades que contempla |
+|---|---|
+| A | Adquirir imágenes, transferirlas e interpretarlas mediante análisis remoto. |
+| B | Adquirir imágenes, conservarlas y recuperarlas posteriormente para su análisis. |
+
+Distingue la modalidad mediante la cual se realiza la inspección de la forma de gestionar y analizar las imágenes. No se ha establecido que las configuraciones sean accesibles, que el resultado deseado sea alcanzable mediante ellas, que hayan sido instaladas, utilizadas o autorizadas ni que satisfagan los criterios pertinentes. Se desconoce si las capacidades, las condiciones operativas, la calidad de la información y la coordinación permitirían obtenerla a tiempo. No se asigna a ninguna configuración un tiempo, importe económico, resultado de seguridad o beneficio observado.
+
+**Dato independiente para examinar la medición y la evaluación.** Supón que, en un ejemplo hipotético, se dispusiera de un registro fiable de ocho horas transcurridas desde la finalización de la inspección hasta que el informe estuviera disponible para el responsable de mantenimiento. Considera dos contextos alternativos con umbrales máximos establecidos previamente:
+
+| Contexto hipotético | Lectura del indicador | Umbral máximo |
+|---|---:|---:|
+| D1: planificación | 8 h | 24 h |
+| D2: decisión prioritaria | 8 h | 4 h |
+
+Este dato no corresponde al rendimiento de A ni de B. Los umbrales se estipulan únicamente para el ejercicio: no son plazos técnicos ni límites de seguridad. No se dispone de una medida de referencia, de calidad diagnóstica, de costes, de exposición o de efectos causales.
+
+#### Caso II. Dos modelos económicos independientes de la inspección
+
+Los siguientes juegos son ejemplos ficticios independientes entre sí y del caso de la tubería. En cada uno se considera una única transacción de una unidad y un recurso relevante. Las magnitudes son unidades monetarias comparables dentro de cada juego; no se incluyen costes adicionales, externalidades ni efectos no monetarios. No traslades estas cifras a la inspección.
+
+Recupera las magnitudes de 7.6: $W$ es la disposición a pagar del comprador, $O$ el coste de oportunidad del proveedor, $P$ el pago del comprador a la empresa y $R$ el pago de la empresa al proveedor. Los precios que aparecen en la tabla se han estipulado; no son un resultado de negociación determinado por el modelo.
+
+**Juego A: excedente conjunto y reparto entre tres participantes.**
+
+| Situación | $W$ | $O$ | $P$ | $R$ |
+|---|---:|---:|---:|---:|
+| Reparto A1 | 160 | 40 | 110 | 65 |
+| Reparto A2 | 160 | 40 | 95 | 75 |
+| Contraste A3 | 140 | 40 | — | — |
+
+En A3, la misma transacción sigue siendo factible y no se especifican los pagos.
+
+**Juego B: disponibilidad de una empresa alternativa.** La empresa original, que denotamos por $f$, permite una modalidad para la cual $W=160$ y $O=40$. Una empresa alternativa permite otra modalidad con $W=130$ y $O=40$ y se supone factible incluso en ausencia de la empresa original. El comprador, el proveedor y el recurso son los mismos; las empresas compiten por una única transacción y no hay pagos ni reparto determinados. Para interpretar la cota superior de apropiación se adopta el supuesto de negociación sin restricciones explicado en 7.6.
+
+### Tareas
+
+**1. Encuadrar el valor que se pretende construir (caso I).**
+
+Reformula la petición de introducir inspección remota como una necesidad y un resultado deseado que no presupongan la modalidad que conviene utilizar. Formula dos encuadres de valoración compatibles: uno centrado en el tiempo y el esfuerzo, y otro que considere la calidad diagnóstica, la seguridad y la continuidad. En cada uno, precisa el objeto de valoración, las partes interesadas, los criterios, la situación de referencia y el horizonte temporal.
+
+**2. Relacionar proceso, posibilidades y condiciones (caso I).**
+
+Dibuja o describe para cada configuración la relación entre el conocimiento, las capacidades, la oportunidad reconocida, las acciones candidatas, el resultado informacional y su posible uso. Identifica una dependencia y explica qué necesitarías conocer para evaluarla. ¿Qué puedes afirmar sobre el valor de disponer de una modalidad de inspección y qué necesitarías comprobar respecto de su utilización y sus resultados?
+
+**3. Comparar perspectivas y posibles efectos (caso I).**
+
+Completa el cuadro de trabajo. Considera las perspectivas individual, colectiva, organizativa y del sistema, identificando en cada caso la unidad o lente de análisis y los afectados pertinentes. Incluye al menos dos afectados diferentes, identifica una relación entre posibles efectos y señala a quiénes podría faltar representar.
+
+| Perspectiva y afectados | Objeto de valoración y criterio | Posible efecto | Horizonte | Estado del conocimiento y evidencia necesaria |
+|---|---|---|---|---|
+| Individual: … | … | … | … | … |
+| Colectiva: … | … | … | … | … |
+| Organizativa: … | … | … | … | … |
+| Del sistema: … | … | … | … | … |
+
+Puedes incorporar otras filas si lo necesitas. Explica por qué las relaciones que propones merecen examinarse y qué desacuerdos podrían surgir, sin tratarlos como opiniones recogidas ni sumar juicios no comparables.
+
+**4. Examinar la continuidad y la renovación de capacidades (caso I).**
+
+Compara el horizonte de la primera inspección y su decisión de mantenimiento con otro periodo posterior de nuevas necesidades de inspección. ¿Qué tendría que seguir funcionando para mantener un posible beneficio? ¿Qué condiciones, costes, riesgos, conocimientos o capacidades deberían revisarse para volver a construir valor? Indica qué evidencias permitirían examinar cada horizonte.
+
+**5. Distinguir creación, pérdida y reparto de valor económico (juego A).**
+
+Calcula el excedente conjunto y las apropiaciones del comprador, la empresa y el proveedor en A1 y A2. Comprueba el balance de cada reparto. Explica cómo cambia la situación de cada actor y si se produce creación conjunta adicional. Calcula el excedente de A3, compáralo con el anterior y explica qué conclusiones acerca de la pérdida de valor, el reparto o la equidad están justificadas y cuáles no.
+
+**6. Interpretar la aportación marginal y la apropiación (juego B).**
+
+Calcula el máximo valor económico conjunto factible con la empresa original disponible y sin ella. Determina su aportación marginal e interpreta la cota superior de apropiación bajo los supuestos del juego. ¿Podrían trasladarse directamente al juego B las apropiaciones de 45 o 20 unidades de la empresa del juego A? ¿Por qué no puedes utilizar el excedente monetario para resumir sin más efectos como la calidad diagnóstica, la seguridad o la continuidad del servicio?
+
+**7. Distinguir medición y evaluación (caso I).**
+
+Retoma el dato hipotético de ocho horas, independiente de las configuraciones. Identifica el criterio, el indicador, la lectura, los dos umbrales y la situación de referencia que necesitarías establecer. Interpreta el cumplimiento en cada contexto y explica qué no permite concluir esta medición. Propón otros tipos de evidencia que serían necesarios para comprender y evaluar las consecuencias.
+
+**8. Elaborar un argumento integrado antes de diseñar la intervención (caso I).**
+
+A partir de las tareas anteriores y del cuadro de efectos, elabora una síntesis razonada que incluya:
+
+- la necesidad y el resultado que se pretende conseguir, para quién y según qué criterios;
+- las configuraciones A y B y la modalidad de referencia, con las capacidades, condiciones, posibles contribuciones y consecuencias que interesa contrastar;
+- los beneficios, costes y riesgos para los distintos afectados, distinguidos de lo que ya se conoce;
+- las principales incertidumbres y las preguntas de evidencia que deberían resolverse;
+- un próximo paso de análisis que puedas justificar, considerando que podría ser necesario reformular el propósito, ampliar el conocimiento, estudiar un posible diseño, aplazar o no introducir el cambio.
+
+Distingue qué cuestiones siguen pendientes de decisión y qué actividades requerirían autorización. No se te pide elaborar un diseño técnico, prescribir una actuación de mantenimiento ni seleccionar una de las configuraciones.
+
+### Solución razonada
+
+Las siguientes respuestas constituyen una guía para revisar tu razonamiento. No son las únicas formulaciones aceptables: otras respuestas pueden ser adecuadas si justifican sus interpretaciones, respetan las condiciones del ejercicio y no convierten los supuestos en hechos.
+
+**1. Encuadre del valor.** La necesidad no es introducir una tecnología, sino disponer de información diagnóstica adecuada a tiempo para fundamentar una decisión de mantenimiento. Pueden formularse dos encuadres complementarios:
+
+| Dimensión | Encuadre centrado en tiempo y esfuerzo | Encuadre centrado en calidad, seguridad y continuidad |
+|---|---|---|
+| Objeto de valoración | El proceso para obtener información y su contribución a disponer de ella a tiempo. | La adecuación de la información para decidir y las posibles consecuencias de la inspección y las decisiones posteriores. |
+| Partes interesadas | Responsable de mantenimiento, personal de campo y equipo de análisis. | Responsable de mantenimiento, personal técnico, organización operadora, usuarios y otros terceros afectados. |
+| Criterios | Oportunidad del informe, esfuerzo y carga distribuida, preservando calidad diagnóstica y seguridad. | Calidad y oportunidad de información, condiciones de seguridad y consecuencias para el servicio; recursos necesarios. |
+| Referencia y horizonte | Modalidad sin cambio, durante la inspección y hasta la decisión. | Referencia comparable, durante la inspección y en el periodo pertinente de mantenimiento y servicio. |
+
+Los encuadres no son preferencias atribuidas a los actores ni evaluaciones realizadas. Ponen de manifiesto qué perspectivas y datos habría que recabar; no establecen que un plazo o una modalidad concreta resulten adecuados.
+
+**2. Proceso y condiciones.** Una representación posible relaciona la oportunidad de mejorar la información con el conocimiento necesario sobre el activo, las capacidades de adquirir e interpretar imágenes y las condiciones para producir información pertinente.
+
+- En A, las acciones candidatas de captación, transferencia y análisis remoto podrían contribuir a ese resultado si los registros fueran apropiados, los medios de transmisión estuvieran disponibles y el equipo tuviera capacidad para interpretarlos y coordinarlos con la decisión.
+- En B, la captación, conservación, recuperación y análisis posterior podrían ofrecer otra forma de obtener el resultado si se mantuvieran la integridad y compatibilidad de los registros y se pudiera completar el análisis cuando se necesita.
+
+Por ejemplo, una [dependencia](../../../glossary/es/dependencia.md) de A es la disponibilidad del medio de transmisión cuando hace falta. Para examinarla, habría que conocer las condiciones de comunicación, la posibilidad de transferir registros pertinentes y la capacidad del sistema para responder si el medio no está disponible. Este posible límite no demuestra que B sea accesible o adecuada; habría que comprobar también sus propias condiciones, entre ellas acceso, almacenamiento, recuperación, calidad, competencias y tiempo.
+
+Poseer un instrumento no demuestra una [capacidad del sistema](../../../glossary/es/capacidad-del-sistema.md) para utilizarlo en las condiciones requeridas. Identificar configuraciones candidatas no establece accesibilidad o alcanzabilidad. La disponibilidad de una modalidad adicional puede resultar valiosa por las posibilidades que ofrece, pero no equivale a haberla usado, obtenido información adecuada, realizado una reparación o evitado un fallo. Al valorar disponibilidad y resultados posteriores habría que distinguir esos objetos y evitar contabilizar dos veces el mismo posible beneficio.
+
+**3. Perspectivas y efectos cruzados.** Un posible cuadro de análisis, referido a una modalidad por contrastar con la referencia, es el siguiente:
+
+| Perspectiva y afectados | Objeto de valoración y criterio | Posible efecto | Horizonte | Estado del conocimiento y evidencia necesaria |
+|---|---|---|---|---|
+| Individual: persona del equipo de campo | Esfuerzo y exposición durante las tareas. | Posible reducción de la carga de una tarea o modificación de su exposición. | Inspección inicial. | Hipótesis; registros comparables de tareas, condiciones de trabajo y exposición. |
+| Colectiva: equipo de análisis | Carga de trabajo, coordinación y calidad del resultado conjunto. | Posible traslado de carga o necesidad de nuevos conocimientos. | Inicial y posteriores inspecciones. | Hipótesis; distribución de tiempos y tareas, capacidad efectiva, calidad y perspectivas de los integrantes. |
+| Organizativa: organización operadora | Utilización de recursos, coordinación y continuidad de operación. | Posibles cambios de costes, relaciones con proveedores y medios necesarios. | Inspección, decisión y mantenimiento posterior. | Hipótesis; recursos, requisitos, costes, responsabilidades y referencia comparable. |
+| Del sistema: relaciones entre inspección, operación y mantenimiento; usuarios y terceros como afectados | Continuidad del servicio e interdependencias. | Posibles efectos sobre actividades dependientes de la información y sobre usuarios. | Inicial y posterior. | Hipótesis; investigar relaciones, consecuencias de decisiones posteriores y perspectivas de afectados no representados. |
+
+Relacionar las dos primeras filas muestra un posible efecto cruzado: reducir una tarea de campo podría trasladar trabajo al equipo de análisis. Un integrante podría considerar favorable el cambio, mientras otro podría discrepar respecto de la nueva distribución. La perspectiva del sistema permite preguntar si esas relaciones afectan a la información oportuna y al funcionamiento del conjunto. No determina una valoración común ni convierte a los usuarios en la voz de todo el sistema. Las cuatro perspectivas son lentes de análisis, no cuatro actores excluyentes; el cuadro no permite sumar sus juicios o inferir que alguna parte ha ganado o perdido realmente.
+
+**4. Continuidad y renovación.** En el primer horizonte habría que comprobar si la información satisface los requisitos relativos a la decisión concreta, y cuáles han sido las condiciones, contribuciones, costes y consecuencias pertinentes. En el periodo posterior interesaría examinar si la información anterior sigue siendo útil para su propósito y si el sistema puede obtener otra información cuando surjan nuevas necesidades. Podría requerirse mantener o calibrar instrumentos, disponer de personas competentes, conservar o modificar procedimientos de análisis y coordinación, verificar compatibilidad de registros y afrontar cambios de recursos o dependencias.
+
+Un primer informe útil hipotético no demuestra que continúe el beneficio ni que se conserven las capacidades para producir informes posteriores. Registros pertinentes del primer resultado sustentarían el juicio inicial; evidencia durante el periodo posterior permitiría examinar la continuidad observada. Para valorar prospectivamente la sostenibilidad habría que examinar también las condiciones, riesgos y costes de mantener esos beneficios y la necesidad de aprendizaje o renovación. La compra de medios o la realización de una formación no acredita automáticamente una capacidad renovada.
+
+**5. Excedente, reparto y pérdida económica.** En el juego A, bajo los supuestos indicados:
+
+$$
+V=W-O,\qquad
+(W-P)+(P-R)+(R-O)=V.
+$$
+
+| Magnitud | A1 (u. m.) | A2 (u. m.) | Diferencia A2 − A1 |
+|---|---:|---:|---:|
+| Comprador, $W-P$ | $160-110=50$ | $160-95=65$ | +15 |
+| Empresa, $P-R$ | $110-65=45$ | $95-75=20$ | −25 |
+| Proveedor, $R-O$ | $65-40=25$ | $75-40=35$ | +10 |
+| Excedente conjunto, $W-O$ | **120** | **120** | **0** |
+
+Los pagos internos se cancelan en la suma. El comprador y el proveedor se apropian de más y la empresa de menos, pero el excedente conjunto no cambia: $15-25+10=0$. No se produce creación conjunta adicional y A2 no constituye una [mejora de Pareto](../../../glossary/es/mejora-de-Pareto.md) respecto de A1 en esas tres apropiaciones, pues la empresa empeora. Esto no establece cuál reparto es justo.
+
+Para A3:
+
+$$
+V'=140-40=100,\qquad V'-V=100-120=-20.
+$$
+
+La disminución de 20 unidades corresponde al excedente conjunto del modelo respecto de la referencia. Como no conocemos los pagos de A3, no se puede determinar la apropiación de cada actor. No es una pérdida empíricamente observada ni una medida universal de daño o de bienestar social; no autoriza una conclusión sobre la equidad de los repartos. Las magnitudes suponen una única transacción, sin otros costes, efectos externos o valoraciones no monetarias incorporados.
+
+**6. Aportación marginal y límite de apropiación.** En el juego distinto B, $N$ denota el conjunto de todos los actores y $v(S)$ el máximo valor conjunto factible del conjunto $S$ en el modelo. Con la empresa original $f$ disponible se comparan las dos opciones para una única transacción; sin ella permanece la empresa alternativa:
+
+$$
+v(N)=\max(160-40,\;130-40)=120,
+$$
+
+$$
+v(N\setminus\{f\})=130-40=90.
+$$
+
+Por tanto:
+
+$$
+AV(f)=120-90=30.
+$$
+
+Si la coalición restante puede obtener 90 sin $f$, y bajo el supuesto de negociación sin restricciones, atribuir más de 30 a la empresa original dejaría al resto por debajo del valor que podría obtener sin ella. Las 30 unidades constituyen una cota superior condicional, no una apropiación asegurada o una contribución causal medida. Las 45 unidades del reparto A1 superan la cota en este juego; las 20 de A2 no la superan, pero eso no demuestra que ese reparto sea realizable, estable o justo en B. No trasladamos repartos de un juego a otro.
+
+La [distribución del valor](../../../glossary/es/distribucion-del-valor.md) de la inspección comprende consecuencias que este modelo monetario no incorpora. Calidad diagnóstica, seguridad, carga y continuidad deben examinarse mediante sus propios criterios y evidencias; no pueden sumarse como dinero sin justificar su comparabilidad y la legitimidad de una eventual compensación.
+
+**7. Interpretación de la lectura.** El criterio es la oportunidad temporal de disponer del informe para decidir; el indicador, el intervalo entre el fin de la inspección y la disponibilidad del informe; la lectura hipotética, 8 h. Los dos umbrales, fijados de antemano, son los máximos de 24 y 4 horas:
+
+| Contexto | Comprobación | Juicio limitado al umbral |
+|---|---|---|
+| D1 | 8 ≤ 24 | Cumple. |
+| D2 | 8 > 4 | No cumple. |
+
+No es el tiempo de duración de la inspección ni una comparación con la modalidad sin cambio. No conocemos todavía un comparador pertinente, la calidad diagnóstica, la exposición del personal, los costes, riesgos ni las consecuencias posteriores. Una revisión técnica del informe, registros desagregados de tiempos y tareas, evaluaciones pertinentes de riesgos y registros monetarios comparables podrían informar preguntas adicionales. La ausencia de datos no demuestra ausencia de efectos. Una mejora o un efecto atribuible exigirían, además, evidencia apropiada para comparar o estudiar las causas. Ni el cumplimiento de un umbral ni este dato independiente permiten elegir A o B.
+
+**8. Argumento integrado.** Un argumento defendible podría formularse así:
+
+La cuestión que interesa explorar es cómo disponer de información diagnóstica adecuada a tiempo para el responsable de mantenimiento, atendiendo a los requisitos de calidad y seguridad, las condiciones de trabajo y las posibles consecuencias para el servicio. Las configuraciones A y B podrían contribuir al resultado, pero dependen de condiciones que todavía no se han comprobado. Su comparación requiere caracterizar la modalidad sin cambio y examinar no solo el tiempo de entrega, sino la capacidad de adquirir e interpretar imágenes, la calidad diagnóstica, los recursos, la exposición y las cargas de los equipos. 
+
+Podría haber beneficios o costes para diferentes personas y efectos cruzados, como un traslado de tareas del equipo de campo al de análisis. Siguen sin conocerse su existencia, magnitud, distribución y valoración. También faltan evidencias sobre la continuidad de las capacidades y los riesgos en horizontes posteriores. Por ello, sería razonable, dentro del ejercicio, estudiar si las necesidades, requisitos y posibilidades justifican profundizar en alguna configuración. Entre las preguntas pertinentes están qué información necesita realmente el responsable, si las capacidades están disponibles, si los registros son comparables y qué datos existen de la modalidad de referencia y de los afectados.
+
+El propósito o la modalidad podrían reformularse a medida que se adquiriese conocimiento. Este argumento no selecciona una alternativa, no declara segura la referencia ni recomienda suspender o modificar el mantenimiento. Tampoco autoriza diseñar, probar o ejecutar una intervención. Las decisiones sobre esas actividades, su alcance y condiciones corresponderían a las autoridades competentes en la situación que se estuviera estudiando.
+
+### Autoevaluación formativa
+
+Revisa tus respuestas en relación con los nueve objetivos de aprendizaje. Para cada comprobación puedes indicar «conseguido con justificación», «por revisar» o «aún no demostrado», y señalar qué parte de tu respuesta fundamenta el juicio. No es necesario agregar las comprobaciones en una nota global.
+
+| Objetivo de aprendizaje | Comprobación |
+|---|---|
+| 1. Encuadrar la valoración | He precisado el objeto, la necesidad, las partes interesadas, los criterios, la referencia y el horizonte sin predeterminar una solución. |
+| 2. Comprender la construcción de valor | He distinguido proceso, posibilidad, utilización, resultado y evidencia, sin contabilizar dos veces el mismo beneficio. |
+| 3. Relacionar necesidades y condiciones | He identificado contribuciones, capacidades, dependencias, alternativas y evidencia necesaria sin presuponer realizabilidad. |
+| 4. Contrastar perspectivas | He examinado perspectivas, efectos cruzados, posibles discrepancias y representación sin sumar juicios heterogéneos. |
+| 5. Examinar sostenibilidad y renovación | He considerado continuidad y renovación en horizontes distintos, y señalado condiciones, costes, riesgos y evidencias. |
+| 6. Aplicar el modelo de excedente | He calculado y reconciliado apropiaciones y excedentes, distinguido redistribución y reducción del excedente, y declarado los supuestos. |
+| 7. Interpretar la aportación marginal | He calculado la aportación marginal en el juego independiente e interpretado su cota condicional sin deducir reparto, equilibrio o equidad. |
+| 8. Distinguir medición y evaluación | He interpretado el mismo dato según umbrales contextuales y distinguido medición, evaluación, referencia y causalidad. |
+| 9. Formular un argumento integrado | He elaborado un argumento que interpreta el cuadro de efectos, considera la modalidad sin cambio, expresa incertidumbres y justifica un paso de análisis sin autorizar una actuación. |
+
+Si alguna respuesta está por revisar, fíjate especialmente en si has confundido una solución solicitada con una necesidad; la modalidad de inspección con la de gestión de imágenes; un candidato, un supuesto o una observación con una conclusión causal; o una medición parcial con la evaluación global. Comprueba que no has contabilizado dos veces el mismo posible beneficio, sumado valores heterogéneos, trasladado repartos entre juegos, tratado una reducción hipotética de excedente como una pérdida observada o interpretado una cota como una participación garantizada.
+
+**Pregunta de salida.** ¿Qué preguntas, evidencias y relaciones tendrías que coordinar para pasar de tu argumento de construcción de valor al diseño responsable de una posible intervención?
 
 ## Referencias
 

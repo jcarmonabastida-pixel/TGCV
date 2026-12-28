@@ -5,7 +5,7 @@ title: "Understanding Value Construction"
 language: en
 content_type: chapter
 status: draft
-version: 0.12
+version: 0.13
 created: 2026-12-27
 updated: 2026-12-28
 authors: []
@@ -843,6 +843,229 @@ Let us briefly introduce a different situation that we will encounter later. A f
 We do not yet know whether management's suspected explanation is correct or which intervention would be relevant. This fictional context, independent of the pipe case, illustrates how the foundations we have studied can raise questions in systems of a different nature. It is not evidence about the functioning of a real clinic.
 
 In Chapter 8 we will study the methodological architecture of VALUE: how to guide understanding of a situation, connect distributed knowledge, formulate and test alternatives, and substantiate decisions, action and learning. The aim will not be to provide a predetermined answer for each system, but to understand how to structure the effort to construct value without confusing its possibility with its realisation.
+
+## Application exercise
+
+### From a need to a reasoned value-construction proposal
+
+The purpose of this exercise is to bring together the distinctions studied in the chapter and develop an argument that can guide value construction before an intervention is designed. The task is not to select a technology or complete a project, but to justify what is intended, for whom, how it might be achieved, which consequences need consideration and what remains to be understood before a decision can be justified.
+
+Work individually or in a group. Allow roughly 45–60 minutes. Attempt the eight tasks before consulting the reasoned solution, then use the self-assessment to review your answers. You do not need software or external materials.
+
+### Case information
+
+#### Case I. Inspecting a pipe: a pre-decision situation
+
+In a water network, the maintenance decision-maker needs adequate diagnostic information available in time to support a decision about maintaining a pipe. A request to “introduce remote inspection” has been made.
+
+We consider the current mode, without the proposed change, as the reference situation still to be characterised. Retaining that mode does not mean interrupting maintenance or dispensing with existing safety measures.
+
+Two candidate configurations have been identified for obtaining and handling images:
+
+| Configuration | Activities envisaged |
+|---|---|
+| A | Acquire images, transfer them and interpret them through remote analysis. |
+| B | Acquire images, retain them and retrieve them later for analysis. |
+
+Distinguish the inspection modality from the way images are handled and analysed. It has not been established that the configurations are accessible, that the desired outcome is reachable through them, that they have been installed, used or authorised, or that they satisfy relevant criteria. Whether the capabilities, operating conditions, information quality and coordination enable timely information is unknown. No configuration is assigned a time, monetary amount, safety outcome or observed benefit.
+
+**Independent datum for examining measurement and evaluation.** Suppose that, in a hypothetical example, there were a reliable record of eight elapsed hours from completion of inspection to report availability for the maintenance decision-maker. Consider two alternative contexts with maximum times specified in advance:
+
+| Hypothetical context | Indicator reading | Maximum threshold |
+|---|---:|---:|
+| D1: planning | 8 h | 24 h |
+| D2: priority decision | 8 h | 4 h |
+
+This datum does not describe the performance of A or B. The thresholds are stipulated solely for the exercise: they are not technical deadlines or safety limits. No measurement of the reference situation, diagnostic quality, cost, exposure or causal effects is available.
+
+#### Case II. Two economic models independent of the inspection
+
+The following games are fictitious examples, independent of one another and of the pipe case. Each involves a single transaction of one unit and one relevant resource. The magnitudes are comparable monetary units within each game; no additional costs, externalities or non-monetary effects are included. Do not transfer these figures to the inspection.
+
+Recall the magnitudes in 7.6: $W$ is the buyer's willingness to pay, $O$ the supplier's opportunity cost, $P$ the buyer's payment to the firm and $R$ the firm's payment to the supplier. Prices appearing in the table are stipulated; they are not a bargaining outcome determined by the model.
+
+**Game A: joint surplus and allocation among three participants.**
+
+| Situation | $W$ | $O$ | $P$ | $R$ |
+|---|---:|---:|---:|---:|
+| Allocation A1 | 160 | 40 | 110 | 65 |
+| Allocation A2 | 160 | 40 | 95 | 75 |
+| Contrast A3 | 140 | 40 | — | — |
+
+In A3, the same transaction remains feasible and payments are unspecified.
+
+**Game B: availability of an alternative firm.** The original firm, denoted by $f$, enables a modality for which $W=160$ and $O=40$. An alternative firm enables another modality with $W=130$ and $O=40$, stipulated to be feasible even in the original firm's absence. The buyer, supplier and resource remain the same; the firms compete for a single transaction and no payments or allocation are specified. To interpret the upper bound on capture, adopt the unrestricted-bargaining assumption explained in 7.6.
+
+### Tasks
+
+**1. Frame the value to be constructed (Case I).**
+
+Reframe the request to introduce remote inspection as a need and intended outcome that do not presuppose the modality that should be used. Formulate two compatible evaluation frames: one focused on time and effort, and another considering diagnostic quality, safety and continuity. In each, specify the object of evaluation, stakeholders, criteria, reference situation and time horizon.
+
+**2. Relate process, possibilities and conditions (Case I).**
+
+For each configuration, sketch or describe a relationship between knowledge, capabilities, the opportunity identified, candidate actions, the informational outcome and its possible use. Identify a dependency and explain what you would need to know to evaluate it. What can you state about the value of having an inspection modality available, and what would you need to establish about its use and outcomes?
+
+**3. Compare perspectives and possible effects (Case I).**
+
+Complete the working table. Consider the individual, collective, organisational and system perspectives, identifying in each case the unit or analytical lens and the relevant affected parties. Include at least two different affected parties, identify a relationship between possible effects and indicate whose perspective might be missing.
+
+| Perspective and affected parties | Object of evaluation and criterion | Possible effect | Horizon | State of knowledge and evidence required |
+|---|---|---|---|---|
+| Individual: … | … | … | … | … |
+| Collective: … | … | … | … | … |
+| Organisational: … | … | … | … | … |
+| System: … | … | … | … | … |
+
+Add rows if needed. Explain why the relationships you propose warrant investigation and what disagreements might arise, without treating them as elicited opinions or adding incomparable judgements together.
+
+**4. Examine continuation and capability renewal (Case I).**
+
+Compare the horizon of the initial inspection and maintenance decision with a later period of subsequent inspection needs. What would need to continue working to sustain a possible benefit? What conditions, costs, risks, knowledge or capabilities should be reconsidered to construct value again? Identify evidence that would help examine each horizon.
+
+**5. Distinguish economic value creation, loss and allocation (Game A).**
+
+Calculate joint surplus and buyer, firm and supplier captures in A1 and A2. Check the balance of each allocation. Explain how each actor's situation changes and whether additional joint value is created. Calculate A3's surplus, compare it with the previous maximum and explain what can and cannot be concluded about value loss, allocation or equity.
+
+**6. Interpret marginal contribution and capture (Game B).**
+
+Calculate the maximum feasible joint economic value with the original firm available and without it. Determine the firm's marginal contribution and interpret the upper bound on capture under the game assumptions. Could the firm's captures of 45 or 20 units in Game A be transferred directly to Game B? Why cannot the monetary surplus simply be used to summarise effects such as diagnostic quality, safety or service continuity?
+
+**7. Distinguish measurement from evaluation (Case I).**
+
+Return to the hypothetical eight-hour datum, independent of the configurations. Identify the criterion, indicator, reading, two thresholds and the reference situation you would need to establish. Interpret whether the threshold is met in each context and explain what this measurement does not establish. Propose other types of evidence needed to understand and evaluate the consequences.
+
+**8. Develop an integrated argument before designing the intervention (Case I).**
+
+Drawing on the preceding tasks and the effects table, develop a reasoned synthesis that includes:
+
+- the need and intended outcome, for whom and according to which criteria;
+- configurations A and B and the reference modality, with the capabilities, conditions, possible contributions and consequences to be investigated;
+- benefits, costs and risks for different affected parties, distinguished from what is already known;
+- important uncertainties and the evidential questions that need to be resolved;
+- a justified next analytical step, considering that it may be necessary to reframe the purpose, increase understanding, examine a possible design, defer or not introduce the change.
+
+Distinguish the questions still awaiting a decision from activities requiring authorisation. You are not asked to develop a technical design, prescribe a maintenance action or select a configuration.
+
+### Reasoned solution
+
+The following responses provide guidance for reviewing your reasoning. They are not the only acceptable formulations: other responses may be appropriate if they justify their interpretations, respect the exercise conditions and do not turn assumptions into facts.
+
+**1. Framing value.** The need is not to introduce a technology, but to have timely, adequate diagnostic information on which to base a maintenance decision. Two complementary frames might be:
+
+| Dimension | Frame focused on time and effort | Frame focused on quality, safety and continuity |
+|---|---|---|
+| Object of evaluation | The process of obtaining information and its contribution to making that information available on time. | The adequacy of information for the decision and possible consequences of inspection and subsequent decisions. |
+| Stakeholders | Maintenance decision-maker, field workers and analysis team. | Maintenance decision-maker, technical personnel, operating organisation, users and other affected third parties. |
+| Criteria | Report timeliness, effort and distribution of workload, while preserving diagnostic quality and safety. | Information quality and timeliness, safety conditions and consequences for service; required resources. |
+| Reference and horizon | No-change modality, during inspection and until the decision. | Comparable reference, during inspection and over the relevant maintenance and service period. |
+
+The frames are neither preferences attributed to the actors nor completed evaluations. They help identify perspectives and data to be collected; they do not establish that a particular deadline or modality is appropriate.
+
+**2. Process and conditions.** One possible representation connects the opportunity to improve information with the necessary knowledge of the asset, the capabilities for acquiring and interpreting images and the conditions for producing relevant information.
+
+- In A, the candidate actions of acquisition, transfer and remote analysis might contribute to the outcome if the records were appropriate, transmission means available and the team able to interpret the records and coordinate its work with the decision.
+- In B, acquisition, retention, retrieval and later analysis might provide another way of obtaining the outcome if record integrity and compatibility were maintained and analysis could be completed when needed.
+
+For example, one [dependency](../../../glossary/en/dependency.md) of A is the availability of transmission means when required. Examining it would require understanding communications conditions, whether relevant records can be transferred, and the system's capability to respond when those means are unavailable. This possible limitation establishes neither accessibility nor adequacy of B; its own conditions would also have to be checked, including access, storage, retrieval, quality, skills and timing.
+
+Possessing an instrument does not demonstrate a [system capability](../../../glossary/en/system-capability.md) to use it under the required conditions. Identifying candidate configurations establishes neither accessibility nor reachability. Having an additional modality available may be valuable for the possibilities it offers, but is not equivalent to having used it, obtained adequate information, carried out a repair or averted a failure. In evaluating availability and later outcomes, we need to distinguish those objects and avoid counting the same possible benefit twice.
+
+**3. Perspectives and cross-effects.** One possible analytical table, concerning a modality to be compared with the reference, is:
+
+| Perspective and affected parties | Object of evaluation and criterion | Possible effect | Horizon | State of knowledge and evidence required |
+|---|---|---|---|---|
+| Individual: member of the field team | Effort and exposure during tasks. | Possible reduction in one task's workload or change in exposure. | Initial inspection. | Hypothesis; comparable task, working condition and exposure records. |
+| Collective: analysis team | Workload, coordination and joint outcome quality. | Possible shift of workload or new knowledge requirements. | Initial and subsequent inspections. | Hypothesis; distribution of time and tasks, actual capability, quality and members' perspectives. |
+| Organisational: operating organisation | Resource use, coordination and operational continuity. | Possible changes in costs, supplier relationships and requirements for means. | Inspection, decision and subsequent maintenance. | Hypothesis; resources, requirements, costs, responsibilities and comparable reference. |
+| System: relations between inspection, operation and maintenance; users and third parties as affected parties | Service continuity and interdependencies. | Possible effects on activities that depend on the information and on users. | Initial and later. | Hypothesis; examine relationships, consequences of later decisions and perspectives of unrepresented affected parties. |
+
+Connecting the first two rows reveals a possible cross-effect: reducing one field task could shift work to the analysis team. One member might welcome the change while another might disagree about the new distribution. The system perspective enables us to ask whether these relationships affect timely information and the functioning of the whole. It does not determine a shared evaluation or turn service users into the voice of the entire system. The four perspectives are analytical lenses, not four mutually exclusive actors; the table neither enables their judgements to be added nor establishes that any party has actually gained or lost.
+
+**4. Continuation and renewal.** In the first horizon we would need to establish whether the information meets the requirements of the particular decision and examine relevant conditions, contributions, costs and consequences. In the later period we would examine whether the earlier information remains useful for its purpose and whether the system can obtain further information as new needs arise. This might require maintaining or calibrating instruments, having skilled people available, retaining or changing analysis and coordination procedures, checking record compatibility and dealing with changing resources or dependencies.
+
+A hypothetical useful first report establishes neither continuation of benefit nor retention of the capabilities to produce subsequent reports. Relevant records of the initial outcome would support the initial judgement; evidence during the later period would enable observed continuation to be examined. To assess prospective sustainability, we would also need to investigate the conditions, risks and costs of sustaining benefits and the need for learning or renewal. Purchasing means or conducting training does not automatically establish renewed capability.
+
+**5. Surplus, allocation and economic loss.** In Game A, under the stated assumptions:
+
+$$
+V=W-O,\qquad
+(W-P)+(P-R)+(R-O)=V.
+$$
+
+| Magnitude | A1 (m.u.) | A2 (m.u.) | Difference A2 − A1 |
+|---|---:|---:|---:|
+| Buyer, $W-P$ | $160-110=50$ | $160-95=65$ | +15 |
+| Firm, $P-R$ | $110-65=45$ | $95-75=20$ | −25 |
+| Supplier, $R-O$ | $65-40=25$ | $75-40=35$ | +10 |
+| Joint surplus, $W-O$ | **120** | **120** | **0** |
+
+Internal payments cancel in the sum. The buyer and supplier capture more and the firm less, yet the joint surplus remains unchanged: $15-25+10=0$. No additional joint economic value is created and A2 is not a [Pareto improvement](../../../glossary/en/Pareto-improvement.md) over A1 on those three captures, because the firm is worse off. This does not establish which allocation is fair.
+
+For A3:
+
+$$
+V'=140-40=100,\qquad V'-V=100-120=-20.
+$$
+
+The 20-unit decrease concerns joint surplus in the model relative to the reference. As A3's payments are unknown, each actor's capture cannot be established. It is not an empirically observed loss or a universal measure of harm or social welfare; no conclusion about equity of allocations follows. These magnitudes assume one transaction, without incorporating other costs, external effects or non-monetary evaluations.
+
+**6. Marginal contribution and the capture bound.** In the separate Game B, $N$ denotes the set of all actors and $v(S)$ the maximum feasible joint value of set $S$ in the model. With the original firm $f$ available, compare the two options for a single transaction; without it, the alternative firm remains:
+
+$$
+v(N)=\max(160-40,\;130-40)=120,
+$$
+
+$$
+v(N\setminus\{f\})=130-40=90.
+$$
+
+Therefore:
+
+$$
+AV(f)=120-90=30.
+$$
+
+If the remaining coalition can obtain 90 without $f$, then, under unrestricted bargaining, allocating more than 30 to the original firm would leave the others below the value they could obtain without it. The 30 units are a conditional upper bound, not a guaranteed capture or a measured causal contribution. The 45 units in allocation A1 exceed the bound in this game; A2's 20 units do not exceed it, but that does not establish that the allocation is attainable, stable or fair in B. Allocations cannot be transferred from one game to the other.
+
+The [distribution of value](../../../glossary/en/value-distribution.md) in inspection includes consequences that this monetary model does not incorporate. Diagnostic quality, safety, workload and continuity need examination against their own criteria and evidence; they cannot be added as money without justifying comparability and the legitimacy of any compensation.
+
+**7. Interpreting the reading.** The criterion is timeliness of report availability for the decision; the indicator is the interval from inspection completion to report availability; the hypothetical reading is 8 h. The two thresholds, specified in advance, are maxima of 24 and 4 hours:
+
+| Context | Check | Judgement limited to the threshold |
+|---|---|---|
+| D1 | 8 ≤ 24 | Meets it. |
+| D2 | 8 > 4 | Does not meet it. |
+
+This is neither the duration of inspection itself nor a comparison with the no-change modality. We do not yet know a relevant comparator, diagnostic quality, staff exposure, costs, risks or subsequent consequences. A technical review of the report, disaggregated time and task records, relevant risk assessments and comparable monetary records could inform further questions. Absence of data does not establish absence of effects. An improvement or attributable effect would additionally require appropriate evidence for comparing outcomes or examining their causes. Neither meeting a threshold nor the independent datum enables selection between A and B.
+
+**8. Integrated argument.** A defensible argument might be formulated as follows:
+
+The value question worth investigating is how to provide timely, adequate diagnostic information to the maintenance decision-maker, attending to quality and safety requirements, working conditions and potential consequences for service. Configurations A and B might contribute to the outcome, but depend on conditions that have not yet been established. Comparing them requires characterising the no-change modality and examining not just delivery time but image acquisition and interpretation capability, diagnostic quality, resources, exposure and team workloads.
+
+Benefits or costs could fall on different people, and cross-effects might arise, such as a shift of work from field personnel to the analysis team. Whether such effects exist, their magnitude, distribution and evaluation remain unknown. Evidence about capability continuation and risks over later horizons is also missing. It would therefore be reasonable within the exercise to investigate whether the needs, requirements and possibilities justify examining a configuration further. Relevant questions include what information the decision-maker actually needs, whether the capabilities are available, whether records are comparable and what evidence exists of the reference modality and affected parties.
+
+The purpose or modality might be reframed as understanding increases. This argument neither selects an alternative, declares the reference modality safe nor recommends suspending or changing maintenance. Nor does it authorise designing, testing or executing an intervention. Decisions about those activities, their scope and conditions would belong to those with the relevant authority in the situation being examined.
+
+### Formative self-assessment
+
+Review your responses in relation to the nine learning objectives. For each check you can mark “achieved with reasons”, “needs revision” or “not yet demonstrated”, and identify the part of your answer that supports the judgement. There is no need to aggregate the checks into an overall score.
+
+| Learning objective | Check |
+|---|---|
+| 1. Frame an evaluation | I specified the object, need, stakeholders, criteria, reference and time horizon without predetermining a solution. |
+| 2. Understand value construction | I distinguished process, possibility, use, outcome and evidence, without counting the same benefit twice. |
+| 3. Relate needs and conditions | I identified contributions, capabilities, dependencies, alternatives and evidential needs without assuming feasibility. |
+| 4. Compare perspectives | I examined perspectives, cross-effects, possible disagreements and representation without adding heterogeneous judgements. |
+| 5. Examine sustainability and renewal | I considered continuation and renewal over different horizons and identified conditions, costs, risks and evidence. |
+| 6. Apply the surplus model | I calculated and reconciled captures and surpluses, distinguished redistribution from a reduction in surplus, and stated assumptions. |
+| 7. Interpret marginal contribution | I calculated marginal contribution in the separate game and interpreted the conditional bound without inferring allocation, equilibrium or equity. |
+| 8. Distinguish measurement and evaluation | I interpreted the same datum against contextual thresholds and distinguished measurement, evaluation, comparison reference and causality. |
+| 9. Formulate an integrated argument | I produced an argument interpreting the effects table, considering the unchanged modality, recognising uncertainties and justifying an analytical step without authorising action. |
+
+If any answer needs revision, pay particular attention to whether you have confused a requested solution with a need; the inspection modality with image handling; a candidate, assumption or observation with a causal conclusion; or a partial measurement with an overall evaluation. Check that you have not counted the same possible benefit twice, added heterogeneous values, transferred allocations between games, treated a hypothetical reduction in surplus as an observed loss, or interpreted a bound as a guaranteed share.
+
+**Exit question.** Which questions, evidence and relationships would you need to coordinate to move from your value-construction argument to the responsible design of a possible intervention?
 
 ## References
 
