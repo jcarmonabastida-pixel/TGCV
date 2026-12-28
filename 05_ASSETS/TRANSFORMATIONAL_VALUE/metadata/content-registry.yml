@@ -2260,6 +2260,42 @@ content:
       es: approved
       en: approved
 
+  - content_id: TV-TERM-045
+    content_type: glossary_entry
+    term:
+      es: "oportunidad de valor"
+      en: "value opportunity"
+    paths:
+      es: glossary/es/oportunidad-de-valor.md
+      en: glossary/en/value-opportunity.md
+    status:
+      es: approved
+      en: approved
+
+  - content_id: TV-TERM-046
+    content_type: glossary_entry
+    term:
+      es: "marco de construcción de valor (VCF)"
+      en: "Value Construction Framework (VCF)"
+    paths:
+      es: glossary/es/marco-de-construccion-de-valor.md
+      en: glossary/en/value-construction-framework.md
+    status:
+      es: approved
+      en: approved
+
+  - content_id: TV-TERM-047
+    content_type: glossary_entry
+    term:
+      es: "modelo del sistema de valor (VSM)"
+      en: "Value System Model (VSM)"
+    paths:
+      es: glossary/es/modelo-del-sistema-de-valor.md
+      en: glossary/en/value-system-model.md
+    status:
+      es: approved
+      en: approved
+
   - content_id: TV-CASE-001
     content_type: case_study
     title:

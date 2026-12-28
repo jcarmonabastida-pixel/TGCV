@@ -1303,3 +1303,94 @@ terms:
     related_terms: [TV-TERM-005, TV-TERM-007, TV-TERM-020, TV-TERM-028, TV-TERM-029, TV-TERM-030, TV-TERM-031]
     status: approved
     notes: "Owner-approved bilingual methodological working definition for the book, 2026-12-27; not a new Core ontological definition, scientific validation, or publication approval. Chapter 7 first-use and chapter-record links pending manuscript drafting."
+
+  - term_id: TV-TERM-045
+    concept: value_opportunity
+    preferred:
+      es: "oportunidad de valor"
+      en: "value opportunity"
+    definition:
+      es: "Situación contextualizada en la que existe una posibilidad plausible de construir valor y que requiere comprensión, capacidades, hipótesis y contraste."
+      en: "A situation understood in its context, in which value could plausibly be constructed and which requires understanding, capabilities, hypotheses and testing."
+    accepted_synonyms:
+      es: []
+      en: []
+    review_status: author_approved
+    avoid_or_distinctions:
+      es:
+        - "Es la unidad principal de trabajo de una intervención VALUE, no una necesidad, síntoma o petición de solución aislados, ni una solución o beneficio demostrado."
+        - "La plausibilidad no implica que exista una transformación candidata única o accesible, un valor potencial cuantificado, autorización o realización."
+        - "Una oportunidad puede dar lugar a distintas alternativas o concluir que no conviene intervenir."
+      en:
+        - "It is the main unit of work in a VALUE intervention, not an isolated need, symptom or request for a solution, nor a demonstrated solution or benefit."
+        - "Plausibility does not imply a single or accessible candidate transformation, quantified potential value, authorisation or realisation."
+        - "An opportunity can lead to different alternatives or to a conclusion that intervention is not warranted."
+    first_use_guidance:
+      es: "Introducir como definición de trabajo explícita en 8.2 y enlazar el glosario; desarrollar descubrimiento y delimitación en el capítulo 10."
+      en: "Introduce as an explicit working definition in 8.2 and link the glossary; develop opportunity discovery and framing in Chapter 10."
+    source_and_review:
+      source: "VALUE-STANDARD-ARCH-001 v0.4, 05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md, §2 (ES exact); TV-CH-08-SOURCE-MAP-001; TV-CH-08-DESIGN-001 §2.3.2 (C8-TERM-CAND-01, EN equivalent and distinctions); owner-approved proposal commit 7250f05858a2789f93231dd18b6abd5b81cc5ab2."
+      review_status: author_approved
+    related_terms: [TV-TERM-002, TV-TERM-005, TV-TERM-007, TV-TERM-023, TV-TERM-024, TV-TERM-029, TV-TERM-044]
+    status: approved
+    notes: "Owner-approved bilingual methodological working definition for the book, 2026-12-28; not a new Core ontological definition, scientific validation, or publication approval. Chapter 8 first-use and chapter-record links pending manuscript drafting."
+
+  - term_id: TV-TERM-046
+    concept: value_construction_framework
+    preferred:
+      es: "marco de construcción de valor (VCF)"
+      en: "Value Construction Framework (VCF)"
+    definition:
+      es: "Proceso operativo que guía la intervención desde la comprensión de una oportunidad hasta la acción y el aprendizaje."
+      en: "The operational process that guides an intervention from understanding an opportunity through to action and learning."
+    accepted_synonyms:
+      es: []
+      en: []
+    review_status: author_approved
+    avoid_or_distinctions:
+      es:
+        - "Conservar el nombre original Value Construction Framework y la sigla VCF. El VCF es el proceso operativo dentro del marco metodológico VALUE, no un sinónimo de VALUE, de VSM o de la arquitectura integradora."
+        - "ALIGN es entrada y gobernanza, DECIDE explícito y ACT está condicionado a autorización de ejecución explícita. El proceso admite revisiones y detención legítima; acción y aprendizaje no implican completar obligatoriamente el ciclo."
+      en:
+        - "Retain the original name Value Construction Framework and the abbreviation VCF. VCF is the operational process within the VALUE methodological framework, not a synonym for VALUE, VSM or the integrating architecture."
+        - "ALIGN is entry and governance, DECIDE is explicit, and ACT is conditional upon explicit execution authorisation. The process permits revisiting and legitimate stopping; action and learning do not imply obligatory completion of the lifecycle."
+    first_use_guidance:
+      es: "Introducir como definición de trabajo explícita en 8.2 y enlazar el glosario; desarrollar ciclo y puertas en 8.4–6."
+      en: "Introduce as an explicit working definition in 8.2 and link the glossary; develop the lifecycle and decision gates in 8.4–6."
+    source_and_review:
+      source: "VALUE-STANDARD-ARCH-001 v0.4, 05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md, §2 (ES exact); TV-CH-08-SOURCE-MAP-001; TV-CH-08-DESIGN-001 §2.3.2 (C8-TERM-CAND-02, EN equivalent and distinctions); owner-approved proposal commit 7250f05858a2789f93231dd18b6abd5b81cc5ab2. See also Lifecycle §4."
+      review_status: author_approved
+    related_terms: [TV-TERM-044, TV-TERM-045, TV-TERM-047]
+    status: approved
+    notes: "Owner-approved bilingual methodological working definition for the book, 2026-12-28; not a new Core ontological definition, scientific validation, or publication approval. Chapter 8 first-use and chapter-record links pending manuscript drafting."
+
+  - term_id: TV-TERM-047
+    concept: value_system_model
+    preferred:
+      es: "modelo del sistema de valor (VSM)"
+      en: "Value System Model (VSM)"
+    definition:
+      es: "Modelo del sistema que se estudia: propósito, actores, necesidades, capacidades, conocimiento, relaciones, flujos, restricciones y resultados."
+      en: "A model of the system under study: purpose, actors, needs, capabilities, knowledge, relationships, flows, constraints and outcomes."
+    accepted_synonyms:
+      es: []
+      en: []
+    review_status: author_approved
+    avoid_or_distinctions:
+      es:
+        - "Conservar el nombre original Value System Model y la sigla VSM. Representa el sistema pertinente a la oportunidad; no es una entidad distinta del sistema de interés, un sistema que posea juicios de valor propios o una función cuantitativa de valor."
+        - "Un único modelo puede actualizarse y distinguir situaciones actuales y propuestas; sus vistas comparten los elementos subyacentes y no son modelos independientes."
+        - "No equivale a la realidad, al VCF o a un formalismo TGCV; no es una representación exhaustiva o verificada por ser gráfica. La ontología formal sigue pendiente."
+      en:
+        - "Retain the original name Value System Model and the abbreviation VSM. It represents the system relevant to the opportunity; it is not an entity separate from the system of interest, a system with value judgements of its own or a quantitative value function."
+        - "One model can be updated and distinguish current from proposed situations; its views share underlying elements and are not independent models."
+        - "It is not the reality, VCF or a formal TGCV model; a graphical representation is not necessarily exhaustive or verified. The formal ontology remains open."
+    first_use_guidance:
+      es: "Introducir como definición de trabajo explícita en 8.2 y enlazar el glosario; desarrollar modelado y vistas en el capítulo 11."
+      en: "Introduce as an explicit working definition in 8.2 and link the glossary; develop modelling and views in Chapter 11."
+    source_and_review:
+      source: "VALUE-STANDARD-ARCH-001 v0.4, 05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md, §2 (ES exact); TV-CH-08-SOURCE-MAP-001; TV-CH-08-DESIGN-001 §2.3.2 (C8-TERM-CAND-03, EN equivalent and distinctions); owner-approved proposal commit 7250f05858a2789f93231dd18b6abd5b81cc5ab2. See also Lifecycle §§5,6 A3,12.3 and VALUE-ARTIFACT-SPECS-001 v0.1 §5."
+      review_status: author_approved
+    related_terms: [TV-TERM-002, TV-TERM-003, TV-TERM-005, TV-TERM-007, TV-TERM-008, TV-TERM-010, TV-TERM-012, TV-TERM-028, TV-TERM-044, TV-TERM-045, TV-TERM-046]
+    status: approved
+    notes: "Owner-approved bilingual methodological working definition for the book, 2026-12-28; not a new Core ontological definition, scientific validation, or publication approval. Chapter 8 first-use and chapter-record links pending manuscript drafting."

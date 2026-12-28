@@ -1,7 +1,7 @@
 # Capítulo 8 — Mapa de fuentes, alcance y reconciliación terminológica / Chapter 8 — Source map, scope and terminology reconciliation
 
 **ID:** TV-CH-08-SOURCE-MAP-001  
-**Versión:** 0.2  
+**Versión:** 0.3  
 **Fecha:** 2026-12-28  
 **Estado:** APROBADO POR DIRECCIÓN — mapa de fuentes, alcance y orientación terminológica; autoriza iniciar la propuesta de diseño didáctico, no redacción, registro definitivo de nuevos términos ni publicación.  
 **Baseline:** `09480c5e7e2c7fb04ef5c7e71161c274a83c7563` — cierre editorial bilingüe del capítulo 7, manuscritos v0.15.  
@@ -99,3 +99,15 @@ Preservar L §12 íntegro: comprobaciones jurídicas y disponibilidad del nombre
 Dirección respondió «Sí» a la solicitud expresa de aprobación del mapa de fuentes y alcance conceptual de CH08, propuesta v0.1 en commit `f9e37881599b24c12eb45dafd0c311cc9b5e7498`. Quedan aprobados el alcance de los nueve apartados ES/EN, la jerarquía y los límites de las fuentes rectoras, la orientación de candidatos terminológicos y la disposición propuesta para tratar los documentos metodológicos internos como tales en la bibliografía coordinada (sin atribuirles naturaleza de publicaciones científicas ni acceso público). Se preservan las 17 obligaciones heredadas y su alcance; ninguna tiene anclaje primario en CH08, ninguna se cierra ni cambia de destino. El caso de la clínica permanece exclusivamente ficticio; no se altera el Core, VALUE ni las fuentes de Parte I.
 
 La disposición bibliográfica aprobada tendrá implementación y verificación antes de la redacción: deberá conservar identidad, versión, procedencia, anclas bilingües y condición documental, sin inventar metadatos ni presuponer publicación. Los nuevos términos candidatos se revisarán de modo expreso durante el diseño de los apartados pertinentes; esta aprobación no autoriza altas automáticas. Se inicia el [diseño didáctico de CH08](TV_CH_08_DIDACTIC_DESIGN_v0.1.md), con propósito y objetivos (§2.1) como primera propuesta de revisión, conforme al precedente CH07. La aprobación del diseño y la autorización de manuscritos siguen siendo decisiones separadas.
+
+## 9. Resolución de candidatos terminológicos / Resolution — 2026-12-28
+
+Dirección respondió «Sí» a la solicitud conjunta explícita de aprobación de las tres definiciones metodológicas bilingües de 8.2, incorporación al glosario, disposición provisional de Value Architecture, CCV e IVS y diseño particular incluido su boceto conceptual, presentada en [TV-CH-08-DESIGN-001 v0.4](TV_CH_08_DIDACTIC_DESIGN_v0.1.md), commit `7250f05858a2789f93231dd18b6abd5b81cc5ab2`. Las primeras tres candidaturas quedan resueltas mediante la incorporación a [terminología](../terminology.yml), [registro de contenidos](../content-registry.yml) y al glosario bilingüe:
+
+| Candidato | Término | Glosario ES / EN |
+|---|---|---|
+| C8-TERM-CAND-01 | TV-TERM-045 · oportunidad de valor / value opportunity | [ES](../../glossary/es/oportunidad-de-valor.md) · [EN](../../glossary/en/value-opportunity.md) |
+| C8-TERM-CAND-02 | TV-TERM-046 · marco de construcción de valor (VCF) / Value Construction Framework (VCF) | [ES](../../glossary/es/marco-de-construccion-de-valor.md) · [EN](../../glossary/en/value-construction-framework.md) |
+| C8-TERM-CAND-03 | TV-TERM-047 · modelo del sistema de valor (VSM) / Value System Model (VSM) | [ES](../../glossary/es/modelo-del-sistema-de-valor.md) · [EN](../../glossary/en/value-system-model.md) |
+
+Se conservan literalmente las formulaciones fuente ES (Lifecycle v0.4 §2) y equivalentes EN aprobadas, junto con las distinciones metodológicas y los 44 términos previamente aprobados. Total: 47 pares. Las entradas nuevas no son definiciones Core ni validación científica; su incorporación al manuscrito, las menciones y registro de capítulo se realizarán cuando se autorice la redacción. Value Architecture mantiene nombre/alcance en evolución, CCV e IVS conservan su condición de capacidad objetivo y medición exploratoria; no se crean entradas definitivas para estos tres conceptos en este paso. Los registros metodológicos bibliográficos internos siguen pendientes de incorporación coordinada antes de redactar. No cambia ninguna fuente rectora ni el anclaje de las 17 transferencias, y no se autoriza publicación.
