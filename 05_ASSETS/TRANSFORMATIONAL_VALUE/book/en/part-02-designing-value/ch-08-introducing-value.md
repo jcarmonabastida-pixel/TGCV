@@ -5,7 +5,7 @@ title: "Introducing VALUE"
 language: en
 content_type: chapter
 status: draft
-version: 0.6
+version: 0.7
 created: 2026-12-28
 updated: 2026-12-28
 authors: []
@@ -539,7 +539,7 @@ The exercise shows that reconstructing the lifecycle involves more than remember
 
 ## References
 
-- [VALUE — Diseño integrado del estándar metodológico](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039). Version 0.4 (2026-10-30). Unpublished internal methodological document.
-- [VALUE — Fichas maestras de artefactos canónicos](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040). Version 0.1 (no documented date). Unpublished internal methodological document.
-- [VALUE — Caso ficticio integral: mejora del acceso a citas en una clínica](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041). Version 1.1 (no documented date). Unpublished internal methodological document.
-- [Arquitectura de identidad TGCV–VALUE–ValueLabOS](../back-matter/bm-06-references-and-further-reading.md#tv-ref-042). Version 0.1 (2026-10-30). Unpublished internal methodological document.
+- [VALUE — Diseño integrado del estándar metodológico](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039). Unpublished internal methodological document.
+- [VALUE — Fichas maestras de artefactos canónicos](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040). Unpublished internal methodological document.
+- [VALUE — Caso ficticio integral: mejora del acceso a citas en una clínica](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041). Unpublished internal methodological document.
+- [Arquitectura de identidad TGCV–VALUE–ValueLabOS](../back-matter/bm-06-references-and-further-reading.md#tv-ref-042). Unpublished internal methodological document.

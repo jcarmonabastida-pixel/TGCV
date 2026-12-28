@@ -881,6 +881,7 @@ content:
       - TV-REF-041
       - TV-REF-042
     # 2026-12-28: Four internal VALUE reference documents registered before authorised chapter drafting; access and publication disposition pending.
+    # 2026-12-28: paired BM-06 v0.4 removes visible internal VALUE revision/date metadata while retaining all 39 anchors, source links and access qualification; exact reference records unchanged.
     # 2026-12-27: P2-REC-002 reconciles the 35 reference identities and chapter relations for the complete approved Part I; bilingual back matter remains draft for whole-book publication.
 
   - content_id: TV-TERM-017
@@ -2357,6 +2358,7 @@ content:
     # 2026-12-28: owner explicitly approved §8.2 (paired v0.3, commit a62d3260ca2ff500712134009695b5c8bf781528); paired v0.4 §8.3 drafted with ten complete source principles, practical implications, example and reasoned activity. No new terms/references/assets; no autonomous figure; review before §8.4.
     # 2026-12-28: owner explicitly approved §8.3 (paired v0.4, commit 5b88e2fbf632b34e5485c0f4682588cbebb86922); paired v0.5 §8.4 drafted with ALIGN plus six phases, complete eight artefacts, traceability and explicit execution authorisation, application and solution. No new terms/references/assets; approved figure production deferred; review before §8.5.
     # 2026-12-28: owner raised two VALUE-wide editorial criteria on v0.5 (commit 22141b3b10704c38cb56134cbf16df4d9398ce46); paired v0.6 removes source revision numbers from reader prose and premature named technique/tool list; preserves chapter-end bibliographic metadata, links, canonical content and substantive versioning. §8.4 remains candidate pending renewed review.
+    # 2026-12-28: owner authorised removing internal VALUE revision metadata from visible bibliography; paired CH08 v0.7 end references only, canonical reader prose unchanged. §8.4 remains candidate; see workflow v0.30.
 
   - content_id: TV-CASE-001
     content_type: case_study

@@ -5,7 +5,7 @@ title: "Referencias y lecturas adicionales"
 language: es
 content_type: back_matter
 status: draft
-version: 0.3
+version: 0.4
 created: 2026-11-28
 updated: 2026-12-28
 authors: []
@@ -229,22 +229,20 @@ Este apéndice reúne las referencias citadas o recomendadas en los capítulos d
 
 ## Documentos metodológicos internos
 
-Documentos inéditos de referencia para VALUE, diferenciados de las publicaciones científicas. Se identifican por título original, versión y, cuando consta, fecha de esa versión. Los enlaces fijan la revisión original en un repositorio privado; su acceso requiere autorización. Su inclusión no acredita eficacia, publicación ni derechos de reutilización.
+Documentos metodológicos internos no publicados de VALUE, diferenciados de las publicaciones científicas. Se identifican por su título original y se describe su función. Los enlaces remiten a documentación en un repositorio privado cuyo acceso requiere autorización. Su inclusión no acredita eficacia, publicación ni derechos de reutilización.
 
 <a id="tv-ref-039"></a>
-- [VALUE — Diseño integrado del estándar metodológico](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md). Versión 0.4 (2026-10-30). Autoridad metodológica vigente, §§1–7, 9–13 y 16; no evidencia de eficacia.
+- [VALUE — Diseño integrado del estándar metodológico](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md). Autoridad metodológica vigente, §§1–7, 9–13 y 16; no evidencia de eficacia.
 
 <a id="tv-ref-040"></a>
-- [VALUE — Fichas maestras de artefactos canónicos](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_ARTIFACT_MASTER_SPECS_v0.1.md). Versión 0.1 (sin fecha documentada). Especificaciones de los artefactos canónicos; no certificación ni evidencia de resultados.
+- [VALUE — Fichas maestras de artefactos canónicos](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_ARTIFACT_MASTER_SPECS_v0.1.md). Especificaciones de los artefactos canónicos; no certificación ni evidencia de resultados.
 
 <a id="tv-ref-041"></a>
-- [VALUE — Caso ficticio integral: mejora del acceso a citas en una clínica](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md). Versión 1.1 (sin fecha documentada). Caso didáctico exclusivamente ficticio; no datos ni validación empírica.
+- [VALUE — Caso ficticio integral: mejora del acceso a citas en una clínica](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md). Caso didáctico exclusivamente ficticio; no datos ni validación empírica.
 
 <a id="tv-ref-042"></a>
-- [Arquitectura de identidad TGCV–VALUE–ValueLabOS](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/TGCV_VALUE_VALUELABOS_IDENTITY_ARCH_v0.1.md). Versión 0.1 (2026-10-30). Distinción de identidades y alcances; no dependencia obligatoria de software.
+- [Arquitectura de identidad TGCV–VALUE–ValueLabOS](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/TGCV_VALUE_VALUELABOS_IDENTITY_ARCH_v0.1.md). Distinción de identidades y alcances; no dependencia obligatoria de software.
 
 ---
 
 Los identificadores y los datos bibliográficos se mantienen en [references/references.yml](../../../references/references.yml). La inclusión de una fuente en este apéndice no constituye por sí misma evidencia de una afirmación ni implica que respalde todas las formulaciones del libro. La recopilación se ampliará cuando se incorporen y revisen nuevos capítulos; los recursos registrados que todavía no estén citados en el manuscrito no se añaden por ese solo hecho.
-
-Excepción de preparación editorial: las cuatro fuentes internas de VALUE quedan registradas y ancladas antes de comenzar la redacción del capítulo 8, conforme al mapa de fuentes aprobado; su citación efectiva y las condiciones de acceso/publicación se comprobarán en la revisión posterior.

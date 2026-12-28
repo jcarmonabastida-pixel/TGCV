@@ -5,7 +5,7 @@ title: "Introducción a VALUE"
 language: es
 content_type: chapter
 status: draft
-version: 0.6
+version: 0.7
 created: 2026-12-28
 updated: 2026-12-28
 authors: []
@@ -539,7 +539,7 @@ El ejercicio muestra que reconstruir el ciclo no consiste solamente en recordar 
 
 ## Referencias
 
-- [VALUE — Diseño integrado del estándar metodológico](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039). Versión 0.4 (2026-10-30). Documento metodológico interno no publicado.
-- [VALUE — Fichas maestras de artefactos canónicos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040). Versión 0.1 (sin fecha documentada). Documento metodológico interno no publicado.
-- [VALUE — Caso ficticio integral: mejora del acceso a citas en una clínica](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041). Versión 1.1 (sin fecha documentada). Documento metodológico interno no publicado.
-- [Arquitectura de identidad TGCV–VALUE–ValueLabOS](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-042). Versión 0.1 (2026-10-30). Documento metodológico interno no publicado.
+- [VALUE — Diseño integrado del estándar metodológico](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039). Documento metodológico interno no publicado.
+- [VALUE — Fichas maestras de artefactos canónicos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040). Documento metodológico interno no publicado.
+- [VALUE — Caso ficticio integral: mejora del acceso a citas en una clínica](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041). Documento metodológico interno no publicado.
+- [Arquitectura de identidad TGCV–VALUE–ValueLabOS](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-042). Documento metodológico interno no publicado.
