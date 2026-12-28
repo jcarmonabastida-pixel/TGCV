@@ -1,9 +1,9 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.7  
+**Version:** 0.8  
 **Date:** 2026-12-28  
-**Status:** §§2.1–2.2 and §§2.3.1–2.3.4 APPROVED BY OWNER; three paired methodological terms approved and incorporated (TV-TERM-045–047); §2.3.5 PROPOSED FOR OWNER REVIEW (iteration, feedback, selective review, traceability and paired graphic proposal). Remaining detailed designs, illustration production, integrated exercise, manuscript and publication not yet authorised.  
+**Status:** §§2.1–2.2 and §§2.3.1–2.3.5 APPROVED BY OWNER; three paired methodological terms approved and incorporated (TV-TERM-045–047); §2.3.6 PROPOSED FOR OWNER REVIEW (decision gates, legitimate stopping points, scope of authorisation and paired graphic proposal). Remaining detailed designs, illustration production, integrated exercise, manuscript and publication not yet authorised.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 7 didactic design precedent](TV_CH_07_DIDACTIC_DESIGN_v0.1.md), [source authority reconciliation](TV_VALUE_SOURCE_AUTHORITY_RECONCILIATION_v0.1.md).
 
@@ -859,7 +859,7 @@ Dirección respondió «Sí» a la solicitud expresa de aprobación del diseño 
 
 ### 2.3.5 — §8.5 Iteración, realimentación y progresión no lineal / Iteration, feedback and non-linear progression
 
-**Estado:** PROPUESTA PARA REVISIÓN DE DIRECCIÓN — 2026-12-28. Fuente: [mapa 8.5](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 y 8.1–4 aprobados. Incluye diseño particular, actividad formativa y propuesta de representación gráfica; no es manuscrito ni cambio de VALUE.
+**Estado:** APROBADO POR DIRECCIÓN — 2026-12-28. Fuente: [mapa 8.5](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 y 8.1–4 aprobados. Incluye diseño particular, actividad formativa y propuesta de representación gráfica; no es manuscrito ni cambio de VALUE.
 
 #### Propósito y evidencia / Purpose and learning evidence
 
@@ -1030,3 +1030,139 @@ Para el arte definitivo, reconsiderar disposición de carriles y banda de histor
 | Continuidad | Enlaza 8.4 y prepara 8.6 sin repetir todo el mapa de fases o anticipar puertas. |
 
 **Decisión solicitada:** aprobar el diseño de 8.5, las distinciones entre iteración metodológica y realimentación causal, los tres disparadores y sus ejemplos, la revisión selectiva del caso, el tratamiento de versiones/historial, la microactividad con solución y propuesta de ilustración C8-ILL-PROP-03. Si se aprueba, persistir y continuar con **§2.3.6 — 8.6 Puertas de decisión y puntos legítimos de detención / Decision gates and legitimate stopping points**. No autorizar cambios terminológicos, redacción, producción de figuras definitivas o publicación.
+
+
+#### 8. Registro de aprobación de §2.3.5 / Approval record — 2026-12-28
+
+Dirección respondió «Sí» a la solicitud expresa de aprobación de 8.5, incluida su propuesta de ilustración, para continuar con 8.6 (candidato v0.7, commit `12f14a00c7bb14a0566698d1908cfff4fdf07b4d`). Se aprueban propósito, secuencia didáctica, distinción entre iteración metodológica y bucle causal de realimentación, tres desencadenantes, revisión selectiva del caso, preservación de registros y versiones, microactividad razonada y boceto bilingüe C8-ILL-PROP-03. No se asigna ID definitivo ni se autoriza producción gráfica, redacción o publicación. Permanecen los 47 pares de términos aprobados, los objetivos y el hilo conductor, las 17 obligaciones de transferencia abiertas y las fuentes de autoridad.
+
+### 2.3.6 — §8.6 Puertas de decisión y puntos legítimos de detención / Decision gates and legitimate stopping points
+
+**Estado:** PROPUESTA PARA REVISIÓN DE DIRECCIÓN — 2026-12-28. Fuente: [mapa 8.6](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 y 8.1–5 aprobados. Incluye una propuesta de desarrollo, una actividad formativa y un boceto gráfico bilingüe; no es manuscrito ni modificación de VALUE.
+
+#### Propósito y evidencia / Purpose and learning evidence
+
+**ES:** Comprender que el progreso en VALUE no se mide por haber recorrido todas las fases o cumplimentado todos los registros, sino por poder justificar la siguiente acción con respecto a la pregunta que se intenta resolver, la evidencia y la incertidumbre, los límites del trabajo y la autoridad aplicable. Reconocer las siete puertas canónicas y sus criterios, distinguir la posibilidad de avanzar de la decisión y autorización de hacerlo, y entender que investigar más, reformular, aplazar o detener el trabajo son desenlaces legítimos.
+
+**EN:** Understand that progress in VALUE is not measured by completing every phase or filling in every record, but by being able to justify the next action in relation to the question at hand, the evidence and uncertainty, the boundaries of the work and the applicable authority. Recognise the seven canonical decision gates and their criteria, distinguish the possibility of progressing from the decision and authorisation to do so, and understand that further investigation, reformulation, deferral or stopping are legitimate outcomes.
+
+**OA8.6 (aprobado, sin modificación):** Interpretar las siete puertas de decisión del VCF (G0–G6) y justificar la acción siguiente según la evidencia, la incertidumbre, el alcance y la autoridad disponibles, distinguiendo seleccionar una alternativa, autorizar su diseño, autorizar preparativos operativos expresos y autorizar su ejecución, así como reformular, aplazar o detener la intervención. / Interpret the seven VCF decision gates (G0–G6) and justify the next action in light of available evidence, uncertainty, scope and authority, distinguishing option selection, authorisation to develop its design, explicit authorisation of operational preparations and authorisation to execute, as well as reformulating, deferring or stopping the intervention.
+
+**Evidencia de aprendizaje / Learning evidence:** Ante una situación de evidencia insuficiente o una opción seleccionada sin autorización de ejecución, identificar puerta pertinente, condiciones pendientes, estados de A6/A7 y siguiente actuación justificada; explicar qué la habilita, qué no permite y por qué ACT no puede iniciarse por inferencia. / Given insufficient evidence or an option selected without execution authorisation, identify the relevant gate, outstanding conditions, A6/A7 states and justified next action; explain what permits it, what it does not permit and why ACT cannot begin by inference.
+
+**Aportación adicional respecto de 8.4–8.5:** El ciclo y sus registros ya se conocen, y se ha explicado por qué revisar una parte del trabajo. Aquí se explicita cómo evaluar si avanzar está justificado y autorizado. No reiterar el ciclo entero, introducir una nueva metodología de validación o anticipar los procedimientos de CH13–16.
+
+#### 1. Fundamentación y naturaleza de las puertas / Grounding and nature of gates
+
+Fuentes verificadas en la rama y el commit de referencia: [Lifecycle v0.4 §§4.4–4.5,6 A6/A7,7](../../../Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md) (blob `668870ae63d91c97813404f0356a6c639bb5ec75`), [fichas A1–A8 v0.1 §§7–9,11](../../../Business_Translation/VALUE_ARTIFACT_MASTER_SPECS_v0.1.md) (blob `01330ae01e1265a22c5e4947f620fb883b860af9`), [caso ficticio v1.1 §§9–10](../../../Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md) (blob `8959089a7d9b3ec316137453737476fa85059c14`). L rige el método; F concreta registros; C ilustra sin autoridad definitoria ni evidencia empírica.
+
+Una puerta de decisión es un punto de revisión de la justificación de la siguiente actuación dentro del VCF. Es una explicación operativa de §4.4, no una nueva definición científica ni entrada de glosario. La puerta plantea qué debe comprenderse, quedar documentado o decidirse para distinguir entre acciones admisibles. No es una fase adicional, un artefacto nuevo, una certificación ni un mecanismo que decide automáticamente. Una revisión puede terminar en no continuar o evidencia insuficiente. No presupone completar todas las puertas, cantidad fija de evidencia, umbrales universales o autorización automática. La iteración aprobada en 8.5 permite reexaminar una puerta cuando cambia su fundamento.
+
+Aclarar tres planos: (1) **justificación** de la decisión concreta con evidencia e incertidumbres explícitas; (2) **autoridad** de la persona o instancia competente y alcance del mandato; (3) **condiciones y límites** de la actuación, incluida suficiencia de recursos y salvaguardas si se autoriza ejecutar. Un plano no sustituye a los demás. La posibilidad de una actuación bajo determinadas condiciones no demuestra que vaya a realizarse o construir valor.
+
+#### 2. Recorrido de las siete puertas / The seven gates
+
+Mantener exactamente las denominaciones ES de L §4.4 y equivalentes descriptivos EN, sin redefinir el estándar. Vincular con la función correspondiente del VCF y preguntas que ayuden a interpretar el criterio (no nuevos requisitos de certificación). ALIGN es entrada/gobernanza; G0 no introduce una séptima fase. Las siete puertas son G0–G6; no son siete autorizaciones de ejecución.
+
+| Puerta y función / Gate and function | Pregunta de revisión ES / EN | Criterio de L §4.4 y enlace ilustrativo |
+|---|---|---|
+| G0 — Encargo aceptado / Engagement accepted (ALIGN) | ¿Están acordados reto, alcance, responsable, participantes y condiciones de trabajo? / Have the challenge, scope, accountable person, participants and working conditions been agreed? | Acuerdo documentado en intención de valor (A1); sin acuerdo suficiente, aclarar el encargo antes de ampliar trabajo. No habilita ejecutar. |
+| G1 — Oportunidad entendible / Understandable opportunity (SENSE) | ¿Se entiende qué oportunidad merece atención, para quién y en qué contexto? / Is it clear what opportunity warrants attention, for whom and in what context? | Contexto, personas afectadas y posible valor en A2; no basta una solución solicitada. No significa oportunidad demostrada. |
+| G2 — Sistema suficientemente comprendido / System sufficiently understood (CONNECT) | ¿El modelo distingue lo que se observa de lo que se supone o se desconoce? / Does the model distinguish observations from assumptions and unknowns? | A3 distingue observaciones, hipótesis, desacuerdos y lagunas. Comprensión suficiente respecto de la pregunta; no exhaustividad. |
+| G3 — Alternativas contrastables / Testable alternatives (DESIGN) | ¿Están claras opciones y supuestos; pueden ponerse a prueba las hipótesis críticas? / Are options and assumptions explicit, and can critical hypotheses be tested? | A4 y A5: hipótesis y comparación plausible con evidencia y límites. No equivale a demostrar hipótesis ni autorizar pruebas en operación. |
+| G4 — Decisión justificada / Justified decision (DECIDE) | ¿Qué decisión concreta respalda la evidencia disponible, o qué incertidumbre impide decidir? / Which specific decision does the available evidence support, or what uncertainty prevents a decision? | A6 registra las razones, límites y autorización del siguiente paso; selección, diseño y ejecución son distintos. Puede aplazar, reformular o no continuar. |
+| G5 — Ejecución registrada / Execution recorded (ACT, si autorizada) | ¿Se sabe qué se hizo, en qué condiciones y qué resultados se observaron? / Is it known what was done, under which conditions and what outcomes were observed? | A7: estado y evidencia de actuaciones y desviaciones reales; un plan o simulación no acredita ejecución ni resultados. No acredita por sí sola causalidad ni valor. |
+| G6 — Aprendizaje convertido en acción / Learning translated into action (LEARN) | ¿Qué se decide mantener, cambiar, ampliar, repetir o detener? / What is to be maintained, changed, expanded, repeated or stopped? | A8 y decisión siguiente: aprendizaje vinculado con una acción justificada, incluidas revisión o detención; no obliga a ampliar ni iniciar otro ciclo. |
+
+La correspondencia puerta–fase–registro es didáctica, no una regla de exclusividad. A5 aporta evidencia transversal, A3 evoluciona y A7 conserva su identidad; las relaciones expresan procedencia o dependencia, no causalidad. Presentar los siete nombres en una sola tabla ES/EN según la lengua del manuscrito; no convertirla en checklist puntuable ni duplicar la figura del ciclo.
+
+#### 3. Suficiencia contextual y decisiones legítimas / Contextual sufficiency and legitimate decisions
+
+Enseñar a formular primero la decisión: no se pide la misma evidencia para delimitar una pregunta que para intervenir en una operación con consecuencias para otras personas. La cantidad de evidencia no resuelve por sí sola relevancia, calidad, contradicción o incertidumbre material. El estado de conocimiento se conserva en A5 y la decisión motivada, con sus límites y condición de revisión, en A6. Si una limitación de datos afecta la hipótesis crítica, puede justificarse investigar más o revisar A3/A4, pero no darla por confirmada; si impide una decisión de ejecución, no iniciarla. L §4.4 permite no continuar o reconocer insuficiencia; F §8 especifica ejecutar, probar, investigar más, aplazar, cambiar de alternativa o detener. No presentar esa lista como resultados exclusivos, fases o categorías nuevas de VALUE. Una prueba que constituye intervención operativa exige autorización expresa con el alcance pertinente.
+
+Distinguir, para razonar, entre continuar una actividad de comprensión que está dentro del mandato vigente; reconsiderar o reformular lo que se plantea; aplazar con incertidumbres o requisitos pendientes y condición de revisión; no continuar cuando no se justifica seguir; y ejecutar solo cuando exista decisión y autorización correspondientes. Un punto de detención legítimo no es necesariamente fracaso ni renuncia definitiva: puede evitar una actuación injustificada, conservar lo aprendido y explicitar qué permitiría reabrir el asunto. No equiparar detener a éxito o a valor creado. Tratar las alternativas según criterios y fuentes, no formular un algoritmo universal de parada ni umbrales numéricos.
+
+#### 4. Distinción crítica: selección, diseño, preparación y ejecución / Critical distinction: selection, design, preparation and execution
+
+L §4.5 y F §§8–9 controlan el significado de autorización. Mostrar la separación de actos y de estados de A6/A7, no un escalón automático ni cuatro nuevas puertas.
+
+| Acto / Act | Qué permite y qué no / What it permits and does not permit |
+|---|---|
+| Seleccionar una alternativa / Select an option | Registrar preferencia justificada; por sí sola no concede mandato para actividades posteriores. / Record a justified preference; selection alone grants no mandate for subsequent activities. |
+| Autorizar continuar el diseño / Authorise further design | Desarrollar el diseño documental expresamente permitido; A7 puede mantenerse como propuesta. No habilita preparativos operativos ni ejecución. / Develop the explicitly permitted documentary design; A7 may remain a proposal. It allows neither operational preparations nor execution. |
+| Autorizar preparativos operativos expresos / Explicitly authorise operational preparations | Solo acciones preparatorias incluidas en el alcance autorizado. No permite ampliar actividades, personas, recursos o periodos por inferencia ni iniciar ACT. / Only explicitly covered preparatory actions; no inferred extension to activities, people, resources or periods, and no commencement of ACT. |
+| Autorizar ejecución / Authorise execution | Autorización explícita de la autoridad competente, con alcance, recursos, condiciones, salvaguardas y límites. Solo habilita lo expresamente incluido; no acredita que se haya realizado ni que haya producido valor. / Explicit authorisation from the competent authority, specifying scope, resources, conditions, safeguards and limits. It permits only what is expressly covered; it does not establish that execution occurred or value was produced. |
+
+Registrar en A6 qué se autoriza exactamente y con qué condiciones, razones y responsable; preservar el estado de cada acción del mismo A7. Sin autorización expresa de ejecución, A7 permanece como propuesta y ACT no se inicia. Puede haber preparativos expresamente autorizados sin que la propuesta de intervención esté autorizada para ejecución. No confundir propuesta documental, preparación autorizada, actividad realizada, resultado observado o valoración. La suficiencia para elegir una opción no equivale a suficiencia para autorizar su ejecución. Los actos pueden corresponder a decisiones separadas o registrarse expresamente en una decisión de alcance suficiente; la figura no prescribe orden obligatorio ni obliga a pasar por todos.
+
+#### 5. Aplicación al caso y microactividad / Case application and short learning activity
+
+Recuperar la clínica ambulatoria ficticia de 7.8 y 8.1–5, con demoras de acceso y causa aún no establecida, objetivo de acceso oportuno y salvaguardas de calidad, prioridad clínica y carga sostenible. C §§9–10 sustenta la situación documental, no una elección anticipada en la narrativa: plantear una opción hipotética **sin identificarla**, considerada para desarrollar el diseño de una posible prueba acotada. Los criterios previos aún no están acordados, falta confirmar capacidad y salvaguardas y no hay autorización formal de ejecución. No atribuir una firma, decisión de autoridad real, cifras, actividades o resultados observados; no introducir la opción que se desarrollará en CH14. No cambiar criterios clínicos, divulgar datos de pacientes ni automatizar decisiones clínicas.
+
+**Secuencia ES:** Ante la opción considerada, preguntar qué justificación apoyaría su selección y, separadamente, qué autorización se necesitaría para continuar el diseño. Si se permite únicamente diseño documental, A6 registra el alcance de ese permiso y A7 se mantiene como propuesta; comprobar qué incertidumbres importan (calidad y comparabilidad de información, capacidad de equipo, protección de prioridad, responsabilidades y condiciones de parada). La existencia de un diseño no permite convocar al equipo para iniciar una prueba, acceder a datos reales como preparativo no autorizado o ejecutarla. Si faltan condiciones, la decisión admisible puede ser investigar dentro del mandato, revisar, aplazar o detener; sin mandato adicional no realizar trabajo fuera de alcance. No inventar criterios de aprobación ni hacer que el lector tenga que suponer una causa.
+
+**EN:** The fictional outpatient clinic is considering an unnamed option for developing the design of a possible limited test. Ask what could justify selecting it and, separately, what permission is needed to continue developing it. If only documentary design is expressly authorised, A6 records that scope and A7 remains a proposal. Material uncertainties concern the quality and comparability of information, team capacity, protection of clinical priority, accountability and stopping conditions. Having a design does not permit operational preparations outside the mandate or starting ACT. Further investigation within the mandate, revision, deferral or stopping may be appropriate. No actual authorisation, operational action, observed outcome or later choice of option is claimed.
+
+**Microactividad ES:** En una variante declaradamente hipotética, una opción ha sido seleccionada y solo se ha autorizado su desarrollo documental. Los criterios previos y la autorización de ejecución están pendientes. Un participante propone comenzar la prueba porque ya existe una propuesta A7. ¿Qué puerta es relevante? ¿Qué registra A6 y en qué estado queda A7? ¿Cuál es la actuación admisible y qué faltaría para autorizar la ejecución? Si nueva información cuestiona un supuesto crítico, ¿qué otra decisión sería legítima?
+
+**Short activity EN:** In an explicitly hypothetical variant, an option has been selected and only its documentary design has been authorised. The prior criteria and execution authorisation remain outstanding. A participant proposes starting the test because an A7 proposal exists. Which gate is relevant? What does A6 record and what is A7's state? What action is permissible, and what would be missing for execution authorisation? If new information challenges a critical assumption, what other decision could be legitimate?
+
+**Solución razonada / Reasoned solution:** G4 es relevante porque aún se decide qué paso está justificado y autorizado, no G5 (no ejecución realizada). A6 registra opción y fundamento, permiso limitado a diseño, condiciones pendientes y ausencia de autorización de ejecución; A7 es propuesta. Puede seguirse solo el diseño documental autorizado, investigar dentro del mandato y acordar/documentar criterios y condiciones con la autoridad competente. No iniciar ACT ni extender automáticamente la autorización a preparativos. La ejecución requeriría criterios, recursos, condiciones, salvaguardas y límites explícitos y autorización de autoridad competente; la aparición de evidencia que cuestione supuestos permite reabrir el análisis, reconsiderar, aplazar o detener. / G4 is relevant because the justified and authorised next step is at issue, not G5 (no execution has occurred). A6 records the option, reasoning, documentary-design-only authorisation, outstanding conditions and absence of execution authorisation; A7 remains a proposal. Only the authorised design and investigation within the mandate may proceed; criteria and conditions must be agreed and documented with the competent authority. ACT and unauthorised preparations cannot start. Execution would require explicit authority, scope, resources, conditions, safeguards and limits, including the outstanding criteria. Material new evidence may justify reopening the analysis, reconsidering the decision, deferring or stopping.
+
+**Evaluación:** exigir identificación de la puerta, decisión y estado correctos, justificación de suficiencia para la acción concreta, distinción de los cuatro actos, incertidumbres explícitas y respeto del mandato. No puntuar por terminar la cadena ni por recomendar intervención. Mantener el ejercicio integrado para §2.5. La puerta no decide por sí misma: ¿quién contribuye, quién verifica, quién facilita, quién tiene autoridad y quién responde de ejecutar? Transición a 8.7.
+
+#### 6. Propuesta de ilustración / Illustration proposal
+
+**C8-ILL-PROP-04 (ID provisional de diseño, no TV-DIA): Separar la elección de una opción de la autorización de actuar / Separating option selection from authorisation to act.**
+
+Objetivo visual: hacer inequívoca la separación en §4.5. No producir otro ciclo VCF ni duplicar la revisión de 8.5. Un panel muestra el registro A6 de decisión y cuatro actos distinguibles, cada uno vinculado a su habilitación y límite. Selección no enlaza con una flecha de avance a ejecución; ninguna flecha conecta secuencialmente los cuatro actos. El segundo panel contrasta A7 propuesta y la posibilidad de ACT **solo bajo autorización explícita de ejecución**; una línea de límite separa el diseño/preparación autorizados de la intervención real. La leyenda y el texto alternativo explican que ACT habilitado no significa realizado.
+
+**Boceto conceptual ES** (estructura, no render validado):
+```mermaid
+flowchart TB
+ A6["A6 · Decisión y alcance autorizado"]
+ A6 --- S["Selección de alternativa<br/>No autoriza actividades posteriores"]
+ A6 --- D["Autorización de diseño<br/>Solo diseño permitido"]
+ A6 --- P["Autorización expresa de preparativos<br/>Solo preparativos incluidos"]
+ A6 --- E["Autorización expresa de ejecución<br/>Autoridad, alcance, recursos, condiciones, salvaguardas y límites"]
+ D --> A7["A7 · Propuesta"]
+ P --- A7
+ E --> AP["A7 · Plan de ejecución autorizado"]
+ A7 -.-|"Mismo registro; cambio de estado condicionado"| AP
+ AP --> ACT["ACT · Ejecución habilitada<br/>Dentro del alcance autorizado"]
+ A7 --- B["Sin autorización de ejecución:<br/>ACT no se inicia"]
+```
+
+**Conceptual sketch EN** (structure, not a validated render):
+```mermaid
+flowchart TB
+ A6["A6 · Decision and authorised scope"]
+ A6 --- S["Option selection<br/>Does not authorise subsequent activities"]
+ A6 --- D["Design authorisation<br/>Permitted design only"]
+ A6 --- P["Explicit preparation authorisation<br/>Covered preparations only"]
+ A6 --- E["Explicit execution authorisation<br/>Authority, scope, resources, conditions, safeguards and limits"]
+ D --> A7["A7 · Proposal"]
+ P --- A7
+ E --> AP["A7 · Authorised execution plan"]
+ A7 -.-|"Same record; conditional state change"| AP
+ AP --> ACT["ACT · Execution permitted<br/>Within authorised scope"]
+ A7 --- B["Without execution authorisation:<br/>ACT does not begin"]
+```
+
+**Especificación de la composición:** las cuatro tarjetas son diferenciaciones posibles de contenido de A6, no opciones mutuamente excluyentes ni una cadena de permisos acumulados; los actos expresamente autorizados deben distinguirse incluso cuando consten en la misma decisión. No usar verde para selección ni implicar que una autorización de preparación equivale a aprobación de A7 como plan de ejecución. A7 es un registro único que, cuando corresponde y se autoriza ejecución, se actualiza como plan/registro de ejecución. La figura no demuestra cumplimiento de todas las condiciones ni actividad realizada. Separar visualmente mediante línea, texto y espacio, no solo color; en ES/EN mantener tamaños adecuados y jerarquía. Pie par: «Selección y autorizaciones de alcance diferente en una decisión VALUE; la ejecución solo puede iniciarse con autorización expresa y dentro de sus límites.» / «Selection and authorisations of distinct scope in a VALUE decision; execution can begin only with explicit authorisation and within its limits.» Texto alternativo par: «Registro A6 relacionado con selección, permiso de diseño, permiso expreso de preparativos y permiso expreso de ejecución, sin flechas secuenciales entre estos actos. A7 sigue siendo propuesta sin autorización de ejecución; solo esta autorización habilita ACT dentro de su alcance.» / «A6 links to selection, design permission, explicit preparation permission and explicit execution permission, with no sequential arrows between these acts. A7 remains a proposal without execution authorisation; only this authorisation permits ACT within its scope.»
+
+Una única figura autónoma. La tabla de puertas no requiere una segunda figura. Boceto no producido ni inspeccionado: diagramación conjunta, IDs definitivos y render/inspección ES/EN quedan para §2.4 y autorización de producción.
+
+#### 7. Control de diseño y siguiente puerta / Design control and next gate
+
+| Control | Resultado de propuesta |
+|---|---|
+| OA8.6 | Siete puertas, criterios fieles, suficiencia relativa, cuatro actos, decisiones de revisión y detención, ejercicio razonado. |
+| G0–G6 | ALIGN condición de entrada; ni certificado, ni cascada, ni algoritmo de progreso ni escala. |
+| A5–A7 | Evidencia y límites trazables; A6 registra alcance explícito; A7 único, propuesta sin autorización de ejecución; ACT no inferido. |
+| Caso | Situación hipotética, sin adelantar alternativa seleccionada, cifras, cambios clínicos, autoridad real o resultado observado. |
+| Parte I y terminología | Posibilidad no es realización, ni autorización ni evidencia de valor; recuperar términos pertinentes sin redefinir. Conservar 47 pares y no cerrar ninguna de las 17 transferencias. G0–G6 y A1–A8 etiquetas del método, no códigos internos de investigación. |
+| Figura y paridad | Un esquema distinto de 8.4–8.5 en ES/EN, sin render ni producción definitiva. |
+| Continuidad | De la revisión selectiva en 8.5 a la autoridad y responsabilidades en 8.7; procedimientos, criterios y evaluación detallados se desarrollan en capítulos ulteriores. |
+
+**Decisión solicitada:** aprobar 8.6, siete puertas y criterios, suficiencia respecto de la acción siguiente, los puntos legítimos de detención, separación de selección/diseño/preparación/ejecución y estados A6/A7, caso, microactividad y propuesta C8-ILL-PROP-04. Si se aprueba, persistir y continuar con **§2.3.7 — 8.7 Roles y responsabilidades en una intervención VALUE / Roles and responsibilities in a VALUE intervention**. No autorizar cambios terminológicos, redacción, producción definitiva ni publicación.
