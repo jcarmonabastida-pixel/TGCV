@@ -1,9 +1,9 @@
 # Capítulo 8 — Mapa de fuentes, alcance y reconciliación terminológica / Chapter 8 — Source map, scope and terminology reconciliation
 
 **ID:** TV-CH-08-SOURCE-MAP-001  
-**Versión:** 0.1  
+**Versión:** 0.2  
 **Fecha:** 2026-12-28  
-**Estado:** PROPUESTA PARA REVISIÓN DE DIRECCIÓN — preparación editorial; no autoriza diseño, manuscrito, nuevos términos ni publicación.  
+**Estado:** APROBADO POR DIRECCIÓN — mapa de fuentes, alcance y orientación terminológica; autoriza iniciar la propuesta de diseño didáctico, no redacción, registro definitivo de nuevos términos ni publicación.  
 **Baseline:** `09480c5e7e2c7fb04ef5c7e71161c274a83c7563` — cierre editorial bilingüe del capítulo 7, manuscritos v0.15.  
 **Capítulo:** 8 — Introducción a VALUE / Introducing VALUE (TV-CH-08, identidad de planificación).
 
@@ -93,3 +93,9 @@ L, F, I y C son los cuatro documentos internos de referencia metodológica usado
 Preservar L §12 íntegro: comprobaciones jurídicas y disponibilidad del nombre; alcance/nombre Value Architecture; ontología y consistencia VSM; escala CCV y diseño/validación IVS; relación con hipótesis científicas TGCV; reglas detalladas de evidencia/resultados; licencia, contribución y propiedad intelectual del estándar; características comerciales de Discovery Sprint. No son bloqueos para exponer la arquitectura de referencia, pero no se resolverán por redacción. No se impone el Discovery Sprint como fase ni herramienta necesaria; su desarrollo corresponde al contexto posterior pertinente.
 
 **Dictamen de preparación:** fuentes rectoras suficientes para proponer diseño en el alcance acotado de los nueve apartados; no para atribuir eficacia empírica, una formalización cerrada o un resultado causal. Se pide aprobar el mapa, la orientación de términos y la propuesta de trazabilidad de documentos metodológicos. Tras aprobación: objetivos específicos con verbos en infinitivo y diseño didáctico detallado por apartado (incluidos ejemplos, ilustraciones, actividad con solución, síntesis y reflexión, referencias), con autoría ES/EN equivalente en paralelo. Después, redacción bilingüe por unidades y relectura global enriquecida antes de aprobación del capítulo. Esta propuesta no modifica el Core, VALUE, glosario, bibliografía, TOC, registros de transferencias o manuscritos ni autoriza publicar o usar main.
+
+## 8. Registro de aprobación / Owner approval — 2026-12-28
+
+Dirección respondió «Sí» a la solicitud expresa de aprobación del mapa de fuentes y alcance conceptual de CH08, propuesta v0.1 en commit `f9e37881599b24c12eb45dafd0c311cc9b5e7498`. Quedan aprobados el alcance de los nueve apartados ES/EN, la jerarquía y los límites de las fuentes rectoras, la orientación de candidatos terminológicos y la disposición propuesta para tratar los documentos metodológicos internos como tales en la bibliografía coordinada (sin atribuirles naturaleza de publicaciones científicas ni acceso público). Se preservan las 17 obligaciones heredadas y su alcance; ninguna tiene anclaje primario en CH08, ninguna se cierra ni cambia de destino. El caso de la clínica permanece exclusivamente ficticio; no se altera el Core, VALUE ni las fuentes de Parte I.
+
+La disposición bibliográfica aprobada tendrá implementación y verificación antes de la redacción: deberá conservar identidad, versión, procedencia, anclas bilingües y condición documental, sin inventar metadatos ni presuponer publicación. Los nuevos términos candidatos se revisarán de modo expreso durante el diseño de los apartados pertinentes; esta aprobación no autoriza altas automáticas. Se inicia el [diseño didáctico de CH08](TV_CH_08_DIDACTIC_DESIGN_v0.1.md), con propósito y objetivos (§2.1) como primera propuesta de revisión, conforme al precedente CH07. La aprobación del diseño y la autorización de manuscritos siguen siendo decisiones separadas.
