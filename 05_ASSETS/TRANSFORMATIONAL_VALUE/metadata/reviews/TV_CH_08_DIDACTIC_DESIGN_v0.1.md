@@ -1,9 +1,9 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.3  
+**Version:** 0.4  
 **Date:** 2026-12-28  
-**Status:** §§2.1–2.2 APPROVED BY OWNER (purpose, guiding question, nine paired objectives, conceptual programme and narrative thread); §2.3.1 PROPOSED FOR OWNER REVIEW (detailed design of 8.1). No approval of 8.1 or later detailed section designs, new terms, illustration production, integrated exercise, manuscript or publication.  
+**Status:** §§2.1–2.2 and §2.3.1 APPROVED BY OWNER; §2.3.2 PROPOSED FOR OWNER REVIEW (detailed design of 8.2, three paired methodological terminology candidates and graphic proposal). New terminology registration, remaining detailed designs, illustration production, integrated exercise, manuscript and publication not yet authorised.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 7 didactic design precedent](TV_CH_07_DIDACTIC_DESIGN_v0.1.md), [source authority reconciliation](TV_VALUE_SOURCE_AUTHORITY_RECONCILIATION_v0.1.md).
 
@@ -264,7 +264,7 @@ Secciones correspondientes en ambas lenguas; mismos objetivos, profundidad, alca
 
 ### 2.3.1 — §8.1 Qué es VALUE y qué no es / What VALUE is—and what it is not
 
-**Estado:** PROPUESTA PARA REVISIÓN DE DIRECCIÓN — 2026-12-28. Fuente: [mapa 8.1](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 aprobados y fuentes rectoras verificadas en la baseline de este diseño. No es manuscrito ni autoriza cambios de las fuentes.
+**Estado:** APROBADO POR DIRECCIÓN — 2026-12-28. Fuente: [mapa 8.1](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 aprobados y fuentes rectoras verificadas en la baseline de este diseño. No es manuscrito ni autoriza cambios de las fuentes.
 
 #### Propósito y evidencia / Purpose and learning evidence
 
@@ -346,3 +346,196 @@ Mantener en ambos manuscritos las referencias descriptivas a los documentos meto
 El diseño responde a OA8.1, distingue de manera positiva qué pretende VALUE y qué comprende, explica los tres rasgos de su orientación y sus límites, recupera el caso ya introducido sin añadir hechos, no redefine los términos aprobados ni anticipa las fases, y establece la transición hacia la arquitectura. Los dos manuscritos deberán conservar el mismo alcance, razonamiento, advertencias, preguntas y fuentes con formulación nativa ES/EN. En la relectura, comprobar que el apartado no se convierte en declaración comercial, descargo reiterativo o nueva teoría, y que un lector sin acceso a los documentos metodológicos internos comprende la explicación.
 
 **Decisión solicitada:** aprobar el diseño particular de 8.1, su formulación de presentación, secuencia didáctica, contextualización de la clínica, microactividad, reutilización terminológica y decisión de no añadir figura autónoma. Si se aprueba, persistir y proponer §2.3.2 — apartado 8.2, donde se revisarán expresamente los componentes de la arquitectura y los candidatos terminológicos. No autoriza todavía redactar el manuscrito, producir figuras, registrar nuevos términos ni publicar.
+
+#### 7. Registro de aprobación de §2.3.1 / Approval record — 2026-12-28
+
+Dirección respondió «Sí» a la solicitud expresa de aprobación del diseño de 8.1 para continuar con 8.2 (candidato v0.3, commit `d2fa3545214e5d0ccda6b7e542b2b2d3d8f35734`). Se aprueban la formulación de presentación de VALUE y su descriptor de trabajo, secuencia didáctica, contextualización de la clínica, actividad formativa breve, reutilización de términos y decisión justificada de no añadir figura autónoma. No se modifican las fuentes, la definición aprobada de construcción de valor ni los objetivos de aprendizaje. Se preserva la separación entre la presentación de identidad de 8.1, la arquitectura específica de 8.2 y la separación epistémica de 8.9. No se autoriza redacción, producción gráfica, registro definitivo de nuevos términos ni publicación.
+
+### 2.3.2 — §8.2 Propósito y arquitectura de un marco de construcción de valor / Purpose and architecture of a value-construction framework
+
+**Estado:** PROPUESTA PARA REVISIÓN DE DIRECCIÓN — 2026-12-28; incluye tres decisiones terminológicas explícitas y una propuesta gráfica bilingüe. No es manuscrito ni cambio de VALUE. Fuente: [mapa aprobado 8.2](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 y 2.3.1 aprobados y fuentes rectoras vigentes en la baseline de este diseño.
+
+#### Propósito y evidencia / Purpose and learning evidence
+
+**ES:** Comprender VALUE como una arquitectura de funciones relacionadas al servicio de la construcción de valor: qué propósito orienta el trabajo, por qué una oportunidad es su situación principal de referencia, qué proceso guía la intervención y qué representación del sistema permite comprenderla y revisarla. Distinguir la arquitectura de conjunto del proceso VCF y del VSM, y la capacidad que se pretende desarrollar de una propuesta futura para evaluar aspectos de ella. La integración no presupone una solución elegida, un modelo completo o un resultado alcanzado.
+
+**EN:** Understand VALUE as an architecture of related functions in support of value construction: what purpose guides the work, why an opportunity provides its main contextual focus, what process guides the intervention, and what representation of the system helps us understand and revisit it. Distinguish the overall architecture from the VCF process and VSM, and the capability the method seeks to develop from a prospective way of assessing aspects of it. Integration does not presume a selected solution, a complete model or an achieved outcome.
+
+**OA8.2 (aprobado, sin modificación):** Relacionar la construcción de valor y la oportunidad de valor con las funciones del Value Construction Framework (VCF), el Value System Model (VSM) y Value Architecture, distinguiendo la capacidad de construcción de valor (CCV) de la propuesta exploratoria de evaluar aspectos de esa capacidad mediante el índice de valor sistémico (IVS). / Relate value construction and a value opportunity to the functions of the Value Construction Framework (VCF), the Value System Model (VSM) and Value Architecture, distinguishing value construction capability (CCV) from the exploratory proposal to assess aspects of that capability through the system value index (IVS).
+
+**Evidencia de aprendizaje:** Construir o interpretar un mapa razonado de funciones y relaciones; explicar con un ejemplo qué constituye la oportunidad, qué aporta el modelo, qué organiza el proceso y qué integra el diseño de conjunto. Reconocer que las vistas del VSM no requieren modelos mantenidos por separado, que CCV no es el resultado de una intervención aislada ni IVS una medida existente, exigida o validada. No se solicita diseñar todavía un modelo completo, decidir una intervención o calcular una puntuación.
+
+**Aportación adicional respecto de 8.1:** La identidad y el propósito están ya establecidos. Ahora se examinan las piezas que la fuente rectora distingue explícitamente y cómo se relacionan. La construcción de valor es el proceso central que VALUE pretende orientar, no el nombre de una fase, de VCF ni del VSM; reutilizar la definición de §7.2 y el análisis de condiciones/capacidades §7.3–5. Se prepara la lectura de los diez principios (8.3), las fases y registros (8.4–6) y la aplicación detallada en CH09–17, sin repetirlos ni anticipar su ejecución.
+
+#### 1. Fundamentación terminológica específica / Specific terminology basis
+
+Se han recuperado y contrastado [Lifecycle v0.4 §2, §5.1–5.3, A3 y §§8,12.2–4](../../../Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md) (blob `668870ae63d91c97813404f0356a6c639bb5ec75`), [fichas A1–A8 v0.1, §5](../../../Business_Translation/VALUE_ARTIFACT_MASTER_SPECS_v0.1.md) (blob `01330ae01e1265a22c5e4947f620fb883b860af9`), [identidad §§2–4](../../../Business_Translation/TGCV_VALUE_VALUELABOS_IDENTITY_ARCH_v0.1.md) (blob `938c3e1766f29b0bc6e4b4276ad9d0bfb5f354f2`) y [registro de términos](../terminology.yml) (blob `f172c678ff61547ae80a3d6ac840e0bf00da0283`). El término 044 aprobado corresponde a Value Construction; ninguno de los tres candidatos siguientes tiene ya entrada en ese registro. No alterar la caracterización del valor, del sistema de interés, de capacidad o de transformación accesible. Las formulaciones ES de los tres candidatos son literalmente las de Lifecycle §2; EN son equivalentes nativos que se someten a aprobación. El alcance es definición de trabajo metodológica, no nueva ontología o resultado científico TGCV.
+
+| Candidato editorial provisional | Nombre preferido ES / EN | Definición ES de fuente / Proposed EN equivalent |
+|---|---|---|
+| C8-TERM-CAND-01 | oportunidad de valor / value opportunity (Value Opportunity) | **ES:** Situación contextualizada en la que existe una posibilidad plausible de construir valor y que requiere comprensión, capacidades, hipótesis y contraste. **EN:** A situation understood in its context, in which value could plausibly be constructed and which requires understanding, capabilities, hypotheses and testing. |
+| C8-TERM-CAND-02 | marco de construcción de valor (VCF) / Value Construction Framework (VCF) | **ES:** Proceso operativo que guía la intervención desde la comprensión de una oportunidad hasta la acción y el aprendizaje. **EN:** The operational process that guides an intervention from understanding an opportunity through to action and learning. |
+| C8-TERM-CAND-03 | modelo del sistema de valor (VSM) / Value System Model (VSM) | **ES:** Modelo del sistema que se estudia: propósito, actores, necesidades, capacidades, conocimiento, relaciones, flujos, restricciones y resultados. **EN:** A model of the system under study: purpose, actors, needs, capabilities, knowledge, relationships, flows, constraints and outcomes. |
+
+**Distinciones y empleo de los candidatos (notas explicativas, no adiciones a las definiciones):**
+
+- **Oportunidad de valor:** unidad principal de trabajo de una intervención VALUE, no una necesidad, síntoma o petición de solución aislados, ni una transformación candidata única, ni una transformación necesariamente accesible, ni valor potencial cuantificado, ni una solución o beneficio demostrado. La plausibilidad expresa una posibilidad contextualizada que justifica comprender y contrastar, no accesibilidad formal o autorización; una oportunidad puede originar diferentes alternativas o concluir que no conviene actuar. Conectar con el aprendizaje de Parte I; el descubrimiento y delimitación se desarrolla en CH10. Related terms propuestos: 002,005,007,023,024,029,044.
+- **VCF:** identificar expresamente el nombre original **Value Construction Framework** y su sigla, tanto en ES como EN. «Marco de construcción de valor» es su denominación descriptiva en español, no una segunda arquitectura ni renombre de VALUE. VCF designa el proceso operativo dentro del marco aplicado VALUE (cuyo descriptor corresponde a Transformational Value Framework). La formulación rectora se conserva íntegra; ALIGN es entrada y gobernanza, DECIDE explícito, ACT solo bajo autorización, la trayectoria de trabajo es revisable y detenerse es legítimo. No interpretar «hasta la acción» como obligación de ejecutar cada caso. Desarrollar en §8.4–6. Related terms: 044 y C8-TERM-CAND-01,03.
+- **VSM:** identificar el nombre original **Value System Model** y su sigla; la denominación española «modelo del sistema de valor» no significa que exista una entidad distinta del sistema de interés, un sistema que posea juicios de valor propios, una función cuantitativa de valor o un formalismo TGCV. Representa el sistema pertinente a la oportunidad, con alcance, relaciones, fuentes, perspectivas y lagunas. Puede actualizarse e incluir situación actual y propuesta distinguiéndolas; sus vistas comparten los elementos subyacentes y no son modelos independientes. No es la realidad ni una representación exhaustiva o verificada por ser gráfica. La ontología formal sigue pendiente; su construcción y vistas se desarrollan en CH11. Related terms: 002,003,005,007,008,010,012,028,044 y C8-TERM-CAND-01,02.
+
+**Otros conceptos de arquitectura — explicación necesaria, registro diferido o no fijado:**
+
+| Denominación | Formulación ES / EN de trabajo, según Lifecycle §2 | Alcance y decisión editorial propuesta |
+|---|---|---|
+| Value Construction / construcción de valor | Definición de trabajo ya aprobada en §7.2 y TV-TERM-044. / Previously approved working definition in §7.2 and TV-TERM-044. | Enlazar, no volver a definir. Es el fenómeno/proceso que se pretende orientar con VALUE, no el marco mismo. |
+| arquitectura de valor / Value Architecture | **ES:** Diseño de conjunto que conecta el propósito, el modelo del sistema, las decisiones, la intervención y los resultados esperados. **EN:** The overall design that connects purpose, the system model, decisions, the intervention and anticipated outcomes. | Función integradora VSM–VCF; nombre y alcance de concepto paraguas o diseño integrador pendientes en §12.2. Presentarla como noción de trabajo en evolución, sin alta definitiva, imponer otro artefacto o convertirla en especificación formal. |
+| capacidad de construcción de valor (CCV) / value construction capability (CCV) | **ES:** Capacidad de un sistema para construir valor repetidamente y renovar las capacidades que lo hacen posible. **EN:** A system's capability to construct value repeatedly and renew the capabilities that make it possible. | Capacidad objetivo de VALUE, no valor producido ni nivel de madurez alcanzado por aplicar el método, ni salida obligatoria de cada ciclo. Escalas alternativas no resueltas, sin elegir niveles. Aplazar decisión de glosario y profundidad hasta CH17. Mantener sigla de la fuente española, no inventar otra en EN. |
+| índice de valor sistémico (IVS) / system value index (IVS) | **ES:** Instrumento propuesto para evaluar aspectos de la capacidad de construcción de valor. **EN:** A proposed instrument for assessing aspects of value construction capability. | Línea exploratoria, no KPI listo para uso ni medición del valor realizado ni conjunto de datos o actividad. No fórmula, dimensiones definitivas, ponderaciones, escala, comparación obligatoria o validada; no necesario para aplicar VALUE. Aplazar alta y profundidad a CH17. Mantener sigla de fuente. |
+
+**Decisión terminológica solicitada:** aprobar las tres definiciones bilingües C8-TERM-CAND-01–03, sus denominaciones, alcance y notas de distinción, y autorizar su posterior incorporación controlada y verificada al registro y glosario bilingüe. No se asigna ni reserva ID definitivo en esta propuesta; no modificar 44 términos existentes. Aprobar la disposición de explicar los demás conceptos sin redefinir el 044 ni fijar Value Architecture, CCV o IVS prematuramente. Resolver las referencias cruzadas entre candidatos una vez registrados. Primera explicación §8.2, con enlaces a glosario en primera mención sustantiva y reutilización posterior sin nueva definición. En el texto del lector no aparecen identificadores internos de candidatos/registro.
+
+#### 2. Secuencia interna y tratamiento didáctico / Internal progression
+
+| Unidad interna ES / EN | Desarrollo propuesto y control de profundidad |
+|---|---|
+| Del propósito a una arquitectura de funciones / From purpose to an architecture of functions | Retomar el propósito del marco y el concepto central de construcción de valor (§7.2). Distinguir una intención o resultado deseado de la situación que suscita la oportunidad y del proceso que organiza el esfuerzo. No confundir arquitectura conceptual con una cronología, cadena causal, software o diseño obligatorio de toda intervención. |
+| Oportunidad: ¿sobre qué situación trabajamos? / Opportunity: what situation are we working on? | Introducir el candidato de definición Value Opportunity en formato definición, explicitar situación contextualizada, posibilidad plausible, necesidad de comprensión, capacidades e hipótesis/contraste. Una queja o petición no basta por sí sola para identificar oportunidad; la oportunidad tampoco equivale a una única transformación accesible, solución decidida o resultado esperado demostrado. Diferenciar propósito, oportunidad, alternativa y resultado mediante situación simple; desarrollo procedimental en 10. |
+| VCF: ¿cómo organizar el esfuerzo? / VCF: how is the work organised? | Definición de trabajo de VCF, distinguir función del proceso operativo respecto de VALUE. Describe preguntas, fases y puertas que guían la indagación, decisiones, acción cuando autorizada y aprendizaje; no es recorrido lineal obligatorio. No desplegar todavía los seis pasos, estados o fichas (8.4–6), ni crear procesos paralelos. |
+| VSM: ¿qué debemos comprender del sistema? / VSM: what do we need to understand about the system? | Definición de trabajo VSM; propósito y alcance contextual, actores, necesidades/criterios, capacidades y recursos, conocimiento y evidencia, relaciones, flujos, fricciones/restricciones, hipótesis, decisiones, resultados y aprendizaje. Presentar esas familias representativas de Lifecycle §5.1 sin convertirlas en campos obligatorios completos ni ontología definitiva. Ejemplificar **un solo modelo y varias vistas**: Value System Map (vista principal), Value Network Map, Collective Intelligence Map, Value Capability Map, Value Flow Map (vistas del mismo modelo). Mostrar cómo un mismo elemento puede aparecer en varias vistas sin multiplicar entidades, valores o fuentes de verdad. «Value Friction» es concepto para clasificar fricciones; «Value Gap» es comparación contextual, no modelos adicionales. Detalle y representación formal se posponen a CH11. |
+| Value Architecture: ¿cómo se relacionan las piezas? / Value Architecture: how do the pieces fit together? | Diseñar una vista relacional de conjunto donde propósito, oportunidad, VCF, VSM, decisiones, intervención y resultados esperados sean comprensibles como funciones conectadas; VCF organiza el trabajo y VSM representa el sistema que se estudia, la comprensión ayuda a orientar decisiones y el trabajo puede revisar el modelo. Mantener explícita la condición de nombre/alcance de trabajo pendiente de decisión respecto de Value Architecture. No usarlo para duplicar VALUE ni añadir artefacto A9; no representar las flechas de relación como causalidad, fases o autorización. |
+| Capacidad objetivo y eventual medición / Target capability and prospective measurement | Distinguir construir valor en una situación, desarrollar la capacidad de repetir y renovar esa construcción a través de situaciones cambiantes y tratar de evaluar aspectos de esa capacidad. CCV es propósito, IVS propuesta de medición exploratoria; no atribuir un aumento de CCV o valor por completar fichas o disponer de alternativas. Vincular con §7.5 y §7.7. No presentar escalas, pesos, comparativas de organizaciones o método de validación cerrado. Cerrar: los componentes están relacionados, pero interesa qué principios orientan su utilización (8.3). |
+
+Las tres definiciones nuevas se muestran como definiciones metodológicas de trabajo en el estilo editorial del libro únicamente tras su aprobación y alta; las explicaciones de Value Architecture, CCV e IVS deberán marcar su carácter provisional o alcance limitado. Su orden de presentación no significa que la oportunidad se determine antes del propósito o del acuerdo de mandato: se reconoce el propósito como orientación, y se enseña su operacionalización en ALIGN/CH09. 
+
+#### 3. Aplicación conductora / Guiding application
+
+**Clínica ambulatoria ficticia.** Usar únicamente la situación ya introducida y [caso v1.1 §§2–6](../../../Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md) (blob `8959089a7d9b3ec316137453737476fa85059c14`), no reproducir sus registros completos ni anticipar opción, decisión o datos posteriores. Se parte de demoras/sus solicitudes pendientes, posible dificultad de coordinación sin causa establecida y deseo de facilitar el acceso preservando calidad asistencial, prioridad clínica y carga de trabajo sostenible.
+
+| Función de arquitectura ES / EN | Aplicación ilustrativa ES / EN (preguntas, no hechos observados) |
+|---|---|
+| Propósito / Purpose | Mejorar el acceso oportuno a las citas sin deteriorar calidad, prioridad clínica y carga sostenible de trabajo. / Improve timely access to appointments while safeguarding quality, clinical priority and a sustainable workload. |
+| Oportunidad de valor / Value opportunity | ¿Existe en la gestión contextual de las citas una posibilidad plausible de mejorar ese acceso, qué grupos afectarían las demoras y qué habría que comprender para evaluar esa posibilidad? No se presupone que una causa o solución sea cierta. / Is there a plausible possibility of improving access within the appointment-management context, who might be affected by delays, and what would need to be understood to assess it? Neither cause nor solution is presumed. |
+| VCF / Process | ¿Cómo organizar el trabajo desde comprender y contrastar la oportunidad hasta considerar alternativas y una decisión justificada? Si no hay evidencia o autorización, no se presupone acción. / How might the work be organised from understanding and testing the opportunity to considering alternatives and a justified decision? Action is not presumed in the absence of evidence or permission. |
+| VSM / Model | ¿Qué actores, relaciones, capacidades, reglas existentes, flujos de solicitudes y lagunas de conocimiento del proceso conviene representar? Modelo conceptual de un sistema, no diagnóstico concluido. / Which actors, relationships, capabilities, existing rules, request flows and gaps in knowledge should be represented? A conceptual system model, not a completed diagnosis. |
+| Value Architecture / Integrating design | ¿Cómo mantener coherencia entre propósito, comprensión, alternativas, decisión, intervención posible y resultados esperados sin confundirlos? / How can purpose, understanding, alternatives, decisions, possible intervention and anticipated outcomes remain coherent without being conflated? |
+| CCV / Target capability | ¿Qué capacidades de comprensión, coordinación y aprendizaje podrían desarrollarse y renovarse para abordar nuevas situaciones en el tiempo? No afirmar que se han desarrollado. / What capabilities for understanding, coordination and learning might be developed and renewed to address new situations over time? Their development is not asserted. |
+| IVS / Exploratory measurement | ¿Qué requeriría evaluar aspectos de esa capacidad? No existe aquí una puntuación ni se necesita para comprender o trabajar sobre la oportunidad. / What would assessing aspects of that capability require? There is no score here, nor is one needed to understand or work on the opportunity. |
+
+**Microejemplo un modelo–varias vistas.** En la fuente, recepción, administración de citas y sistema de registro son elementos del modelo conceptual de la clínica. Para fines exclusivamente didácticos, señalar que recepción puede aparecer en la vista de actores/relaciones, de capacidades y de flujos (registro y transferencia de información); su enlace al soporte de registros puede aparecer en varias vistas según la pregunta. Una corrección sobre la responsabilidad o el conocimiento de esa relación requiere actualizar el elemento/relación compartidos y revisar las vistas, no conservar tres versiones incompatibles del mismo actor. No afirmar que una relación, recurso, autoridad o capacidad está confirmada en una clínica real. No diseñar aún un VSM completo, asignar identificadores reales ni anticipar sus campos; la explicación visual de un modelo–varias vistas puede ser un recuadro dentro de la figura de arquitectura o una tabla breve, no una segunda figura redundante que repita CH11.
+
+**Actividad breve de comprobación:** presentar tres descripciones de la misma situación, p. ej., a) propósito de acceso oportuno y posibilidad aún no contrastada; b) coordinación de preguntas, hipótesis y decisiones; c) relación entre recepción, administración y solicitudes en una representación conceptual. Pedir al lector distinguir qué corresponde a intención/oportunidad, VCF y VSM y justificar cómo los relacionaría en un diseño de conjunto. Añadir si el VSM debe copiarse cada vez que cambia la perspectiva, y si la clínica necesitaría calcular IVS para estudiar la oportunidad. **Respuesta orientativa:** propósito y oportunidad no son aún una solución ni valoración; el VCF organiza el trabajo, el VSM representa el sistema; Value Architecture conecta propósitos, modelo, proceso, decisiones y resultados esperados de forma revisable; las vistas reutilizan el modelo y CCV es una capacidad objetivo que no se mide obligatoriamente por IVS. El lector no tiene que escoger alternativa ni aprobar ejecución. Microactividad candidata, no ejercicio integrado de capítulo.
+
+#### 4. Reutilización terminológica / Reuse of approved terms
+
+| Términos aprobados a enlazar en su contexto | Registro y enlaces |
+|---|---|
+| construcción de valor / value construction | 044 · [ES](../../glossary/es/construccion-de-valor.md) · [EN](../../glossary/en/value-construction.md); §7.2. |
+| sistema de interés / system of interest | 002 · [ES](../../glossary/es/sistema-de-interes.md) · [EN](../../glossary/en/system-of-interest.md). |
+| contexto / context | 005 · [ES](../../glossary/es/contexto.md) · [EN](../../glossary/en/context.md). |
+| capacidad del sistema / system capability | 007 · [ES](../../glossary/es/capacidad-del-sistema.md) · [EN](../../glossary/en/system-capability.md). |
+| transformación accesible / accessible transformation | 024 · [ES](../../glossary/es/transformacion-accesible.md) · [EN](../../glossary/en/accessible-transformation.md). |
+| valor potencial / potential value; esperado / anticipated value; realizado / realised value | 029 · [ES](../../glossary/es/valor-potencial.md) · [EN](../../glossary/en/potential-value.md); 030 · [ES](../../glossary/es/valor-esperado.md) · [EN](../../glossary/en/anticipated-value.md); 031 · [ES](../../glossary/es/valor-realizado.md) · [EN](../../glossary/en/realised-value.md). |
+
+Usar según pertinencia y sin forzar su enumeración; recuperar frontera, restricciones, partes interesadas y supuestos si la explicación lo necesita mediante sus entradas aprobadas. Enlazar §7.2, §7.5 y §7.7 para remitir a fundamentos sin duplicarlos. No convertir «oportunidad de valor» en término alternativo para accesibilidad, ni CCV en término alternativo a capacidad del sistema. 
+
+#### 5. Fundamentación y transferencias / Source coverage and transfer anchors
+
+| Unidad de cobertura | Soporte contrastado | Aplicación y límite |
+|---|---|---|
+| Construcción de valor, oportunidad, VCF, VSM | Lifecycle §2; definición 044 de CH07 aprobada; identidad §§2–4. | Definiciones de trabajo, no equivalencia entre metodología, proceso, modelo y fenómeno. Candidatos 01–03 requieren aprobación terminológica expresa. |
+| Modelo único y vistas | Lifecycle §§5.1–5.3, 6 A3; fichas §5. | Familias de elementos y vistas compartidas; situación actual/deseada, responsabilidad, procedencia e incertidumbre; no ontología formal ni dato confirmado. Value Friction y Value Gap no añaden modelos. |
+| Value Architecture | Lifecycle §2, §12.2; identidad §§2–4. | Diseño integrador; nombre/alcance abierto, no artefacto adicional ni definición de VALUE alternativa. |
+| CCV e IVS | Lifecycle §§2,8.1–8.3,12.4. | Capacidad objetivo y medición exploratoria; no escalas/fórmula/KPI, ni atribución de aumento de valor. La alusión histórica a v0.2 en §8.2 no altera la precedencia de Lifecycle v0.4. |
+| Caso conductor | Caso v1.1 §§2–6; CH07 §7.8 y 8.1 aprobado. | Preguntas ilustrativas, no observaciones, causa, modelo real, elección o ejecución. No anticipar fases desarrolladas de CH09–16. |
+| Transferencias de Parte I | [Registro vigente](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md); mapa aprobado CH08. | Sin destino primario de transferencia. Distinción valor potencial/esperado/realizado, condiciones y posibilidades se recuperan sin reasignar, adelantar o cerrar ninguna de las 17 obligaciones. |
+
+Fuentes metodológicas internas de referencia, no publicaciones empíricas. Sus referencias descriptivas y anclas bilingües deberán quedar coordinadas antes del primer manuscrito, según la disposición ya aprobada; no modificar aquí registro o bibliografía. 
+
+#### 6. Propuesta de ilustración / Illustration proposal
+
+**C8-ILL-PROP-01 (ID provisional de diseño, no TV-DIA): Arquitectura de VALUE: funciones relacionadas y capacidad objetivo / VALUE architecture: related functions and target capability.**
+
+Se propone una figura conceptual relacional con tres zonas: un encuadre general **VALUE: orientación de la construcción de valor**; un panel central rotulado **Value Architecture — diseño integrador de trabajo**, con propósito, oportunidad, VCF y VSM vinculados, decisiones, posible intervención y resultados esperados diferenciados; un panel dedicado a CCV como capacidad objetivo y IVS como línea de medición exploratoria no obligatoria. Mostrar VSM como *un* modelo con vistas compartidas (red/actores, capacidades, inteligencia colectiva, flujos y una vista principal), no cinco modelos ni cinco nuevas fichas. Relacionar VCF y VSM con un enlace semántico de «orienta preguntas / aporta comprensión revisable»; no dibujar una cadena de fases ni una flecha directa de proceso a valor logrado. Las conexiones expresan relación conceptual y función; no temporalidad, causalidad, autorización, resultado demostrado, escala de madurez o cálculo. Evitar jerarquía rígida que sugiera que el nombre o alcance de Value Architecture ya está cerrado.
+
+**Boceto conceptual ES para revisión (no figura final; esquema Mermaid renderizable en GitHub):**
+
+```mermaid
+flowchart TD
+ subgraph VALUE["VALUE · marco metodológico de referencia"]
+ direction TB
+  VC["Construcción de valor<br/>Proceso que VALUE pretende orientar"]
+  subgraph ARCH["Value Architecture · diseño integrador de trabajo (en evolución)"]
+   direction TB
+   P["Propósito, criterios y restricciones"]
+   O["Oportunidad de valor<br/>Posibilidad plausible por comprender"]
+   F["VCF<br/>Proceso operativo"]
+   M["VSM<br/>Un modelo del sistema"]
+   V["Vistas del mismo modelo<br/>principal · red · capacidades<br/>inteligencia colectiva · flujos"]
+   D["Decisiones · posible intervención<br/>resultados esperados"]
+   P --- O
+   O --- F
+   O --- M
+   F <-->|"preguntas y comprensión revisable"| M
+   M ---|"vistas compartidas"| V
+   F --- D
+   M --- D
+  end
+  VC ---|"orientación del esfuerzo"| P
+  C["CCV<br/>Capacidad objetivo"]
+  I["IVS<br/>Propuesta exploratoria de medición<br/>no obligatoria ni validada"]
+  VC ---|"desarrollo pretendido, no garantizado"| C
+  I -.->|"evaluar aspectos (propuesto)"| C
+ end
+```
+
+**Conceptual EN sketch for review (not final artwork):**
+
+```mermaid
+flowchart TD
+ subgraph VALUE["VALUE · applied reference framework"]
+ direction TB
+  VC["Value construction<br/>Process VALUE seeks to guide"]
+  subgraph ARCH["Value Architecture · integrating design (evolving)"]
+   direction TB
+   P["Purpose, criteria and constraints"]
+   O["Value opportunity<br/>Plausible possibility to understand"]
+   F["VCF<br/>Operational process"]
+   M["VSM<br/>One system model"]
+   V["Views of the same model<br/>main · network · capability<br/>collective intelligence · flow"]
+   D["Decisions · possible intervention<br/>anticipated outcomes"]
+   P --- O
+   O --- F
+   O --- M
+   F <-->|"questions and revisable understanding"| M
+   M ---|"shared views"| V
+   F --- D
+   M --- D
+  end
+  VC ---|"orientation of the effort"| P
+  C["CCV<br/>Target capability"]
+  I["IVS<br/>Exploratory measurement proposal<br/>neither mandatory nor validated"]
+  VC ---|"intended development, not guaranteed"| C
+  I -.->|"assess aspects (proposed)"| C
+ end
+```
+
+Los bocetos comunican relaciones y permiten juzgar la disposición conceptual, no acreditan inspección de un PNG/SVG final, ni fijan layout, color o tipografía definitivos. Para producción, utilizar nombres íntegros VCF/VSM junto a sus siglas si cabe sin sacrificar legibilidad (si no, integrar leyenda identificable directamente); situar CCV/IVS en una zona claramente distinguida, hacer inequívoca la condición exploratoria de IVS y conservar jerarquía y semántica pares ES/EN. No representar software ni código interno de investigación. El inventario y ajuste global de figuras en §2.4 evitarán duplicación con el futuro ciclo de §8.4, las puertas de §8.6 o la identidad de §8.9. Esta es la única propuesta de figura autónoma de §8.2; no se asigna ID ni se producen assets definitivos todavía.
+
+- **Pie ES (propuesta):** VALUE relaciona el propósito y la oportunidad de valor con un proceso operativo (VCF) y un modelo compartido del sistema (VSM). Value Architecture es la noción de trabajo que integra estas funciones, mientras CCV representa la capacidad que se pretende desarrollar e IVS una propuesta exploratoria para evaluar aspectos de dicha capacidad. Las relaciones no implican una secuencia lineal ni valor garantizado.
+- **Caption EN (proposal):** VALUE relates purpose and a value opportunity to an operational process (VCF) and a shared system model (VSM). Value Architecture is the working notion that integrates these functions, while CCV denotes the target capability and IVS an exploratory proposal for assessing aspects of that capability. The relationships imply neither a linear sequence nor guaranteed value.
+- **Texto alternativo ES:** Esquema de VALUE que vincula la construcción de valor a un diseño de conjunto en evolución: propósito, oportunidad, VCF como proceso, VSM como modelo único observado mediante varias vistas, decisiones, posible intervención y resultados esperados. Una zona separada distingue CCV como capacidad objetivo e IVS como medición exploratoria no obligatoria ni validada.
+- **Alt text EN:** Diagram of VALUE relating value construction to an evolving overall design: purpose, opportunity, VCF as process, VSM as a single model represented through several views, decisions, possible intervention and anticipated outcomes. A separate area distinguishes CCV as the target capability and IVS as an exploratory, non-mandatory and unvalidated measurement proposal.
+
+#### 7. Control de diseño y siguiente puerta / Design control and next gate
+
+| Control | Resultado de propuesta |
+|---|---|
+| OA8.2 | Mapa de funciones que distingue proceso, modelo, oportunidad, diseño integrador, capacidad y medición exploratoria. |
+| Terminología | Tres definiciones de trabajo bilingües fuente ES literal y EN equivalente; registro definitivo solo tras aprobación expresa y verificación. Value Architecture provisional; CCV/IVS se introducen, altas/desarrollo detallado diferidos conforme al mapa. |
+| Modelo y vistas | Un VSM, varias vistas de elementos compartidos, sin ontología formal cerrada o nuevo artefacto. |
+| Caso y alcance | Clínica ficticia, preguntas sin causa o solución, no datos reales, estados o ejecución anticipados. |
+| Fuentes y transferencias | Lifecycle v0.4, fichas v0.1, identidad, caso v1.1 y definición 044; las 17 obligaciones intactas, sin destino primario ni cierre. |
+| Figura | Propuesta conceptual bilingüe, legibilidad y renderizado final pendientes; no fase, flechas causales, valores garantizados ni medición obligatoria. |
+| Paridad y continuidad | Misma lógica, profundidad, alcance terminológico, ejemplo, actividad y límites en ES/EN; transición a 8.3. |
+
+**Decisión solicitada:** aprobar conjuntamente (1) las tres definiciones de trabajo bilingües C8-TERM-CAND-01–03, su alcance, denominaciones, distinciones y posterior incorporación controlada al registro/glosario; (2) la disposición terminológica provisional de Value Architecture, CCV e IVS; y (3) el diseño particular de 8.2, secuencia, aplicación conductora, actividad de comprobación y propuesta gráfica C8-ILL-PROP-01. Si se aprueba, persistir y verificar la incorporación de términos aprobados sin alterar los 44 existentes, y proceder a §2.3.3 — Los principios que orientan VALUE / The principles that guide VALUE. No autorizar todavía manuscrito, figuras definitivas, cambios de fuentes, intervención o publicación.
