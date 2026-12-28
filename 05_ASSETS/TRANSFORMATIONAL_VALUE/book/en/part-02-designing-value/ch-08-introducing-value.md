@@ -5,7 +5,7 @@ title: "Introducing VALUE"
 language: en
 content_type: chapter
 status: draft
-version: 0.8
+version: 0.9
 created: 2026-12-28
 updated: 2026-12-28
 authors: []
@@ -652,6 +652,128 @@ The identities of the records, their versions and earlier grounds would be retai
 This is feedback into methodological reasoning: the basis for certain claims has been called into question, rather than a causal structure of the system established. Other reasoned responses are possible, provided they specify which information affects which record and justify the scope of review and the next action.
 
 Iteration makes it possible to adapt work to what we come to understand. It remains to examine which conditions justify progressing, revisiting, deferring or stopping. This is the subject of the next section, on the VCF decision gates.
+
+
+## 8.6 Decision gates and legitimate stopping points
+
+### What justifies the next action?
+
+In Section 8.5 we saw that work may be revisited as our knowledge of the system grows or conditions change. But how do we decide whether progression from understanding an opportunity towards designing alternatives, or from design towards an intervention, is warranted? What should we do if we do not yet have sufficient grounds for deciding?
+
+To address these questions, the [integrated VALUE design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) establishes seven decision gates within the [VCF](../../../glossary/en/value-construction-framework.md). A decision gate is a point of review at which we examine whether sufficient grounds exist for a specific decision about the next action. It helps distinguish what is sufficiently substantiated from what requires further work and identify which actions are permissible.
+
+A gate is neither an additional phase nor an artefact. Nor is it a certification or a mechanism that makes decisions automatically. For example, having a system model and a document describing alternatives does not mean that the relationships on which a value hypothesis depends are sufficiently understood. Completing records is a means of substantiating work, not the criterion that alone determines whether progression is warranted.
+
+In these reviews, it is useful to distinguish three issues:
+
+- **Justification.** Which specific decision does the available evidence support? What relevant uncertainties remain, and what are their implications?
+- **Authority.** Who is responsible for making that decision, and under what mandate? What action does the authorisation granted cover?
+- **Conditions and limits.** Under what conditions may the action take place? When executing an intervention is at issue, are the relevant resources available and have the necessary safeguards and limits been established?
+
+Answering one of these questions does not replace answering the others. We may have grounds to prefer an alternative without yet being authorised to develop it. There may also be a mandate to investigate an opportunity without sufficient evidence to select an alternative. And authorisation for an intervention under specified conditions does not imply that it may be carried out under different conditions.
+
+This distinction extends an idea from Part I: recognising a possibility is not equivalent to establishing its realisation. In the methodological context, neither is it equivalent to justifying or authorising it, or demonstrating that it will construct value.
+
+### The seven VCF decision gates
+
+Each gate relates to a fundamental question in the work described in Section 8.4. Their names indicate what the review seeks to establish, not an outcome that must necessarily be obtained.
+
+| Gate and VCF function | Review question | What needs to be established and how it can be substantiated |
+|---|---|---|
+| G0 — **Engagement accepted** (ALIGN) | Have the challenge, scope, accountable person, participants and working conditions been agreed? | Agreement on these elements is documented through A1. If the engagement is not sufficiently clear, it should be clarified before extending the work. Accepting it does not authorise execution of an intervention. |
+| G1 — **Understandable opportunity** (SENSE) | Is it clear what opportunity warrants attention, for whom and in what context? | The opportunity describes its context, the people affected and the potential value. A2 documents these aspects, signals and open questions; a requested solution alone is insufficient. Understanding the opportunity does not establish the value that might be constructed. |
+| G2 — **System sufficiently understood** (CONNECT) | Does the model distinguish observations from assumptions and unknowns? | A3 distinguishes observations, hypotheses, disagreements and gaps. Understanding must be sufficient for the question at hand, without requiring exhaustive knowledge of the system. |
+| G3 — **Testable alternatives** (DESIGN) | Are the options and their assumptions explicit? Can critical hypotheses be tested? | A4 records options and their grounds; A5 supports examination of evidence and its limitations. The fact that a hypothesis is testable does not mean it is confirmed or authorise an operational test. |
+| G4 — **Justified decision** (DECIDE) | Which specific decision does the available evidence support, or what uncertainty prevents a decision? | A6 records the reasons, limits and authorisation of the next step. It may justify selection, further investigation, reformulation, deferral or stopping, among other actions. |
+| G5 — **Execution recorded** (ACT, if authorised) | Is it known what was done, under which conditions and what outcomes were observed? | A7 must allow the work actually performed, its status and deviations from the plan to be identified. A proposal or simulation does not establish execution or observed outcomes. Recording execution does not in itself demonstrate causal attribution or value construction. |
+| G6 — **Learning translated into action** (LEARN) | What is to be maintained, changed, expanded, repeated or stopped? | A8 relates learning to the decision about what to do next. That decision may be to revisit or stop the work; it does not require starting another cycle. |
+
+The correspondence between gates, functions and records helps us understand the reviews, but does not establish that each artefact can be used at only one gate. A5 contributes evidence throughout the lifecycle; A3 evolves with available knowledge and A7 retains its identity when updated. ALIGN continues to serve its entry and governance function; G0 does not introduce a seventh phase of the operational lifecycle.
+
+A gate may need to be re-examined. For example, a limitation in the evidence discovered while comparing alternatives may affect the sufficiency of understanding of the system (G2) or the ability to test a critical hypothesis (G3). The aim is not automatically to invalidate everything that came before, but to examine the affected dependencies, as discussed in Section 8.5.
+
+### Evidence sufficiency depends on the decision
+
+The first question to ask is not how much evidence we have but which decision needs to be made and what we need to know to substantiate it. Framing a research question and authorising a change in the operation of a clinic are decisions of different nature and scope.
+
+In the first case, sufficiently relevant signals may be enough to justify examining a situation. To select an alternative, we need to understand its relationship to the opportunity, the assumptions on which it depends, its potential contribution to value and its risks in comparison with other options. Authorising its execution also requires examining the conditions that make that particular intervention permissible and its implications for the people affected.
+
+A large quantity of data does not necessarily compensate for missing relevant information, a lack of comparability between records or an inability to examine an assumption on which the decision depends. If we know of a material limitation, it should be retained in A5, explaining what the available evidence supports and what remains outstanding. If a decision is made, A6 should record how those limitations have been considered and under what conditions the decision should be revisited.
+
+For example, a hypothesis that changing an administrative task could reduce certain waiting times may justify further questions to understand the process. If we do not yet know whether the task actually constitutes a relevant constraint, the same information may be insufficient to authorise the change. Sufficiency is assessed in relation to the action under consideration, not by a general threshold applicable to every gate and situation.
+
+### Selecting, designing, preparing and executing are distinct acts
+
+This distinction is particularly important at G4. The [artefact master specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) establish what needs to be retained in A6, the decision record, and A7, the blueprint and delivery plan. A substantiated recommendation or preferred alternative does not become an execution commitment simply by being documented.
+
+Consider four acts of different scope.
+
+| Act | What it justifies or permits | What it does not imply |
+|---|---|---|
+| Select an alternative | Record a justified preference among the options considered. | Selection alone grants no authorisation for subsequent activities. |
+| Authorise further design | Develop the documentary design of the alternative within the expressly authorised scope. A7 may remain a proposal. | It does not authorise operational preparations or execution. |
+| Explicitly authorise operational preparations | Carry out only the preparatory activities explicitly included in the authorisation, under their conditions and limits. | It does not permit inferred extension of scope to other activities, people, resources or periods, or the commencement of ACT. |
+| Authorise execution | Permit the intervention expressly authorised by the competent authority, with defined scope, resources, conditions, safeguards and limits. | It does not establish that the intervention has been carried out or produced value; nor does it permit action beyond its limits. |
+
+The four acts do not constitute an additional sequence of phases or gates. They may correspond to separate decisions or form part of a decision that expressly records the relevant authorisations. What matters is that A6 allows us to identify unambiguously what has been decided, why, who has the authority to decide, exactly what is authorised and under what conditions.
+
+An A7 proposal can therefore be developed without being authorised for execution. There may even be explicitly authorised preparations that do not yet permit the intervention. The same record distinguishes the status of each activity: a proposed action is not an authorised action, and an authorised action is not a completed action.
+
+**Without explicit execution authorisation, A7 remains a proposal and ACT does not begin.** Where appropriate and once that authorisation has been obtained, the same A7 records the authorised execution plan. During ACT it records the work carried out and its deviations. Neither approval as a plan establishes that it has been executed, nor does completion of tasks alone demonstrate the value produced.
+
+### Reformulating, deferring or stopping are legitimate decisions too
+
+The VCF does not require progressing through every phase or obtaining a favourable answer at every gate. A review may conclude that the evidence is insufficient or that continuing is unwarranted. Depending on the grounds and scope of the mandate, actions worth considering include:
+
+- **Investigating further** within existing authorisation, when the uncertainty can be addressed and resolving it is relevant to the decision.
+- **Reconsidering or reformulating** the opportunity, model, hypothesis or alternative when its grounds have changed.
+- **Deferring** a decision while material conditions or information remain outstanding, recording what would allow it to be reconsidered.
+- **Stopping** when there are insufficient grounds for continuing to devote resources to the work or when conditions, risks or limits make the proposed action unwarranted.
+- **Proceeding with the action that has been justified and authorised**, without extending its scope to other activities.
+
+Stopping may be appropriate during the understanding or design of an opportunity as well as after an intervention. It need not signify failure or irreversible abandonment. It may prevent insufficiently grounded action, preserve what has been learned and make explicit the conditions under which the matter could be reopened. Nor does the act of deciding to stop in itself constitute success or value construction.
+
+Documenting a stop or deferral in A6 allows its grounds, evidence and uncertainties to be reconstructed. If there is relevant learning, A8 can retain it for future decisions. What matters is not that the work ends in an intervention, but that the chosen action is defensible under the known conditions.
+
+### Application: deciding how far to proceed in the clinic
+
+Let us return to the [fictional outpatient clinic case](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041), whose purpose is to improve timely access to appointments while preserving quality, existing clinical priorities and a sustainable workload. The case does not presume that a cause of delays has been established.
+
+Suppose an alternative is being considered for developing the design of a possible limited test. Before deciding, it would be appropriate to examine whether the alternative relates to the identified opportunity, which hypothesis it would allow us to test, what evidence motivates its consideration and which advantages, disadvantages and uncertainties it presents relative to other alternatives.
+
+These grounds may justify a preference without resolving how to authorise a test. In the hypothetical case, prior decision criteria for the intervention have not yet been agreed and material questions remain outstanding.
+
+| Outstanding question | Why it matters for deciding about the test |
+|---|---|
+| Access improvement criteria and information quality and comparability | Determine which observations would allow outcomes to be assessed and when information would be insufficient, avoiding retrospective adjustment of criteria to the outcome. |
+| Team capacity and workload | Examine whether the resources and time required are compatible with functions that need to be maintained. |
+| Protection of clinical priorities, privacy and quality | Establish relevant safeguards and their limits with the competent people, respecting existing clinical rules. |
+| Responsibilities and stopping conditions | Clarify who is accountable for actions, who has authority to decide and under what circumstances the test should be stopped or revisited. |
+
+If an alternative were selected and only the development of its documentary design authorised, A6 would record that decision, the grounds underpinning it and the limited scope of authorisation. A7 would allow the proposal to be developed and outstanding conditions made explicit, without presenting them as resolved.
+
+Having that design would not permit convening the team to commence the test, accessing real data as an unauthorised preparatory activity or beginning the intervention. If an activity outside the mandate became necessary, its justification would need to be examined and the corresponding authorisation sought before performing it.
+
+In light of what is known, it might be reasonable to continue the authorised design, investigate an uncertainty within the permitted scope, reconsider the alternative, or defer or stop the work. No approval thresholds have been set, nor is it claimed that the clinic has authorised or executed a real test or obtained outcomes from it.
+
+### Learning activity
+
+Consider an explicitly hypothetical variant of the preceding situation: an alternative has been selected and only development of its documentary design has been authorised. Prior decision criteria have not yet been agreed and execution has not been authorised. A participant proposes beginning the test because an A7 proposal already exists.
+
+1. Which decision gate is relevant, and why?
+2. What should A6 record and in what state does A7 remain?
+3. What action is permissible now and what would be missing for execution authorisation?
+4. If new information emerges that challenges a critical assumption of the alternative, what other decision could be legitimate?
+
+**Reasoned answer.** G4 is the relevant gate, because we still need to establish which action is justified and authorised. G5 does not apply: there is no completed execution to record. The existence of a proposal does not resolve outstanding questions or grant additional permission.
+
+A6 records the selected alternative, the grounds for the decision, the authorisation limited to documentary development, outstanding conditions and the absence of execution authorisation. A7 remains a proposal. The expressly authorised design may be developed and, where the mandate allows, relevant questions investigated. ACT may not begin, nor may authorisation automatically be extended to operational preparations.
+
+To authorise the test, outstanding material questions would need to be resolved, its criteria agreed, and the intervention's scope, resources, conditions, safeguards and limits expressly specified in an authorisation issued by the competent authority. Even when the design is sufficiently developed, that does not replace this decision.
+
+If new information challenges an assumption on which the alternative materially depends, it is legitimate to reopen analysis of the hypothesis or system, reconsider the recorded decision, defer it or decide not to continue. The reasons and scope of the review should be made explicit.
+
+Understanding decision gates enables us to distinguish which work warrants undertaking from what would merely be possible to undertake. But the gate does not decide on its own. Who contributes knowledge, who verifies claims, who facilitates work, who may decide and who is accountable for execution? The next section addresses roles and responsibilities in a VALUE intervention.
 
 
 ## References

@@ -5,7 +5,7 @@ title: "Introducción a VALUE"
 language: es
 content_type: chapter
 status: draft
-version: 0.8
+version: 0.9
 created: 2026-12-28
 updated: 2026-12-28
 authors: []
@@ -652,6 +652,128 @@ Se conservarían la identidad de los registros, sus versiones y los fundamentos 
 Estamos ante una realimentación del razonamiento metodológico: se ha cuestionado el fundamento de determinadas afirmaciones, no establecido una estructura causal del sistema. Pueden existir otras respuestas razonadas si precisan qué información afecta a qué registro y justifican el alcance de la revisión y de la acción siguiente.
 
 La iteración hace posible adaptar el trabajo a lo que vamos comprendiendo. Queda por examinar qué condiciones justifican avanzar, revisar, aplazar o detenernos. A ello dedicaremos el apartado siguiente, sobre las puertas de decisión del VCF.
+
+
+## 8.6 Puertas de decisión y puntos legítimos de detención
+
+### ¿Qué justifica la siguiente actuación?
+
+En 8.5 vimos que el trabajo puede revisarse a medida que aumenta nuestro conocimiento del sistema o cambian las condiciones. Pero ¿cómo decidir si está justificado avanzar desde la comprensión de una oportunidad hacia el diseño de alternativas, o desde el diseño hacia una intervención? ¿Qué hacer si no disponemos todavía de fundamento suficiente para decidir?
+
+Para responder a estas preguntas, el [diseño integrado de VALUE](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039) establece siete puertas de decisión dentro del [VCF](../../../glossary/es/marco-de-construccion-de-valor.md). Una puerta de decisión es un punto de revisión en el que se examina si existen razones suficientes para adoptar una decisión concreta sobre la actuación siguiente. Permite distinguir lo que está suficientemente fundamentado de lo que necesita más trabajo, e identificar qué actuaciones son admisibles.
+
+Una puerta no constituye una fase adicional ni un artefacto. Tampoco es una certificación o un mecanismo que decide automáticamente. Por ejemplo, disponer de un modelo del sistema y de un documento de alternativas no significa que se hayan comprendido suficientemente las relaciones de las que depende una hipótesis de valor. Completar los registros es un medio para fundamentar el trabajo, no el criterio que determina por sí solo si cabe avanzar.
+
+En estas revisiones conviene distinguir tres cuestiones:
+
+- **Justificación.** ¿Qué decisión concreta respalda la evidencia disponible? ¿Qué incertidumbres relevantes subsisten y qué consecuencias tienen?
+- **Autoridad.** ¿A quién corresponde adoptar esa decisión y con qué mandato? ¿Qué actuación comprende la autorización otorgada?
+- **Condiciones y límites.** ¿En qué condiciones cabe realizar la actuación? Cuando se trata de ejecutar una intervención, ¿están disponibles los recursos pertinentes y se han establecido las salvaguardas y los límites necesarios?
+
+La respuesta a una de estas cuestiones no sustituye a las restantes. Podemos tener razones para preferir una alternativa sin disponer aún de autorización para desarrollarla. También puede existir un mandato para investigar una oportunidad sin que dispongamos de evidencia suficiente para seleccionar una alternativa. Y la autorización de una intervención en unas condiciones determinadas no implica que pueda ejecutarse en condiciones diferentes.
+
+Esta distinción prolonga una idea de la Parte I: reconocer una posibilidad no equivale a establecer su realización. En el contexto metodológico, tampoco equivale a justificarla, autorizarla o demostrar que construirá valor.
+
+### Las siete puertas de decisión del VCF
+
+Cada puerta se corresponde con una pregunta fundamental del trabajo que describimos en 8.4. Las denominaciones indican qué se pretende establecer en cada revisión, no qué resultado debe obtenerse necesariamente.
+
+| Puerta y función del VCF | Pregunta de revisión | Qué debe quedar establecido y cómo puede fundamentarse |
+|---|---|---|
+| G0 — **Encargo aceptado** (ALIGN) | ¿Están acordados el reto, el alcance, el responsable, los participantes y las condiciones de trabajo? | El acuerdo sobre estos elementos se documenta mediante A1. Si no está suficientemente claro el encargo, corresponde aclararlo antes de ampliar el trabajo. Aceptarlo no autoriza ejecutar una intervención. |
+| G1 — **Oportunidad entendible** (SENSE) | ¿Se entiende qué oportunidad merece atención, para quién y en qué contexto? | La oportunidad describe su contexto, las personas afectadas y el posible valor. A2 permite documentar estos aspectos, las señales y las preguntas abiertas; no basta con que alguien haya solicitado una solución. Comprender la oportunidad no significa demostrar el valor que podría construirse. |
+| G2 — **Sistema suficientemente comprendido** (CONNECT) | ¿El modelo distingue lo que se observa de lo que se supone o se desconoce? | A3 permite distinguir observaciones, hipótesis, desacuerdos y lagunas. La comprensión ha de ser suficiente para la cuestión que se aborda, sin exigir un conocimiento exhaustivo del sistema. |
+| G3 — **Alternativas contrastables** (DESIGN) | ¿Están explícitas las opciones y sus supuestos? ¿Pueden ponerse a prueba las hipótesis críticas? | A4 recoge las opciones y sus fundamentos; A5 permite examinar la evidencia y sus limitaciones. Que una hipótesis sea contrastable no significa que esté confirmada ni autoriza a realizar una prueba en operación. |
+| G4 — **Decisión justificada** (DECIDE) | ¿Qué decisión concreta respalda la evidencia disponible o qué incertidumbre impide decidir? | A6 registra las razones, los límites y la autorización del siguiente paso. Puede justificar seleccionar, investigar más, reformular, aplazar o no continuar, entre otras actuaciones. |
+| G5 — **Ejecución registrada** (ACT, si ha sido autorizada) | ¿Se sabe qué se hizo, en qué condiciones y qué resultados se observaron? | A7 debe permitir identificar el trabajo efectivamente realizado, su estado y las desviaciones respecto del plan. Una propuesta o una simulación no acredita ejecución ni resultados observados. Registrar la ejecución tampoco demuestra por sí solo atribución causal ni valor construido. |
+| G6 — **Aprendizaje convertido en acción** (LEARN) | ¿Qué se decide mantener, cambiar, ampliar, repetir o detener? | A8 relaciona el aprendizaje con lo que se decide hacer a continuación. La decisión puede consistir en revisar o detener el trabajo; no exige iniciar otro ciclo. |
+
+La correspondencia entre puertas, funciones y registros facilita la comprensión de las revisiones, pero no establece que cada artefacto solo pueda utilizarse en una puerta. A5 aporta evidencia durante todo el ciclo; A3 evoluciona con el conocimiento disponible y A7 conserva su identidad al actualizarse. ALIGN sigue cumpliendo su función de entrada y gobernanza; G0 no introduce una séptima fase del ciclo operativo.
+
+Una misma puerta puede necesitar reexaminarse. Por ejemplo, una limitación de la evidencia descubierta al comparar alternativas puede afectar a la suficiencia de la comprensión del sistema (G2) o a la posibilidad de contrastar una hipótesis crítica (G3). No se trata de invalidar automáticamente todo lo anterior, sino de examinar las dependencias afectadas, como explicamos en 8.5.
+
+### La suficiencia de la evidencia depende de la decisión
+
+La pregunta que debemos formular primero no es cuánta evidencia poseemos, sino qué decisión corresponde adoptar y qué necesitamos saber para fundamentarla. Delimitar una pregunta de investigación y autorizar un cambio en el funcionamiento de una clínica son decisiones de naturaleza y alcance diferentes.
+
+En el primer caso, puede bastar con disponer de señales suficientemente pertinentes para justificar que una situación merece estudiarse. Para seleccionar una alternativa, necesitaremos comprender su relación con la oportunidad, los supuestos de los que depende, su posible contribución al valor y sus riesgos en comparación con otras opciones. Autorizar su ejecución requiere examinar, además, las condiciones que hacen admisible la intervención concreta y sus consecuencias para las personas afectadas.
+
+Una cantidad elevada de datos no compensa necesariamente que falte información relevante, que los registros no sean comparables o que no pueda examinarse un supuesto del que dependa la decisión. Si conocemos una limitación material, debemos conservarla en A5 y explicar qué permite sostener la evidencia disponible y qué queda pendiente. Si se adopta una decisión, A6 debe dejar constancia de cómo se han considerado esas limitaciones y en qué condiciones procede revisarla.
+
+Por ejemplo, una hipótesis según la cual modificar una tarea administrativa permitiría disminuir determinadas esperas puede justificar nuevas preguntas para comprender mejor el proceso. Si no sabemos aún si la tarea constituye efectivamente una restricción relevante, la misma información podría ser insuficiente para autorizar el cambio. La suficiencia se juzga con respecto a la actuación que se pretende decidir, no mediante un umbral general aplicable a todas las puertas y situaciones.
+
+### Seleccionar, diseñar, preparar y ejecutar son actos distintos
+
+Esta distinción resulta especialmente importante en G4. Las [fichas maestras de los artefactos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040) establecen qué debe conservarse en A6, el registro de decisión, y A7, el diseño y plan de entrega. Una recomendación fundamentada o una alternativa preferida no se convierte, por el mero hecho de estar documentada, en un compromiso de ejecución.
+
+Consideremos cuatro actos de diferente alcance.
+
+| Acto | Qué justifica o habilita | Qué no implica |
+|---|---|---|
+| Seleccionar una alternativa | Dejar constancia de una preferencia justificada entre las opciones consideradas. | Por sí sola no concede autorización para actividades posteriores. |
+| Autorizar la continuación del diseño | Desarrollar el diseño documental de la alternativa dentro del alcance expresamente autorizado. A7 puede mantenerse como propuesta. | No autoriza preparativos operativos ni la ejecución. |
+| Autorizar expresamente preparativos operativos | Realizar únicamente las actividades preparatorias que se hayan incluido de forma explícita en la autorización, con sus condiciones y límites. | No permite ampliar el alcance a otras actividades, personas, recursos o periodos por inferencia, ni iniciar ACT. |
+| Autorizar la ejecución | Habilitar la intervención expresamente autorizada por la autoridad competente, con alcance, recursos, condiciones, salvaguardas y límites definidos. | No acredita que se haya realizado la intervención ni que haya producido valor; tampoco permite actuar fuera de sus límites. |
+
+Los cuatro actos no constituyen una secuencia adicional de fases ni de puertas. Pueden corresponder a decisiones separadas o formar parte de una decisión que recoja expresamente las autorizaciones pertinentes. Lo importante es que A6 permita identificar sin ambigüedad qué se ha decidido, por qué, quién tiene autoridad para decidirlo, qué se autoriza exactamente y cuáles son sus condiciones.
+
+Así, cabe desarrollar una propuesta A7 sin que haya sido autorizada para ejecución. Incluso pueden existir preparativos expresamente autorizados que no habiliten todavía la intervención. El mismo registro permite distinguir el estado de cada actividad: una acción propuesta no es una acción autorizada, y una acción autorizada no es una acción realizada.
+
+**Sin autorización expresa de ejecución, A7 permanece como propuesta y ACT no se inicia.** Cuando corresponde y se obtiene esa autorización, el mismo A7 pasa a recoger el plan de ejecución autorizado. Durante ACT se registra en él el trabajo realizado y sus desviaciones. Ni su aprobación como plan acredita que se haya ejecutado, ni la finalización de las tareas demuestra por sí sola el valor producido.
+
+### Reformular, aplazar o detener también son decisiones legítimas
+
+El VCF no obliga a recorrer todas las fases o a obtener una respuesta favorable en cada puerta. Una revisión puede concluir que la evidencia es insuficiente o que no está justificado continuar. Entre las actuaciones que merece considerar, según las razones y el alcance del mandato, se encuentran:
+
+- **Investigar más** dentro de la autorización vigente, cuando la incertidumbre pueda abordarse y resolverla sea pertinente para decidir.
+- **Reconsiderar o reformular** la oportunidad, el modelo, la hipótesis o la alternativa cuando sus fundamentos hayan cambiado.
+- **Aplazar** una decisión mientras estén pendientes condiciones o información material, dejando indicado qué permitiría volver a examinarla.
+- **No continuar** cuando no existan razones suficientes para seguir empleando recursos en ese trabajo o cuando las condiciones, riesgos o límites hagan injustificada la actuación planteada.
+- **Avanzar con la actuación que se haya justificado y autorizado**, sin extender su alcance a otras actividades.
+
+Una detención puede ser pertinente tanto durante la comprensión o el diseño de una oportunidad como después de una intervención. No tiene por qué representar un fracaso ni una renuncia irreversible. Puede permitir evitar actuaciones sin suficiente fundamento, conservar lo aprendido y explicitar las condiciones bajo las cuales podría reabrirse la cuestión. Tampoco equivale, por el mero hecho de decidirla, a un éxito o a valor construido.
+
+Documentar una detención o un aplazamiento en A6 permite reconstruir las razones, la evidencia y las incertidumbres que los justifican. Si existe aprendizaje pertinente, A8 puede conservarlo para decisiones futuras. Lo que importa no es que el trabajo termine en una intervención, sino que la actuación decidida sea defendible en las condiciones conocidas.
+
+### Aplicación: decidir hasta dónde avanzar en la clínica
+
+Volvamos al [caso ficticio de la clínica ambulatoria](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041), cuyo propósito es mejorar el acceso oportuno a las citas preservando la calidad, las prioridades clínicas existentes y una carga de trabajo sostenible. El caso no presupone que se haya establecido una causa de las demoras.
+
+Imaginemos que se considera una alternativa para desarrollar el diseño de una posible prueba acotada. Antes de decidir, convendría examinar si la alternativa se relaciona con la oportunidad identificada, qué hipótesis permitiría contrastar, qué evidencia motiva su consideración y qué ventajas, inconvenientes e incertidumbres presenta respecto de las demás alternativas.
+
+Estas razones pueden fundamentar una preferencia sin resolver todavía cómo autorizar una prueba. En el caso hipotético siguen sin acordarse los criterios previos para decidir sobre la intervención y quedan pendientes cuestiones materiales.
+
+| Cuestión pendiente | Por qué importa para decidir sobre la prueba |
+|---|---|
+| Criterios de mejora del acceso y calidad y comparabilidad de la información | Determinar qué observaciones permitirían valorar el resultado y cuándo la información sería insuficiente, evitando ajustar los criterios retrospectivamente al resultado. |
+| Capacidad y carga de trabajo del equipo | Examinar si los recursos y el tiempo requeridos son compatibles con las funciones que deben mantenerse. |
+| Protección de las prioridades clínicas, privacidad y calidad | Establecer las salvaguardas pertinentes y sus límites con las personas competentes, respetando las reglas clínicas existentes. |
+| Responsabilidades y condiciones de parada | Aclarar quién responde de las actuaciones, quién tiene autoridad para decidir y en qué circunstancias correspondería detener o revisar la prueba. |
+
+Si se seleccionara una alternativa y se autorizara únicamente desarrollar su diseño documental, A6 recogería esa decisión, las razones que la sustentan y el alcance limitado de la autorización. A7 permitiría elaborar la propuesta y explicitar las condiciones pendientes, sin presentarlas como resueltas.
+
+La existencia de ese diseño no habilitaría convocar al equipo para poner en marcha la prueba, acceder a datos reales como preparativo no autorizado ni iniciar la intervención. Si surgiera la necesidad de realizar una actividad fuera del mandato, habría que examinar su justificación y solicitar la autorización correspondiente antes de realizarla.
+
+En función de lo que se conozca, podría ser razonable seguir desarrollando el diseño autorizado, investigar una incertidumbre dentro del alcance permitido, reconsiderar la alternativa o aplazar o detener el trabajo. No se han fijado umbrales de aprobación ni se afirma que la clínica haya autorizado, ejecutado u obtenido resultados de una prueba real.
+
+### Actividad formativa
+
+Considera una variante explícitamente hipotética de la situación anterior: se ha seleccionado una alternativa y se ha autorizado únicamente el desarrollo documental de su diseño. Todavía no se han acordado los criterios previos de decisión ni se ha autorizado su ejecución. Un participante propone comenzar la prueba porque ya existe una propuesta A7.
+
+1. ¿Qué puerta de decisión es pertinente y por qué?
+2. ¿Qué debe registrar A6 y en qué estado queda A7?
+3. ¿Qué actuación es admisible ahora y qué faltaría para autorizar la ejecución?
+4. Si aparece nueva información que cuestiona un supuesto crítico de la alternativa, ¿qué otra decisión sería legítima?
+
+**Respuesta razonada.** La puerta pertinente es G4, porque todavía debemos establecer qué actuación está justificada y autorizada. No corresponde G5: no hay una ejecución realizada que registrar. La existencia de una propuesta no resuelve las cuestiones pendientes ni concede permisos adicionales.
+
+A6 registra la alternativa seleccionada, los fundamentos de la decisión, la autorización limitada al desarrollo documental, las condiciones pendientes y la ausencia de autorización de ejecución. A7 permanece como propuesta. Puede desarrollarse el diseño expresamente autorizado y, cuando el mandato lo permita, investigar las cuestiones pertinentes. No cabe iniciar ACT ni extender automáticamente la autorización a preparativos operativos.
+
+Para autorizar la prueba habría que resolver las cuestiones materiales pendientes, acordar sus criterios y determinar expresamente el alcance, recursos, condiciones, salvaguardas y límites de la intervención mediante una autorización de la autoridad competente. Incluso si el diseño está suficientemente desarrollado, ello no sustituye esa decisión.
+
+Si una nueva información cuestiona un supuesto del que depende materialmente la alternativa, cabe reabrir el análisis de la hipótesis o del sistema, reconsiderar la decisión registrada, aplazarla o decidir no continuar. Las razones y el alcance de la revisión deben quedar explícitos.
+
+Comprender las puertas de decisión permite distinguir qué trabajo merece realizarse de lo que simplemente sería posible realizar. Pero la puerta no decide por sí misma. ¿Quién aporta conocimiento, quién verifica las afirmaciones, quién facilita el trabajo, quién puede decidir y quién responde de ejecutarlo? En el próximo apartado abordaremos los roles y responsabilidades en una intervención VALUE.
 
 
 ## Referencias
