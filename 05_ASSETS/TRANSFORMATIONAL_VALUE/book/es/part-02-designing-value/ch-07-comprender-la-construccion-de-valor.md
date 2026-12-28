@@ -5,7 +5,7 @@ title: "Comprender la construcción de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.13
+version: 0.14
 created: 2026-12-27
 updated: 2026-12-28
 authors: []
@@ -1066,6 +1066,62 @@ Revisa tus respuestas en relación con los nueve objetivos de aprendizaje. Para 
 Si alguna respuesta está por revisar, fíjate especialmente en si has confundido una solución solicitada con una necesidad; la modalidad de inspección con la de gestión de imágenes; un candidato, un supuesto o una observación con una conclusión causal; o una medición parcial con la evaluación global. Comprueba que no has contabilizado dos veces el mismo posible beneficio, sumado valores heterogéneos, trasladado repartos entre juegos, tratado una reducción hipotética de excedente como una pérdida observada o interpretado una cota como una participación garantizada.
 
 **Pregunta de salida.** ¿Qué preguntas, evidencias y relaciones tendrías que coordinar para pasar de tu argumento de construcción de valor al diseño responsable de una posible intervención?
+
+## Síntesis: comprender la construcción de valor para orientar la transformación
+
+La cuestión que ha orientado este capítulo es cómo utilizar lo que sabemos acerca de los sistemas y sus transformaciones para razonar sobre la construcción deliberada de valor. Las siguientes ideas relacionan distintas dimensiones de ese razonamiento.
+
+**Delimitar la intención de valor orienta la búsqueda de posibilidades.** Precisar qué se pretende conseguir, para quién, de acuerdo con qué criterios, respecto de qué situación de referencia y en qué horizonte permite convertir la petición de una solución en una cuestión que puede examinarse. Las necesidades y los resultados deseados ayudan a reconocer qué transformaciones podrían merecer atención. No demuestran que exista una alternativa capaz de satisfacerlos ni que se den las condiciones para realizarla (7.1 y 7.3).
+
+**Construir valor exige comprender las contribuciones que pueden relacionarse.** El sistema no construye valor por el mero hecho de disponer de conocimiento, recursos o alternativas. Interesa comprender cómo podrían combinarse conocimiento, capacidades y oportunidades para producir resultados considerados valiosos. Debemos distinguir las posibilidades accesibles, la alcanzabilidad y las trayectorias, así como la disponibilidad de una posibilidad, su utilización, los resultados y su valoración. El valor de disponer de una alternativa no equivale automáticamente al de utilizarla; valorar ambas cosas exige evitar contabilizar dos veces un mismo beneficio (7.2 y 7.3).
+
+**Examinar las relaciones amplía la comprensión de las consecuencias.** Las perspectivas individual, colectiva, organizativa y del sistema permiten reconocer posibles efectos cruzados, compromisos entre objetivos, diferencias de valoración y afectados cuya perspectiva podría faltar. Una mejora para un actor puede requerir contribuciones de otros o trasladarles cargas y riesgos. Comprender el conjunto no implica encontrar un juicio de valor común, ni permite agregar sin justificación consecuencias o criterios heterogéneos (7.4 y 7.6).
+
+**La evolución del valor exige atender también a las capacidades.** Conseguir un resultado favorable, conservar sus beneficios y poder volver a construir valor son cuestiones relacionadas, pero diferentes. En horizontes distintos interesa examinar las condiciones, los recursos, los costes y los riesgos que intervienen en la continuidad de los beneficios, y el aprendizaje y la adaptación que pueden permitir renovar capacidades ante nuevas necesidades. Ni la continuidad futura ni la renovación de capacidades quedan acreditadas por un resultado inicial (7.5).
+
+**La creación de valor no determina su apropiación ni su distribución.** En el modelo económico simplificado, el mismo excedente conjunto puede corresponder a diferentes repartos, y la aportación marginal de un actor puede acotar su apropiación bajo supuestos específicos de negociación. Distinguir entre variación del máximo económico, redistribución, pérdida efectivamente evaluada y reparto realizado permite comprender aspectos distintos del fenómeno. Una cota no es una predicción de reparto, el excedente no determina la equidad y estos cálculos no pueden trasladarse sin justificación a dimensiones no monetarias del valor (7.6).
+
+**La evidencia delimita lo que puede sostenerse y ayuda a justificar cómo continuar.** Medir una propiedad proporciona información, pero no sustituye la evaluación contextual ni demuestra una causa. Relacionar criterios, evidencias, afectados, referencia y horizonte permite precisar qué se sabe, qué queda por contrastar y qué paso merece considerarse. Puede ser necesario ampliar la comprensión, reformular la necesidad, explorar una alternativa o aplazar una decisión; ninguna de estas posibilidades equivale por sí misma a seleccionar o autorizar una intervención (7.7 y 7.8).
+
+Estas ideas se relacionan entre sí. Comprender mejor las consecuencias de una posibilidad puede llevar a revisar los criterios iniciales; conocer una nueva capacidad puede suscitar otras preguntas sobre la necesidad y los resultados que se pretenden alcanzar; y nueva evidencia sobre los afectados puede cambiar la valoración o la cuestión que requiere una decisión. No se trata de una secuencia causal ni de un procedimiento de decisión, sino de distintas dimensiones de razonamiento que pueden informarse y revisarse recíprocamente.
+
+### Preguntas de reflexión y transferencia
+
+Utiliza estas preguntas para trasladar el razonamiento del capítulo a sistemas o situaciones que conozcas. No requieren repetir los cálculos del ejercicio ni trasladar sus cifras a otros casos. Una respuesta razonada precisa qué se examina y en qué contexto, distingue las hipótesis de los hechos, considera condiciones y afectados, explica qué evidencia sería necesaria y reconoce los límites de las conclusiones. No hay necesariamente una única respuesta válida.
+
+**Orientar la construcción de valor**
+
+1. Cuando una organización propone incorporar una tecnología, ¿cómo podríamos distinguir la solución solicitada de la necesidad y del valor que se pretende construir?
+2. ¿Por qué disponer de recursos y conocimiento relevantes no garantiza que un sistema tenga la capacidad efectiva de producir el resultado deseado? ¿Qué condiciones adicionales habría que examinar?
+3. ¿Cómo puede influir en una decisión de construcción de valor el disponer de una alternativa que luego no se utiliza? ¿Qué evitaría contar dos veces sus posibles beneficios?
+
+**Perspectivas, efectos y persistencia**
+
+4. ¿En qué circunstancias una mejora para una persona o equipo puede trasladar cargas o riesgos a otros? ¿Cómo podríamos reconocer efectos relevantes que el encuadre inicial no contempla?
+5. ¿Por qué una mejora desde la perspectiva de una organización no basta para afirmar que también mejora el sistema en su conjunto? ¿Qué afectados y relaciones habría que considerar?
+6. Escoge un resultado favorable en un sistema que conozcas. ¿De qué condiciones depende mantener sus beneficios y cuáles permitirían que el sistema volviera a construir valor si cambiase el contexto?
+
+**Creación, distribución y valoración**
+
+7. ¿En qué sentido pueden variar los beneficios económicos de los participantes sin que varíe el valor económico conjunto bajo los supuestos del modelo? ¿Qué preguntas sobre equidad quedarían sin resolver?
+8. ¿Por qué, al aparecer una alternativa factible que sustituya la contribución de un participante, podría reducirse su aportación marginal sin que disminuyera necesariamente el máximo económico disponible para el conjunto? ¿Qué no permite predecir esa aportación?
+9. ¿Cómo pueden dos valoraciones razonables diferir aun compartiendo exactamente la misma medición? ¿Qué evidencia necesitarías si además quisieras afirmar que una intervención causó una mejora?
+
+**Integrar y preparar la acción**
+
+10. ¿Cómo examinarías conjuntamente resultados, consecuencias, costes, riesgos y posibilidades que no admiten una unidad común de medida, sin ignorar desacuerdos entre los interesados?
+11. ¿En qué situaciones podría ser más razonable investigar, reformular la necesidad, explorar otra alternativa o aplazar una decisión, aunque una transformación parezca prometedora? ¿Cómo justificarías ese próximo paso?
+12. Elige una intención de construcción de valor en un sistema que conozcas. ¿Qué preguntas, conocimientos, capacidades, perspectivas y evidencias habría que coordinar para pasar de comprender esa intención a diseñar responsablemente una posible intervención?
+
+### Hacia el capítulo 8
+
+Comprender la construcción de valor exige relacionar las necesidades y los resultados que se pretenden alcanzar con las posibilidades del sistema, las capacidades y condiciones que permitirían materializarlas y las consecuencias que podrían tener para quienes se ven afectados.
+
+Estas relaciones nos ayudan a formular preguntas, examinar alternativas y fundamentar valoraciones. Pero comprenderlas no equivale a disponer de una intervención adecuada: puede faltar conocimiento sobre el sistema, sobre las condiciones de realización de las transformaciones, sobre sus consecuencias o sobre los criterios y evidencias necesarios para decidir. También puede ser razonable reconsiderar la intención inicial o no intervenir.
+
+¿Cómo podemos organizar ese trabajo, conectar conocimientos y perspectivas, contrastar las alternativas y fundamentar las decisiones y el aprendizaje que acompañan a la construcción de valor?
+
+El capítulo siguiente introduce VALUE como una arquitectura metodológica de referencia para orientar y coordinar ese esfuerzo, apoyándose en las distinciones desarrolladas hasta aquí.
 
 ## Referencias
 
