@@ -2359,6 +2359,7 @@ content:
     # 2026-12-28: owner explicitly approved §8.3 (paired v0.4, commit 5b88e2fbf632b34e5485c0f4682588cbebb86922); paired v0.5 §8.4 drafted with ALIGN plus six phases, complete eight artefacts, traceability and explicit execution authorisation, application and solution. No new terms/references/assets; approved figure production deferred; review before §8.5.
     # 2026-12-28: owner raised two VALUE-wide editorial criteria on v0.5 (commit 22141b3b10704c38cb56134cbf16df4d9398ce46); paired v0.6 removes source revision numbers from reader prose and premature named technique/tool list; preserves chapter-end bibliographic metadata, links, canonical content and substantive versioning. §8.4 remains candidate pending renewed review.
     # 2026-12-28: owner authorised removing internal VALUE revision metadata from visible bibliography; paired CH08 v0.7 end references only, canonical reader prose unchanged. §8.4 remains candidate; see workflow v0.30.
+    # 2026-12-28: owner replied “Continuamos” after the paired v0.7 bibliographic correction; progression to §8.5 authorised, without inferring broader approval. Paired v0.8 §8.5 drafted per approved design, with selective evidence-led review, traceability, conditional clinic application and reasoned activity. Review before §8.6; no new terms, references, assets or transfer closure.
 
   - content_id: TV-CASE-001
     content_type: case_study

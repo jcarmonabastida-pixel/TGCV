@@ -5,7 +5,7 @@ title: "Introducing VALUE"
 language: en
 content_type: chapter
 status: draft
-version: 0.7
+version: 0.8
 created: 2026-12-28
 updated: 2026-12-28
 authors: []
@@ -536,6 +536,123 @@ The limited authorisation permits development of A7 as a documentary proposal wi
 In this situation, authorisation for operational preparations cannot be inferred, nor can ACT begin. Execution outcomes that do not exist cannot be recorded in A8. Learning acquired during the study can be recorded, however, and reasons given for further work or for reformulating, deferring or stopping the intervention.
 
 The exercise shows that reconstructing the lifecycle involves more than remembering a sequence of names. It requires understanding how questions, records and decisions relate, and how they can be revisited as available knowledge changes. The next section examines iteration, feedback and non-linear progression in the VCF in more depth.
+
+## 8.5 Iteration, feedback and non-linear progression
+
+### From a reference route to revisable work
+
+The operational lifecycle presented in the previous section organises work around distinct functions. Its reference route helps us understand which questions need to be addressed and how the records that underpin decisions relate to one another. However, it does not prescribe an invariant sequence of activities. We may begin to formulate a hypothesis about an alternative and discover that we need to understand a relationship within the system more thoroughly; by examining that relationship, we may realise that the opportunity we originally framed needs reformulating.
+
+The iterative nature of the [VCF](../../../glossary/en/value-construction-framework.md) lies precisely in the possibility of revisiting work when the grounds on which it rests change. This does not necessarily mean repeating an entire phase, but identifying the part of the reasoning worth reconsidering. Non-linear progression here refers to the order in which methodological work is developed and revisited, not to the mathematical properties of a function or to the transformation trajectories of a system studied in Part I.
+
+It is useful to distinguish two related meanings of feedback:
+
+- In methodological work, observations, discrepancies, additional information and learning can be fed back into reasoning and modify questions, assumptions, models, alternatives or decisions. This feedback can occur before any intervention is carried out.
+- In the system of interest, a [feedback loop](../../../glossary/en/feedback-loop.md) is a structure of causal relationships in which effects feed back into the processes or conditions from which they arise, as discussed in Section 1.5. Identifying such a loop requires substantiating these relationships, rather than merely establishing that a team has reconsidered its model.
+
+For example, discovering that an information source cannot answer a question about appointment management may lead the team to revisit that question. This changes what the team can substantiate about the system, but does not demonstrate a change in the clinic's operation or the existence of a causal loop within it. On the other hand, if a duly authorised intervention is carried out, its observed outcomes may provide knowledge that prompts reconsideration of the work. Even then, the methodological return does not in itself establish the causal nature of the effects.
+
+### When reconsideration is appropriate
+
+The [integrated VALUE design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) identifies three circumstances that may warrant reopening a phase: the emergence of new evidence, a change in context and the loss of support for a critical assumption.
+
+New evidence need not be contradictory. It may confirm a claim, enrich it, specify the conditions under which it is valid or reveal that its basis is weaker than previously thought. In some cases, it does not materially affect the question or decision under consideration.
+
+The [context](../../../glossary/en/context.md) may also change while work is under way. An alternative that appeared feasible under certain conditions may require reassessment if resources, available capability, constraints or stakeholder needs change. This does not mean that all previous alternatives cease to be relevant.
+
+An [assumption](../../../glossary/en/assumption.md) warrants particular attention when an important claim or decision depends on it. If that assumption is no longer supported, what relies on it must be reconsidered. Calling an assumption into question does not establish that its opposite is true; it may simply mean that the information available no longer warrants provisionally treating it as valid.
+
+Consider three hypothetical situations relating to the fictional clinic case.
+
+| Circumstance | Illustrative situation | What to examine |
+|---|---|---|
+| New evidence | An authorised review of record quality reveals that the status or hand-off time of some requests cannot be reconstructed. | Record the limitation in A5. Examine which A2 questions and A3 components depended on that information, as well as any hypotheses or decisions based on it. |
+| Change in context | The availability of administrative staff for appointment management changes materially within the relevant horizon. | Review the affected capability and dependencies in A3 and the alternatives in A4 that relied on previous conditions. Examine A1, A6 and A7 if their criteria, decisions or plans are affected. |
+| Critical assumption called into question | The case includes adequate handling of planned and unplanned absences as a working assumption. Information emerges that challenges this assumption. | Record the information and its scope in A5; reconsider the assumption in A2 and the relevant capabilities and interdependencies in A3. Determine whether any hypothesis or decision materially depends on the assumption. |
+
+These situations are illustrative variants, not findings of the case or observations of a real clinic. Nor do they warrant inferring a cause of delay, a loss of quality of care or the desirability of a particular intervention. The three reasons for reconsideration may overlap: new evidence, for example, may challenge an assumption about available capability.
+
+What matters is not simply that new information has appeared, but **what it changes in relation to the purpose, criteria, hypotheses, conditions and uncertainties of the work**. To determine this, we need to consider the information's scope, provenance and relevant conditions, comparing them with the grounds for the claims we intend to revisit.
+
+### Revisiting the affected functions and records
+
+The iterative nature of the VCF becomes meaningful when we can determine which functions need to be revisited. There is no reason to reopen the immediately preceding phase automatically: the issue affected may require reconsidering a much earlier function or merely examining a specific hypothesis.
+
+Suppose a discrepancy emerges about a system's capability. If it affects our understanding of the relationships between demand and resources, we need to revisit the CONNECT work and update the model where appropriate. If it changes hypotheses about an alternative, the DESIGN work also needs examination. If the discrepancy affects the criteria that justified the intervention, ALIGN may need reconsideration. And if it undermines a decision, that decision itself must be revisited, even if the remaining work is still valid.
+
+The artefacts presented in Section 8.4 allow us to examine these dependencies.
+
+| If there is a change in… | A question worth asking is… |
+|---|---|
+| The purpose, criteria or conditions of the mandate | Which aspects of A1 need reconsideration? |
+| The framing of the opportunity, discovery questions or assumptions | What needs to be specified or investigated again in A2? |
+| The understanding of capabilities, relationships, flows or constraints | Which elements or views of the same VSM (A3) need to be examined or updated? |
+| The basis for a hypothesis or an alternative | Which formulation, assumption or comparison criterion in A4 needs revisiting? |
+| The information underpinning claims | What evidence, limitation, discrepancy or provenance should be added to A5, and to which claims does it relate? |
+| The grounds or scope of a decision | Which reasons, conditions or authorisations in A6 need re-examination? |
+| The conditions of a proposal or plan | Which elements of A7 need adjustment, and which activities are authorised? |
+| Knowledge acquired during the work or from observed outcomes | What learning is worth recording in A8, and which earlier questions does it invite us to revisit? |
+
+The table does not prescribe a mandatory route. A5 provides evidence to any phase and A3 evolves with knowledge of the system; neither needs to be duplicated because the team returns to a question. Examining a dependency does not mean that all related records need modifying. A review may confirm that the purpose, the representation of part of the system or an alternative remains sufficiently well grounded. Recording that conclusion allows us to retain what remains useful.
+
+### Versioning without erasing reasons
+
+For a review to contribute to the coherence of the work, we need to distinguish the current record from its previous states and be able to reconstruct the reasons for its evolution. The [artefact master specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) establish common fields and traceability rules for this purpose. Their usefulness does not depend on implementing a particular digital tool.
+
+When an existing artefact is updated, its identity is retained; the corresponding version and status, the date and person responsible for the update, the provenance of the information, what changed and why are recorded. Links identify which other records rely on that information or warrant review. If the repercussions of the change are not yet understood, the open question should be made explicit rather than presenting a pending review as accepted.
+
+Adding evidence to A5 is therefore different from modifying a hypothesis in A4. The former record captures the source, what it contributes and its limitations; the latter reflects the implications of that evidence for the formulation of the hypothesis, once examined. If evidence conflicts, relevant disagreements need to be preserved alongside the reasons why an interpretation is or is not worth maintaining.
+
+Similarly, a decision in A6 may be placed under review, retained, withdrawn or superseded by another duly substantiated decision. The earlier decision, its criteria, the conditions under which it was issued and the reasons for the change must never silently disappear. A reference to an earlier version makes it possible to reconstruct the evolution of reasoning without treating that version as another parallel source of truth. The VSM views are kept consistent with the model from which they derive.
+
+This way of working enables us to distinguish changes already made from those under consideration and those not yet warranted. Preserving history is not about accumulating copies but about keeping the relationship between the knowledge available at each point and the decisions made on that basis intelligible.
+
+### Application: selective review in the clinic
+
+Let us return to the [fictional case of improving access to appointments](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041). Before choosing an intervention, the team wants to understand where pending requests accumulate. To do so, it provisionally assumes that the records will enable the status of each request to be identified at the relevant stages.
+
+Suppose a legitimate, limited review of data quality reveals that, for certain requests, the recorded information cannot be used to reconstruct their situation. The finding is hypothetical and concerns the suitability of an information source. It does not demonstrate a blockage at a particular point or that a specific alternative will reduce delays.
+
+We can examine the repercussions of this information without restarting the entire lifecycle.
+
+| Before considering the new information | Justified revision or open question | What to retain |
+|---|---|---|
+| A5 identifies the sources worth checking and the provisional assumption about record coverage. | Add the quality review, its scope, provenance and limitations. Distinguish claims that can be retained from those that remain unconfirmed. | The same A5, its previous version and links to the affected assumptions; date, responsible person and reason for review. |
+| A2 asks where requests accumulate; A3 represents the flow and information needed to understand it. | Revisit the SENSE questions and the relevant representation in CONNECT. Specify which data are missing, which parts of the model depend on them, and which sources or questions might enable further examination. | The earlier formulation of the questions and the same VSM, with its views, history and explicit gaps. |
+| A hypothesis or alternative might depend on identifying status and hand-offs. | If this dependency exists, revisit A4 in DESIGN and identify what requires further examination; do not automatically reject all options. | The original formulation, its assumptions, grounds and reasons for any eventual modification. |
+| In this hypothetical situation, no intervention has been selected or authorised. | Do not assume that A6 or A7 is complete or begin ACT. If, in another situation, a decision relied on the information called into question, review its grounds and scope with the competent authority and adjust A7 only where appropriate. | The state of the decision and, when there are prior decisions, their reasons, limits and conditions. |
+
+The value question motivating the study may remain relevant: nothing in the situation described necessarily requires A1 to change. What changes is the basis for certain inferences about the system. The immediate result is a limited review of questions, evidence and representations, together with examination of their implications for dependent hypotheses or decisions.
+
+If further investigation is authorised within the established scope, it may be reasonable to seek another legitimate source or reformulate the question so that it can be answered with the available information. If sufficient evidence is unavailable, the decision may be deferred or the work stopped. What is not warranted is presenting missing information as favourable evidence.
+
+### Learning, decisions and limits of iteration
+
+Revisiting work may open possibilities that had not previously been considered, but **being able to progress is not equivalent to being justified or authorised to do so**. If a material condition of an earlier decision changes, the people responsible for deciding must review its grounds and the scope of authorisation before extending work to different activities. A7 can remain a documentary proposal; a further review of the model or evidence does not authorise ACT or operational preparations outside the mandate.
+
+Learning can also occur during SENSE, CONNECT or DESIGN. Such learning may change questions, assumptions or representations without changes having occurred in the system under study. Where outcomes from an authorised intervention exist, A8 enables them to be related to the agreed criteria and records what has been learned, with the corresponding limitations. This information may lead to reconsideration of the value intent, the opportunity, the model, hypotheses or another decision. Not all feedback warrants another intervention, nor can every observed outcome be attributed to the application of VALUE.
+
+The possibility of undertaking further iterations does not guarantee better understanding, greater capability or value construction either. A problem may remain unresolved, and the reasoned decision may be not to continue.
+
+### Learning activity
+
+Consider again the hypothetical situation involving the review of appointment request records.
+
+1. Distinguish the review finding, the initial assumption and a conclusion that would not be warranted.
+2. Identify the dependency between at least two records and explain which VCF questions or functions you would revisit.
+3. Explain what information you would add, what you would retain from earlier versions and which activity is not authorised by the finding.
+4. Have we identified a causal feedback loop in the clinic or are we revising methodological work? Justify your answer.
+
+**Reasoned answer.** The hypothetical review identifies a limitation in reconstructing the status of certain requests using that source. The initial assumption was that the records would enable this. We cannot conclude that the cause of delays has been identified, that an alternative is feasible or that it will produce benefits.
+
+A5 should incorporate information about source quality and link it to the A2 questions and A3 model elements that depend on the coverage assumption. SENSE and CONNECT may require further work; DESIGN need only be revisited where its hypotheses or alternatives are affected. An earlier decision, if one existed, should be examined if it materially depended on the same information. A1 does not need reformulation if the purpose and criteria remain appropriate.
+
+The identities of the records, their versions and earlier grounds would be retained, adding the provenance, scope and limitations of the new information and the reasons for changes. The review does not authorise executing an intervention. Nor does it permit recording observed outcomes of an execution that has not taken place.
+
+This is feedback into methodological reasoning: the basis for certain claims has been called into question, rather than a causal structure of the system established. Other reasoned responses are possible, provided they specify which information affects which record and justify the scope of review and the next action.
+
+Iteration makes it possible to adapt work to what we come to understand. It remains to examine which conditions justify progressing, revisiting, deferring or stopping. This is the subject of the next section, on the VCF decision gates.
+
 
 ## References
 

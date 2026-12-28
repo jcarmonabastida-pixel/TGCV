@@ -5,7 +5,7 @@ title: "Introducción a VALUE"
 language: es
 content_type: chapter
 status: draft
-version: 0.7
+version: 0.8
 created: 2026-12-28
 updated: 2026-12-28
 authors: []
@@ -536,6 +536,123 @@ La autorización limitada permite desarrollar A7 como propuesta documental dentr
 En esta situación no cabe inferir autorización de preparativos operativos ni iniciar ACT. Tampoco se pueden registrar en A8 resultados de ejecución que no existen. Sí puede registrarse lo aprendido durante el estudio y plantearse, con sus razones, qué trabajo adicional merece realizarse o si conviene reformular, aplazar o detener la intervención.
 
 El ejercicio muestra que reconstruir el ciclo no consiste solamente en recordar una secuencia de nombres. Es necesario comprender cómo se relacionan las preguntas, los registros y las decisiones, y cómo se pueden reconsiderar cuando cambia el conocimiento disponible. En el apartado siguiente profundizaremos en la iteración, la realimentación y la progresión no lineal del VCF.
+
+## 8.5 Iteración, realimentación y progresión no lineal
+
+### Del recorrido de referencia al trabajo revisable
+
+El ciclo operativo presentado en el apartado anterior organiza el trabajo en torno a unas funciones diferenciadas. Su recorrido de referencia ayuda a comprender qué preguntas deben abordarse y cómo se relacionan los registros que permiten fundamentar las decisiones. Sin embargo, no establece un orden invariable de actividades. Podemos empezar a formular una hipótesis sobre una alternativa y descubrir que necesitamos comprender mejor una relación del sistema; al profundizar en esa relación, podemos advertir que la oportunidad que habíamos delimitado requiere otra formulación.
+
+El carácter iterativo del [VCF](../../../glossary/es/marco-de-construccion-de-valor.md) consiste precisamente en la posibilidad de volver sobre el trabajo cuando cambian las razones que lo sustentan. No se trata necesariamente de repetir una fase entera, sino de identificar qué parte del razonamiento merece reconsiderarse. La progresión no lineal se refiere aquí al orden en que se desarrolla y revisa el trabajo metodológico, no a las propiedades matemáticas de una función ni a las trayectorias de transformación de un sistema estudiadas en la Parte I.
+
+Conviene distinguir dos sentidos relacionados de la realimentación:
+
+- En el trabajo metodológico, las observaciones, las discrepancias, la información adicional y el aprendizaje pueden incorporarse al razonamiento y modificar preguntas, supuestos, modelos, alternativas o decisiones. Esta realimentación puede tener lugar antes de ejecutar intervención alguna.
+- En el sistema de interés, un [bucle de realimentación](../../../glossary/es/bucle-de-realimentacion.md) es una estructura de relaciones causales en la que los efectos repercuten sobre los procesos o condiciones de los que surgen, tal como vimos en el apartado 1.5. Identificar un bucle de esta naturaleza requiere fundamentar esas relaciones, no simplemente constatar que un equipo ha reconsiderado su modelo.
+
+Por ejemplo, advertir que una fuente de información no permite responder a una pregunta sobre la gestión de citas puede llevar al equipo a revisarla. Esa revisión cambia lo que el equipo puede sostener sobre el sistema, pero no demuestra que haya cambiado el funcionamiento de la clínica ni que exista en ella un bucle causal. Por otra parte, si se ejecuta una intervención debidamente autorizada, sus resultados observados pueden aportar conocimiento para reconsiderar el trabajo. Tampoco en ese caso el retorno metodológico establece por sí solo la naturaleza causal de los efectos.
+
+### Cuándo resulta pertinente reconsiderar el trabajo
+
+El [diseño integrado de VALUE](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039) identifica tres circunstancias que pueden justificar la reapertura de una fase: la aparición de nueva evidencia, un cambio de contexto y la pérdida de fundamento de un supuesto crítico.
+
+La nueva evidencia no tiene necesariamente carácter contradictorio. Puede confirmar una afirmación, enriquecerla, precisar en qué condiciones resulta válida o mostrar que su fundamento es más débil de lo que se pensaba. En ocasiones, no afecta materialmente a la pregunta o a la decisión que se está considerando.
+
+El [contexto](../../../glossary/es/contexto.md) también puede cambiar mientras se desarrolla el trabajo. Una alternativa que parecía factible bajo ciertas condiciones puede requerir una nueva evaluación si se modifican los recursos, la capacidad disponible, las restricciones o las necesidades de las partes interesadas. Esto no implica que todas las alternativas anteriores dejen de ser pertinentes.
+
+Un [supuesto](../../../glossary/es/supuesto.md) merece especial atención cuando de él depende una afirmación o una decisión importante. Si deja de sostenerse, es necesario revisar aquello que dependía de él. Cuestionar un supuesto no equivale a demostrar que su contrario es cierto; puede significar simplemente que la información disponible ya no permite darlo provisionalmente por válido.
+
+Consideremos tres situaciones hipotéticas relacionadas con el caso ficticio de la clínica.
+
+| Circunstancia | Situación ilustrativa | Qué conviene examinar |
+|---|---|---|
+| Nueva evidencia | Una revisión autorizada de la calidad de los registros revela que algunas solicitudes no pueden reconstruirse en cuanto a su estado o al momento de traspaso entre tareas. | Registrar la limitación en A5. Examinar qué preguntas de A2 y qué componentes de A3 dependían de esa información, así como las hipótesis o decisiones que se apoyasen en ella. |
+| Cambio de contexto | La disponibilidad de personal administrativo para la gestión de citas cambia significativamente durante el horizonte considerado. | Revisar en A3 la capacidad y las dependencias afectadas, y en A4 las alternativas que descansaban en las condiciones anteriores. Examinar A1, A6 y A7 si sus criterios, decisiones o planes resultan afectados. |
+| Supuesto crítico cuestionado | El caso contempla como supuesto de trabajo la gestión adecuada de las ausencias planificadas y no planificadas. Aparece información que cuestiona ese supuesto. | Documentar en A5 la información y su alcance; reconsiderar el supuesto de A2 y las capacidades e interdependencias pertinentes en A3. Determinar si alguna hipótesis o decisión depende materialmente del supuesto. |
+
+Las situaciones son variantes ilustrativas, no hallazgos del caso ni observaciones de una clínica real. Tampoco permiten deducir una causa de demora, una pérdida de calidad asistencial o la conveniencia de una intervención determinada. Los tres motivos de revisión pueden coincidir: una nueva evidencia, por ejemplo, puede cuestionar un supuesto acerca de la capacidad disponible.
+
+Lo decisivo no es únicamente que haya aparecido información nueva, sino **qué modifica respecto al propósito, los criterios, las hipótesis, las condiciones y las incertidumbres del trabajo**. Para determinarlo, debemos considerar el alcance de la información, su procedencia y las condiciones a las que se refiere, comparándolos con los fundamentos de las afirmaciones que pretendemos revisar.
+
+### Revisar las funciones y los registros afectados
+
+El carácter iterativo del VCF adquiere sentido cuando podemos determinar qué funciones interesa volver a desarrollar. No hay razón para reabrir automáticamente la fase inmediatamente anterior: el contenido afectado puede exigir reconsiderar una función mucho más temprana o bien limitarse a contrastar una hipótesis concreta.
+
+Supongamos que surge una discrepancia sobre la capacidad de un sistema. Si afecta a nuestra comprensión de las relaciones entre demanda y recursos, habrá que volver sobre el trabajo de CONNECT y actualizar el modelo cuando proceda. Si modifica las hipótesis relativas a una alternativa, deberá examinarse también el trabajo de DESIGN. Si la discrepancia afecta a los criterios que justificaban la intervención, podría ser necesario reconsiderar ALIGN. Y si deja sin fundamento una decisión, será necesario revisarla como tal, aunque el resto del trabajo siga siendo válido.
+
+Los artefactos presentados en 8.4 nos permiten examinar estas dependencias.
+
+| Si cambia… | Conviene preguntarse… |
+|---|---|
+| El propósito, los criterios o las condiciones del encargo | ¿Qué aspectos de A1 requieren reconsideración? |
+| La delimitación de la oportunidad, las preguntas o los supuestos de descubrimiento | ¿Qué debe precisarse o investigarse nuevamente en A2? |
+| La comprensión de capacidades, relaciones, flujos o restricciones | ¿Qué elementos o vistas del mismo VSM (A3) necesitan contrastarse o actualizarse? |
+| El fundamento de una hipótesis o una alternativa | ¿Qué formulación, supuesto o criterio de comparación de A4 debe revisarse? |
+| La información con la que se fundamentan afirmaciones | ¿Qué evidencia, limitación, discrepancia o procedencia debe incorporarse a A5 y con qué afirmaciones se relaciona? |
+| El fundamento o alcance de una decisión | ¿Qué razones, condiciones o autorizaciones de A6 deben reexaminarse? |
+| Las condiciones de una propuesta o de un plan | ¿Qué elementos de A7 deben ajustarse y qué actividades están autorizadas? |
+| El conocimiento obtenido durante el trabajo o a partir de resultados observados | ¿Qué aprendizaje merece registrarse en A8 y qué cuestiones anteriores plantea revisar? |
+
+La tabla no establece una ruta obligatoria. A5 aporta evidencia a cualquier fase y A3 evoluciona con el conocimiento del sistema; ninguno necesita duplicarse porque el equipo vuelva a una pregunta. Examinar una dependencia tampoco significa que todos los registros relacionados deban modificarse. Es posible que una revisión confirme que el propósito, la representación de una parte del sistema o una alternativa sigue estando suficientemente fundamentada. Dejar constancia de esa conclusión permite conservar lo que continúa siendo útil.
+
+### Versionar sin borrar las razones
+
+Para que una revisión contribuya a la coherencia del trabajo, debemos distinguir el registro vigente de sus estados anteriores y poder reconstruir las razones de su evolución. Las [fichas maestras de los artefactos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040) establecen para ello campos comunes y reglas de trazabilidad. Su utilidad no depende de implantar una herramienta informática concreta.
+
+Cuando se actualiza un artefacto existente se conserva su identidad; se registra la versión y el estado correspondientes, la fecha y la persona responsable de la actualización, la procedencia de la información, qué ha cambiado y por qué. Los enlaces permiten identificar qué otros registros se apoyan en esa información o requieren revisión. Si se desconoce todavía la repercusión del cambio, conviene dejar explícita esa cuestión abierta en lugar de presentar como aceptada una revisión pendiente.
+
+Así, no es lo mismo incorporar evidencia a A5 que modificar una hipótesis de A4. El primer registro recoge la fuente, lo que aporta y sus limitaciones; el segundo refleja qué consecuencias tiene esa evidencia para la formulación de la hipótesis, cuando se haya examinado. Si la evidencia es contradictoria, debemos conservar las discrepancias pertinentes junto con las razones por las que una interpretación merece o no sostenerse.
+
+De forma análoga, una decisión de A6 puede quedar en revisión, mantenerse, retirarse o ser sustituida por otra debidamente fundamentada. En ningún caso debe desaparecer silenciosamente la decisión anterior, sus criterios, las condiciones con las que se emitió o los motivos del cambio. Una referencia a una versión anterior permite reconstruir la evolución del razonamiento sin convertir esa versión en otra fuente paralela de verdad. Las vistas del VSM se mantienen coherentes con el modelo del que proceden.
+
+Esta forma de trabajo permite distinguir entre los cambios ya realizados, aquellos que se están estudiando y los que aún no se justifican. Preservar el historial no consiste en acumular copias, sino en mantener inteligible la relación entre el conocimiento disponible en cada momento y las decisiones adoptadas sobre esa base.
+
+### Aplicación: una revisión selectiva en la clínica
+
+Retomemos el [caso ficticio de mejora del acceso a citas](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041). Antes de elegir una intervención, el equipo quiere comprender en qué puntos se acumulan las solicitudes pendientes. Para ello, supone provisionalmente que los registros permitirán identificar el estado de cada solicitud en las etapas pertinentes.
+
+Imaginemos que una revisión legítima y acotada de la calidad de los datos revela que, para determinadas solicitudes, la información registrada no permite reconstruir su situación. El hallazgo es hipotético y se refiere a la aptitud de una fuente de información. No demuestra que exista un bloqueo en un punto determinado ni que una alternativa concreta vaya a reducir las demoras.
+
+Podemos examinar las repercusiones de esta información sin reiniciar todo el ciclo.
+
+| Antes de considerar la nueva información | Revisión justificada o cuestión pendiente | Qué conviene conservar |
+|---|---|---|
+| A5 identifica las fuentes que interesa comprobar y el supuesto provisional de cobertura de los registros. | Incorporar la revisión de calidad, su alcance, procedencia y limitaciones. Distinguir las afirmaciones que pueden mantenerse de las que quedan sin confirmar. | El mismo A5, su versión anterior y los enlaces a los supuestos afectados; fecha, responsable y motivo de la revisión. |
+| A2 pregunta en qué puntos se acumulan solicitudes; A3 representa el flujo y la información necesaria para comprenderlo. | Volver sobre las preguntas de SENSE y la representación pertinente en CONNECT. Precisar qué datos faltan, qué partes del modelo dependen de ellos y qué fuentes o preguntas permitirían contrastarlas. | La formulación anterior de las preguntas y el mismo VSM, con sus vistas, historial y lagunas explícitas. |
+| Una hipótesis o alternativa podría depender de que se identificasen los estados y traspasos. | Si existe esa dependencia, revisar A4 en DESIGN y señalar qué requiere contraste adicional; no rechazar automáticamente todas las opciones. | La formulación de partida, sus supuestos, fundamentos y las razones de una eventual modificación. |
+| En esta situación hipotética no se ha seleccionado ni autorizado una intervención. | No dar por completados A6 o A7 ni iniciar ACT. Si en otra situación existiera una decisión dependiente de la información cuestionada, revisar su fundamento y alcance con la autoridad competente y ajustar A7 únicamente cuando proceda. | El estado de la decisión y, cuando existan antecedentes, sus razones, límites y condiciones. |
+
+La cuestión de valor que motiva el estudio puede seguir siendo pertinente: nada en la situación descrita obliga por sí mismo a modificar A1. Lo que cambia es el fundamento de determinadas inferencias sobre el sistema. El resultado inmediato es una revisión acotada de preguntas, evidencias y representaciones, así como el examen de sus consecuencias sobre hipótesis o decisiones dependientes.
+
+Si existe autorización para continuar la investigación dentro del alcance establecido, puede resultar razonable buscar otra fuente legítima o reformular la pregunta para que pueda responderse con la información disponible. Si no se dispone de evidencia suficiente, cabe aplazar la decisión o detener el trabajo. Lo que no cabe es presentar la ausencia de información como evidencia favorable.
+
+### Aprendizaje, decisiones y límites de la iteración
+
+Revisar el trabajo puede abrir posibilidades que antes no se habían considerado, pero **poder avanzar no equivale a estar justificado o autorizado para hacerlo**. Si cambia una condición material de una decisión previa, las personas responsables de decidir deben revisar su fundamento y el alcance de la autorización antes de extender el trabajo a actividades diferentes. A7 puede continuar como propuesta documental; una nueva revisión del modelo o de la evidencia no autoriza a iniciar ACT ni a realizar preparativos operativos ajenos al mandato.
+
+También se puede aprender durante SENSE, CONNECT o DESIGN. Ese aprendizaje puede modificar preguntas, supuestos o representaciones sin que hayan ocurrido cambios en el sistema estudiado. Cuando hay resultados de una intervención autorizada, A8 permite relacionarlos con los criterios acordados y registrar qué se ha aprendido, con las limitaciones correspondientes. Esta información puede llevar a reconsiderar la intención de valor, la oportunidad, el modelo, las hipótesis u otra decisión. No toda realimentación requiere una nueva intervención, ni todo resultado observado puede atribuirse a la aplicación de VALUE.
+
+La posibilidad de realizar más iteraciones tampoco garantiza una mejor comprensión, una mayor capacidad o la construcción de valor. Un problema puede seguir sin resolverse y la decisión razonada puede ser no continuar.
+
+### Actividad formativa
+
+Considera de nuevo la situación hipotética de la revisión de los registros de solicitudes de citas.
+
+1. Distingue el hallazgo de la revisión, el supuesto inicial y una conclusión que no sería legítimo extraer.
+2. Identifica la dependencia entre al menos dos registros y explica qué preguntas o funciones del VCF reconsiderarías.
+3. Explica qué información incorporarías, qué conservarías de las versiones anteriores y qué actividad no está autorizada por el hallazgo.
+4. ¿Estamos ante la identificación de un bucle causal de realimentación en la clínica o ante la revisión del trabajo metodológico? Justifica tu respuesta.
+
+**Respuesta razonada.** La revisión hipotética revela una limitación para reconstruir el estado de ciertas solicitudes con esa fuente. El supuesto inicial era que los registros permitirían hacerlo. No cabe concluir que se haya identificado la causa de las demoras, que una alternativa sea viable o que vaya a producir beneficios.
+
+A5 debería incorporar la información relativa a la calidad de la fuente y vincularla con las preguntas de A2 y los elementos del modelo A3 que dependan del supuesto de cobertura. SENSE y CONNECT pueden requerir trabajo adicional; DESIGN solo necesita reconsiderarse en lo que afecte a sus hipótesis o alternativas. Una decisión previa, si existiera, debe examinarse si dependía materialmente de la misma información. No es preciso reformular A1 si el propósito y los criterios permanecen adecuados.
+
+Se conservarían la identidad de los registros, sus versiones y los fundamentos previos, incorporando la procedencia, el alcance y las limitaciones de la nueva información y los motivos de los cambios. La revisión no autoriza ejecutar una intervención. Tampoco permite registrar resultados observados de una ejecución inexistente.
+
+Estamos ante una realimentación del razonamiento metodológico: se ha cuestionado el fundamento de determinadas afirmaciones, no establecido una estructura causal del sistema. Pueden existir otras respuestas razonadas si precisan qué información afecta a qué registro y justifican el alcance de la revisión y de la acción siguiente.
+
+La iteración hace posible adaptar el trabajo a lo que vamos comprendiendo. Queda por examinar qué condiciones justifican avanzar, revisar, aplazar o detenernos. A ello dedicaremos el apartado siguiente, sobre las puertas de decisión del VCF.
+
 
 ## Referencias
 
