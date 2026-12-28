@@ -1,9 +1,9 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.9  
+**Version:** 0.10  
 **Date:** 2026-12-28  
-**Status:** §§2.1–2.2 and §§2.3.1–2.3.6 APPROVED BY OWNER; three paired methodological terms approved and incorporated (TV-TERM-045–047); §2.3.7 PROPOSED FOR OWNER REVIEW (minimum roles, explicit responsibilities, affected people, human judgement and compact comparative table; no standalone illustration proposed). Remaining detailed designs, illustration production, integrated exercise, manuscript and publication not yet authorised.  
+**Status:** §§2.1–2.2 and §§2.3.1–2.3.7 APPROVED BY OWNER; three paired methodological terms approved and incorporated (TV-TERM-045–047); §2.3.8 PROPOSED FOR OWNER REVIEW (tool independence, record identity and provenance, views, human review and paired graphic proposal). Remaining detailed designs, illustration production, integrated exercise, manuscript and publication not yet authorised.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 7 didactic design precedent](TV_CH_07_DIDACTIC_DESIGN_v0.1.md), [source authority reconciliation](TV_VALUE_SOURCE_AUTHORITY_RECONCILIATION_v0.1.md).
 
@@ -1174,7 +1174,7 @@ Dirección respondió «Sí» a la solicitud expresa de aprobación de 8.6, incl
 
 ### 2.3.7 — §8.7 Roles y responsabilidades en una intervención VALUE / Roles and responsibilities in a VALUE intervention
 
-**Estado:** PROPUESTA PARA REVISIÓN DE DIRECCIÓN — 2026-12-28. Fuente: [mapa 8.7](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 y 8.1–6 aprobados. Incluye diseño particular, tabla comparativa y microactividad; no constituye manuscrito, nueva definición del método o protocolo profesional.
+**Estado:** APROBADO POR DIRECCIÓN — 2026-12-28. Fuente: [mapa 8.7](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 y 8.1–6 aprobados. Incluye diseño particular, tabla comparativa y microactividad; no constituye manuscrito, nueva definición del método o protocolo profesional.
 
 #### Propósito y evidencia / Purpose and learning evidence
 
@@ -1271,3 +1271,147 @@ Incluir facilitación y apoyo analítico como posibilidades didácticas expresam
 | Continuidad | De la condición de decisión de 8.6 a responsabilidad y soporte de 8.8; gobernanza del caso en CH09 y prácticas posteriores. |
 
 **Decisión solicitada:** aprobar 8.7, alcance de los seis roles, distinción de responsabilidad y autoridad, participación de afectados, combinación de funciones, límites de IA y revisión humana, uso del caso y microactividad, y disposición de no añadir figura autónoma. Si se aprueba, persistir y continuar con **§2.3.8 — 8.8 Aplicar VALUE con o sin herramientas digitales / Applying VALUE with or without digital tools**. No autorizar cambios terminológicos, redacción, producción gráfica o publicación.
+
+
+#### 8. Registro de aprobación de §2.3.7 / Approval record — 2026-12-28
+
+Dirección respondió «Sí» a la solicitud expresa de aprobación de 8.7 para continuar con 8.8 (candidato v0.9, commit `d375aba207f3ea913f918744bdf92b1f6433140a`). Se aprueban los seis grupos mínimos de roles, distinción entre contribución, revisión, responsabilidad y mandato, participación de personas afectadas, combinación explícita de funciones, límites de apoyo analítico/IA, aplicación hipotética a la clínica, microactividad razonada y disposición de presentar una tabla comparativa sin figura autónoma. Se conservan 47 pares de términos, objetivos, hilo conductor, fuentes y las 17 obligaciones de transferencia abiertas. No se autoriza redacción, producción definitiva, modificaciones de Core o VALUE ni publicación.
+
+### 2.3.8 — §8.8 Aplicar VALUE con o sin herramientas digitales / Applying VALUE with or without digital tools
+
+**Estado:** PROPUESTA PARA REVISIÓN DE DIRECCIÓN — 2026-12-28. Fuente: [mapa 8.8](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 y 8.1–7 aprobados. Incluye diseño particular, comparación de soportes de un mismo registro, microactividad y propuesta gráfica bilingüe; no es manuscrito ni especificación de software.
+
+#### Propósito y evidencia / Purpose and learning evidence
+
+**ES:** Comprender que la calidad del trabajo metodológico depende de preservar sus preguntas, propósito, evidencias, decisiones, responsabilidades y relaciones, no de utilizar una aplicación determinada. Distinguir el registro canónico de sus soportes, vistas y plantillas; reconocer qué información debe conservarse al pasar de un soporte a otro y por qué las distintas representaciones no deben convertirse en fuentes paralelas. Apreciar las posibilidades de las herramientas digitales y la IA sin atribuirles autoridad metodológica, capacidad automática de verificación, decisión ni demostración de valor.
+
+**EN:** Understand that the quality of methodological work depends on preserving its questions, purpose, evidence, decisions, responsibilities and relationships, not on using a particular application. Distinguish the canonical record from its media, views and templates; recognise what information needs to be preserved when changing media and why different representations must not become competing sources. Appreciate the possibilities of digital tools and AI without attributing methodological authority, automatic verification, decision-making or demonstrated value to them.
+
+**OA8.8 (aprobado, sin modificación):** Explicar cómo llevar a cabo el trabajo metodológico con o sin herramientas digitales, distinguiendo los registros canónicos de sus vistas, mapas y plantillas, y justificando los requisitos de identidad, versión, procedencia, revisión y responsabilidad humana cuando intervienen herramientas analíticas o inteligencia artificial. / Explain how the methodological work can be carried out with or without digital tools, distinguishing canonical records from their views, maps and templates, and justifying the requirements for identity, versioning, provenance, review and human responsibility when analytical tools or artificial intelligence are used.
+
+**Evidencia de aprendizaje / Learning evidence:** Comparar dos formas de mantener el mismo registro (p. ej., ficha manual y soporte digital), identificar qué información debe conservarse para verificar su contenido y explicar cómo evitar fuentes paralelas y afirmaciones generadas sin contraste. / Compare two ways of maintaining the same record, such as a manual record and a digital one, identify the information needed for verification and explain how to avoid competing sources and unverified tool-generated claims.
+
+**Aportación adicional respecto de 8.4–8.7:** La arquitectura, el ciclo, la revisión selectiva, la autoridad y las responsabilidades ya están presentados. Aquí se explica cómo esos elementos mantienen su significado e integridad independientemente de las herramientas. No repetir la descripción de A1–A8, el ciclo ni enseñar un procedimiento de implementación técnico; las fichas y la gobernanza se desarrollan en capítulos ulteriores.
+
+#### 1. Fundamentación: independencia de la herramienta y distinción entre método e implementación / Grounding: tool independence and the distinction between method and implementation
+
+Fuentes verificadas: [Lifecycle v0.4, encabezado, §§3 (principio 9),4.3,5.2,6.1,7,10–11,16](../../../Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md) (blob `668870ae63d91c97813404f0356a6c639bb5ec75`), [fichas A1–A8 v0.1 §§1–2,4,12](../../../Business_Translation/VALUE_ARTIFACT_MASTER_SPECS_v0.1.md) (blob `01330ae01e1265a22c5e4947f620fb883b860af9`), [arquitectura de identidad v0.1 §4](../../../Business_Translation/TGCV_VALUE_VALUELABOS_IDENTITY_ARCH_v0.1.md) (blob `938c3e1766f29b0db42241f4bffbd1060de91bfa`), [caso ficticio v1.1 §§3–5](../../../Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md) (blob `8959089a7d9b3ec316137453737476fa85059c14`). L rige método, alcance y principios; F concreta requisitos y revisión; I aclara independencia y límites; C solo ilustra, no acredita eficacia.
+
+L establece expresamente que el estándar de referencia debe poder aplicarse sin software específico; su implementación no define por sí sola el estándar. I §4 confirma que ValueLabOS no es requisito para comprender ni utilizar VALUE. Esto permite trabajar, por ejemplo, con fichas en papel, mapas, documentos o registros digitales acordados, siempre que se preserven requisitos del método, responsables, procedencia y relaciones. No afirmar que todos los soportes son igualmente adecuados en cualquier contexto: complejidad, cantidad de información, colaboración, acceso, privacidad, seguridad y posibilidad de revisar historial pueden requerir soluciones diferentes. Tampoco se presupone que una obligación de conservación o acceso puede satisfacerse solo con papel o con una aplicación cualquiera.
+
+La elección del soporte es una decisión práctica contextual, no una nueva definición de VALUE, ni garantía de eficacia. Una interfaz puede facilitar la captura, consulta, actualización o exportación; un diseño visual no prueba que exista un registro íntegro; una función de software no define nuevos artefactos, valida el marco ni demuestra valor. Los documentos canónicos versionados y las decisiones aceptadas gobiernan sus cambios (L §§10–11,16). El prototipo de referencia permite examinarlo y mejorarlo; cambios de implementación y cambios de significado metodológico son distintos. No enseñar una plataforma, anunciar disponibilidad o madurez actual de funciones, prometer integración, licencias o derechos de uso, ni prescribir arquitectura de datos, software o esquema JSON. Las condiciones de apertura y gobernanza siguen sujetas a decisiones.
+
+#### 2. Registro, soporte, vista y plantilla / Record, medium, view and template
+
+Mantener el significado operativo de los artefactos A1–A8 ya aprobado. No añadir entradas de glosario ni redefinir términos científicos. Explicar las diferencias funcionales mediante una tabla comparativa, no una taxonomía nueva del estándar:
+
+| Distinción / Distinction | Función y ejemplo ES / EN |
+|---|---|
+| Registro canónico / Canonical record | Contenido identificable y revisable que conserva el trabajo metodológico de una instancia de un artefacto (p. ej., intención A1 u oportunidad A2), incluido su estado, procedencia, responsabilidad y vínculos; puede existir en distintos soportes. / Identifiable, reviewable content that records the methodological work of an artefact instance, such as A1 intent or A2 opportunity, including state, provenance, accountability and links; it can be kept in different media. |
+| Soporte / Medium | Medio físico o digital donde se mantiene el registro: ficha en papel, expediente documental o sistema digital apropiado. / Physical or digital medium where the record is maintained: a paper form, documentary file or appropriate digital system. |
+| Vista / View | Presentación o selección de información del registro para una pregunta o audiencia (p. ej., mapa de actores o de capacidades del VSM). / Presentation or selection of record information for a particular question or audience, such as a VSM actor or capability map. |
+| Plantilla o formulario / Template or form | Estructura que facilita recoger, editar o consultar información requerida; consiste en una interfaz de trabajo, no otro registro por sí misma. / Structure that helps capture, edit or consult required information; a working interface, not another record in itself. |
+
+Importante: «un único registro» significa una identidad y versión de referencia controladas para cada instancia, no prohibir varias hipótesis o múltiples entradas de evidencia, colaboración, copias controladas, vistas o historial. Una ficha puede ser la instancia mantenida del registro o una representación vinculada a él, según cómo se use; una plantilla en blanco no acredita que el trabajo se haya hecho. Si hay representaciones múltiples de la misma información, deben consultarse o actualizarse con relación al registro de referencia, identificando versión y procedencia, sin evolucionar independientemente como verdades divergentes.
+
+Ejemplos fieles a L §§4.3,5.2,6.1: (1) A1 es un único Value Intent; un canvas de intención o un documento puede servir para elaborarlo o consultarlo, no para crear dos intenciones independientes; (2) un VSM (A3) integra el sistema, y las vistas de actores/relaciones, capacidades, flujos y perspectivas consultan o alimentan el mismo modelo, no modelos paralelos que diverjan; (3) un informe ejecutivo puede comunicar decisiones y evidencias tomadas de los registros canónicos, no sustituirlos, y una matriz comparativa puede apoyar la decisión sin constituir otro A6. No convertir lista de antiguos nombres en nuevos entregables ni prescribir todas las vistas. Las vistas pueden ofrecer representación útil distinta y sus omisiones intencionales no significan ausencia de información en el registro; tampoco muestran por sí solas lo que no se ha documentado.
+
+#### 3. Qué permanece al cambiar de soporte / What must survive a change of medium
+
+F §§1–2 y L §7 fijan requisitos comunes de cada instancia. Agruparlos con finalidad didáctica conservando todos, sin introducir esquema de software obligatorio.
+
+| Dimensión / Dimension | Qué debe quedar conservado / What must be preserved |
+|---|---|
+| Identificación y contexto / Identity and context | ID estable del registro, caso o iniciativa, finalidad y vínculos con artefactos relacionados. Referenciar identidades, no duplicar contenido. / Stable record ID, case or initiative, purpose and links to related artefacts. Reference identities rather than duplicating content. |
+| Estado y evolución / State and evolution | Versión, estado de trabajo, fecha de creación y última actualización, historial de cambios relevantes y motivo. Conservar anteriores estados o decisiones sin sobrescritura silenciosa. / Version, working state, creation and last update dates, history of relevant changes and reasons. Preserve previous states or decisions without silent overwriting. |
+| Responsabilidad y contribución / Accountability and contribution | Responsable, autoría y contribuciones distinguibles; quién revisó una afirmación y quién tiene autoridad para una decisión cuando proceda. / Accountable owner, authorship and contributions distinguished; who reviewed a claim and who holds decision authority when relevant. |
+| Fundamento y límites / Grounds and limitations | Fuentes/procedencia, distinguir observación, hipótesis, supuesto, inferencia, decisión y resultado observado; registrar cuestiones abiertas, datos ausentes o no aplicables y evidencia contradictoria. / Sources and provenance; distinguish observation, hypothesis, assumption, inference, decision and observed outcome; record open issues, missing or inapplicable data and conflicting evidence. |
+
+Estos requisitos generales no sustituyen campos específicos de cada artefacto. Los estados de trabajo no certifican el método en general; una ficha aceptada para el caso no significa validada universalmente (F §1). Una versión más reciente no se convierte por su fecha en versión aceptada: revisión y estado deben quedar claros. Un enlace de papel puede ser una referencia legible y localizable a otro registro o fuente accesible, no necesariamente un hipervínculo; un enlace digital roto o sin permisos no garantiza que pueda verificarse la información. No trasladar datos privados fuera del alcance autorizado; si la migración no preserva elementos esenciales, declarar pérdida o limitación y revisarla antes de tratar la versión como equivalente. No prescribir protocolo técnico.
+
+**Comparación de prácticas posibles / Comparing possible practices:** En papel, identificación y fecha legibles, referencias a fuentes, responsables, revisiones y archivo controlado pueden preservar el razonamiento; en un soporte digital, campos, referencias, registros de cambios o vistas pueden facilitarlo cuando se han implementado y usado adecuadamente. En ambos casos importan las mismas preguntas de verificación. Al cambiar de soporte, identificar la versión de referencia, comprobar contenidos/relaciones frente al origen, anotar el cambio y conservar historial y estado; copias de consulta o exportaciones deben señalar su versión y no funcionar como registros autorizados independientes. No asumir que una migración es neutra ni que toda edición o digitalización mejora la calidad del contenido.
+
+#### 4. Aplicación al caso y comparación explícita / Case and explicit comparison
+
+Recuperar la clínica ambulatoria ficticia. C §§3–5 distingue escena ficticia de observaciones reales; las demoras y sospecha de coordinación pertenecen al escenario, no a una causa establecida. Seleccionar para la comparación una **vista parcial sintética de A2**, Value Opportunity Brief / ficha de oportunidad. No mostrar un A2 completo como si estuviera validado, no introducir nuevas observaciones, alternativas seleccionadas, datos sanitarios, firmas, fechas reales o resultados. Para la actividad se puede asignar una identidad ilustrativa local simple «Oportunidad de citas, A2» y una versión de ejemplo, no los códigos internos del escenario o de investigación. C §5 documenta que la calidad y disponibilidad de los registros aún no se han comprobado. No anticipar la elección de CH14 o resultados de CH15–16.
+
+**Contenido idéntico en dos representaciones alternativas / Identical content in two alternative representations.** Los valores «versión ilustrativa 1», «borrador», «pendiente de asignación» y «sin fecha real» son estados declarados del ejemplo didáctico, no hechos sobre una organización. La tabla muestra solo un extracto y las cuestiones que faltaría completar para que el registro real pudiera revisarse. Ambas representaciones corresponden al mismo contenido y versión; no existen dos registros independientes.
+
+| Información del registro / Record information | Ficha manual / Manual form | Registro digital / Digital record |
+|---|---|---|
+| Identidad y versión / Identity and version | Oportunidad de citas (A2); versión ilustrativa 1. / Appointment opportunity (A2); illustrative version 1. | Mismo ID y versión, no un registro nuevo. / Same ID and version, not a new record. |
+| Estado y responsable / Status and owner | Borrador de ejercicio; responsable pendiente de asignación. / Exercise draft; accountable owner to be assigned. | Mismo estado y responsable pendiente. / Same draft state and owner pending. |
+| Contexto y señal / Context and signal | Clínica ficticia; quejas por demora según el escenario. / Fictional clinic; complaints of delay according to the scenario. | Mismo contexto y señal etiquetada como ficción. / Same context and signal labelled fictional. |
+| Interpretación e incertidumbre / Interpretation and uncertainty | Sospecha de problemas de coordinación, no causa confirmada. Calidad y disponibilidad de datos pendientes. / Suspected coordination issues, not a confirmed cause. Data quality and availability unresolved. | Mismo texto y distinción; no convertir la sospecha en hecho. / Same text and distinction; do not turn suspicion into fact. |
+| Procedencia, referencia y demás requisitos / Provenance, reference and other requirements | Remisión localizable al caso ficticio §5 y a la intención A1 del caso; sin fecha real, autoría, revisión ni responsable de caso completados en el extracto. / Locatable reference to fictional case §5 and its A1 intent; no actual date, completed authorship, review or case owner in the extract. | Mismas referencias, límites y campos pendientes; no inventar campos o evidencia. / Same references, limitations and pending fields; do not invent entries or evidence. |
+
+Para una eventual migración desde papel a digital, comprobar la misma identidad, versión de origen, contenido, estado, vínculos y pendientes; si se registra una nueva versión de trabajo por el cambio, indicar su procedencia e historial, sin transformar por ello una hipótesis en un hecho ni un borrador en aceptado. Puede conservarse una copia de consulta del origen con su versión indicada. No mostrar simultáneamente ambas como registros maestros. Si falta responsable, fecha u otro requisito, permanece explícitamente pendiente hasta resolverlo; no inventarlo para que una pantalla parezca completa. Autoría/fecha del material docente son distinguibles de autores y fecha del trabajo real, inexistentes aquí. Si se quisiera una vista resumida, las limitaciones y referencia al registro completo deberían ser visibles.
+
+#### 5. Herramientas analíticas, IA y revisión / Analytical tools, AI and review
+
+Recuperar el principio 9 de L §3 y los apartados 8.3 y 8.7 de este capítulo: una herramienta analítica puede facilitar tareas delimitadas (organizar, resumir, visualizar, explorar escenarios, preparar borradores) con criterios, fuentes, supuestos, límites y revisión humana; no decide, no certifica por sí misma y no crea evidencia de eficacia a partir de una simulación. No confundir una salida generada, una inferencia, un dato de origen o una observación verificada. Un resumen IA puede omitir cuestiones críticas, convertir una sospecha en causalidad o eliminar una limitación. F §§1,7 exige procedencia y verificación de afirmaciones materiales, preservar contradicción y diferenciar inferencia o salida de IA no verificada de evidencia directa. Identificar qué herramienta o procedimiento produjo la propuesta cuando sea relevante a su revisión, de qué fuentes procede, qué se pudo contrastar y quién la revisa; si falta contraste, mantener estado pendiente y no fundamentar una decisión como si estuviera verificada. No afirmar que un sistema concreto cumple estos requisitos, ni que la revisión de una salida convierte automáticamente el modelo o la hipótesis en validación científica.
+
+**Variante hipotética ES:** Durante la transcripción del extracto A2, una herramienta genera «Las demoras se deben a problemas de coordinación». La fuente solo menciona una sospecha. Comparar el resultado con el origen, corregir la frase a hipótesis no confirmada, identificar la procedencia y revisión de la propuesta; conservar la limitación y, cuando proceda, la traza de cambio. La herramienta no autoriza acceder a datos reales, contactar a pacientes, iniciar preparativos o una intervención. No facilitar datos identificables al generador ni introducir datos no autorizados.
+
+**Hypothetical variant EN:** When transferring the A2 extract, a tool generates “Delays are caused by coordination problems.” The source only describes a suspicion. Compare the output with its source, restore the distinction as an unconfirmed hypothesis, identify the provenance and human review of the proposed change, and preserve the limitation and relevant change history. The tool does not confer authority to access actual data, contact patients, undertake preparations or intervene. Do not provide identifiable or unauthorised data to a generator.
+
+#### 6. Microactividad y solución / Short activity and solution
+
+**ES:** Dos personas mantienen un resumen de la oportunidad de citas: una ficha manual con el extracto A2 de ejemplo y una representación digital. La segunda cambia la identidad, omite la procedencia y convierte la sospecha de coordinación en causa afirmada por sugerencia de una IA. Además marca «aceptado» pese a que no se ha realizado revisión. ¿Qué diferencias son cambios de soporte y cuáles alteran el contenido o su estado? ¿Qué elementos deben recuperarse y cómo evitar dos fuentes paralelas? ¿Qué papel pueden cumplir las herramientas y quién debe revisar lo generado?
+
+**EN:** Two people maintain a summary of the appointment opportunity: a manual form containing the example A2 extract and a digital representation. The latter changes the identity, omits provenance, and turns suspected coordination issues into an asserted cause at the suggestion of AI. It is also marked “accepted” despite the lack of review. Which differences are changes of medium and which alter content or state? What needs to be preserved, and how should competing sources be avoided? What role may tools play and who needs to review the generated material?
+
+**Solución razonada ES:** El cambio de soporte y la presentación son compatibles con conservar el registro; cambiar ID, eliminar fuentes, transformar hipótesis en hecho o marcar aceptado sin revisión no son meros cambios de presentación. Identificar el registro y versión de referencia, restituir su ID, procedencia, enlaces y estado no validado, preservar las demás cuestiones pendientes (responsable, fecha, revisión) y el historial de cambios; comprobar que ambas representaciones no constituyen dos registros autorizados que evolucionan independientemente. Si se migra el registro, acordar cómo se mantiene la versión de referencia y cómo se identifican copias o vistas. Una afirmación generada solo puede tratarse como propuesta hasta contrastarla y registrar la revisión humana pertinente; el texto corregido conserva la sospecha como hipótesis, no atribuye causalidad ni habilita intervención. La corrección del registro no confirma la hipótesis ni autoriza ACT. No puntuar por tecnología utilizada.
+
+**Reasoned solution EN:** A change of medium or presentation can preserve the record; changing its ID, removing sources, turning a hypothesis into fact, or marking it accepted without review are not merely presentation changes. Identify the reference record and version, restore its ID, provenance, links and unvalidated state, preserve other outstanding details (owner, date, review) and relevant change history, and check that the representations are not two independently evolving authoritative records. If migrating the record, agree how its reference version is maintained and how copies or views are identified. A generated claim remains a proposal until checked and the relevant human review recorded; the corrected text preserves the suspicion as a hypothesis, does not attribute causality and does not permit intervention. Correcting a record neither confirms the hypothesis nor authorises ACT. Do not assess by technology used.
+
+**Evaluación:** exigir distinguir soporte/registro/vista/plantilla, identidad y versión de referencia, procedencia y estado, conservación de incertidumbre y revisión humana, y no confundir uso de herramienta con evidencia o autorización. Mantener el ejercicio integrado para §2.5. No diseñar un procedimiento de migración, aplicación de software ni evaluación de IA.
+
+#### 7. Propuesta de ilustración / Illustration proposal
+
+**C8-ILL-PROP-05 (ID provisional de diseño, no TV-DIA): Un mismo registro, diferentes soportes y representaciones / One record, different media and representations.** Objetivo: representar la conservación de significado e identidad cuando cambia el soporte y la diferencia entre un registro de referencia y sus vistas; no mostrar aplicaciones propietarias, interfaces reales, doble sistema maestro o mecanismo de sincronización.
+
+Boceto en dos niveles. Arriba, una sola tarjeta A2: ID, versión, estado, responsable, fuentes, vínculos, historial y límites; la tarjeta es una representación del contenido/identidad, no un nuevo artefacto. Debajo ubicar dos maneras **alternativas** de mantenerlo, manual o digital, separadas por «O / OR» y una etiqueta de migración/check: conservar contenido, procedencia, estado y trazabilidad. No mostrar flecha de sincronización ni una copia convertida automáticamente en registro canónico. A un lado o debajo, una vista resumida de consulta con referencia al registro y versión, y una plantilla de captura vinculada; ambas se refieren al mismo registro, no aportan otra autoridad. Incluir una nota visible: «Una única versión de referencia identificada; las vistas no son fuentes paralelas.» / «One identified reference version; views are not competing sources.» Evitar confundir soporte alternativo, interfaz y registro.
+
+**Boceto conceptual ES** (estructura, no render validado):
+```mermaid
+flowchart TB
+ R["A2 · Registro de oportunidad<br/>Identidad, versión, estado, responsable<br/>Fuentes, vínculos, historial y límites"]
+ R --- M["Soporte manual<br/>Ficha y referencias localizables"]
+ R --- D["Soporte digital<br/>Mismos datos y referencias"]
+ M -.-|"Alternativas: O; preservar identidad y trazabilidad"| D
+ R --- V["Vista resumida<br/>Referencia al registro y versión"]
+ R --- F["Plantilla de captura<br/>Elabora el mismo registro"]
+```
+
+**Conceptual sketch EN** (structure, not a validated render):
+```mermaid
+flowchart TB
+ R["A2 · Opportunity record<br/>Identity, version, status, accountable owner<br/>Sources, links, history and limitations"]
+ R --- M["Manual medium<br/>Form and locatable references"]
+ R --- D["Digital medium<br/>Same content and references"]
+ M -.-|"Alternatives: OR; preserve identity and traceability"| D
+ R --- V["Summary view<br/>Reference to record and version"]
+ R --- F["Capture template<br/>Develops the same record"]
+```
+
+**Pie ES:** La forma de mantener o consultar un registro puede cambiar sin alterar su significado, siempre que se preserve su identidad, procedencia, estado y trazabilidad. Las vistas y plantillas no crean otras fuentes de verdad. **EN:** The way a record is maintained or consulted may change without altering its meaning, provided identity, provenance, status and traceability are preserved. Views and templates do not create competing sources of truth.
+
+**Texto alternativo ES:** Un registro A2 identificado se muestra como contenido común de dos soportes alternativos, manual y digital, no como dos registros maestros. Una vista resumida y una plantilla de captura referencian el mismo registro y su versión. **EN:** One identified A2 record is shown as the common content of two alternative media, manual and digital, rather than two authoritative records. A summary view and capture template refer to the same record and version.
+
+La figura debe mantener equivalencia semántica y jerarquía ES/EN y explicitar «O/OR» mediante texto, no color solo. El contraste manual/digital corresponde exactamente al caso de la sección precedente; no replicar la tabla de campos ni dibujar pantallas o formularios completos. La tarjeta A2 incluye campos generales abreviados y no pretende mostrar el artefacto completo. Boceto no producido ni renderizado/inspeccionado: diagramación, validación gráfica, IDs definitivos y producción quedan para §2.4 y autorización.
+
+#### 8. Control de diseño y siguiente puerta / Design control and next gate
+
+| Control | Resultado de propuesta |
+|---|---|
+| OA8.8 | Comparación de dos soportes alternativos, registros/vistas/plantillas, identidad, estado, fuentes, enlaces, responsable y revisión humana, actividad con solución. |
+| Fidelidad metodológica | L §§4.3,5.2,6.1,7; una identidad de registro por instancia, no copias divergentes ni nuevos artefactos; requisitos F §2 conservados. |
+| Independencia | VALUE sin software específico. Implementación de referencia no define ni valida el método. ValueLabOS no es requisito; relación de capas se desarrolla en 8.9. |
+| IA | Apoyo delimitado, evidencia distinguida de salidas no verificadas, revisión humana y límites de mandato y privacidad. |
+| Caso | Extracto A2 sintético, sin nuevas observaciones, fechas o personas reales; ninguna autoridad, ejecución o causalidad inferida. |
+| Parte I y terminología | Distinciones posibilidad/realización, inferencia/atribución y evidencia; 47 pares sin modificación, 17 anclajes abiertos. |
+| Figura y paridad | Un esquema sobre identidad y soportes en ES/EN, distinto de 8.4–8.6; no render ni producción. |
+| Continuidad | De responsabilidad e integridad (8.7–8.8) a complementariedad de investigación, método y ecosistema (8.9). |
+
+**Decisión solicitada:** aprobar 8.8, independencia de herramientas, distinción registro/soporte/vista/plantilla, requisitos de preservación, comparación del extracto A2, uso delimitado de IA y revisión, microactividad razonada y propuesta gráfica C8-ILL-PROP-05. Si se aprueba, persistir y continuar con **§2.3.9 — 8.9 Relación con TGCV y ValueLabOS: complementariedad sin equivalencia / Relationship with TGCV and ValueLabOS: complementarity without equivalence**. No autorizar cambios terminológicos, redacción, producción definitiva o publicación.
