@@ -5,7 +5,7 @@ title: "Introducción a VALUE"
 language: es
 content_type: chapter
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-12-28
 updated: 2026-12-28
 authors: []
@@ -151,6 +151,138 @@ La consistencia documental de un marco puede examinarse comprobando, por ejemplo
 La [arquitectura de identidad TGCV–VALUE–ValueLabOS (versión 0.1)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-042) distingue tres elementos complementarios. TGCV desarrolla y contrasta conocimiento sobre las posibilidades y dinámicas de transformación de los sistemas; VALUE estructura el esfuerzo metodológico de construcción de valor; y ValueLabOS constituye un ecosistema digital y colaborativo previsto para facilitar la aplicación, la experimentación, la evaluación y la evolución del marco. VALUE no es una implementación obligatoria de una teoría ni depende de que se utilice ese ecosistema. Volveremos sobre esta relación al final del capítulo.
 
 Ahora que hemos precisado el propósito y el alcance de VALUE, podemos preguntarnos qué elementos de trabajo necesitamos relacionar para hacerlo operativo. ¿Cómo conectar las oportunidades que se pretende comprender, el modelo del sistema, el proceso que orienta la intervención y las decisiones que lo gobiernan? El siguiente apartado presenta la arquitectura que articula esos elementos.
+
+## 8.2 Propósito y arquitectura de un marco de construcción de valor
+
+### Del propósito a una arquitectura de funciones
+
+VALUE pretende orientar un proceso de [construcción de valor](../../../glossary/es/construccion-de-valor.md) y desarrollar la capacidad del sistema para llevarlo a cabo de forma deliberada, repetible y sostenible. ¿Qué elementos deben relacionarse para que ese propósito pueda orientar un trabajo concreto?
+
+En el apartado 8.1 partimos de las demoras en la asignación de citas en una clínica ficticia. Queremos mejorar el acceso sin deteriorar la calidad de la atención ni las condiciones de trabajo y respetando los criterios clínicos de priorización. Pero aún no sabemos si las causas de las demoras se relacionan con la coordinación ni qué cambios serían adecuados. El propósito establece qué se pretende conseguir y permite reconocer una situación que merece ser estudiada; no constituye por sí mismo una solución ni un resultado logrado.
+
+Una arquitectura metodológica relaciona varias funciones: comprender una oportunidad, organizar el trabajo, representar el sistema pertinente, contrastar alternativas y conectar las decisiones y las posibles actuaciones con los resultados esperados. Para entender VALUE necesitamos distinguir estas funciones y sus relaciones. No estamos describiendo todavía un orden obligatorio de actuación, un sistema informático ni una cadena de causas y efectos.
+
+### Oportunidad de valor: ¿sobre qué situación trabajamos?
+
+**Definición de trabajo — [Oportunidad de valor](../../../glossary/es/oportunidad-de-valor.md) (*Value Opportunity*)**
+
+> Situación contextualizada en la que existe una posibilidad plausible de construir valor y que requiere comprensión, capacidades, hipótesis y contraste.
+
+La oportunidad de valor es la unidad principal de trabajo de una intervención VALUE: la situación en torno a la cual dirigimos el esfuerzo de comprender, diseñar, decidir y aprender. Reconocerla supone algo más que identificar un síntoma o una necesidad. Debemos delimitar la situación y comprender por qué podría haber posibilidades de construir valor en ella, para quién y bajo qué condiciones.
+
+En la clínica, las quejas por la demora son una señal inicial. La necesidad es mejorar el acceso oportuno a las citas, respetando las condiciones mencionadas. La oportunidad a examinar podría encontrarse en la gestión contextual de las solicitudes de citas: ¿hay posibilidades de mejorar el acceso y qué necesitaríamos comprender para evaluarlas? Todavía falta saber, entre otras cuestiones, dónde se originan las demoras y cómo repercuten sobre distintos grupos de pacientes.
+
+Esta formulación mantiene abiertas las posibles alternativas. La adquisición de una herramienta sería, por ejemplo, una alternativa candidata que requeriría justificar su pertinencia; no es la oportunidad en sí. La reducción de las demoras sería un posible resultado deseado, no un resultado observado.
+
+| Elemento | Distinción aplicada a la clínica |
+|---|---|
+| Señal inicial | Quejas sobre las demoras que invitan a examinar la situación. |
+| Propósito | Mejorar el acceso oportuno preservando calidad asistencial, prioridad clínica y una carga de trabajo sostenible. |
+| Oportunidad de valor | Posibilidad plausible de construir valor en el contexto de la gestión de citas, aún por comprender y contrastar. |
+| Alternativa candidata | Una posible modificación del modo de gestionar las solicitudes, cuya adecuación habría que examinar. |
+| Resultado esperado | Lo que se estima que podría obtenerse bajo unas condiciones y supuestos determinados, si se realizara una intervención basada en esa alternativa. |
+
+Una oportunidad plausible no significa que se haya identificado una única [transformación accesible](../../../glossary/es/transformacion-accesible.md), que exista una estimación fundada de su valor potencial o que se disponga de autorización para actuar. El estudio puede conducir a varias alternativas, a reformular la oportunidad o a decidir que no conviene intervenir.
+
+### Value Construction Framework (VCF): ¿cómo organizar el esfuerzo?
+
+**Definición de trabajo — [Marco de construcción de valor (VCF)](../../../glossary/es/marco-de-construccion-de-valor.md) (*Value Construction Framework*)**
+
+> Proceso operativo que guía la intervención desde la comprensión de una oportunidad hasta la acción y el aprendizaje.
+
+El VCF es el proceso operativo dentro de VALUE. Propone una manera de organizar el trabajo mediante preguntas que deben responderse, fases con funciones diferenciadas, registros del conocimiento que se va adquiriendo y decisiones que permiten determinar cómo continuar. Así, la comprensión de una oportunidad orienta qué sistema estudiar; el conocimiento del sistema fundamenta el planteamiento y contraste de alternativas, y la evidencia obtenida ayuda a decidir qué hacer a continuación.
+
+En la clínica supondría, por ejemplo, organizar el trabajo de comprensión de las demoras, recabar y relacionar información pertinente, plantear alternativas con sus supuestos y examinar qué evidencia permitiría adoptar una decisión justificada. Si faltase conocimiento relevante, podría ser necesario volver a comprender la situación antes de desarrollar una propuesta. Si no se justificase o autorizase la intervención, podría concluirse el trabajo sin ejecutarla.
+
+El carácter operativo del VCF no significa que todas las intervenciones deban recorrer la misma trayectoria. Se puede aprender durante la indagación y el contraste de alternativas, aunque no se llegue a actuar. Una decisión de seguir estudiando una alternativa no equivale a autorizar su ejecución. Más adelante, al presentar el ciclo VCF y sus puertas de decisión, veremos cómo se articulan estas funciones y se conserva la trazabilidad de lo aprendido y decidido.
+
+VCF no es otro nombre para el marco VALUE completo. Organiza **cómo se conduce el trabajo**; para conducirlo necesitamos también comprender **qué sistema se está estudiando** y cómo se relacionan sus elementos.
+
+### Value System Model (VSM): ¿qué necesitamos comprender del sistema?
+
+**Definición de trabajo — [Modelo del sistema de valor (VSM)](../../../glossary/es/modelo-del-sistema-de-valor.md) (*Value System Model*)**
+
+> Modelo del sistema que se estudia: propósito, actores, necesidades, capacidades, conocimiento, relaciones, flujos, restricciones y resultados.
+
+El VSM representa el [sistema de interés](../../../glossary/es/sistema-de-interes.md) pertinente a la oportunidad. Permite distinguir qué aspectos se conocen, cuáles están todavía por comprender y cómo se relacionan. Su alcance depende de las preguntas que orientan el trabajo; no se pretende representar exhaustivamente toda la organización.
+
+La denominación «modelo del sistema de valor» no introduce una clase distinta de sistema. Se utiliza para designar el modelo que VALUE mantiene al estudiar una situación de construcción de valor. No es una función matemática que calcule el valor, el propio sistema real ni un modelo formal de TGCV.
+
+El [diseño integrado de VALUE (versión 0.4)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039) distingue once familias de componentes que permiten representar diferentes aspectos del trabajo en el VSM:
+
+| Familia de componentes | Qué permite comprender o representar en la clínica ficticia |
+|---|---|
+| Intención de valor | Propósito, oportunidad, grupos afectados, resultados esperados, criterios y restricciones. |
+| Actores | Pacientes y cuidadores, personal de recepción, administración, profesionales sanitarios y responsables del trabajo que resulte pertinente. |
+| Necesidades y tensiones | Acceso oportuno, calidad, prioridad clínica y posibles conflictos entre necesidades y objetivos. |
+| Capacidades y recursos | Qué funciones podrían realizarse con los conocimientos, habilidades, procesos, recursos y soportes disponibles, y qué capacidades podrían faltar. |
+| Conocimiento y evidencia | Qué información existe sobre las demoras, de dónde procede, qué se ha examinado y qué sigue siendo supuesto o cuestión abierta. |
+| Relaciones | Cómo podrían relacionarse los actores mediante coordinación, intercambio de información o aprendizaje conjunto. |
+| Flujos | Cómo se reciben, registran y tramitan las solicitudes, cómo se transmiten las decisiones y qué consecuencias tendría una interrupción de esos flujos. |
+| Fricciones y restricciones | Posibles retrasos y bloqueos, dependencias, límites de recursos y reglas de priorización que habría que comprender. |
+| Alternativas e hipótesis | Cambios que podrían considerarse, condiciones necesarias y efectos que se esperarían si se materializaran. |
+| Decisiones y acciones | Qué se ha decidido, por quién, con qué autorización y qué se realizaría o se ha realizado, cuando corresponda. |
+| Resultados y aprendizaje | Qué resultados podrían observarse si se realizara una intervención, qué efectos no previstos se identificarían y qué aprendizaje habría que conservar. |
+
+Esta tabla identifica familias de elementos y preguntas de representación; no afirma que las posibles relaciones, capacidades o fricciones hayan sido comprobadas. Tampoco establece que deban cumplimentarse todos los componentes antes de examinar una oportunidad. En el modelo del caso importa representar lo pertinente, distinguir la situación actual de las alternativas propuestas, indicar en qué se basa una afirmación y hacer visibles las lagunas y discrepancias. Las relaciones deben tener un significado comprensible: una línea entre dos actores no basta para comprender qué intercambian o de qué dependen.
+
+El modelo evoluciona con el conocimiento y las decisiones. Su estructura puede mantenerse mediante distintos soportes; las [especificaciones de los artefactos (versión 0.1)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040) establecen que las vistas deben reutilizar los mismos elementos subyacentes y que los cambios relevantes deben poder rastrearse. La formalización detallada de los tipos de elementos y relaciones sigue abierta. En el capítulo 11 estudiaremos cómo construir, revisar y utilizar el VSM.
+
+#### Un modelo, varias vistas
+
+Un modo de aprovechar el modelo consiste en observarlo desde perspectivas complementarias. Una vista selecciona y organiza elementos y relaciones pertinentes a una pregunta, sin crear por ello otro modelo del sistema.
+
+| Vista del VSM | Para qué sirve |
+|---|---|
+| *Value System Map* (mapa del sistema de valor) | Vista principal que ofrece una representación de conjunto del sistema pertinente a la oportunidad. |
+| *Value Network Map* (mapa de la red de valor) | Pone el foco en actores, relaciones e intercambios de conocimiento. |
+| *Collective Intelligence Map* (mapa de inteligencia colectiva) | Hace visibles perspectivas, aportaciones de conocimiento, acuerdos, discrepancias y lagunas. |
+| *Value Capability Map* (mapa de capacidades) | Distingue las capacidades actuales de las requeridas para determinadas funciones o posibles cambios. |
+| *Value Flow Map* (mapa de flujos de valor) | Representa flujos, transiciones, bloqueos y pérdidas que interesa analizar. |
+
+Por ejemplo, el personal de recepción de la clínica podría aparecer en la vista de red por sus relaciones con el equipo administrativo, en la vista de capacidades por las funciones que podría desempeñar y en la vista de flujos por su participación en el registro y transmisión de solicitudes. Las tres vistas hacen énfasis en aspectos diferentes del mismo elemento del modelo. Si al contrastar la información se descubre que se había atribuido a recepción una responsabilidad que corresponde a administración, habría que corregir la información compartida y revisar las vistas afectadas, no mantener tres versiones incompatibles de ese actor.
+
+La noción de *Value Friction* permite identificar y clasificar fricciones relevantes, tales como un bloqueo o una dificultad de coordinación. *Value Gap* permite comparar, en su contexto, la situación actual con una deseada. Estas nociones aportan formas de análisis dentro del VSM, no mapas obligatorios ni modelos adicionales que haya que mantener por separado.
+
+### Value Architecture: ¿cómo se relacionan las piezas?
+
+Se utiliza *Value Architecture* (arquitectura de valor) como noción de trabajo para designar el **diseño de conjunto que conecta el propósito, el modelo del sistema, las decisiones, la intervención y los resultados esperados**. La denominación y su alcance definitivo siguen en evolución. En su función integradora, la arquitectura relaciona el VSM con el proceso VCF para que la comprensión del sistema informe las alternativas y las decisiones, y para que las preguntas examinadas durante el proceso puedan orientar la revisión del modelo.
+
+Pensemos en la relación entre el proceso y el modelo. Si durante el estudio de la clínica se plantea la hipótesis de que las demoras se relacionan con la forma de coordinar las solicitudes, el VCF ayudará a organizar cómo examinar esa hipótesis y qué decisión justificaría la evidencia. El VSM permitirá representar las relaciones, capacidades, flujos y lagunas de conocimiento pertinentes. Si la información obtenida contradice la hipótesis, deberá revisarse la comprensión del sistema y reconsiderarse el trabajo posterior. Esa conexión permite mantener la coherencia entre propósito, modelo, alternativas, decisión y resultados que se esperan obtener.
+
+| Elemento de la arquitectura | Pregunta a la que ayuda a responder |
+|---|---|
+| Propósito y criterios | ¿Qué valor se pretende construir, para quién y en qué condiciones? |
+| Oportunidad de valor | ¿Sobre qué situación contextualizada y aún por comprender se concentra el esfuerzo? |
+| VCF | ¿Cómo organizar las preguntas, el contraste, las decisiones y el aprendizaje? |
+| VSM | ¿Qué elementos y relaciones del sistema necesitamos comprender y revisar? |
+| Value Architecture | ¿Cómo mantener coherentes el propósito, el modelo, el proceso, las decisiones, la posible intervención y los resultados esperados? |
+
+Estas funciones se relacionan entre sí; no constituyen una cadena de etapas, una demostración causal ni una autorización para intervenir. La Value Architecture no sustituye al VCF o al VSM, ni requiere mantener un artefacto adicional que duplique sus contenidos.
+
+### Capacidad de construcción de valor y eventual medición
+
+El propósito de VALUE no se limita a construir valor en una situación aislada. Interesa también que el sistema desarrolle la **capacidad de construcción de valor (CCV)**: la capacidad de construir valor repetidamente y renovar las capacidades que lo hacen posible. Esta es una capacidad objetivo del marco, no un resultado que se obtenga automáticamente al aplicar la metodología.
+
+En la clínica podrían interesar, además de los resultados de acceso a las citas, capacidades como comprender mejor las necesidades, conectar el conocimiento de los equipos, contrastar hipótesis y aprender de las decisiones para abordar nuevas situaciones. Si más adelante se realizara una intervención, habría que examinar qué cambios se han producido en las capacidades y qué condiciones permitirían mantenerlos o renovarlos. No basta con haber completado registros o celebrado reuniones para concluir que la CCV ha aumentado.
+
+El **índice de valor sistémico (IVS)** es una propuesta para evaluar aspectos de la capacidad de construcción de valor. Constituye una línea de trabajo exploratoria, no una medida validada o lista para utilizarse. Su definición, dimensiones, indicadores, escalas y ponderaciones requieren desarrollo y evaluación. La CCV y el IVS no designan lo mismo: una es la capacidad que se pretende desarrollar; el otro sería un instrumento para evaluar aspectos de ella. El IVS tampoco mide por sí mismo el valor realizado ni constituye un requisito para aplicar VALUE.
+
+Esta distinción remite a lo aprendido en los apartados 7.5 y 7.7 sobre sostenibilidad, medición y evaluación: disponer de indicadores no equivale a desarrollar capacidades, y medir una propiedad no resuelve automáticamente su valoración. En el capítulo 17 retomaremos estas cuestiones con mayor profundidad.
+
+### Comprueba tu comprensión
+
+Considera estas tres descripciones del trabajo que podría realizarse en la clínica ficticia:
+
+1. Se pretende mejorar el acceso oportuno a las citas respetando las condiciones de calidad asistencial, prioridad clínica y carga de trabajo, y se examina si existen posibilidades plausibles de construir valor en la gestión de las solicitudes.
+2. El equipo quiere organizar las preguntas que debe responder, el contraste de las hipótesis y las decisiones sobre cómo continuar.
+3. Para algunas de esas preguntas, necesita representar las relaciones entre recepción, administración y los flujos de solicitudes, incluyendo aquello que todavía desconoce.
+
+¿A qué funciones de la arquitectura corresponde cada descripción? ¿Cómo se relacionan? ¿Sería necesario crear modelos independientes para examinar las capacidades y los flujos, o calcular un IVS para estudiar la oportunidad?
+
+**Respuesta razonada.** La primera descripción relaciona el propósito y la oportunidad de valor, sin prescribir una solución. La segunda corresponde al VCF: organiza el trabajo. La tercera corresponde al VSM: representa el sistema pertinente a ese trabajo. La arquitectura de conjunto conecta las tres funciones con las decisiones, la posible intervención y los resultados esperados de forma revisable. Las perspectivas de capacidades y flujos reutilizan un mismo modelo; no necesitan copias independientes. La CCV es lo que VALUE pretende desarrollar a través del tiempo y el IVS es una propuesta exploratoria para evaluar aspectos de ella, que no es obligatoria para trabajar sobre la oportunidad.
+
+Disponer de componentes relacionados nos ayuda a organizar el trabajo, pero no garantiza por sí solo que se comprenda la situación con rigor, se contrasten las alternativas adecuadamente o se adopten decisiones justificadas. En el apartado siguiente examinaremos los principios que orientan la utilización de VALUE.
 
 ## Referencias
 

@@ -5,7 +5,7 @@ title: "Introducing VALUE"
 language: en
 content_type: chapter
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-12-28
 updated: 2026-12-28
 authors: []
@@ -151,6 +151,138 @@ The documentary consistency of a framework can be examined, for example, by chec
 The [TGCV–VALUE–ValueLabOS identity architecture (version 0.1)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-042) distinguishes three complementary elements. TGCV develops and tests knowledge about the possibilities and dynamics of system transformation; VALUE structures the methodological effort of value construction; and ValueLabOS is a proposed digital and collaborative ecosystem intended to facilitate application, experimentation, evaluation and evolution of the framework. VALUE is not a mandatory implementation of a theory, nor does it depend on using that ecosystem. We will return to this relationship at the end of the chapter.
 
 Having established the purpose and scope of VALUE, we can ask which elements of the work need to be connected to put it into practice. How can we bring together the opportunities to be understood, the system model, the process that guides the intervention and the decisions that govern it? The next section introduces the architecture that connects these elements.
+
+## 8.2 Purpose and architecture of a value-construction framework
+
+### From purpose to an architecture of functions
+
+VALUE seeks to guide a process of [value construction](../../../glossary/en/value-construction.md) and develop the system's ability to undertake it deliberately, repeatedly and sustainably. Which elements need to be connected if that purpose is to guide a specific piece of work?
+
+In Section 8.1, we began with delays in allocating appointments at a fictional clinic. We want to improve access without compromising quality of care or working conditions, while preserving clinical prioritisation criteria. We do not yet know whether coordination is causing the delays or which changes would be appropriate. The purpose clarifies what we intend to achieve and helps identify a situation worth studying; it is neither a solution nor an achieved outcome.
+
+A methodological architecture connects several functions: understanding an opportunity, organising the work, representing the relevant system, examining alternatives, and relating decisions and possible actions to anticipated outcomes. Understanding VALUE requires us to distinguish these functions and their relationships. We are not yet describing a compulsory sequence of actions, a computer system or a chain of causes and effects.
+
+### Value opportunity: what situation are we working on?
+
+**Working definition — [Value opportunity](../../../glossary/en/value-opportunity.md)**
+
+> A situation understood in its context, in which value could plausibly be constructed and which requires understanding, capabilities, hypotheses and testing.
+
+The value opportunity is the main unit of work in a VALUE intervention: the situation around which we organise an effort to understand, design, decide and learn. Recognising an opportunity involves more than identifying a symptom or a need. We need to frame the situation and understand why it might offer possibilities for constructing value, for whom and under which conditions.
+
+In the clinic, complaints about delays provide an initial signal. The need is to improve timely access to appointments while respecting the conditions identified earlier. The opportunity to examine might lie in the management of appointment requests in their particular context: are there possibilities for improving access, and what would we need to understand to evaluate them? We still need to learn, among other things, where delays originate and how they affect different groups of patients.
+
+This framing keeps possible alternatives open. Purchasing a tool would, for example, be a candidate alternative whose appropriateness would have to be justified; it is not the opportunity itself. Reducing delays would be a possible intended outcome, not an observed outcome.
+
+| Element | Distinction applied to the clinic |
+|---|---|
+| Initial signal | Complaints about delays that prompt examination of the situation. |
+| Purpose | Improve timely access while preserving quality of care, clinical priority and a sustainable workload. |
+| Value opportunity | A plausible possibility for constructing value in the context of appointment management, yet to be understood and tested. |
+| Candidate alternative | A possible change to the way requests are managed, the suitability of which would need to be examined. |
+| Anticipated outcome | What might be achieved under particular conditions and assumptions if an intervention based on that alternative were carried out. |
+
+A plausible opportunity does not mean that a unique [accessible transformation](../../../glossary/en/accessible-transformation.md) has been identified, that there is a well-founded estimate of its potential value or that action has been authorised. The study may lead to several alternatives, to reframing the opportunity or to deciding that it is not appropriate to intervene.
+
+### Value Construction Framework (VCF): how do we organise the effort?
+
+**Working definition — [Value Construction Framework (VCF)](../../../glossary/en/value-construction-framework.md)**
+
+> The operational process that guides an intervention from understanding an opportunity through to action and learning.
+
+The VCF is the operational process within VALUE. It proposes a way to organise the work through questions to be answered, phases with distinct functions, records of the knowledge being developed, and decisions about how to proceed. Understanding an opportunity helps determine which system to study; knowledge of that system supports the formulation and examination of alternatives; and the resulting evidence helps inform what should happen next.
+
+In the clinic, for instance, this could involve organising the work of understanding delays, gathering and connecting relevant information, formulating alternatives and their assumptions, and examining what evidence would justify a decision. If relevant knowledge were missing, it might be necessary to revisit our understanding of the situation before developing a proposal. If intervention were not justified or authorised, the work could conclude without execution.
+
+The operational nature of the VCF does not imply that every intervention must follow the same trajectory. Learning can take place during inquiry and the examination of alternatives, even without taking action. Deciding to study an alternative further is not equivalent to authorising its execution. When we examine the VCF lifecycle and its decision gates later in this chapter, we will see how these functions are organised and how the knowledge gained and decisions made remain traceable.
+
+VCF is not another name for VALUE as a whole. It organises **how the work is conducted**; conducting that work also requires understanding **which system is being studied** and how its elements relate.
+
+### Value System Model (VSM): what do we need to understand about the system?
+
+**Working definition — [Value System Model (VSM)](../../../glossary/en/value-system-model.md)**
+
+> A model of the system under study: purpose, actors, needs, capabilities, knowledge, relationships, flows, constraints and outcomes.
+
+The VSM represents the [system of interest](../../../glossary/en/system-of-interest.md) relevant to the opportunity. It helps distinguish what is known, what remains to be understood and how different aspects relate. Its scope depends on the questions guiding the work; it is not intended to represent the entire organisation exhaustively.
+
+“Value System Model” does not introduce a separate class of system. It denotes the model that VALUE maintains when examining a situation of value construction. It is not a mathematical function for calculating value, the real system itself or a formal TGCV model.
+
+The [integrated VALUE design (version 0.4)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) distinguishes eleven families of components for representing different aspects of the work in the VSM:
+
+| Component family | What it helps us understand or represent in the fictional clinic |
+|---|---|
+| Value intent | Purpose, opportunity, affected groups, anticipated outcomes, criteria and constraints. |
+| Actors | Patients and carers, reception staff, administration, healthcare professionals and those responsible for the relevant work. |
+| Needs and tensions | Timely access, quality, clinical priority and potential conflicts between needs and objectives. |
+| Capabilities and resources | What functions could be performed with the knowledge, skills, processes, resources and supporting tools available, and what capabilities might be missing. |
+| Knowledge and evidence | What information about delays is available, where it comes from, what has been examined and what remains an assumption or an open question. |
+| Relationships | How actors might be connected through coordination, exchanges of information or shared learning. |
+| Flows | How requests are received, recorded and processed, how decisions are communicated and what consequences might follow from interruption of those flows. |
+| Frictions and constraints | Possible delays and blockages, dependencies, resource limitations and prioritisation rules that need to be understood. |
+| Alternatives and hypotheses | Changes that might be considered, the conditions they require and the effects that would be anticipated if they were realised. |
+| Decisions and actions | What has been decided, by whom, under what authorisation, and what would be or has been done, as applicable. |
+| Outcomes and learning | What outcomes might be observed if an intervention were carried out, what unintended effects might be identified and what learning would need to be preserved. |
+
+The table identifies families of elements and questions for representation; it does not assert that possible relationships, capabilities or frictions have been verified. Nor does it require every component to be filled in before examining an opportunity. The case model needs to represent what is relevant, distinguish the current situation from proposed alternatives, indicate the basis for assertions and make knowledge gaps and disagreements visible. Relationships must have an intelligible meaning: a line connecting two actors does not in itself explain what they exchange or depend on.
+
+The model evolves as knowledge and decisions evolve. Different working media can be used to maintain its structure; the [artefact specifications (version 0.1)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) establish that views should reuse the same underlying elements and that material changes should be traceable. Detailed formalisation of element and relationship types remains open. Chapter 11 examines how to construct, review and use the VSM.
+
+#### One model, several views
+
+One way to use the model is to examine it from complementary perspectives. A view selects and organises elements and relationships relevant to a question without creating another model of the system.
+
+| VSM view | What it is used for |
+|---|---|
+| Value System Map | The main view, giving an overall representation of the system relevant to the opportunity. |
+| Value Network Map | Focuses on actors, relationships and knowledge exchanges. |
+| Collective Intelligence Map | Makes perspectives, knowledge contributions, agreements, disagreements and knowledge gaps visible. |
+| Value Capability Map | Distinguishes existing capabilities from those required for particular functions or possible changes. |
+| Value Flow Map | Represents flows, transitions, blockages and losses of interest to the analysis. |
+
+For instance, the clinic's reception staff might appear in the network view because of their relationships with the administrative team, in the capability view because of the functions they might perform, and in the flow view because of their involvement in recording and transmitting requests. The three views emphasise different aspects of the same model element. If checking the information revealed that a responsibility had wrongly been attributed to reception rather than administration, the shared information would need to be corrected and the affected views reviewed, rather than maintaining three incompatible versions of the same actor.
+
+The notion of *Value Friction* helps identify and classify relevant frictions, such as a blockage or difficulty in coordination. *Value Gap* helps compare the current situation with a desired one in its context. These notions provide ways to analyse the VSM; they are not mandatory maps or additional models that need to be maintained independently.
+
+### Value Architecture: how do the pieces fit together?
+
+*Value Architecture* is a working notion for the **overall design that connects purpose, the system model, decisions, the intervention and anticipated outcomes**. The name and its ultimate scope are still evolving. In its integrating function, this architecture connects the VSM with the VCF process, so that understanding the system informs alternatives and decisions, and the questions examined during the process can guide revision of the model.
+
+Consider the relationship between the process and the model. If the clinic study raised the hypothesis that delays relate to the way requests are coordinated, the VCF would help organise how that hypothesis should be examined and what decision the evidence would justify. The VSM would help represent the relevant relationships, capabilities, flows and knowledge gaps. If information contradicted the hypothesis, the understanding of the system would need to be revised and subsequent work reconsidered. That connection helps maintain coherence between purpose, model, alternatives, decisions and anticipated outcomes.
+
+| Architecture element | Question it helps address |
+|---|---|
+| Purpose and criteria | What value do we intend to construct, for whom and under what conditions? |
+| Value opportunity | Which situation, understood in its context and still requiring investigation, is the focus of the effort? |
+| VCF | How should questions, testing, decisions and learning be organised? |
+| VSM | Which elements and relationships in the system need to be understood and revisited? |
+| Value Architecture | How can we maintain coherence among purpose, the model, the process, decisions, a possible intervention and anticipated outcomes? |
+
+These functions are related; they do not form a sequence of stages, demonstrate causality or provide authorisation to intervene. Value Architecture replaces neither the VCF nor the VSM, and does not require an additional artefact duplicating their contents.
+
+### Value construction capability and prospective measurement
+
+VALUE's purpose extends beyond constructing value in a single situation. It also seeks to develop the system's **value construction capability (CCV)**: its capability to construct value repeatedly and renew the capabilities that make that possible. This is the framework's target capability, not a result automatically obtained by applying the methodology.
+
+In the clinic, outcomes concerning access to appointments might be accompanied by an interest in capabilities such as understanding needs more effectively, connecting knowledge across teams, testing hypotheses and learning from decisions to address new situations. If an intervention were carried out later, we would need to examine what capabilities had changed and under what conditions they could be sustained or renewed. Completing records or holding meetings is not enough to conclude that CCV has increased.
+
+The **system value index (IVS)** is a proposal for assessing aspects of value construction capability. It is an exploratory line of work, not a validated or ready-to-use measure. Its definition, dimensions, indicators, scales and weightings require further development and evaluation. CCV and IVS denote different things: one is the capability to be developed; the other would be an instrument for assessing aspects of it. IVS does not in itself measure realised value, nor is it a requirement for applying VALUE.
+
+This distinction draws on what we learned in Sections 7.5 and 7.7 about sustainability, measurement and evaluation: having indicators is not equivalent to developing capabilities, and measuring a property does not automatically settle how it should be valued. We will revisit these questions in Chapter 17.
+
+### Check your understanding
+
+Consider three descriptions of work that might be carried out in the fictional clinic:
+
+1. The aim is to improve timely access to appointments while respecting quality of care, clinical priority and workload conditions, and to examine whether plausible possibilities for constructing value exist in the management of requests.
+2. The team wants to organise the questions it needs to answer, the examination of hypotheses and the decisions about how to proceed.
+3. To address some of these questions, the team needs to represent relationships between reception, administration and request flows, including what it does not yet know.
+
+Which architectural functions do these descriptions correspond to? How do they relate? Would separate models be needed to examine capabilities and flows, or would an IVS have to be calculated to study the opportunity?
+
+**Reasoned answer.** The first description connects purpose and value opportunity without prescribing a solution. The second concerns the VCF: it organises the work. The third concerns the VSM: it represents the system relevant to that work. The overall architecture connects these three functions with decisions, a possible intervention and anticipated outcomes in a revisable manner. The capability and flow perspectives reuse the same model; they do not need independent copies. CCV is what VALUE seeks to develop over time, and IVS is an exploratory proposal for assessing aspects of it, not a requirement for working on the opportunity.
+
+Having related components helps us organise the work, but does not in itself guarantee that the situation is understood rigorously, alternatives are examined appropriately or decisions are justified. The next section examines the principles that guide the use of VALUE.
 
 ## References
 
