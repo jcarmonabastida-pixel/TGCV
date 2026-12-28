@@ -1,9 +1,9 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.5  
+**Version:** 0.6  
 **Date:** 2026-12-28  
-**Status:** §§2.1–2.2 and §§2.3.1–2.3.2 APPROVED BY OWNER; three paired methodological terms approved and incorporated (TV-TERM-045–047); §2.3.3 PROPOSED FOR OWNER REVIEW (ten principles, practical implications and learning activity). Remaining detailed designs, illustration production, integrated exercise, manuscript and publication not yet authorised.  
+**Status:** §§2.1–2.2 and §§2.3.1–2.3.3 APPROVED BY OWNER; three paired methodological terms approved and incorporated (TV-TERM-045–047); §2.3.4 PROPOSED FOR OWNER REVIEW (VCF lifecycle, phase/artefact names and relationships, application and paired graphic proposal). Remaining detailed designs, illustration production, integrated exercise, manuscript and publication not yet authorised.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 7 didactic design precedent](TV_CH_07_DIDACTIC_DESIGN_v0.1.md), [source authority reconciliation](TV_VALUE_SOURCE_AUTHORITY_RECONCILIATION_v0.1.md).
 
@@ -556,7 +556,7 @@ Se preservan los 44 términos y todas las entradas previas del registro; el tota
 
 ### 2.3.3 — §8.3 Los principios que orientan VALUE / The principles that guide VALUE
 
-**Estado:** PROPUESTA PARA REVISIÓN DE DIRECCIÓN — 2026-12-28. Fundamento: [mapa 8.3](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 y diseños 8.1–8.2 aprobados. No es manuscrito ni cambio del estándar metodológico.
+**Estado:** APROBADO POR DIRECCIÓN — 2026-12-28. Fundamento: [mapa 8.3](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 y diseños 8.1–8.2 aprobados. No es manuscrito ni cambio del estándar metodológico.
 
 #### Propósito y evidencia / Purpose and learning evidence
 
@@ -658,3 +658,197 @@ Registradas las fuentes de trabajo internas y alcance en el mapa: se enlazarán 
 | Figura | Disposición razonada de no producir una figura autónoma; revisión integrada posterior. |
 
 **Decisión solicitada:** aprobar el diseño particular de 8.3, el tratamiento íntegro de los diez principios y sus equivalentes ingleses propuestos, las consecuencias y límites, la actividad breve, y la disposición de no añadir figura autónoma. Tras aprobación registrada, pasar a **§2.3.4 — 8.4 El ciclo VCF: ALIGN como entrada y gobernanza, seguido de seis fases**, donde se detallarán las preguntas y funciones de fases, correspondencias A1–A8 y su propuesta visual. No autorizar aún redacción, producción gráfica, registro de nuevos términos, cambio del estándar ni publicación.
+
+#### 8. Registro de aprobación de §2.3.3 / Approval record — 2026-12-28
+
+Dirección respondió «Sí» a la solicitud expresa de aprobación del diseño de 8.3 para continuar con el ciclo metodológico VCF en 8.4 (candidato v0.5, commit `c801585f4bef6bbd4a0f17f4d57a937581489fa3`). Se aprueban el tratamiento íntegro de los diez principios rectores con sus nombres ES de fuente y equivalentes EN propuestos, secuencia didáctica, consecuencias prácticas y errores que evitar, aplicación y actividad breve con solución razonada, límites y disposición de no añadir figura autónoma. Los diez principios permanecen compromisos de diseño metodológico, no leyes, prueba de eficacia ni fases del VCF. Se conservan 47 pares terminológicos, las fuentes rectoras, los objetivos y el hilo aprobados y los 17 anclajes de transferencia. No se autoriza redacción, producción gráfica, modificación del Core o VALUE ni publicación.
+
+### 2.3.4 — §8.4 El ciclo VCF: ALIGN como entrada y gobernanza, seguido de seis fases / The VCF lifecycle: ALIGN as entry and governance, followed by six phases
+
+**Estado:** PROPUESTA PARA REVISIÓN DE DIRECCIÓN — 2026-12-28. Fuente: [mapa 8.4](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), §§2.1–2.2 y 8.1–3 aprobados; incluye denominaciones descriptivas bilingües de entrada, fases y artefactos, mapa didáctico, actividad y propuesta gráfica. No es manuscrito ni cambio de VALUE.
+
+#### Propósito y evidencia / Purpose and learning evidence
+
+**ES:** Comprender cómo la arquitectura y los principios de VALUE se traducen en un ciclo de trabajo que parte del propósito, alcance y gobernanza (ALIGN), y relaciona seis fases con sus preguntas, funciones y salidas mínimas. Reconocer qué se documenta y cómo se conecta ese conocimiento mediante ocho artefactos canónicos, no una lista lineal de ocho tareas ni una correspondencia uno-a-uno obligatoria entre fases y registros. Distinguir el modelo que evoluciona, la evidencia transversal y la planificación que puede pasar de propuesta a ejecución únicamente bajo autorización explícita.
+
+**EN:** Understand how VALUE's architecture and principles are expressed in a lifecycle that starts with purpose, scope and governance (ALIGN) and relates six phases to their guiding questions, functions and minimum outputs. Recognise what is documented and how this knowledge is connected through eight canonical artefacts, rather than a linear list of eight tasks or a compulsory one-to-one mapping between phases and records. Distinguish the evolving model, transversal evidence and planning that may progress from a proposal to execution only under explicit authorisation.
+
+**OA8.4 (aprobado, sin modificación):** Reconstruir el ciclo operativo del VCF, distinguiendo ALIGN como entrada y marco de gobernanza de sus seis fases, relacionando las preguntas y funciones de cada fase con los artefactos A1–A8 e identificando el carácter transversal de A5, la evolución de A3 y los estados diferenciados de A7 como propuesta y como plan asociado a una ejecución explícitamente autorizada. / Reconstruct the VCF lifecycle, distinguishing ALIGN as entry and governance from its six phases, relating each phase's guiding question and function to artefacts A1–A8, and identifying the transversal role of A5, the evolving nature of A3 and A7's distinct states as a proposal and as a plan associated with explicitly authorised execution.
+
+**Evidencia de aprendizaje:** Reconstruir el mapa VCF–VSM–A1–A8, explicar para cada entrada/fase qué pregunta orienta el trabajo, qué función cumple, qué información mínima se documenta y por qué las asociaciones especiales A3, A5 y A7 no son fases adicionales ni registros duplicados. Reconocer la diferencia entre seleccionar una opción y autorizar su ejecución; explicar que los enlaces documentales no establecen causalidad ni obligan a recorrer el ciclo entero.
+
+**Aportación adicional respecto de 8.1–3:** §8.2 distingue proceso operativo VCF, modelo VSM y arquitectura integradora; §8.3 establece los diez compromisos que orientan el razonamiento. §8.4 muestra cómo se organiza ese razonamiento mediante preguntas, funciones, registros, evidencia y la decisión explícita. No repetir la definición de VALUE, oportunidad, VCF, VSM o los diez principios. Introducir ya posibilidad de retornos y necesaria condición de autoridad para ACT, reservando el análisis de iteración, G0–G6 y responsabilidad para 8.5–7. Los procedimientos y fichas completos corresponden a CH09–16.
+
+#### 1. Fuente rectora y normalización del ciclo / Governing source and lifecycle normalisation
+
+Se han recuperado y contrastado [Lifecycle v0.4 §§4.1–4.5, 6 A1–A8, 6.1 y 7](../../../Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md) (blob `668870ae63d91c97813404f0356a6c639bb5ec75`), [fichas A1–A8 v0.1 §§1–11](../../../Business_Translation/VALUE_ARTIFACT_MASTER_SPECS_v0.1.md) (blob `01330ae01e1265a22c5e4947f620fb883b860af9`), [reconciliación de autoridad VALUE §§3.1–3.2](TV_VALUE_SOURCE_AUTHORITY_RECONCILIATION_v0.1.md) (blob `79459ed531ef8b0db42241f4bffbd1060de91bfa`) y [caso ficticio v1.1 §§9–12](../../../Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md) (blob `8959089a7d9b3ec316137453737476fa85059c14`).
+
+**Normalización vinculante de la fuente:** ALIGN es condición de entrada y gobernanza, seguida de **seis fases SENSE, CONNECT, DESIGN, DECIDE, ACT, LEARN**. El orden expone un recorrido de referencia; no implica que siempre se complete, que las seis fases deban clausurarse de una vez o que el trabajo real tenga una forma de cascada. El Value Construction Loop de cinco pasos (SENSE, CONNECT, DESIGN, ACT, LEARN) es solo una síntesis comunicativa histórica; no es un segundo proceso operativo, otro catálogo de entregables ni permiso para omitir DECIDE. Alinear valor no es una séptima fase del recorrido ni una actividad cuyo alcance queda irrevocablemente fijado antes de SENSE; la gobernanza y la revisión de mandato, propósito o criterios siguen siendo pertinentes cuando cambian las condiciones. No presentar versiones históricas como nuevas definiciones.
+
+#### 2. Preguntas, funciones y salidas mínimas / Guiding questions, functions and minimum outputs
+
+Preservar literalmente las etiquetas operativas originales ALIGN, SENSE, CONNECT, DESIGN, DECIDE, ACT y LEARN. Las denominaciones y preguntas ES proceden de Lifecycle §4.2; sus equivalentes EN son propuestas de redacción nativa, no títulos oficiales distintos ni una traducción que renombra fases. Las salidas se describen según §§4.2 y 6; se condicionan cuando corresponda a conocimiento disponible, revisión, mandato y autorización. No pretender que toda salida esté completa o aprobada por el mero uso de un artefacto.
+
+| Entrada o fase / Entry or phase | Pregunta guía ES / EN | Función y salida mínima / Function and minimum output | Registro y límite principal |
+|---|---|---|---|
+| **ALIGN — Alinear valor / Align on value** (entrada y gobernanza / entry and governance) | ¿Qué valor buscamos, para quién y qué decisión hay que apoyar? / What value are we seeking, for whom, and what decision needs to be supported? | Acordar propósito, alcance, actores clave y afectados, criterios, restricciones y responsable de decisión; una intención de valor y condiciones de trabajo revisables. / Establish purpose, scope, key stakeholders and affected groups, criteria, constraints and decision responsibility; a revisable value intent and working conditions. | A1 único; no confundir propósito/criterio con opción elegida o permiso de ejecución. G0 se desarrolla en 8.6; mandato/criterios en CH09. |
+| **SENSE — Percibir y descubrir / Sense and discover** | ¿Qué está ocurriendo y qué oportunidad merece atención? / What is happening, and which opportunity deserves attention? | Precisar señales, necesidades, contexto, personas afectadas y preguntas/lagunas; oportunidad contextualizada que merece comprensión. / Clarify signals, needs, context, affected people and questions or gaps; a contextualised opportunity to understand. | A2; no convertir síntoma, sospecha o solución solicitada en causa u oportunidad validada. CH10 desarrolla descubrimiento. |
+| **CONNECT — Comprender e integrar / Understand and integrate** | ¿Cómo funciona el sistema y qué conocimiento debe conectarse? / How does the system work, and what knowledge needs to be connected? | Compartir una representación pertinente de actores, capacidades, relaciones, flujos, fricciones y lagunas. / Share a relevant system representation of actors, capabilities, relationships, flows, frictions and evidence gaps. | A3/VSM, un modelo con vistas compartidas; principal en CONNECT pero evoluciona en todo el ciclo, no se cierra ni copia. CH11 desarrolla modelado. |
+| **DESIGN — Diseñar alternativas / Design alternatives** | ¿Qué opciones plausibles podrían responder a la oportunidad? / What plausible options could address the opportunity? | Formular alternativas, hipótesis de valor, supuestos, riesgos y diseño preliminar; explicitar condiciones de contraste. / Formulate alternatives, value hypotheses, assumptions, risks and preliminary designs; specify conditions for testing them. | A4 principal; A5 justifica o contradice hipótesis; A7 puede iniciarse como diseño/propuesta, no autorización. CH12 desarrolla hipótesis y alternativas; CH13 evidencia transversal. |
+| **DECIDE — Decidir con evidencia / Decide with evidence** | ¿Qué opción o prueba está justificada ahora? / What option or test is justified now? | Adoptar y documentar una decisión justificada según la evidencia, criterios, incertidumbre y autoridad: investigar más, seguir diseño, probar si está autorizado, reformular, aplazar o no continuar. / Make and document a justified decision in light of evidence, criteria, uncertainty and authority: investigate, continue design, test if authorised, reformulate, defer or stop. | A6 enlaza criterios, A4 y A5, decisión y alcance autorizado. Selección no autoriza diseño, preparación operativa o ejecución por sí sola; autorización debe ser expresa. CH14 profundiza. |
+| **ACT — Ejecutar y adoptar / Act and adopt** | ¿Qué hace falta para llevar la decisión a la práctica? / What is needed to put the decision into practice? | Si existe autorización explícita de ejecución, concretar plan y responsables, registrar lo realizado, condiciones, desviaciones, adopción y resultados disponibles; no confundir plan con hechos observados. / If execution is explicitly authorised, specify the plan and responsibilities, record what is carried out, conditions, deviations, adoption and available outcomes. | A7 único, pasa de propuesta a plan autorizado/registro de ejecución, manteniendo identidad e historial. Autorización parcial solo habilita alcance expreso. Sin autorización de ejecución ACT no se inicia. CH15 detalla. |
+| **LEARN — Aprender y renovar / Learn and renew** | ¿Qué hemos aprendido y qué debe cambiar en la capacidad del sistema? / What have we learnt, and what needs to change in the system's capability? | Revisar lo aprendido respecto de intención y criterios, resultados observados si los hay, límites, capacidades a renovar y decisión posterior. / Review what has been learnt against intent and criteria, observed outcomes if any, limitations, capabilities to renew and the next decision. | A8; distinguir aprendizaje de comprensión/diseño/documentación de aprendizaje empírico de una intervención real. Si no existen resultados observados no se inventan; puede revisarse trabajo previo o detenerse sin completar ACT. CH16 profundiza, CH17 capacidades. |
+
+La correspondencia es pedagógica por función principal; no dibujar una equivalencia estricta fase=registro, una secuencia causal o una garantía de que avanzar es adecuado. La salida mínima de una fase es información útil para el razonamiento y una posible decisión, no un archivo «aprobado» automáticamente. El VCF es un proceso, no el VSM: el modelo se alimenta y revisa durante ese proceso.
+
+#### 3. Los ocho artefactos, sus nombres y su utilidad / The eight artefacts, names and functions
+
+**Regla de normalización:** un artefacto canónico por función de gestión (Lifecycle §6). Un artefacto es aquí el registro que conserva información y razonamiento de una función metodológica con identidad y trazabilidad; no necesariamente un archivo, plantilla gráfica o documento físico. Se muestra el nombre canónico inglés en ambas lenguas, con la denominación explicativa ES y alcance funcional. Los códigos A1–A8 son etiquetas funcionales del método necesarias para reconocer el mapa, no códigos internos de investigación. No crear nueva entrada de glosario ni identificadores TV-TERM para los ocho artefactos en este punto; las fichas y denominaciones detalladas podrán retomarse al diseñar los capítulos de profundización.
+
+| Artefacto canónico (nombres originales) | Denominación descriptiva ES (propuesta) | Para qué sirve / What it supports | Relación principal y continuidad |
+|---|---|---|---|
+| **A1 — Value Intent** | Intención de valor | Explicitar qué se intenta conseguir, para quién, criterios, límites y decisión que se necesita apoyar. / Establish what is sought, for whom, criteria, constraints and the decision to be supported. | ALIGN; intención revisable que informa oportunidad, comparación, resultados y aprendizaje. Un solo registro; purpose/intent canvas o documento son vistas/plantillas si cumplen esa misma función. |
+| **A2 — Value Opportunity Brief** | Ficha de oportunidad de valor | Describir oportunidad en contexto, señales, necesidades, personas afectadas, fuentes, posibles efectos, preguntas y supuestos. / Frame the contextual opportunity, signals, needs, affected people, sources, possible effects, questions and assumptions. | SENSE; informa límites y preguntas del VSM; opportunity/discovery canvas, si cumplen esa función, no generan registros sustentadores independientes. |
+| **A3 — Value System Model** | Modelo del sistema de valor (VSM) | Representar el sistema pertinente a la oportunidad y sus relaciones, perspectivas, capacidades, requisitos y lagunas de conocimiento; distinguir situación actual y propuesta. / Represent the system relevant to the opportunity, including relationships, perspectives, capabilities, requirements and knowledge gaps; distinguish current and proposed situations. | CONNECT, principal; evoluciona en todo el ciclo. Un modelo, varias vistas, no cinco modelos paralelos (8.2). |
+| **A4 — Value Hypothesis & Options Record** | Registro de hipótesis de valor y alternativas | Registrar alternativas, hipótesis, supuestos, capacidades requeridas, condiciones de descarte, riesgos y efectos esperados. / Record alternatives, value hypotheses, assumptions, required capabilities, disconfirmation conditions, risks and anticipated effects. | DESIGN; conectado con A2/A3 y con evidencia A5, no confundir alternativa con evidencia o decisión. |
+| **A5 — Evidence Record** | Registro de evidencia | Vincular afirmaciones/hipótesis a fuentes, métodos, calidad, limitaciones, contradicciones, estados y lagunas. / Link claims and hypotheses to sources, methods, quality, limitations, contradictions, states and gaps. | Transversal, especialmente DESIGN y DECIDE. Puede informar o actualizar cualquier artefacto; no comienza después de A4 ni añade una fase VALIDATE. |
+| **A6 — Value Decision Record** | Registro de decisión | Conservar criterios, alternativas, evidencia, incertidumbres, razones, responsable, alcance y condiciones de revisión/autorización para el paso siguiente. / Record criteria, alternatives, evidence, uncertainty, reasons, accountable person, scope and conditions for review and authorisation of the next step. | DECIDE; enlaza A1, A4, A5 y decisión hacia A7 cuando procede; una selección no equivale a autorización de ejecución. |
+| **A7 — Value Blueprint & Delivery Plan** | Diseño de la intervención y plan de ejecución | Desarrollar, cuando proceda, el diseño propuesto de la alternativa seleccionada para desarrollar, incluyendo capacidades, dependencias, recursos, responsables, medidas previstas y condiciones; con autorización de ejecución explícita, plan y posteriormente registro de lo realizado/desviaciones. / Develop, where appropriate, the proposed design of the option selected for development, including required capabilities, dependencies, resources, responsibilities, intended measures and conditions; with explicit execution authorisation, maintain the plan and subsequently record delivery and deviations. | Un registro, DESIGN como diseño/propuesta y ACT como plan autorizado y ejecución registrada si tiene lugar. Conserva identidad/historial. Una propuesta puede seguir siendo documental sin ACT; preparación expresamente autorizada no es permiso general de ejecución. |
+| **A8 — Value Learning Record** | Registro de aprendizaje | Registrar qué se ha aprendido, comparar resultados observados si existen con intención y criterios, efectos y límites de atribución, capacidades y siguiente decisión. / Record what has been learnt, compare observed outcomes if available with intent and criteria, effects and attribution limits, capabilities and the next decision. | LEARN; puede motivar revisar propósito, oportunidad, modelo, hipótesis o decisión. Si solo hubo descubrimiento o trabajo documental, distinguir ese aprendizaje de resultados de una ejecución inexistente. |
+
+**Controles comunes que se introducen sin formular las fichas completas:** identidad estable, versión, estado, responsable, fechas, fuentes, referencias a otros artefactos, historial y límites; distinguir observación, fuente, inferencia, hipótesis, supuesto, decisión y resultado observado. Se separa evidencia de interpretación y ausencia de evidencia de confirmación. Los registros no sustituyen juicio ni responsabilidad; las plantillas, canvas, mapas, tableros e informes visualizan/facilitan el trabajo, no creaciones nuevas por defecto. Value Radar, AI Value Simulator, Opportunity Prioritization Matrix y Executive Value Report pueden ser técnica, herramienta, vista o formato, no A9–A12 ni pasos necesarios (Lifecycle §6.1). Trazabilidad conserva procedencia y relaciones, no copia repetida, causalidad ni un recorrido fijo de documentos. El detalle de estados, roles, evidencia y soportes se amplía en 8.5–8 y capítulos posteriores.
+
+#### 4. Secuencia interna y tratamiento didáctico / Internal progression
+
+| Unidad interna ES / EN | Desarrollo propuesto y control de profundidad |
+|---|---|
+| Alinear antes de comprometerse / Align before committing | Relacionar motivo y propósito con definición del mandato, criterios, alcance y autoridad; ALIGN gobierna y produce A1 único. No identificarlo como fase 1 de 7 ni presentarlo como definición irrevocable; introducir los roles solo como necesidad de responsabilidad. |
+| Seis preguntas, seis funciones / Six questions, six functions | Presentar las seis fases con tabla anterior y respuestas mínimas, conectando con principios 1–8: comprender, conectar conocimiento, contrastar, decidir, actuar cuando corresponda, aprender. Mostrar DECIDE entre diseño y ACT; explicar representación de referencia, no procedimiento rígido. La normalización histórica se señala brevemente, sin dibujar un segundo ciclo de cinco pasos. |
+| Registro frente a fase / Records versus phases | Explicar que fases se refieren a funciones del trabajo, artefactos a registros canónicos que mantienen la comprensión, razones y decisiones enlazadas; recorrer el mapa A1–A8 para reconocer funciones, no para obligar a llenar formularios en orden. |
+| Un modelo que evoluciona, evidencia transversal / An evolving model and transversal evidence | Recuperar VSM de 8.2: A3 nace como representación pertinente al sistema y se revisa cuando preguntas o evidencias lo requieren, sus vistas no se duplican. A5 organiza afirmaciones, respaldo y límites durante cualquier fase, especialmente contraste y decisión. Interpretar la secuencia de trazabilidad de Lifecycle §7 y fichas §11 (A1, A2, A3, A4 ↔ A5, A6, A7, A8) como relaciones documentales mínimas, no momento exclusivo de creación/uso de A5. |
+| Diseño, autorización, realización y aprendizaje / Design, authorisation, delivery and learning | Mantener A7 único desde propuesta en DESIGN hasta plan autorizado y actualización de ejecución en ACT si procede. A6 registra la decisión y alcance habilitado; la selección por sí sola no autoriza actividades posteriores; autorización explícita de diseño/preparación no es autorización de ejecución. Distinguir plan, ejecución, aceptación y resultados; A8 revisa lo aprendido y no presume resultados. Puertas G0–G6 se estudian en 8.6, no como tabla duplicada aquí. |
+| Mapa integrado y pregunta de continuidad / Integrated map and transition | Revisar el mapa VCF–VSM–A1–A8 con una aplicación breve: mantener relaciones, razones y límites. Cerrar preguntando qué hacer si nueva evidencia cambia el modelo o una hipótesis: la fase de referencia no determina un orden rígido, y la respuesta a retornos y revisión se desarrolla en 8.5. |
+
+#### 5. Aplicación conductora y comprobación / Guiding application and learning check
+
+**Fuente y continuidad:** [caso ficticio v1.1 §§2–6,9–12](../../../Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md), CH07 §7.8 y 8.1–3. La clínica ficticia mantiene su pregunta de mejorar acceso oportuno preservando calidad asistencial, prioridad clínica y carga sostenible de trabajo, con causa de demoras desconocida. La siguiente aplicación es un mapa de *preguntas y registros que podrían orientar el trabajo*, no descripción de actividades ya realizadas, diagnóstico, datos observados, opción elegida, aprobación ni solución. No anticipar nombres de opciones de CH14 o resultados ilustrativos de CH15–16.
+
+| Registro relacionado | Pregunta ilustrativa ES / EN, no resultado de caso |
+|---|---|
+| A1 (ALIGN) | ¿Qué se quiere mejorar, para quién, con qué criterios y quién podría decidir? / What should improve, for whom, using which criteria, and who could decide? |
+| A2 (SENSE) | ¿En qué consiste la dificultad de acceso, qué se sabe, quién está afectado y qué preguntas conviene investigar? / What is the access difficulty, what is known, who is affected, and what needs investigating? |
+| A3 (CONNECT) | ¿Qué elementos, reglas existentes, relaciones y flujos de solicitudes intervienen y qué información falta para comprenderlos? / Which elements, existing rules, relationships and request flows are involved, and what information is missing? |
+| A4 (DESIGN) | ¿Qué alternativas podrían contribuir a la oportunidad y bajo qué hipótesis, condiciones y riesgos? / What alternatives might address the opportunity and under what hypotheses, conditions and risks? |
+| A5 (transversal) | ¿Qué afirmaciones tienen respaldo, de qué fuente procede, qué contradicciones y lagunas quedan? / Which claims are supported, by which sources, and what contradictions and gaps remain? |
+| A6 (DECIDE) | ¿Qué siguiente actuación se justifica, con qué evidencia y límites, y qué está expresamente autorizado? / What next action is justified, based on what evidence and constraints, and what is explicitly authorised? |
+| A7 (DESIGN y ACT condicionado) | ¿Cómo se especificaría una posible prueba y qué trabajo se podría realizar únicamente si la autoridad competente lo autorizara? / How would a possible test be specified, and what work could be carried out only if the competent authority authorised it? |
+| A8 (LEARN) | ¿Qué conocimiento se ha adquirido del estudio y, si hubiera resultados realmente observados, qué podrían enseñar respecto de los criterios? / What has been learnt from investigating the opportunity and, if there were genuinely observed outcomes, what could they teach us against the criteria? |
+
+**Actividad breve integrada en 8.4 (propuesta):** Entregar al lector de forma desordenada las ocho preguntas anteriores, pedir que asocie cada una con su registro y con la función correspondiente del ciclo, e indicar qué permanecería revisable. Añadir una situación condicional: se ha seleccionado una alternativa y la autoridad competente ha autorizado expresamente solo el desarrollo de su diseño documental; quedan pendientes lagunas de evidencia y la autorización de ejecución. Preguntar qué se puede mantener/desarrollar, qué se debe volver a contrastar y qué información no se puede afirmar ni acción iniciar. EN: Match the eight questions to their records and corresponding lifecycle function, identify what remains revisable, and consider a hypothetical selected option for which the competent authority has explicitly authorised documentary design only, while gaps in evidence and execution authorisation remain unresolved. Explain which records can be maintained or developed, what requires further testing, and which claims or actions are not warranted.
+
+**Respuesta razonada esperada:** A1 pertenece a ALIGN, A2 a SENSE, A3/VSM principalmente a CONNECT, A4 a DESIGN, A5 sirve a todas las fases y especialmente DESIGN/DECIDE, A6 a DECIDE, A7 atraviesa DESIGN y ACT con diferentes estados, A8 a LEARN. A3 puede necesitar revisión sin crear otro modelo; actualizar evidencia/hipótesis (A5/A4) y, si procede, reconsiderar oportunidad, intención o decisión según qué cambie. La autorización expresa limitada al diseño permite mantener A7 como propuesta documental dentro del alcance concedido, no inferir preparativos operativos ni iniciar ACT. No inventar resultados de ejecución para A8; se puede registrar aprendizaje del estudio o diseño con sus límites, y decidir si continuar, revisar, aplazar o detener. La situación es hipotética, no decisión real de la clínica. No exigir que todo registro exista o esté completo para avanzar en aprendizaje; tampoco interpretar A5 como fase tardía ni A7 como dos artefactos.
+
+La comprobación breve prepara el ejercicio integrado aprobado de reconstrucción VCF–VSM–A1–A8 y justificación de la siguiente actuación ante evidencia insuficiente, pero no lo sustituye. La versión definitiva, solución y criterios del ejercicio integrado se revisarán en §2.5. El ejemplo pone en práctica principios de 8.3 sin repetirlos de forma enumerativa ni profundizar todavía métodos operativos. 
+
+#### 6. Reutilización terminológica y fundamentación / Terminology and source coverage
+
+Enlazar [VCF ES](../../glossary/es/marco-de-construccion-de-valor.md) / [EN](../../glossary/en/value-construction-framework.md), [VSM ES](../../glossary/es/modelo-del-sistema-de-valor.md) / [EN](../../glossary/en/value-system-model.md), [oportunidad de valor ES](../../glossary/es/oportunidad-de-valor.md) / [EN](../../glossary/en/value-opportunity.md) y [construcción de valor ES](../../glossary/es/construccion-de-valor.md) / [EN](../../glossary/en/value-construction.md), donde la explicación lo requiera y sin redefinir. Recuperar contexto, capacidad, parte interesada, supuesto, restricciones y valor realizado de los términos previos. Los nombres operativos y denominaciones descriptivas en tablas anteriores no introducen nuevas entradas de glosario; no mostrar TV-TERM, TV-REF, TR06 ni códigos de investigación al lector. A1–A8 y ALIGN–LEARN son etiquetas funcionales legítimas. Se conserva el total de 47 pares y las reservas de Value Architecture, CCV/IVS.
+
+| Unidad de cobertura | Soporte contrastado | Aplicación y límite |
+|---|---|---|
+| Normalización, ALIGN y seis fases | Lifecycle §§4.1–4.3; autoridad §3.1. | Nombres, preguntas y salidas mínimas de referencia; ciclo de cinco pasos solo resumen comunicativo. No séptima fase ni ruta alternativa. |
+| Funciones A1–A8 y registros transversales | Lifecycle §6 A1–A8, 6.1 y §7; fichas §§1–11; autoridad §3.2. | Un artefacto por función, A3 evolutivo, A5 transversal, A7 con dos usos/estados de referencia y estados de acción posteriores. Fichas y vista de sistema no se duplican. |
+| Decisión, estados A7 y condición ACT | Lifecycle §§4.4–4.5,6 A6/A7,7; fichas §§8–9,11. | Selección, diseño, preparación, ejecución y aceptación distintos; no ampliar autorización por inferencia. G0–G6 y evaluación en 8.6, no enseñar aquí toda la decisión operativa. |
+| LEARN, trazabilidad y retornos | Lifecycle §§4.2,6 A8,7; fichas §§10–11; caso §§11–12. | Aprendizaje respecto de criterios y resultados disponibles, distinguir aprendizaje documental de empírico; enlace bidireccional, no causalidad o linealidad. |
+| Caso único ficticio | Caso v1.1 §§2–6,9–12; CH07 §7.8 y 8.1–3. | Preguntas ilustrativas y respuesta razonada sin atribuir conocimiento, selección de opción, autorización o resultados que la fuente no aporta como reales. |
+| Transferencias Parte I | Registro vigente y mapa aprobado. | Sin destino primario de transferencia; conservar fundamentos de capacidad, contexto, posibilidad, resultado y evidencia. Las 17 obligaciones y profundidades se mantienen sin cambios. |
+
+Se utilizarán fuentes metodológicas internas de referencia en las dos bibliografías coordinadas una vez incorporadas y verificadas antes de redactar. No se atribuye publicación científica, validación empírica o acreditación externa. No introducir afirmaciones disciplinarias nuevas sin fuentes pertinentes.
+
+#### 7. Propuesta de ilustración / Illustration proposal
+
+**C8-ILL-PROP-02 (ID provisional de diseño, no TV-DIA): El ciclo VCF y sus artefactos: funciones, transversalidad y autorización / The VCF lifecycle and its artefacts: functions, transversal use and authorisation.**
+
+Una composición relacional de lectura vertical con carriles: **ALIGN — entrada y gobernanza, separado del recinto de las seis fases**; en el recinto VCF, seis bloques SENSE, CONNECT, DESIGN, DECIDE, ACT condicionado, LEARN. Rótulos de cada función y registro principal (A1 en ALIGN, A2 SENSE, A3/VSM CONNECT, A4 DESIGN, A6 DECIDE, A8 LEARN) y tres bandas o paneles explícitos: **A3 un modelo que evoluciona**, conectado a CONNECT sin duplicar modelo; **A5 evidencia transversal**, señalando énfasis en DESIGN/DECIDE y que puede informar cualquier registro; **A7 un único registro, diseño/propuesta y plan/registro de ejecución bajo autorización**, relacionado con DESIGN y ACT. La conexión DECIDE–ACT se etiqueta «solo con autorización explícita de ejecución». Desde DECIDE puede volverse, investigar, diferir o detenerse; la revisión y el aprendizaje pueden motivar retornos, incluidos nuevos criterios en ALIGN. Las flechas muestran recorrido y enlaces documentales, explícitamente no causalidad ni progresión obligatoria. No dibujar A5 como fase intermedia, ni dos cajas A7 con independencia de identidad, ni el loop de cinco pasos como ciclo alternativo. Evitar sobrecargar la figura con campos de fichas, G0–G6 completos o estados detallados que corresponden a ilustraciones futuras de 8.5–6.
+
+**Boceto conceptual ES para revisión (Mermaid en GitHub; no arte final ni validación de renderizado):**
+
+```mermaid
+flowchart TD
+ A["ALIGN · entrada y gobernanza<br/>A1 Intención de valor"]
+ subgraph R["VCF · seis fases de referencia (progresión no obligatoria)"]
+ direction TB
+ S["SENSE · Percibir y descubrir<br/>A2 Oportunidad"]
+ C["CONNECT · Comprender e integrar<br/>A3 VSM · un modelo que evoluciona"]
+ D["DESIGN · Diseñar alternativas<br/>A4 Hipótesis y alternativas"]
+ DE["DECIDE · Decidir con evidencia<br/>A6 Decisión y alcance autorizado"]
+ AC["ACT · Ejecutar y adoptar<br/>A7 solo bajo autorización"]
+ LE["LEARN · Aprender y renovar<br/>A8 Aprendizaje"]
+ S --> C --> D --> DE
+ DE -->|"solo autorización explícita de ejecución"| AC
+ AC --> LE
+ end
+ A --> S
+ E["A5 Registro de evidencia<br/>Transversal: informa cualquier registro<br/>Especialmente DESIGN y DECIDE"]
+ E -.- D
+ E -.- DE
+ B["A7 · un único registro con historial<br/>Diseño / propuesta → plan autorizado<br/>y registro de ejecución si ocurre"]
+ D -.->|"elaborar propuesta"| B
+ AC -.->|"mantener plan y registro autorizado"| B
+ X["Revisar, investigar, aplazar o detener<br/>No implica iniciar ACT"]
+ DE -.-> X
+ LE -.->|"si procede: revisar propósito y criterios"| A
+```
+
+**Conceptual EN sketch for review:**
+
+```mermaid
+flowchart TD
+ A["ALIGN · entry and governance<br/>A1 Value Intent"]
+ subgraph R["VCF · six reference phases (progression not compulsory)"]
+ direction TB
+ S["SENSE · Sense and discover<br/>A2 Opportunity"]
+ C["CONNECT · Understand and integrate<br/>A3 VSM · one evolving model"]
+ D["DESIGN · Design alternatives<br/>A4 Hypotheses and options"]
+ DE["DECIDE · Decide with evidence<br/>A6 Decision and authorised scope"]
+ AC["ACT · Act and adopt<br/>A7 only with authorisation"]
+ LE["LEARN · Learn and renew<br/>A8 Learning"]
+ S --> C --> D --> DE
+ DE -->|"explicit execution authorisation only"| AC
+ AC --> LE
+ end
+ A --> S
+ E["A5 Evidence Record<br/>Transversal: informs any record<br/>Especially DESIGN and DECIDE"]
+ E -.- D
+ E -.- DE
+ B["A7 · one record retaining its history<br/>Design / proposal → authorised plan<br/>and delivery record if carried out"]
+ D -.->|"develop proposal"| B
+ AC -.->|"maintain authorised plan and record"| B
+ X["Revisit, investigate, defer or stop<br/>Does not imply beginning ACT"]
+ DE -.-> X
+ LE -.->|"where appropriate: revisit purpose and criteria"| A
+```
+
+Los bocetos son especificaciones de relaciones, aún no inspección gráfica final. Durante producción habrá de evitarse que el motor Mermaid o el diagrama definitivo sugieran que A5 solo se usa en los dos bloques señalados: representación transversal de su alcance con especial relevancia en DESIGN y DECIDE, no dos fuentes de evidencia. En CONNECT, visualizar A3 como registro/modelo que permanece revisable más allá de la fase, mediante banda o continuación claramente etiquetada en el diseño final, no modelo recreado durante cada fase. A7 aparece en un único panel con dos estados de uso (y la referencia de ACT es un enlace a ese panel, no otra instancia). El recorrido ACT→LEARN representa aprendizaje a partir de trabajo efectivamente realizado, **no la única ocasión en que puede aprenderse**; el panel de retornos y nota aclararán que puede haber aprendizaje de comprensión/diseño sin ejecución y no se presume resultado empírico. El retorno dibujado hacia ALIGN ejemplifica revisión posible, no único retorno permitido. En el esquema final, mantener legibilidad y disposición consistente de ambas lenguas; no identificar un orden de entidades con la trayectoria TGCV ni omitir la condición expresa de autorización.
+
+- **Pie ES (propuesta):** ALIGN establece la entrada y gobernanza del VCF. Las seis fases relacionan preguntas y registros de referencia, sin obligar a avanzar. El modelo A3 evoluciona, A5 conserva evidencia durante el ciclo y A7 mantiene una sola identidad desde la propuesta hasta el plan autorizado y el registro de lo efectivamente realizado, si se autoriza y ejecuta.
+- **Caption EN (proposal):** ALIGN establishes entry and governance for VCF. The six phases relate guiding questions to reference records without making progression compulsory. The A3 model evolves, A5 maintains evidence across the lifecycle, and A7 retains one identity from proposal to authorised plan and the record of work actually carried out, if execution is authorised and occurs.
+- **Texto alternativo ES:** ALIGN, separado del recorrido de seis fases, se asocia a A1; SENSE a A2, CONNECT al modelo evolutivo A3, DESIGN a A4, DECIDE a A6 y LEARN a A8. A5 aparece como evidencia transversal útil a todos los registros, especialmente diseño y decisión; A7 conecta diseño/propuesta y plan/registro de ACT como un único artefacto. El acceso a ACT requiere autorización de ejecución explícita. Revisar, no avanzar o detener son alternativas, y el aprendizaje puede cambiar el propósito u otras fases.
+- **Alt text EN:** ALIGN, separate from the six-phase reference route, is associated with A1; SENSE with A2, CONNECT with the evolving A3 model, DESIGN with A4, DECIDE with A6 and LEARN with A8. A5 appears as transversal evidence informing all records, especially design and decision; A7 links design/proposal and the ACT plan/delivery record as one artefact. ACT requires explicit execution authorisation. Revisiting, not proceeding or stopping are alternatives, and learning can change purpose or other phases.
+
+Única propuesta de figura autónoma para 8.4; las tablas de preguntas y descripciones complementan la figura sin meter todo su texto en cajas. No repetir el mapa de componentes de 8.2 ni anticipar figuras detalladas de retornos y puertas en 8.5–6. El ajuste visual final, numeración, texto, anclaje, legibilidad, renderizado, paridad y validación se realizarán según §2.4 y procedimiento editorial tras autorización específica de producción. No crear SVG/PNG definitivo, registrar ID ni alegar inspección visual solo porque exista un boceto.
+
+#### 8. Control de diseño y siguiente puerta / Design control and next gate
+
+| Control | Resultado de propuesta |
+|---|---|
+| OA8.4 | Entrada/gobernanza y seis fases diferenciadas, preguntas, funciones y salidas mínimas, ocho registros canónicos y actividad formativa. |
+| A3 / A5 / A7 | Modelado evolutivo, evidencia transversal, único diseño y plan/registro con autorización diferenciada. No equivalencia fase=artefacto. |
+| Decisión y ACT | DECIDE explícito, selección no equivale a autorización, no entrar en ACT sin autorización de ejecución, detención o revisión legítimas. |
+| Trazabilidad y aprendizaje | Enlaces de procedencia, no causalidad, revisiones y límites; aprendizaje documental y observado diferenciados. |
+| Denominaciones | Nombres canónicos originales mantenidos; descriptores ES y preguntas EN propuestos sin crear nombres o términos científicos nuevos. |
+| Caso y alcance | Clínica ficticia con preguntas de referencia; sin datos u observaciones reales, diagnóstico, opción revelada, ejecución o resultado anticipados. |
+| Figura | Una propuesta conceptual par ES/EN; layout y renderizado de producción no validados. |
+| Continuidad | Preserva 47 términos, 17 transferencias, 9 títulos y objetivos; el carácter iterativo se desarrolla en 8.5, puertas y autoridad en 8.6–7. |
+
+**Decisión solicitada:** aprobar el diseño de 8.4, las denominaciones explicativas de entrada/fases y ocho artefactos, funciones, salidas, relaciones transversales, regla de autorización, aplicación y actividad breve y propuesta de ilustración C8-ILL-PROP-02. Si se aprueba, persistir y pasar a **§2.3.5 — Iteración, realimentación y progresión no lineal / Iteration, feedback and non-linear progression**. No autorizar registros nuevos, modificación del método, manuscritos, producción gráfica, intervención o publicación.
