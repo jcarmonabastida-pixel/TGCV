@@ -2352,6 +2352,7 @@ content:
       - TV-REF-041
       - TV-REF-042
     # 2026-12-28: owner drafting authorisation verified at 19b87795f6db14e74e6655db5f953a939126bb90; paired v0.1 objectives and introduction awaiting review before §8.1. Term and reference lists describe approved chapter scope; no final illustrations or reserved IDs. No unregistered Part II parent or publication approval.
+    # 2026-12-28: owner approved paired objectives and introduction v0.1 (commit e9c28840172a28429fb0183834091cfc3763306a); §8.1 drafted in paired v0.2, for owner review before §8.2. No new terms, references, figures or asset IDs.
 
   - content_id: TV-CASE-001
     content_type: case_study

@@ -1,7 +1,7 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.17  
+**Version:** 0.18  
 **Date:** 2026-12-28  
 **Status:** §§2.1–2.7 APPROVED BY OWNER; documentary and design PASS, drafting explicitly authorised. Three paired methodological terms and four internal methodological references registered. First paired manuscript unit authorised; editorial acceptance, final illustration production and publication not yet approved.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
@@ -2060,3 +2060,13 @@ Owner replied “Sí” to the explicit decision approving the integrated Chapte
 - **Estado / Status:** candidato a revisión de Dirección de objetivos e introducción v0.1 en ambos idiomas; no se ha iniciado §8.1. Las 17 obligaciones heredadas, relectura global, producción gráfica y restantes puertas siguen vigentes. / First paired unit awaiting review before §8.1; all subsequent obligations and gates remain binding.
 
 **Comprobación reproducible / Reproducible check:** YAML de ambos manuscritos y registro analizado correctamente; identidad, título, estado, prerequisitos, 28 términos y cuatro referencias concordantes; 9/9 objetivos por idioma comparados con formulaciones aprobadas, 12/12 enlaces en cada manuscrito (cinco destinos distintos por idioma) y las cuatro anclas de bibliografía comprobados en GitHub en baseline autorizada. Sin códigos internos en texto visible ni encabezados de apartados 8.1–8.9. / YAML, objectives, links and scope checks passed.
+
+### Owner approval of first paired unit / Aprobación de Dirección — 2026-12-28
+
+Dirección respondió «Sí» a la decisión expresa de aprobar los objetivos y la introducción de los manuscritos v0.1 y continuar con 8.1 (commit `e9c28840172a28429fb0183834091cfc3763306a`). La primera unidad queda aprobada en ambos idiomas; se conservan literalmente prosa y objetivos. No se infiere aprobación del resto del manuscrito. / Owner approved both first paired units and continuation with §8.1; previous reader-facing text is preserved, without inferring approval of other sections.
+
+### §8.1 — Paired manuscript review / Revisión de apartado — 2026-12-28
+
+**Version:** v0.2 ES/EN, candidate for owner review. Se incorpora únicamente §8.1 en los dos manuscritos. Secuencia conforme a §2.3.1: pregunta hipotética sobre una herramienta de citas en la clínica, sin presuponer causas ni opción seleccionada; formulación de presentación aprobada reproducida, descriptor de trabajo y diferencia respecto de un acrónimo; significado de marco aplicado en evolución y finalidad deliberada/repetible/sostenible; cuatro contrastes de alcance y diferencia de consistencia documental frente a evaluación empírica; microactividad de cuatro afirmaciones y justificaciones; breve distinción TGCV–VALUE–ValueLabOS y puente a 8.2. / Both native manuscripts cover the approved five teaching units, fictional case, three orientations, four scope contrasts and four-item formative activity, with no autonomous figure. Linked existing glossary entries (capability/context), §7.5 chapter link and internal lifecycle/identity bibliography anchors; clinic source cited in approved introduction. No altered prior reader text, new definitions, figures, references or research claims. All 17 transfer obligations remain OPEN; no new chapter section beyond §8.1. Await explicit acceptance before §8.2.
+
+**Comprobación reproducible / Reproducible check:** recuperación exacta del texto v0.1 al quitar §8.1 y revertir número de versión; cinco subapartados por lengua; un único encabezado §8.1 y cinco enlaces nuevos por idioma comprobados con sus destinos y anclas en GitHub. Registro YAML válido, estado draft pareado; sin códigos internos visibles. / Previous text unchanged and §8.1 link, scope and registry checks passed.

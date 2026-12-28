@@ -5,7 +5,7 @@ title: "Introducing VALUE"
 language: en
 content_type: chapter
 status: draft
-version: 0.1
+version: 0.2
 created: 2026-12-28
 updated: 2026-12-28
 authors: []
@@ -91,6 +91,66 @@ VALUE offers a way to structure this work. It is an evolving, applied methodolog
 This chapter introduces VALUE's identity, purpose, principles and components before exploring how to apply them in detail. It distinguishes the framework from the TGCV research programme and the ValueLabOS digital and collaborative ecosystem (see the [TGCV–VALUE–ValueLabOS identity architecture, version 0.1](../back-matter/bm-06-references-and-further-reading.md#tv-ref-042)). The ability to apply the method with or without digital tools does not remove the need to check knowledge and take responsibility. Nor does applying the method guarantee that value will be constructed or establish TGCV's scientific validity in itself.
 
 By the end of this chapter, we will have a conceptual map for understanding how the work of a VALUE intervention is organised and how its phases, records and decisions relate to one another. The application exercise will help us reconstruct that map and justify a reasonable next action when there is insufficient evidence to make a decision. Building on this foundation, the next chapter will begin to explore the purpose, scope and mandate that guide an intervention.
+
+## 8.1 What VALUE is—and what it is not
+
+### From a difficulty to an organised effort
+
+Return to the fictional clinic introduced earlier. Suppose that, in response to complaints about delays in allocating appointments, management suggested purchasing an appointment-management tool. What would we need to know to decide whether that proposal was appropriate?
+
+Some of the difficulty might arise from insufficient coordination between reception, administration and healthcare professionals, as management suspects. It might also relate to resource availability, the way work is organised or other conditions that are not yet understood. Choosing a solution solely on the basis of the complaints and the initial suspicion would amount to treating open questions as if they had already been answered.
+
+Reducing delays is not the only consideration. The aim is to improve access to appointments without compromising quality of care, changing clinical prioritisation criteria or imposing unsustainable workloads on staff. Examining a possible transformation requires us to bring together these needs, the perspectives of the people affected and the conditions that might enable or constrain it.
+
+The challenge is not simply to ask these questions. It is to organise an effort in which the answers we obtain, the alternatives we consider and the decisions we make are coherent and can be revisited as we learn.
+
+### What VALUE is and what it seeks to achieve
+
+**VALUE is the name of an evolving applied methodological reference framework aimed at developing a system's ability to construct value deliberately, repeatedly and sustainably.** It provides a structure for understanding contexts and opportunities, connecting knowledge and evidence, designing and testing alternatives, grounding decisions, acting when appropriate and learning. Applying it does not guarantee value construction or require a specific digital tool.
+
+VALUE has the working descriptor *Transformational Value Framework*, expressing its orientation towards value construction in changing systems. VALUE is its proper name, not an acronym.
+
+We call it a **methodological framework** because it establishes a way of organising and connecting the work without prescribing in advance which transformation should be undertaken in each system. The [integrated VALUE design (version 0.4)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) sets out this reference architecture. The framework is evolving: applying, evaluating and reviewing it may provide grounds for refining it.
+
+Our starting point is the concept of value construction examined in Chapter 7. From this perspective, the aim is not solely to obtain a valuable outcome from a particular intervention. VALUE seeks to help the system develop the [capability](../../../glossary/en/system-capability.md) to combine knowledge, capabilities and opportunities to construct value in other situations as well. The framework guides work towards that aim; whether the capability actually develops depends on the system's conditions, how the methodology is applied and the outcomes that can be examined.
+
+### Constructing value deliberately, repeatedly and sustainably
+
+These three expressions characterise what VALUE seeks to achieve. It is helpful to distinguish them.
+
+- **Deliberately.** Make the intention to construct value explicit, including for whom and according to which criteria, so that it guides the exploration of possibilities and the evaluation of alternatives. For the clinic, the aim of improving access to appointments does not yet determine which change should be made.
+- **Repeatedly.** Be able to organise further value-construction efforts by drawing on acquired knowledge, capabilities and learning, and revising them where necessary. This allows different situations to be addressed without imposing the same solution or expecting identical outcomes. If the clinic's conditions change, the team will need to reconsider which transformations are appropriate.
+- **Sustainably.** Consider both the conditions needed to sustain benefits and the renewal of capabilities that make continued value construction possible. As we saw in [Section 7.5](ch-07-understanding-value-construction.md), achieving an improvement at one point in time does not guarantee its continuity. In the clinic, we would need to consider, among other factors, the costs, risks and workload involved in sustaining a possible new practice.
+
+These orientations do not constitute a different definition of value construction or conditions that every instance of value construction must satisfy. They express what VALUE aims to support. Nor are they demonstrated outcomes merely because the framework has been applied.
+
+### What VALUE is not and what it does not guarantee
+
+Understanding the scope of a methodology also requires distinguishing the work it helps to structure from what it cannot establish in itself.
+
+| VALUE is not… | Distinction |
+|---|---|
+| A validated scientific theory | It proposes a way to organise value-construction work. Coherence among its components does not demonstrate empirical effectiveness or verify scientific hypotheses about the transformation of systems. |
+| A recognised standard or certification | It is an evolving methodological reference architecture. Having a documented version does not amount to recognition, accreditation or external adoption. |
+| A predetermined solution or a universal recipe | It guides questioning, the examination of alternatives and decision-making in light of the [context](../../../glossary/en/context.md). It neither determines the transformation to undertake nor requires it to be carried out. |
+| A technology product | It can be applied using different working tools, including without specific software. A tool may facilitate methodological work, but cannot replace knowledge of the system, evidence or the responsibility of those involved. |
+
+The documentary consistency of a framework can be examined, for example, by checking whether its components are compatible and whether it can connect a decision to the information that supports it. Establishing whether it is useful in practice, under which conditions and with what limitations requires other forms of evaluation. These questions are related, but answering the first favourably does not settle the second.
+
+**Check your understanding.** Consider the following statements about the fictional clinic. What misconception does each introduce?
+
+| Statement | Reasoned interpretation |
+|---|---|
+| “We already know that coordination is causing the delays.” | Insufficient coordination is an initial suspicion rather than an established cause. It needs to be examined. |
+| “VALUE will tell us which tool to introduce.” | VALUE guides how alternatives are understood and tested, and how decisions are justified. Choosing a tool would be a possible decision, not an automatic consequence of the method. |
+| “If the team applies VALUE, it will have constructed value.” | Applying the method does not establish that valuable outcomes were obtained. The outcomes, evaluation criteria and relevant evidence would have to be examined. |
+| “We cannot use the framework without ValueLabOS.” | Digital tools may support the work. They are not a prerequisite for applying VALUE. |
+
+### Situating the framework and preparing its architecture
+
+The [TGCV–VALUE–ValueLabOS identity architecture (version 0.1)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-042) distinguishes three complementary elements. TGCV develops and tests knowledge about the possibilities and dynamics of system transformation; VALUE structures the methodological effort of value construction; and ValueLabOS is a proposed digital and collaborative ecosystem intended to facilitate application, experimentation, evaluation and evolution of the framework. VALUE is not a mandatory implementation of a theory, nor does it depend on using that ecosystem. We will return to this relationship at the end of the chapter.
+
+Having established the purpose and scope of VALUE, we can ask which elements of the work need to be connected to put it into practice. How can we bring together the opportunities to be understood, the system model, the process that guides the intervention and the decisions that govern it? The next section introduces the architecture that connects these elements.
 
 ## References
 
