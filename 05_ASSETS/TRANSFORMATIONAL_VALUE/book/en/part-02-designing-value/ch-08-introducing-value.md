@@ -5,7 +5,7 @@ title: "Introducing VALUE"
 language: en
 content_type: chapter
 status: draft
-version: 0.5
+version: 0.6
 created: 2026-12-28
 updated: 2026-12-28
 authors: []
@@ -84,11 +84,11 @@ These distinctions help us ask better questions, but they do not in themselves t
 
 Consider a fictional outpatient clinic receiving complaints about delays in allocating appointments. Its management suspects difficulties in coordination between reception, administration and healthcare professionals, but does not yet know the causes. Improving timely access to appointments could be valuable to patients and carers, provided that the quality of care, access for those with greater needs and sustainable working conditions for staff were preserved. Identifying where delays occur, understanding why they occur and determining which changes might reduce them are distinct tasks. The intended intervention does not require changing clinical prioritisation criteria or presuppose the need for a technological solution.
 
-The example raises questions that cannot be answered by immediately proposing a solution. Who should participate in understanding the situation? What information needs to be gathered and checked? Which capabilities and conditions should be examined? Who has the authority to decide whether to investigate further, design an alternative or carry out an intervention? We will use this case throughout Part II, drawing on the [complete fictional clinic appointment-access case, version 1.1](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041). The clinic and the situations we examine are invented for teaching purposes. They constitute neither real healthcare data nor evidence of the effectiveness of an intervention or of VALUE.
+The example raises questions that cannot be answered by immediately proposing a solution. Who should participate in understanding the situation? What information needs to be gathered and checked? Which capabilities and conditions should be examined? Who has the authority to decide whether to investigate further, design an alternative or carry out an intervention? We will use this case throughout Part II, drawing on the [complete fictional clinic appointment-access case](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041). The clinic and the situations we examine are invented for teaching purposes. They constitute neither real healthcare data nor evidence of the effectiveness of an intervention or of VALUE.
 
-VALUE offers a way to structure this work. It is an evolving, applied methodological framework intended to guide deliberate, repeatable and sustainable value construction. It brings together an operational process, a model of the system under study, records that preserve knowledge and decisions, and explicit responsibilities. Its [integrated methodology design, version 0.4](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039), and [artefact specifications, version 0.1](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040), provide reference points for understanding this architecture. The process is not a sequence that must be completed: a better understanding of the situation may justify reframing an intention, revisiting an alternative, deferring a decision or stopping the work. If an authorised intervention is carried out, we still need to examine the outcomes observed, the value they have and the evidence that supports attributing them to the intervention.
+VALUE offers a way to structure this work. It is an evolving, applied methodological framework intended to guide deliberate, repeatable and sustainable value construction. It brings together an operational process, a model of the system under study, records that preserve knowledge and decisions, and explicit responsibilities. Its [integrated methodology design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) and [artefact specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) provide reference points for understanding this architecture. The process is not a sequence that must be completed: a better understanding of the situation may justify reframing an intention, revisiting an alternative, deferring a decision or stopping the work. If an authorised intervention is carried out, we still need to examine the outcomes observed, the value they have and the evidence that supports attributing them to the intervention.
 
-This chapter introduces VALUE's identity, purpose, principles and components before exploring how to apply them in detail. It distinguishes the framework from the TGCV research programme and the ValueLabOS digital and collaborative ecosystem (see the [TGCV–VALUE–ValueLabOS identity architecture, version 0.1](../back-matter/bm-06-references-and-further-reading.md#tv-ref-042)). The ability to apply the method with or without digital tools does not remove the need to check knowledge and take responsibility. Nor does applying the method guarantee that value will be constructed or establish TGCV's scientific validity in itself.
+This chapter introduces VALUE's identity, purpose, principles and components before exploring how to apply them in detail. It distinguishes the framework from the TGCV research programme and the ValueLabOS digital and collaborative ecosystem (see the [TGCV–VALUE–ValueLabOS identity architecture](../back-matter/bm-06-references-and-further-reading.md#tv-ref-042)). The ability to apply the method with or without digital tools does not remove the need to check knowledge and take responsibility. Nor does applying the method guarantee that value will be constructed or establish TGCV's scientific validity in itself.
 
 By the end of this chapter, we will have a conceptual map for understanding how the work of a VALUE intervention is organised and how its phases, records and decisions relate to one another. The application exercise will help us reconstruct that map and justify a reasonable next action when there is insufficient evidence to make a decision. Building on this foundation, the next chapter will begin to explore the purpose, scope and mandate that guide an intervention.
 
@@ -110,7 +110,7 @@ The challenge is not simply to ask these questions. It is to organise an effort 
 
 VALUE has the working descriptor *Transformational Value Framework*, expressing its orientation towards value construction in changing systems. VALUE is its proper name, not an acronym.
 
-We call it a **methodological framework** because it establishes a way of organising and connecting the work without prescribing in advance which transformation should be undertaken in each system. The [integrated VALUE design (version 0.4)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) sets out this reference architecture. The framework is evolving: applying, evaluating and reviewing it may provide grounds for refining it.
+We call it a **methodological framework** because it establishes a way of organising and connecting the work without prescribing in advance which transformation should be undertaken in each system. The [integrated VALUE design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) sets out this reference architecture. The framework is evolving: applying, evaluating and reviewing it may provide grounds for refining it.
 
 Our starting point is the concept of value construction examined in Chapter 7. From this perspective, the aim is not solely to obtain a valuable outcome from a particular intervention. VALUE seeks to help the system develop the [capability](../../../glossary/en/system-capability.md) to combine knowledge, capabilities and opportunities to construct value in other situations as well. The framework guides work towards that aim; whether the capability actually develops depends on the system's conditions, how the methodology is applied and the outcomes that can be examined.
 
@@ -131,7 +131,7 @@ Understanding the scope of a methodology also requires distinguishing the work i
 | VALUE is not… | Distinction |
 |---|---|
 | A validated scientific theory | It proposes a way to organise value-construction work. Coherence among its components does not demonstrate empirical effectiveness or verify scientific hypotheses about the transformation of systems. |
-| A recognised standard or certification | It is an evolving methodological reference architecture. Having a documented version does not amount to recognition, accreditation or external adoption. |
+| A recognised standard or certification | It is an evolving methodological reference architecture. Having documented a methodology does not amount to recognition, accreditation or external adoption. |
 | A predetermined solution or a universal recipe | It guides questioning, the examination of alternatives and decision-making in light of the [context](../../../glossary/en/context.md). It neither determines the transformation to undertake nor requires it to be carried out. |
 | A technology product | It can be applied using different working tools, including without specific software. A tool may facilitate methodological work, but cannot replace knowledge of the system, evidence or the responsibility of those involved. |
 
@@ -148,7 +148,7 @@ The documentary consistency of a framework can be examined, for example, by chec
 
 ### Situating the framework and preparing its architecture
 
-The [TGCV–VALUE–ValueLabOS identity architecture (version 0.1)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-042) distinguishes three complementary elements. TGCV develops and tests knowledge about the possibilities and dynamics of system transformation; VALUE structures the methodological effort of value construction; and ValueLabOS is a proposed digital and collaborative ecosystem intended to facilitate application, experimentation, evaluation and evolution of the framework. VALUE is not a mandatory implementation of a theory, nor does it depend on using that ecosystem. We will return to this relationship at the end of the chapter.
+The [TGCV–VALUE–ValueLabOS identity architecture](../back-matter/bm-06-references-and-further-reading.md#tv-ref-042) distinguishes three complementary elements. TGCV develops and tests knowledge about the possibilities and dynamics of system transformation; VALUE structures the methodological effort of value construction; and ValueLabOS is a proposed digital and collaborative ecosystem intended to facilitate application, experimentation, evaluation and evolution of the framework. VALUE is not a mandatory implementation of a theory, nor does it depend on using that ecosystem. We will return to this relationship at the end of the chapter.
 
 Having established the purpose and scope of VALUE, we can ask which elements of the work need to be connected to put it into practice. How can we bring together the opportunities to be understood, the system model, the process that guides the intervention and the decisions that govern it? The next section introduces the architecture that connects these elements.
 
@@ -208,7 +208,7 @@ The VSM represents the [system of interest](../../../glossary/en/system-of-inter
 
 “Value System Model” does not introduce a separate class of system. It denotes the model that VALUE maintains when examining a situation of value construction. It is not a mathematical function for calculating value, the real system itself or a formal TGCV model.
 
-The [integrated VALUE design (version 0.4)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) distinguishes eleven families of components for representing different aspects of the work in the VSM:
+The [integrated VALUE design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) distinguishes eleven families of components for representing different aspects of the work in the VSM:
 
 | Component family | What it helps us understand or represent in the fictional clinic |
 |---|---|
@@ -226,7 +226,7 @@ The [integrated VALUE design (version 0.4)](../back-matter/bm-06-references-and-
 
 The table identifies families of elements and questions for representation; it does not assert that possible relationships, capabilities or frictions have been verified. Nor does it require every component to be filled in before examining an opportunity. The case model needs to represent what is relevant, distinguish the current situation from proposed alternatives, indicate the basis for assertions and make knowledge gaps and disagreements visible. Relationships must have an intelligible meaning: a line connecting two actors does not in itself explain what they exchange or depend on.
 
-The model evolves as knowledge and decisions evolve. Different working media can be used to maintain its structure; the [artefact specifications (version 0.1)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) establish that views should reuse the same underlying elements and that material changes should be traceable. Detailed formalisation of element and relationship types remains open. Chapter 11 examines how to construct, review and use the VSM.
+The model evolves as knowledge and decisions evolve. Different working media can be used to maintain its structure; the [artefact specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) establish that views should reuse the same underlying elements and that material changes should be traceable. Detailed formalisation of element and relationship types remains open. Chapter 11 examines how to construct, review and use the VSM.
 
 #### One model, several views
 
@@ -288,7 +288,7 @@ Having related components helps us organise the work, but does not in itself gua
 
 An operational process, a system model and working records help organise an intervention, but they do not in themselves guarantee that the questions asked are relevant, that hypotheses are tested or that a decision is justified. The methodology needs to make explicit the principles that guide that work.
 
-The [integrated VALUE design (version 0.4)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) sets out ten **guiding methodological principles**. These are design commitments of the framework: they guide how we understand a situation, examine alternatives, decide, act when appropriate and learn. They are not demonstrated scientific laws or conditions whose mere fulfilment guarantees value construction.
+The [integrated VALUE design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) sets out ten **guiding methodological principles**. These are design commitments of the framework: they guide how we understand a situation, examine alternatives, decide, act when appropriate and learn. They are not demonstrated scientific laws or conditions whose mere fulfilment guarantees value construction.
 
 To help readers understand them, we will present them in four thematic groups, preserving their names and sequence. The groups are not VCF stages. Several principles may guide the same activity or decision at once, and they may be applied again as the system's conditions or available knowledge change.
 
@@ -342,7 +342,7 @@ Record the criteria, evidence, uncertainty, accountable decision-maker and reaso
 
 If a decision were made to examine an alternative for following up appointment requests, for instance, it should be clear whether the decision is to investigate its relevance further, authorise development of its design, authorise specified operational preparations or authorise execution of an intervention. These are distinct decisions with distinct responsibilities and conditions. Neither selecting an alternative nor authorising its design is equivalent to authorising execution. Execution authorisation must be explicit, come from the competent authority and specify the work, resources, conditions, safeguards and limits it covers. A limited authorisation cannot be extended by inference.
 
-Documenting a decision does not establish that it is correct. It makes it possible to examine the grounds for it and revisit it when knowledge changes. If information used to justify it proves insufficient, the previous decision should be preserved together with the reasons for revising it and the person responsible. The [artefact specifications (version 0.1)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) establish this retention of provenance, identity, status and history.
+Documenting a decision does not establish that it is correct. It makes it possible to examine the grounds for it and revisit it when knowledge changes. If information used to justify it proves insufficient, the previous decision should be preserved together with the reasons for revising it and the person responsible. The [artefact specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) establish this retention of provenance, identity, status and history.
 
 Understanding before prescribing and examining alternatives do not require deferring a decision indefinitely. Traceability helps justify the next legitimate action, including reframing, deferring or stopping the work.
 
@@ -423,7 +423,7 @@ ALIGN is documented through a single record, **A1 — Value Intent**, which main
 
 ### Six questions, six functions of the work
 
-The [integrated VALUE design (version 0.4)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) establishes six reference phases of the VCF, explicitly retaining decision-making between design and possible execution. The table presents the guiding question for each phase and the minimum information its work aims to produce.
+The [integrated VALUE design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) establishes six reference phases of the VCF, explicitly retaining decision-making between design and possible execution. The table presents the guiding question for each phase and the minimum information its work aims to produce.
 
 | Phase | Guiding question | Function and minimum output |
 |---|---|---|
@@ -436,7 +436,7 @@ The [integrated VALUE design (version 0.4)](../back-matter/bm-06-references-and-
 
 The order **SENSE → CONNECT → DESIGN → DECIDE → ACT → LEARN** describes a reference path. It does not imply that every intervention must complete it or that a phase is definitively closed when another begins. While designing an alternative, for example, we may find that some system relationships are not yet understood and need to revisit CONNECT.
 
-Earlier documents also present the *Value Construction Loop*, a communicative summary of five steps: SENSE, CONNECT, DESIGN, ACT and LEARN. This summary is not an alternative operational process or an additional catalogue of deliverables. The normalised VCF retains DECIDE as a distinct phase: designing an alternative is not equivalent to deciding that it should be undertaken or authorising its execution.
+The distinction between DESIGN, DECIDE and ACT is essential: designing an alternative is not equivalent to deciding that it should be undertaken or authorising its execution.
 
 In the fictional clinic, the principles examined in Section 8.3 guide all six functions together. Understanding the access difficulty helps identify which system to study; representing it helps formulate alternatives in light of relevant relationships and constraints; testing hypotheses informs the decision. If an intervention were justified and authorised, its outcomes could be observed and learnt from. Learning acquired during inquiry may also justify reconsidering the opportunity or stopping work before execution.
 
@@ -461,9 +461,9 @@ VALUE normalises eight artefacts according to their management functions. The ta
 
 The correspondence is functional, not a rigid assignment of one artefact to each phase. It does not create eight tasks that must be completed in order. Records may be partial or under review; what matters is what they allow us to understand and the grounds on which they support the relevant decision.
 
-According to the [artefact specifications (version 0.1)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040), each record must have a stable identity, with its version, state, accountable person, date, provenance, relationships to other records and history of material changes. It also needs to distinguish an observation, its source, an inference, a hypothesis, an assumption, a decision and an observed outcome. These controls allow us to recover what knowledge was available and what remains unknown, without turning a documented record or one accepted for the case into a universally validated claim.
+According to the [artefact specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040), each record must have a stable identity, with its version, state, accountable person, date, provenance, relationships to other records and history of material changes. It also needs to distinguish an observation, its source, an inference, a hypothesis, an assumption, a decision and an observed outcome. These controls allow us to recover what knowledge was available and what remains unknown, without turning a documented record or one accepted for the case into a universally validated claim.
 
-Normalisation prevents working techniques and formats from becoming new independent information sources. For example, *Value Radar* is a technique for exploring signals that informs A2; *AI Value Simulator* is a possible tool for exploring scenarios, not a validated simulation or compulsory deliverable; *Opportunity Prioritization Matrix* is a technique or view for comparing options within A6; and *Executive Value Report* is a communication format that can be derived from canonical records. They are not additional artefacts.
+Normalisation distinguishes records from the means used to develop and consult them. For example, a technique for exploring signals can help identify information relevant to A2; a scenario exploration tool can help examine the hypotheses in A4, without its output in itself constituting validated evidence; an option comparison table can assist the reasoning recorded in A6; and a report can communicate information derived from the records to others. In each case, the means serves a methodological function rather than constituting a new canonical information source. Its suitability depends on the situation and the decision to be supported; none is compulsory merely because VALUE is being applied. Subsequent chapters introduce relevant techniques and tools when explaining the functions they serve.
 
 ### An evolving model and transversal evidence
 

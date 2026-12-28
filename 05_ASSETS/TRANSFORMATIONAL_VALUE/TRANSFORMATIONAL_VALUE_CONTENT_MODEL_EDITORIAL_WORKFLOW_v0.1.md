@@ -1,8 +1,8 @@
 # TRANSFORMATIONAL VALUE — Content Model & Editorial Workflow
 
 **Identifier:** TGCV-TV-CONTENT-MODEL-001  
-**Version:** 0.28  
-**Date:** 2026-12-27  
+**Version:** 0.29  
+**Date:** 2026-12-28  
 **Status:** CONTENT ARCHITECTURE PROPOSAL — FOR REVIEW  
 **Governing document:** `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md`  
 **Related specification:** `TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md`  
@@ -865,6 +865,8 @@ Chapter 4 drafting must start with the **learning objectives and chapter introdu
 - Do not create a new canonical glossary term or alter an existing canonical definition merely because a chapter needs a working explanation. Follow the terminology governance and record any genuinely necessary change separately.
 - Apply the same definitional scope and qualifications in Spanish and English. Each version must be natural in its own language and conceptually equivalent.
 
+**VALUE-specific didactic progression (owner clarification, 2026-12-28; all chapters and sections).** Do not introduce the proper name of a technique, tool, template, working method, report or historical variant simply because it occurs in internal VALUE documentation. First establish why it matters to the current learning purpose; introduce its meaning, function, context, relationship to the canonical method, and relevant conditions and limits, before relying on it in explanation, examples, diagrams or exercises. If teaching it is not appropriate at this point, refer to the general function in plain language or defer the named item until the relevant chapter. Mention and document historical names only where comparison adds genuine learning value. A first substantive definition with an explanation and application in the same unit is valid; do not require a separate prior chapter, force artificial glossary entries or create new canonical artefacts. Retain the approved operational phase and artefact labels when they are being taught. Apply to both languages, every drafting unit and the integrated review.
+
 ### 24.6 Chapter references and in-text citations
 
 - Every chapter must include a dedicated **References** / **Referencias** section at the end of the chapter, in both language versions. The section lists the sources actually cited in that chapter; do not include uncited registry entries merely because they exist.
@@ -873,6 +875,8 @@ Chapter 4 drafting must start with the **learning objectives and chapter introdu
 - Where a chapter cites a source not yet represented in the consolidated back matter, add and verify the corresponding bilingual entry and stable anchor before using the citation.
 - Maintain equivalent citation coverage and source scope in Spanish and English. Localise author conjunctions, punctuation and spelling naturally, without changing the source or its evidential role.
 - While a chapter is still being drafted section by section, keep its References section at the end of the current manuscript and insert subsequent sections before it. Reconcile the list as the chapter grows.
+
+**VALUE-specific reader-facing citations (owner clarification, 2026-12-28; all chapters and sections).** Refer to unpublished internal VALUE methodological documents using a clear descriptive title/name linked to the anchored consolidated bibliography. Do not reproduce document revision numbers, dates of technical revisions, internal identifiers, commit hashes or historical document-control details in reader-facing prose, citation labels, figures, tables or exercises when they merely identify a source. Preserve the exact version, documented date, source provenance and immutable link in chapter-end bibliographic entries, the consolidated bibliography and editorial records. Do not confuse these source metadata with the method's own substantive versioning requirements for records, hypotheses and decisions; retain the latter where taught. Ordinary scholarly citations and identifiers needed to understand an actual standard or substantive comparison remain governed by their own requirements. The book remains enriched and self-contained; links support verification and deeper reading, not essential explanations. Apply these checks unit-by-unit ES/EN and in the whole-chapter reread.
 
 ### 24.7 Illustration validation and chapter closure
 
@@ -937,6 +941,8 @@ The reusable rendering architecture and authorized C01–C09 consolidation scope
 The chapter 6 reusable validator consolidation has a verified [independent acceptance report](metadata/reviews/illustration-validation/CONSOLIDATION_001_INDEPENDENT_REVIEW.md). The temporary Exchange package at commit `df98bc4fc22b3f808ab3d33e7deed622acb60169` passes exact ZIP SHA-256, 40/40 CRC and 39/39 internal hashes. Producer regression logs report 25 tests each in Debian 13 and isolated Ubuntu 24.04, with the same Figure 6.1 PNG hashes across environments. This does **not** substitute for running the approved candidate in the actual GitHub Actions hosted runner or independent editorial inspection. Integration in the editorial branch, workflow activation (including default-branch constraints), 66 SVG/33 pair inspection, selected permanent custody and control 5 closure are separate authorization gates. The inactive template remains inactive; no `main` changes are authorized.
 
 ## 25. Version history
+
+- **v0.29 — 2026-12-28:** Owner clarifies VALUE-wide editorial requirements: source document versions and provenance belong in bibliography and editorial records, not unnecessary reader-facing citation labels; techniques, tools and historical names require a purposeful introduction before use or are deferred. Applies to every paired unit and holistic reread; see §§24.5–24.6 and Chapter 8 review.
 
 - **v0.27 — 2026-12-10:** Adds the mandatory Part I retrospective improvement and illustration harmonisation gate in §11.7.
 
