@@ -416,6 +416,7 @@ content:
     # 2026-12-28: owner explicitly authorised production of all nine final bilingual illustration pairs in a single batch; approved textual v0.14 untouched. Candidate production verification precedes integration and final editorial acceptance.
     # 2026-12-28: complete graphic candidate TV-ILLUSTRATION-CH07-PRODUCTION-001 produced and visually inspected; 18 SVG, 18 PNG, nine paired sheets, v0.15 insertion patch. Private Exchange candidate delivery 09bd85a6c8c8c1a90bb4628ddec3d017e6e57240 ZIP and nine sheets independently read back byte-identical; exact accredited CLI and final integrated review pending. Canonical v0.14 and assets: [] unchanged until authorised integration.
     # 2026-12-28: owner approved the nine pairs and explicitly authorised integration of the complete verified Exchange candidate (commit 09bd85a6c8c8c1a90bb4628ddec3d017e6e57240). Paired v0.15 manuscript includes nine approved illustrations per language; original SVGs exactly preserved and nine asset records approved. Textual content v0.14 remains unchanged apart from version and figure/alt/caption insertions. Chapter draft retained pending final combined editorial acceptance.
+    # 2026-12-28: integrated v0.15 remote verification PASS at 951e96ea11335f977f97501d40996e5b84ef1efd: 23/23 intended file contents and exact editorial ref; 9 approved asset IDs, 18 originals; focused rerender byte identities 18 PNG/9 pair sheets. Integrated Markdown review complete within scope. Final chapter acceptance and research transfers pending.
 
 
   - content_id: TV-P1-SYN

@@ -60,13 +60,18 @@
 | Conceptual/narrative and evidence boundaries | PASS: previously approved Part I distinctions, conditional transformations and estimates, contextual judgements, economic cases and limits, bridge to VALUE preserved. Graphics support exactly those passages and remain hypothetical/non-causal. |
 | Bibliographic fidelity | PASS: eleven actual references per language, prior 92 distinct link destinations preserved; target paths present and bibliography anchors previously verified, untouched. |
 | Figure placement and accessibility | PASS: 9/9 per language in correct sections; 18/18 new file targets, exact approved captions and alt, valid SVG XML, title/description/language/role, no exposed internal codes, correct numerical sequence. |
-| Illustration acceptance | Owner-approved; visual evidence reviewed in production, exact images independently reproduced in focused rere-render for integration. Chapter-level mobile/web/published rendering outside this scope. |
+| Illustration acceptance | Owner-approved; visual evidence reviewed in production, exact images independently reproduced in focused rerender for integration. Chapter-level mobile/web/published rendering outside this scope. |
 | Bilingual integrity | PASS: matched figure numbers, placements, original scopes, and wording; no change to earlier accepted translations. |
 | Canonical version | v0.15; chapter stays draft pending final owner acceptance; nine approved diagram entries. |
 | Research transfer / publication | All 17 obligations remain OPEN; no new Core or causal conclusion, no main/workflow changes, no publication. |
 
-The approved artwork enters the canonical manuscript only after checking the exact candidate commit and 23 intended file changes, then advancing the editorial ref using the verified base. Final remote integration verification will be recorded after the ref advances.
+The approved artwork enters the canonical manuscript only after checking the exact candidate commit and 23 intended file changes, then advancing the editorial ref using the verified base. Remote integration verification completed, recorded below.
 
 **Manuscritos:** [ES](../../book/es/part-02-designing-value/ch-07-comprender-la-construccion-de-valor.md) · [EN](../../book/en/part-02-designing-value/ch-07-understanding-value-construction.md).
 
 **Next gate:** owner review of exact integrated illustrated manuscripts and final Chapter 7 acceptance. The technical limitation of native API rather than the accredited CLI was disclosed before visual approval; focused pixel identity is established. Web/mobile/book publication-format rendering remains part of its corresponding final environment validation, not claimed here.
+
+
+## 5. Verified canonical integration / Integración canónica verificada
+
+**PASS — remote readback.** Integration commit [`951e96ea11335f977f97501d40996e5b84ef1efd`](https://github.com/jcarmonabastida-pixel/TGCV/commit/951e96ea11335f977f97501d40996e5b84ef1efd) compared to exact base `a17875a67efa184a3887d22f045ccac87c7b8943`: 23 intended files (19 new, 4 modified), 23/23 exact readbacks at commit, and canonical editorial branch advanced without force then independently compared as identical. Two manuscript blobs: ES `dcac72441d8035f7af02839e7ade9a5651315f86` and EN `c448d203396c1b058fa5c88787a567da6dcd688a`. Nine approved illustrations were integrated without alteration. Scoped integrated Markdown editorial review PASS; final owner acceptance of the illustrated chapter remains pending. No new claim of exact CLI or publication-format rendering.
