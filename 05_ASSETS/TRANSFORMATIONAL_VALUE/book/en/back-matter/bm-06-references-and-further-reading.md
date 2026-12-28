@@ -5,9 +5,9 @@ title: "References and further reading"
 language: en
 content_type: back_matter
 status: draft
-version: 0.2
+version: 0.3
 created: 2026-11-28
-updated: 2026-12-27
+updated: 2026-12-28
 authors: []
 reviewers: []
 summary: "Consolidated references cited and further reading identified in the available chapter manuscripts."
@@ -59,8 +59,11 @@ references:
   - TV-REF-036
   - TV-REF-037
   - TV-REF-038
-epistemic_status:
-  - established_external_knowledge
+  - TV-REF-039
+  - TV-REF-040
+  - TV-REF-041
+  - TV-REF-042
+epistemic_status: []
 source_assets:
   - references/references.yml
 license: null
@@ -224,6 +227,24 @@ This appendix consolidates the references cited or recommended in the chapter ma
 
   Published source archive used for the bounded temporal analysis of the software-package ecosystem. The source record declares a CC0 licence for the dataset; that statement does not automatically extend to derived artefacts or software products.
 
+## Internal methodological documents
+
+Unpublished reference documents for VALUE, distinct from scientific publications. Original titles and versions are retained, together with the version date where documented. Links pin the original revision in a private repository; access requires authorisation. Inclusion establishes neither effectiveness, publication nor reuse rights.
+
+<a id="tv-ref-039"></a>
+- [VALUE — Diseño integrado del estándar metodológico](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md). Version 0.4 (2026-10-30). Current methodological authority, §§1–7, 9–13 and 16; not evidence of effectiveness.
+
+<a id="tv-ref-040"></a>
+- [VALUE — Fichas maestras de artefactos canónicos](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_ARTIFACT_MASTER_SPECS_v0.1.md). Version 0.1 (no documented date). Canonical artefact specifications; not certification or evidence of outcomes.
+
+<a id="tv-ref-041"></a>
+- [VALUE — Caso ficticio integral: mejora del acceso a citas en una clínica](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md). Version 1.1 (no documented date). Exclusively fictional teaching case; no empirical data or validation.
+
+<a id="tv-ref-042"></a>
+- [Arquitectura de identidad TGCV–VALUE–ValueLabOS](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/TGCV_VALUE_VALUELABOS_IDENTITY_ARCH_v0.1.md). Version 0.1 (2026-10-30). Distinction between identities and scopes; no mandatory software dependency.
+
 ---
 
 Stable identifiers and bibliographic facts are maintained in [references/references.yml](../../../references/references.yml). Inclusion in this appendix does not itself constitute evidence for a claim or imply that a source supports every formulation in the book. The collection will expand as additional chapters are incorporated and reviewed; registered resources that are not yet cited in the manuscript are not included solely because they exist in the central registry.
+
+Editorial preparation exception: the four internal VALUE sources are registered and anchored before Chapter 8 drafting under the approved source map; actual citation and publication/access conditions will be checked in the subsequent review.

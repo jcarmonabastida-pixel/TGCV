@@ -1,9 +1,9 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.14  
+**Version:** 0.15  
 **Date:** 2026-12-28  
-**Status:** §§2.1–2.5 (including nine detailed section designs, integrated examples/illustration plan and integrated application exercise with reasoned solution and formative self-assessment) APPROVED BY OWNER; three paired methodological terms approved and incorporated (TV-TERM-045–047); §2.6 PROPOSED FOR OWNER REVIEW (essential synthesis, twelve paired reflection/transfer questions, closing order and transition to Chapter 9). Integrated verification, illustration production, manuscript and publication not yet authorised.  
+**Status:** §§2.1–2.6 APPROVED BY OWNER; §2.7 DOCUMENTARY AND DESIGN PASS, pending explicit owner drafting authorisation. Three paired methodological terms and four internal methodological references registered. Illustration production, manuscript and publication not yet authorised.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 7 didactic design precedent](TV_CH_07_DIDACTIC_DESIGN_v0.1.md), [source authority reconciliation](TV_VALUE_SOURCE_AUTHORITY_RECONCILIATION_v0.1.md).
 
@@ -1865,7 +1865,7 @@ Dirección respondió «Sí» a la solicitud expresa de aprobación del ejercici
 
 ## 2.6 — Synthesis and reflection / Síntesis y reflexión
 
-**Estado / Status:** CANDIDATE FOR OWNER APPROVAL — 2026-12-28. Diseño de cierre y texto de transición propuesto, no manuscrito definitivo; §§2.1–2.5 aprobados. / Owner approval candidate; closing design and proposed transition passage, not final manuscript.
+**Estado / Status:** APPROVED BY OWNER — 2026-12-28. Diseño de cierre y texto de transición aprobado, no manuscrito definitivo; §§2.1–2.5 aprobados. / Owner approval candidate; closing design and proposed transition passage, not final manuscript.
 
 **Función / Function:** cerrar la contribución propia de CH08 respondiendo a la pregunta conductora aprobada: ¿cómo estructurar una intervención orientada a construir valor sin presuponer qué transformación será valiosa ni que deba ejecutarse? Integrar lo comprendido sobre el marco, arquitectura, principios, ciclo, revisión, decisiones, responsabilidades, herramientas y relación con investigación, sin recapitular nueve apartados ni resolver el ejercicio de nuevo. Transferir el razonamiento a otros sistemas y preparar CH09, ALIGN: establecer la intención de valor, sin desarrollar todavía A1, criterios operacionalizados, condiciones de G0 o protocolo de gobernanza. / Close Chapter 8 by answering its approved guiding question: how can we structure an intervention aimed at constructing value without presuming which transformation will be valuable or that it must be carried out? Integrate the framework, architecture, principles, lifecycle, revision, decisions, responsibilities, tools and relationship with research without summarising each section or repeating the exercise. Support transfer to other systems and prepare Chapter 9, ALIGN: Establishing Value Intent, without developing A1, operationalised criteria, G0 conditions or a governance procedure in advance.
 
@@ -1971,3 +1971,75 @@ The next chapter, **ALIGN: Establishing Value Intent**, develops this condition 
 | Fuentes y siguiente puerta / Sources and next gate | Fuentes rectoras y workflow preservados. La bibliografía interna/no publicada aprobada requiere implementación y verificación antes de redactar. §2.7 es control integral y puerta de autorización de redacción, no resuelta en este paso. |
 
 **Decisión solicitada / Decision requested:** aprobar el diseño de síntesis, las seis ideas, las doce preguntas de reflexión y transferencia, el orden editorial de cierre y el texto de transición bilingüe propuesto a CH09. Tras aprobación registrar §2.6 y proceder a **§2.7 — Verificación integral del diseño y autorización expresa de redacción / Integrated design verification and explicit drafting authorisation**. Este paso no autoriza redacción, producción o integración gráfica, incorporación de bibliografía sin la verificación prevista, cambios de Core o VALUE ni publicación.
+
+### Owner approval of §2.6 / Aprobación de Dirección — 2026-12-28
+
+Dirección respondió «Sí» a la decisión explícita de aprobar el diseño de síntesis, las seis ideas esenciales, las doce preguntas bilingües de reflexión y transferencia, el orden editorial de cierre y la transición a CH09 (v0.14, commit `b85a74d6f96990c05ede45aa3a9e71fd3095a4e7`). Se registra §2.6 como aprobado y se procede a la verificación integral; no se infiere autorización de redacción ni producción. / Owner approved the closing design, six essential ideas, twelve paired questions, closing order and transition, allowing integrated verification only.
+
+## 2.7 — Integrated design verification and explicit drafting authorisation / Verificación integral y autorización expresa de redacción
+
+**Dictamen / Verdict:** PASS documental y de diseño, pendiente de aprobación expresa de Dirección para comenzar la redacción paralela ES/EN. No se ha iniciado el manuscrito ni la producción gráfica. / Documentary and design PASS, awaiting explicit owner authorisation for native parallel ES/EN drafting; no manuscript or graphic production begun.
+
+### 2.7.1 — Verified basis / Base comprobada
+
+Baseline remoto exacto `b85a74d6f96990c05ede45aa3a9e71fd3095a4e7`, rama `strategy/transformational-value-learning`; diseño v0.14 blob `e994028e3b0a71cb784332e36f1e3943e5f255b3`. Comparación desde mapa inicial `f9e37881599b24c12eb45dafd0c311cc9b5e7498`: 14 commits adelante, 0 atrás, diez rutas cambiadas (seis nuevas entradas de glosario bilingüe, terminología, registro de contenidos, diseño y mapa); sin cambio de capítulos anteriores ni fuentes rectoras. / Exact remote baseline; prior chapters and governing sources unchanged over the reviewed interval. Files inspected at baseline:
+
+| Ruta / Path relative to book | Blob |
+|---|---|
+| `metadata/reviews/TV_CH_08_DIDACTIC_DESIGN_v0.1.md` | `e994028e3b0a71cb784332e36f1e3943e5f255b3` |
+| `metadata/reviews/TV_CH_08_SECTION_SOURCE_MAP_v0.1.md` | `8bdea7a3b831b77f48c36225419947fad4d63958` |
+| `../Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md` | `668870ae63d91c97813404f0356a6c639bb5ec75` |
+| `../Business_Translation/VALUE_ARTIFACT_MASTER_SPECS_v0.1.md` | `01330ae01e1265a22c5e4947f620fb883b860af9` |
+| `../Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md` | `8959089a7d9b3ec316137453737476fa85059c14` |
+| `../Business_Translation/TGCV_VALUE_VALUELABOS_IDENTITY_ARCH_v0.1.md` | `938c3e1766f29b0bc6e4b4276ad9d0bfb5f354f2` |
+| `TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md` | `8ce86b165445f593f8f8d6ca3ba40b3a8ba1b220` |
+| `metadata/reviews/TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md` | `f0c066c62cf2034a4eaf573a77d3b3c8dff56fea` |
+| `metadata/terminology.yml` | `10c4d44062619b49f515fbc46d5fd3d681899848` |
+| `metadata/reviews/TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md` | `1611d2c1084ac0b2293cc024df5be880cf7fe3b6` |
+| `references/references.yml` | `c9562274ead4877688595b4035aaf4d4bf63b9a4` |
+| `book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md` | `423c7c19a81ed36aea40aee9645af351c1b7d31f` |
+| `book/en/back-matter/bm-06-references-and-further-reading.md` | `9d96c6472c42637b855ec8d7fb7ba99f88967be9` |
+| `metadata/content-registry.yml` | `e74dffe4b1acd1a7edc5c62953612c22f770c820` |
+| `TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md` | `80f63ba845af428cb27b3d8e949e48f6cc24cd15` |
+| `metadata/reviews/TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md` | `32547614d527ddc4bc7627b50c54867c6985c8fd` |
+| `metadata/reviews/TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md` | `4042e0e764e69af02a014b3194dc57e55fb1c9d2` |
+| `metadata/reviews/TV_VALUE_SOURCE_AUTHORITY_RECONCILIATION_v0.1.md` | `79459ed531ef8b0db42241f4bffbd1060de91bfa` |
+| `glossary/es/oportunidad-de-valor.md` | `81f676407259e10e7d51d89296f4fda09b5a8908` |
+| `glossary/en/value-opportunity.md` | `72ac04d14ccf8d8a02ff1004ba38edb53c615c8f` |
+| `glossary/es/marco-de-construccion-de-valor.md` | `6afe494b03564c78c4c434ae8ee580021cabbbf0` |
+| `glossary/en/value-construction-framework.md` | `26321d0ca13749d2c13b1a05904984c7d60d3382` |
+| `glossary/es/modelo-del-sistema-de-valor.md` | `04571ae7a9cbe0423508f9e458c959c3e5881e60` |
+| `glossary/en/value-system-model.md` | `886be901d1573668266885cadee2fe081b6b36a8` |
+| `TRANSFORMATIONAL_VALUE_LEARNING_MASTER_ARCH_v0.1.md` | `ffcdc37a5dbe0626d79e66c245f0520c6760f9c2` |
+| `metadata/reviews/illustration-validation/PROCEDURE.md` | `09ba3e9226807b2c89105f1a95468a9bce7a8647` |
+| `book/es/part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md` | `7d52a944bda76b818e9720926e32f699185ba63a` |
+| `book/en/part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md` | `f0c10f113674c80fea4da8362ca9843357dc39e2` |
+| `book/es/part-02-designing-value/ch-07-comprender-la-construccion-de-valor.md` | `2577c611838fd2f28fee72f17d790737ad9fc337` |
+| `book/en/part-02-designing-value/ch-07-understanding-value-construction.md` | `9eab2787d7e8755fbd79127025a78b1cf752e1f3` |
+
+### 2.7.2 — Integrated control matrix / Matriz de control integrado
+
+| Control | Resultado / Result |
+|---|---|
+| V01 — Identidad, autoridad y aprobaciones / Identity, authority and approvals | **PASS.** Baseline y mapa v0.3; cuatro documentos de método y reconciliación de autoridad contrastados. Diseño §§2.1–2.6 aprobado, incluidas 9/9 propuestas particulares y las tres definiciones. Las aprobaciones históricas no autorizan anticipadamente producción. / Source authority and approvals checked; production remains separate. |
+| V02 — Coherencia conceptual y científica / Conceptual and scientific coherence | **PASS de diseño.** Conserva las distinciones de CH06 y CH07; VALUE ordena el trabajo metodológico, no prueba eficacia o relación causal. ALIGN como entrada y gobernanza, seis fases, A5 transversal, A3 evolutivo, A7 único, VCF y VSM distintos, CCV/IVS reservados, Value Architecture en evolución, independencia de ValueLabOS. Sin ejecución ACT no autorizada, sin evidencia empírica derivada del caso ficticio, ni nuevos resultados científicos. / Method design only, no scientific validation or unauthorised execution. |
+| V03 — Estructura y objetivos / Structure and learning coverage | **PASS.** 103/103 números y títulos EN de §§7–17 coinciden con estructura y TOC; 9/9 títulos ES/EN de CH08 en diseño y mapa, EN en TOC; nueve objetivos, nueve diseños particulares aprobados. Sin cambio de secuencia ni anticipo de desarrollo de CH09. / Structure, title and objective coverage checked. |
+| V04 — Fuentes, términos y bibliografía / Sources, terms and bibliography | **PASS documental.** 47/47 identificadores y pares registrados; seis nuevas páginas de glosario, definiciones ES de Lifecycle §2 y traducciones EN aprobadas exactas. Los 44 pares anteriores no cambian. Cuatro nuevos registros internos 039–042 incorporados con versión, procedencia exacta y anclas ES/EN; BM-06 y bibliografía sincronizados. Véase mapa v0.4. No atribuirles autoridad científica ni inventar metadatos; acceso y derechos pendientes de resolución antes de publicar. Se retira la clasificación epistémica uniforme de BM-06 porque el apéndice ahora contiene tipos heterogéneos; no cambia ninguna clasificación de fuentes o capítulos. / Glossary and four internal sources registered; source-specific limitations retained. Prior glossary checks carried forward, not repeated individually. |
+| V05 — Hilo conductor / Guiding thread | **PASS de diseño.** Un solo caso ficticio de acceso a citas; contexto, arquitectura de trabajo, artefactos y revisión por evidencia se encadenan, sin simular resultados reales ni resolver intenciones/decisiones que corresponden a capítulos posteriores. Las decisiones de revisar, aplazar o detener son legítimas; avance no obligatorio. / Fictional thread and scope maintained; no mandatory progression or real-world outcome claimed. |
+| V06 — Ilustraciones y accesibilidad / Illustrations and accessibility | **PASS de planificación.** Seis figuras y 12 SVG previstos, seis pares de bocetos Mermaid (12 bloques) con estructura equivalente una vez normalizadas etiquetas; sin producción, asignación de IDs, render o inspección visual realizada aquí. Aplicar procedimiento aprobado, pies, alternativas, legibilidad y paridad al producir. / Plan only; no visual or technical acceptance. |
+| V07 — Ejercicio, síntesis y reflexión / Exercise, synthesis and reflection | **PASS de diseño.** Seis bloques de ejercicio, dos productos, nueve criterios de autoevaluación formativa razonada; seis ideas esenciales y doce preguntas ES/EN, transición a CH09. Ningún instrumento adicional ni repetición del caso como prueba de eficacia. / Approved exercise and closing plan complete; manuscript verification still pending. |
+| V08 — Custodia de anclajes / Transfer custody | **PASS de trazabilidad.** 17/17 destinos primarios presentes e intactos: 9.4, 9.3, 10.4, 14.3, 15.6, 12.5, 13.2, 13.4, 14.2, 14.3, 14.3, 12.6, 16.3, 7.6, 14.3, 14.2, 13.9. Todos OPEN; ninguno primario en CH08; 7.6 parcial conserva obligación 14.3. Sin cierre, cambio de ancla o anticipación de investigación. / All 17 obligations open and preserved. |
+| V09 — Preparación editorial / Editorial readiness | **PASS condicionado a aprobación.** Master y workflow verificados; elaborar objetivos e introducción primero, nativo ES/EN en paralelo, registro y front matter concordantes al crear manuscritos. Referencias legibles enlazadas al apéndice, términos enlazados en uso, sin códigos internos en texto lector. Relectura holística de primer draft completo para completitud, autocontención enriquecida, paridad y calidad editorial, más validación de ilustraciones y enlaces. Aún no hay entrada de capítulo TV-CH-08 ni manuscritos; se difieren a la autorización de redacción. / Drafting readiness only, remaining editorial gates binding. |
+
+Comprobación reproducible de bibliografía: parseo YAML correcto de registro de referencias, registro de contenidos y ambos front matter; 42/42 IDs únicos en registro central, 39/39 IDs BM-06 concordantes con ambas bibliografías, 39 anclas únicas por idioma, 35 previas preservadas y 4 nuevas con sus enlaces fijados a baseline. / YAML parsing and unique identity, old anchor preservation and bilingual anchor/registry checks passed.
+
+**Resultado / Result:** nueve controles favorables dentro de su alcance: 9/9. Las limitaciones explícitas son parte del dictamen; no se declara revisión científica global, validación de manuscrito, de figuras ni permiso de publicación.
+
+### 2.7.3 — Obligaciones de producción y siguiente decisión / Production obligations and next decision
+
+1. Tras aprobación explícita, registrar la decisión en esta rama antes de comenzar objetivos e introducción nativos ES/EN. Registrar ambas rutas y metadatos de alcance; someter la primera unidad a revisión antes de 8.1. / Record authorisation before first paired unit; review before §8.1.
+2. Mantener el diseño, alcance de fuentes y términos aprobados; citar las cuatro fuentes internas mediante títulos, versiones y anclas bilingües, sin códigos internos de investigación en texto lector. Comprobar alcance de cualquier afirmación nueva antes de incorporarla. Resolver acceso y derechos antes de publicación. / Scope, citations, terms and private-source disposition remain binding.
+3. Conservar 17 obligaciones OPEN y las distinciones de Parte I/CH07; no cambiar Core, VALUE, fuentes rectoras, main, web ni publicación. / Preserve transfer custody and governing sources.
+4. Producir e inspeccionar figuras conforme al procedimiento solo en sus puertas correspondientes; realizar relectura completa del primer draft y validación editorial/técnica por pares antes de proponer cierre. / Graphic production and whole-draft review remain separate gates.
+
+**Decisión solicitada / Decision requested:** aprobar el dictamen integral de diseño y autorizar expresamente la redacción bilingüe de Chapter 8 — Introducción a VALUE / Introducing VALUE, comenzando por objetivos de aprendizaje e introducción. / Approve the integrated design verdict and explicitly authorise parallel drafting starting with the learning objectives and introduction.

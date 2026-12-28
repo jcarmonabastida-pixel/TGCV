@@ -1,5 +1,5 @@
 schema_version: 0.1
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 references:
   - id: TV-REF-001
     type: impact_evaluation_report
@@ -462,3 +462,45 @@ references:
     url: "https://plato.stanford.edu/archives/spr2024/entries/legal-econanalysis/"
     language: en
     note: "Official citation metadata verified 2026-12-09; section 6.2, secondary disciplinary background."
+
+  - id: TV-REF-039
+    type: internal_document
+    authors: []
+    year: 2026
+    title: "VALUE — Diseño integrado del estándar metodológico"
+    version: "0.4"
+    document_date: 2026-10-30
+    url: "https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md"
+    language: es
+    note: "Internal methodological document, not a scientific publication. Current methodological authority, §§1–7, 9–13 and 16; not evidence of effectiveness. Date of documented version, not publication date. Exact source blob 668870ae63d91c97813404f0356a6c639bb5ec75; retrospective access to private repository requires authorisation. Publication access and rights remain to be resolved; no DOI or public access claimed. Registered for CH08 under approved source map v0.3."
+
+  - id: TV-REF-040
+    type: internal_document
+    authors: []
+    year: null
+    title: "VALUE — Fichas maestras de artefactos canónicos"
+    version: "0.1"
+    url: "https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_ARTIFACT_MASTER_SPECS_v0.1.md"
+    language: es
+    note: "Internal methodological document, not a scientific publication. Canonical artefact specifications; not certification or evidence of outcomes. No document date or author attribution established. Exact source blob 01330ae01e1265a22c5e4947f620fb883b860af9; retrospective access to private repository requires authorisation. Publication access and rights remain to be resolved; no DOI or public access claimed. Registered for CH08 under approved source map v0.3."
+
+  - id: TV-REF-041
+    type: internal_document
+    authors: []
+    year: null
+    title: "VALUE — Caso ficticio integral: mejora del acceso a citas en una clínica"
+    version: "1.1"
+    url: "https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md"
+    language: es
+    note: "Internal methodological document, not a scientific publication. Exclusively fictional teaching case; no empirical data or validation. No document date or author attribution established. Exact source blob 8959089a7d9b3ec316137453737476fa85059c14; retrospective access to private repository requires authorisation. Publication access and rights remain to be resolved; no DOI or public access claimed. Registered for CH08 under approved source map v0.3."
+
+  - id: TV-REF-042
+    type: internal_document
+    authors: []
+    year: 2026
+    title: "Arquitectura de identidad TGCV–VALUE–ValueLabOS"
+    version: "0.1"
+    document_date: 2026-10-30
+    url: "https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/TGCV_VALUE_VALUELABOS_IDENTITY_ARCH_v0.1.md"
+    language: es
+    note: "Internal methodological document, not a scientific publication. Distinction between identities and scopes; no mandatory software dependency. Date of documented version, not publication date. Exact source blob 938c3e1766f29b0bc6e4b4276ad9d0bfb5f354f2; retrospective access to private repository requires authorisation. Publication access and rights remain to be resolved; no DOI or public access claimed. Registered for CH08 under approved source map v0.3."

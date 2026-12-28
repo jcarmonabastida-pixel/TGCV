@@ -1,7 +1,7 @@
 # Capítulo 8 — Mapa de fuentes, alcance y reconciliación terminológica / Chapter 8 — Source map, scope and terminology reconciliation
 
 **ID:** TV-CH-08-SOURCE-MAP-001  
-**Versión:** 0.3  
+**Versión:** 0.4  
 **Fecha:** 2026-12-28  
 **Estado:** APROBADO POR DIRECCIÓN — mapa de fuentes, alcance y orientación terminológica; autoriza iniciar la propuesta de diseño didáctico, no redacción, registro definitivo de nuevos términos ni publicación.  
 **Baseline:** `09480c5e7e2c7fb04ef5c7e71161c274a83c7563` — cierre editorial bilingüe del capítulo 7, manuscritos v0.15.  
@@ -111,3 +111,16 @@ Dirección respondió «Sí» a la solicitud conjunta explícita de aprobación 
 | C8-TERM-CAND-03 | TV-TERM-047 · modelo del sistema de valor (VSM) / Value System Model (VSM) | [ES](../../glossary/es/modelo-del-sistema-de-valor.md) · [EN](../../glossary/en/value-system-model.md) |
 
 Se conservan literalmente las formulaciones fuente ES (Lifecycle v0.4 §2) y equivalentes EN aprobadas, junto con las distinciones metodológicas y los 44 términos previamente aprobados. Total: 47 pares. Las entradas nuevas no son definiciones Core ni validación científica; su incorporación al manuscrito, las menciones y registro de capítulo se realizarán cuando se autorice la redacción. Value Architecture mantiene nombre/alcance en evolución, CCV e IVS conservan su condición de capacidad objetivo y medición exploratoria; no se crean entradas definitivas para estos tres conceptos en este paso. Los registros metodológicos bibliográficos internos siguen pendientes de incorporación coordinada antes de redactar. No cambia ninguna fuente rectora ni el anclaje de las 17 transferencias, y no se autoriza publicación.
+
+## 10. Cumplimiento de la disposición bibliográfica aprobada / Implementation of approved bibliographic disposition — 2026-12-28
+
+Se incorporan los cuatro documentos metodológicos internos al [registro bibliográfico](../../references/references.yml), [bibliografía ES](../../book/es/back-matter/bm-06-referencias-y-lecturas-adicionales.md) y [EN](../../book/en/back-matter/bm-06-references-and-further-reading.md) y registro de contenidos BM-06. / Four internal methodological documents are registered in the coordinated reference registry, bilingual bibliography and BM-06 content record.
+
+| Referencia | Documento / Document | Versión / Version | Blob de origen / source blob |
+|---|---|---|---|
+| TV-REF-039 | [VALUE — Diseño integrado del estándar metodológico](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md) | 0.4, 2026-10-30 | `668870ae63d91c97813404f0356a6c639bb5ec75` |
+| TV-REF-040 | [VALUE — Fichas maestras de artefactos canónicos](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_ARTIFACT_MASTER_SPECS_v0.1.md) | 0.1 | `01330ae01e1265a22c5e4947f620fb883b860af9` |
+| TV-REF-041 | [VALUE — Caso ficticio integral: mejora del acceso a citas en una clínica](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/VALUE_FICTIONAL_CASE_CLINIC_001_v1.1.md) | 1.1 | `8959089a7d9b3ec316137453737476fa85059c14` |
+| TV-REF-042 | [Arquitectura de identidad TGCV–VALUE–ValueLabOS](https://github.com/jcarmonabastida-pixel/TGCV/blob/b85a74d6f96990c05ede45aa3a9e71fd3095a4e7/05_ASSETS/Business_Translation/TGCV_VALUE_VALUELABOS_IDENTITY_ARCH_v0.1.md) | 0.1, 2026-10-30 | `938c3e1766f29b0bc6e4b4276ad9d0bfb5f354f2` |
+
+Las fechas de 039 y 042 son fechas de versión documentadas, no de publicación; 040 y 041 carecen de fecha documentada. No se inventan autoría, DOI, licencia ni disponibilidad pública. Los cuatro documentos son fuentes de método, especificación, enseñanza ficticia o alcance, no de evidencia científica. Los enlaces y anclas bilingües son estables; antes de publicar se resolverán las condiciones de acceso y derechos. Se mantienen los términos y 17 obligaciones heredadas, sin cambio de destino ni cierre. La autorización de redacción sigue separada. / Documented version dates are not publication dates; no invented authorship, DOI, licence or availability. Resolve access and rights before publication. No transfer changes or drafting authorisation.
