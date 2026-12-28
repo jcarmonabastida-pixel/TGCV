@@ -5,7 +5,7 @@ title: "Introducing VALUE"
 language: en
 content_type: chapter
 status: draft
-version: 0.3
+version: 0.4
 created: 2026-12-28
 updated: 2026-12-28
 authors: []
@@ -283,6 +283,127 @@ Which architectural functions do these descriptions correspond to? How do they r
 **Reasoned answer.** The first description connects purpose and value opportunity without prescribing a solution. The second concerns the VCF: it organises the work. The third concerns the VSM: it represents the system relevant to that work. The overall architecture connects these three functions with decisions, a possible intervention and anticipated outcomes in a revisable manner. The capability and flow perspectives reuse the same model; they do not need independent copies. CCV is what VALUE seeks to develop over time, and IVS is an exploratory proposal for assessing aspects of it, not a requirement for working on the opportunity.
 
 Having related components helps us organise the work, but does not in itself guarantee that the situation is understood rigorously, alternatives are examined appropriately or decisions are justified. The next section examines the principles that guide the use of VALUE.
+
+## 8.3 The principles that guide VALUE
+
+An operational process, a system model and working records help organise an intervention, but they do not in themselves guarantee that the questions asked are relevant, that hypotheses are tested or that a decision is justified. The methodology needs to make explicit the principles that guide that work.
+
+The [integrated VALUE design (version 0.4)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) sets out ten **guiding methodological principles**. These are design commitments of the framework: they guide how we understand a situation, examine alternatives, decide, act when appropriate and learn. They are not demonstrated scientific laws or conditions whose mere fulfilment guarantees value construction.
+
+To help readers understand them, we will present them in four thematic groups, preserving their names and sequence. The groups are not VCF stages. Several principles may guide the same activity or decision at once, and they may be applied again as the system's conditions or available knowledge change.
+
+### Situated understanding
+
+**1. Understand before prescribing.**
+
+Do not choose a solution before understanding the context and the [value opportunity](../../../glossary/en/value-opportunity.md). Prior understanding helps us recognise the need to be addressed, the aspects of the system involved and the questions that remain open. A request for a particular solution may contain a useful hypothesis, but it does not establish that the solution is the most suitable one.
+
+In the fictional clinic, complaints about delays warrant examining when and where they arise, who is affected and what is not yet known about their possible causes. Suspected coordination difficulties are not sufficient grounds for deciding which tool to purchase or which process to modify.
+
+Understanding before prescribing does not mean requiring complete certainty or conducting unlimited analysis. The understanding required depends on the decision to be supported. It may be sufficient to justify a more detailed study but not an intervention. Recognising that distinction allows work to continue without conflating the investigation of a possibility with the selection of a solution.
+
+**2. Value is contextual.**
+
+Specify who considers which outcome valuable, over what time horizon and under which constraints. As we learned in Chapters 6 and 7, describing an outcome as an improvement is not enough: we need to clarify the criteria and perspectives from which it is evaluated, and the conditions in which it has significance.
+
+Suppose that someone proposed evaluating appointment access using average waiting time. A possible reduction in waiting time could be important, but it would not, in itself, answer questions about access for patients with clinical priority, quality of care or staff workload. A single alternative might have different consequences for different [stakeholders](../../../glossary/en/stakeholder.md).
+
+The intention to construct value therefore needs to specify which outcomes matter, whom they affect and which conditions must be preserved. An improvement in one indicator is not assumed to compensate for harm in another. Binding constraints, such as the clinic's clinical prioritisation criteria, do not become negotiable preferences merely because other benefits are being considered.
+
+**3. The system matters.**
+
+Analyse the relevant actors, knowledge, capabilities, relationships, flows and blockages, not isolated departments or technologies alone. System elements may contribute to an outcome through their relationships; the behaviour of the whole cannot be inferred merely from assuming that an individual component performs better.
+
+If requests accumulated at reception in the clinic, we would want to understand the functions performed there, the relationships with administration, the availability of information and the conditions other teams need to satisfy. Acquiring a resource would not demonstrate that the system had developed the [capability](../../../glossary/en/system-capability.md) needed to address the delays.
+
+As we saw in Section 8.2, the [Value System Model (VSM)](../../../glossary/en/value-system-model.md) guides the representation of what is relevant to questions about the opportunity. We do not need to represent the entire clinic or treat every relationship as a demonstrated cause. We need to delimit the system and examine the relationships that may matter to understanding and transforming the situation.
+
+**4. Knowledge must be connected.**
+
+Bring complementary perspectives together and make disagreements and knowledge gaps visible. No individual participant necessarily has access to all the information needed to understand a situation. Connecting knowledge involves relating contributions to the questions guiding the work, retaining their provenance and distinguishing what is documented from what is inferred or assumed.
+
+Those who process appointment requests may contribute knowledge of the reception process; healthcare professionals may contribute knowledge of care conditions and priority rules; and patients may contribute knowledge of the difficulties they encounter and the consequences of waiting. If their perspectives differed on where delays originate, the disagreement should be retained as a question to examine rather than concealed by an apparently conclusive summary.
+
+Bringing participants together or sharing documents does not guarantee shared understanding, identification of all constraints or sufficient evidence. Nor does everyone have the same authority to decide. The aim is to develop a representation that makes contributions, gaps and disagreements intelligible, identifies what needs testing and clarifies what further work is worthwhile.
+
+### Testing and decision-making
+
+**5. Alternatives are hypotheses.**
+
+When proposing an alternative, make explicit what would need to be true for it to contribute to the intended outcomes and what evidence might support or contradict that expectation. A proposal is a possibility for transformation whose behaviour and consequences still need to be examined, not a confirmed prediction.
+
+Suppose someone proposed changing how outstanding appointment requests are followed up. Examining that alternative would involve asking how it might improve access, what capabilities and conditions it would require, what unintended effects might occur and what information would justify reconsidering the hypothesis. If evidence suggested that the difficulty arose from other conditions rather than the follow-up process, the proposal might no longer be justified.
+
+The plausibility of an alternative makes it worth examining; it does not establish that the transformation is accessible, that its outcomes are reachable or that its anticipated value will be realised. Testing should make it possible to retain, modify or reject the alternative, rather than merely collecting arguments in favour of a solution selected in advance.
+
+**6. Decisions must be traceable.**
+
+Record the criteria, evidence, uncertainty, accountable decision-maker and reasons supporting the decision. A traceable decision allows us to reconstruct why it was considered appropriate, what was known at the time, what questions remained open and what activities fall within its scope.
+
+If a decision were made to examine an alternative for following up appointment requests, for instance, it should be clear whether the decision is to investigate its relevance further, authorise development of its design, authorise specified operational preparations or authorise execution of an intervention. These are distinct decisions with distinct responsibilities and conditions. Neither selecting an alternative nor authorising its design is equivalent to authorising execution. Execution authorisation must be explicit, come from the competent authority and specify the work, resources, conditions, safeguards and limits it covers. A limited authorisation cannot be extended by inference.
+
+Documenting a decision does not establish that it is correct. It makes it possible to examine the grounds for it and revisit it when knowledge changes. If information used to justify it proves insufficient, the previous decision should be preserved together with the reasons for revising it and the person responsible. The [artefact specifications (version 0.1)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) establish this retention of provenance, identity, status and history.
+
+Understanding before prescribing and examining alternatives do not require deferring a decision indefinitely. Traceability helps justify the next legitimate action, including reframing, deferring or stopping the work.
+
+### From action to learning
+
+**7. Execution and adoption matter.**
+
+A design or recommendation is not a realised outcome. If an intervention is authorised and undertaken, we need to understand what was actually done, under which conditions, how the change was incorporated into the system's operations and what outcomes were observed.
+
+Consider the hypothetical possibility of introducing an appointment-management tool. Having a documented proposal, purchasing the tool or even installing it would not demonstrate that people use it in their work or that the clinic operates as anticipated. If teams incorporated the tool into their activities, the outcomes would still have to be examined, including what happens to appointment access, clinical-priority access and workload. Adoption itself does not establish that these outcomes are valuable.
+
+This distinction helps relate anticipated value to realised value and examine the intervention's possible effects. It does not mean that every VALUE engagement must culminate in execution. An opportunity may be reframed or rejected on justified grounds, and the team may acquire knowledge while studying it. In that case, we should describe the progress actually made, not outcomes of an intervention that has not been undertaken.
+
+**8. Learning means changing capability.**
+
+The organisational learning that VALUE seeks to support must be capable of informing changes in practices, criteria, tools or relationships, rather than simply accumulating documented information. The aim is to develop the system's ability to act, understand, decide and adapt in future situations.
+
+During the clinic study, participants might discover that they need to distinguish sources of information about delays more clearly. Learning from that finding could lead to revising how records are collected and examined, or how knowledge from different teams is connected. Such learning can occur before a decision to intervene. If an authorised intervention were later undertaken, examining its outcomes and effects could provide another kind of learning, based on what was observed during execution.
+
+It is important to distinguish having information, developing a new understanding and actually changing a system capability. Recording a lesson does not in itself demonstrate that value construction capability (CCV) has changed. We would need to examine how the learning has been incorporated and under which conditions it can be used or renewed in subsequent situations. No particular capability level is presumed to have been attained.
+
+### Supporting tools and limits on claims
+
+**9. Technology and AI support the process.**
+
+Digital tools and artificial intelligence can help organise information, consult records, connect knowledge contributions, formulate questions and examine hypotheses. They do not replace human verification, judgement or responsibility. Their use should preserve the provenance of claims incorporated into the work and allow those claims to be reviewed.
+
+If an AI tool were used in the clinic to summarise information about delays, its response might help identify questions worth investigating. Before incorporating a conclusion into the VSM or using it to support a decision, however, we would need to examine its provenance, check that it represents the available information accurately and recognise possible errors or gaps. A tool-generated response does not itself establish the cause of the delays or confer authority to decide what to do. In particular, work on appointment management does not imply automating clinical decisions or changing clinical priority rules.
+
+The methodology can be applied without specific software. The role of technology depends on its contribution to the functions of the work, without reducing VALUE's operations to the features of a product. Later we will examine how to use manual and digital working media coherently.
+
+**10. Claims must not exceed the evidence.**
+
+Do not assume that having more information, alternatives or capabilities automatically produces greater value, or assert causal relationships without appropriate evaluation. Distinguish what is observed, what is reasonably inferred, what is assumed or anticipated and what remains unknown.
+
+If, in a hypothetical scenario following an authorised intervention, waiting times in the clinic decreased, that observation would not be sufficient to attribute the improvement to the intervention. We would need to examine what was measured, against which reference situation, whether conditions were comparable and what other explanations might contribute to the change. The outcome would also need to be evaluated from relevant perspectives and against relevant criteria, including whether clinical priority and working conditions had been preserved.
+
+A lack of information about harm is not evidence that no harm exists. The strength of a claim should match the knowledge and evidence available. Applying VALUE does not in itself establish that the framework produced an outcome, just as the outcomes of an intervention are not sufficient to validate TGCV's scientific hypotheses.
+
+### Check your understanding
+
+Imagine a meeting about the fictional clinic. One participant says:
+
+> “Since there have been complaints and coordination is suspected, let's purchase a new tool; an AI-generated summary confirms it is the best option, so once we agree on it we can announce that access has improved.”
+
+Another participant asks about possible effects on clinical priority and workload and acknowledges that the quality of available records is unknown.
+
+Identify at least four relevant VALUE principles, explain which claims are unsupported and suggest how you would reframe the next step without introducing additional assumptions.
+
+**Reasoned answer.** The principles complement one another and reveal several problems in the reasoning:
+
+- **Understanding the system and connecting knowledge (principles 1, 3 and 4).** Complaints and the suspected coordination difficulty do not establish the cause of the delays. Information needs to be gathered and examined, including relevant perspectives and the quality of the records.
+- **Contextual value (principle 2).** Clarify what improving access means for the people affected, over what timeframe and under which conditions; preserve clinical priority, quality of care and a sustainable workload.
+- **Alternatives as hypotheses (principle 5).** The suggested tool is a possibility to examine, not a predetermined solution. Identify what would need to be true for it to contribute to the purpose.
+- **Technological support and evidence (principles 9 and 10).** An AI-generated summary does not itself confirm that the tool is appropriate. Its claims need to be checked against sources and evidence relevant to the situation.
+- **Traceable decision-making (principle 6).** Justify the proposed further inquiry or possible design work, what knowledge is missing, who may decide and what is actually authorised.
+- **Execution, adoption and learning (principles 7 and 8).** Agreeing to purchase a tool does not demonstrate adoption, an observed outcome or a change in capability. Learning can take place while investigating the opportunity, without having executed an intervention.
+
+A reasonable next action would be to frame and understand the opportunity better, examine the available information and determine what evidence is missing to justify a decision. We cannot yet conclude that the tool should be purchased or claim that access has improved. The example shows how all ten principles can guide the work together, rather than belonging exclusively to particular phases.
+
+Having understood the methodological principles that guide VALUE, we need to examine how the [VCF](../../../glossary/en/value-construction-framework.md) organises questions, records, the working process and decisions. That is the purpose of the next section.
 
 ## References
 

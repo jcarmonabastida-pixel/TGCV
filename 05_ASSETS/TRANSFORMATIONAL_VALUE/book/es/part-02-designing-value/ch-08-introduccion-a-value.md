@@ -5,7 +5,7 @@ title: "Introducción a VALUE"
 language: es
 content_type: chapter
 status: draft
-version: 0.3
+version: 0.4
 created: 2026-12-28
 updated: 2026-12-28
 authors: []
@@ -283,6 +283,127 @@ Considera estas tres descripciones del trabajo que podría realizarse en la clí
 **Respuesta razonada.** La primera descripción relaciona el propósito y la oportunidad de valor, sin prescribir una solución. La segunda corresponde al VCF: organiza el trabajo. La tercera corresponde al VSM: representa el sistema pertinente a ese trabajo. La arquitectura de conjunto conecta las tres funciones con las decisiones, la posible intervención y los resultados esperados de forma revisable. Las perspectivas de capacidades y flujos reutilizan un mismo modelo; no necesitan copias independientes. La CCV es lo que VALUE pretende desarrollar a través del tiempo y el IVS es una propuesta exploratoria para evaluar aspectos de ella, que no es obligatoria para trabajar sobre la oportunidad.
 
 Disponer de componentes relacionados nos ayuda a organizar el trabajo, pero no garantiza por sí solo que se comprenda la situación con rigor, se contrasten las alternativas adecuadamente o se adopten decisiones justificadas. En el apartado siguiente examinaremos los principios que orientan la utilización de VALUE.
+
+## 8.3 Los principios que orientan VALUE
+
+Disponer de un proceso operativo, un modelo del sistema y registros de trabajo ayuda a organizar una intervención, pero no garantiza que las preguntas formuladas sean pertinentes, que se contrasten las hipótesis o que una decisión esté justificada. La metodología necesita explicitar los principios que orientan ese trabajo.
+
+El [diseño integrado de VALUE (versión 0.4)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039) enuncia diez **principios metodológicos de referencia**. Son compromisos de diseño del marco: orientan la manera de comprender una situación, contrastar las alternativas, decidir, actuar cuando corresponda y aprender. No son leyes científicas demostradas ni condiciones cuyo mero cumplimiento garantice construir valor.
+
+Para facilitar su comprensión, los presentaremos en cuatro grupos temáticos, respetando su denominación y orden. Los grupos no constituyen etapas del VCF: varios principios pueden orientar simultáneamente una misma actividad o decisión, y es posible volver a aplicarlos cuando cambien las condiciones o el conocimiento del sistema.
+
+### Comprensión situada
+
+**1. Comprender antes de prescribir.**
+
+No elegir una solución antes de entender el contexto y la [oportunidad de valor](../../../glossary/es/oportunidad-de-valor.md). La comprensión previa permite reconocer qué necesidad se pretende satisfacer, qué aspectos del sistema están implicados y qué cuestiones siguen abiertas. Una petición de solución puede contener una hipótesis útil, pero no constituye evidencia de que esa solución sea la más adecuada.
+
+En la clínica ficticia, las quejas por las demoras justifican examinar cuándo y dónde se producen, a quiénes afectan y qué se desconoce sobre sus posibles causas. La sospecha de problemas de coordinación no basta para decidir qué herramienta contratar o qué proceso modificar.
+
+Comprender antes de prescribir no significa exigir certeza completa ni análisis ilimitado. El grado de comprensión necesario depende de la decisión que se pretende fundamentar. Puede ser suficiente para justificar un estudio más detallado y no para justificar una intervención. Reconocer esa diferencia permite continuar el trabajo sin confundir la investigación de una posibilidad con la selección de una solución.
+
+**2. El valor es contextual.**
+
+Especificar quién considera valioso qué resultado, en qué horizonte temporal y con qué restricciones. Como aprendimos en los capítulos 6 y 7, no basta con designar un resultado como mejora: es necesario precisar los criterios y las perspectivas desde las que se valora, y las condiciones en las que tendría significado.
+
+Imaginemos que se propusiera evaluar el acceso a las citas mediante el tiempo medio de espera. Su posible reducción podría ser importante, pero no respondería por sí sola a preguntas sobre el acceso de pacientes con prioridad clínica, la calidad de la atención o la carga de trabajo del personal. Incluso sería posible que una misma alternativa tuviese consecuencias distintas para diferentes [partes interesadas](../../../glossary/es/parte-interesada.md).
+
+Por ello, la intención de construir valor debe explicitar qué resultados interesan, a qué grupos afectan y qué condiciones deben preservarse. No se presupone que una mejora en un indicador compense un perjuicio en otro. Las restricciones vinculantes, como los criterios clínicos de priorización de la clínica, no se convierten en preferencias negociables por el hecho de considerar otros beneficios.
+
+**3. El sistema importa.**
+
+Analizar actores, conocimiento, capacidades, relaciones, flujos y bloqueos pertinentes, no solo departamentos o tecnologías aisladas. Los elementos de un sistema pueden contribuir a un resultado a través de sus relaciones; no podemos deducir el comportamiento del conjunto de suponer que un único componente funciona mejor.
+
+En la clínica, si las solicitudes se acumulasen en recepción, interesaría comprender tanto las funciones que allí se realizan como las relaciones con administración, la disponibilidad de información y las condiciones que otros equipos deben satisfacer. La adquisición de un recurso no demostraría que el sistema ha desarrollado la [capacidad](../../../glossary/es/capacidad-del-sistema.md) necesaria para resolver las demoras.
+
+Como vimos en 8.2, el [modelo del sistema de valor (VSM)](../../../glossary/es/modelo-del-sistema-de-valor.md) orienta la representación de aquello que es pertinente para comprender las preguntas de la oportunidad. No necesitamos representar toda la clínica ni considerar cada relación como una causa demostrada. Necesitamos delimitar el sistema y contrastar las relaciones que podrían ser relevantes para explicar y transformar la situación.
+
+**4. El conocimiento debe conectarse.**
+
+Facilitar la conexión entre perspectivas complementarias y hacer visibles los desacuerdos y las lagunas de conocimiento. Ningún participante tiene necesariamente acceso a toda la información necesaria para comprender una situación. Conectar conocimiento implica relacionar aportaciones con las preguntas del trabajo, conservar su procedencia y distinguir lo que está documentado de lo que se ha inferido o supuesto.
+
+Las personas que tramitan las solicitudes de citas podrían aportar conocimiento sobre el proceso de recepción; los profesionales sanitarios, sobre las condiciones asistenciales y las reglas de prioridad; y los pacientes, sobre las dificultades que encuentran y las consecuencias de la espera. Si estas perspectivas discreparan acerca de dónde se originan los retrasos, el desacuerdo debería conservarse como cuestión a examinar, en lugar de ocultarlo mediante una síntesis que parezca concluyente.
+
+Reunir participantes o compartir documentación no garantiza que exista una comprensión común, que se hayan identificado todas las restricciones ni que la evidencia sea suficiente. Tampoco todos los participantes tienen la misma autoridad para tomar decisiones. Interesa construir una representación que permita comprender aportaciones, lagunas y desacuerdos, identificar aquello que necesita contraste y determinar qué trabajo adicional merece realizarse.
+
+### Contraste y decisión
+
+**5. Las alternativas son hipótesis.**
+
+Al formular una alternativa, explicitar qué tendría que ser cierto para que contribuyese a los resultados deseados y qué evidencia podría respaldar o contradecir esa expectativa. Una propuesta es una posibilidad de transformación cuyo comportamiento y consecuencias aún necesitan contrastarse, no una predicción confirmada.
+
+Supongamos que alguien propusiera modificar la forma de seguir las solicitudes de citas pendientes. Para examinar esa alternativa habría que preguntarse cómo podría contribuir a mejorar el acceso, qué capacidades y condiciones requeriría, qué efectos no deseados podrían aparecer y qué información permitiría reconsiderar la hipótesis. Si las evidencias mostraran que la dificultad se encuentra en otras condiciones y no en el seguimiento de solicitudes, la propuesta podría dejar de estar justificada.
+
+La plausibilidad de una alternativa permite estudiarla; no demuestra que la transformación sea accesible, que sus resultados sean alcanzables o que su valor esperado vaya a realizarse. El contraste debe permitir mantener, modificar o descartar la alternativa, no limitarse a buscar argumentos favorables a una solución elegida de antemano.
+
+**6. La decisión debe ser trazable.**
+
+Registrar los criterios, la evidencia, las incertidumbres, quién decide y las razones que fundamentan la decisión. Una decisión trazable permite reconstruir por qué se consideró apropiada, qué se sabía en ese momento, qué cuestiones permanecían abiertas y qué actividades están comprendidas en su alcance.
+
+Si se decidiera examinar una alternativa de seguimiento de citas, por ejemplo, debería quedar claro si se ha acordado seguir investigando su pertinencia, si se autoriza desarrollar su diseño, si se autorizan determinados preparativos operativos o si se autoriza ejecutar una intervención. Son decisiones distintas, con responsabilidades y condiciones también distintas. Ni seleccionar una alternativa ni autorizar su diseño equivale a autorizar su ejecución. La autorización de ejecución debe ser explícita, proceder de la autoridad competente y precisar qué trabajo, recursos, condiciones, salvaguardas y límites abarca. Una autorización limitada no permite ampliar el alcance por inferencia.
+
+Documentar una decisión no demuestra que sea correcta. Hace posible examinar su fundamento y revisarla cuando cambie el conocimiento. Si se descubre que la información utilizada para justificarla no era suficiente, deberá conservarse la decisión anterior junto con las razones y la responsabilidad de su revisión. Las [especificaciones de los artefactos (versión 0.1)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040) establecen esta conservación de procedencia, identidad, estado e historial.
+
+Comprender antes de prescribir y contrastar las alternativas no obliga a aplazar indefinidamente una decisión. La trazabilidad permite justificar cuál es la siguiente actuación legítima, incluso cuando esta consiste en reformular, aplazar o detener el trabajo.
+
+### De la acción al aprendizaje
+
+**7. La ejecución y la adopción cuentan.**
+
+Un diseño o recomendación no equivale a un resultado realizado. Si se autoriza y lleva a cabo una intervención, interesa comprender qué se hizo efectivamente, bajo qué condiciones, cómo se incorporó el cambio al funcionamiento del sistema y qué resultados se observaron.
+
+Consideremos la posibilidad hipotética de introducir una herramienta de gestión de citas. Que exista una propuesta documentada, que se adquiera la herramienta o incluso que se instale no demostraría que las personas la utilizan en su trabajo ni que el funcionamiento de la clínica haya cambiado en la forma esperada. Si los equipos la incorporasen a sus actividades, todavía habría que examinar los resultados, por ejemplo, qué sucede con el acceso a las citas, la atención prioritaria y la carga de trabajo. La adopción tampoco prueba por sí sola que esos resultados sean valiosos.
+
+Esta distinción es importante para relacionar el valor esperado con el valor realizado y para examinar los posibles efectos de la intervención. No significa que todo trabajo realizado con VALUE deba culminar en una ejecución. Una oportunidad puede reformularse o descartarse de manera justificada, y el equipo puede adquirir conocimiento durante su estudio. En tal caso, se describirán los avances efectivamente realizados, no resultados de una intervención que no se ha ejecutado.
+
+**8. Aprender significa cambiar capacidad.**
+
+El aprendizaje organizativo que se pretende promover mediante VALUE debe poder traducirse en cambios de prácticas, criterios, herramientas o relaciones, no limitarse a acumular información documentada. El propósito es desarrollar la capacidad del sistema para actuar, comprender, decidir y adaptarse en situaciones futuras.
+
+En el estudio de la clínica, podría descubrirse que los participantes necesitan distinguir mejor las fuentes de información sobre demoras. Aprender de esa constatación podría llevar a revisar cómo se reúnen y contrastan los registros o cómo se relacionan los conocimientos de los equipos. Ese aprendizaje puede producirse antes de decidir una intervención. Si posteriormente se realizara una intervención autorizada, el examen de sus resultados y efectos podría aportar otro tipo de aprendizaje, basado en lo observado durante su realización.
+
+Conviene distinguir disponer de información, comprender algo nuevo y modificar efectivamente una capacidad del sistema. Documentar una lección no demuestra por sí mismo que la capacidad de construcción de valor (CCV) haya cambiado. Habría que examinar cómo se ha incorporado lo aprendido y bajo qué condiciones puede utilizarse o renovarse en situaciones posteriores. No se presupone que se haya alcanzado un nivel de capacidad concreto.
+
+### Apoyos y límites de las afirmaciones
+
+**9. La tecnología y la IA apoyan el proceso.**
+
+Las herramientas digitales y la inteligencia artificial pueden ayudar a organizar información, consultar registros, relacionar aportaciones de conocimiento, formular preguntas y examinar hipótesis. No sustituyen la verificación, el juicio ni la responsabilidad de las personas que intervienen. Su utilización debe conservar la procedencia de las afirmaciones que se incorporan al trabajo y permitir su revisión.
+
+Si en la clínica se utilizara una herramienta de IA para sintetizar información sobre las demoras, su respuesta podría ayudar a identificar cuestiones que merece la pena investigar. Sin embargo, antes de incorporar una conclusión al VSM o utilizarla para fundamentar una decisión, habría que examinar de dónde procede, comprobar que representa correctamente la información disponible y reconocer sus posibles errores o lagunas. Una respuesta generada por una herramienta no acredita por sí misma la causa de las demoras ni concede autoridad para decidir qué hacer. En especial, trabajar sobre la gestión de citas no implica automatizar decisiones clínicas ni alterar sus criterios de prioridad.
+
+La metodología puede aplicarse sin software específico. El papel de la tecnología depende de cómo contribuya a las funciones del trabajo, sin reducir las operaciones de VALUE a las características de un producto. Estudiaremos más adelante cómo utilizar soportes manuales y digitales de manera coherente.
+
+**10. Las afirmaciones no exceden la evidencia.**
+
+No asumir que disponer de más información, alternativas o capacidades produce automáticamente más valor, ni establecer relaciones causales sin evaluación adecuada. Es necesario distinguir lo que se observa, lo que se infiere razonadamente, lo que se supone o se espera y lo que se desconoce.
+
+Si, en un escenario hipotético posterior a una intervención autorizada, los tiempos de espera de la clínica disminuyeran, esa observación no bastaría para atribuir la mejora a la intervención. Habría que examinar qué se ha medido, respecto de qué situación de referencia, si las condiciones son comparables y qué otras explicaciones podrían contribuir al cambio. También habría que valorar ese resultado desde las perspectivas y criterios pertinentes; por ejemplo, examinar si se han preservado la prioridad clínica y las condiciones de trabajo.
+
+La ausencia de información sobre un perjuicio tampoco constituye evidencia de que el perjuicio no exista. La fuerza de una afirmación debe corresponder al conocimiento y a la evidencia disponibles. El mero uso de VALUE no prueba que el marco haya producido un resultado, del mismo modo que los resultados de una intervención no bastan para validar las hipótesis científicas de TGCV.
+
+### Comprueba tu comprensión
+
+Imagina una reunión sobre la clínica ficticia. Una persona plantea:
+
+> «Como ha habido quejas y sospechamos problemas de coordinación, contratemos una herramienta nueva; una síntesis generada por IA confirma que esa es la mejor opción, así que, una vez acordada, podemos anunciar que hemos mejorado el acceso».
+
+Otra persona pregunta qué efectos tendría sobre la prioridad clínica y la carga de trabajo, y admite que no conoce la calidad de los registros disponibles.
+
+Identifica al menos cuatro principios de VALUE que sean relevantes, explica qué afirmaciones no están respaldadas y plantea cómo reformularías el siguiente paso sin introducir nuevos supuestos.
+
+**Respuesta razonada.** Los principios se complementan y permiten distinguir varios problemas en el razonamiento:
+
+- **Comprensión del sistema y conexión de conocimiento (principios 1, 3 y 4).** Las quejas y la sospecha de dificultades de coordinación no demuestran la causa de las demoras. Habría que recabar y contrastar información, incluyendo las perspectivas pertinentes y la calidad de los registros.
+- **Valor contextual (principio 2).** Precisar qué significa mejorar el acceso para las partes afectadas, en qué horizonte y bajo qué condiciones; preservar la prioridad clínica, la calidad asistencial y una carga de trabajo sostenible.
+- **Alternativas como hipótesis (principio 5).** La herramienta sugerida es una posibilidad que debe examinarse, no una solución seleccionada de antemano. Habría que explicitar qué tendría que ser cierto para que contribuyera al propósito.
+- **Apoyo tecnológico y evidencia (principios 9 y 10).** Una síntesis generada por IA no confirma por sí sola que la herramienta sea adecuada. Sus afirmaciones deben contrastarse con fuentes y evidencia correspondientes a la situación.
+- **Decisión trazable (principio 6).** Justificar qué indagación o eventual trabajo de diseño se propone, qué conocimiento falta, quién puede decidir y qué se autoriza exactamente.
+- **Ejecución, adopción y aprendizaje (principios 7 y 8).** Acordar la compra de una herramienta no demuestra su adopción, un resultado observado ni un cambio de capacidad. Es posible aprender durante el estudio de la oportunidad sin haber realizado la intervención.
+
+Una siguiente actuación razonable sería delimitar y comprender mejor la oportunidad, contrastar la información disponible y determinar qué evidencia falta para justificar una decisión. No se puede todavía concluir que deba adquirirse la herramienta, ni afirmar que se ha mejorado el acceso. El ejemplo muestra que los diez principios pueden orientar conjuntamente el trabajo, sin establecer una correspondencia exclusiva con fases determinadas.
+
+Una vez entendido qué criterios metodológicos orientan VALUE, necesitamos examinar de qué manera el [VCF](../../../glossary/es/marco-de-construccion-de-valor.md) organiza las preguntas, los registros, el proceso de trabajo y las decisiones. Ese será el propósito del apartado siguiente.
 
 ## Referencias
 
