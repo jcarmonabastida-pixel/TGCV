@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Mismo excedente, diferentes repartos</title>
+<desc id="desc">Dos barras en escala común suman 120 unidades monetarias. El reparto A1 asigna 50 al comprador, 45 a la empresa y 25 al proveedor; A2 asigna 65, 20 y 35, respectivamente. W=160 y O=40 no cambian, pero P y R pasan de 110 y 65 a 95 y 75. No se afirma equidad ni equilibrio.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="590" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Mismo excedente, diferentes repartos</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="90" width="1020" height="95" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="125" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Caso A · Cadena económica simplificada</text>
+<text x="550.0" y="156" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">W = 160 · O = 40 · V = 120 unidades monetarias</text>
+<text x="40" y="266" text-anchor="start" font-size="28" font-weight="600" fill="#242B31">A1</text>
+<text x="40" y="294" text-anchor="start" font-size="19" font-weight="400" fill="#52616B">P = 110 · R = 65</text>
+<rect x="225" y="234" width="320.83" height="78" rx="0" fill="#176B78" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="385.4166666666667" y="266" text-anchor="middle" font-size="22" font-weight="500" fill="#FFFFFF">Comprador</text>
+<text x="385.4166666666667" y="294" text-anchor="middle" font-size="26" font-weight="600" fill="#FFFFFF">50</text>
+<rect x="545.83" y="234" width="288.75" height="78" rx="0" fill="#9C542F" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="690.2083333333334" y="266" text-anchor="middle" font-size="22" font-weight="500" fill="#FFFFFF">Empresa</text>
+<text x="690.2083333333334" y="294" text-anchor="middle" font-size="26" font-weight="600" fill="#FFFFFF">45</text>
+<rect x="834.58" y="234" width="160.42" height="78" rx="0" fill="#52616B" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="914.7916666666667" y="266" text-anchor="middle" font-size="22" font-weight="500" fill="#FFFFFF">Proveedor</text>
+<text x="914.7916666666667" y="294" text-anchor="middle" font-size="26" font-weight="600" fill="#FFFFFF">25</text>
+<text x="1037" y="282" text-anchor="middle" font-size="23" font-weight="600" fill="#242B31">120</text>
+<text x="40" y="400" text-anchor="start" font-size="28" font-weight="600" fill="#242B31">A2</text>
+<text x="40" y="428" text-anchor="start" font-size="19" font-weight="400" fill="#52616B">P = 95 · R = 75</text>
+<rect x="225" y="368" width="417.08" height="78" rx="0" fill="#176B78" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="433.5416666666667" y="400" text-anchor="middle" font-size="22" font-weight="500" fill="#FFFFFF">Comprador</text>
+<text x="433.5416666666667" y="428" text-anchor="middle" font-size="26" font-weight="600" fill="#FFFFFF">65</text>
+<rect x="642.08" y="368" width="128.33" height="78" rx="0" fill="#9C542F" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="706.25" y="400" text-anchor="middle" font-size="22" font-weight="500" fill="#FFFFFF">Empresa</text>
+<text x="706.25" y="428" text-anchor="middle" font-size="26" font-weight="600" fill="#FFFFFF">20</text>
+<rect x="770.42" y="368" width="224.58" height="78" rx="0" fill="#52616B" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="882.7083333333334" y="400" text-anchor="middle" font-size="22" font-weight="500" fill="#FFFFFF">Proveedor</text>
+<text x="882.7083333333334" y="428" text-anchor="middle" font-size="26" font-weight="600" fill="#FFFFFF">35</text>
+<text x="1037" y="416" text-anchor="middle" font-size="23" font-weight="600" fill="#242B31">120</text>
+<path d="M225 453 H995" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M225.0 453 v8" fill="none" stroke="#52616B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="225.0" y="485" text-anchor="middle" font-size="20" font-weight="400" fill="#52616B">0</text>
+<path d="M417.5 453 v8" fill="none" stroke="#52616B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="417.5" y="485" text-anchor="middle" font-size="20" font-weight="400" fill="#52616B">30</text>
+<path d="M610.0 453 v8" fill="none" stroke="#52616B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="610.0" y="485" text-anchor="middle" font-size="20" font-weight="400" fill="#52616B">60</text>
+<path d="M802.5 453 v8" fill="none" stroke="#52616B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="802.5" y="485" text-anchor="middle" font-size="20" font-weight="400" fill="#52616B">90</text>
+<path d="M995.0 453 v8" fill="none" stroke="#52616B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="995.0" y="485" text-anchor="middle" font-size="20" font-weight="400" fill="#52616B">120</text>
+<text x="550" y="525" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Los precios negociados cambian el reparto, no el excedente, bajo los supuestos del modelo.</text>
+</g></svg>

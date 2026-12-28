@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="780" viewBox="0 0 1100 780" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">From understanding value to a justified next decision</title>
+<desc id="desc">Faced with the hypothetical question of how to obtain timely, adequate diagnostic information, one panel gathers outcome, affected parties, criteria, horizon and capabilities; another gathers alternatives A and B and the no-change reference, consequences, risks, continuation, evidence and assumptions. Both lead to considering which next step is justified: understand more, reframe, consider design or defer/not intervene. No intervention is selected or authorised.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="780" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">From understanding value to a justified next decision</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="90" width="1020" height="88" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="125" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">How can adequate diagnostic information be available in time?</text>
+<text x="550.0" y="156" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Hypothetical pipe-inspection case</text>
+<rect x="40" y="203" width="500" height="210" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="290.0" y="238" text-anchor="middle" font-size="27" font-weight="600" fill="#176B78">What guides an intervention</text>
+<text x="290.0" y="271" text-anchor="middle" font-size="24" font-weight="400" fill="#242B31">Outcome and affected parties</text>
+<text x="290.0" y="301" text-anchor="middle" font-size="24" font-weight="400" fill="#242B31">Criteria and horizon</text>
+<text x="290.0" y="331" text-anchor="middle" font-size="24" font-weight="400" fill="#242B31">Capabilities and conditions</text>
+<rect x="560" y="203" width="500" height="210" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="810.0" y="238" text-anchor="middle" font-size="27" font-weight="600" fill="#176B78">What remains to be examined</text>
+<text x="810.0" y="271" text-anchor="middle" font-size="24" font-weight="400" fill="#242B31">A/B and unchanged reference</text>
+<text x="810.0" y="301" text-anchor="middle" font-size="24" font-weight="400" fill="#242B31">Effects, risks and continuation</text>
+<text x="810.0" y="331" text-anchor="middle" font-size="24" font-weight="400" fill="#242B31">Evidence and assumptions</text>
+<path d="M290 413 V434 H550 V450 M810 413 V434 H550" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<rect x="40" y="453" width="1020" height="70" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="488" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Which next step can be justified?</text>
+<rect x="40" y="556" width="240" height="100" rx="12" fill="#F4F6F7" stroke="#52616B" stroke-width="1.6"/>
+<text x="160.0" y="591" text-anchor="middle" font-size="24" font-weight="600" fill="#52616B">Increase</text>
+<text x="160.0" y="621" text-anchor="middle" font-size="24" font-weight="600" fill="#52616B">understanding</text>
+<rect x="300" y="556" width="240" height="100" rx="12" fill="#F4F6F7" stroke="#52616B" stroke-width="1.6"/>
+<text x="420.0" y="591" text-anchor="middle" font-size="24" font-weight="600" fill="#52616B">Reframe the</text>
+<text x="420.0" y="621" text-anchor="middle" font-size="24" font-weight="600" fill="#52616B">opportunity</text>
+<rect x="560" y="556" width="240" height="100" rx="12" fill="#F4F6F7" stroke="#52616B" stroke-width="1.6"/>
+<text x="680.0" y="591" text-anchor="middle" font-size="24" font-weight="600" fill="#52616B">Consider a</text>
+<text x="680.0" y="621" text-anchor="middle" font-size="24" font-weight="600" fill="#52616B">candidate design</text>
+<rect x="820" y="556" width="240" height="100" rx="12" fill="#F4F6F7" stroke="#52616B" stroke-width="1.6"/>
+<text x="940.0" y="591" text-anchor="middle" font-size="24" font-weight="600" fill="#52616B">Defer or not</text>
+<text x="940.0" y="621" text-anchor="middle" font-size="24" font-weight="600" fill="#52616B">intervene</text>
+<text x="550" y="700" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Options have no order or priority. Considering or selecting does not authorise design or execution.</text>
+</g></svg>

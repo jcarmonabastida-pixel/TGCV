@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="820" viewBox="0 0 1100 820" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Mantener beneficios y renovar capacidades</title>
+<desc id="desc">Una inspección inicial hipotética y un periodo posterior de nuevas inspecciones se comparan en tres dimensiones: utilidad y continuidad de resultados, condiciones y consecuencias de mantenerlos, y capacidad para producir nuevos resultados valiosos. En el periodo posterior se plantean preguntas sobre mantenimiento, costes, riesgos, aprendizaje y renovación que requieren evidencia. La mejora inicial no acredita continuidad futura ni capacidad renovada.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="820" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Mantener beneficios y renovar capacidades</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="90" width="1020" height="85" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="125" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Resultado inicial hipotético: información adecuada a tiempo</text>
+<text x="550.0" y="156" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Si se confirmara mediante evidencia</text>
+<rect x="280" y="197" width="374" height="98" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="467.0" y="232" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">H1 · Inspección y decisión</text>
+<text x="467.0" y="264" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">inicial</text>
+<rect x="670" y="197" width="390" height="98" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="865.0" y="232" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">H2 · Nuevas inspecciones y</text>
+<text x="865.0" y="264" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">mantenimiento</text>
+<rect x="40" y="308" width="224" height="110" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="152.0" y="340" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">Resultado y</text>
+<text x="152.0" y="368" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">beneficio</text>
+<rect x="280" y="308" width="374" height="110" rx="12" fill="#F4F6F7" stroke="#B7C7CA" stroke-width="1.6"/>
+<text x="467.0" y="340" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">¿Utilidad de la información para</text>
+<text x="467.0" y="368" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">esta decisión?</text>
+<rect x="670" y="308" width="390" height="110" rx="12" fill="#F4F6F7" stroke="#B7C7CA" stroke-width="1.6"/>
+<text x="865.0" y="340" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">¿Sigue siendo pertinente? ¿Nuevas</text>
+<text x="865.0" y="368" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">necesidades y resultados?</text>
+<rect x="40" y="430" width="224" height="110" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="152.0" y="462" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">Condiciones y</text>
+<text x="152.0" y="490" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">consecuencias</text>
+<rect x="280" y="430" width="374" height="110" rx="12" fill="#F4F6F7" stroke="#B7C7CA" stroke-width="1.6"/>
+<text x="467.0" y="462" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">¿Medios, coordinación, costes y</text>
+<text x="467.0" y="490" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">condiciones pertinentes?</text>
+<rect x="670" y="430" width="390" height="110" rx="12" fill="#F4F6F7" stroke="#B7C7CA" stroke-width="1.6"/>
+<text x="865.0" y="462" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">¿Mantenimiento, recursos, cambios,</text>
+<text x="865.0" y="490" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">riesgos y efectos?</text>
+<rect x="40" y="552" width="224" height="110" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="152.0" y="584" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">Capacidad de</text>
+<text x="152.0" y="612" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">volver a construir</text>
+<text x="152.0" y="640" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">valor</text>
+<rect x="280" y="552" width="374" height="110" rx="12" fill="#F4F6F7" stroke="#B7C7CA" stroke-width="1.6"/>
+<text x="467.0" y="584" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">¿Qué contribuciones hacen falta</text>
+<text x="467.0" y="612" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">para esta inspección?</text>
+<rect x="670" y="552" width="390" height="110" rx="12" fill="#F4F6F7" stroke="#B7C7CA" stroke-width="1.6"/>
+<text x="865.0" y="584" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">¿Conservar, aprender, renovar y</text>
+<text x="865.0" y="612" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">comprobar capacidades?</text>
+<rect x="40" y="686" width="1020" height="65" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="550.0" y="721" text-anchor="middle" font-size="24" font-weight="600" fill="#9C542F">Nueva evidencia o cambio de contexto: revisar valoración y capacidades</text>
+<text x="550" y="789" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Una mejora inicial no demuestra continuidad futura ni capacidad renovada.</text>
+</g></svg>

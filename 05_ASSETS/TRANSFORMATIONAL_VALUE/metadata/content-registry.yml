@@ -376,7 +376,16 @@ content:
       - TV-TERM-042
       - TV-TERM-043
       - TV-TERM-044
-    assets: []
+    assets:
+      - TV-DIA-091
+      - TV-DIA-092
+      - TV-DIA-093
+      - TV-DIA-094
+      - TV-DIA-095
+      - TV-DIA-096
+      - TV-DIA-097
+      - TV-DIA-098
+      - TV-DIA-099
     references:
       - TV-REF-007
       - TV-REF-012
@@ -406,6 +415,8 @@ content:
     # 2026-12-28: owner approved paired synthesis, reflection/transfer questions, transition and first complete textual draft v0.14 at c49fe71ece656cae9d6e98babcf269fb1be897f3 after holistic editorial reread. Both manuscripts remain unchanged, draft status retained until nine final bilingual illustrations, integrated visual/technical and editorial review, and final acceptance. No TV-DIA reservation or transfer closure.
     # 2026-12-28: owner explicitly authorised production of all nine final bilingual illustration pairs in a single batch; approved textual v0.14 untouched. Candidate production verification precedes integration and final editorial acceptance.
     # 2026-12-28: complete graphic candidate TV-ILLUSTRATION-CH07-PRODUCTION-001 produced and visually inspected; 18 SVG, 18 PNG, nine paired sheets, v0.15 insertion patch. Private Exchange candidate delivery 09bd85a6c8c8c1a90bb4628ddec3d017e6e57240 ZIP and nine sheets independently read back byte-identical; exact accredited CLI and final integrated review pending. Canonical v0.14 and assets: [] unchanged until authorised integration.
+    # 2026-12-28: owner approved the nine pairs and explicitly authorised integration of the complete verified Exchange candidate (commit 09bd85a6c8c8c1a90bb4628ddec3d017e6e57240). Paired v0.15 manuscript includes nine approved illustrations per language; original SVGs exactly preserved and nine asset records approved. Textual content v0.14 remains unchanged apart from version and figure/alt/caption insertions. Chapter draft retained pending final combined editorial acceptance.
+
 
   - content_id: TV-P1-SYN
     content_type: synthesis
@@ -1934,6 +1945,114 @@ content:
     status: approved
     related:
       - TV-CH-04
+
+  - content_id: TV-DIA-091
+    content_type: diagram
+    title:
+      es: "Dos encuadres de valoración de una misma petición"
+      en: "Two evaluation framings of the same request"
+    sources:
+      es: assets/diagrams/TV-DIA-091/source/evaluation-framings.es.svg
+      en: assets/diagrams/TV-DIA-091/source/evaluation-framings.en.svg
+    status: approved
+    related:
+      - TV-CH-07
+
+  - content_id: TV-DIA-092
+    content_type: diagram
+    title:
+      es: "Construir valor: conectar elementos, actuar, contrastar y revisar"
+      en: "Constructing value: connecting elements, acting, assessing and revisiting"
+    sources:
+      es: assets/diagrams/TV-DIA-092/source/connecting-elements-assessing-revisiting.es.svg
+      en: assets/diagrams/TV-DIA-092/source/connecting-elements-assessing-revisiting.en.svg
+    status: approved
+    related:
+      - TV-CH-07
+
+  - content_id: TV-DIA-093
+    content_type: diagram
+    title:
+      es: "Del resultado deseado a las preguntas sobre el sistema"
+      en: "From the desired outcome to questions about the system"
+    sources:
+      es: assets/diagrams/TV-DIA-093/source/outcomes-and-system-questions.es.svg
+      en: assets/diagrams/TV-DIA-093/source/outcomes-and-system-questions.en.svg
+    status: approved
+    related:
+      - TV-CH-07
+
+  - content_id: TV-DIA-094
+    content_type: diagram
+    title:
+      es: "Un mismo cambio, diferentes perspectivas y efectos cruzados"
+      en: "One change, different perspectives and cross-effects"
+    sources:
+      es: assets/diagrams/TV-DIA-094/source/perspectives-and-cross-effects.es.svg
+      en: assets/diagrams/TV-DIA-094/source/perspectives-and-cross-effects.en.svg
+    status: approved
+    related:
+      - TV-CH-07
+
+  - content_id: TV-DIA-095
+    content_type: diagram
+    title:
+      es: "Mantener beneficios y renovar capacidades"
+      en: "Continuing benefits and renewing capabilities"
+    sources:
+      es: assets/diagrams/TV-DIA-095/source/continuing-benefits-renewing-capabilities.es.svg
+      en: assets/diagrams/TV-DIA-095/source/continuing-benefits-renewing-capabilities.en.svg
+    status: approved
+    related:
+      - TV-CH-07
+
+  - content_id: TV-DIA-096
+    content_type: diagram
+    title:
+      es: "Mismo excedente, diferentes repartos"
+      en: "Same surplus, different allocations"
+    sources:
+      es: assets/diagrams/TV-DIA-096/source/same-surplus-different-allocations.es.svg
+      en: assets/diagrams/TV-DIA-096/source/same-surplus-different-allocations.en.svg
+    status: approved
+    related:
+      - TV-CH-07
+
+  - content_id: TV-DIA-097
+    content_type: diagram
+    title:
+      es: "Aportación marginal de un actor y límite de apropiación"
+      en: "An actor's marginal contribution and upper bound on capture"
+    sources:
+      es: assets/diagrams/TV-DIA-097/source/marginal-contribution-capture-bound.es.svg
+      en: assets/diagrams/TV-DIA-097/source/marginal-contribution-capture-bound.en.svg
+    status: approved
+    related:
+      - TV-CH-07
+
+  - content_id: TV-DIA-098
+    content_type: diagram
+    title:
+      es: "Una misma medida, dos juicios contextuales"
+      en: "One measurement, two contextual judgements"
+    sources:
+      es: assets/diagrams/TV-DIA-098/source/same-reading-contextual-judgements.es.svg
+      en: assets/diagrams/TV-DIA-098/source/same-reading-contextual-judgements.en.svg
+    status: approved
+    related:
+      - TV-CH-07
+
+  - content_id: TV-DIA-099
+    content_type: diagram
+    title:
+      es: "De comprender el valor a una próxima decisión justificada"
+      en: "From understanding value to a justified next decision"
+    sources:
+      es: assets/diagrams/TV-DIA-099/source/understanding-value-next-decision.es.svg
+      en: assets/diagrams/TV-DIA-099/source/understanding-value-next-decision.en.svg
+    status: approved
+    related:
+      - TV-CH-07
 
   - content_id: TV-TERM-028
     content_type: glossary_entry

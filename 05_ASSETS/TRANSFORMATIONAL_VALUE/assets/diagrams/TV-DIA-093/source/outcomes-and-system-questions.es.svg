@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="850" viewBox="0 0 1100 850" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Del resultado deseado a las preguntas sobre el sistema</title>
+<desc id="desc">Desde la necesidad de información para una decisión de mantenimiento se formula un resultado deseado: disponer de información diagnóstica adecuada a tiempo. Se examinan las contribuciones de captación, conservación y disponibilidad de registros e interpretación. Dos configuraciones candidatas, transmisión/análisis remoto y almacenamiento/análisis posterior, plantean distintas comprobaciones bajo requisitos comunes de calidad, tiempo y seguridad. Ninguna se declara verificada ni seleccionada.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="850" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Del resultado deseado a las preguntas sobre el sistema</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="90" width="1020" height="88" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="125" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Necesidad: fundamentar una decisión de mantenimiento</text>
+<text x="550.0" y="156" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Resultado deseado: información diagnóstica adecuada a tiempo</text>
+<text x="550" y="218" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">¿Qué contribuciones podrían hacerlo posible?</text>
+<rect x="40" y="240" width="326" height="146" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="203.0" y="275" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Captar</text>
+<text x="203.0" y="306" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Registros pertinentes</text>
+<rect x="387" y="240" width="326" height="146" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="275" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Conservar y poner a</text>
+<text x="550.0" y="305" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">disposición</text>
+<text x="550.0" y="336" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Registros accesibles cuando</text>
+<text x="550.0" y="364" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">se necesitan</text>
+<rect x="734" y="240" width="326" height="146" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="897.0" y="275" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Interpretar y entregar</text>
+<text x="897.0" y="306" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Información diagnóstica útil</text>
+<text x="550" y="420" text-anchor="middle" font-size="24" font-weight="500" fill="#52616B">¿En qué condiciones podrían combinarse estas contribuciones?</text>
+<rect x="40" y="440" width="500" height="176" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="290.0" y="475" text-anchor="middle" font-size="26" font-weight="600" fill="#176B78">A · Transmisión y análisis remoto</text>
+<text x="290.0" y="507" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">¿Conectividad, transferencia, coordinación y</text>
+<text x="290.0" y="536" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">capacidad de análisis a tiempo?</text>
+<rect x="560" y="440" width="500" height="176" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="810.0" y="475" text-anchor="middle" font-size="26" font-weight="600" fill="#176B78">B · Almacenamiento y análisis</text>
+<text x="810.0" y="508" text-anchor="middle" font-size="26" font-weight="600" fill="#176B78">posterior</text>
+<text x="810.0" y="540" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">¿Conservación, recuperación, transporte y</text>
+<text x="810.0" y="569" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">capacidad de análisis a tiempo?</text>
+<rect x="40" y="641" width="1020" height="86" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="676" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Requisitos y criterios comunes por comprobar</text>
+<text x="550.0" y="707" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Calidad de información · tiempo · seguridad</text>
+<text x="550" y="772" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Configuraciones candidatas; ninguna ha sido verificada, seleccionada ni autorizada.</text>
+</g></svg>

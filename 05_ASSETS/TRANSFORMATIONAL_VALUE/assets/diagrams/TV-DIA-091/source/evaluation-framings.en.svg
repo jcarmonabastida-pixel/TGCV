@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="800" viewBox="0 0 1100 800" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Two evaluation framings of the same request</title>
+<desc id="desc">A hypothetical remote inspection request leads to two parallel evaluation framings: time and effort for a comparable inspection; information quality, exposure and service continuity across several perspectives and time horizons. Both retain the relevant reference and conditions and generate evidence questions without selecting a modality.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="800" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Two evaluation framings of the same request</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="90" width="1020" height="86" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="125" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Same hypothetical request: remote inspection</text>
+<text x="550.0" y="156" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Reference: comparable inspection modality</text>
+<rect x="40" y="203" width="500" height="460" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="290" y="240" text-anchor="middle" font-size="28" font-weight="600" fill="#176B78">A · Time and effort</text>
+<text x="60" y="283" text-anchor="start" font-size="21" font-weight="600" fill="#52616B">Perspective</text>
+<text x="60" y="311" text-anchor="start" font-size="23" font-weight="400" fill="#242B31">Inspection team and operator</text>
+<path d="M58 352 H522" fill="none" stroke="#B7C7CA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="378" text-anchor="start" font-size="21" font-weight="600" fill="#52616B">Object and criterion</text>
+<text x="60" y="406" text-anchor="start" font-size="23" font-weight="400" fill="#242B31">Time and effort of a comparable operation</text>
+<path d="M58 447 H522" fill="none" stroke="#B7C7CA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="473" text-anchor="start" font-size="21" font-weight="600" fill="#52616B">Horizon</text>
+<text x="60" y="501" text-anchor="start" font-size="23" font-weight="400" fill="#242B31">One inspection operation</text>
+<path d="M58 542 H522" fill="none" stroke="#B7C7CA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="568" text-anchor="start" font-size="21" font-weight="600" fill="#52616B">Evidence needed</text>
+<text x="60" y="596" text-anchor="start" font-size="23" font-weight="400" fill="#242B31">How much time and effort is required?</text>
+<rect x="560" y="203" width="500" height="460" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="810" y="240" text-anchor="middle" font-size="28" font-weight="600" fill="#176B78">B · Information and continuity</text>
+<text x="580" y="283" text-anchor="start" font-size="21" font-weight="600" fill="#52616B">Perspectives</text>
+<text x="580" y="311" text-anchor="start" font-size="23" font-weight="400" fill="#242B31">Team, operator, users and other affected</text>
+<text x="580" y="340" text-anchor="start" font-size="23" font-weight="400" fill="#242B31">parties</text>
+<path d="M578 352 H1042" fill="none" stroke="#B7C7CA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="580" y="378" text-anchor="start" font-size="21" font-weight="600" fill="#52616B">Object and criteria</text>
+<text x="580" y="406" text-anchor="start" font-size="23" font-weight="400" fill="#242B31">Information quality, exposure and</text>
+<text x="580" y="435" text-anchor="start" font-size="23" font-weight="400" fill="#242B31">continuity</text>
+<path d="M578 447 H1042" fill="none" stroke="#B7C7CA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="580" y="473" text-anchor="start" font-size="21" font-weight="600" fill="#52616B">Horizon</text>
+<text x="580" y="501" text-anchor="start" font-size="23" font-weight="400" fill="#242B31">Inspection and later consequences</text>
+<path d="M578 542 H1042" fill="none" stroke="#B7C7CA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="580" y="568" text-anchor="start" font-size="21" font-weight="600" fill="#52616B">Evidence needed</text>
+<text x="580" y="596" text-anchor="start" font-size="23" font-weight="400" fill="#242B31">What consequences arise, and for whom?</text>
+<text x="550" y="703" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">In both: check relevant quality and safety; questions, not a choice.</text>
+</g></svg>

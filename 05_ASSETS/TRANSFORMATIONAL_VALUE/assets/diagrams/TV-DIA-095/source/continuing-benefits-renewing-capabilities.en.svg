@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="820" viewBox="0 0 1100 820" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Continuing benefits and renewing capabilities</title>
+<desc id="desc">A hypothetical initial inspection and a later period of subsequent inspections are compared across three dimensions: usefulness and continuation of outcomes, conditions and consequences of sustaining them, and capability to produce new valuable outcomes. Questions about maintenance, costs, risks, learning and renewal in the later period require evidence. The initial improvement establishes neither future continuation nor renewed capability.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="820" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Continuing benefits and renewing capabilities</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="90" width="1020" height="85" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="125" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Hypothetical initial outcome: adequate information in time</text>
+<text x="550.0" y="156" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">If confirmed by evidence</text>
+<rect x="280" y="197" width="374" height="98" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="467.0" y="232" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">H1 · Initial inspection and</text>
+<text x="467.0" y="264" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">decision</text>
+<rect x="670" y="197" width="390" height="98" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="865.0" y="232" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">H2 · Later inspections and</text>
+<text x="865.0" y="264" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">maintenance</text>
+<rect x="40" y="308" width="224" height="110" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="152.0" y="340" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">Outcome and</text>
+<text x="152.0" y="368" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">benefit</text>
+<rect x="280" y="308" width="374" height="110" rx="12" fill="#F4F6F7" stroke="#B7C7CA" stroke-width="1.6"/>
+<text x="467.0" y="340" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Is the information useful for this</text>
+<text x="467.0" y="368" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">decision?</text>
+<rect x="670" y="308" width="390" height="110" rx="12" fill="#F4F6F7" stroke="#B7C7CA" stroke-width="1.6"/>
+<text x="865.0" y="340" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Still relevant? New needs and</text>
+<text x="865.0" y="368" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">outcomes?</text>
+<rect x="40" y="430" width="224" height="110" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="152.0" y="462" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">Conditions and</text>
+<text x="152.0" y="490" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">consequences</text>
+<rect x="280" y="430" width="374" height="110" rx="12" fill="#F4F6F7" stroke="#B7C7CA" stroke-width="1.6"/>
+<text x="467.0" y="462" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Means, coordination, costs and</text>
+<text x="467.0" y="490" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">relevant conditions?</text>
+<rect x="670" y="430" width="390" height="110" rx="12" fill="#F4F6F7" stroke="#B7C7CA" stroke-width="1.6"/>
+<text x="865.0" y="462" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Maintenance, resources, changes,</text>
+<text x="865.0" y="490" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">risks and effects?</text>
+<rect x="40" y="552" width="224" height="110" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="152.0" y="584" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">Capability to</text>
+<text x="152.0" y="612" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">construct value</text>
+<text x="152.0" y="640" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">again</text>
+<rect x="280" y="552" width="374" height="110" rx="12" fill="#F4F6F7" stroke="#B7C7CA" stroke-width="1.6"/>
+<text x="467.0" y="584" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Which contributions are needed</text>
+<text x="467.0" y="612" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">for this inspection?</text>
+<rect x="670" y="552" width="390" height="110" rx="12" fill="#F4F6F7" stroke="#B7C7CA" stroke-width="1.6"/>
+<text x="865.0" y="584" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Retain, learn, renew and verify</text>
+<text x="865.0" y="612" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">capabilities?</text>
+<rect x="40" y="686" width="1020" height="65" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="550.0" y="721" text-anchor="middle" font-size="24" font-weight="600" fill="#9C542F">New evidence or context changes: revisit evaluation and capabilities</text>
+<text x="550" y="789" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">An initial improvement establishes neither future continuation nor renewed capability.</text>
+</g></svg>

@@ -5,7 +5,7 @@ title: "Comprender la construcción de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.14
+version: 0.15
 created: 2026-12-27
 updated: 2026-12-28
 authors: []
@@ -155,6 +155,10 @@ La petición de introducir la inspección remota admite, entre otros, dos encuad
 
 **Encuadre B — Calidad de la información, seguridad y continuidad.** ¿Cómo se evaluaría una modalidad respecto de la calidad de la información para decidir sobre el estado de la tubería, la exposición del personal y la continuidad del servicio, desde las perspectivas del operador, los trabajadores y los usuarios potencialmente afectados, frente a la misma referencia comparable, durante la inspección y el periodo de mantenimiento pertinente?
 
+![Una petición hipotética de inspección remota conduce a dos encuadres paralelos: tiempo y esfuerzo en una inspección comparable; calidad de la información, exposición y continuidad del servicio desde varias perspectivas y horizontes. Ambos conservan la referencia y condiciones pertinentes y generan preguntas de evidencia, sin elegir modalidad.](../../../assets/diagrams/TV-DIA-091/source/evaluation-framings.es.svg)
+
+*Figura 7.1. Dos encuadres de valoración de una misma petición. Una misma petición puede dar lugar a encuadres de valoración distintos según el propósito, las perspectivas, los criterios y el horizonte. Ninguno demuestra por sí solo el valor de una modalidad de inspección.*
+
 La tabla siguiente ilustra cómo podría concretarse parte de cada encuadre. Las necesidades son hipótesis que se deberían confirmar; las preguntas identifican información que habría que obtener, no resultados disponibles.
 
 | Perspectiva ilustrativa | Necesidad o propósito que se debería verificar | Criterio y pregunta de evidencia | Referencia y horizonte |
@@ -224,6 +228,10 @@ Conviene, por tanto, distinguir:
 Las distinciones entre posibilidad, acción, resultado y [atribución causal](../../../glossary/es/atribucion-causal.md) desarrolladas en el [capítulo 6, apartados 6.4 y 6.5](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md), son esenciales en este punto. Un resultado informacional favorable puede ser valioso por sí mismo; no demuestra que una intervención posterior haya evitado fallos. Para sostener esa última afirmación serían necesarias otras evidencias.
 
 Además, la información que se obtiene al examinar o utilizar una posibilidad puede cambiar el modo en que comprendemos el problema. Si los registros obtenidos en la situación hipotética resultaran insuficientes para el propósito previsto, podría ser necesario reconsiderar qué información se necesita, qué capacidades deben combinarse, qué oportunidad se está examinando o incluso los criterios de valoración. La evaluación no sustituye al proceso de construir valor: aporta conocimiento para contrastar y, cuando proceda, revisar sus [supuestos](../../../glossary/es/supuesto.md). Tampoco es preciso esperar a una intervención completa para revisar una estimación; pueden encontrarse razones para revisar la combinación sin iniciar ninguna actuación.
+
+![Dentro de un contexto de valoración se conectan conocimiento de las condiciones del activo, capacidades de captación y análisis y posibilidad de obtener información diagnóstica. Una actuación condicionada puede obtener información adecuada o insuficiente; el examen de resultados y evidencias permite reconsiderar las conexiones. No se afirma que la actuación o el valor estén garantizados.](../../../assets/diagrams/TV-DIA-092/source/connecting-elements-assessing-revisiting.es.svg)
+
+*Figura 7.2. Construir valor: conectar elementos, actuar, contrastar y revisar. La construcción de valor combina conocimiento, capacidades y oportunidades en un contexto. La actuación y sus resultados dependen de condiciones que deben comprenderse, y su valoración requiere criterios y evidencias; nueva información puede llevar a revisar la combinación.*
 
 ### Relacionar las perspectivas del valor sin convertirlas en etapas
 
@@ -313,6 +321,10 @@ Además de identificar las contribuciones, habría que examinar cómo interactú
 En el [capítulo 4, apartado 4.7](../part-01-understanding-transformation/ch-04-condiciones-relaciones-y-restricciones.md), se estudiaron diferentes relaciones entre contribuciones: necesidad conjunta, complementariedad, sustitución y conflicto, entre otras. En el contexto de la revisión de estudios sobre complementariedades en organizaciones, [Ennen y Richter (2010)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-012) advierten sobre los límites de predecir qué elementos serán complementarios y en qué condiciones. Se trata de un apoyo a la conveniencia de investigar las interacciones concretas, no de una demostración de que una determinada combinación vaya a ser complementaria en nuestro caso.
 
 Al examinar las contribuciones a un resultado deseado también importa el tiempo que transcurre entre unas y otras. La literatura de pensamiento sistémico muestra, mediante ejemplos de procesos con retardos, como los relacionados con el abastecimiento de inventarios ([Meadows, 2008](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-007)), por qué una respuesta o contribución puede llegar después del momento en que se necesita. Aquí esa observación orienta una pregunta concreta: ¿se dispondrá de información interpretada cuando sea necesaria para decidir? No representa una predicción sobre la duración de ninguna de las dos configuraciones.
+
+![Desde la necesidad de información para una decisión de mantenimiento se formula un resultado deseado: disponer de información diagnóstica adecuada a tiempo. Se examinan las contribuciones de captación, conservación y disponibilidad de registros e interpretación. Dos configuraciones candidatas, transmisión/análisis remoto y almacenamiento/análisis posterior, plantean distintas comprobaciones bajo requisitos comunes de calidad, tiempo y seguridad. Ninguna se declara verificada ni seleccionada.](../../../assets/diagrams/TV-DIA-093/source/outcomes-and-system-questions.es.svg)
+
+*Figura 7.3. Del resultado deseado a las preguntas sobre el sistema. Un mismo resultado deseado puede orientar el examen de contribuciones y configuraciones diferentes. Cada una debe contrastarse con el contexto, los requisitos, las capacidades y las restricciones pertinentes.*
 
 ### Restricciones, requisitos y supuestos: límites distintos
 
@@ -411,6 +423,10 @@ La posible reducción del trabajo presencial podría ser apreciada por algunas p
 
 Conviene distinguir, como vimos en el [capítulo 6](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md), entre identificar efectos cruzados y demostrar un [compromiso entre objetivos](../../../glossary/es/compromiso-entre-objetivos.md). La coexistencia de consecuencias favorables y desfavorables no basta para afirmar que mejorar una dimensión exige sacrificar otra; habría que examinar las alternativas y las condiciones en las que se produce esa relación. Tampoco todo efecto sobre otra [parte interesada](../../../glossary/es/parte-interesada.md) constituye una [externalidad](../../../glossary/es/externalidad.md); sería necesario comprobar los criterios que caracterizan a esta última.
 
+![Una posible reorganización de la inspección mediante transmisión y análisis remoto se examina desde cuatro perspectivas: tareas y condiciones de las personas, coordinación y divergencias del equipo, objetivos y recursos de la organización e interdependencias y continuidad del sistema. La posible reducción de tareas presenciales y redistribución del análisis suscitan la pregunta de si la información adecuada llega a tiempo y qué efectos podrían recaer sobre usuarios u otros afectados. Ninguna consecuencia está verificada y no se suman los juicios.](../../../assets/diagrams/TV-DIA-094/source/perspectives-and-cross-effects.es.svg)
+
+*Figura 7.4. Un mismo cambio, diferentes perspectivas y efectos cruzados. Una posible reorganización de la inspección puede examinarse desde perspectivas individuales, colectivas, organizativas y del sistema. Sus relaciones pueden revelar contribuciones, demandas y efectos cruzados que deben comprobarse; no implican un juicio común ni garantizan una mejora global.*
+
 ### Conservar las diferencias y hacer visible lo desconocido
 
 Una comparación de perspectivas debe conservar la información necesaria para entender las coincidencias, los desacuerdos y los efectos sobre partes afectadas que no hayan participado en la valoración. En el caso de la tubería, podrían existir preguntas compartidas sobre la calidad y oportunidad de los registros y, a la vez, distintas preocupaciones por las condiciones de trabajo, los recursos de la organización o la continuidad del servicio. No hemos entrevistado a los participantes: esas preocupaciones son hipótesis para orientar el examen, no valoraciones recogidas.
@@ -488,6 +504,10 @@ Retomemos la situación hipotética inicial. Para organizar el análisis disting
 | Costes, riesgos y afectados | Recursos y esfuerzo para la captación y el análisis, condiciones de seguridad y cargas para quienes intervienen. | Costes de mantenimiento y formación, cambios de dependencia, riesgo de pérdida de conocimientos u obsolescencia y posibles efectos sobre equipos, usuarios o medio ambiente. |
 | Capacidad de construir valor de nuevo | ¿Puede el conjunto captar, interpretar y entregar la información bajo las condiciones de la inspección? Un resultado no prueba una aptitud repetible. | ¿Podría conservar o renovar la capacidad de responder a nuevas necesidades mediante mantenimiento, aprendizaje, alternativas de análisis o actualización de procedimientos? |
 | Evidencia | Criterios, registros de inspección y análisis, momento de entrega, referencia y utilización de la información, si existieran. | Para examinar continuidad observada, resultados documentados en el periodo pertinente; para estimarla, evidencia de condiciones, capacidades, costes, riesgos y lagunas de conocimiento. |
+
+![Una inspección inicial hipotética y un periodo posterior de nuevas inspecciones se comparan en tres dimensiones: utilidad y continuidad de resultados, condiciones y consecuencias de mantenerlos, y capacidad para producir nuevos resultados valiosos. En el periodo posterior se plantean preguntas sobre mantenimiento, costes, riesgos, aprendizaje y renovación que requieren evidencia. La mejora inicial no acredita continuidad futura ni capacidad renovada.](../../../assets/diagrams/TV-DIA-095/source/continuing-benefits-renewing-capabilities.es.svg)
+
+*Figura 7.5. Mantener beneficios y renovar capacidades. Evaluar el valor a lo largo del tiempo exige distinguir los beneficios y su continuidad, las condiciones y consecuencias de sostenerlos y la capacidad de construir valor de nuevo. Una mejora inicial no demuestra la sostenibilidad prevista.*
 
 Consideremos tres situaciones hipotéticas independientes que ayudan a interpretar la comparación:
 
@@ -583,6 +603,10 @@ No existe una creación adicional de valor económico conjunto al pasar de A1 a 
 
 La separación entre generación y reparto del excedente es analítica: no significa que la creación de valor y la negociación de su apropiación sean necesariamente dos etapas temporales independientes. La fórmula no determina los precios, ni garantiza que se acuerde la transacción. Si hubiera otros costes relevantes, varias cantidades, restricciones de capacidad o efectos externos al juego, habría que examinar cómo incorporarlos, en lugar de aplicar sin más este balance.
 
+![Dos barras en escala común suman 120 unidades monetarias. El reparto A1 asigna 50 al comprador, 45 a la empresa y 25 al proveedor; A2 asigna 65, 20 y 35, respectivamente. W=160 y O=40 no cambian, pero P y R pasan de 110 y 65 a 95 y 75. No se afirma equidad ni equilibrio.](../../../assets/diagrams/TV-DIA-096/source/same-surplus-different-allocations.es.svg)
+
+*Figura 7.6. Mismo excedente, diferentes repartos. En una cadena económica simplificada, dos repartos posibles del mismo excedente ilustran que una modificación de precios negociados puede alterar la apropiación de cada actor sin alterar el valor económico conjunto, si W y O permanecen constantes y se mantienen los demás supuestos del modelo.*
+
 #### Contraste A3: una disminución del excedente conjunto
 
 En una comparación independiente, supongamos que, permaneciendo factible la misma transacción, la disposición a pagar cambia de 160 a 140 unidades monetarias y que el coste de oportunidad continúa siendo 40. Todos los demás supuestos se mantienen. El excedente pasaría de 120 a:
@@ -638,6 +662,10 @@ Por tanto, 30 es una **cota superior condicional** de su apropiación económica
 Es posible advertir ahora por qué no debemos transportar los repartos del caso A al caso B. La apropiación de 45 unidades por la empresa en A1 supera la cota de 30 del nuevo juego. Una apropiación de 20 como en A2 no la supera, pero esto no demuestra que dicho reparto sea compatible con todas las condiciones del juego B ni que sea un acuerdo estable o alcanzable. Tampoco se suman los excedentes de los dos casos ni los máximos de coaliciones alternativas. Si calculáramos la aportación marginal de todos los actores, la suma de esas diferencias tampoco tendría necesariamente que coincidir con el valor conjunto.
 
 La aplicabilidad de la cota depende de que las alternativas consideradas sean factibles y de los supuestos de negociación. Costes de negociación, dificultades de coordinación, limitaciones de información, incompatibilidades o cambios en las relaciones externas al juego pueden requerir una reformulación. No es lícito concluir que la cota de un juego idealizado se cumple necesariamente en un sistema real. Asimismo, una diferencia entre máximos de un modelo no demuestra por sí sola cuál es el efecto causal de un actor sobre los resultados de una intervención.
+
+![Dos barras comparan máximos: 120 unidades monetarias cuando se dispone de la empresa original y 90 cuando se excluye y permanece la alternativa. La diferencia es 30, límite superior condicional bajo negociación sin restricciones, no apropiación efectiva. El juego es distinto del ejemplo de reparto.](../../../assets/diagrams/TV-DIA-097/source/marginal-contribution-capture-bound.es.svg)
+
+*Figura 7.7. Aportación marginal de un actor y límite de apropiación. En un juego con una empresa alternativa factible y una única transacción, la aportación marginal de la empresa original es la diferencia entre el máximo valor conjunto con ella y sin ella. En el modelo, bajo negociación sin restricciones, dicha diferencia acota su apropiación; no predice el reparto.*
 
 ### Apropiación y distribución: más allá del excedente monetario
 
@@ -718,6 +746,10 @@ Los tiempos de 24 y 4 horas son umbrales ficticios establecidos de antemano para
 La lectura no ha cambiado; lo que cambia es el umbral de oportunidad temporal establecido según las necesidades de cada decisión. En el contexto A podemos afirmar, bajo el supuesto del ejercicio, que la duración registrada satisface ese umbral. No podemos afirmar que el informe permita tomar una decisión adecuada. Si la información fuera insuficiente para el diagnóstico, la disponibilidad a tiempo no bastaría para satisfacer esa necesidad. En el contexto B podemos afirmar que no se satisface el umbral temporal, sin concluir que la modalidad carezca de valor en cualquier otro contexto o que deba ser descartada sin más.
 
 Esta comparación no describe dos inspecciones realizadas ni una revisión del umbral después de conocer la lectura. Tampoco permite calcular cuánto ha mejorado el tiempo de entrega del informe: falta una situación de referencia comparable. El juicio sustentado por la evidencia se limita al aspecto examinado y a las condiciones explícitas de cada contexto.
+
+![Se comparan dos escalas de tiempo idénticas con lectura hipotética de ocho horas desde fin de inspección hasta informe disponible. En planificación, el umbral de 24 horas se cumple; en decisión prioritaria, el umbral de 4 horas no se cumple. No son plazos técnicos reales y no se conoce la calidad del informe, costes, riesgos ni atribución causal.](../../../assets/diagrams/TV-DIA-098/source/same-reading-contextual-judgements.es.svg)
+
+*Figura 7.8. Una misma medida, dos juicios contextuales. La misma lectura de un indicador puede cumplir un umbral en un contexto y no cumplirlo en otro. La evaluación depende del criterio, el contexto y la evidencia; cumplir el umbral no demuestra que se haya construido valor ni que el resultado sea atribuible a la intervención.*
 
 ### Pluralidad de evidencias y consecuencias
 
@@ -831,6 +863,10 @@ No se trata solo de asegurar que una propuesta avanza de manera coherente con la
 **Microactividad de transición.** Reformula la propuesta «implantar análisis remoto» como una pregunta acerca del valor que se pretende construir. Identifica qué modalidades habría que considerar, junto con la situación de referencia, y dos lagunas de conocimiento que sería necesario aclarar. Explica qué conclusión está justificada y qué tipo de próximo paso merecería examinarse. ¿Podríamos afirmar que ampliar las posibilidades de transformación permitirá necesariamente construir más valor?
 
 Una posible respuesta formularía la pregunta en torno a disponer de información diagnóstica adecuada a tiempo para el responsable de mantenimiento, considerando los requisitos y las necesidades de los afectados. Examinaría las configuraciones A y B y la modalidad de referencia. Por ejemplo, la posibilidad de completar el análisis remoto con la fiabilidad necesaria dependería de capacidades y condiciones cuya disponibilidad todavía habría que comprobar; además, faltarían datos comparables sobre la calidad y oportunidad de los informes de las distintas modalidades. Podría justificarse explorar esas cuestiones si se confirmara su relevancia, sin haber seleccionado ni autorizado una actuación. La ampliación de las posibilidades no demostraría una mejora de resultados o valor: habría que contrastar las condiciones, las trayectorias, las consecuencias y las evidencias pertinentes.
+
+![Ante la pregunta hipotética de cómo disponer de información diagnóstica adecuada a tiempo, un panel reúne resultado, afectados, criterios, horizonte y capacidades; otro recoge alternativas A y B y la referencia sin cambio, consecuencias, riesgos, continuidad, evidencia y supuestos. Ambos conducen a considerar qué paso puede justificarse: comprender más, reformular, considerar diseño o aplazar/no intervenir. No se selecciona ni autoriza intervención.](../../../assets/diagrams/TV-DIA-099/source/understanding-value-next-decision.es.svg)
+
+*Figura 7.9. De comprender el valor a una próxima decisión justificada. La comprensión del valor y de las posibilidades orienta las preguntas de intervención. Contrastar alternativas, afectados, condiciones, consecuencias y evidencias permite fundamentar qué paso merece considerarse; no implica que una intervención haya sido seleccionada o autorizada.*
 
 ### El puente hacia VALUE
 

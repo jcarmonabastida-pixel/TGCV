@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Una misma medida, dos juicios contextuales</title>
+<desc id="desc">Se comparan dos escalas de tiempo idénticas con lectura hipotética de ocho horas desde fin de inspección hasta informe disponible. En planificación, el umbral de 24 horas se cumple; en decisión prioritaria, el umbral de 4 horas no se cumple. No son plazos técnicos reales y no se conoce la calidad del informe, costes, riesgos ni atribución causal.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="700" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Una misma medida, dos juicios contextuales</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="90" width="1020" height="91" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="125" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Una lectura hipotética: 8 horas</text>
+<text x="550.0" y="156" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Desde el fin de inspección hasta disponer del informe</text>
+<text x="40" y="227" text-anchor="start" font-size="25" font-weight="600" fill="#242B31">A · Planificación</text>
+<path d="M275 289 H995" fill="none" stroke="#52616B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M275.0 282 V296" fill="none" stroke="#52616B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="275.0" y="319" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">0 h</text>
+<path d="M395.0 282 V296" fill="none" stroke="#52616B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="395.0" y="319" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">4 h</text>
+<path d="M515.0 282 V296" fill="none" stroke="#52616B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="515.0" y="319" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">8 h</text>
+<path d="M635.0 282 V296" fill="none" stroke="#52616B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="635.0" y="319" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">12 h</text>
+<path d="M755.0 282 V296" fill="none" stroke="#52616B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="755.0" y="319" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">16 h</text>
+<path d="M875.0 282 V296" fill="none" stroke="#52616B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="875.0" y="319" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">20 h</text>
+<path d="M995.0 282 V296" fill="none" stroke="#52616B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="995.0" y="319" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">24 h</text>
+<circle cx="515.0" cy="289" r="9" fill="#176B78" stroke="#FFFFFF" stroke-width="2"/>
+<text x="515.0" y="261" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">Lectura 8 h</text>
+<path d="M995.0 268 V297" fill="none" stroke="#9C542F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="990.0" y="348" text-anchor="end" font-size="22" font-weight="600" fill="#9C542F">Umbral 24 h</text>
+<text x="40" y="289" text-anchor="start" font-size="24" font-weight="600" fill="#242B31">Cumple ese umbral</text>
+<text x="40" y="404" text-anchor="start" font-size="25" font-weight="600" fill="#242B31">B · Decisión prioritaria</text>
+<path d="M275 466 H995" fill="none" stroke="#52616B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M275.0 459 V473" fill="none" stroke="#52616B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="275.0" y="496" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">0 h</text>
+<path d="M395.0 459 V473" fill="none" stroke="#52616B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="395.0" y="496" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">4 h</text>
+<path d="M515.0 459 V473" fill="none" stroke="#52616B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="515.0" y="496" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">8 h</text>
+<path d="M635.0 459 V473" fill="none" stroke="#52616B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="635.0" y="496" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">12 h</text>
+<path d="M755.0 459 V473" fill="none" stroke="#52616B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="755.0" y="496" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">16 h</text>
+<path d="M875.0 459 V473" fill="none" stroke="#52616B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="875.0" y="496" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">20 h</text>
+<path d="M995.0 459 V473" fill="none" stroke="#52616B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="995.0" y="496" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">24 h</text>
+<circle cx="515.0" cy="466" r="9" fill="#176B78" stroke="#FFFFFF" stroke-width="2"/>
+<text x="515.0" y="438" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">Lectura 8 h</text>
+<path d="M395.0 445 V474" fill="none" stroke="#9C542F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="395.0" y="525" text-anchor="middle" font-size="22" font-weight="600" fill="#9C542F">Umbral 4 h</text>
+<text x="40" y="466" text-anchor="start" font-size="24" font-weight="600" fill="#242B31">No cumple ese</text>
+<text x="40" y="496" text-anchor="start" font-size="24" font-weight="600" fill="#242B31">umbral</text>
+<text x="550" y="589" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Umbrales didácticos, no plazos técnicos ni criterios de seguridad.</text>
+<text x="550" y="635" text-anchor="middle" font-size="22" font-weight="400" fill="#52616B">El dato no basta para valorar calidad, costes, riesgos o atribución causal.</text>
+</g></svg>

@@ -5,7 +5,7 @@ title: "Understanding Value Construction"
 language: en
 content_type: chapter
 status: draft
-version: 0.14
+version: 0.15
 created: 2026-12-27
 updated: 2026-12-28
 authors: []
@@ -155,6 +155,10 @@ The request to introduce remote inspection could give rise, among others, to two
 
 **Framing B — Information quality, safety and continuity.** How might an inspection modality be evaluated in terms of the quality of information for decisions about the pipe's condition, workers' exposure and service continuity, from the perspectives of the operator, workers and potentially affected users, against the same comparable reference, over the inspection and relevant maintenance period?
 
+![A hypothetical remote inspection request leads to two parallel evaluation framings: time and effort for a comparable inspection; information quality, exposure and service continuity across several perspectives and time horizons. Both retain the relevant reference and conditions and generate evidence questions without selecting a modality.](../../../assets/diagrams/TV-DIA-091/source/evaluation-framings.en.svg)
+
+*Figure 7.1. Two evaluation framings of the same request. The same request may lead to different evaluation framings depending on the purpose, perspectives, criteria and time horizon. Neither demonstrates the value of an inspection modality on its own.*
+
 The table illustrates how part of each framing might be specified. The needs remain hypotheses to establish, and the questions identify information to obtain rather than results already available.
 
 | Illustrative perspective | Need or purpose to establish | Criterion and evidence question | Reference and horizon |
@@ -224,6 +228,10 @@ It is useful, therefore, to distinguish:
 The distinctions between possibility, action, outcome and [causal attribution](../../../glossary/en/causal-attribution.md) established in [Chapter 6, Sections 6.4 and 6.5](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md) are essential here. A favourable informational outcome may be valuable in its own right; it does not demonstrate that a subsequent intervention prevented failures. Other evidence would be required to support the latter claim.
 
 Moreover, information acquired when examining or using a possibility may alter our understanding of the problem. If the records obtained in the hypothetical situation proved inadequate for the intended purpose, we might need to reconsider what information is needed, which capabilities should be combined, which opportunity is being examined or even the evaluation criteria. Evaluation is not a substitute for the process of constructing value: it provides knowledge for testing and, where appropriate, revising its [assumptions](../../../glossary/en/assumption.md). Nor is it necessary to wait for a complete intervention to revise an estimate; grounds for revisiting the combination may emerge without any action being undertaken.
+
+![Within an evaluation context, knowledge of asset conditions, data acquisition and analysis capabilities, and the possibility of obtaining diagnostic information are connected. Conditional action may yield adequate or inadequate information; examining outcomes and evidence can prompt reconsideration of the connections. Neither action nor value is guaranteed.](../../../assets/diagrams/TV-DIA-092/source/connecting-elements-assessing-revisiting.en.svg)
+
+*Figure 7.2. Constructing value: connecting elements, acting, assessing and revisiting. Value construction combines knowledge, capabilities and opportunities in context. Action and its outcomes depend on conditions that need to be understood, and evaluating them requires criteria and evidence; new information may prompt a revision of the combination.*
 
 ### Relating value perspectives without turning them into stages
 
@@ -313,6 +321,10 @@ Besides identifying the contributions, we would need to examine how they interac
 [Chapter 4, Section 4.7](../part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md) explored relationships between contributions, including joint necessity, complementarity, substitution and conflict. In reviewing empirical studies of organisational complementarities, [Ennen and Richter (2010)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-012) caution about the limits of predicting which elements will be complementary and under what conditions. This supports investigating specific interactions; it does not demonstrate that a particular combination will be complementary in our example.
 
 Timing between contributions also matters when examining a configuration in relation to a desired outcome. Examples of processes with delays in the systems-thinking literature, including inventory replenishment ([Meadows, 2008](../back-matter/bm-06-references-and-further-reading.md#tv-ref-007)), help explain why a response or contribution can arrive after it is needed. Here that observation guides a specific question: will the interpreted information be available when needed for the decision? It is not a prediction of either configuration's duration.
+
+![From the need for information for a maintenance decision, the desired outcome is framed as having adequate diagnostic information in time. Contributions of acquiring, retaining and making records available, and interpreting them are examined. Two candidate configurations, transmission/remote analysis and storage/subsequent analysis, pose different checks under shared quality, timing and safety requirements. Neither is declared verified or selected.](../../../assets/diagrams/TV-DIA-093/source/outcomes-and-system-questions.en.svg)
+
+*Figure 7.3. From the desired outcome to questions about the system. The same desired outcome can guide the examination of different contributions and configurations. Each must be assessed against the relevant context, requirements, capabilities and constraints.*
 
 ### Constraints, requirements and assumptions: distinct limits
 
@@ -411,6 +423,10 @@ Some people might welcome a reduction in on-site work, whereas others might rega
 
 As we saw in [Chapter 6](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md), it is important to distinguish identifying cross-effects from demonstrating a [trade-off](../../../glossary/en/trade-off.md). The coexistence of favourable and unfavourable consequences does not establish that improving one dimension requires sacrificing another; alternatives and the circumstances under which the relationship arises would need to be investigated. Nor is every effect on another [stakeholder](../../../glossary/en/stakeholder.md) an [externality](../../../glossary/en/externality.md); the criteria that characterise an externality would need to be checked.
 
+![A possible reorganisation of inspection through transmission and remote analysis is examined from four perspectives: individual tasks and conditions, team coordination and divergences, organisational objectives and resources, and system interdependencies and service continuity. A possible reduction in on-site work and redistribution of analysis prompt the question of whether adequate information arrives in time and what effects might fall on users or other affected parties. No outcome is verified and judgements are not added together.](../../../assets/diagrams/TV-DIA-094/source/perspectives-and-cross-effects.en.svg)
+
+*Figure 7.4. One change, different perspectives and cross-effects. A possible reorganisation of inspection can be examined from individual, collective, organisational and system perspectives. Relationships may reveal contributions, demands and cross-effects that require investigation; they imply neither a shared judgement nor a guaranteed overall improvement.*
+
 ### Preserving differences and making unknowns visible
 
 A comparison of perspectives should preserve the information needed to understand areas of agreement, disagreements and effects on affected parties who have not participated in the evaluation. In the pipe case, there might be shared questions concerning the quality and timeliness of records, alongside differing concerns about working conditions, organisational resources or service continuity. We have not interviewed participants: these concerns are hypotheses to guide enquiry, not observed value judgements.
@@ -488,6 +504,10 @@ Let us return to the initial hypothetical situation. To organise the analysis, w
 | Costs, risks and affected parties | Resources and effort for acquisition and analysis, safety conditions and workloads for participants. | Maintenance and training costs, changes in dependency, risks of knowledge loss or obsolescence, and possible consequences for teams, users or the environment. |
 | Capability to construct value again | Can the whole acquire, interpret and deliver information under the inspection conditions? One outcome does not demonstrate a repeatable aptitude. | Could the capability to respond to new needs be retained or renewed through maintenance, learning, alternative means of analysis or updated procedures? |
 | Evidence | Criteria, inspection and analysis records, time of delivery, reference situation and use of information, if available. | For observed continuation, documented outcomes during the relevant period; for a prospective assessment, evidence of conditions, capabilities, costs, risks and gaps in knowledge. |
+
+![A hypothetical initial inspection and a later period of subsequent inspections are compared across three dimensions: usefulness and continuation of outcomes, conditions and consequences of sustaining them, and capability to produce new valuable outcomes. Questions about maintenance, costs, risks, learning and renewal in the later period require evidence. The initial improvement establishes neither future continuation nor renewed capability.](../../../assets/diagrams/TV-DIA-095/source/continuing-benefits-renewing-capabilities.en.svg)
+
+*Figure 7.5. Continuing benefits and renewing capabilities. Evaluating value over time requires distinguishing benefits and their continuation, the conditions and consequences of sustaining them, and the capability to construct value again. An initial improvement does not demonstrate prospective sustainability.*
 
 Consider three independent hypothetical situations that help interpret the comparison:
 
@@ -583,6 +603,10 @@ Moving from A1 to A2 creates no additional joint economic value. It changes the 
 
 The separation between surplus generation and allocation is analytical: it does not mean that value creation and bargaining over its capture necessarily occur as two independent temporal stages. The formula does not determine prices or guarantee that the transaction will be agreed. If there were other relevant costs, several quantities, capacity constraints or effects outside the game, we would need to examine how to incorporate them rather than apply this balance without qualification.
 
+![Two bars on a common scale total 120 monetary units. Allocation A1 assigns 50 to the buyer, 45 to the firm and 25 to the supplier; A2 assigns 65, 20 and 35, respectively. W=160 and O=40 are unchanged, while P and R move from 110 and 65 to 95 and 75. Neither fairness nor equilibrium is asserted.](../../../assets/diagrams/TV-DIA-096/source/same-surplus-different-allocations.en.svg)
+
+*Figure 7.6. Same surplus, different allocations. In a simplified economic chain, two possible allocations of the same surplus illustrate that changed negotiated prices can alter each actor's capture without changing joint economic value, if W and O remain constant and the other model assumptions hold.*
+
 #### Contrast A3: a reduction in joint surplus
 
 In a separate comparison, suppose that the same transaction remains feasible, but willingness to pay changes from 160 to 140 monetary units while opportunity cost remains 40. All the other assumptions are unchanged. The surplus would change from 120 to:
@@ -638,6 +662,10 @@ Thus 30 is a **conditional upper bound** on the firm's economic capture, not its
 We can now see why the allocations of Case A should not be transferred to Case B. The firm's capture of 45 units in A1 exceeds the upper bound of 30 in the new game. A capture of 20 as in A2 does not exceed it, but that does not establish that the allocation is compatible with every condition in Case B or that it is a stable or attainable agreement. Nor should we add together the surpluses of the two cases or the maxima of alternative coalitions. If we calculated the marginal contributions of all actors, the sum of those differences would not necessarily equal joint value either.
 
 The applicability of the bound depends on the feasibility of the alternatives under consideration and the bargaining assumptions. Bargaining costs, coordination difficulties, limited information, incompatibilities or changes in relationships outside the game may require reformulation. We cannot conclude that the bound of an idealised game necessarily holds in a real system. Likewise, a difference between maxima in a model does not itself demonstrate an actor's causal effect on an intervention's outcomes.
+
+![Two bars compare maxima: 120 monetary units when the original firm is available and 90 when it is excluded and the alternative remains. The difference is 30, a conditional upper bound under unrestricted bargaining, not actual capture. The game differs from the allocation example.](../../../assets/diagrams/TV-DIA-097/source/marginal-contribution-capture-bound.en.svg)
+
+*Figure 7.7. An actor's marginal contribution and upper bound on capture. In a game with a feasible alternative firm and a single transaction, the original firm's marginal contribution is the difference between maximum joint value with and without it. In the model, under unrestricted bargaining, that difference bounds its capture; it does not predict the allocation.*
 
 ### Capture and distribution: beyond monetary surplus
 
@@ -718,6 +746,10 @@ The 24-hour and 4-hour times are fictitious thresholds specified in advance for 
 The reading is unchanged; what differs is the threshold for timeliness established according to the needs of each decision. In Context A we can state, under the exercise's assumption, that the recorded duration meets that threshold. We cannot state that the report enables an appropriate decision. If the information were inadequate for diagnosis, timely availability would be insufficient to meet that need. In Context B we can state that the time threshold is not met, without concluding that the modality has no value in any other context or that it should simply be discarded.
 
 This comparison describes neither two completed inspections nor a revision of the threshold after seeing the reading. Nor does it enable us to calculate how much report delivery time has improved: a comparable reference situation is missing. The judgement supported by the evidence is limited to the aspect examined and the explicit conditions of each context.
+
+![Two identical time scales compare a hypothetical reading of eight hours from inspection completion to report availability. For planning, a 24-hour threshold is met; for a priority decision, a 4-hour threshold is not met. These are not actual technical deadlines and report quality, costs, risks and attribution are unknown.](../../../assets/diagrams/TV-DIA-098/source/same-reading-contextual-judgements.en.svg)
+
+*Figure 7.8. One measurement, two contextual judgements. The same indicator reading may meet a threshold in one context and fail to meet it in another. Evaluation depends on the criterion, context and evidence; meeting the threshold does not demonstrate value construction or that the outcome is attributable to the intervention.*
 
 ### Plurality of evidence and consequences
 
@@ -831,6 +863,10 @@ How can this effort be organised so that different people can share knowledge, e
 **Transition micro-activity.** Reframe the proposal “implement remote analysis” as a question about the value to be constructed. Identify which modalities should be considered alongside the reference situation and two knowledge gaps that need clarification. Explain what conclusion is justified and what kind of next step warrants examination. Could we assert that broadening transformation possibilities will necessarily enable more value to be constructed?
 
 A possible answer would frame the question around having timely, adequate diagnostic information available for the maintenance decision-maker, taking account of relevant requirements and affected parties' needs. It would examine configurations A and B and the reference modality. For example, the possibility of completing remote analysis with the necessary reliability would depend on capabilities and conditions whose availability still needs to be checked; comparable data about the quality and timeliness of reports from the different modalities would also be missing. It might be justified to explore these questions if their relevance were confirmed, without selecting or authorising action. Broadening possibilities would not establish improvement in outcomes or value: the conditions, trajectories, consequences and pertinent evidence would need to be examined.
+
+![Faced with the hypothetical question of how to obtain timely, adequate diagnostic information, one panel gathers outcome, affected parties, criteria, horizon and capabilities; another gathers alternatives A and B and the no-change reference, consequences, risks, continuation, evidence and assumptions. Both lead to considering which next step is justified: understand more, reframe, consider design or defer/not intervene. No intervention is selected or authorised.](../../../assets/diagrams/TV-DIA-099/source/understanding-value-next-decision.en.svg)
+
+*Figure 7.9. From understanding value to a justified next decision. Understanding value and possibilities guides intervention questions. Examining alternatives, affected parties, conditions, consequences and evidence helps justify which next step warrants consideration; it does not imply that an intervention has been selected or authorised.*
 
 ### The bridge to VALUE
 

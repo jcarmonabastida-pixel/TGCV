@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="770" viewBox="0 0 1100 770" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Construir valor: conectar elementos, actuar, contrastar y revisar</title>
+<desc id="desc">Dentro de un contexto de valoración se conectan conocimiento de las condiciones del activo, capacidades de captación y análisis y posibilidad de obtener información diagnóstica. Una actuación condicionada puede obtener información adecuada o insuficiente; el examen de resultados y evidencias permite reconsiderar las conexiones. No se afirma que la actuación o el valor estén garantizados.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="770" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Construir valor: conectar elementos, actuar, contrastar y revisar</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="550" y="97" text-anchor="middle" font-size="24" font-weight="500" fill="#52616B">Contexto de valoración de la inspección</text>
+<rect x="40" y="120" width="660" height="390" rx="12" fill="#FFFFFF" stroke="#B7C7CA" stroke-width="1.6"/>
+<rect x="722" y="120" width="338" height="390" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="370" y="150" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Elementos que se relacionan</text>
+<path d="M370 298 L215 322 M370 298 L525 322 M340 380 H400" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<rect x="245" y="175" width="250" height="123" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="370.0" y="210" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Conocimiento</text>
+<text x="370.0" y="241" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Condiciones del</text>
+<text x="370.0" y="269" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">activo</text>
+<rect x="90" y="321" width="250" height="126" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="215.0" y="356" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Capacidades</text>
+<text x="215.0" y="386" text-anchor="middle" font-size="21" font-weight="400" fill="#242B31">Captación y análisis</text>
+<text x="215.0" y="413" text-anchor="middle" font-size="21" font-weight="400" fill="#242B31">de registros</text>
+<rect x="400" y="321" width="250" height="126" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="525.0" y="356" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Oportunidades</text>
+<text x="525.0" y="386" text-anchor="middle" font-size="21" font-weight="400" fill="#242B31">Obtener información</text>
+<text x="525.0" y="413" text-anchor="middle" font-size="21" font-weight="400" fill="#242B31">diagnóstica</text>
+<text x="370" y="485" text-anchor="middle" font-size="22" font-weight="500" fill="#52616B">Sin orden fijo; pueden reconsiderarse</text>
+<text x="891" y="158" text-anchor="middle" font-size="26" font-weight="600" fill="#176B78">Evaluación contextual</text>
+<text x="891" y="214" text-anchor="middle" font-size="23" font-weight="500" fill="#242B31">Criterios y evidencia</text>
+<text x="891" y="244" text-anchor="middle" font-size="21" font-weight="400" fill="#52616B">Antes, durante o después</text>
+<text x="891" y="296" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">¿Qué resultado se obtiene?</text>
+<text x="891" y="325" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">¿Hay evidencia suficiente?</text>
+<path d="M750 390 H1032" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="891" y="427" text-anchor="middle" font-size="23" font-weight="500" fill="#9C542F">Nueva información: revisar</text>
+<text x="891" y="456" text-anchor="middle" font-size="23" font-weight="500" fill="#9C542F">cuando proceda</text>
+<path d="M370 510 V539" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+<rect x="40" y="539" width="660" height="94" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="370.0" y="574" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Actuación, si las condiciones lo permiten</text>
+<text x="370.0" y="604" text-anchor="middle" font-size="21" font-weight="400" fill="#242B31">Información adecuada o insuficiente: resultado por comprobar</text>
+<path d="M700 584 H891 V510" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+<path d="M722 457 H700" fill="none" stroke="#9C542F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+<text x="550" y="675" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Las relaciones no garantizan la actuación, el resultado ni la construcción de valor.</text>
+</g></svg>
