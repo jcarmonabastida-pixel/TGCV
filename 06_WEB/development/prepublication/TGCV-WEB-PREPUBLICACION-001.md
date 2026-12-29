@@ -1,6 +1,6 @@
 # TGCV-WEB-PREPUBLICACION-001 · Plan de preparación de la publicación
 
-**Versión:** v0.2 · **Fecha:** 2026-12-24 · **Estado:** propuesta de trabajo custodiada a petición de Dirección; pendiente de revisión y autorización de ejecución. No es autorización de publicación.
+**Versión:** v0.3 · **Fecha:** 2026-12-30 · **Estado:** planificación actualizada por Dirección; aprobada la evolución estratégica de la identidad pública e incorporada a prepublicación. Ejecución de los lotes pendiente de autorización. No es autorización de publicación.
 
 ## 1. Contexto y línea base
 
@@ -17,7 +17,7 @@ Esta etapa es independiente del alcance de desarrollo cerrado: no amplía ni rea
 
 ## 2. Objetivo y criterios operativos
 
-Preparar una candidata publicable, un procedimiento reproducible de despliegue y reversión y un expediente de decisión para Dirección, adelantando trabajos que no dependen de datos jurídicos ni de contacto. Incorporar la protección y gobernanza del patrimonio intelectual e industrial del programa TGCV antes de su lanzamiento público, diferenciando los registros voluntarios, los signos distintivos y la eventual protección de invenciones.
+Preparar una candidata publicable, un procedimiento reproducible de despliegue y reversión y un expediente de decisión para Dirección, adelantando trabajos que no dependen de datos jurídicos ni de contacto. Incorporar la protección y gobernanza del patrimonio intelectual e industrial del programa TGCV antes de su lanzamiento público, diferenciando los registros voluntarios, los signos distintivos y la eventual protección de invenciones. Incorporar, asimismo, la evolución aprobada de la identidad pública del programa mediante una migración coordinada y verificable antes de su lanzamiento.
 
 1. Diagnosticar antes de intervenir: distinguir hallazgos confirmados, advertencias, restricciones y riesgos no evaluados.
 2. Aprovechar evidencia ya obtenida; solicitar únicamente la evidencia faltante, no repetir matrices acumulativas por defecto.
@@ -26,6 +26,7 @@ Preparar una candidata publicable, un procedimiento reproducible de despliegue y
 5. Evitar consumo innecesario de créditos y seguimiento automatizado continuo. Dirección puede lanzar y consultar las ejecuciones; informes y decisiones se registran en GitHub. Codex no es obligatorio.
 6. No activar contacto, habilitar legal para producción, promover Libro a distribución, promocionar main, contratar servicios, transferir dominios ni publicar sin las autorizaciones correspondientes. La vista privada y el artefacto publicable son distintos. No publicar el dist de revisión privada.
 7. Inventariar y documentar derechos propios y de terceros, aportaciones creativas humanas, licencias y divulgaciones anteriores. No solicitar registros, asumir titularidad, declarar patentabilidad ni divulgar nuevos detalles potencialmente protegibles sin decisión específica. La protección de activos propios debe ser compatible con la investigación abierta y el régimen aprobado en PT2.6.
+8. La nueva identidad se implementará de forma controlada, no mediante sustitución global indiscriminada. Preservar el significado científico y editorial, las fuentes autorizadas y los identificadores históricos o técnicos necesarios. La denominación seleccionada y los diseños no se divulgarán por esta revisión documental pública antes de decisión expresa sobre su difusión y protección.
 
 ## 3. Actuaciones que pueden prepararse sin los datos pendientes
 
@@ -41,8 +42,9 @@ Preparar una candidata publicable, un procedimiento reproducible de despliegue y
 | PRE-08 | Expediente final de autorización de publicación | Alta | Matriz de reservas y gates, manifiesto del artefacto publicable, comprobaciones proporcionales, decisiones, responsabilidades, acta de aceptación y autorización de publicación por Dirección. Puede prepararse el esquema mientras se esperan datos; no puede cerrarse sin resolver o delimitar y aceptar las condiciones pertinentes. |
 
 | PRE-09 | Protección y gobernanza del patrimonio intelectual e industrial de TGCV | Muy alta | Inventario y matriz de activos, autoría/titularidad y licencias; análisis de marcas, obras, software, diseños e invenciones; expediente probatorio y estrategia de registro priorizada, compatible con PT2.6. Decisiones de protección y alcance público antes de nuevas divulgaciones pertinentes; cada solicitud requiere autorización expresa y, en su caso, asesoramiento especializado. |
+| PRE-10 | Evolución de identidad y migración transversal de la marca pública | Muy alta | Decisión estratégica aprobada; identidad gráfica y criterios de denominación ES/EN validados; inventario de activos y matriz de sustituciones semánticas; candidata migrada coordinadamente con las fuentes editoriales y científicas autorizadas; reconciliación documental, verificación visual, funcional y editorial y gate de identidad para PRE-08. Coordinación temprana con PRE-09. |
 
-Las referencias PRE no se lanzan por este documento: deberán acordarse alcance, evidencia y ejecución antes de cada actuación. PRE-01 es el primer lote recomendado. PRE-02 a PRE-04 constituyen el diagnóstico técnico complementario; PRE-05 y PRE-07 pueden prepararse en paralelo una vez delimitado el diagnóstico, y PRE-06 depende de las decisiones de infraestructura y del contrato de artefacto. PRE-08 se prepara desde el principio como expediente vivo y culmina al converger todas las condiciones. PRE-09 puede comenzar en paralelo con PRE-01 cuando Dirección autorice la reanudación, con prioridad temprana para búsqueda/estrategia de marca y evaluación de divulgaciones y posible patentabilidad. Su inventario y diagnóstico no requieren esperar a los datos jurídicos/contacto definitivos, pero las solicitudes sí podrán depender de la titularidad, identificación y decisiones legales correspondientes. PRE-09 aporta a PRE-08 el dictamen de derechos y protección aplicable; no impone el registro universal ni el bloqueo automático de la publicación de todos los activos.
+Las referencias PRE no se lanzan por este documento: deberán acordarse alcance, evidencia y ejecución antes de cada actuación. PRE-01 es el primer lote recomendado. PRE-02 a PRE-04 constituyen el diagnóstico técnico complementario; PRE-05 y PRE-07 pueden prepararse en paralelo una vez delimitado el diagnóstico, y PRE-06 depende de las decisiones de infraestructura y del contrato de artefacto. PRE-08 se prepara desde el principio como expediente vivo y culmina al converger todas las condiciones. PRE-09 puede comenzar en paralelo con PRE-01 cuando Dirección autorice la reanudación, con prioridad temprana para búsqueda/estrategia de marca y evaluación de divulgaciones y posible patentabilidad. Su inventario y diagnóstico no requieren esperar a los datos jurídicos/contacto definitivos, pero las solicitudes sí podrán depender de la titularidad, identificación y decisiones legales correspondientes. PRE-09 aporta a PRE-08 el dictamen de derechos y protección aplicable; no impone el registro universal ni el bloqueo automático de la publicación de todos los activos. PRE-10 se incorpora como línea prioritaria de prepublicación: el inventario y los fundamentos de diseño pueden adelantarse en paralelo con PRE-01 y PRE-09 cuando se autoricen; las decisiones de nombre y signos, protección y alcance público preceden a la migración definitiva y su difusión. PRE-02, PRE-03 y PRE-04 pueden diagnosticar la línea base anterior, pero su validación final y el manifiesto PRE-08 deben referirse al candidato efectivamente migrado; no repetir íntegramente evidencia no afectada.
 
 ## 4. Actuaciones condicionadas y puertas de decisión
 
@@ -52,6 +54,7 @@ Las referencias PRE no se lanzan por este documento: deberán acordarse alcance,
 | Activación del formulario de contacto | Datos, canal de recepción, configuración y condiciones de privacidad | Bloqueada hasta información y autorización |
 | Publicación del Libro | Autorización editorial específica y verificación de alcance/derechos; no confundir PREVIEW_ONLY con publicación | Puerta editorial independiente |
 | Patrimonio intelectual e industrial (PRE-09) | Identificación del titular, derechos, licencias, búsqueda de antecedentes y decisión sobre las modalidades que procedan; evaluar divulgaciones previas y futuras | Diagnóstico adelantable; solicitudes y divulgaciones sujetas a decisión expresa. No se presume que todas las obras requieran inscripción previa. |
+| Evolución de identidad (PRE-10) | Identidad estratégica aprobada; validación del sistema gráfico y criterios nominales ES/EN, decisión de protección y difusión coordinada con PRE-09, autorizaciones de las fuentes editorial/científica y aceptación de la candidata migrada | Planificada; ejecución y divulgación no autorizadas por este documento |
 | Promoción a main | Aceptación de candidata publicable, procedimiento y autorización expresa | No autorizada |
 | Publicación efectiva | Infraestructura, gates aceptados y autorización final de Dirección | No autorizada |
 
@@ -64,6 +67,13 @@ flowchart TD
     A["Desarrollo completado: 46/46 WP<br/>Web integrada conforme"] --> B["PRE-01 a PRE-04<br/>Diagnóstico técnico: seguridad, SEO, rendimiento y accesibilidad"]
     A --> P["PRE-09<br/>Inventario, titularidad, marcas y evaluación de invenciones"]
     P --> Q["Decisiones de protección y alcance público<br/>Registros solo cuando procedan y sean autorizados"]
+    A --> V["PRE-10<br/>Identidad estratégica aprobada; inventario y diseño gráfico"]
+    V --> W["Validación de identidad y criterios ES/EN"]
+    Q --> W
+    W --> X["Migración coordinada y documentación canónica<br/>Solo con alcance autorizado"]
+    X --> Y["Validación focalizada de identidad y candidato migrado"]
+    B -. "Reutilizar diagnóstico y evidencia" .-> Y
+    Y --> H
     Q --> H
     Q -. "Reconciliar derechos y licencias" .-> F
     B --> C["Correctivos justificados<br/>Solo si se autorizan y con validación focalizada"]
@@ -80,7 +90,7 @@ flowchart TD
     B -. "Preparar expediente desde el inicio" .-> H
 ```
 
-**Lectura del diagrama:** el desarrollo está cerrado. El diagnóstico no obliga a modificar; si no existen correctivos justificados, se documenta expresamente. Infraestructura y mantenimiento pueden prepararse mientras se resuelven datos y puertas independientes. PRE-09 es transversal y se inicia tempranamente en paralelo; sus decisiones alimentan el corpus legal y la recepción PRE-08. La evaluación de posibles invenciones debe preceder a nuevas divulgaciones que puedan afectar a la novedad. No hay paso automático desde recepción privada a publicación; cada condición se documenta, resuelve o delimita bajo autorización antes de avanzar.
+**Lectura del diagrama:** el desarrollo está cerrado. El diagnóstico no obliga a modificar; si no existen correctivos justificados, se documenta expresamente. Infraestructura y mantenimiento pueden prepararse mientras se resuelven datos y puertas independientes. PRE-09 es transversal y se inicia tempranamente en paralelo; sus decisiones alimentan el corpus legal y la recepción PRE-08. PRE-10 preserva la línea base aceptada, coordina decisiones sobre signos distintivos con PRE-09 y converge en una candidata final coherente antes de PRE-08. La auditoría inicial de PRE-02 a PRE-04 puede avanzar en paralelo, pero los resultados afectados por el cambio de identidad se contrastan con la candidata definitiva. La evaluación de posibles invenciones debe preceder a nuevas divulgaciones que puedan afectar a la novedad. No hay paso automático desde recepción privada a publicación; cada condición se documenta, resuelve o delimita bajo autorización antes de avanzar.
 
 ## 6. Primer lote propuesto: PRE-01
 
@@ -102,7 +112,7 @@ La web es un vehículo de presentación y divulgación del patrimonio de TGCV, n
 
 | Grupo | Activos TGCV | Tratamiento a estudiar | Prioridad |
 |---|---|---|---|
-| Identidad | TGCV, logotipo, denominación completa «Transformaciones Generativas y Construcción de Valor» | Marca denominativa y figurativa, antecedentes, distintividad y alcance territorial; clases 9, 41, 42 y 16 solo como hipótesis por productos/servicios efectivamente previstos | Muy alta |
+| Identidad | TGCV y su identidad histórica, nueva denominación seleccionada por Dirección, logotipo, isotipo y demás signos gráficos por validar | Marca denominativa y figurativa, antecedentes, distintividad y alcance territorial; clases 9, 41, 42 y 16 solo como hipótesis por productos/servicios efectivamente previstos | Muy alta |
 | Patrimonio científico y editorial | Libro Valor Transformacional y traducciones ES/EN, documentos científicos originales, textos teóricos y metodológicos, investigación propia | RPI: obras científicas/literarias y derivadas cuando proceda; valorar expedientes separados y derechos de cada versión | Muy alta / alta |
 | Patrimonio tecnológico | Demostrador Integrado TGCV, Full Chain, VALUE, ValueLabOS según madurez, Playground TGCV, MOI, componentes y herramientas propias de la web | RPI: programas originales identificados por versión y autonomía; memoria técnica y documentación preparatoria. Diferenciar código propio de dependencias y licencias | Alta |
 | Catálogos y datos | Catálogo MOI, colecciones y bases de datos originales | Examinar originalidad de estructura/selección y, si procede, protección específica del fabricante de base de datos, sin atribuir derechos sobre datos ajenos | Alta / evaluable |
@@ -118,7 +128,7 @@ La prioridad no confirma que un activo sea registrable ni que la titularidad cor
 |---|---|---|
 | PRE-09.1 | Inventario y clasificación | Registro de activos con identificación, versión/SHA, clase de protección candidata, autoría, titulares acreditados, procedencia, licencias, divulgaciones y evidencias |
 | PRE-09.2 | Titularidad y gobernanza | Matriz de derechos propios, contribuciones, cesiones/contratos si proceden, licencias de código abierto, contenidos/datos/activos de terceros y restricciones; reconciliación con PT2.6 |
-| PRE-09.3 | Estrategia de protección | Búsqueda de antecedentes de marca; examen de posibles invenciones y divulgaciones; selección justificada de obras, software, diseños y signos prioritarios, alcance territorial y costes. Consultar a especialista cuando proceda |
+| PRE-09.3 | Estrategia de protección | Búsqueda de antecedentes de marca, incluida la nueva denominación y los signos propuestos en PRE-10; examen de posibles invenciones y divulgaciones; selección justificada de obras, software, diseños y signos prioritarios, alcance territorial y costes. Consultar a especialista cuando proceda |
 | PRE-09.4 | Expedientes probatorios y registrales | Paquetes de evidencias, versiones estables, memorias, diagramas, documentación de intervención creativa humana, código propio y documentación exigible por modalidad. Preparación no equivale a presentación; solicitudes únicamente autorizadas |
 | PRE-09.5 | Integración con prepublicación | Dictamen de derechos, atribuciones y licencias para el corpus legal, Libro y candidata publicable. Registrar decisiones de presentar, aplazar, descartar o adoptar otras medidas, y trasladar las reservas a PRE-08 |
 
@@ -135,8 +145,31 @@ Documentar la aportación humana efectiva en la concepción, diseño, arquitectu
 
 La revisión y cualificación definitiva se desarrollarán al autorizar PRE-09, comprobando la normativa y procedimientos vigentes y la situación específica de cada activo. No se ha realizado búsqueda de disponibilidad de marcas, examen de patentabilidad, auditoría de titularidad ni solicitud registral.
 
-## 8. Control y reanudación
+## 8. PRE-10 · Evolución de identidad y migración transversal
 
-El documento queda custodiado para recuperar el trabajo cuando Dirección disponga de cuota y tiempo. Próximo paso: revisar esta propuesta y autorizar únicamente el diagnóstico PRE-01 y/o el inventario y diagnóstico prioritario de PRE-09, si procede, sin ejecutar solicitudes de registro. Reutilizar la compilación privada y evidencia ya existentes; corroborar el SHA de integración antes de trabajar. Las decisiones de cada lote y sus resultados se añadirán a los documentos canónicos pertinentes, sin alterar los cierres históricos.
+### 8.1. Decisión de Dirección · 2026-12-30
 
-**Estado al depósito v0.2:** planificación propuesta ampliada por petición de Dirección; no se ha iniciado PRE-01, PRE-09 ni ningún otro lote, no se han presentado solicitudes de registro, no se han lanzado pruebas, no se han modificado código, TRACK, main, corpus legal, contacto o infraestructura.
+Dirección aprueba la nueva identidad denominativa pública del programa y la incorporación de su transición al plan de prepublicación. La denominación elegida es la referencia conceptual para el diseño; su literal se mantiene fuera de esta revisión pública hasta resolver con Dirección las condiciones de difusión y protección de PRE-09. No se presupone disponibilidad registral.
+
+Se adopta la marca completa como referencia pública preferente; de utilizarse una forma abreviada o sigla, se reservará para casos funcionales justificados. Los criterios de presentación ES/EN, composición del logotipo y posible abreviatura, isotipo, favicon y tratamiento del descriptor se validarán en el expediente de identidad. El descriptor histórico podrá conservarse en el discurso científico o explicativo cuando aporte significado, sin imponer su presencia en la marca visual principal. Se conservarán como punto de partida la paleta cromática y las imágenes Hero ya aceptadas: las metáforas del río y el sendero de Home y Explora ofrecen continuidad entre dinámica sistémica y exploración transformadora.
+
+La aprobación estratégica no valida un logotipo o isotipo definitivo, no modifica los activos existentes y no autoriza ejecutar la migración, publicar el nombre, contratar dominios, registrar marcas ni publicar la web o el Libro. El expediente gráfico anterior se conserva íntegro como antecedente. Los identificadores internos del programa y la documentación histórica no se renombran automáticamente.
+
+### 8.2. Lotes propuestos
+
+| Ref. | Actuación | Entregable / criterio de terminación |
+|---|---|---|
+| PRE-10.1 | Arquitectura de marca y alcance | Fijar denominación, uso de marca completa/abreviatura, descriptor, criterios ES/EN y nomenclatura de productos; coordinar evaluación y difusión con PRE-09. |
+| PRE-10.2 | Diseño y validación de identidad visual | Propuestas de logotipo, isotipo, favicon y variantes necesarias; pruebas de legibilidad, escala, contraste, fondos claro/oscuro y consistencia con los Hero y colores; manual y activos fuente versionados tras aprobación humana. |
+| PRE-10.3 | Inventario de impacto | Matriz por activo y fuente canónica: web principal, Starlight ES/EN, ilustraciones y diagramas, Libro, investigación, guías, MOI, Playground y Demostrador Integrado, contenidos y materiales divulgativos, metadatos/SEO, rutas y recursos compartidos. Clasificar cambios nominales, gráficos, semánticos y excepciones históricas o técnicas. |
+| PRE-10.4 | Migración coordinada | Actualizar primero la fuente autorizada de cada elemento (incluidos Copy, Experience, Blueprint, Brief e identidad); coordinar los cambios de Libro con su rama editorial independiente y los científicos con sus autoridades. Implementar en una rama candidata identificable, preservando la línea base aceptada y los mecanismos de sincronización. No alterar resultados, fórmulas, evidencia o identificadores por mera sustitución textual. |
+| PRE-10.5 | Validación y aceptación | Barrido de ocurrencias con excepciones justificadas; revisión ES/EN, visual y funcional de páginas e ilustraciones afectadas, cobertura clara/oscura y responsive; comprobación de accesibilidad y navegación/buscador/enlaces/rutas, publicación y metadatos afectados, build y pruebas focalizadas cuando se autoricen. Verificar fuentes canónicas, fidelidad del Libro aplicable y paridad editorial. |
+| PRE-10.6 | Reconciliación y gate de publicación | Inventario final, manifiesto del candidato exacto, evidencias, reservas y excepciones aprobadas, decisión de protección/difusión e identidad validada. Trasladar a PRE-08; no promover ni publicar por este lote. |
+
+La migración afecta a identidad pública, presentación y referencias nominales; no autoriza cambios científicos ni una promoción editorial del Libro. Las referencias nominales en manuscritos, publicaciones, citas y objetos con versión deberán conservar la atribución y trazabilidad que procedan. Determinar redirecciones o ajustes de URL solo cuando sean necesarios; verificar que no se rompen enlaces, anclas, DOI ni contratos de navegación. La evaluación de marca y derechos se coordina con PRE-09 y las decisiones técnicas con PRE-01 a PRE-08.
+
+## 9. Control y reanudación
+
+El documento queda custodiado para recuperar el trabajo cuando Dirección disponga de cuota y tiempo. Próximo paso: al reanudar, acordar y autorizar únicamente el diagnóstico PRE-01, la protección prioritaria PRE-09 y/o la definición e inventario inicial de PRE-10 según las dependencias, sin ejecutar solicitudes de registro, migraciones definitivas ni divulgaciones. Reutilizar la compilación privada y evidencia ya existentes; corroborar el SHA de integración antes de trabajar. Las decisiones de cada lote y sus resultados se añadirán a los documentos canónicos pertinentes, sin alterar los cierres históricos.
+
+**Estado al depósito v0.3:** aprobación estratégica de la evolución de identidad y planificación PRE-10 incorporadas por decisión de Dirección. No se ha iniciado PRE-01, PRE-09, PRE-10 ni ningún otro lote, no se han presentado solicitudes de registro, no se han lanzado pruebas, no se han modificado código, identidad gráfica, TRACK, main, corpus legal, contacto o infraestructura.
