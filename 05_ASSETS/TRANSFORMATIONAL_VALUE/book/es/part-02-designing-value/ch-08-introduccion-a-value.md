@@ -5,7 +5,7 @@ title: "Introducción a VALUE"
 language: es
 content_type: chapter
 status: draft
-version: 0.12
+version: 0.13
 created: 2026-12-28
 updated: 2026-12-30
 authors: []
@@ -1115,6 +1115,222 @@ Ni el mapa ni la ficha digital constituyen una autorización de ejecución. Sin 
 La pregunta que ha guiado este capítulo ha sido cómo estructurar deliberadamente el trabajo de construcción de valor sin presuponer qué transformación conviene realizar ni que necesariamente deba realizarse alguna.
 
 Ahora disponemos de una arquitectura metodológica para abordar esa cuestión, no de una solución predeterminada, un mandato o una autorización para intervenir. La clínica ficticia mantiene abiertas sus preguntas. El capítulo siguiente comenzará por establecer con qué propósito y alcance se plantea una intervención VALUE, qué personas y criterios deben considerarse, quién tiene autoridad para decidir y cuáles son las condiciones del encargo.
+
+
+## Ejercicio de aplicación
+
+### De una arquitectura metodológica a la siguiente decisión justificada
+
+El propósito de este ejercicio es integrar lo estudiado en el capítulo representando las relaciones entre las funciones del VCF, el VSM y los registros que sustentan el trabajo metodológico, y utilizar esas relaciones para justificar qué actuación procede ante una limitación de la evidencia. No se trata de completar todas las fases de VALUE ni de elegir o ejecutar una solución.
+
+Puedes realizarlo individualmente o en grupo. Dedica, de forma orientativa, entre 45 y 60 minutos. Intenta resolver las tareas antes de consultar la solución razonada y utiliza después la autoevaluación para revisar tus respuestas. No necesitas herramientas informáticas ni información externa.
+
+### Información del caso
+
+En el [caso ficticio de la clínica ambulatoria](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041), se reciben quejas sobre demoras en la asignación de citas. Algunas solicitudes permanecen pendientes. La dirección sospecha dificultades de coordinación entre recepción, administración y profesionales sanitarios, pero aún se desconoce qué explica las demoras.
+
+El propósito es mejorar el acceso oportuno a las citas sin deteriorar la calidad y seguridad asistencial, perjudicar a pacientes con mayor necesidad clínica ni imponer una carga desproporcionada al personal. Se estudia el proceso de recepción, registro, priorización según las reglas existentes, asignación y comunicación de citas programadas. Quedan fuera del alcance el diagnóstico y tratamiento de pacientes, la modificación de las reglas clínicas y la automatización de decisiones clínicas.
+
+Para realizar el ejercicio, consideraremos una variante hipotética independiente de las situaciones ilustradas en los apartados anteriores, con cuatro premisas:
+
+1. Se ha acordado, únicamente dentro de la ficción, un encargo limitado a comprender la oportunidad, organizar información sintética y elaborar un diseño documental preliminar. No se han autorizado accesos adicionales a datos reales, preparativos operativos ni una prueba en la clínica. La autoridad que podría autorizar una ejecución real no está formalmente confirmada.
+2. Existen borradores de intención y oportunidad de valor y un esquema provisional del sistema que representa actores, pasos, capacidades y relaciones todavía por comprobar. Se ha seleccionado provisionalmente una alternativa candidata, que no identificaremos, únicamente para elaborar su diseño documental dentro del alcance establecido. Hay un borrador de propuesta A7, no un plan de ejecución autorizado. La selección y ese mandato limitado deben distinguirse al documentar la decisión. No se ha ejecutado ninguna intervención ni observado sus resultados.
+3. En el análisis inicial se suponía que los registros permitirían reconstruir los estados de las solicitudes durante las etapas relevantes. Una comprobación sintética de una fuente de ejemplo revela que algunos estados no pueden reconstruirse mediante esa fuente. El supuesto de cobertura suficiente queda cuestionado. No se facilita el tamaño de la muestra, la proporción de las solicitudes afectadas, la causa de la omisión ni datos de resultados. La limitación no demuestra que falten estados en todas las fuentes ni que la coordinación sea la causa de las demoras.
+4. Una síntesis generada mediante IA para facilitar la documentación propone: «Los problemas de coordinación son la causa de las demoras; la alternativa seleccionada resolverá el problema». El texto no se ha contrastado y no aporta otra fuente. Un participante sugiere iniciar la prueba porque ya existe una propuesta A7.
+
+Las cuatro premisas constituyen una sola situación didáctica construida para razonar sobre la siguiente actuación. No son acontecimientos observados en una clínica real ni conceden autorización alguna fuera del ejercicio. El objetivo no es resolver el problema de la clínica, sino fundamentar qué trabajo merece realizarse a continuación, en las condiciones descritas.
+
+### Tareas
+
+Organiza tu respuesta en torno a las dos aportaciones principales que se solicitan más abajo. Las seis tareas te ayudarán a construirlas y justificarlas.
+
+1. **Propósito, arquitectura y principios.** Reformula el reto sin predeterminar una solución. Explica qué constituye la oportunidad de valor, qué funciones tienen el VCF, el VSM y Value Architecture y en qué se diferencian la CCV y el IVS. Elige al menos tres de los principios estudiados que permitan evaluar las afirmaciones y la actuación sugerida, justificando sus implicaciones.
+2. **Mapa de trabajo.** Dibuja o describe un mapa que relacione ALIGN, las seis fases del VCF, sus preguntas o funciones, el VSM y los ocho artefactos A1–A8. Representa sus vínculos, el carácter transversal de la evidencia, la evolución del modelo, el estado del plan A7 y las posibilidades de revisión o detención. Distingue lo que solo forma parte del mapa de referencia de lo que consta en la situación.
+3. **Nueva información y revisión.** Separa lo que permite afirmar la comprobación sintética de lo que sigue siendo un supuesto o una hipótesis. Indica qué revisarías en A5, A2/A3, A4, A6 y, si procede, A7; explica qué cambios son necesarios, cuáles son condicionales y cómo conservarías la identidad e historial de los registros. ¿Se trata de una revisión metodológica o has demostrado un bucle causal de realimentación?
+4. **Puertas de decisión y siguiente actuación.** Asocia las siete puertas con el mapa; identifica las más afectadas por la nueva información y por la propuesta de iniciar una prueba. Justifica qué actuación elegirías ahora, qué estaría autorizada dentro del encargo documental y qué no. Distingue la preferencia por una opción, la autorización de diseño, la autorización expresa de preparativos operativos y la autorización de ejecución. Identifica las condiciones o autoridades pendientes y cuándo tendría sentido aplazar o detener el trabajo.
+5. **Personas, registros y herramientas.** Propón una distribución razonada de los roles mínimos, pudiendo combinar funciones. ¿Quién aporta experiencia y conocimiento, quién contrasta el resumen de IA, quién tiene que decidir y quién respondería de una ejecución autorizada? Explica cómo conservarías un registro A5 con su fuente, versión, estado y revisión tanto en papel como en soporte digital sin duplicarlo.
+6. **Límites de la conclusión y síntesis de la decisión.** Explica qué aportaría cada uno de TGCV, VALUE y ValueLabOS. Formula qué comparación permitiría investigar la posible aportación adicional de examinar las transformaciones accesibles. Distingue el valor potencial, esperado y realizado en la situación. Cierra con una justificación breve de tu siguiente actuación, sus límites, información pendiente y condición para reconsiderarla.
+
+**Primera aportación: mapa metodológico.** Puedes utilizar un dibujo o una tabla como la siguiente y añadir las anotaciones necesarias para mostrar los vínculos entre registros, la aportación transversal de la evidencia y las posibilidades de retorno.
+
+| Entrada o fase y pregunta | Registro(s) | Relación o puerta de decisión | Estado o cuestión pendiente en el caso |
+|---|---|---|---|
+| … | … | … | … |
+
+**Segunda aportación: justificación de la siguiente actuación.** Formula un argumento breve que indique qué se pretende decidir, qué información y limitaciones importan, qué registros necesitan reconsiderarse, qué puerta y actuación son pertinentes, quién tiene responsabilidad y con qué alcance, qué condiciones o autorizaciones faltan y cuándo procedería reconsiderar la decisión.
+
+No es necesario cumplimentar todas las fichas, calcular la CCV o el IVS, elaborar un diseño de la prueba ni utilizar software específico. Las respuestas a las seis tareas sirven para fundamentar el mapa y la justificación, no para crear seis documentos independientes.
+
+### Solución razonada
+
+Esta es una solución de referencia. Puedes haber representado el mapa de otro modo o justificado una actuación diferente si respetas el mandato, distingues las afirmaciones según su fundamento y explicas por qué procede la actuación elegida.
+
+#### 1. Propósito, arquitectura y principios
+
+El reto consiste en comprender cómo mejorar el acceso oportuno a las citas bajo los criterios y salvaguardas descritos, no en introducir una tecnología o corregir una causa ya diagnosticada. La oportunidad de valor se encuentra en la posibilidad contextualizada de que exista margen de mejora del acceso sin perjudicar los demás criterios. No se ha demostrado aún qué transformación sería accesible y pertinente.
+
+VALUE organiza el esfuerzo metodológico: el VCF constituye el proceso operativo que orienta sus preguntas y funciones; el VSM representa el sistema de interés (actores, capacidades, relaciones, reglas, flujos y lagunas); y Value Architecture expresa la noción integradora de diseño que relaciona estas funciones con el propósito, las decisiones, la posible intervención y los resultados esperados. La CCV es la capacidad de construcción de valor que se pretende desarrollar, mientras que el IVS es una propuesta exploratoria para evaluar aspectos de esa capacidad, no una medida validada ni un requisito del trabajo.
+
+Son pertinentes, entre otros, los siguientes principios:
+
+- **Comprender antes de prescribir:** la sospecha sobre la coordinación y la existencia de una propuesta no justifican elegir una solución definitiva ni iniciar una prueba.
+- **El valor es contextual:** comprender las consecuencias sobre acceso, prioridad, calidad, seguridad y carga requiere considerar distintos criterios y personas afectadas.
+- **Las alternativas son hipótesis:** la opción candidata expresa una posibilidad que debe examinarse, no una mejora asegurada.
+- **La decisión debe ser trazable:** deben conservarse las razones, la incertidumbre, los límites del mandato y la responsabilidad de decidir.
+- **La tecnología y la IA apoyan el proceso:** el resumen generado requiere revisión humana y no sustituye la evidencia.
+- **Las afirmaciones no exceden la evidencia:** una limitación identificada en una fuente no permite atribuir una causa a las demoras.
+
+Otros principios estudiados pueden aplicarse razonadamente. Lo importante no es recordarlos por su nombre, sino explicar cómo orientan el trabajo sin presentarlos como leyes empíricamente demostradas por el caso.
+
+#### 2. Mapa razonado de referencia
+
+La tabla siguiente representa el mapa de forma textual. Las puertas se muestran asociadas a sus funciones; el estado descrito no significa que se hayan superado.
+
+| Entrada o fase y pregunta | Artefacto y función principal | Puerta y estado razonado |
+|---|---|---|
+| ALIGN — entrada y gobernanza. ¿Qué valor buscamos, para quién y con qué alcance? | A1 — Value Intent: intención, criterios, límites y encargo. | G0 — Encargo aceptado. Se estipula trabajo documental acotado y hay una intención en borrador. Deben revisarse alcance y autoridad pendiente antes de ampliar el trabajo. No consta un encargo de ejecución. |
+| SENSE — percibir y descubrir. ¿Qué oportunidad merece atención? | A2 — Value Opportunity Brief: señales, necesidades y preguntas. | G1 — Oportunidad entendible. Existen quejas y finalidad contextual, pero la causa y los datos están pendientes. Reconsiderar el encuadre si la limitación afecta a las preguntas. |
+| CONNECT — comprender e integrar. ¿Cómo funciona el sistema y qué falta saber? | A3 — Value System Model: actores, capacidades, relaciones, reglas y flujos en un modelo revisable. | G2 — Sistema suficientemente comprendido. El modelo es provisional; revisar las partes que dependen de la fuente cuestionada sin afirmar causas. |
+| DESIGN — diseñar alternativas. ¿Qué opciones podrían responder a la oportunidad? | A4 — Value Hypothesis & Options Record: alternativas, hipótesis y condiciones; A5 informa su contraste. A7 permite desarrollar el diseño documental autorizado. | G3 — Alternativas contrastables. La candidata no está identificada y un supuesto está cuestionado; revisar las hipótesis y condiciones de contraste dependientes. La propuesta no autoriza la prueba. |
+| DECIDE — decidir con evidencia. ¿Qué decisión está justificada ahora? | A6 — Value Decision Record: razones, criterios, evidencia, incertidumbres y alcance autorizado. | G4 — Decisión justificada. Distinguir la preferencia provisional y el diseño documental permitido; reconsiderar los fundamentos afectados por la limitación. No se justifica iniciar una prueba por la existencia de una propuesta. |
+| ACT — ejecutar y adoptar. ¿Qué requiere llevar a la práctica una decisión expresamente autorizada? | A7 — Value Blueprint & Delivery Plan: el mismo registro recoge propuesta, plan autorizado y, si se realizan, actividades de ejecución. | G5 — Ejecución registrada. No existe ejecución ni resultados observados; A7 sigue siendo propuesta y ACT no se inicia. |
+| LEARN — aprender y renovar. ¿Qué hemos aprendido y qué debe cambiar en la capacidad del sistema? | A8 — Value Learning Record: aprendizaje, resultados observados cuando existan, límites y decisión siguiente. | G6 — Aprendizaje convertido en acción. Puede documentarse una lección sobre la cobertura de información y proponer nuevas revisiones. No se acredita que esta puerta se haya superado ni aprendizaje empírico de una intervención. |
+| Función transversal, no una fase. | A5 — Evidence Record: fuentes, afirmaciones, calidad, limitaciones, revisión y vínculos. | Registrar la comprobación sintética y sus límites. A5 puede aportar información a cualquier artefacto, especialmente en DESIGN y DECIDE. |
+
+El mapa necesita mostrar también las relaciones entre registros:
+
+- A1 orienta la comprensión de la oportunidad en A2 y proporciona criterios para las decisiones y el aprendizaje. A2 contribuye a delimitar A3. El VSM es un modelo único que evoluciona con el conocimiento.
+- A2 y A3 sustentan la formulación de hipótesis y alternativas en A4. A5 informa transversalmente el trabajo y permite relacionar las hipótesis con las evidencias pertinentes. No es una fase de validación.
+- A6 vincula intención, criterios, alternativas y evidencia con la decisión y el alcance autorizado. A7 conserva su identidad al pasar, cuando corresponde y se autoriza expresamente, de propuesta a plan autorizado y registro de lo realizado.
+- A8 conserva el aprendizaje y puede motivar reconsiderar la intención, la oportunidad, el modelo, las hipótesis o una decisión.
+
+Estas conexiones expresan dependencias y procedencia, no relaciones causales entre los fenómenos de la clínica ni obligación de recorrer todas las fases. Se puede revisar o detener el trabajo antes de ACT.
+
+#### 3. Nueva información y revisión selectiva
+
+La comprobación sintética únicamente permite afirmar que algunos estados no pueden reconstruirse con la fuente comprobada en el ejercicio. No permite conocer por qué ocurre, cuál es su magnitud, si otras fuentes cubrirían esas lagunas o si existen omisiones en todas las etapas. Ni mucho menos establece que la coordinación sea la causa de las demoras.
+
+La afirmación generada por IA transforma una sospecha en explicación causal y convierte una alternativa candidata en un resultado seguro. Debe mantenerse como aportación no verificada o corregirse con trazabilidad; no puede incorporarse como evidencia favorable.
+
+| Registro | Revisión justificada |
+|---|---|
+| A5 | Incorporar la comprobación como información sintética del ejercicio, identificar su procedencia y alcance, documentar la limitación, el estado de revisión y las afirmaciones que podrían verse afectadas. |
+| A2 y A3 | Examinar qué preguntas necesitan precisar las fuentes y qué elementos del mismo VSM dependen de reconstruir los estados. Revisar únicamente lo afectado. |
+| A4 | Reconsiderar las hipótesis y la comparación de alternativas si dependían del supuesto de cobertura suficiente. |
+| A6 | Conservar la selección provisional y el permiso documental previo en el historial. Reconsiderar sus razones y alcance si se apoyaban en la información cuestionada. |
+| A7 | Revisar o mantener el diseño propuesto según los efectos sobre sus fundamentos y criterios. No convertir la propuesta en un plan de ejecución autorizado. |
+
+A1 requeriría modificación solo si el propósito, el alcance o los criterios se vieran afectados. A8 puede conservar una lección acerca de la cobertura de la información, sin presentar aprendizaje empírico de una intervención no realizada.
+
+En todos los casos se conserva la identidad de los registros, sus versiones previas, fuentes, vínculos, responsables, fechas y motivos de los cambios. La revisión del trabajo constituye una iteración metodológica. No hemos demostrado un bucle causal de realimentación en el sistema de la clínica.
+
+#### 4. Puertas de decisión y actuación admisible
+
+Son especialmente pertinentes G2, por la limitación que afecta a la comprensión del sistema; G3, cuando esa limitación afecta a hipótesis y alternativas; y G4, porque es necesario examinar qué siguiente actuación se justifica. G0 delimita el encargo de trabajo documental y G1 puede reconsiderarse si resulta afectado el encuadre de la oportunidad. Una propuesta no satisface G5, ni es necesario llegar a G6 para que una revisión del trabajo esté justificada.
+
+Una actuación admisible y razonable consiste en **registrar la limitación y reabrir selectivamente la comprensión y el contraste de las hipótesis dentro del mandato documental acordado**. Interesa precisar qué elementos dependen de la fuente, comprobar su cobertura y delimitar qué otra información sería pertinente. No es necesario reiniciar el proceso o modificar todos los registros.
+
+Si no es posible obtener información suficiente dentro del mandato, cabe proponer a la autoridad competente una ampliación explícita de su alcance, reformular la hipótesis, aplazar la decisión operativa o detener el trabajo cuando no se justifique continuarlo. Si el equipo carece de autoridad para adoptar una nueva decisión, puede formular una propuesta para su revisión, pero no declararla aprobada.
+
+Seleccionar la alternativa es una preferencia provisional. El permiso de diseño estipulado permite únicamente el trabajo documental acordado. Cualquier preparativo operativo necesita autorización expresa, que no se ha concedido. La ejecución requeriría autorización explícita de la autoridad competente, indicando alcance, recursos, condiciones, salvaguardas y límites. Antes de considerar la prueba convendría confirmar la calidad y comparabilidad de la evidencia, los criterios de decisión, la capacidad disponible, las responsabilidades, la privacidad, la protección de prioridades clínicas y las condiciones de revisión o parada. A6 permite documentar el alcance y las razones de la decisión competente. A7 sigue siendo propuesta y ACT no se inicia.
+
+#### 5. Responsabilidades e integridad del registro
+
+La función de patrocinio puede corresponder a operaciones en la ficción, sin que eso acredite la autoridad de ejecución. La facilitación ayuda a organizar el trabajo y su trazabilidad; los participantes de dominio y operación aportan conocimiento de la coordinación y contrastan el modelo; las personas afectadas aportan sus experiencias cuando procede, sin presumir que representan a todo un colectivo. Debe identificarse quién respondería de una eventual ejecución, incluido el plan, adopción, riesgos y seguimiento, si se asigna y autoriza esa responsabilidad. El apoyo analítico y de IA se limita a tareas delimitadas. Estas funciones pueden combinarse, por ejemplo facilitación y apoyo analítico, sin que la autoridad o las obligaciones de revisión queden implícitas.
+
+El resumen generado por IA debe contrastarse por una persona con conocimiento pertinente y acceso legítimo a la fuente. La aportación se identifica como no verificada mientras quede pendiente el contraste, conservando las discrepancias y limitaciones en A5. La autorización y el encargo de cada persona requieren identificación expresa.
+
+Una ficha de evidencia en papel puede incluir una identidad estable, versión, referencias localizables a la fuente sintética y otros registros, estado de verificación, responsable, autoría y contribuciones, fechas, limitaciones e historial de cambios. Su equivalente digital debe preservar esos mismos elementos. Si se cambia de soporte, debe quedar claro qué versión constituye la referencia y de qué versiones proceden las copias de consulta. No se crea otro A5 independiente ni se marca un contenido como aceptado por transcribirlo. Las vistas y plantillas facilitan el trabajo sin constituir otras fuentes de verdad.
+
+#### 6. Límites de la conclusión y justificación integrada
+
+TGCV estudia cómo cambian las posibilidades accesibles, sus condiciones y restricciones y las trayectorias pertinentes; no prescribe una solución ni equivale al mapa VSM. VALUE estructura el esfuerzo metodológico de comprensión, diseño, decisión, eventual actuación y aprendizaje. ValueLabOS se concibe como ecosistema digital y colaborativo de apoyo a la aplicación, experimentación y evolución. No es requisito de la metodología ni demostración de una teoría.
+
+Para estudiar una posible aportación informacional de TGCV, podríamos comparar un análisis del funcionamiento, condiciones y resultados del proceso con otro que examine además las transformaciones candidatas, sus criterios de accesibilidad y sus restricciones, en relación con una pregunta de decisión y una referencia adecuada. Deben explicitarse criterios, fuentes, supuestos, límites y explicaciones alternativas de las diferencias. No cabe dar por accesible una candidata, tomar más opciones como medida de valor o inferir causalidad de una mejora prevista.
+
+El valor potencial depende de qué podría resultar valioso, para quién y bajo qué criterios. Una estimación del valor esperado requiere información y supuestos que no se han especificado suficientemente. No existe un resultado observado de la intervención ni se ha acreditado valor realizado de ella. La información que pudiera obtenerse en el propio análisis puede constituir un resultado valioso si se verifica y satisface necesidades pertinentes; ello no exige ejecutar una intervención. Valorar un resultado favorable y atribuirlo causalmente son preguntas distintas.
+
+**Ejemplo de justificación de la segunda aportación:**
+
+> La decisión que debemos fundamentar es si existe evidencia suficiente para seguir desarrollando y, en un momento posterior, considerar una prueba de la alternativa candidata. La comprobación sintética cuestiona el supuesto sobre cobertura de estados sin establecer la causa de las demoras. Propongo registrar en A5 la limitación y su procedencia, revisar las preguntas y el modelo de A2/A3 y reconsiderar las hipótesis y fundamentos de A4/A6 y la propuesta A7 solo en lo que dependan de esa fuente. G2, G3 y especialmente G4 requieren revisar fundamentos.
+>
+> Podemos continuar el trabajo de comprensión dentro del alcance documental acordado y dejar constancia de quién revisa la evidencia. Cualquier acceso adicional, preparación o ejecución requiere el correspondiente mandato. Las decisiones que excedan nuestro alcance deben someterse a la autoridad competente, aún por confirmar. A7 continúa siendo una propuesta y ACT no se inicia.
+>
+> Reconsideraremos el siguiente paso cuando la cobertura, comparabilidad, hipótesis, criterios y condiciones pertinentes se hayan aclarado con evidencia suficiente para esa decisión. Si no es posible, puede justificarse aplazar, reformular o detener según el mandato. No hemos establecido la causa de las demoras ni obtenido resultados o valor realizado de una intervención.
+
+Son admisibles otras respuestas que expliquen las dependencias afectadas y justifiquen una revisión, un aplazamiento o una reformulación dentro de un alcance válido. Lo que no sería admisible es dar por autorizada la prueba, inventar evidencia para completar los registros o presentar la hipótesis como una causa demostrada.
+
+### Autoevaluación formativa
+
+Utiliza las siguientes comprobaciones para revisar tu trabajo. En cada una, considera si la has conseguido con justificación, si necesitas revisar tu respuesta o si todavía no has demostrado que la comprendes. No se trata de asignar una puntuación.
+
+| Comprobación | Criterio |
+|---|---|
+| Propósito de VALUE | Expliqué qué esfuerzo orienta VALUE sin afirmar que sea una teoría validada, solución predeterminada, norma reconocida o plataforma necesaria. |
+| Arquitectura | Diferencié oportunidad, proceso VCF, VSM, arquitectura integradora, CCV como capacidad objetivo e IVS exploratorio. |
+| Principios | Apliqué principios pertinentes para fundamentar la respuesta, distinguir hipótesis y evidencia y no prescribir antes de comprender. |
+| Mapa metodológico | Representé ALIGN separado de las seis fases y los ocho registros, con A5 transversal, A3 evolutivo y un único A7 de estados distintos. Diferencié el mapa de referencia de los hechos estipulados. |
+| Revisión | Identifiqué el supuesto y fuente cuestionados, los registros dependientes y cómo conservar versiones y razones, sin deducir causalidad del retorno metodológico. |
+| Puertas y decisión | Relacioné las puertas con la decisión, distinguí los cuatro actos y justifiqué la actuación y sus límites de autoridad y evidencia. |
+| Responsabilidades | Asigné roles combinables, participación pertinente, revisión humana, autoridad y responsabilidad de ejecución sin inferir permisos. |
+| Integridad de los registros | Conservé identidad, versión, estado y procedencia del mismo registro entre soportes y distinguí el resultado generado por IA de evidencia comprobada. |
+| Complementariedad y límites | Expliqué las tres funciones complementarias, una comparación investigable y las distinciones entre accesibilidad, valor potencial, esperado y realizado, resultados y atribución, sin equiparar el VSM al modelo formal de TGCV. |
+
+Hay dos condiciones indispensables para considerar fundamentada la respuesta: no presentar una hipótesis, información ficticia, salida de IA o propuesta A7 como evidencia, resultado o permiso que no existe; y respetar los límites del mandato, sin iniciar ACT en ausencia de autorización explícita de ejecución.
+
+Para cerrar el ejercicio, considera qué necesitarías acordar acerca del propósito, alcance, mandato, partes interesadas, criterios y autoridad si comenzaras de nuevo el trabajo antes de cualquier intervención.
+
+## Síntesis: organizar la construcción de valor sin predeterminar la intervención
+
+VALUE permite orientar un esfuerzo deliberado de construcción de valor sin considerar de antemano que una transformación determinada sea conveniente. Distinguir entre la intención, la oportunidad contextualizada y las alternativas permite empezar por comprender la necesidad y las condiciones del sistema. Los principios del marco orientan las preguntas, el contraste y el juicio; no garantizan los resultados.
+
+La arquitectura que hemos estudiado conecta el propósito y los criterios con la comprensión del sistema, las hipótesis, las decisiones y el aprendizaje. El VCF organiza las funciones del trabajo, con ALIGN como condición de entrada y gobernanza, seguido de seis fases operativas. El VSM representa el sistema de interés y permanece abierto a la revisión. Los ocho registros conservan el contenido y las razones del trabajo, no constituyen una lista obligatoria de tareas. Desarrollar la CCV orienta el método; el IVS es una propuesta exploratoria no validada ni obligatoria para evaluar aspectos de dicha capacidad.
+
+La coherencia del trabajo no depende de que se mantenga invariable lo que se pensaba al comienzo. Cambios en la información, las condiciones o los supuestos pueden justificar reconsiderar una pregunta, una parte del modelo, una hipótesis o una decisión. La evolución de A3, la aportación transversal de A5 y la conservación de la identidad, procedencia, versiones e historial permiten revisar sin perder lo aprendido. El conocimiento obtenido puede resultar valioso por sí mismo cuando responde a una necesidad y se evalúa con criterios pertinentes, incluso antes de ejecutar una intervención.
+
+Avanzar no es una consecuencia automática de haber completado una fase. Las puertas permiten examinar qué actuación está justificada, dadas la evidencia disponible, la incertidumbre, las consecuencias y el mandato. Investigar más, reformular, aplazar o detener el trabajo son decisiones legítimas. La selección de una alternativa, la autorización de su diseño, la autorización expresa de preparativos operativos y la de ejecución son actos diferentes. A7 permanece como propuesta mientras no se autorice expresamente la ejecución, y ACT no se inicia.
+
+Son las personas quienes sostienen ese trabajo mediante sus contribuciones, la revisión de la información, la participación de quienes pueden verse afectados y la responsabilidad de las decisiones. Combinar funciones no permite dejar implícitas las responsabilidades o el mandato. Es posible trabajar con registros en papel o en soporte digital, utilizando vistas y plantillas que faciliten su elaboración y consulta sin duplicarlos como fuentes independientes. El apoyo de herramientas analíticas o de IA no sustituye la procedencia de las afirmaciones, la verificación y el juicio humano.
+
+La conexión entre TGCV, VALUE y ValueLabOS permite distinguir las preguntas de investigación del trabajo metodológico y del ecosistema que puede facilitarlo. Examinar las posibilidades de transformación explícitamente podría aportar información adicional para comprender oportunidades y justificar decisiones, pero esa aportación debe contrastarse con una referencia adecuada. Ampliar posibilidades, aplicar una metodología o utilizar una herramienta no demuestra por sí solo mayor valor realizado ni causalidad. Incluso un resultado favorable, debidamente observado y valorado, requiere otra clase de evaluación para atribuirlo a una transformación o fundamentar una afirmación científica.
+
+### Preguntas de reflexión y transferencia
+
+Estas preguntas te invitan a aplicar lo comprendido a situaciones que conozcas. No requieren repetir el mapa completo de la clínica ni diseñar una intervención. Al responder, procura explicitar el propósito, el contexto, los criterios, las condiciones, las perspectivas, las evidencias, las incertidumbres y los límites pertinentes. No necesitas datos privados ni realizar actuaciones reales.
+
+#### Orientar el trabajo y comprender el sistema
+
+1. En un sistema que conozcas, ¿qué diferencia encontrarías entre organizar el trabajo a partir de una solución solicitada y organizarlo a partir de una oportunidad de valor que aún requiere comprensión? ¿Qué podría cambiar en las preguntas y alternativas consideradas?
+2. ¿Qué información perderíamos si describiéramos únicamente las actividades que realiza hoy un sistema, sin examinar sus relaciones, capacidades, restricciones y posibilidades de transformación? ¿Por qué un modelo del sistema sigue siendo revisable?
+3. Dos equipos emplean el mismo VCF: uno conserva modelos, razones y evidencia, mientras el otro solo marca etapas completadas. ¿Qué diferencias esperarías en su capacidad para fundamentar una decisión o aprender? ¿Qué habría que examinar antes de atribuirles una diferencia de capacidad de construcción de valor?
+
+#### Revisar, contrastar y justificar la actuación
+
+4. ¿En qué circunstancias una nueva observación puede justificar cambiar una parte del modelo sin alterar la intención de valor? ¿Cuándo, en cambio, sería necesario reconsiderar también esa intención?
+5. Imagina dos decisiones sobre una misma oportunidad, una para seguir investigando y otra para intervenir de forma efectiva. ¿Por qué podría ser suficiente cierta evidencia para la primera y no para la segunda? ¿Cómo influyen las consecuencias y las incertidumbres?
+6. ¿Cuándo puede estar mejor justificado aplazar, reformular o detener una intervención que seguir avanzando? ¿Qué aprendizaje, razones y condiciones futuras de revisión convendría conservar aunque no se ejecute?
+
+#### Responsabilidad, tecnología e integridad del trabajo
+
+7. Si una misma persona facilita, analiza y también recomienda una alternativa, ¿cómo distinguirías sus contribuciones de la responsabilidad de verificar las afirmaciones y de la autoridad para decidir? ¿Qué funciones o perspectivas podrían quedar desatendidas?
+8. ¿Por qué un resumen ejecutivo, un mapa visual y un registro detallado pueden ofrecer perspectivas útiles sobre el mismo trabajo sin constituir tres fuentes de verdad? ¿Qué consecuencias tendría perder sus vínculos y versiones de referencia?
+9. ¿Qué posibilidades puede aportar una herramienta analítica o de IA al trabajo de VALUE sin desplazar el juicio y la responsabilidad humana? ¿Qué debe poder verificarse antes de utilizar una afirmación generada como fundamento de una decisión?
+
+#### Alcance, investigación y preparación de un encargo
+
+10. En una situación con varias transformaciones candidatas, ¿qué comparación te permitiría investigar si examinar explícitamente su accesibilidad y sus condiciones aporta información útil a una decisión? ¿Por qué una aportación de conocimiento no demuestra por sí sola que se haya ampliado el valor realizado por una intervención?
+11. Si una organización aplica VALUE y registra una mejora mediante herramientas digitales, ¿qué cuestiones diferentes habría que investigar para valorar el resultado, atribuirlo a una intervención y examinar la utilidad del método o una hipótesis científica?
+12. Elige una situación que merezca ser comprendida en un sistema que conozcas, sin seleccionar aún una transformación. ¿Qué habría que acordar sobre el propósito, el alcance, las personas afectadas, los criterios de valoración y la autoridad para iniciar un trabajo metodológico responsable?
+
+### Hacia el capítulo 9
+
+Ahora conocemos una arquitectura que permite organizar el esfuerzo de comprender un sistema y sus oportunidades, diseñar y contrastar alternativas, fundamentar las decisiones y aprender de lo que se conoce y, cuando se autoriza y realiza una intervención, de sus resultados. Lo importante no es recorrer todas las fases o completar todos los registros, sino que cada actuación pueda justificarse en relación con el propósito, la evidencia y las condiciones del contexto.
+
+Esta arquitectura no determina de antemano qué transformación conviene realizar. Tampoco establece que sea necesario intervenir. Puede que la comprensión disponible sea insuficiente, que los supuestos iniciales deban revisarse o que resulte más razonable aplazar la actuación. Lo que se pretende construir, para quién y con qué criterios necesita ser explícito para que las preguntas posteriores tengan una orientación común.
+
+Por tanto, antes de descubrir oportunidades y diseñar alternativas, hay una cuestión que debemos abordar: ¿qué intención de valor queremos establecer, qué decisión debe apoyar nuestro trabajo, dentro de qué alcance y con qué responsabilidades?
+
+El capítulo siguiente, **ALIGN: establecer la intención de valor**, desarrolla esa condición de entrada y gobernanza de VALUE. No se trata de fijar prematuramente una solución, sino de acordar el sentido y los límites del trabajo, conservando la posibilidad de revisar la intención a medida que mejora nuestra comprensión.
 
 
 ## Referencias

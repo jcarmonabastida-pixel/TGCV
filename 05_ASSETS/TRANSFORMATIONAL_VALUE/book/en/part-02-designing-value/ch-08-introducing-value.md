@@ -5,7 +5,7 @@ title: "Introducing VALUE"
 language: en
 content_type: chapter
 status: draft
-version: 0.12
+version: 0.13
 created: 2026-12-28
 updated: 2026-12-30
 authors: []
@@ -1115,6 +1115,222 @@ Neither the map nor the digital form constitutes authorisation to execute. ACT m
 The question guiding this chapter has been how to structure deliberate value-construction work without presuming which transformation should be undertaken or that one should necessarily be undertaken.
 
 We now have a methodological architecture with which to address that question, not a predetermined solution, a mandate or permission to intervene. The fictional clinic's questions remain open. The next chapter will begin by establishing the purpose and scope of a VALUE intervention, which people and criteria need consideration, who holds decision authority and what conditions apply to the engagement.
+
+
+## Application exercise
+
+### From a methodological architecture to the next justified decision
+
+The purpose of this exercise is to bring together what we have studied in the chapter by representing the relationships between VCF functions, the VSM and the records underpinning methodological work, and using those relationships to justify the next appropriate action when the evidence has a limitation. The aim is not to complete every VALUE phase or to select or execute a solution.
+
+Work individually or in a group. Allow roughly 45–60 minutes. Attempt the tasks before consulting the reasoned solution, then use the self-assessment to review your answers. You do not need software or external information.
+
+### Case information
+
+In the [fictional outpatient clinic case](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041), complaints are received about delays in appointment allocation. Some requests remain pending. Management suspects coordination difficulties among reception, administration and healthcare professionals, but what explains the delays remains unknown.
+
+The purpose is to improve timely access to appointments without compromising quality and safety of care, disadvantaging patients with greater clinical needs or placing a disproportionate burden on staff. The process under examination covers receipt, registration, prioritisation under existing rules, allocation and communication of scheduled appointments. Diagnosis and treatment of patients, changes to clinical rules and automation of clinical decisions are outside the scope.
+
+For this exercise, consider a hypothetical variant independent of the situations illustrated in preceding sections, with four assumptions:
+
+1. Solely within the fiction, an engagement has been agreed that is limited to understanding the opportunity, organising synthetic information and developing a preliminary documentary design. No additional access to actual data, operational preparations or test in the clinic has been authorised. The authority that could authorise real execution has not been formally established.
+2. There are drafts of value intent and opportunity, and a provisional system representation describing actors, steps, capabilities and relationships still to be checked. A candidate option, which we will not identify, has been provisionally selected solely for development of its documentary design within the stipulated scope. There is a draft A7 proposal, not an authorised execution plan. The selection and this limited mandate must be distinguished when documenting the decision. No intervention has been executed or its outcomes observed.
+3. The initial analysis assumed that the records would allow request states to be reconstructed across relevant steps. A synthetic check of an example source reveals that some states cannot be reconstructed using that source. The assumption of sufficient coverage is challenged. No sample size, proportion of affected requests, reason for the omission or outcome data are supplied. The limitation establishes neither that states are missing from all sources nor that coordination causes delays.
+4. An AI-generated summary prepared to assist documentation proposes: “Coordination problems cause the delays; the selected option will solve the problem.” The statement has not been checked and provides no additional source. A participant suggests starting the test because an A7 proposal already exists.
+
+The four assumptions constitute a single teaching situation developed to reason about the next action. They are not events observed in a real clinic and confer no authorisation outside the exercise. The aim is not to solve the clinic's problem, but to justify which work warrants undertaking next under the conditions described.
+
+### Tasks
+
+Organise your response around the two principal outputs requested below. The six tasks will help you develop and justify them.
+
+1. **Purpose, architecture and principles.** Reframe the challenge without predetermining a solution. Explain the value opportunity, the functions of VCF, VSM and Value Architecture, and what distinguishes CCV from IVS. Select at least three principles studied that bear on the claims and proposed action, explaining their implications.
+2. **Work map.** Draw or describe a map relating ALIGN, the six VCF phases, their questions or functions, the VSM and the eight artefacts A1–A8. Represent their links, the cross-cutting nature of evidence, the evolving model, the A7 plan status and possibilities for review or stopping. Distinguish the reference map from what is actually stipulated here.
+3. **New information and review.** Distinguish what the synthetic check supports from assumptions and hypotheses. Identify what you would review in A5, A2/A3, A4, A6 and, where relevant, A7; explain what changes are necessary, what is conditional and how you would retain record identity and history. Is this a methodological review, or have you demonstrated a causal feedback loop?
+4. **Decision gates and next action.** Associate the seven gates with the map; identify those most affected by the new information and the proposal to start a test. Justify which action you would choose now, what is within the documentary mandate and what is not. Distinguish option preference, design authorisation, explicit authorisation of operational preparations and execution authorisation. Identify outstanding conditions or authority and when deferring or stopping would make sense.
+5. **People, records and tools.** Propose a reasoned allocation of the minimum roles, allowing combinations. Who contributes experience and knowledge, who checks the AI summary, who needs to decide and who would be accountable for authorised execution? Explain how an A5 record would retain its source, version, status and review on paper or digitally without creating competing copies.
+6. **Limits of inference and concluding decision.** Explain what TGCV, VALUE and ValueLabOS each contribute. Describe a comparison that could examine the additional informational contribution of considering accessible transformations. Distinguish potential, anticipated and realised value in this situation. Conclude with a concise justification of your next action, its limits, outstanding information and a condition for revisiting it.
+
+**First output: methodological map.** You may use a drawing or a table like the following and add the annotations needed to show links between records, the cross-cutting contribution of evidence and possibilities for revisiting work.
+
+| Entry or phase and question | Record(s) | Relationship or decision gate | Status or unresolved matter in the case |
+|---|---|---|---|
+| … | … | … | … |
+
+**Second output: justification of the next action.** Formulate a concise argument stating what is to be decided, which information and limitations matter, which records need reconsidering, which gate and action are relevant, who is accountable and within what scope, which conditions or authorisations are outstanding, and when the decision should be revisited.
+
+There is no need to complete every form, calculate CCV or IVS, develop a test design or use specific software. The answers to the six tasks substantiate the map and justification rather than creating six independent documents.
+
+### Reasoned solution
+
+This is a reference solution. You may have represented the map differently or justified a different action provided that you respect the mandate, distinguish claims according to their grounds and explain why the chosen action is appropriate.
+
+#### 1. Purpose, architecture and principles
+
+The challenge is to understand how to improve timely access to appointments under the stated criteria and safeguards, not introduce a technology or remedy an already diagnosed cause. The value opportunity is the contextualised possibility that access may be improved without harming the other criteria. No relevant accessible transformation has yet been established.
+
+VALUE organises the methodological work: VCF is the operational process guiding its questions and functions; VSM represents the system of interest (actors, capabilities, relationships, rules, flows and gaps); and Value Architecture expresses the integrating design concept relating these functions to purpose, decisions, possible intervention and anticipated outcomes. CCV is the target value construction capability, whereas IVS is an exploratory proposal for assessing aspects of that capability, not a validated measure or requirement for the work.
+
+Relevant principles include the following:
+
+- **Understand before prescribing:** suspected coordination difficulties and the existence of a proposal do not justify selecting a definitive solution or starting a test.
+- **Value is contextual:** understanding implications for access, priority, quality, safety and workload requires considering different criteria and affected people.
+- **Alternatives are hypotheses:** the candidate option expresses a possibility to examine, not a guaranteed improvement.
+- **Decisions must be traceable:** retain the grounds, uncertainty, mandate boundaries and decision accountability.
+- **Technology and AI support the process:** the generated summary needs human review and does not replace evidence.
+- **Claims must not exceed the evidence:** a limitation identified in one source does not establish a cause of delays.
+
+Other principles studied may be applied with appropriate reasoning. What matters is not recalling their names but explaining how they guide the work without presenting them as empirical laws demonstrated by the case.
+
+#### 2. Reasoned reference map
+
+The following table represents the map in text. The gates are associated with their functions; the status described does not imply they have been passed.
+
+| Entry or phase and question | Artefact and primary function | Gate and reasoned status |
+|---|---|---|
+| ALIGN — entry and governance. What value is sought, for whom and within what scope? | A1 — Value Intent: intent, criteria, limits and engagement. | G0 — Engagement accepted. Limited documentary work is stipulated and intent drafted. Scope and outstanding authority must be checked before extending the work. No execution mandate is established. |
+| SENSE — sense and discover. What opportunity warrants attention? | A2 — Value Opportunity Brief: signals, needs and questions. | G1 — Understandable opportunity. Complaints and contextual purpose are present, but cause and data remain outstanding. Revisit framing if the limitation affects the questions. |
+| CONNECT — understand and integrate. How does the system work and what remains unknown? | A3 — Value System Model: actors, capabilities, relationships, rules and flows in a revisable model. | G2 — System sufficiently understood. The model is provisional; revisit parts dependent on the source called into question without making causal claims. |
+| DESIGN — design alternatives. What options might address the opportunity? | A4 — Value Hypothesis & Options Record: options, hypotheses and conditions; A5 informs their examination. A7 supports authorised documentary design. | G3 — Testable alternatives. The candidate is unnamed and an assumption challenged; revisit dependent hypotheses and testability. The proposal does not authorise the test. |
+| DECIDE — decide with evidence. Which decision is justified now? | A6 — Value Decision Record: reasons, criteria, evidence, uncertainties and authorised scope. | G4 — Justified decision. Distinguish provisional preference from permitted documentary design; reconsider grounds affected by the limitation. The existence of a proposal does not justify starting a test. |
+| ACT — act and adopt. What is required to put an explicitly authorised decision into practice? | A7 — Value Blueprint & Delivery Plan: the same record captures proposal, authorised plan and execution activities if performed. | G5 — Execution recorded. No execution or observed outcomes exist; A7 remains a proposal and ACT does not begin. |
+| LEARN — learn and renew. What have we learned and what needs to change in the system's capability? | A8 — Value Learning Record: learning, observed outcomes where available, limits and subsequent decision. | G6 — Learning translated into action. A learning point about information coverage may be documented and further review proposed. Passing the gate and empirical intervention learning are not established. |
+| Cross-cutting function, not a phase. | A5 — Evidence Record: sources, claims, quality, limitations, review and links. | Record the synthetic check and its limits. A5 can inform any artefact, particularly in DESIGN and DECIDE. |
+
+The map also needs to show relationships between records:
+
+- A1 guides enquiry into the opportunity in A2 and provides criteria for decisions and learning. A2 informs the scope of A3. The VSM is one model that evolves with knowledge.
+- A2 and A3 support the formulation of hypotheses and alternatives in A4. A5 informs work across the phases and relates hypotheses to pertinent evidence. It is not a validation phase.
+- A6 links intent, criteria, alternatives and evidence with the decision and authorised scope. A7 retains its identity when moving, where appropriate and explicitly authorised, from proposal to authorised plan and record of work performed.
+- A8 retains learning and may prompt reconsideration of intent, opportunity, model, hypotheses or a decision.
+
+These connections express dependencies and provenance, not causal relationships between events in the clinic or an obligation to progress through every phase. Work may be revisited or stopped before ACT.
+
+#### 3. New information and selective review
+
+The synthetic check establishes only that some states cannot be reconstructed using the source checked in the exercise. It does not establish why this happens, its extent, whether other sources would cover these gaps or whether there are omissions at every stage. Nor does it establish that coordination causes the delays.
+
+The AI-generated claim turns a suspicion into a causal explanation and a candidate alternative into a guaranteed outcome. It should be retained as an unverified contribution or corrected with traceability; it cannot be incorporated as favourable evidence.
+
+| Record | Justified review |
+|---|---|
+| A5 | Add the check as synthetic exercise information, identify provenance and scope, and document the limitation, review status and potentially affected claims. |
+| A2 and A3 | Examine which questions require clarification of sources and which elements of the same VSM depend on reconstructing states. Revise only what is affected. |
+| A4 | Reconsider hypotheses and comparison of alternatives if they depended on the sufficient-coverage assumption. |
+| A6 | Retain provisional selection and previous documentary permission in the history. Reconsider their grounds and scope if they relied on the information called into question. |
+| A7 | Review or retain the proposed design according to the implications for its grounds and criteria. Do not convert the proposal into an authorised execution plan. |
+
+A1 would need modifying only if purpose, scope or criteria were affected. A8 may retain a learning point about information coverage without claiming empirical learning from an intervention not performed.
+
+In each case retain record identity, previous versions, sources, links, accountable owners, dates and reasons for changes. Revisiting the work constitutes a methodological iteration. We have not demonstrated a causal feedback loop in the clinic system.
+
+#### 4. Decision gates and legitimate action
+
+G2 is particularly relevant because of the limitation affecting understanding of the system; G3 where the limitation affects hypotheses and alternatives; and G4 because it is necessary to examine which next action is justified. G0 bounds the documentary engagement and G1 may need considering again if the opportunity framing is affected. A proposal does not satisfy G5, nor is it necessary to reach G6 for revisiting work to be justified.
+
+A permissible and reasonable action is to **record the limitation and selectively revisit understanding and hypothesis assessment within the agreed documentary mandate**. Identify which elements depend on the source, check its coverage and specify what other information would be pertinent. Restarting the process or modifying every record is unnecessary.
+
+If sufficient information cannot be obtained within the mandate, an explicit extension of its scope may be proposed to the competent authority, the hypothesis reformulated, the operational decision deferred, or the work stopped when continuing is not justified. If the team has no authority for a new decision, it can formulate a proposal for review but cannot declare it approved.
+
+Selection of the alternative is a provisional preference. The stipulated design permission allows only the agreed documentary work. Any operational preparation needs explicit authorisation, which has not been granted. Execution would require explicit authorisation by the competent authority specifying scope, resources, conditions, safeguards and limits. Before considering a test, it would be appropriate to confirm evidence quality and comparability, decision criteria, available capability, accountability, privacy, protection of clinical priorities and review or stopping conditions. A6 documents the scope and grounds of the competent decision. A7 remains a proposal and ACT does not begin.
+
+#### 5. Accountability and record integrity
+
+Sponsorship may belong to operations within the fiction without establishing execution authority. Facilitation helps organise the work and its traceability; domain and operational participants contribute knowledge of coordination and challenge the model; affected people contribute their experiences where appropriate, without being presumed to represent an entire group. The person accountable for eventual execution must be identified, including the plan, adoption, risks and monitoring, if that responsibility is assigned and authorised. Analytical and AI support is limited to bounded tasks. These functions may be combined, for example facilitation and analytical support, without making authority or review obligations implicit.
+
+The AI-generated summary needs to be examined by a person with pertinent knowledge and legitimate access to the source. It is identified as an unverified contribution while checking remains outstanding, with discrepancies and limitations retained in A5. Each person's authorisation and mandate must be made explicit.
+
+A paper evidence form can include a stable identity, version, locatable references to the synthetic source and other records, verification status, accountable owner, authorship and contributions, dates, limitations and change history. Its digital equivalent must preserve the same elements. If the medium changes, it must be clear which version serves as reference and which versions consultation copies derive from. No independently evolving A5 is created, nor is content marked accepted merely because it has been transcribed. Views and templates facilitate work without becoming other sources of truth.
+
+#### 6. Limits of inference and integrated justification
+
+TGCV studies how accessible possibilities change, their conditions and constraints and pertinent trajectories; it does not prescribe a solution or equate to a VSM map. VALUE structures the methodological effort of understanding, design, decision-making, possible action and learning. ValueLabOS is intended as a digital and collaborative ecosystem supporting application, experimentation and evolution. It is not a requirement for using the methodology or a demonstration of theory.
+
+To examine a potential informational contribution from TGCV, we could compare an analysis of the operation, conditions and outcomes of the process with one also examining candidate transformations, their accessibility criteria and constraints, in relation to a decision question and an appropriate reference. Criteria, sources, assumptions, limits and alternative explanations for differences need to be explicit. We cannot presume candidate accessibility, treat the number of options as a measure of value or infer causality from prospective improvement.
+
+Potential value depends on what could be valuable, for whom and according to which criteria. An estimate of anticipated value requires information and assumptions not sufficiently specified here. There is no observed intervention outcome or established realised value of that intervention. Information obtained through the analysis itself may constitute a valuable outcome if verified and if it addresses relevant needs; this does not require executing an intervention. Evaluating a favourable outcome and attributing it causally are distinct questions.
+
+**Example justification of the second output:**
+
+> The decision to substantiate is whether sufficient evidence exists to continue developing and, later, consider testing the candidate alternative. The synthetic check challenges the state-coverage assumption without establishing the cause of delays. I propose recording its limitation and provenance in A5, reviewing the questions and model in A2/A3 and reconsidering hypotheses and grounds in A4/A6 and the A7 proposal only insofar as they depend on that source. G2, G3 and especially G4 require grounds to be revisited.
+>
+> We can continue work to understand the situation within the agreed documentary scope and record who reviews the evidence. Any additional access, preparation or execution requires the appropriate mandate. Decisions beyond our scope need to be submitted to the competent authority, yet to be confirmed. A7 remains a proposal and ACT does not begin.
+>
+> Reconsider the next step once coverage, comparability, hypotheses and pertinent criteria and conditions have been clarified with evidence sufficient for that decision. If this is not possible, deferral, reformulation or stopping may be justified according to the mandate. We have established neither the cause of delays nor outcomes or realised value from an intervention.
+
+Other answers are acceptable if they explain the affected dependencies and justify review, deferral or reformulation within a valid scope. What would not be acceptable is assuming the test is authorised, inventing evidence to complete records or presenting the hypothesis as a demonstrated cause.
+
+### Formative self-assessment
+
+Use the following checks to review your work. For each, consider whether you have achieved it with justification, whether you need to revise your answer or whether you have yet to demonstrate understanding. The aim is not to assign a score.
+
+| Check | Criterion |
+|---|---|
+| Purpose of VALUE | I explained the effort VALUE guides without claiming a validated theory, predetermined solution, recognised standard or required platform. |
+| Architecture | I distinguished opportunity, the VCF process, VSM, integrating architecture, target CCV and exploratory IVS. |
+| Principles | I applied pertinent principles to substantiate the response, distinguish hypotheses from evidence and avoid prescribing before understanding. |
+| Methodological map | I represented ALIGN apart from the six phases and all eight records, with transversal A5, evolving A3 and a single A7 with distinct states. I distinguished the reference map from stipulated facts. |
+| Review | I identified the challenged assumption and source, the dependent records and how to retain versions and grounds, without inferring causation from a methodological return. |
+| Gates and decision | I related gates to the decision, distinguished the four acts and justified action and its authority and evidence boundaries. |
+| Accountability | I allocated combinable roles, relevant participation, human review, authority and execution accountability without inferring permission. |
+| Record integrity | I preserved identity, version, status and provenance of the same record across media and distinguished AI-generated output from checked evidence. |
+| Complementarity and limits | I explained the three complementary functions, an investigable comparison and distinctions between accessibility, potential, anticipated and realised value, outcome and attribution, without equating VSM and a formal TGCV model. |
+
+Two conditions are indispensable for a substantiated response: do not present a hypothesis, fictional information, AI output or an A7 proposal as evidence, outcome or permission that does not exist; and respect the mandate's limits, without beginning ACT in the absence of explicit execution authorisation.
+
+To conclude the exercise, consider what would need to be agreed about purpose, scope, mandate, stakeholders, criteria and authority if you were beginning the work again before any intervention.
+
+## Synthesis: organising value construction without predetermining the intervention
+
+VALUE guides deliberate value-construction work without assuming in advance that a particular transformation is appropriate. Distinguishing intent, the contextualised opportunity and alternatives helps us begin by understanding the need and the system's conditions. The framework's principles guide enquiry, examination and judgement; they do not guarantee outcomes.
+
+The architecture we have studied connects purpose and criteria with understanding the system, hypotheses, decisions and learning. The VCF organises work functions, with ALIGN as the condition of entry and governance, followed by six operational phases. The VSM represents the system of interest and remains open to revision. The eight records retain the content and grounds of work; they are not a compulsory task list. Developing CCV guides the method; IVS is an unvalidated, non-mandatory exploratory proposal for assessing aspects of that capability.
+
+The coherence of the work does not depend on preserving what was originally assumed unchanged. Changes in information, conditions or assumptions may justify revisiting a question, part of the model, a hypothesis or a decision. A3's evolution, A5's cross-cutting contribution and retention of identity, provenance, versions and history allow revision without losing learning. Knowledge obtained may be valuable in itself when it meets a need and is assessed against pertinent criteria, even before an intervention is executed.
+
+Progress is not an automatic consequence of completing a phase. Decision gates help examine which action is justified in light of available evidence, uncertainty, consequences and mandate. Further investigation, reformulation, deferral or stopping are legitimate decisions. Selecting an alternative, authorising its design, explicitly authorising operational preparations and authorising execution are distinct acts. A7 remains a proposal unless execution is explicitly authorised, and ACT does not begin.
+
+People sustain that work through their contributions, review of information, participation by those who may be affected and decision accountability. Combining roles does not permit responsibilities or mandate to remain implicit. Records can be maintained on paper or digitally, using views and templates that facilitate their development and consultation without duplicating them as independent sources. Analytical or AI support does not replace claim provenance, verification and human judgement.
+
+The connection between TGCV, VALUE and ValueLabOS allows research questions to be distinguished from methodological work and the ecosystem that can facilitate it. Explicitly examining transformation possibilities could provide additional information for understanding opportunities and justifying decisions, but this contribution needs examination against an adequate reference. Expanding possibilities, applying a methodology or using a tool does not in itself demonstrate greater realised value or causality. Even a favourable, duly observed and assessed outcome requires another kind of evaluation for attribution to a transformation or to substantiate a scientific claim.
+
+### Reflection and transfer questions
+
+These questions invite you to apply what you have understood to familiar situations. They do not require repeating the full clinic map or designing an intervention. In answering, try to specify the relevant purpose, context, criteria, conditions, perspectives, evidence, uncertainties and limits. You do not need private data or actual interventions.
+
+#### Orienting the work and understanding the system
+
+1. In a system you know, how would organising work around a requested solution differ from organising it around a value opportunity that still needs to be understood? What might change in the questions and alternatives considered?
+2. What information might be lost if we described only what a system does today, without examining its relationships, capabilities, constraints and transformation possibilities? Why must a system model remain open to revision?
+3. Two teams use the same VCF: one retains models, reasons and evidence while the other merely marks stages complete. What differences might you expect in their ability to justify a decision or learn? What would need to be examined before attributing to them a difference in value construction capability?
+
+#### Revisiting, assessing and justifying action
+
+4. Under what circumstances might new information justify revising part of the model without changing value intent? When would it also be necessary to reconsider the intent itself?
+5. Imagine two decisions about the same opportunity, one to continue investigating and another to intervene in practice. Why might evidence be sufficient for the first but insufficient for the second? How do consequences and uncertainties matter?
+6. When might deferring, reformulating or stopping an intervention be better justified than pressing ahead? What learning, reasons and future review conditions would be worth retaining even if it is not carried out?
+
+#### Accountability, technology and work integrity
+
+7. If one person facilitates, analyses and also recommends an option, how would you distinguish their contributions from responsibility for checking claims and authority to decide? Which functions or perspectives might be neglected?
+8. Why can an executive summary, a visual map and a detailed record offer useful perspectives on the same work without becoming three competing sources of truth? What could happen if their links and reference versions were lost?
+9. What might an analytical or AI tool contribute to VALUE work without displacing human judgement and accountability? What must be checkable before a generated claim is used as the basis for a decision?
+
+#### Scope, research and preparation of an engagement
+
+10. In a situation with several candidate transformations, what comparison might help investigate whether explicitly examining accessibility and its conditions contributes useful information to a decision? Why does a contribution of knowledge not by itself establish increased realised value from an intervention?
+11. If an organisation applies VALUE and records an improvement using digital tools, what different questions would need to be investigated to evaluate the outcome, attribute it to an intervention, and examine the usefulness of the methodology or a scientific hypothesis?
+12. Choose a situation worth understanding in a system you know, without selecting a transformation. What would need to be agreed about purpose, scope, affected people, value criteria and authority before responsible methodological work could begin?
+
+### Towards Chapter 9
+
+We now understand an architecture for organising the effort to understand a system and its opportunities, develop and examine alternatives, justify decisions, and learn from what becomes known and, where an intervention is authorised and carried out, from its outcomes. What matters is not completing every phase or record, but whether each action can be justified in relation to purpose, evidence and contextual conditions.
+
+This architecture does not determine in advance which transformation should be undertaken. Nor does it establish that an intervention is necessary. Current understanding may be insufficient, initial assumptions may need reconsideration, or postponing action may be more reasonable. What value is sought, for whom and according to which criteria needs to be explicit so that later enquiry has a common direction.
+
+Before discovering opportunities and designing alternatives, therefore, we must address a question: what value intent are we seeking to establish, which decision should our work support, within what scope and with what responsibilities?
+
+The next chapter, **ALIGN: Establishing Value Intent**, develops this condition of entry and governance for VALUE. The aim is not to fix a solution prematurely, but to agree the direction and boundaries of the work while keeping intent open to revision as understanding develops.
 
 
 ## References
