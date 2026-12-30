@@ -1,0 +1,159 @@
+{
+  "base": "c70b56ad327c7a124db6ec8e03d71feb91185f8c",
+  "figures": 6,
+  "svg": 12,
+  "png": 12,
+  "sheets": 6,
+  "assets": [
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-100/source/value-architecture-functions.en.svg",
+      "sha256": "ea2172484af0006a18fdc9ce9cfaea4e9d651c18ebc0a6d41724abdf20a25992",
+      "git_blob": "f001442686aba60263e9bb9661ffedf070e645ed"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-100/source/value-architecture-functions.es.svg",
+      "sha256": "5216a531cff3accd37225a5b4188d70d1a4fbb1d5f5923873d5fad64b83690d4",
+      "git_blob": "5fed5ab8053ac2d8729604cd90da1398c7937900"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-101/source/vcf-lifecycle-artefacts.en.svg",
+      "sha256": "e5433a758abd48dade35fe62316b6fa3813943955638715653d86b762f658679",
+      "git_blob": "9a81cf2551f718523f9d6acc68fb5cf4db706464"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-101/source/vcf-lifecycle-artefacts.es.svg",
+      "sha256": "b72ce6c2f18e5225367c1083581fcf80e845a5d477b087d9c3a49dbecf932589",
+      "git_blob": "27bd5ebd0bf4cad0aa764196653000b7cad8d062"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-102/source/selective-review-new-evidence.en.svg",
+      "sha256": "48528ea8fdcce3fb3686e8185db6595ba5df6c8db0348ab28e8e440dc5d2c57c",
+      "git_blob": "526a5c1328019b56ca73f146d7eff8529ae3b9eb"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-102/source/selective-review-new-evidence.es.svg",
+      "sha256": "e6d2b3ec9c32b46034ba211f05a95c96d39c4827ade9366576ff8de727258caa",
+      "git_blob": "16b57ba2d3d6587a9892925f085b2a4f1f55f42e"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-103/source/selection-and-authorisation.en.svg",
+      "sha256": "3eca43de0c885f341e3a479161115f1f7d3085fcd3fff6a355dbf0a3e24a1d4d",
+      "git_blob": "e58a65a0da93fc01a3fa7f9572b46b6cc346460b"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-103/source/selection-and-authorisation.es.svg",
+      "sha256": "b0a06ac5167e78384c914c53c1bebe9a5bed4b4209d9959ca433a1efedc83a6b",
+      "git_blob": "d05bc413aaa54eab382cbc29eefd9bae27bef7f6"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-104/source/one-record-alternative-media.en.svg",
+      "sha256": "ad3deca17b35fd58dd109ce85ddcca6e441798d5869747ab0f983434c795627e",
+      "git_blob": "f0ff220858b4db9f7f5560b556e4b0180d874e55"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-104/source/one-record-alternative-media.es.svg",
+      "sha256": "72f4d885b2bb2b2f63c5bdcc0d994bdb11f28305414aa7306e0c1c8c40d97524",
+      "git_blob": "0b1aac400363583efb4469b7d54c21eab1f3bb03"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-105/source/tgcv-value-valuelabos-complementarity.en.svg",
+      "sha256": "45dce945148b3584f6b33ee97fbba8ff59108bc663d157588870e20dd4b043e1",
+      "git_blob": "46bf16e6157dc4f7cd1a551867f27fd26843b4ad"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/assets/diagrams/TV-DIA-105/source/tgcv-value-valuelabos-complementarity.es.svg",
+      "sha256": "b8009242ec075a7c2e35f1a645371174bfa4a81b23b068f5b2a525ac69b3dd11",
+      "git_blob": "b8cf929ca2209b41a2ed298e2eb398fac768949a"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/png/TV-DIA-100-value-architecture-functions.en.png",
+      "sha256": "7f57dd37f692563be7ffee41890a564beebf75c7c2e7b128df2c61ed9ea8c89e",
+      "git_blob": "5b75e918df44bc7c7d9d36e4d93ed2ade7a3d5c7"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/png/TV-DIA-100-value-architecture-functions.es.png",
+      "sha256": "ddd524792f6def13b8996f6b794feffacf8590e932ab424606652873c7d6165a",
+      "git_blob": "4034667b2f441672b831bd3ec582a4d16a9b178d"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/png/TV-DIA-101-vcf-lifecycle-artefacts.en.png",
+      "sha256": "b3896d0b0a1c5c1ed9e33ca87c6f0e277528f39b981fdf403755311ae13f1037",
+      "git_blob": "b6186f69957e0abec7834fadd6ee73730c74f90f"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/png/TV-DIA-101-vcf-lifecycle-artefacts.es.png",
+      "sha256": "08ea1dd76c5b65f75619f8604941de78ba220b8563405923748c4554d724dd0d",
+      "git_blob": "71a2908ce11e0ba9d846881a11b5b9a2c3ee2e2a"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/png/TV-DIA-102-selective-review-new-evidence.en.png",
+      "sha256": "dba218a9e94aac266e1288e21aa38a85ab3ab0df13af6155a93de1499093d507",
+      "git_blob": "c0188c2ea03cb75b3a49ea859a09bacee5b38ada"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/png/TV-DIA-102-selective-review-new-evidence.es.png",
+      "sha256": "c1fd596c0a24e2fdf4d64b6ca1824283bf64ba6a2c5b1b611837ba3ee5d3d5ba",
+      "git_blob": "1e337b77c2b9a02b058411b9b90095a0145476ca"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/png/TV-DIA-103-selection-and-authorisation.en.png",
+      "sha256": "0c264164fad4ff11e5d7de7481bf154646d28d7b8a0fb55e87645376219e48de",
+      "git_blob": "998181d009caa62c4643eef47b6988836dce5876"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/png/TV-DIA-103-selection-and-authorisation.es.png",
+      "sha256": "0c217844c8d095a0b24e133a3d9428f056b34a852c9905cd1412dddf9482ad16",
+      "git_blob": "718bf53f8f0fd8f0ca72b7fddd8ab7ce6ca1b8c3"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/png/TV-DIA-104-one-record-alternative-media.en.png",
+      "sha256": "c008c005d08a2b62863c721fe5788e7b2a8dc497940d75dca36db1d3d6792fdb",
+      "git_blob": "6c30adfe0cd20f9e2b97adf38b0f21659e56fca3"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/png/TV-DIA-104-one-record-alternative-media.es.png",
+      "sha256": "6b7d6881a0511b7203e1b1541c93550b09b058753ba06ed682d3484486392c25",
+      "git_blob": "c2e7ac65b77d803f4a28cd51794851294ef6484c"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/png/TV-DIA-105-tgcv-value-valuelabos-complementarity.en.png",
+      "sha256": "043e4e1915022f29d58212a5869484fed9fc473871f3b41d26d7679e30032246",
+      "git_blob": "3ed0b50e109eb4a9fc27d689fd931011aa82ffda"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/png/TV-DIA-105-tgcv-value-valuelabos-complementarity.es.png",
+      "sha256": "c9d0ae5d157fd868c30ab226a30d4d6fe4040794dbb22f180832bea14183bd09",
+      "git_blob": "54e227b88f3243481688a6feed67bb24e42bdd8c"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/sheets/TV-DIA-100-pair.png",
+      "sha256": "3924723651ee14502e3466707d0ca5a6b792953d2aa1d0387c8e26a23a151dda",
+      "git_blob": "2f24e0868fdba7dd2c6561b75a674d3993fab048"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/sheets/TV-DIA-101-pair.png",
+      "sha256": "a724f202c2c179a4629cab0ee06b704a27459cabefce62f3da9d0242583be8f3",
+      "git_blob": "e8f2ae40ce2580b94a71cef3fc39f5216c35d3a3"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/sheets/TV-DIA-102-pair.png",
+      "sha256": "0599d6e1643581799a059412f7051baa5e2f21807917e62bfa6a78a0cec0692b",
+      "git_blob": "f3ea65c03372771f5baf86fd51e25c2b8fcce5c8"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/sheets/TV-DIA-103-pair.png",
+      "sha256": "e94685ef4ebff5cc36bbcc781d7314b3d98bb0f59919d3ecf1b475dab65a0d12",
+      "git_blob": "04a5772342c0c1d01afcee99972adff906995034"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/sheets/TV-DIA-104-pair.png",
+      "sha256": "ff27b83b594608e5577db3928d57bbc85511d91479d2708616ff4db68ac19ce7",
+      "git_blob": "04199686dddcac36f714aacbe0c6a78d030f134f"
+    },
+    {
+      "path": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH08-production/sheets/TV-DIA-105-pair.png",
+      "sha256": "82714226742103982086f9945005f4f03e9e8836b1e05f37bfaf0f284eca3cf2",
+      "git_blob": "684791d6b581ad70661806f93f1674810d7d3bce"
+    }
+  ]
+}

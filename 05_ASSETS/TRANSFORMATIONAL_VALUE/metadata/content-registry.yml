@@ -2062,6 +2062,78 @@ content:
     related:
       - TV-CH-07
 
+  - content_id: TV-DIA-100
+    content_type: diagram
+    title:
+      es: "Arquitectura de VALUE: funciones relacionadas y capacidad objetivo"
+      en: "VALUE architecture: related functions and target capability"
+    sources:
+      es: assets/diagrams/TV-DIA-100/source/value-architecture-functions.es.svg
+      en: assets/diagrams/TV-DIA-100/source/value-architecture-functions.en.svg
+    status: draft
+    related:
+      - TV-CH-08
+
+  - content_id: TV-DIA-101
+    content_type: diagram
+    title:
+      es: "El ciclo VCF y sus artefactos"
+      en: "The VCF lifecycle and its artefacts"
+    sources:
+      es: assets/diagrams/TV-DIA-101/source/vcf-lifecycle-artefacts.es.svg
+      en: assets/diagrams/TV-DIA-101/source/vcf-lifecycle-artefacts.en.svg
+    status: draft
+    related:
+      - TV-CH-08
+
+  - content_id: TV-DIA-102
+    content_type: diagram
+    title:
+      es: "Revisión selectiva ante nueva evidencia"
+      en: "Selective review in light of new evidence"
+    sources:
+      es: assets/diagrams/TV-DIA-102/source/selective-review-new-evidence.es.svg
+      en: assets/diagrams/TV-DIA-102/source/selective-review-new-evidence.en.svg
+    status: draft
+    related:
+      - TV-CH-08
+
+  - content_id: TV-DIA-103
+    content_type: diagram
+    title:
+      es: "Separar la elección de una opción de la autorización de actuar"
+      en: "Separating option selection from authorisation to act"
+    sources:
+      es: assets/diagrams/TV-DIA-103/source/selection-and-authorisation.es.svg
+      en: assets/diagrams/TV-DIA-103/source/selection-and-authorisation.en.svg
+    status: draft
+    related:
+      - TV-CH-08
+
+  - content_id: TV-DIA-104
+    content_type: diagram
+    title:
+      es: "Un mismo registro, diferentes soportes y representaciones"
+      en: "One record, different media and representations"
+    sources:
+      es: assets/diagrams/TV-DIA-104/source/one-record-alternative-media.es.svg
+      en: assets/diagrams/TV-DIA-104/source/one-record-alternative-media.en.svg
+    status: draft
+    related:
+      - TV-CH-08
+
+  - content_id: TV-DIA-105
+    content_type: diagram
+    title:
+      es: "Investigación, método y ecosistema: complementariedad y límites"
+      en: "Research, methodology and ecosystem: complementary roles and limits"
+    sources:
+      es: assets/diagrams/TV-DIA-105/source/tgcv-value-valuelabos-complementarity.es.svg
+      en: assets/diagrams/TV-DIA-105/source/tgcv-value-valuelabos-complementarity.en.svg
+    status: draft
+    related:
+      - TV-CH-08
+
   - content_id: TV-TERM-028
     content_type: glossary_entry
     term:

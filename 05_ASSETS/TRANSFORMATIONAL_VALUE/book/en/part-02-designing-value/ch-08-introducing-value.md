@@ -5,7 +5,7 @@ title: "Introducing VALUE"
 language: en
 content_type: chapter
 status: draft
-version: 0.14
+version: 0.15
 created: 2026-12-28
 updated: 2026-12-30
 authors: []
@@ -272,6 +272,12 @@ The **system value index (IVS)** is a proposal for assessing aspects of value co
 
 This distinction draws on what we learned in Sections 7.5 and 7.7 about sustainability, measurement and evaluation: having indicators is not equivalent to developing capabilities, and measuring a property does not automatically settle how it should be valued. We will revisit these questions in Chapter 17.
 
+Figure 8.1 brings together the functions of the methodological architecture and distinguishes them from the capability it aims to develop.
+
+![Diagram of VALUE relating value construction to an evolving overall design: purpose, opportunity, VCF as process, VSM as a single model represented through several views, decisions, possible intervention and anticipated outcomes. A separate area distinguishes CCV as the target capability and IVS as an exploratory, non-mandatory and unvalidated measurement proposal.](../../../assets/diagrams/TV-DIA-100/source/value-architecture-functions.en.svg)
+
+*Figure 8.1. VALUE architecture: related functions and target capability. VALUE relates purpose and a value opportunity to an operational process (VCF) and a shared system model (VSM). Value Architecture is the working notion that integrates these functions, while CCV denotes the target capability and IVS an exploratory proposal for assessing aspects of that capability. The relationships imply neither a linear sequence nor guaranteed value.*
+
 ### Check your understanding
 
 Consider three descriptions of work that might be carried out in the fictional clinic:
@@ -503,6 +509,12 @@ Maintaining one A7 allows continuity between what was proposed, authorised and d
 
 Learning is documented in A8. If the clinic team developed a better-founded understanding of the opportunity during inquiry, that learning could be used even without executing an intervention. But there would be no observed outcomes of an intervention that had not taken place. If an authorised intervention were carried out, we would want to examine its outcomes against intent and criteria, consider intended and unintended effects and attribution limits, and decide what to maintain, adapt, revisit or stop.
 
+Figure 8.2 relates the entry and governance function, the six reference phases and the canonical records.
+
+![ALIGN, separate from the six-phase reference route, is associated with A1; SENSE with A2, CONNECT with the evolving A3 model, DESIGN with A4, DECIDE with A6 and LEARN with A8. A5 provides transversal evidence, especially to design and decision; A7 connects proposal, authorised plan and actual delivery as one artefact. ACT requires explicit execution authorisation. Revisiting, not proceeding or stopping are alternatives, and learning can occur without execution.](../../../assets/diagrams/TV-DIA-101/source/vcf-lifecycle-artefacts.en.svg)
+
+*Figure 8.2. The VCF lifecycle and its artefacts. ALIGN establishes entry and governance for VCF. The six phases relate guiding questions to reference records without making progression compulsory. The A3 model evolves, A5 maintains evidence across the lifecycle, and A7 retains one identity from proposal to authorised plan and the record of work actually carried out, if execution is authorised and occurs.*
+
 ### Check your understanding
 
 Consider the following questions about the fictional clinic study. They are deliberately out of order. Match each question to the canonical artefact that maintains the relevant information and its function in the lifecycle.
@@ -615,6 +627,12 @@ Let us return to the [fictional case of improving access to appointments](../bac
 
 Suppose a legitimate, limited review of data quality reveals that, for certain requests, the recorded information cannot be used to reconstruct their situation. The finding is hypothetical and concerns the suitability of an information source. It does not demonstrate a blockage at a particular point or that a specific alternative will reduce delays.
 
+Figure 8.3 represents this selective review of reasoning in light of the new information.
+
+![An assumption about record coverage is confronted with hypothetical new information that some request states cannot be reconstructed. A5 records the limitation; examining dependencies may prompt revisiting questions and the same VSM in A2/A3 and, if dependent on the assumption, A4 hypotheses or an A6 decision. Identities, versions, sources and reasons are retained. The work may continue investigating, be revisited, deferred or stopped without authorising execution.](../../../assets/diagrams/TV-DIA-102/source/selective-review-new-evidence.en.svg)
+
+*Figure 8.3. Selective review in light of new evidence. New information can call an assumption into question and require particular questions, models, hypotheses or decisions to be revisited. Review is selective, retaining provenance, identity, versions and reasons; it neither requires restarting the lifecycle nor authorises execution.*
+
 We can examine the repercussions of this information without restarting the entire lifecycle.
 
 | Before considering the new information | Justified revision or open question | What to retain |
@@ -722,6 +740,12 @@ The four acts do not constitute an additional sequence of phases or gates. They 
 An A7 proposal can therefore be developed without being authorised for execution. There may even be explicitly authorised preparations that do not yet permit the intervention. The same record distinguishes the status of each activity: a proposed action is not an authorised action, and an authorised action is not a completed action.
 
 **Without explicit execution authorisation, A7 remains a proposal and ACT does not begin.** Where appropriate and once that authorisation has been obtained, the same A7 records the authorised execution plan. During ACT it records the work carried out and its deviations. Neither approval as a plan establishes that it has been executed, nor does completion of tasks alone demonstrate the value produced.
+
+Figure 8.4 distinguishes the acts and their different scopes, retaining a single A7 record.
+
+![A6 links to selection, design permission, explicit preparation permission and explicit execution permission, with no sequential arrows between these acts. A7 remains a proposal without execution authorisation; only this authorisation permits ACT within its scope.](../../../assets/diagrams/TV-DIA-103/source/selection-and-authorisation.en.svg)
+
+*Figure 8.4. Separating option selection from authorisation to act. Selection and authorisations of distinct scope in a VALUE decision; execution can begin only with explicit authorisation and within its limits.*
 
 ### Reformulating, deferring or stopping are legitimate decisions too
 
@@ -966,6 +990,12 @@ Although the way information is entered and consulted changes, the elements of t
 
 Transcription does not mean that the opportunity has changed, that the questions have been answered or that the work has been reviewed. In particular, suspected coordination problems must retain their status as an unconfirmed hypothesis. Nor should a fictional owner be assigned or a review treated as completed merely to make the representation look complete. A summary view may omit some details of a full record, but must enable its source to be identified and retain relevant uncertainties to avoid misleading interpretation.
 
+Figure 8.5 shows the same record across alternative media and ways to consult and capture it.
+
+![One identified A2 record is shown as the common content of two alternative media, manual and digital, rather than two authoritative records. A summary view and capture template refer to the same record and version.](../../../assets/diagrams/TV-DIA-104/source/one-record-alternative-media.en.svg)
+
+*Figure 8.5. One record, different media and representations. The way a record is maintained or consulted may change without altering its meaning, provided identity, provenance, status and traceability are preserved. Views and templates do not create competing sources of truth.*
+
 ### Analytical tools, artificial intelligence and human review
 
 The ninth VALUE principle, presented in Section 8.3, establishes that technology and artificial intelligence support the process but do not replace human verification, judgement or responsibility. This distinction applies both to developing records and to analysing the system and exploring alternatives.
@@ -1026,6 +1056,12 @@ The relationship between the three domains is not a chain of phases through whic
 However, the possibility of establishing those relationships is not equivalent to demonstrating that every component of VALUE derives from TGCV or that intervention experience validates scientific hypotheses. For experience to contribute to testing a hypothesis, it is necessary to determine what pertinent evidence it provides, under which conditions it was obtained and through which evaluation design it can be interpreted.
 
 TGCV retains its autonomy as a research programme, and its questions are not subordinated to product development or the need to justify a methodological proposal. VALUE, for its part, can be used to organise an intervention without TGCV's open scientific hypotheses having been confirmed. And, as we saw in Section 8.8, the methodology does not depend on use of ValueLabOS.
+
+Figure 8.6 summarises the complementary functions of the three domains and the limits of their relationship.
+
+![Three distinct domains: TGCV studies transformations and tests hypotheses, VALUE structures intervention, and ValueLabOS supports application and assessment. The research–methodology link remains to be tested; the ecosystem is not a prerequisite and none alone establishes causality.](../../../assets/diagrams/TV-DIA-105/source/tgcv-value-valuelabos-complementarity.en.svg)
+
+*Figure 8.6. Research, methodology and ecosystem: complementary roles and limits. TGCV, VALUE and ValueLabOS perform complementary functions; the research–methodology bridge requires investigation, and implementation does not define or validate the methodology.*
 
 ### What might analysis of transformation possibilities contribute?
 

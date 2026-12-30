@@ -1,0 +1,122 @@
+[
+  {
+    "file": "TV-DIA-100-value-architecture-functions.en.svg",
+    "svg_sha256": "ea2172484af0006a18fdc9ce9cfaea4e9d651c18ebc0a6d41724abdf20a25992",
+    "png": "TV-DIA-100-value-architecture-functions.en.png",
+    "png_sha256": "7f57dd37f692563be7ffee41890a564beebf75c7c2e7b128df2c61ed9ea8c89e",
+    "size": [
+      1440,
+      1558
+    ]
+  },
+  {
+    "file": "TV-DIA-100-value-architecture-functions.es.svg",
+    "svg_sha256": "5216a531cff3accd37225a5b4188d70d1a4fbb1d5f5923873d5fad64b83690d4",
+    "png": "TV-DIA-100-value-architecture-functions.es.png",
+    "png_sha256": "ddd524792f6def13b8996f6b794feffacf8590e932ab424606652873c7d6165a",
+    "size": [
+      1440,
+      1558
+    ]
+  },
+  {
+    "file": "TV-DIA-101-vcf-lifecycle-artefacts.en.svg",
+    "svg_sha256": "e5433a758abd48dade35fe62316b6fa3813943955638715653d86b762f658679",
+    "png": "TV-DIA-101-vcf-lifecycle-artefacts.en.png",
+    "png_sha256": "b3896d0b0a1c5c1ed9e33ca87c6f0e277528f39b981fdf403755311ae13f1037",
+    "size": [
+      1440,
+      1715
+    ]
+  },
+  {
+    "file": "TV-DIA-101-vcf-lifecycle-artefacts.es.svg",
+    "svg_sha256": "b72ce6c2f18e5225367c1083581fcf80e845a5d477b087d9c3a49dbecf932589",
+    "png": "TV-DIA-101-vcf-lifecycle-artefacts.es.png",
+    "png_sha256": "08ea1dd76c5b65f75619f8604941de78ba220b8563405923748c4554d724dd0d",
+    "size": [
+      1440,
+      1715
+    ]
+  },
+  {
+    "file": "TV-DIA-102-selective-review-new-evidence.en.svg",
+    "svg_sha256": "48528ea8fdcce3fb3686e8185db6595ba5df6c8db0348ab28e8e440dc5d2c57c",
+    "png": "TV-DIA-102-selective-review-new-evidence.en.png",
+    "png_sha256": "dba218a9e94aac266e1288e21aa38a85ab3ab0df13af6155a93de1499093d507",
+    "size": [
+      1440,
+      1336
+    ]
+  },
+  {
+    "file": "TV-DIA-102-selective-review-new-evidence.es.svg",
+    "svg_sha256": "e6d2b3ec9c32b46034ba211f05a95c96d39c4827ade9366576ff8de727258caa",
+    "png": "TV-DIA-102-selective-review-new-evidence.es.png",
+    "png_sha256": "c1fd596c0a24e2fdf4d64b6ca1824283bf64ba6a2c5b1b611837ba3ee5d3d5ba",
+    "size": [
+      1440,
+      1336
+    ]
+  },
+  {
+    "file": "TV-DIA-103-selection-and-authorisation.en.svg",
+    "svg_sha256": "3eca43de0c885f341e3a479161115f1f7d3085fcd3fff6a355dbf0a3e24a1d4d",
+    "png": "TV-DIA-103-selection-and-authorisation.en.png",
+    "png_sha256": "0c264164fad4ff11e5d7de7481bf154646d28d7b8a0fb55e87645376219e48de",
+    "size": [
+      1440,
+      1440
+    ]
+  },
+  {
+    "file": "TV-DIA-103-selection-and-authorisation.es.svg",
+    "svg_sha256": "b0a06ac5167e78384c914c53c1bebe9a5bed4b4209d9959ca433a1efedc83a6b",
+    "png": "TV-DIA-103-selection-and-authorisation.es.png",
+    "png_sha256": "0c217844c8d095a0b24e133a3d9428f056b34a852c9905cd1412dddf9482ad16",
+    "size": [
+      1440,
+      1440
+    ]
+  },
+  {
+    "file": "TV-DIA-104-one-record-alternative-media.en.svg",
+    "svg_sha256": "ad3deca17b35fd58dd109ce85ddcca6e441798d5869747ab0f983434c795627e",
+    "png": "TV-DIA-104-one-record-alternative-media.en.png",
+    "png_sha256": "c008c005d08a2b62863c721fe5788e7b2a8dc497940d75dca36db1d3d6792fdb",
+    "size": [
+      1440,
+      1126
+    ]
+  },
+  {
+    "file": "TV-DIA-104-one-record-alternative-media.es.svg",
+    "svg_sha256": "72f4d885b2bb2b2f63c5bdcc0d994bdb11f28305414aa7306e0c1c8c40d97524",
+    "png": "TV-DIA-104-one-record-alternative-media.es.png",
+    "png_sha256": "6b7d6881a0511b7203e1b1541c93550b09b058753ba06ed682d3484486392c25",
+    "size": [
+      1440,
+      1126
+    ]
+  },
+  {
+    "file": "TV-DIA-105-tgcv-value-valuelabos-complementarity.en.svg",
+    "svg_sha256": "45dce945148b3584f6b33ee97fbba8ff59108bc663d157588870e20dd4b043e1",
+    "png": "TV-DIA-105-tgcv-value-valuelabos-complementarity.en.png",
+    "png_sha256": "043e4e1915022f29d58212a5869484fed9fc473871f3b41d26d7679e30032246",
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "file": "TV-DIA-105-tgcv-value-valuelabos-complementarity.es.svg",
+    "svg_sha256": "b8009242ec075a7c2e35f1a645371174bfa4a81b23b068f5b2a525ac69b3dd11",
+    "png": "TV-DIA-105-tgcv-value-valuelabos-complementarity.es.png",
+    "png_sha256": "c9d0ae5d157fd868c30ab226a30d4d6fe4040794dbb22f180832bea14183bd09",
+    "size": [
+      1440,
+      1080
+    ]
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "fig": "8.1",
+    "lang": "es",
+    "section": "8.2",
+    "id": "TV-DIA-100",
+    "file": "assets/diagrams/TV-DIA-100/source/value-architecture-functions.es.svg",
+    "anchor": "### Comprueba tu comprensión",
+    "alt": "Esquema de VALUE que vincula la construcción de valor a un diseño de conjunto en evolución: propósito, oportunidad, VCF como proceso, VSM como modelo único observado mediante varias vistas, decisiones, posible intervención y resultados esperados. Una zona separada distingue CCV como capacidad objetivo e IVS como medición exploratoria no obligatoria ni validada.",
+    "caption": "VALUE relaciona el propósito y la oportunidad de valor con un proceso operativo (VCF) y un modelo compartido del sistema (VSM). Value Architecture es la noción de trabajo que integra estas funciones, mientras CCV representa la capacidad que se pretende desarrollar e IVS una propuesta exploratoria para evaluar aspectos de dicha capacidad. Las relaciones no implican una secuencia lineal ni valor garantizado."
+  },
+  {
+    "fig": "8.2",
+    "lang": "es",
+    "section": "8.4",
+    "id": "TV-DIA-101",
+    "file": "assets/diagrams/TV-DIA-101/source/vcf-lifecycle-artefacts.es.svg",
+    "anchor": "### Comprueba tu comprensión",
+    "alt": "ALIGN, separado del recorrido de seis fases, se asocia a A1; SENSE a A2, CONNECT al modelo evolutivo A3, DESIGN a A4, DECIDE a A6 y LEARN a A8. A5 aporta evidencia transversal, especialmente a diseño y decisión; A7 conecta propuesta, plan autorizado y lo realizado como único artefacto. ACT requiere autorización de ejecución explícita. Revisar, no avanzar o detener son alternativas, y se puede aprender sin ejecutar.",
+    "caption": "ALIGN establece la entrada y gobernanza del VCF. Las seis fases relacionan preguntas y registros de referencia, sin obligar a avanzar. El modelo A3 evoluciona, A5 conserva evidencia durante el ciclo y A7 mantiene una sola identidad desde la propuesta hasta el plan autorizado y el registro de lo efectivamente realizado, si se autoriza y ejecuta."
+  },
+  {
+    "fig": "8.3",
+    "lang": "es",
+    "section": "8.5",
+    "id": "TV-DIA-102",
+    "file": "assets/diagrams/TV-DIA-102/source/selective-review-new-evidence.es.svg",
+    "anchor": "Podemos examinar las repercusiones de esta información sin reiniciar todo el ciclo.",
+    "alt": "Una suposición sobre la cobertura de registros se contrasta con nueva información hipotética de estados no reconstruibles. A5 registra la limitación; al examinar sus dependencias se revisan preguntas y el mismo VSM en A2/A3 y, si dependen del supuesto, hipótesis A4 o una decisión A6. Se conservan identidades, versiones, fuentes y motivos. Es posible seguir comprendiendo, revisar, aplazar o detenerse sin autorización de ejecución.",
+    "caption": "Una nueva información puede cuestionar un supuesto y exigir revisar determinadas preguntas, modelos, hipótesis o decisiones. El retorno es selectivo y conserva procedencia, identidad, versiones y motivos; no obliga a reiniciar el ciclo ni autoriza a ejecutar."
+  },
+  {
+    "fig": "8.4",
+    "lang": "es",
+    "section": "8.6",
+    "id": "TV-DIA-103",
+    "file": "assets/diagrams/TV-DIA-103/source/selection-and-authorisation.es.svg",
+    "anchor": "### Reformular, aplazar o detener también son decisiones legítimas",
+    "alt": "Registro A6 relacionado con selección, permiso de diseño, permiso expreso de preparativos y permiso expreso de ejecución, sin flechas secuenciales entre estos actos. A7 sigue siendo propuesta sin autorización de ejecución; solo esta autorización habilita ACT dentro de su alcance.",
+    "caption": "Selección y autorizaciones de alcance diferente en una decisión VALUE; la ejecución solo puede iniciarse con autorización expresa y dentro de sus límites."
+  },
+  {
+    "fig": "8.5",
+    "lang": "es",
+    "section": "8.8",
+    "id": "TV-DIA-104",
+    "file": "assets/diagrams/TV-DIA-104/source/one-record-alternative-media.es.svg",
+    "anchor": "### Herramientas analíticas, inteligencia artificial y revisión humana",
+    "alt": "Un registro A2 identificado se muestra como contenido común de dos soportes alternativos, manual y digital, no como dos registros maestros. Una vista resumida y una plantilla de captura referencian el mismo registro y su versión.",
+    "caption": "La forma de mantener o consultar un registro puede cambiar sin alterar su significado, siempre que se preserve su identidad, procedencia, estado y trazabilidad. Las vistas y plantillas no crean otras fuentes de verdad."
+  },
+  {
+    "fig": "8.6",
+    "lang": "es",
+    "section": "8.9",
+    "id": "TV-DIA-105",
+    "file": "assets/diagrams/TV-DIA-105/source/tgcv-value-valuelabos-complementarity.es.svg",
+    "anchor": "### ¿Qué podría aportar el análisis de las posibilidades de transformación?",
+    "alt": "Tres ámbitos separados: TGCV estudia transformaciones y contrasta hipótesis, VALUE organiza la intervención y ValueLabOS apoya aplicación y evaluación. La articulación entre investigación y método está por contrastar; el ecosistema no es requisito y ninguno demuestra causalidad por sí solo.",
+    "caption": "TGCV, VALUE y ValueLabOS cumplen funciones complementarias; el puente científico-metodológico debe contrastarse y la implementación no define ni valida el método."
+  },
+  {
+    "fig": "8.1",
+    "lang": "en",
+    "section": "8.2",
+    "id": "TV-DIA-100",
+    "file": "assets/diagrams/TV-DIA-100/source/value-architecture-functions.en.svg",
+    "anchor": "### Check your understanding",
+    "alt": "Diagram of VALUE relating value construction to an evolving overall design: purpose, opportunity, VCF as process, VSM as a single model represented through several views, decisions, possible intervention and anticipated outcomes. A separate area distinguishes CCV as the target capability and IVS as an exploratory, non-mandatory and unvalidated measurement proposal.",
+    "caption": "VALUE relates purpose and a value opportunity to an operational process (VCF) and a shared system model (VSM). Value Architecture is the working notion that integrates these functions, while CCV denotes the target capability and IVS an exploratory proposal for assessing aspects of that capability. The relationships imply neither a linear sequence nor guaranteed value."
+  },
+  {
+    "fig": "8.2",
+    "lang": "en",
+    "section": "8.4",
+    "id": "TV-DIA-101",
+    "file": "assets/diagrams/TV-DIA-101/source/vcf-lifecycle-artefacts.en.svg",
+    "anchor": "### Check your understanding",
+    "alt": "ALIGN, separate from the six-phase reference route, is associated with A1; SENSE with A2, CONNECT with the evolving A3 model, DESIGN with A4, DECIDE with A6 and LEARN with A8. A5 provides transversal evidence, especially to design and decision; A7 connects proposal, authorised plan and actual delivery as one artefact. ACT requires explicit execution authorisation. Revisiting, not proceeding or stopping are alternatives, and learning can occur without execution.",
+    "caption": "ALIGN establishes entry and governance for VCF. The six phases relate guiding questions to reference records without making progression compulsory. The A3 model evolves, A5 maintains evidence across the lifecycle, and A7 retains one identity from proposal to authorised plan and the record of work actually carried out, if execution is authorised and occurs."
+  },
+  {
+    "fig": "8.3",
+    "lang": "en",
+    "section": "8.5",
+    "id": "TV-DIA-102",
+    "file": "assets/diagrams/TV-DIA-102/source/selective-review-new-evidence.en.svg",
+    "anchor": "We can examine the repercussions of this information without restarting the entire lifecycle.",
+    "alt": "An assumption about record coverage is confronted with hypothetical new information that some request states cannot be reconstructed. A5 records the limitation; examining dependencies may prompt revisiting questions and the same VSM in A2/A3 and, if dependent on the assumption, A4 hypotheses or an A6 decision. Identities, versions, sources and reasons are retained. The work may continue investigating, be revisited, deferred or stopped without authorising execution.",
+    "caption": "New information can call an assumption into question and require particular questions, models, hypotheses or decisions to be revisited. Review is selective, retaining provenance, identity, versions and reasons; it neither requires restarting the lifecycle nor authorises execution."
+  },
+  {
+    "fig": "8.4",
+    "lang": "en",
+    "section": "8.6",
+    "id": "TV-DIA-103",
+    "file": "assets/diagrams/TV-DIA-103/source/selection-and-authorisation.en.svg",
+    "anchor": "### Reformulating, deferring or stopping are legitimate decisions too",
+    "alt": "A6 links to selection, design permission, explicit preparation permission and explicit execution permission, with no sequential arrows between these acts. A7 remains a proposal without execution authorisation; only this authorisation permits ACT within its scope.",
+    "caption": "Selection and authorisations of distinct scope in a VALUE decision; execution can begin only with explicit authorisation and within its limits."
+  },
+  {
+    "fig": "8.5",
+    "lang": "en",
+    "section": "8.8",
+    "id": "TV-DIA-104",
+    "file": "assets/diagrams/TV-DIA-104/source/one-record-alternative-media.en.svg",
+    "anchor": "### Analytical tools, artificial intelligence and human review",
+    "alt": "One identified A2 record is shown as the common content of two alternative media, manual and digital, rather than two authoritative records. A summary view and capture template refer to the same record and version.",
+    "caption": "The way a record is maintained or consulted may change without altering its meaning, provided identity, provenance, status and traceability are preserved. Views and templates do not create competing sources of truth."
+  },
+  {
+    "fig": "8.6",
+    "lang": "en",
+    "section": "8.9",
+    "id": "TV-DIA-105",
+    "file": "assets/diagrams/TV-DIA-105/source/tgcv-value-valuelabos-complementarity.en.svg",
+    "anchor": "### What might analysis of transformation possibilities contribute?",
+    "alt": "Three distinct domains: TGCV studies transformations and tests hypotheses, VALUE structures intervention, and ValueLabOS supports application and assessment. The research–methodology link remains to be tested; the ecosystem is not a prerequisite and none alone establishes causality.",
+    "caption": "TGCV, VALUE and ValueLabOS perform complementary functions; the research–methodology bridge requires investigation, and implementation does not define or validate the methodology."
+  }
+]

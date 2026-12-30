@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="825" viewBox="0 0 1100 825" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Research, methodology and ecosystem: complementary roles and limits</title>
+<desc id="desc">Three distinct domains: TGCV studies transformations and tests hypotheses, VALUE structures intervention, and ValueLabOS supports application and assessment. The research–methodology link remains to be tested; the ecosystem is not a prerequisite and none alone establishes causality.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="825" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Research, methodology and ecosystem: complementary roles and</text>
+<text x="550" y="82" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">limits</text>
+<path d="M40 108 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="550" y="150" text-anchor="middle" font-size="26" font-weight="600" fill="#176B78">Three distinct domains with complementary functions</text>
+<rect x="40" y="184" width="326" height="263" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="203" y="229" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">TGCV</text>
+<text x="203" y="270" text-anchor="middle" font-size="24" font-weight="600" fill="#242B31">Research</text>
+<text x="203" y="335" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Studies transformation</text>
+<text x="203" y="364" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">possibilities and dynamics.</text>
+<text x="203" y="393" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Formulates and tests</text>
+<text x="203" y="422" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">hypotheses.</text>
+<rect x="387" y="184" width="326" height="263" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550" y="229" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">VALUE</text>
+<text x="550" y="270" text-anchor="middle" font-size="24" font-weight="600" fill="#242B31">Applied methodology</text>
+<text x="550" y="335" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Structures understanding,</text>
+<text x="550" y="364" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">design, decision,</text>
+<text x="550" y="393" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">authorised action and</text>
+<text x="550" y="422" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">learning.</text>
+<rect x="734" y="184" width="326" height="263" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="897" y="229" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">ValueLabOS</text>
+<text x="897" y="270" text-anchor="middle" font-size="24" font-weight="600" fill="#242B31">Supporting ecosystem</text>
+<text x="897" y="335" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Supports application,</text>
+<text x="897" y="364" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">experimentation,</text>
+<text x="897" y="393" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">documentation,</text>
+<text x="897" y="422" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">assessment and evolution.</text>
+<path d="M366 314 H387" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path d="M713 314 H734" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="472" width="500" height="135" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="290.0" y="507" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">TGCV — VALUE</text>
+<text x="290.0" y="539" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Research bridge still to be tested</text>
+<rect x="560" y="472" width="500" height="135" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="810.0" y="507" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">VALUE — ValueLabOS</text>
+<text x="810.0" y="539" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Implementation and support; not a</text>
+<text x="810.0" y="568" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">prerequisite</text>
+<rect x="40" y="629" width="1020" height="125" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="550.0" y="664" text-anchor="middle" font-size="24" font-weight="600" fill="#9C542F">Shared limit</text>
+<text x="550.0" y="695" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Application, outcomes or the operation of a tool do not establish causality or scientific validity in</text>
+<text x="550.0" y="723" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">themselves.</text>
+</g></svg>
