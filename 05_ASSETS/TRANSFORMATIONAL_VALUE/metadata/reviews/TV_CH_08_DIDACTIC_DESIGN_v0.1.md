@@ -1,7 +1,7 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.33  
+**Version:** 0.34  
 **Date:** 2026-12-30  
 **Status:** §§2.1–2.7 APPROVED BY OWNER; documentary and design PASS, drafting explicitly authorised. Three paired methodological terms and four internal methodological references registered. Paired textual review and six illustration pairs approved by owner; canonical integration authorised. Whole-chapter final editorial acceptance and publication remain pending.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
@@ -2216,3 +2216,6 @@ Dirección respondió «Sí» a la pregunta expresa «¿Apruebas las ilustracion
 **Recepción y revisión:** la rama canónica permanecía idéntica a `c70b56ad327c7a124db6ec8e03d71feb91185f8c`. Se recuperaron los 30 activos del candidato (12 SVG, 12 PNG y seis láminas); sus identidades Git coinciden con el manifiesto. En salida nueva, los 12 SVG recuperados por identidad de hash reprodujeron exactamente las 12 sumas SHA-256 de los PNG y las seis de las láminas, con librsvg 2.60.0 API nativa, IBM Plex Sans 400/500/600 y salida de 1440 px. Sin cambio ni reinterpretación de los gráficos ya inspeccionados y aceptados. La comprobación de cada texto v0.15 ES/EN recupera literalmente v0.14 al retirar los seis bloques de figura y restaurar el número de versión. Las seis posiciones, pies, alt, 158 enlaces internos a 58 archivos y 66 ocurrencias de anclas explícitas quedan comprobados al nivel de archivo en la referencia candidata. El registro incorpora TV-DIA-100–105 como approved; los manuscritos mantienen status draft hasta aceptación integrada final. Se siguen las prácticas del CH07: SVG originales, manuscritos, registro, informe y manifiesto en rama editorial; PNG, láminas, scripts y evidencia completa conservados en el commit de revisión exacto, sin duplicar binarias. 
 
 **Registro consolidado:** [TV_CH_08_ILLUSTRATED_EDITORIAL_REVIEW_v0.1.md](TV_CH_08_ILLUSTRATED_EDITORIAL_REVIEW_v0.1.md). Control gráfico aceptado por Dirección; cierre de control condicionado a lectura remota tras integración. No se declara validación de la composición del libro/web, CLI rsvg-convert, workflow hospedado o validación científica.
+
+
+**Verificación remota y cierre del control gráfico / Remote verification and graphic control closure:** commit de integración `83a56e5021814a8f57076a951b79df024e64a6c0` contrastado con base `c70b56ad327c7a124db6ec8e03d71feb91185f8c`: 18/18 cambios esperados (14 añadidos, cuatro modificados), 18/18 identidades y lectura remota conformes, rama canónica actualizada sin force y comprobada idéntica. Los 12 originales SVG y dos manuscritos son los del candidato v0.15 aprobado, sin modificación. El manifiesto de integración conserva las 30 identidades de la entrega; la nueva renderización reproduce todos los hashes. Control de ilustraciones cerrado; conformidad integrada final del capítulo pendiente, sin publicación. Véase [revisión ilustrada consolidada](TV_CH_08_ILLUSTRATED_EDITORIAL_REVIEW_v0.1.md).
