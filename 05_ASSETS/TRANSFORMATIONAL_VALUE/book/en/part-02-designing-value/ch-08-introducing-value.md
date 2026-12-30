@@ -5,7 +5,7 @@ title: "Introducing VALUE"
 language: en
 content_type: chapter
 status: draft
-version: 0.10
+version: 0.11
 created: 2026-12-28
 updated: 2026-12-30
 authors: []
@@ -886,6 +886,123 @@ The operations representative may help formulate or substantiate a decision with
 The perspectives that need to be incorporated, review responsibilities, safeguards, accountability for an eventual plan and the competent authority should be confirmed. Work to understand the situation may continue within the current mandate. Execution or unauthorised operational preparations must not begin. Other combinations of functions may be proposed provided it is clear who contributes, who checks, who decides and who is accountable, and what remains outstanding.
 
 The people performing these functions need to share and review knowledge, retain the provenance of their contributions and document decisions. They can do so using different media and tools. Which elements of the work need to remain intact even when those tools change? This question leads to the next section.
+
+
+## 8.8 Applying VALUE with or without digital tools
+
+### The method does not depend on the tool
+
+Suppose two teams are trying to understand a value opportunity. One works with paper records, meetings and maps developed during its sessions. The other uses shared documents and applications that help organise information. Under what conditions can we consider both teams to be applying VALUE?
+
+What matters is not that they use the same instruments, but that they preserve the meaning and relationships of the methodological elements we have studied: value intent, questions, models, hypotheses, evidence, decisions, responsibilities and learning.
+
+The [integrated VALUE design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) establishes that the method must be applicable without depending on specific software. For example, ValueLabOS, the supporting digital and collaborative ecosystem introduced in Section 8.1, is not a requirement for understanding or using VALUE, as made explicit in the [TGCV, VALUE and ValueLabOS identity architecture](../back-matter/bm-06-references-and-further-reading.md#tv-ref-042).
+
+This does not mean that all media are equally appropriate in every situation. The volume and complexity of information, collaboration requirements, access possibilities, security, privacy, and the need to retain and review history may influence the choice. A small team may maintain a record using clearly identified physical forms, whereas another may need a digital system allowing controlled consultation and review of a larger set of related records. In either case, the grounds for claims and decisions must be reconstructable.
+
+A tool may facilitate methodological work, but its implementation does not itself define the method. Adding a visualisation function that allows relationships within a system to be consulted differently, for example, does not introduce a new VALUE artefact. Changes in the meaning of its concepts, functions, artefacts or rules require methodological justification and review, as well as explicit incorporation into the reference specifications and their version history. Developing reference applications can help identify needs and opportunities for improvement; their existence does not demonstrate the validity or effectiveness of VALUE.
+
+### Distinguishing the record from its media and representations
+
+We have seen that artefacts A1–A8 structure the content of the work. When putting them into practice, it is important to distinguish which information is maintained as the reference record and how it is developed, retained or presented.
+
+| Element | Function and example |
+|---|---|
+| **Canonical record** | Retains the identifiable, reviewable content of an artefact instance, with its status, provenance, accountability and links. For example, the A2 opportunity brief for a particular case. |
+| **Medium** | The physical or digital medium in which the record is maintained: a paper form, documentary file or appropriate digital system. |
+| **View** | A selection or representation of record information to facilitate understanding from a perspective or in response to a question. For example, an actor or capability map derived from the Value System Model (A3). |
+| **Template or form** | A structure that helps capture, edit or consult the relevant artefact information. A blank template provides a way of working but does not establish that the required work has been performed. |
+
+A paper form may constitute the reference record or be a consultation copy, depending on how the team agrees to maintain it. Similarly, a screen displaying information from an artefact may be used to update the record or simply to consult part of its content.
+
+In VALUE, maintaining a single reference record does not mean forbidding multiple hypotheses about an opportunity, numerous evidence entries, contributions from different people or diverse representations of the same model. It means that each artefact instance must have a stable identity and a controlled reference version to which different representations, revisions and consultation copies relate.
+
+Consider three practical implications:
+
+- Value intent (A1) may be developed using a visual template and consulted through a document. They must not be maintained as two independent value intentions that could come to express different purposes and criteria for the same engagement.
+- The Value System Model (VSM, A3) integrates knowledge about the system. Views of actors, capabilities, flows and perspectives help us understand distinct aspects of the same model; they must not become parallel models independently maintaining the same capabilities or relationships.
+- A comparison matrix may facilitate examination of alternatives, and an executive report may communicate the grounds for a decision. Neither replaces the A6 decision record or the evidence records from which those grounds derive.
+
+Views can be complementary, since each selects information relevant to particular purposes. If a view omits a relationship not relevant to the question it presents, that does not mean the relationship is absent from the model. Nor can a representation establish information that the team has not documented or checked.
+
+### What must survive a change of medium
+
+The [artefact master specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) establish common requirements for identifying and reviewing each instance. Irrespective of the medium selected, it is useful to examine four dimensions.
+
+| Dimension | Information to preserve |
+|---|---|
+| Identity and context | Stable record identifier, the case or initiative to which it belongs, purpose and links to related artefacts. References enable content to be located without duplicating it. |
+| State and evolution | Version, working status, creation and last update dates, history of relevant changes and their reasons. Previous versions and decisions must be recoverable without silently overwriting them. |
+| Accountability and contribution | Distinguishable record owner, authorship and contributions, reviewer of relevant claims and, where applicable, the authority accountable for the decision. |
+| Grounds and limitations | Sources and provenance; distinctions between observations, hypotheses, assumptions, inferences, decisions and observed outcomes; conflicting evidence, open questions, limitations and missing data or inapplicable fields. |
+
+These common requirements are complemented by the specific content of each artefact. For example, A2 captures the initial questions and assumptions about the opportunity, while A6 documents the decision and the mandate of the next step.
+
+Each record's status must correspond to work undertaken and its review. A more recent version may be a draft introducing changes not yet accepted. Acceptance of another version for the case does not mean that the knowledge it contains has been universally validated.
+
+In a physical medium, references can consist of legible identifiers and locations of other records and sources. Dated annotations, appropriate signatures or attributions, and controlled retention of versions can help reconstruct the evolution of work. In a digital medium, structured fields, consultation mechanisms, links and change histories can facilitate this work when they function and are used appropriately. A broken hyperlink or one whose content cannot legitimately be consulted does not itself enable verification of a claim.
+
+When moving between media, therefore, it is necessary to identify the reference record and version, check the content and its relationships against the source, document the change and retain relevant versions and states. Consultation copies need to specify which record and version they derive from. They can then be used without becoming new authoritative sources that evolve independently.
+
+If relevant information is lost during a change of medium, the limitation must be documented and examined to determine whether it prevents treating the resulting record as equivalent. Digitising documentation or changing its presentation does not justify removing uncertainties, modifying authorisation conditions or transferring information outside the permitted scope.
+
+### Application: one value opportunity in two media
+
+Let us return to the [fictional outpatient clinic case](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041). The scenario mentions complaints about delays in access to appointments and suspected coordination problems. It has not yet been established which factors contribute to those delays, nor has the quality or availability of the records that would enable investigation been checked.
+
+Consider how an extract from A2, the opportunity brief, might be maintained in two alternative media. The identity and version in the table are illustrative only. The content is partial and does not represent a complete, reviewed or accepted record within a real organisation.
+
+| Information | Manual form | Digital record |
+|---|---|---|
+| Identity and version | Appointment opportunity (A2); illustrative version 1. | Appointment opportunity (A2); illustrative version 1. The same identity is retained. |
+| Status and accountable owner | Exercise draft; accountable owner to be assigned. | Exercise draft; accountable owner to be assigned. |
+| Context and signal | Fictional clinic; complaints about delays according to the scenario. | Fictional clinic; complaints about delays according to the scenario. The fictional nature of the information is explicit. |
+| Interpretation and uncertainty | Suspected coordination problems, not a confirmed cause. Data quality and availability remain to be checked. | Suspected coordination problems, not a confirmed cause. Data quality and availability remain to be checked. |
+| Provenance, references and outstanding requirements | Reference to Section 5 of the fictional case and its A1 value intent. No actual date, completed authorship, review or case owner is recorded in this extract. | The same locatable references, limitations and outstanding requirements; no entries are invented to fill the fields. |
+
+Although the way information is entered and consulted changes, the elements of the record remain. If it were subsequently decided to maintain the record digitally, its identity would need to be retained, the transcription of its content and references checked, and the transfer and provenance documented. Any new version would need to be distinguished from its source version. The physical form could be kept as an identified copy of the latter, without maintaining it as another independent reference record.
+
+Transcription does not mean that the opportunity has changed, that the questions have been answered or that the work has been reviewed. In particular, suspected coordination problems must retain their status as an unconfirmed hypothesis. Nor should a fictional owner be assigned or a review treated as completed merely to make the representation look complete. A summary view may omit some details of a full record, but must enable its source to be identified and retain relevant uncertainties to avoid misleading interpretation.
+
+### Analytical tools, artificial intelligence and human review
+
+The ninth VALUE principle, presented in Section 8.3, establishes that technology and artificial intelligence support the process but do not replace human verification, judgement or responsibility. This distinction applies both to developing records and to analysing the system and exploring alternatives.
+
+Digital tools can facilitate organising, searching and representing information, and analytical tools may help examine relationships or explore the hypothetical implications of particular conditions. AI may support tasks such as producing summaries or drafts and identifying matters worthy of examination. None of these contributions removes the need to examine the sources, criteria, assumptions and limitations of the result.
+
+Suppose, for example, that when the clinic's A2 form is transcribed, a tool generates the statement: “Delays are caused by coordination problems.” The source only mentions a suspicion, so the generated statement introduces a causal claim not substantiated by the source material.
+
+A person with relevant knowledge and legitimate access to the source must check that claim, restore the distinction between a suspicion and an established cause, and document the provenance and review of the proposed change. Relevant limitations and reasons for material changes must be retained. Correcting the record restores the meaning of the information that was intended to be documented; it does not demonstrate that the suspicion is true.
+
+When examining a contribution from an analytical tool or AI, it is useful to be able to answer questions such as:
+
+- What task was assigned to it, and from which sources does the information used derive?
+- Which procedure or tool produced the result, and which conditions or assumptions are relevant to its interpretation?
+- Which claims can be checked against the source material? What limitations, discrepancies or uncertainties remain?
+- Who has reviewed the material elements of the contribution, and what remains to be verified?
+
+A claim not yet checked must remain identified as such. If it is incorporated into the work to facilitate investigation, for example as a hypothesis to examine, it must not thereby become positive evidence in A5. Similarly, simulation results can help explore the implications of certain assumptions but do not establish an actual observation of the system or the effectiveness of an intervention.
+
+Using a tool does not expand the team's mandate either. It does not authorise access to actual data, contact with affected people or operational preparations outside the permitted scope. Identifiable data or information whose processing is not authorised must not be supplied to a generative tool. Reviewing a contribution does not replace decision authorisation or justify presuming scientific validation.
+
+### Learning activity
+
+Consider two people maintaining the clinic's A2 extract, one using a manual form and the other through a digital representation. The latter uses a different identifier, omits the provenance of the information and, at the suggestion of AI, states that coordination problems cause the delays. It is also marked “accepted” even though no review has taken place.
+
+1. Which differences relate to the change of medium and which alter the record's content or status?
+2. What elements need to be restored, and how can we avoid two independently evolving reference sources?
+3. What role can the tools play, and who should review the generated content?
+4. What can we claim once the record is corrected, and what can we not infer from that correction?
+
+**Reasoned answer.** Changing the medium or presentation can be compatible with maintaining the same record. Changing its identity, removing provenance, expressing a hypothesis as fact and assigning accepted status without review are not merely changes of presentation.
+
+The reference record and source version must be identified; its identity, references, provenance and actual working status restored; the hypothesis retained as unconfirmed; and outstanding matters, including accountable owner, date and review, made explicit. The history must enable relevant changes and their reasons to be reconstructed. If the record is to be maintained digitally, consultation copies or views should indicate their relationship to the reference version without becoming other authoritative records.
+
+Tools can help develop, transfer, organise or review information, but material generated claims remain proposals until an appropriate person checks them and documents the review. Limits on access and information processing still apply.
+
+Correcting the statement about coordination restores the source's distinction between a suspicion and a confirmed cause. It does not provide causal evidence, demonstrate the value of an alternative or authorise ACT.
+
+We have seen that VALUE can be maintained as a method independent of the tools that facilitate it. It remains to clarify the meaning of this independence in relation to TGCV as a research programme and ValueLabOS as a supporting digital ecosystem. We will address that complementarity in the final section of the chapter.
 
 
 ## References

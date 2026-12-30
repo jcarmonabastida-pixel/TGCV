@@ -5,7 +5,7 @@ title: "Introducción a VALUE"
 language: es
 content_type: chapter
 status: draft
-version: 0.10
+version: 0.11
 created: 2026-12-28
 updated: 2026-12-30
 authors: []
@@ -886,6 +886,123 @@ El representante de operaciones puede contribuir a formular o fundamentar una de
 Deberían confirmarse las perspectivas que necesitan incorporarse, las responsabilidades de revisión, las salvaguardas, la responsabilidad del eventual plan y la autoridad competente. Es posible continuar el trabajo de comprensión dentro del mandato vigente. No es legítimo iniciar una ejecución o preparativos operativos no autorizados. Pueden proponerse otras combinaciones de funciones siempre que se justifique quién contribuye, quién contrasta, quién decide y quién responde, y se mantenga explícito lo que sigue pendiente.
 
 Las personas que desempeñan estas funciones necesitan compartir y revisar conocimiento, preservar la procedencia de sus contribuciones y documentar las decisiones. Pueden hacerlo con soportes y herramientas distintos. ¿Qué elementos del trabajo deben mantenerse íntegros aunque cambien esas herramientas? Esta cuestión nos lleva al apartado siguiente.
+
+
+## 8.8 Aplicar VALUE con o sin herramientas digitales
+
+### El método no depende de la herramienta
+
+Supongamos que dos equipos intentan comprender una oportunidad de valor. Uno desarrolla el trabajo mediante fichas en papel, reuniones y mapas que elabora durante las sesiones. El otro utiliza documentos compartidos y aplicaciones que facilitan la organización de la información. ¿En qué condiciones podemos considerar que ambos aplican VALUE?
+
+Lo que importa no es que utilicen los mismos instrumentos, sino que preserven el significado y las relaciones de los elementos metodológicos que hemos estudiado: la intención de valor, las preguntas, los modelos, las hipótesis, las evidencias, las decisiones, las responsabilidades y lo aprendido.
+
+El [diseño integrado de VALUE](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039) establece que el método debe poder aplicarse sin depender de un software específico. Por ejemplo, ValueLabOS, el ecosistema digital y colaborativo de apoyo presentado en 8.1, no constituye un requisito para comprender o utilizar VALUE, tal como se explicita en la [arquitectura de identidad de TGCV, VALUE y ValueLabOS](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-042).
+
+Esto no significa que todos los soportes sean igualmente adecuados en cualquier situación. El volumen y la complejidad de la información, la necesidad de colaborar, las posibilidades de acceso, la seguridad, la privacidad y los requisitos de conservación y revisión del historial pueden condicionar la elección. Un equipo reducido puede mantener un registro mediante fichas físicas bien identificadas, mientras que otro puede necesitar un sistema digital que permita consultar y revisar de manera controlada un conjunto más amplio de registros relacionados. En ambos casos debe poder reconstruirse el fundamento de las afirmaciones y decisiones.
+
+Una herramienta puede facilitar el trabajo metodológico, pero su implementación no define por sí misma el método. Incorporar, por ejemplo, una función de visualización que permita consultar de otra manera las relaciones de un sistema no introduce un nuevo artefacto de VALUE. Los cambios en el significado de sus conceptos, funciones, artefactos o reglas requieren una justificación y una revisión metodológica, así como su incorporación explícita a las especificaciones de referencia y su historial de versiones. El desarrollo de aplicaciones de referencia puede contribuir a identificar necesidades y oportunidades de mejora; su existencia no demuestra la validez ni la eficacia de VALUE.
+
+### Distinguir el registro de sus soportes y representaciones
+
+Hemos visto que los artefactos A1–A8 estructuran el contenido del trabajo. Al llevarlos a la práctica resulta importante distinguir qué información se mantiene como registro de referencia y cómo se elabora, conserva o presenta.
+
+| Elemento | Función y ejemplo |
+|---|---|
+| **Registro canónico** | Conserva el contenido identificable y revisable de una instancia de un artefacto, con su estado, procedencia, responsabilidad y vínculos. Por ejemplo, la ficha de oportunidad A2 de un caso determinado. |
+| **Soporte** | Medio físico o digital en el que se mantiene el registro: una ficha en papel, un expediente documental o un sistema digital apropiado. |
+| **Vista** | Selección o representación de información del registro para facilitar su comprensión desde una perspectiva o en respuesta a una pregunta. Por ejemplo, un mapa de actores o de capacidades elaborado a partir del modelo del sistema de valor (A3). |
+| **Plantilla o formulario** | Estructura que facilita recoger, editar o consultar la información pertinente de un artefacto. Una plantilla vacía proporciona una forma de trabajar, pero no acredita que el trabajo requerido haya sido realizado. |
+
+Una ficha en papel puede constituir el registro de referencia o ser una copia de consulta, según la forma en que el equipo acuerde mantenerla. De manera análoga, una pantalla que presenta información de un artefacto puede utilizarse para actualizar dicho registro o simplemente para consultar una parte de su contenido.
+
+En VALUE, mantener un único registro de referencia no significa prohibir que existan varias hipótesis sobre una oportunidad, numerosas entradas de evidencia, contribuciones de diferentes personas o representaciones diversas de un mismo modelo. Significa que cada instancia de un artefacto debe tener una identidad estable y una versión de referencia controlada, con la que se relacionen las diferentes representaciones, revisiones y copias de consulta.
+
+Veamos tres consecuencias prácticas:
+
+- La intención de valor (A1) puede elaborarse utilizando una plantilla visual y consultarse mediante un documento. No deben mantenerse como dos intenciones de valor independientes que puedan llegar a expresar propósitos y criterios diferentes para el mismo encargo.
+- El modelo del sistema de valor (VSM, A3) integra el conocimiento sobre el sistema. Las vistas de actores, capacidades, flujos y perspectivas permiten comprender distintos aspectos del mismo modelo; no deben convertirse en modelos paralelos que mantengan independientemente las mismas capacidades o relaciones.
+- Una matriz comparativa puede facilitar el examen de alternativas y un informe ejecutivo puede comunicar las razones de una decisión. Ninguno sustituye al registro de decisión A6 ni a los registros de evidencia de los que proceden esas razones.
+
+Las vistas pueden ser complementarias, ya que cada una selecciona información relevante para determinados propósitos. Si una vista omite una relación que no es pertinente para la cuestión que presenta, ello no significa que la relación esté ausente del modelo. Tampoco una representación puede acreditar información que el equipo no ha documentado ni contrastado.
+
+### Qué debe conservarse al cambiar de soporte
+
+Las [fichas maestras de los artefactos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040) establecen un conjunto de requisitos comunes para identificar y revisar cada instancia. Con independencia del soporte elegido, conviene examinar cuatro dimensiones.
+
+| Dimensión | Información que debe conservarse |
+|---|---|
+| Identificación y contexto | Identificador estable del registro, caso o iniciativa al que pertenece, finalidad y vínculos con los artefactos relacionados. Las referencias permiten localizar el contenido sin tener que duplicarlo. |
+| Estado y evolución | Versión, estado de trabajo, fecha de creación y última actualización, historial de los cambios relevantes y sus motivos. Debe ser posible recuperar las versiones y decisiones previas sin sobrescribirlas silenciosamente. |
+| Responsabilidad y contribución | Responsable del registro, autoría y contribuciones distinguibles, persona que revisa las afirmaciones pertinentes y, cuando corresponda, autoridad responsable de la decisión. |
+| Fundamento y límites | Fuentes y procedencia, distinción entre observaciones, hipótesis, supuestos, inferencias, decisiones y resultados observados; evidencia contradictoria, cuestiones abiertas, limitaciones y datos ausentes o campos no aplicables. |
+
+Estos requisitos comunes se complementan con el contenido específico de cada artefacto. Por ejemplo, A2 recoge las preguntas y los supuestos iniciales sobre la oportunidad, mientras que A6 documenta la decisión y el mandato del siguiente paso.
+
+El estado de cada registro debe corresponder al trabajo efectuado y a su revisión. Una versión más reciente puede ser un borrador que introduce cambios todavía no aceptados. Que otra versión se haya aceptado para el caso no significa que el conocimiento que contiene haya quedado validado universalmente.
+
+En un soporte físico, las referencias pueden consistir en identificadores y localizaciones legibles de otros registros y fuentes. Las anotaciones fechadas, las firmas o atribuciones pertinentes y la conservación controlada de versiones pueden ayudar a reconstruir la evolución del trabajo. En un soporte digital, los campos estructurados, los mecanismos de consulta, los vínculos y el historial de cambios pueden facilitar esta labor cuando funcionan y se utilizan adecuadamente. Un hipervínculo roto o cuyo contenido no puede consultarse legítimamente no permite por sí mismo verificar una afirmación.
+
+Al pasar de un soporte a otro, por tanto, es necesario identificar el registro y la versión de referencia, contrastar el contenido y sus relaciones con el origen, documentar el cambio y mantener las versiones y estados pertinentes. Las copias destinadas a consulta necesitan indicar de qué registro y versión proceden. Así pueden utilizarse sin constituir nuevas fuentes autorizadas que evolucionen de forma independiente.
+
+Si al cambiar de soporte se pierde información relevante, debe documentarse la limitación y revisarse si impide considerar equivalente el registro resultante. Digitalizar documentación o cambiar su presentación no justifica eliminar incertidumbres, modificar las condiciones de una autorización o trasladar información fuera del alcance permitido.
+
+### Aplicación: una misma oportunidad de valor en dos soportes
+
+Retomemos el [caso ficticio de la clínica ambulatoria](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041). En el escenario se mencionan quejas por las demoras en el acceso a las citas y una sospecha de problemas de coordinación. Todavía no se ha establecido qué factores contribuyen a esas demoras ni se ha comprobado la calidad y disponibilidad de los registros que permitirían investigar la cuestión.
+
+Veamos cómo podría mantenerse un extracto de A2, la ficha de oportunidad, mediante dos soportes alternativos. La identidad y la versión de la tabla son únicamente ilustrativas. El contenido es parcial y no representa un registro completo, revisado o aceptado en una organización real.
+
+| Información | Ficha manual | Registro digital |
+|---|---|---|
+| Identidad y versión | Oportunidad de citas (A2); versión ilustrativa 1. | Oportunidad de citas (A2); versión ilustrativa 1. Se mantiene la misma identidad. |
+| Estado y responsable | Borrador de ejercicio; responsable pendiente de asignación. | Borrador de ejercicio; responsable pendiente de asignación. |
+| Contexto y señal | Clínica ficticia; quejas por demora según el escenario. | Clínica ficticia; quejas por demora según el escenario. La naturaleza ficticia de la información queda explícita. |
+| Interpretación e incertidumbre | Sospecha de problemas de coordinación, no causa confirmada. Calidad y disponibilidad de los datos pendientes de comprobar. | Sospecha de problemas de coordinación, no causa confirmada. Calidad y disponibilidad de los datos pendientes de comprobar. |
+| Procedencia, referencias y requisitos pendientes | Remisión al apartado 5 del caso ficticio y a la intención de valor A1 del caso. En este extracto no se han cumplimentado fecha real, autoría, revisión ni responsable del caso. | Mismas referencias localizables, limitaciones y requisitos pendientes; no se introducen datos para completar los campos. |
+
+Aunque cambie el modo de introducir y consultar la información, los elementos del registro permanecen. Si posteriormente se decidiera mantenerlo en un soporte digital, habría que conservar la identidad, contrastar la transcripción del contenido y sus referencias, y documentar el traslado y su procedencia. Una eventual nueva versión debería distinguirse de la versión de origen. La ficha física podría conservarse como copia identificada de esta última, sin mantenerla como otro registro de referencia independiente.
+
+La transcripción no implica que la oportunidad haya cambiado, que las preguntas hayan recibido respuesta o que el trabajo haya sido revisado. En particular, la sospecha sobre la coordinación debe conservar su carácter de hipótesis no confirmada. Tampoco puede asignarse un responsable ficticio o dar por realizada una revisión solo para que la representación parezca completa. Una vista resumida puede omitir algunos detalles de un registro completo, pero debe permitir identificar de dónde procede y conservar las incertidumbres pertinentes para no inducir a una interpretación incorrecta.
+
+### Herramientas analíticas, inteligencia artificial y revisión humana
+
+El noveno principio de VALUE, presentado en 8.3, establece que la tecnología y la inteligencia artificial apoyan el proceso, pero no sustituyen la verificación, el juicio ni la responsabilidad humana. Esta distinción se aplica tanto a la elaboración de los registros como al análisis del sistema y la exploración de alternativas.
+
+Las herramientas digitales pueden facilitar la organización, búsqueda y representación de información, y las herramientas analíticas pueden ayudar a examinar relaciones o explorar las consecuencias hipotéticas de determinadas condiciones. La IA puede apoyar tareas como la elaboración de resúmenes o borradores y la identificación de cuestiones que merecen contraste. Ninguna de estas aportaciones elimina la necesidad de examinar las fuentes, criterios, supuestos y limitaciones del resultado.
+
+Supongamos, por ejemplo, que durante la transcripción de la ficha A2 de la clínica una herramienta genera la frase: «Las demoras se deben a problemas de coordinación». La fuente solo menciona una sospecha, de manera que la frase producida introduce una afirmación causal no fundamentada en el material de origen.
+
+Una persona con conocimiento pertinente y acceso legítimo a la fuente debe contrastar esa afirmación, recuperar la distinción entre una sospecha y una causa establecida, y dejar constancia de la procedencia y revisión de la propuesta. Deben conservarse las limitaciones correspondientes y los motivos de los cambios relevantes. La corrección permite restituir el significado de la información que se pretendía documentar; no demuestra que la sospecha sea verdadera.
+
+Para examinar una aportación de una herramienta analítica o de IA interesa poder responder a cuestiones como:
+
+- ¿Qué tarea se le ha encomendado y de qué fuentes procede la información utilizada?
+- ¿Qué procedimiento o herramienta ha producido el resultado y qué condiciones o supuestos son relevantes para interpretarlo?
+- ¿Qué afirmaciones pueden contrastarse con el material de origen? ¿Qué limitaciones, discrepancias o incertidumbres subsisten?
+- ¿Quién ha revisado los elementos materiales de la aportación y qué queda pendiente de verificación?
+
+Una afirmación todavía no contrastada debe mantenerse identificada como tal. Si se incorpora al trabajo para facilitar una investigación, por ejemplo como hipótesis por examinar, no debe convertirse por ese motivo en evidencia positiva en A5. De la misma manera, los resultados de una simulación pueden servir para explorar las consecuencias de ciertos supuestos, pero no acreditan una observación real del sistema ni la eficacia de la intervención.
+
+El uso de una herramienta tampoco amplía el mandato del equipo. No autoriza acceder a datos reales, contactar a las personas afectadas o realizar preparativos operativos fuera del alcance permitido. No deben introducirse en una herramienta de generación datos identificables o información cuyo tratamiento no esté autorizado. La revisión de una aportación no sustituye a la autorización de las decisiones ni permite presumir validación científica.
+
+### Actividad formativa
+
+Considera que dos personas mantienen el extracto de A2 de la clínica, una mediante una ficha manual y la otra a través de una representación digital. Esta última utiliza otro identificador, omite la procedencia de la información y, por sugerencia de una IA, expresa que los problemas de coordinación son la causa de las demoras. Además, aparece marcada como «aceptado» pese a que no se ha realizado una revisión.
+
+1. ¿Qué diferencias corresponden al cambio de soporte y cuáles alteran el contenido o el estado del registro?
+2. ¿Qué elementos deben recuperarse y cómo evitar que existan dos fuentes de referencia que evolucionen de forma independiente?
+3. ¿Qué papel pueden cumplir las herramientas y quién debería revisar el contenido generado?
+4. ¿Qué podemos afirmar una vez corregido el registro y qué no podemos deducir de esa corrección?
+
+**Respuesta razonada.** Cambiar el soporte o la presentación puede ser compatible con mantener el mismo registro. Cambiar su identidad, eliminar la procedencia, expresar una hipótesis como un hecho y atribuirle un estado de aceptación sin revisión no son meros cambios de presentación.
+
+Debe identificarse el registro de referencia y la versión de origen, restituir la identidad, referencias, procedencia y estado real del trabajo, conservar la hipótesis como no confirmada y explicitar las cuestiones que siguen pendientes, entre ellas responsable, fecha y revisión. El historial debe permitir reconstruir los cambios relevantes y sus motivos. Si se decide mantener el registro en un soporte digital, las copias o vistas de consulta deberán indicar su relación con la versión de referencia, sin convertirse en otros registros maestros.
+
+Las herramientas pueden ayudar a elaborar, trasladar, organizar o revisar la información, pero las afirmaciones materiales generadas permanecen como propuestas hasta que una persona adecuada las contraste y documente la revisión. Los límites de acceso y tratamiento de información se mantienen.
+
+Al corregir la frase relativa a la coordinación recuperamos la distinción que constaba en la fuente entre una sospecha y una causa confirmada. No hemos obtenido por ello evidencia de causalidad, demostrado el valor de una alternativa ni autorizado ACT.
+
+Hemos visto que VALUE puede mantenerse como un método independiente de las herramientas que lo facilitan. Queda por precisar el significado de esa independencia en relación con TGCV como programa de investigación y ValueLabOS como ecosistema digital de apoyo. Abordaremos esa complementariedad en el último apartado del capítulo.
 
 
 ## Referencias

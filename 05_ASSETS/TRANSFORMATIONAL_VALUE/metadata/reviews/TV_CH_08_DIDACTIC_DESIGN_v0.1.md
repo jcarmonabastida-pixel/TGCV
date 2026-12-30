@@ -1,7 +1,7 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.27  
+**Version:** 0.28  
 **Date:** 2026-12-30  
 **Status:** §§2.1–2.7 APPROVED BY OWNER; documentary and design PASS, drafting explicitly authorised. Three paired methodological terms and four internal methodological references registered. First paired manuscript unit authorised; editorial acceptance, final illustration production and publication not yet approved.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
@@ -2165,3 +2165,13 @@ Dirección indicó «Aprobado» en respuesta a la entrega de §8.6 en los manusc
 **Control editorial:** relectura bilingüe con cobertura de OA8.7, seis subtítulos, tres tablas y cuatro enlaces nuevos por idioma; 8/8 destinos y anclas verificados contra la base. Cuerpo autocontenido, bibliografía y texto anterior intactos salvo versión y fecha de actualización de front matter. No se introducen nuevos términos, fuentes, códigos internos de investigación, versiones documentales visibles, nombres de herramientas prematuros ni nueva matriz de responsabilidades. Caso explícitamente hipotético, sin opción anticipada, nombramiento, permiso o resultado real. 47 pares de términos y 17 obligaciones de transferencia OPEN sin cambios. No se propone figura autónoma para §8.7, según diseño aprobado.
 
 **Disposición:** v0.10 candidato ES/EN de §8.7 para revisión de Dirección antes de 8.8. Sin cambios en fuentes, metodología, glosario, bibliografía, arquitectura o publicación. / Paired v0.10 manuscripts awaiting review of §8.7; no subsequent section approval.
+
+### Owner approval of §8.7 and paired manuscript §8.8 / Aprobación de §8.7 y manuscritos de §8.8 — 2026-12-30
+
+Dirección indicó «Aprobado» en respuesta a la entrega de §8.7 en los manuscritos ES/EN v0.10, commit `d2e64b8195f0af3c948bec100727189371277f28`. Queda aprobado el texto de §8.7 y se continúa con §8.8 conforme al flujo de revisión por apartados. La aprobación no se extiende a figuras definitivas ni unidades todavía no revisadas. / Owner approved §8.7 in the paired v0.10 manuscripts; progression to the next unit follows the agreed editorial workflow.
+
+**Manuscritos v0.11 ES/EN:** incorporación de §8.8 según diseño aprobado en §2.3.8. Se explica agnosticismo de herramienta, independencia de la implementación y gobernanza de significado, distinción registro/soporte/vista/plantilla con tres ejemplos, conservación de requisitos comunes y revisión al cambiar soporte, comparación equivalente de extracto A2 manual/digital, uso delimitado de herramientas analíticas e IA y microactividad razonada. La variante de IA no acredita causalidad, evidencia real ni autorización. El ejemplo mantiene las limitaciones, estado de borrador y campos pendientes; una versión ilustrativa no es una revisión bibliográfica. Transición a §8.9 sin anticipar funciones ni disponibilidad de productos.
+
+**Control editorial:** relectura bilingüe con cobertura de OA8.8, seis subtítulos, tres tablas y cuatro enlaces nuevos por idioma; 8/8 destinos y anclas verificados contra la base. Cuerpo autocontenido, bibliografía y texto anterior intactos salvo versión de front matter. No se introducen nuevos términos, fuentes, códigos internos de investigación, versiones documentales visibles, nombres de herramientas prematuros ni nueva especificación de software. Caso explícitamente hipotético, sin opción anticipada, datos reales, autorización o resultado. 47 pares de términos y 17 obligaciones de transferencia OPEN sin cambios. C8-ILL-PROP-05 conserva el diseño aprobado; producción, revisión visual e ID definitivo pendientes.
+
+**Disposición:** v0.11 candidato ES/EN de §8.8 para revisión de Dirección antes de 8.9. Sin cambios en fuentes, metodología, glosario, bibliografía, arquitectura o publicación. / Paired v0.11 manuscripts awaiting review of §8.8; no autonomous illustration production or subsequent section approval.
