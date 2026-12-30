@@ -60,3 +60,8 @@ No se cambia la arquitectura metodológica, definiciones canónicas, alcance de 
 
 - [ES — Introducción a VALUE](../../book/es/part-02-designing-value/ch-08-introduccion-a-value.md)
 - [EN — Introducing VALUE](../../book/en/part-02-designing-value/ch-08-introducing-value.md)
+
+
+## Decisión de Dirección — 2026-12-30
+
+Dirección respondió «Sí» a la pregunta expresa de aprobar la revisión textual integral y pasar a las ilustraciones. Se acepta el candidato v0.14 en `30165d64c6e2851b3c4af47a6a42128ec1397624`; producción de seis parejas autorizada, aceptación visual y cierre integrado pendientes.

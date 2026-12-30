@@ -1,7 +1,7 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.31  
+**Version:** 0.32  
 **Date:** 2026-12-30  
 **Status:** §§2.1–2.7 APPROVED BY OWNER; documentary and design PASS, drafting explicitly authorised. Three paired methodological terms and four internal methodological references registered. First paired manuscript unit authorised; editorial acceptance, final illustration production and publication not yet approved.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
@@ -2202,3 +2202,8 @@ Dirección indicó «Aprobado» en respuesta a la entrega de §8.9 en los manusc
 **Decisión de Dirección:** «Aprobado», referida al candidato de cierre ES/EN v0.13 en el commit `a96d3e1708ccdeafc899e8f4c49f33a63e889a8c`. Se registra la conformidad de las unidades de cierre y se continúa con la revisión editorial integral textual prevista. No constituye aceptación de la revisión posterior, autorización de producción gráfica, cierre de capítulo ni autorización de publicación.
 
 **Resultado:** [TV-CH-08-EDITORIAL-REVIEW-001](TV_CH_08_HOLISTIC_EDITORIAL_REVIEW_v0.1.md), con candidato pareado v0.14. Correcciones de precisión conceptual, enlace contextual, explicación aplicada de fricción y brecha, diferenciación de funciones expositivas sobre autorización, eliminación de denominación histórica innecesaria, correspondencia de una expresión EN y transición a la actividad integrada. Objetivos, secciones numeradas, definiciones, principios, ciclo, artefactos, puertas, roles, ejercicio, síntesis, referencias y obligaciones de transferencia permanecen en el alcance aprobado. 73/73 enlaces por lengua comprobados a nivel de archivo/ancla explícita; 46 destinos únicos existentes; tres definiciones coinciden con sus entradas pareadas. La revisión de la presentación y las seis figuras previstas sigue pendiente; no se declara cierre. / Paired v0.14 review candidate for owner verification; graphics and final integrated acceptance remain outstanding.
+
+
+### Owner acceptance of textual holistic review and graphic production authorisation / Aprobación de revisión textual y autorización de producción gráfica — 2026-12-30
+
+Dirección respondió «Sí» a la pregunta expresa «¿Apruebas la revisión textual integral para pasar a las ilustraciones?» (candidato pareado v0.14 y revisión TV-CH-08-EDITORIAL-REVIEW-001, commit `30165d64c6e2851b3c4af47a6a42128ec1397624`). Se acepta la revisión textual; se autoriza producir y presentar las seis parejas ES/EN conforme a §§2.4.2–4 y TV-ILLUSTRATION-VALIDATION-001. No equivale a aprobación de las imágenes aún no producidas ni cierre final. Registro de base: 99 diagramas, directorios canónicos TV-DIA-100–105 no existentes (404 frente a la consulta de directorio conocido TV-DIA-099), por tanto rango candidato libre en la base. Los 17 anclajes permanecen OPEN y no se modifica el método, fuentes o glosario. / Textual review accepted, graphic production authorised; visual acceptance and integrated closure outstanding.
