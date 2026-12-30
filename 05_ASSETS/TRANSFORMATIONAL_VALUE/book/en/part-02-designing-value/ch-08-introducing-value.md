@@ -5,7 +5,7 @@ title: "Introducing VALUE"
 language: en
 content_type: chapter
 status: draft
-version: 0.11
+version: 0.12
 created: 2026-12-28
 updated: 2026-12-30
 authors: []
@@ -1003,6 +1003,118 @@ Tools can help develop, transfer, organise or review information, but material g
 Correcting the statement about coordination restores the source's distinction between a suspicion and a confirmed cause. It does not provide causal evidence, demonstrate the value of an alternative or authorise ACT.
 
 We have seen that VALUE can be maintained as a method independent of the tools that facilitate it. It remains to clarify the meaning of this independence in relation to TGCV as a research programme and ValueLabOS as a supporting digital ecosystem. We will address that complementarity in the final section of the chapter.
+
+
+## 8.9 Relationship with TGCV and ValueLabOS: complementarity without equivalence
+
+### Three domains with complementary functions
+
+Throughout this chapter we have understood how VALUE organises deliberate value-construction work. In Part I we studied the transformation possibilities and dynamics of systems, and in Chapter 7 we examined how those possibilities relate to value assessment and value construction. We can now clarify the connection between those foundations, VALUE and the tools that may support its application.
+
+The [TGCV, VALUE and ValueLabOS identity architecture](../back-matter/bm-06-references-and-further-reading.md#tv-ref-042) establishes three complementary domains with different functions.
+
+| Domain | Distinctive question | Function and scope of its claims |
+|---|---|---|
+| **TGCV — Research programme** | How do systems' transformation possibilities change, under which conditions, and what trajectories can be considered? | Formulates and develops concepts, models and hypotheses that can be scientifically tested. It does not in itself prescribe which transformation or value criterion should be chosen in a case. |
+| **VALUE — Applied reference methodology** | How can understanding, design, decision-making, authorised action and learning about value construction be organised? | Orients work through the VCF, VSM, artefacts, evidence and responsibilities. Its usefulness and effectiveness require assessment. It is neither a validated scientific theory nor a literal translation of TGCV. |
+| **ValueLabOS — Supporting digital and collaborative ecosystem** | How can application, experimentation, documentation, evaluation, shared learning and evolution of the framework be supported? | Intended to facilitate working with VALUE and help examine and develop it through experience. It is not a requirement for applying VALUE, does not automatically redefine the methodology and does not establish its effectiveness or scientific foundations. |
+
+The relationship between the three domains is not a chain of phases through which every intervention must proceed. Questions and models developed in research may guide matters worth exploring through VALUE. In turn, methodological work allows the assumptions, evidence, decisions and learning of cases to be documented. An ecosystem intended to support that work may facilitate shared examination of experience and the formulation of proposals for improvement and new research questions.
+
+However, the possibility of establishing those relationships is not equivalent to demonstrating that every component of VALUE derives from TGCV or that intervention experience validates scientific hypotheses. For experience to contribute to testing a hypothesis, it is necessary to determine what pertinent evidence it provides, under which conditions it was obtained and through which evaluation design it can be interpreted.
+
+TGCV retains its autonomy as a research programme, and its questions are not subordinated to product development or the need to justify a methodological proposal. VALUE, for its part, can be used to organise an intervention without TGCV's open scientific hypotheses having been confirmed. And, as we saw in Section 8.8, the methodology does not depend on use of ValueLabOS.
+
+### What might analysis of transformation possibilities contribute?
+
+The [integrated VALUE design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) poses a research question central to understanding the proposed articulation between TGCV and methodological work:
+
+**Does explicitly modelling accessible transformations, their conditions and constraints provide additional information for understanding opportunities and justifying decisions?**
+
+Knowing how a system currently operates, which relationships exist among its components and which outcomes are obtained enables us to identify needs and formulate questions about possible improvements. TGCV adds another perspective: examining which transformations might be accessible under the conditions of the system, and how those possibilities might change.
+
+This question matters for VALUE because, when studying an opportunity, we may face not only a choice among available alternatives but also a need to change the conditions that would permit a transformation. Knowledge of the system's capabilities, dependencies, resources and constraints may help us understand those conditions and which questions remain outstanding.
+
+However, recognising a [candidate transformation](../../../glossary/en/candidate-transformation.md) does not establish that it is an [accessible transformation](../../../glossary/en/accessible-transformation.md). Establishing accessibility requires examining whether the appropriate criterion is satisfied under the specified conditions. Similarly, accessibility of a transformation is not equivalent to [reachability](../../../glossary/en/reachability.md) of a particular state, and the [trajectories](../../../glossary/en/trajectory.md) that might be considered do not establish which will actually be realised.
+
+VALUE's [Value System Model (VSM)](../../../glossary/en/value-system-model.md) allows information to be captured about the purpose, capabilities, relationships, knowledge, flows and constraints of a system. Some of that information may be relevant to studying its transformation possibilities. However, a VSM or a view derived from it is not in itself equivalent to a formal TGCV model, nor does it establish that accessible transformations or trajectories have been characterised. Applying VALUE does not require constructing a mathematical TGCV model for every case.
+
+#### Examining the potential informational contribution
+
+To investigate whether explicitly analysing possibilities adds something to the work, we need an appropriate reference against which to examine it. For example, we could compare two ways of addressing the same sufficiently specified question:
+
+| Reference analysis | Analysis that explicitly incorporates transformation possibilities |
+|---|---|
+| Examines the system's operation, its conditions, relationships and obtained outcomes. | Also incorporates explicit examination of candidate transformations, their accessibility conditions and the constraints affecting their possibilities. |
+
+The comparison should not be constructed so as to attribute the limitations of an inadequate analysis artificially to the absence of that additional perspective. Both analyses need to be examined in relation to the same question and sufficiently specified conditions.
+
+We could ask, for example, whether the second analysis identifies pertinent alternatives not previously considered, makes previously overlooked conditions visible or provides verifiable grounds for a decision. It would be necessary to examine the provenance of the information, its assumptions, limits and possible alternative explanations for differences between the analyses. It would also be useful to determine which resources the work requires and whether its contribution is pertinent to the question motivating the comparison.
+
+These are examples of questions to guide assessment, not universal criteria, a utility scale or a validated protocol. Listing more alternatives or producing a more detailed visual representation does not in itself demonstrate better understanding of the opportunity. The potential informational contribution needs assessment: it may be relevant and verifiable, but it may also be insufficient or of little relevance to a particular decision.
+
+### Contributing knowledge and contributing causally to value are different questions
+
+Having formulated the question about TGCV's potential informational contribution to VALUE work, we need to distinguish it from another scientific question: under what conditions do changes in the accessibility of transformations contribute causally to a change in realised value?
+
+As we saw in Section 6.8 of [Chapter 6](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md), bounded evidence has been obtained in TGCV research: empirical evidence on subsequent trajectories and synthetic causal evidence on an experimentally defined value measure. Those results do not establish a general causal relationship between accessibility and value. Empirical investigation of that relationship, and questions concerning its scope, predictive capacity and generalisation, remain open.
+
+Finding that an analysis of accessible transformations provides useful information for justifying a decision does not itself establish that the information produces an increase in realised value or that expanding the system's possibilities necessarily has that effect. Nor does establishing a causal contribution in a context and for a particular measure demonstrate that any application of VALUE will improve decisions or outcomes.
+
+Complementarity between the domains allows different research and evaluation questions to be posed. But answering each requires evidence appropriate to the claim being made. In particular, establishing that a tool retains record information correctly is not equivalent to demonstrating that its use improves methodological work; demonstrating an improvement in methodological work is not equivalent to confirming a scientific causal relationship between accessibility and value.
+
+### What the different kinds of evidence support
+
+In Chapters 6 and 7 we distinguished the availability of possibilities, prospective value assessments, actions actually performed, their outcomes and causal attribution. These distinctions help us interpret claims that may be made when applying VALUE.
+
+| Claim | What would support it | What it does not imply |
+|---|---|---|
+| A transformation is accessible or the set of possibilities has changed. | Identify the candidate transformation, accessibility criterion and relevant conditions. To establish a change, compare with a reference configuration under explicit conditions. | That the transformation will occur, is authorised, is desirable or contributes to realised value. |
+| There is [potential value](../../../glossary/en/potential-value.md) or an estimate of [anticipated value](../../../glossary/en/anticipated-value.md). | Specify relevant value criteria, perspectives, reference and time horizon. For an estimate, also specify the information used, assumptions and uncertainty. | That the value has been obtained or that increasing the number of possibilities guarantees it. |
+| A decision was made, action was authorised or action was performed. | A decision record and authorisation where applicable; to claim execution, evidence of actions actually performed under the relevant conditions. | That a useful outcome was obtained, value constructed or a causal relationship demonstrated. |
+| An outcome has been observed and evaluated. | Evidence of the outcome, criteria and reference for assessing it, scope, horizon and stakeholders. | That all observed differences are attributable to VALUE, the supporting ecosystem or accessibility changes; that overall value has increased for everyone. |
+| An action or change has made a [causal contribution](../../../glossary/en/causal-contribution.md) to an outcome. | A specified causal question, appropriate comparison and evaluation design, relevant evidence and assumptions, examination of alternative explanations and attribution limits. | That a single outcome establishes the general validity of the research programme, the effectiveness of the methodology or the usefulness of every implementation. |
+
+These distinctions do not constitute a compulsory causal chain. For example, obtaining reliable information that addresses a knowledge need may itself be a valuable outcome. A subsequent intervention is not necessary to examine whether that kind of value has been constructed. The availability of a possibility may also be valued in the present if it meets needs and appropriate criteria and evidence exist. As we will see later, its assessment requires considering its conditions, costs and associated effects.
+
+In either case, determining [realised value](../../../glossary/en/realised-value.md) requires examining what has actually been obtained and evaluating it within the relevant scope and horizon. Neither knowing about a possibility nor making it available suffices in itself to conclude that its valuation is favourable. And observing a favourably assessed outcome does not automatically allow [causal attribution](../../../glossary/en/causal-attribution.md).
+
+We can therefore learn from applying VALUE, examine the grounds for decisions made and formulate new hypotheses about the system without transforming that learning into scientific proof of a causal relationship. The possibility of learning from experience is precisely one reason for retaining the provenance, limitations and history of records.
+
+### Application: understanding what the three domains might contribute in the clinic
+
+Let us return to the [fictional outpatient clinic case](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041). The question posed is how to improve timely access to appointments while preserving quality, existing clinical priorities and a sustainable workload. Initial suspicions about coordination problems do not yet establish a cause of delays.
+
+Suppose that, while studying how the appointment process is currently managed, the possibility emerges of examining different ways of organising its coordination.
+
+- From **TGCV**, we could investigate which candidate changes are accessible under specified clinic conditions, which conditions or resources are lacking and what additional information that examination provides relative to an adequate reference analysis. No particular alternative is presumed accessible, nor is expansion of the set of possibilities presumed favourable.
+- With **VALUE**, we could structure questions about the system and the opportunity, incorporate pertinent knowledge of capabilities, relationships and constraints into the VSM, relate hypotheses and alternatives to evidence and justify which work is worth undertaking next. The methodology allows criteria, responsibilities and authorisations to be made explicit without yet selecting a solution or presuming execution.
+- An ecosystem such as **ValueLabOS** is intended to facilitate documentation and review of that work, knowledge sharing, learning and evaluation of experience. Its functionality would not in itself establish that greater value is available or that a scientific hypothesis is true.
+
+The study might enable reliable information to be obtained that helps us understand what is happening and which possibilities merit examination. If such information is obtained, its contribution to the knowledge needs of the case must be assessed. As for improving access to appointments, this remains a possibility to examine: it has not been established that a new form of coordination will produce that improvement, nor has an intervention been authorised or executed.
+
+### Learning activity
+
+Consider, solely as a hypothetical variant of the case, that a team has produced a VSM map, listed more candidate alternatives and prepared a digital form. Someone claims: “We have expanded accessible transformations and therefore value in the clinic, and we have demonstrated the scientific relationship on which VALUE rests.”
+
+1. Which functions correspond to TGCV, VALUE and ValueLabOS in this situation?
+2. What information would we need to establish that candidate transformations are accessible and that the set of possibilities has changed?
+3. How could we examine the informational contribution of the additional analysis?
+4. What is missing to claim realised value or a causal contribution? Would starting an intervention be legitimate?
+
+**Reasoned answer.** TGCV studies transformation possibilities and their conditions and formulates scientific questions amenable to testing. VALUE organises methodological work of understanding, design and decision-making through records, evidence and responsibilities. ValueLabOS is intended to facilitate application and assessment of the framework without defining or validating it. The VSM map does not in itself constitute a formal TGCV model.
+
+Listing more candidate transformations establishes neither their accessibility nor a change in possibilities. We would need to identify the relevant criteria, conditions, resources and constraints and compare the possibilities with a reference configuration. To examine the informational contribution of the analysis, it would be necessary to specify what additional information it provides relative to an adequate reference analysis, whether it is verifiable and what relevance it would have to a particular decision.
+
+Potential and anticipated value require value criteria and, for estimates, explicit assumptions and uncertainty. Claiming realised value would require outcomes actually obtained and substantiated assessment. This does not exclude information obtained during the study from being a valuable outcome; its contribution needs examination. Causally attributing a change to the analysis, use of VALUE or a modification of possibilities would require an appropriate question and evaluation design as well as examination of alternative explanations.
+
+Neither the map nor the digital form constitutes authorisation to execute. ACT must not begin without explicit authorisation. The situation described establishes neither methodological effectiveness nor scientific validation.
+
+### From understanding the architecture to framing an intervention
+
+The question guiding this chapter has been how to structure deliberate value-construction work without presuming which transformation should be undertaken or that one should necessarily be undertaken.
+
+We now have a methodological architecture with which to address that question, not a predetermined solution, a mandate or permission to intervene. The fictional clinic's questions remain open. The next chapter will begin by establishing the purpose and scope of a VALUE intervention, which people and criteria need consideration, who holds decision authority and what conditions apply to the engagement.
 
 
 ## References

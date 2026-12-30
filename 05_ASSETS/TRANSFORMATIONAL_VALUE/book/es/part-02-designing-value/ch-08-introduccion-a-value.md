@@ -5,7 +5,7 @@ title: "Introducción a VALUE"
 language: es
 content_type: chapter
 status: draft
-version: 0.11
+version: 0.12
 created: 2026-12-28
 updated: 2026-12-30
 authors: []
@@ -1003,6 +1003,118 @@ Las herramientas pueden ayudar a elaborar, trasladar, organizar o revisar la inf
 Al corregir la frase relativa a la coordinación recuperamos la distinción que constaba en la fuente entre una sospecha y una causa confirmada. No hemos obtenido por ello evidencia de causalidad, demostrado el valor de una alternativa ni autorizado ACT.
 
 Hemos visto que VALUE puede mantenerse como un método independiente de las herramientas que lo facilitan. Queda por precisar el significado de esa independencia en relación con TGCV como programa de investigación y ValueLabOS como ecosistema digital de apoyo. Abordaremos esa complementariedad en el último apartado del capítulo.
+
+
+## 8.9 Relación con TGCV y ValueLabOS: complementariedad sin equivalencia
+
+### Tres ámbitos con funciones complementarias
+
+A lo largo del capítulo hemos comprendido cómo VALUE organiza el esfuerzo deliberado de construcción de valor. En la Parte I estudiamos las posibilidades y dinámicas de transformación de los sistemas, y en el capítulo 7 examinamos cómo se relacionan esas posibilidades con las cuestiones de valoración y construcción de valor. Conviene precisar ahora qué conexión existe entre esos fundamentos, VALUE y las herramientas que pueden apoyar su aplicación.
+
+La [arquitectura de identidad de TGCV, VALUE y ValueLabOS](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-042) establece tres ámbitos complementarios con funciones diferentes.
+
+| Ámbito | Pregunta distintiva | Función y alcance de sus afirmaciones |
+|---|---|---|
+| **TGCV — Programa de investigación** | ¿Cómo cambian las posibilidades de transformación de los sistemas, bajo qué condiciones y qué trayectorias pueden considerarse? | Formula y desarrolla conceptos, modelos e hipótesis susceptibles de contraste científico. No prescribe por sí solo qué transformación o criterio de valoración debe elegirse en un caso. |
+| **VALUE — Metodología aplicada de referencia** | ¿Cómo organizar la comprensión, el diseño, la decisión, la actuación autorizada y el aprendizaje sobre la construcción de valor? | Orienta el trabajo mediante el VCF, el VSM, los artefactos, la evidencia y las responsabilidades. Su utilidad y eficacia requieren evaluación. No constituye una teoría científica validada ni una traducción literal de TGCV. |
+| **ValueLabOS — Ecosistema digital y colaborativo de apoyo** | ¿Cómo facilitar la aplicación, la experimentación, la documentación, la evaluación, el aprendizaje compartido y la evolución del marco? | Se concibe para facilitar el trabajo con VALUE y contribuir a examinarlo y desarrollarlo a partir de la experiencia. No es un requisito para aplicar VALUE, no redefine automáticamente la metodología y no constituye una demostración de su eficacia ni de los fundamentos científicos. |
+
+La relación entre los tres ámbitos no representa una cadena de fases por las que deba transcurrir toda intervención. Las preguntas y modelos desarrollados en la investigación pueden orientar cuestiones que interese explorar a través de VALUE. A su vez, el trabajo metodológico permite documentar los supuestos, evidencias, decisiones y aprendizajes de los casos. Un ecosistema concebido para apoyar ese trabajo puede facilitar el examen compartido de la experiencia y la formulación de propuestas de mejora y nuevas preguntas de investigación.
+
+Sin embargo, la posibilidad de establecer esas relaciones no equivale a demostrar que cada componente de VALUE se deriva de TGCV o que la experiencia de una intervención valida las hipótesis científicas. Para que la experiencia contribuya al contraste de una hipótesis es necesario determinar qué evidencia pertinente proporciona, en qué condiciones se obtuvo y mediante qué diseño de evaluación puede interpretarse.
+
+TGCV conserva su autonomía como programa de investigación y sus preguntas no quedan subordinadas al desarrollo de un producto o a la necesidad de justificar una propuesta metodológica. VALUE, por su parte, puede utilizarse para organizar una intervención sin que las hipótesis científicas abiertas de TGCV hayan sido confirmadas. Y, como vimos en 8.8, el método no depende de la utilización de ValueLabOS.
+
+### ¿Qué podría aportar el análisis de las posibilidades de transformación?
+
+El [diseño integrado de VALUE](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039) plantea una cuestión de investigación que resulta central para comprender la posible articulación entre TGCV y el trabajo metodológico:
+
+**¿Aporta información adicional para comprender oportunidades y justificar decisiones el hecho de modelar explícitamente las transformaciones accesibles, sus condiciones y restricciones?**
+
+Conocer cómo funciona actualmente un sistema, qué relaciones existen entre sus componentes y qué resultados se obtienen permite identificar necesidades y formular preguntas sobre posibles mejoras. TGCV añade otra perspectiva: examinar qué transformaciones podrían estar accesibles bajo las condiciones del sistema y cómo esas posibilidades podrían cambiar.
+
+La cuestión tiene importancia para VALUE porque, al estudiar una oportunidad, podemos encontrarnos no solo ante una elección entre alternativas ya disponibles, sino ante la necesidad de modificar las condiciones que permitirían realizar una transformación. El conocimiento de las capacidades, dependencias, recursos y restricciones del sistema puede contribuir a comprender cuáles son esas condiciones y qué cuestiones siguen pendientes.
+
+No obstante, reconocer una [transformación candidata](../../../glossary/es/transformacion-candidata.md) no demuestra que sea una [transformación accesible](../../../glossary/es/transformacion-accesible.md). Para establecer su accesibilidad es necesario analizar si se satisface el criterio correspondiente bajo las condiciones especificadas. Del mismo modo, la accesibilidad de una transformación no equivale a la [alcanzabilidad](../../../glossary/es/alcanzabilidad.md) de un determinado estado, y las [trayectorias](../../../glossary/es/trayectoria.md) que podrían considerarse no demuestran las que efectivamente se realizarán.
+
+El [modelo del sistema de valor (VSM)](../../../glossary/es/modelo-del-sistema-de-valor.md) de VALUE permite recoger información sobre el propósito, las capacidades, relaciones, conocimiento, flujos y restricciones del sistema. Parte de esa información podría resultar pertinente para estudiar sus posibilidades de transformación. Sin embargo, un VSM o una vista elaborada a partir de él no equivale por sí mismo a un modelo formal de TGCV, ni acredita que se hayan caracterizado las transformaciones accesibles o las trayectorias. Aplicar VALUE no exige construir un modelo matemático de TGCV para cada caso.
+
+#### Examinar el posible aporte informacional
+
+Para investigar si el análisis explícito de las posibilidades aporta algo al trabajo, necesitamos una referencia adecuada respecto a la cual examinarlo. Por ejemplo, podríamos comparar dos maneras de abordar una misma cuestión suficientemente delimitada:
+
+| Análisis de referencia | Análisis que incorpora explícitamente las posibilidades de transformación |
+|---|---|
+| Examina el funcionamiento del sistema, sus condiciones, sus relaciones y los resultados obtenidos. | Incorpora además el examen explícito de las transformaciones candidatas, sus condiciones de accesibilidad y las restricciones que afectan a sus posibilidades. |
+
+La comparación no debería construirse de manera que se atribuyan artificialmente las limitaciones de un análisis insuficiente a la ausencia de esa perspectiva adicional. Ambos análisis deben examinarse en relación con una misma pregunta y condiciones suficientemente especificadas.
+
+Podríamos preguntarnos, por ejemplo, si el segundo análisis permite identificar alternativas pertinentes que no se habían considerado, poner de manifiesto condiciones previamente ignoradas o aportar fundamentos verificables para una decisión. Sería necesario examinar la procedencia de la información, sus supuestos, límites y posibles explicaciones alternativas de las diferencias entre ambos análisis. También interesa determinar qué recursos requiere ese trabajo y si la aportación es pertinente para la cuestión que motiva la comparación.
+
+Estos son ejemplos de preguntas para orientar una evaluación, no criterios universales, una escala de utilidad ni un protocolo validado. Enumerar más alternativas o disponer de una representación visual más detallada no demuestra por sí solo que se comprenda mejor la oportunidad. El posible aporte informacional debe evaluarse: podría ser relevante y verificable, pero también insuficiente o poco pertinente para una determinada decisión.
+
+### Aportar conocimiento y contribuir causalmente al valor son cuestiones diferentes
+
+Una vez formulada la pregunta sobre el posible aporte informacional de TGCV al trabajo de VALUE, es necesario distinguirla de otra cuestión científica: ¿en qué condiciones los cambios en la accesibilidad de las transformaciones contribuyen causalmente a modificar el valor realizado?
+
+Como vimos en el apartado 6.8 del [capítulo 6](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md), se han obtenido evidencias acotadas en la investigación de TGCV: evidencia empírica sobre trayectorias posteriores y evidencia causal sintética sobre una medida de valor definida experimentalmente. Esos resultados no establecen una relación causal general entre accesibilidad y valor. Quedan abiertas la investigación empírica de esa relación y las cuestiones acerca de su alcance, capacidad predictiva y generalización.
+
+Encontrar que un análisis de las transformaciones accesibles aporta información útil para justificar una decisión no demuestra por sí mismo que dicha información produzca un incremento del valor realizado ni que ampliar las posibilidades del sistema tenga necesariamente ese efecto. Tampoco establecer una contribución causal en un contexto y sobre una medida determinada demuestra que cualquier utilización de VALUE vaya a mejorar las decisiones o los resultados.
+
+La complementariedad entre los ámbitos permite plantear diferentes preguntas de investigación y evaluación. Pero la respuesta a cada una requiere evidencia apropiada a la afirmación que se pretende sostener. En particular, comprobar que una herramienta conserva correctamente la información de un registro no equivale a demostrar que su uso mejora el trabajo metodológico; demostrar una mejora del trabajo metodológico no equivale a confirmar una relación causal científica entre accesibilidad y valor.
+
+### Qué permiten afirmar las distintas evidencias
+
+En los capítulos 6 y 7 distinguimos la disponibilidad de posibilidades, las valoraciones prospectivas, las acciones efectivamente realizadas, sus resultados y la atribución causal. Estas distinciones nos ayudan a interpretar las afirmaciones que puedan formularse al aplicar VALUE.
+
+| Afirmación | Qué se necesitaría para fundamentarla | Qué no implica |
+|---|---|---|
+| Una transformación es accesible o ha cambiado el conjunto de posibilidades. | Identificar la transformación candidata, el criterio de accesibilidad y las condiciones pertinentes. Para establecer un cambio, comparar con una configuración de referencia bajo condiciones explícitas. | Que la transformación vaya a realizarse, esté autorizada, sea deseable o contribuya al valor realizado. |
+| Existe [valor potencial](../../../glossary/es/valor-potencial.md) o se ha estimado un [valor esperado](../../../glossary/es/valor-esperado.md). | Especificar los criterios de valoración, perspectivas, referencia y horizonte pertinentes. Para una estimación, también la información utilizada, los supuestos y la incertidumbre. | Que se haya obtenido ese valor o que aumentar el número de posibilidades lo garantice. |
+| Se adoptó una decisión, se autorizó o se ejecutó una actuación. | Registro de la decisión y de la autorización, cuando corresponda; para afirmar ejecución, evidencia de las actividades efectivamente realizadas en sus condiciones. | Que se haya obtenido un resultado útil, construido valor o demostrado una relación causal. |
+| Se ha observado y valorado un resultado. | Evidencia del resultado, criterios y referencia para valorarlo, alcance, horizonte y partes interesadas. | Que todas las diferencias observadas sean atribuibles a VALUE, al ecosistema de apoyo o a cambios de accesibilidad; que el valor total haya aumentado para todos. |
+| Una actuación o cambio ha realizado una [contribución causal](../../../glossary/es/contribucion-causal.md) al resultado. | Una pregunta causal especificada, comparación y diseño de evaluación adecuados, evidencia y supuestos pertinentes, examen de explicaciones alternativas y límites de atribución. | Que un solo resultado acredite la validez general del programa de investigación, la eficacia de la metodología o la utilidad de toda implementación. |
+
+Las distinciones no constituyen una cadena causal obligatoria. Por ejemplo, obtener información fiable que responda a una necesidad de conocimiento puede constituir por sí mismo un resultado valioso. No hace falta esperar a una intervención posterior para examinar si se ha construido ese tipo de valor. También la disponibilidad de una posibilidad puede ser valorada en el presente si responde a necesidades y existen criterios y evidencias pertinentes. Como veremos más adelante, su valoración exige considerar las condiciones, los costes y los efectos asociados.
+
+En ambos casos, determinar el [valor realizado](../../../glossary/es/valor-realizado.md) requiere examinar lo efectivamente obtenido y valorarlo dentro del alcance y horizonte correspondientes. Ni conocer una posibilidad ni hacerla disponible basta por sí mismo para concluir que su valoración es favorable. Y observar un resultado valorado favorablemente no permite realizar automáticamente una [atribución causal](../../../glossary/es/atribucion-causal.md).
+
+De ahí que podamos aprender de una aplicación de VALUE, examinar los fundamentos de las decisiones que se adoptaron y formular nuevas hipótesis sobre el sistema sin convertir ese aprendizaje en una demostración científica de una relación causal. La posibilidad de aprender de la experiencia es precisamente una de las razones para mantener la procedencia, las limitaciones y el historial de los registros.
+
+### Aplicación: comprender qué podrían aportar los tres ámbitos en la clínica
+
+Volvamos al [caso ficticio de la clínica ambulatoria](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041). La cuestión planteada es cómo mejorar el acceso oportuno a las citas preservando la calidad, las prioridades clínicas existentes y una carga de trabajo sostenible. La sospecha inicial acerca de los problemas de coordinación todavía no acredita una causa de las demoras.
+
+Supongamos que, durante el estudio de cómo se gestiona actualmente el proceso de citas, surge la posibilidad de examinar distintas maneras de organizar su coordinación.
+
+- Desde **TGCV**, podríamos investigar qué cambios candidatos son accesibles en condiciones explícitas de la clínica, qué condiciones o recursos faltan y qué información adicional proporciona ese examen respecto de un análisis de referencia adecuado. No se presupone que una alternativa concreta sea accesible o que ampliar el conjunto de posibilidades resulte favorable.
+- Con **VALUE**, podríamos estructurar las preguntas sobre el sistema y la oportunidad, incorporar al VSM el conocimiento pertinente acerca de las capacidades, relaciones y restricciones, relacionar las hipótesis y alternativas con la evidencia y justificar qué trabajo merece realizarse a continuación. La metodología permite explicitar criterios, responsabilidades y autorizaciones sin elegir todavía una solución ni presumir la ejecución.
+- Un ecosistema como **ValueLabOS** se concibe para facilitar la documentación y revisión de ese trabajo, el intercambio de conocimiento, el aprendizaje y la evaluación de la experiencia. Sus funcionalidades no demostrarían por sí mismas que se dispone de mayor valor ni que una hipótesis científica es cierta.
+
+El estudio podría permitir obtener información fiable que resultara útil para comprender qué ocurre y qué posibilidades merecen examinarse. Si se obtiene esa información, habrá que evaluar su contribución a las necesidades de conocimiento del caso. En cuanto a la mejora del acceso a las citas, sigue siendo una posibilidad por estudiar: no se ha establecido que una nueva forma de coordinación vaya a producirla, ni se ha autorizado o realizado una intervención.
+
+### Actividad formativa
+
+Considera exclusivamente como variante hipotética del caso que un equipo ha elaborado un mapa del VSM, enumerado más alternativas candidatas y preparado una ficha digital. Alguien afirma: «Hemos ampliado las transformaciones accesibles y, por tanto, el valor de la clínica; además, hemos demostrado la relación científica en que se apoya VALUE».
+
+1. ¿Qué funciones corresponden a TGCV, VALUE y ValueLabOS en esta situación?
+2. ¿Qué información necesitaríamos para establecer que las transformaciones candidatas son accesibles y que el conjunto de posibilidades ha cambiado?
+3. ¿Cómo podríamos examinar el aporte informacional del análisis adicional?
+4. ¿Qué falta para afirmar valor realizado o una contribución causal? ¿Sería legítimo iniciar una intervención?
+
+**Respuesta razonada.** TGCV estudia las posibilidades de transformación y sus condiciones y formula preguntas científicas susceptibles de contraste. VALUE organiza el trabajo metodológico de comprensión, diseño y decisión mediante registros, evidencia y responsabilidades. ValueLabOS se concibe para facilitar la aplicación y evaluación del marco, sin definirlo ni validarlo. El mapa del VSM no constituye por sí mismo un modelo formal de TGCV.
+
+Enumerar más transformaciones candidatas no establece que sean accesibles o que las posibilidades hayan cambiado. Habría que identificar los criterios, condiciones, recursos y restricciones correspondientes y comparar las posibilidades con una configuración de referencia. Para examinar el aporte informacional del análisis, debería precisarse qué información adicional proporciona respecto de un análisis adecuado de referencia, si es verificable y qué relevancia tendría para una decisión determinada.
+
+El valor potencial y el esperado requieren criterios de valoración y, para las estimaciones, supuestos e incertidumbre explícitos. Para afirmar valor realizado serían necesarios resultados efectivamente obtenidos y una valoración fundada. Esto no excluye que la información que se obtenga durante el estudio pueda constituir un resultado valioso; su contribución debe examinarse. Atribuir causalmente un cambio al análisis, al uso de VALUE o a una modificación de las posibilidades exigiría una pregunta y un diseño de evaluación adecuados, así como examinar otras explicaciones.
+
+Ni el mapa ni la ficha digital constituyen una autorización de ejecución. Sin autorización expresa no cabe iniciar ACT. La situación descrita no acredita eficacia de la metodología ni validación científica.
+
+### De comprender la arquitectura a encuadrar una intervención
+
+La pregunta que ha guiado este capítulo ha sido cómo estructurar deliberadamente el trabajo de construcción de valor sin presuponer qué transformación conviene realizar ni que necesariamente deba realizarse alguna.
+
+Ahora disponemos de una arquitectura metodológica para abordar esa cuestión, no de una solución predeterminada, un mandato o una autorización para intervenir. La clínica ficticia mantiene abiertas sus preguntas. El capítulo siguiente comenzará por establecer con qué propósito y alcance se plantea una intervención VALUE, qué personas y criterios deben considerarse, quién tiene autoridad para decidir y cuáles son las condiciones del encargo.
 
 
 ## Referencias
