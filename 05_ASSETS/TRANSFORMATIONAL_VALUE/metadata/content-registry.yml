@@ -2383,8 +2383,8 @@ content:
       es: book/es/part-02-designing-value/ch-08-introduccion-a-value.md
       en: book/en/part-02-designing-value/ch-08-introducing-value.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
     source_readiness: bounded_drafting_ready
     prerequisites:
       - TV-CH-07
@@ -2441,6 +2441,7 @@ content:
     # 2026-12-30: owner accepted the paired v0.14 textual review at 30165d64c6e2851b3c4af47a6a42128ec1397624 and authorised production/review of six ES/EN figure pairs per approved graphic plan; visual approval and chapter closure pending.
     # 2026-12-30: owner explicitly approved all six illustration pairs and authorised canonical integration of illustrated candidate v0.15 (commit bcd4cc02fd9dc89de430936ab2b9910ff6d2010e). TV-DIA-100–105 approved; chapter remains draft pending final whole-chapter editorial acceptance. Accepted source SVGs and unchanged paired illustrated manuscripts integrated, production evidence retained at the exact candidate commit; consolidated review TV_CH_08_ILLUSTRATED_EDITORIAL_REVIEW_v0.1.md. No closure of transfer obligations, publication or main changes.
     # 2026-12-30: canonical integration verified at 83a56e5021814a8f57076a951b79df024e64a6c0; 18/18 remote contents matched; 12 approved SVG originals and two manuscripts unchanged from candidate. Graphic control closed within Markdown editorial scope; final owner chapter acceptance pending.
+    # 2026-12-30: owner explicitly approved final illustrated Chapter 8 editorial closure in response “Sí” after receiving both exact v0.15 manuscripts at 812f91d49b39aa681acce5a73473d54f7105944e. Paired statuses become approved, no body/version/asset/transfer change. Proceed to Chapter 9 source and terminology preparation, then separately approved didactic design; no publication authorisation.
 
   - content_id: TV-CASE-001
     content_type: case_study

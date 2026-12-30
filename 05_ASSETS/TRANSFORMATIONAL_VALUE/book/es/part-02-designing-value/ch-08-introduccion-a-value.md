@@ -4,7 +4,7 @@ language_pair_id: TV-CH-08
 title: "Introducción a VALUE"
 language: es
 content_type: chapter
-status: draft
+status: approved
 version: 0.15
 created: 2026-12-28
 updated: 2026-12-30

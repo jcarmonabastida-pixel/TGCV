@@ -1,9 +1,9 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.34  
+**Version:** 0.35  
 **Date:** 2026-12-30  
-**Status:** §§2.1–2.7 APPROVED BY OWNER; documentary and design PASS, drafting explicitly authorised. Three paired methodological terms and four internal methodological references registered. Paired textual review and six illustration pairs approved by owner; canonical integration authorised. Whole-chapter final editorial acceptance and publication remain pending.  
+**Status:** §§2.1–2.7 APPROVED BY OWNER; documentary and design PASS, drafting explicitly authorised. Three paired methodological terms and four internal methodological references registered. Paired textual review and six illustration pairs approved by owner and canonically integrated. Whole-chapter final editorial acceptance and closure APPROVED. Publication and final-format validation remain pending.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 7 didactic design precedent](TV_CH_07_DIDACTIC_DESIGN_v0.1.md), [source authority reconciliation](TV_VALUE_SOURCE_AUTHORITY_RECONCILIATION_v0.1.md).
 
@@ -2219,3 +2219,8 @@ Dirección respondió «Sí» a la pregunta expresa «¿Apruebas las ilustracion
 
 
 **Verificación remota y cierre del control gráfico / Remote verification and graphic control closure:** commit de integración `83a56e5021814a8f57076a951b79df024e64a6c0` contrastado con base `c70b56ad327c7a124db6ec8e03d71feb91185f8c`: 18/18 cambios esperados (14 añadidos, cuatro modificados), 18/18 identidades y lectura remota conformes, rama canónica actualizada sin force y comprobada idéntica. Los 12 originales SVG y dos manuscritos son los del candidato v0.15 aprobado, sin modificación. El manifiesto de integración conserva las 30 identidades de la entrega; la nueva renderización reproduce todos los hashes. Control de ilustraciones cerrado; conformidad integrada final del capítulo pendiente, sin publicación. Véase [revisión ilustrada consolidada](TV_CH_08_ILLUSTRATED_EDITORIAL_REVIEW_v0.1.md).
+
+
+### Final owner acceptance and editorial closure / Aceptación final de Dirección y cierre editorial — 2026-12-30
+
+Dirección respondió «Sí» a la pregunta expresa «¿Apruebas el cierre editorial del capítulo 8 para continuar con el capítulo 9 — ALIGN: establecer la intención de valor?» tras recibir los enlaces exactos de los dos manuscritos ilustrados integrados v0.15 y el informe consolidado en `812f91d49b39aa681acce5a73473d54f7105944e`. Queda aprobado y cerrado editorialmente el capítulo 8. Los dos manuscritos pasan a estado approved sin cambiar versión, cuerpo, referencias ni los 12 SVG aceptados. La aprobación incluye el control textual y gráfico, 18/18 archivos de integración verificados, 30/30 activos de evidencia comprobados, reproducción exacta de los 12 PNG y seis láminas y 158 enlaces internos verificados en el manuscrito Markdown. No implica demostración científica, cierre global de transferencias, publicación, modificación de main ni validación del formato final web/móvil/libro; se conserva la limitación informada del uso API nativa de librsvg 2.60.0, no CLI rsvg-convert. Se mantienen los 17 anclajes OPEN. Se procede a la preparación documental y terminológica de CH09, antes de su diseño didáctico y de cualquier autorización de redacción. / Chapter 8 APPROVED and editorially closed; continue Chapter 9 source preparation only before separately approved design and drafting.

@@ -1,6 +1,6 @@
 # TV-CH-08-ILLUSTRATED-EDITORIAL-REVIEW-001 — Revisión editorial integrada
 
-**Fecha:** 2026-12-30. **Alcance:** integración canónica de ilustraciones expresamente aceptadas. **Control gráfico cerrado y verificado**; aceptación editorial final del capítulo por Dirección, pendiente.
+**Fecha:** 2026-12-30. **Alcance:** integración canónica de ilustraciones expresamente aceptadas. **Control gráfico cerrado y verificado. Capítulo aprobado y cerrado editorialmente por Dirección** (véase §6).
 
 ## 1. Aprobaciones y referencias
 
@@ -46,3 +46,8 @@ Se integra exclusivamente el contenido aprobado (dos manuscritos v0.15, 12 SVG),
 ## 5. Verificación remota y cierre del control gráfico
 
 Commit de integración `83a56e5021814a8f57076a951b79df024e64a6c0` en `strategy/transformational-value-learning`. Comparación exacta con la base autorizada `c70b56ad327c7a124db6ec8e03d71feb91185f8c`: 18 archivos, 14 añadidos y cuatro modificados, todos dentro del conjunto previsto. Lectura remota a referencia inmutable: 18/18 identidades Git y contenidos documentales concordantes; actualización de rama sin force y comparación posterior idéntica. Los dos manuscritos y los 12 SVG recuperados coinciden exactamente con el candidato aceptado. Los 30 activos de evidencia se verificaron en la entrega inmutable y se reprodujeron las sumas SHA-256 de las 12 imágenes y seis láminas en salida nueva. Los 158 enlaces comprobados del candidato conservan sus destinos: originales nuevos exactos y resto de árbol no modificado fuera de los 18 archivos autorizados. No se modifican fuentes, glosario ni registro de transferencias. **Control 5 (ilustraciones): cerrado con aprobación de Dirección y verificación remota, dentro del alcance del manuscrito Markdown.** La aceptación final del capítulo completo y la composición web/libro/móvil permanecen pendientes.
+
+
+## 6. Aceptación definitiva y cierre editorial
+
+**APROBADO — CERRADO, 2026-12-30.** Dirección respondió «Sí» a la petición expresa de aprobar el cierre editorial del capítulo 8 y continuar con CH09, tras recibir los dos manuscritos ilustrados v0.15 en `812f91d49b39aa681acce5a73473d54f7105944e`. Se aprueba únicamente el capítulo 8 dentro del alcance textual y gráfico ya verificado. Ambos campos status y registro pasan a approved, sin cambio de versión, cuerpo de manuscritos, figuras, glosario ni bibliografía. Permanecen las 17 obligaciones heredadas OPEN (ningún destino primario de CH08) y los límites informados de comprobación de formato final de publicación y de CLI. No se autoriza main, workflow, publicación ni cambio de investigación o VALUE. Siguiente paso: revisión documental y de anclajes del capítulo 9, seguida de diseño didáctico para aprobación expresa antes de redactar.
