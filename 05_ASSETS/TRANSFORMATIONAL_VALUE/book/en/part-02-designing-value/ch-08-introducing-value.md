@@ -5,7 +5,7 @@ title: "Introducing VALUE"
 language: en
 content_type: chapter
 status: draft
-version: 0.13
+version: 0.14
 created: 2026-12-28
 updated: 2026-12-30
 authors: []
@@ -120,7 +120,7 @@ These three expressions characterise what VALUE seeks to achieve. It is helpful 
 
 - **Deliberately.** Make the intention to construct value explicit, including for whom and according to which criteria, so that it guides the exploration of possibilities and the evaluation of alternatives. For the clinic, the aim of improving access to appointments does not yet determine which change should be made.
 - **Repeatedly.** Be able to organise further value-construction efforts by drawing on acquired knowledge, capabilities and learning, and revising them where necessary. This allows different situations to be addressed without imposing the same solution or expecting identical outcomes. If the clinic's conditions change, the team will need to reconsider which transformations are appropriate.
-- **Sustainably.** Consider both the conditions needed to sustain benefits and the renewal of capabilities that make continued value construction possible. As we saw in [Section 7.5](ch-07-understanding-value-construction.md), achieving an improvement at one point in time does not guarantee its continuity. In the clinic, we would need to consider, among other factors, the costs, risks and workload involved in sustaining a possible new practice.
+- **Sustainably.** Consider both the conditions needed to sustain benefits and the renewal of capabilities that make continued value construction possible. As we saw in [Chapter 7](ch-07-understanding-value-construction.md) (Section 7.5), achieving an improvement at one point in time does not guarantee its continuity. In the clinic, we would need to consider, among other factors, the costs, risks and workload involved in sustaining a possible new practice.
 
 These orientations do not constitute a different definition of value construction or conditions that every instance of value construction must satisfy. They express what VALUE aims to support. Nor are they demonstrated outcomes merely because the framework has been applied.
 
@@ -182,7 +182,7 @@ This framing keeps possible alternatives open. Purchasing a tool would, for exam
 | Candidate alternative | A possible change to the way requests are managed, the suitability of which would need to be examined. |
 | Anticipated outcome | What might be achieved under particular conditions and assumptions if an intervention based on that alternative were carried out. |
 
-A plausible opportunity does not mean that a unique [accessible transformation](../../../glossary/en/accessible-transformation.md) has been identified, that there is a well-founded estimate of its potential value or that action has been authorised. The study may lead to several alternatives, to reframing the opportunity or to deciding that it is not appropriate to intervene.
+A plausible opportunity does not mean that a unique [accessible transformation](../../../glossary/en/accessible-transformation.md) has been identified, that its [potential value](../../../glossary/en/potential-value.md) under the relevant conditions and criteria has been established, that there is a well-founded estimate of its [anticipated value](../../../glossary/en/anticipated-value.md) or that action has been authorised. The study may lead to several alternatives, to reframing the opportunity or to deciding that it is not appropriate to intervene.
 
 ### Value Construction Framework (VCF): how do we organise the effort?
 
@@ -242,7 +242,9 @@ One way to use the model is to examine it from complementary perspectives. A vie
 
 For instance, the clinic's reception staff might appear in the network view because of their relationships with the administrative team, in the capability view because of the functions they might perform, and in the flow view because of their involvement in recording and transmitting requests. The three views emphasise different aspects of the same model element. If checking the information revealed that a responsibility had wrongly been attributed to reception rather than administration, the shared information would need to be corrected and the affected views reviewed, rather than maintaining three incompatible versions of the same actor.
 
-The notion of *Value Friction* helps identify and classify relevant frictions, such as a blockage or difficulty in coordination. *Value Gap* helps compare the current situation with a desired one in its context. These notions provide ways to analyse the VSM; they are not mandatory maps or additional models that need to be maintained independently.
+The notion of *Value Friction* helps identify and classify relevant frictions, such as a blockage or difficulty in coordination. In the clinic, if an interruption in the handover of requests from reception to administration were established, it could be recorded as a friction; complaints about delays are not sufficient to identify it as a cause.
+
+*Value Gap* helps compare the current situation with a desired one in its context. We can examine the difference between observed and desired appointment access without yet explaining what causes that difference or estimating the value of reducing it. These notions provide ways to analyse the VSM; they are not mandatory maps or additional models that need to be maintained independently.
 
 ### Value Architecture: how do the pieces fit together?
 
@@ -340,7 +342,7 @@ The plausibility of an alternative makes it worth examining; it does not establi
 
 Record the criteria, evidence, uncertainty, accountable decision-maker and reasons supporting the decision. A traceable decision allows us to reconstruct why it was considered appropriate, what was known at the time, what questions remained open and what activities fall within its scope.
 
-If a decision were made to examine an alternative for following up appointment requests, for instance, it should be clear whether the decision is to investigate its relevance further, authorise development of its design, authorise specified operational preparations or authorise execution of an intervention. These are distinct decisions with distinct responsibilities and conditions. Neither selecting an alternative nor authorising its design is equivalent to authorising execution. Execution authorisation must be explicit, come from the competent authority and specify the work, resources, conditions, safeguards and limits it covers. A limited authorisation cannot be extended by inference.
+If an option for following up appointment requests were selected, for instance, it should be clear what has been decided and which action, if any, has been authorised. Selection, authorisation to develop the design, authorisation of operational preparations and authorisation to execute are not equivalent. The scope of an authorisation cannot be extended by inference. We will examine how this distinction is retained in the lifecycle records (Section 8.4) and how it guides decisions (Section 8.6).
 
 Documenting a decision does not establish that it is correct. It makes it possible to examine the grounds for it and revisit it when knowledge changes. If information used to justify it proves insufficient, the previous decision should be preserved together with the reasons for revising it and the person responsible. The [artefact specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) establish this retention of provenance, identity, status and history.
 
@@ -354,7 +356,7 @@ A design or recommendation is not a realised outcome. If an intervention is auth
 
 Consider the hypothetical possibility of introducing an appointment-management tool. Having a documented proposal, purchasing the tool or even installing it would not demonstrate that people use it in their work or that the clinic operates as anticipated. If teams incorporated the tool into their activities, the outcomes would still have to be examined, including what happens to appointment access, clinical-priority access and workload. Adoption itself does not establish that these outcomes are valuable.
 
-This distinction helps relate anticipated value to realised value and examine the intervention's possible effects. It does not mean that every VALUE engagement must culminate in execution. An opportunity may be reframed or rejected on justified grounds, and the team may acquire knowledge while studying it. In that case, we should describe the progress actually made, not outcomes of an intervention that has not been undertaken.
+This distinction helps relate anticipated value to [realised value](../../../glossary/en/realised-value.md) and examine the intervention's possible effects. It does not mean that every VALUE engagement must culminate in execution. An opportunity may be reframed or rejected on justified grounds, and the team may acquire knowledge while studying it. In that case, we should describe the progress actually made, not outcomes of an intervention that has not been undertaken.
 
 **8. Learning means changing capability.**
 
@@ -473,7 +475,7 @@ Two artefacts show why the lifecycle should not be understood as a chain of docu
 
 In the clinic, suppose a coordination relationship between two teams had initially been included in the VSM as a hypothesis. If information emerged during the study that contradicted it, that evidence should be retained and the represented relationship reconsidered, along with the hypotheses or alternatives that depend on it. The model and decisions benefit from preserving the provenance and state of knowledge.
 
-**A5 — Evidence Record** serves precisely this transversal function. It can connect a claim about the opportunity to a source from SENSE, inform the system representation in CONNECT, support or contradict hypotheses in DESIGN, inform decisions in DECIDE, and document observations from execution or subsequent learning when available. It is not a phase called VALIDATE that begins after DESIGN. Examining evidence is an activity that can occur throughout the lifecycle.
+**A5 — Evidence Record** serves precisely this transversal function. It can connect a claim about the opportunity to a source from SENSE, inform the system representation in CONNECT, support or contradict hypotheses in DESIGN, inform decisions in DECIDE, and document observations from execution or subsequent learning when available. It does not constitute an additional validation phase that begins after DESIGN. Examining evidence is an activity that can occur throughout the lifecycle.
 
 Traceability connects the records. The minimum documentary reference chain, for example, can be expressed as follows:
 
@@ -491,10 +493,10 @@ The relationship between DECIDE and ACT deserves particular attention. An option
 
 | Situation | Implication for A7 and the work |
 |---|---|
-| An option is selected without authorisation for further work | Record the selection in A6; do not infer authorisation to develop the design, undertake operational preparations or execute. |
-| Development of the design is explicitly authorised | A7 may be maintained as a documentary proposal within the permitted scope. ACT does not begin. |
-| Specified operational preparations are authorised | Only preparations explicitly included in the authorisation may be undertaken; they do not constitute general permission to execute. A7 remains a proposal without execution authorisation. |
-| Execution of the intervention is explicitly authorised | A7 maintains the design and authorised plan, retaining identity and history; ACT can proceed within the authorised scope, resources, conditions, safeguards and limits. |
+| An option is selected without authorisation for further work | A6 records the selection; this does not permit design development, operational preparation or execution. |
+| Development of the design is explicitly authorised | A7 can be developed as a proposal within the permitted scope. ACT does not begin. |
+| Specified operational preparations are authorised | A6 delimits the permitted preparations; A7 remains a proposal until execution is authorised. |
+| Execution of the intervention is explicitly authorised | A7 now contains the authorised design and plan, preserving identity and history. ACT is limited to the authorised scope, resources, conditions and safeguards. |
 | If the intervention is carried out | Update A7 with what was actually done, deviations from the plan, conditions, adoption and acceptance evidence. Completing tasks does not in itself demonstrate a valuable outcome. |
 
 Maintaining one A7 allows continuity between what was proposed, authorised and delivered to be recognised without recreating a copy of the design that loses its relationships and rationale. An authorised plan is not a record of completed execution; and delivery, even when accepted against the plan, requires examination of its outcomes and value.
@@ -801,7 +803,7 @@ The [integrated VALUE design](../back-matter/bm-06-references-and-further-readin
 | Role | Contribution and responsibility | Distinction and limit |
 |---|---|---|
 | **Sponsor / decision owner** | Defines the challenge and is accountable for the decision. Helps make explicit the purpose, scope, criteria, conditions of the engagement and grounds for decisions for which they are responsible. | Being a sponsor does not in itself establish authority to authorise a particular intervention. If that authority belongs to another person or body, or has yet to be confirmed, this must be stated in A1 and A6. |
-| **VALUE facilitator** | Guides the process, safeguards its rigour and traceability, helps integrate perspectives and makes disagreements, assumptions and knowledge gaps visible. | Facilitating the work is not equivalent to deciding, verifying all the evidence independently or taking accountability for execution. |
+| **VALUE facilitator** | Guides the process, safeguards its rigour and traceability, helps integrate perspectives and makes disagreements, assumptions and knowledge gaps visible. | Facilitating the work is not equivalent to deciding, personally verifying all the evidence or taking accountability for execution. |
 | **Domain and operational participants** | Contribute specialist knowledge or knowledge gained through experience of the system's operation; challenge the model and help examine constraints, assumptions and alternatives. | Experience does not automatically turn an inference into an observation or confer decision authority. Differences of interpretation and their grounds need to be open to examination. |
 | **Affected people / users / customers** | Contribute, when appropriate, their needs, experiences and relevant evidence to help understand what different people value, under which conditions and what effects they may experience. | One person's participation does not guarantee representation of an entire group, confer decision authority or establish accountability for execution. Their experience is not a demonstration of causation either. |
 | **Execution owner** | Is accountable for the plan, adoption, risks and monitoring of the intervention when it is authorised. Makes action owners, activity status, deviations and matters requiring review explicit. | Identifying a potential owner or developing a plan does not authorise ACT. Executing planned activities does not in itself demonstrate value construction. |
@@ -1057,7 +1059,7 @@ These are examples of questions to guide assessment, not universal criteria, a u
 
 Having formulated the question about TGCV's potential informational contribution to VALUE work, we need to distinguish it from another scientific question: under what conditions do changes in the accessibility of transformations contribute causally to a change in realised value?
 
-As we saw in Section 6.8 of [Chapter 6](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md), bounded evidence has been obtained in TGCV research: empirical evidence on subsequent trajectories and synthetic causal evidence on an experimentally defined value measure. Those results do not establish a general causal relationship between accessibility and value. Empirical investigation of that relationship, and questions concerning its scope, predictive capacity and generalisation, remain open.
+As we saw in Section 6.8 of [Chapter 6](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md), bounded evidence has been obtained in TGCV research: bounded empirical causal evidence on subsequent trajectories under a specific operationalisation of accessibility and bounded synthetic causal evidence on an experimentally defined value measure. Those results do not establish a general causal relationship between accessibility and value. Empirical investigation of that relationship, and questions concerning its scope, predictive capacity and generalisation, remain open.
 
 Finding that an analysis of accessible transformations provides useful information for justifying a decision does not itself establish that the information produces an increase in realised value or that expanding the system's possibilities necessarily has that effect. Nor does establishing a causal contribution in a context and for a particular measure demonstrate that any application of VALUE will improve decisions or outcomes.
 
@@ -1110,11 +1112,9 @@ Potential and anticipated value require value criteria and, for estimates, expli
 
 Neither the map nor the digital form constitutes authorisation to execute. ACT must not begin without explicit authorisation. The situation described establishes neither methodological effectiveness nor scientific validation.
 
-### From understanding the architecture to framing an intervention
+### From understanding the architecture to justifying a decision
 
-The question guiding this chapter has been how to structure deliberate value-construction work without presuming which transformation should be undertaken or that one should necessarily be undertaken.
-
-We now have a methodological architecture with which to address that question, not a predetermined solution, a mandate or permission to intervene. The fictional clinic's questions remain open. The next chapter will begin by establishing the purpose and scope of a VALUE intervention, which people and criteria need consideration, who holds decision authority and what conditions apply to the engagement.
+The fictional clinic's questions remain open. We have a methodological architecture with which to organise the work, not a predetermined solution, a mandate or permission to intervene. The following application exercise brings together the functions, records, evidence and responsibilities studied: use what you have learned to justify the next action, recognise its limits and explain what would call for reconsideration.
 
 
 ## Application exercise

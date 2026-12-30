@@ -1,7 +1,7 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.30  
+**Version:** 0.31  
 **Date:** 2026-12-30  
 **Status:** §§2.1–2.7 APPROVED BY OWNER; documentary and design PASS, drafting explicitly authorised. Three paired methodological terms and four internal methodological references registered. First paired manuscript unit authorised; editorial acceptance, final illustration production and publication not yet approved.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
@@ -2195,3 +2195,10 @@ Dirección indicó «Aprobado» en respuesta a la entrega de §8.9 en los manusc
 **Control editorial de la unidad:** relectura y comparación bilingüe; 6/6 tareas y soluciones; 8/8 artefactos, 7/7 puertas, 9/9 comprobaciones formativas y 12/12 preguntas por lengua; referencias a la fuente del caso verificadas 2/2; contenido anterior, nueve apartados numerados, objetivos y bibliografía intactos salvo versión de front matter. Los elementos esenciales residen en los manuscritos y no requieren consultar fuentes ni software. No se introducen términos, fuentes, códigos internos de investigación, versiones de fuente visibles ni denominaciones prematuras de herramientas. 47 pares de términos intactos y 17 obligaciones OPEN. No figura autónoma adicional; seis ilustraciones aprobadas pendientes de producción, integración y validación. / Paired closing units complete, but not yet approved or finally reviewed.
 
 **Disposición:** v0.13 candidato ES/EN para revisión de Dirección de las unidades de cierre. Queda el control editorial integral del primer borrador completo (completitud, autocontención enriquecida, calidad editorial, correspondencia con diseño y fuentes), más la producción e integración de ilustraciones en su puerta. No declarar cerrado CH08, iniciar CH09, cambiar metodología/investigación ni publicar hasta las decisiones correspondientes.
+
+
+### Owner approval of closing units and first-draft textual holistic review / Aprobación de las unidades de cierre y revisión textual del primer borrador — 2026-12-30
+
+**Decisión de Dirección:** «Aprobado», referida al candidato de cierre ES/EN v0.13 en el commit `a96d3e1708ccdeafc899e8f4c49f33a63e889a8c`. Se registra la conformidad de las unidades de cierre y se continúa con la revisión editorial integral textual prevista. No constituye aceptación de la revisión posterior, autorización de producción gráfica, cierre de capítulo ni autorización de publicación.
+
+**Resultado:** [TV-CH-08-EDITORIAL-REVIEW-001](TV_CH_08_HOLISTIC_EDITORIAL_REVIEW_v0.1.md), con candidato pareado v0.14. Correcciones de precisión conceptual, enlace contextual, explicación aplicada de fricción y brecha, diferenciación de funciones expositivas sobre autorización, eliminación de denominación histórica innecesaria, correspondencia de una expresión EN y transición a la actividad integrada. Objetivos, secciones numeradas, definiciones, principios, ciclo, artefactos, puertas, roles, ejercicio, síntesis, referencias y obligaciones de transferencia permanecen en el alcance aprobado. 73/73 enlaces por lengua comprobados a nivel de archivo/ancla explícita; 46 destinos únicos existentes; tres definiciones coinciden con sus entradas pareadas. La revisión de la presentación y las seis figuras previstas sigue pendiente; no se declara cierre. / Paired v0.14 review candidate for owner verification; graphics and final integrated acceptance remain outstanding.

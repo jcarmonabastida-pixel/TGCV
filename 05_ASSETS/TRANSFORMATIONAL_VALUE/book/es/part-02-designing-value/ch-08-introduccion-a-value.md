@@ -5,7 +5,7 @@ title: "Introducción a VALUE"
 language: es
 content_type: chapter
 status: draft
-version: 0.13
+version: 0.14
 created: 2026-12-28
 updated: 2026-12-30
 authors: []
@@ -120,7 +120,7 @@ Estas tres expresiones caracterizan la finalidad de VALUE y conviene distinguirl
 
 - **De forma deliberada.** Hacer explícita la intención de construir valor, para quién y con qué criterios, de manera que oriente la exploración de posibilidades y la valoración de las alternativas. En el caso de la clínica, el propósito de facilitar el acceso a las citas no determina todavía qué cambio realizar.
 - **De forma repetible.** Poder organizar nuevos esfuerzos de construcción de valor recurriendo al conocimiento, las capacidades y el aprendizaje adquiridos y revisándolos cuando sea necesario. Esto permite afrontar situaciones distintas sin imponer la misma solución ni esperar resultados idénticos. Si cambian las condiciones de la clínica, el equipo deberá reconsiderar qué transformaciones son pertinentes.
-- **De forma sostenible.** Atender tanto a las condiciones que permiten mantener los beneficios como a la renovación de las capacidades necesarias para seguir construyendo valor. Como vimos en el [apartado 7.5](ch-07-comprender-la-construccion-de-valor.md), obtener una mejora en un momento determinado no garantiza su continuidad. En la clínica habría que considerar, entre otros aspectos, los costes, los riesgos y la carga de trabajo que supondría mantener una posible nueva práctica.
+- **De forma sostenible.** Atender tanto a las condiciones que permiten mantener los beneficios como a la renovación de las capacidades necesarias para seguir construyendo valor. Como vimos en el [capítulo 7](ch-07-comprender-la-construccion-de-valor.md) (apartado 7.5), obtener una mejora en un momento determinado no garantiza su continuidad. En la clínica habría que considerar, entre otros aspectos, los costes, los riesgos y la carga de trabajo que supondría mantener una posible nueva práctica.
 
 Estas orientaciones no son una definición distinta de la construcción de valor ni requisitos que deban cumplirse en todo proceso de construcción de valor. Expresan lo que VALUE pretende favorecer. Tampoco constituyen un resultado demostrado por el hecho de aplicar el marco.
 
@@ -182,7 +182,7 @@ Esta formulación mantiene abiertas las posibles alternativas. La adquisición d
 | Alternativa candidata | Una posible modificación del modo de gestionar las solicitudes, cuya adecuación habría que examinar. |
 | Resultado esperado | Lo que se estima que podría obtenerse bajo unas condiciones y supuestos determinados, si se realizara una intervención basada en esa alternativa. |
 
-Una oportunidad plausible no significa que se haya identificado una única [transformación accesible](../../../glossary/es/transformacion-accesible.md), que exista una estimación fundada de su valor potencial o que se disponga de autorización para actuar. El estudio puede conducir a varias alternativas, a reformular la oportunidad o a decidir que no conviene intervenir.
+Una oportunidad plausible no significa que se haya identificado una única [transformación accesible](../../../glossary/es/transformacion-accesible.md), que se haya establecido su [valor potencial](../../../glossary/es/valor-potencial.md) en las condiciones y con los criterios pertinentes, que se disponga de una estimación fundada de su [valor esperado](../../../glossary/es/valor-esperado.md) o que se disponga de autorización para actuar. El estudio puede conducir a varias alternativas, a reformular la oportunidad o a decidir que no conviene intervenir.
 
 ### Value Construction Framework (VCF): ¿cómo organizar el esfuerzo?
 
@@ -242,7 +242,9 @@ Un modo de aprovechar el modelo consiste en observarlo desde perspectivas comple
 
 Por ejemplo, el personal de recepción de la clínica podría aparecer en la vista de red por sus relaciones con el equipo administrativo, en la vista de capacidades por las funciones que podría desempeñar y en la vista de flujos por su participación en el registro y transmisión de solicitudes. Las tres vistas hacen énfasis en aspectos diferentes del mismo elemento del modelo. Si al contrastar la información se descubre que se había atribuido a recepción una responsabilidad que corresponde a administración, habría que corregir la información compartida y revisar las vistas afectadas, no mantener tres versiones incompatibles de ese actor.
 
-La noción de *Value Friction* permite identificar y clasificar fricciones relevantes, tales como un bloqueo o una dificultad de coordinación. *Value Gap* permite comparar, en su contexto, la situación actual con una deseada. Estas nociones aportan formas de análisis dentro del VSM, no mapas obligatorios ni modelos adicionales que haya que mantener por separado.
+La noción de *Value Friction* permite identificar y clasificar fricciones relevantes, tales como un bloqueo o una dificultad de coordinación. En la clínica, si se comprobara que una transferencia de solicitudes entre recepción y administración se interrumpe, esa interrupción podría registrarse como una fricción; las quejas por demora no bastan para identificarla como causa.
+
+*Value Gap* permite comparar, en su contexto, la situación actual con una deseada. Podemos examinar la diferencia entre el acceso a citas observado y el que se desea conseguir sin haber explicado todavía qué origina esa diferencia ni haber estimado el valor de reducirla. Estas nociones aportan formas de análisis dentro del VSM, no mapas obligatorios ni modelos adicionales que haya que mantener por separado.
 
 ### Value Architecture: ¿cómo se relacionan las piezas?
 
@@ -340,7 +342,7 @@ La plausibilidad de una alternativa permite estudiarla; no demuestra que la tran
 
 Registrar los criterios, la evidencia, las incertidumbres, quién decide y las razones que fundamentan la decisión. Una decisión trazable permite reconstruir por qué se consideró apropiada, qué se sabía en ese momento, qué cuestiones permanecían abiertas y qué actividades están comprendidas en su alcance.
 
-Si se decidiera examinar una alternativa de seguimiento de citas, por ejemplo, debería quedar claro si se ha acordado seguir investigando su pertinencia, si se autoriza desarrollar su diseño, si se autorizan determinados preparativos operativos o si se autoriza ejecutar una intervención. Son decisiones distintas, con responsabilidades y condiciones también distintas. Ni seleccionar una alternativa ni autorizar su diseño equivale a autorizar su ejecución. La autorización de ejecución debe ser explícita, proceder de la autoridad competente y precisar qué trabajo, recursos, condiciones, salvaguardas y límites abarca. Una autorización limitada no permite ampliar el alcance por inferencia.
+Si se seleccionara una alternativa de seguimiento de citas, por ejemplo, debería quedar claro qué se ha decidido y qué actuación, en su caso, se ha autorizado. No son equivalentes seleccionar, autorizar el desarrollo del diseño, autorizar preparativos operativos y autorizar la ejecución. El alcance de una autorización no puede ampliarse por inferencia. Veremos cómo se conserva esta distinción en los registros del ciclo (apartado 8.4) y cómo orienta las decisiones (apartado 8.6).
 
 Documentar una decisión no demuestra que sea correcta. Hace posible examinar su fundamento y revisarla cuando cambie el conocimiento. Si se descubre que la información utilizada para justificarla no era suficiente, deberá conservarse la decisión anterior junto con las razones y la responsabilidad de su revisión. Las [especificaciones de los artefactos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040) establecen esta conservación de procedencia, identidad, estado e historial.
 
@@ -354,7 +356,7 @@ Un diseño o recomendación no equivale a un resultado realizado. Si se autoriza
 
 Consideremos la posibilidad hipotética de introducir una herramienta de gestión de citas. Que exista una propuesta documentada, que se adquiera la herramienta o incluso que se instale no demostraría que las personas la utilizan en su trabajo ni que el funcionamiento de la clínica haya cambiado en la forma esperada. Si los equipos la incorporasen a sus actividades, todavía habría que examinar los resultados, por ejemplo, qué sucede con el acceso a las citas, la atención prioritaria y la carga de trabajo. La adopción tampoco prueba por sí sola que esos resultados sean valiosos.
 
-Esta distinción es importante para relacionar el valor esperado con el valor realizado y para examinar los posibles efectos de la intervención. No significa que todo trabajo realizado con VALUE deba culminar en una ejecución. Una oportunidad puede reformularse o descartarse de manera justificada, y el equipo puede adquirir conocimiento durante su estudio. En tal caso, se describirán los avances efectivamente realizados, no resultados de una intervención que no se ha ejecutado.
+Esta distinción es importante para relacionar el valor esperado con el [valor realizado](../../../glossary/es/valor-realizado.md) y para examinar los posibles efectos de la intervención. No significa que todo trabajo realizado con VALUE deba culminar en una ejecución. Una oportunidad puede reformularse o descartarse de manera justificada, y el equipo puede adquirir conocimiento durante su estudio. En tal caso, se describirán los avances efectivamente realizados, no resultados de una intervención que no se ha ejecutado.
 
 **8. Aprender significa cambiar capacidad.**
 
@@ -473,7 +475,7 @@ El **A3 — VSM** adquiere especial protagonismo en CONNECT, cuando se necesita 
 
 En la clínica, supongamos que una relación de coordinación entre dos equipos se hubiera incluido inicialmente en el VSM como hipótesis. Si durante el estudio apareciera información que la contradijera, habría que conservar esa evidencia y revisar la relación representada, así como las hipótesis o alternativas que dependen de ella. El modelo y las decisiones se benefician de conservar la procedencia y el estado del conocimiento.
 
-El **A5 — Evidence Record** cumple precisamente una función transversal. Puede relacionar una afirmación sobre la oportunidad con una fuente desde SENSE, informar la representación del sistema en CONNECT, apoyar o contradecir hipótesis en DESIGN, sustentar decisiones en DECIDE y documentar observaciones de una ejecución o aprendizaje posterior cuando los haya. No es una fase llamada VALIDATE que se inicia al terminar DESIGN. El examen de evidencia es una actividad que puede realizarse durante todo el ciclo.
+El **A5 — Evidence Record** cumple precisamente una función transversal. Puede relacionar una afirmación sobre la oportunidad con una fuente desde SENSE, informar la representación del sistema en CONNECT, apoyar o contradecir hipótesis en DESIGN, sustentar decisiones en DECIDE y documentar observaciones de una ejecución o aprendizaje posterior cuando los haya. No constituye una fase adicional de validación que comience al terminar DESIGN. El examen de evidencia es una actividad que puede realizarse durante todo el ciclo.
 
 La trazabilidad relaciona los registros. Por ejemplo, la cadena documental mínima de referencia puede expresarse así:
 
@@ -491,10 +493,10 @@ El **A6 — Value Decision Record** conserva esta distinción. El registro **A7 
 
 | Situación | Implicación para A7 y el trabajo |
 |---|---|
-| Se selecciona una alternativa, sin autorización de trabajo posterior | La selección queda registrada en A6; no se presume autorización para desarrollar el diseño, realizar preparativos operativos ni ejecutar. |
-| Se autoriza expresamente el desarrollo del diseño | A7 puede mantenerse como propuesta documental dentro del alcance concedido. No se inicia ACT. |
-| Se autorizan determinados preparativos operativos | Solo pueden realizarse los preparativos incluidos expresamente en la autorización; no equivalen a un permiso general de ejecución. A7 sigue siendo una propuesta en ausencia de autorización de ejecución. |
-| Se autoriza expresamente la ejecución de la intervención | A7 mantiene el diseño y el plan autorizado, con su identidad e historial; ACT puede realizarse dentro del alcance, los recursos, las condiciones, las salvaguardas y los límites concedidos. |
+| Se selecciona una alternativa, sin autorización de trabajo posterior | A6 registra la selección; no se habilita el desarrollo del diseño, la preparación operativa ni la ejecución. |
+| Se autoriza expresamente el desarrollo del diseño | A7 puede desarrollarse como propuesta dentro del alcance concedido. No se inicia ACT. |
+| Se autorizan determinados preparativos operativos | A6 delimita los preparativos permitidos; A7 sigue siendo una propuesta mientras no se autorice la ejecución. |
+| Se autoriza expresamente la ejecución de la intervención | A7 pasa a contener el diseño y plan autorizado, preservando su identidad e historial. ACT queda limitado al alcance, recursos, condiciones y salvaguardas concedidos. |
 | Si se realiza la intervención | A7 se actualiza con lo realmente realizado, las desviaciones respecto del plan, las condiciones, la adopción y la evidencia de aceptación. Completar tareas no demuestra por sí solo un resultado valioso. |
 
 Mantener un único A7 permite reconocer la continuidad entre lo propuesto, lo autorizado y lo realizado sin volver a crear una copia del diseño que pierda sus relaciones y razones. Un plan autorizado no constituye un registro de ejecución completada; y lo realizado, aun cuando se haya aceptado conforme al plan, requiere examinar sus resultados y valor.
@@ -1057,7 +1059,7 @@ Estos son ejemplos de preguntas para orientar una evaluación, no criterios univ
 
 Una vez formulada la pregunta sobre el posible aporte informacional de TGCV al trabajo de VALUE, es necesario distinguirla de otra cuestión científica: ¿en qué condiciones los cambios en la accesibilidad de las transformaciones contribuyen causalmente a modificar el valor realizado?
 
-Como vimos en el apartado 6.8 del [capítulo 6](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md), se han obtenido evidencias acotadas en la investigación de TGCV: evidencia empírica sobre trayectorias posteriores y evidencia causal sintética sobre una medida de valor definida experimentalmente. Esos resultados no establecen una relación causal general entre accesibilidad y valor. Quedan abiertas la investigación empírica de esa relación y las cuestiones acerca de su alcance, capacidad predictiva y generalización.
+Como vimos en el apartado 6.8 del [capítulo 6](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md), se han obtenido evidencias acotadas en la investigación de TGCV: evidencia causal empírica acotada sobre trayectorias posteriores bajo una operacionalización específica de accesibilidad y evidencia causal sintética acotada sobre una medida de valor definida experimentalmente. Esos resultados no establecen una relación causal general entre accesibilidad y valor. Quedan abiertas la investigación empírica de esa relación y las cuestiones acerca de su alcance, capacidad predictiva y generalización.
 
 Encontrar que un análisis de las transformaciones accesibles aporta información útil para justificar una decisión no demuestra por sí mismo que dicha información produzca un incremento del valor realizado ni que ampliar las posibilidades del sistema tenga necesariamente ese efecto. Tampoco establecer una contribución causal en un contexto y sobre una medida determinada demuestra que cualquier utilización de VALUE vaya a mejorar las decisiones o los resultados.
 
@@ -1110,11 +1112,9 @@ El valor potencial y el esperado requieren criterios de valoración y, para las 
 
 Ni el mapa ni la ficha digital constituyen una autorización de ejecución. Sin autorización expresa no cabe iniciar ACT. La situación descrita no acredita eficacia de la metodología ni validación científica.
 
-### De comprender la arquitectura a encuadrar una intervención
+### De comprender la arquitectura a justificar una decisión
 
-La pregunta que ha guiado este capítulo ha sido cómo estructurar deliberadamente el trabajo de construcción de valor sin presuponer qué transformación conviene realizar ni que necesariamente deba realizarse alguna.
-
-Ahora disponemos de una arquitectura metodológica para abordar esa cuestión, no de una solución predeterminada, un mandato o una autorización para intervenir. La clínica ficticia mantiene abiertas sus preguntas. El capítulo siguiente comenzará por establecer con qué propósito y alcance se plantea una intervención VALUE, qué personas y criterios deben considerarse, quién tiene autoridad para decidir y cuáles son las condiciones del encargo.
+Las preguntas de la clínica ficticia siguen abiertas. Disponemos de una arquitectura metodológica para ordenar el trabajo, no de una solución predeterminada, un mandato o una autorización para intervenir. El ejercicio de aplicación que sigue permite integrar las funciones, los registros, la evidencia y las responsabilidades estudiadas: utiliza lo aprendido para justificar la siguiente actuación, reconocer sus límites y explicar qué haría necesario reconsiderarla.
 
 
 ## Ejercicio de aplicación
