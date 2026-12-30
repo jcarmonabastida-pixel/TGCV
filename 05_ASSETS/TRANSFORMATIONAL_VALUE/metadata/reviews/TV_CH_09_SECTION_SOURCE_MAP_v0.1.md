@@ -1,9 +1,9 @@
 # Capítulo 9 — Mapa de fuentes, alcance y reconciliación terminológica / Chapter 9 — Source map, scope and terminology reconciliation
 
 **ID:** TV-CH-09-SOURCE-MAP-001  
-**Versión:** 0.1  
+**Versión:** 0.2  
 **Fecha:** 2026-12-30  
-**Estado:** PROPUESTA PARA APROBACIÓN DE DIRECCIÓN — preparación documental y terminológica del capítulo, no diseño didáctico aprobado, ni autorización de redacción.  
+**Estado:** APROBADO POR DIRECCIÓN — mapa de fuentes, alcance y orientación terminológica; autoriza proponer el diseño didáctico, no redacción, registro definitivo de nuevos términos ni publicación.  
 **Baseline:** `23b2e5c8bfbfe1bc2c1bd7c35e2e718d423b66a3` — cierre editorial bilingüe de CH08, v0.15, status approved.  
 **Capítulo:** 9 — ALIGN: establecer la intención de valor / ALIGN: Establishing Value Intent (identidad de planificación TV-CH-09).
 
@@ -157,4 +157,11 @@ Se han reutilizado pasajes acotados ya documentados en los mapas de CH06/CH07, n
 | Caso | Clínica ficticia §§2–4; distinguir encuadre, sospecha, datos pendientes, gobernanza propuesta y falta de autorización posterior. |
 | Diseño y producción | Pendientes objetivos particulares, progresión, sección por sección, ejercicios/solución, síntesis, ilustraciones y controles de diseño. No se crea aún manuscrito, nuevo término, artefacto, registro de contenido ni evidencia de resultados. |
 
-**Dictamen:** PREPARACIÓN DOCUMENTAL ACOTADA FAVORABLE, pendiente de aprobación de Dirección. Se solicita aprobar el alcance, mapa de fuentes y términos, dos anclajes primarios y tres secundarios, criterio autocontenido enriquecido y límites del caso; después preparar §2.1 del diseño didáctico con objetivos bilingües verificables, sin autorización anticipada de redacción ni publicación.
+**Dictamen:** PREPARACIÓN DOCUMENTAL ACOTADA FAVORABLE y aprobada por Dirección según §9. Se autoriza preparar §2.1 del diseño didáctico con objetivos bilingües verificables, sin autorización anticipada de redacción ni publicación.
+
+
+## 9. Registro de aprobación / Owner approval — 2026-12-30
+
+Dirección respondió «Sí» a la solicitud expresa de aprobación de la preparación documental del capítulo 9 para continuar con objetivos de aprendizaje y diseño didáctico. La propuesta aprobada es la v0.1, commit exacto `68bf027d71602fd0fe5edaec74011854ecc5dd55`, blob `bf9d6192205207a1cfc4d6a1820981d4d8edefa7`. Quedan aprobados el alcance estabilizado de los nueve apartados ES/EN, la jerarquía y límites de las fuentes, la orientación de candidatos terminológicos, las obligaciones primarias TR06-01/02 y secundarias TR06-10/15/16, y el tratamiento del caso ficticio. Se mantienen las 17 obligaciones OPEN; ninguna se declara satisfecha por el mapa. No se autoriza el registro de términos adicionales ni el cierre de decisiones metodológicas abiertas. Las fuentes externas se conservan dentro del alcance de los pasajes ya documentados, sin nueva auditoría integral. Las versiones de fuentes metodológicas se custodian en la traza interna y no se muestran como metadata en la bibliografía visible; los nombres de herramientas y técnicas solo se incorporarán con explicación pertinente. Se inicia el [diseño didáctico](TV_CH_09_DIDACTIC_DESIGN_v0.1.md) por §2.1, con propósito y objetivos en ambas lenguas. El diseño particular y la redacción bilingüe se someten a los correspondientes controles y aprobación ulterior; no se autoriza publicación.
+
+Owner approved the source map, its bounded documentary and terminology scope, inherited obligations and guidance for the fictional case. Proceed to the paired purpose and learning objectives proposal, not manuscript drafting or publication. No transfer or methodological design decision is closed by this approval.
