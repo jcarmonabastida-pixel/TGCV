@@ -2361,6 +2361,7 @@ content:
     # 2026-12-28: owner authorised removing internal VALUE revision metadata from visible bibliography; paired CH08 v0.7 end references only, canonical reader prose unchanged. §8.4 remains candidate; see workflow v0.30.
     # 2026-12-28: owner replied “Continuamos” after the paired v0.7 bibliographic correction; progression to §8.5 authorised, without inferring broader approval. Paired v0.8 §8.5 drafted per approved design, with selective evidence-led review, traceability, conditional clinic application and reasoned activity. Review before §8.6; no new terms, references, assets or transfer closure.
     # 2026-12-28: owner expressly approved §8.5 (paired v0.8, commit 6a2e2e33f512c5c8216ebb7df605156e850125b9); paired v0.9 §8.6 drafted with all seven decision gates, contextual evidence sufficiency, four distinct acts, A6/A7 states, legitimate stopping points and hypothetical clinic exercise. No new terms, references, assets or transfer closures; review before §8.7.
+    # 2026-12-30: owner approved §8.6 (paired v0.9, commit 4f6b3f4879c0ab0bbeb0198a4d0a63c2fba20cf8); paired v0.10 §8.7 drafted with six minimum roles, distinct responsibility and authority, participation and human verification, combined functions, hypothetical clinic exercise and three comparative tables; no standalone illustration per approved design. No new terms, references, assets or transfer closures; review before §8.8.
 
   - content_id: TV-CASE-001
     content_type: case_study

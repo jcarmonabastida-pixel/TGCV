@@ -5,9 +5,9 @@ title: "Introducción a VALUE"
 language: es
 content_type: chapter
 status: draft
-version: 0.9
+version: 0.10
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-30
 authors: []
 reviewers: []
 summary: "Presenta la identidad, el propósito, los principios y la arquitectura de VALUE para coordinar la construcción deliberada de valor, distinguiendo método, investigación y tecnología de apoyo."
@@ -774,6 +774,118 @@ Para autorizar la prueba habría que resolver las cuestiones materiales pendient
 Si una nueva información cuestiona un supuesto del que depende materialmente la alternativa, cabe reabrir el análisis de la hipótesis o del sistema, reconsiderar la decisión registrada, aplazarla o decidir no continuar. Las razones y el alcance de la revisión deben quedar explícitos.
 
 Comprender las puertas de decisión permite distinguir qué trabajo merece realizarse de lo que simplemente sería posible realizar. Pero la puerta no decide por sí misma. ¿Quién aporta conocimiento, quién verifica las afirmaciones, quién facilita el trabajo, quién puede decidir y quién responde de ejecutarlo? En el próximo apartado abordaremos los roles y responsabilidades en una intervención VALUE.
+
+
+## 8.7 Roles y responsabilidades en una intervención VALUE
+
+### Las personas que sostienen el trabajo metodológico
+
+Las puertas de decisión que hemos examinado en 8.6 permiten identificar qué necesita quedar fundamentado para decidir sobre la siguiente actuación. Pero son las personas quienes aportan conocimiento, contrastan las afirmaciones, orientan el trabajo y adoptan las decisiones. Para comprender cómo se aplica VALUE es necesario distinguir las funciones que desempeñan y las responsabilidades que asumen.
+
+En la Parte I estudiamos las relaciones entre el sistema y las [partes interesadas](../../../glossary/es/parte-interesada.md). Una persona puede influir en el funcionamiento del sistema o verse afectada por él sin formar parte del equipo que estudia una oportunidad de valor. En el capítulo 7 vimos también que las valoraciones pueden diferir según las necesidades, circunstancias y perspectivas de las personas implicadas.
+
+Estas dos ideas tienen consecuencias importantes para organizar el trabajo con VALUE. Quien cuenta con mayor capacidad de influir sobre una decisión no es necesariamente quien experimentará sus efectos más significativos. Quien conoce bien una tarea puede aportar información esencial sobre su funcionamiento sin conocer todos los efectos que tiene sobre otros. Y quien facilita la comprensión compartida de una situación no adquiere por ello autoridad para decidir qué cambios deben realizarse.
+
+Conviene distinguir, en este contexto, tres aspectos.
+
+- **Rol:** la función que se espera que desempeñe una persona o un equipo en el trabajo.
+- **Responsabilidad:** aquello de lo que una persona debe responder, como la calidad de una contribución, el fundamento de una decisión o el desarrollo de una actividad acordada.
+- **Autoridad:** el mandato que permite adoptar una decisión o autorizar una actuación concreta, dentro de unos límites.
+
+Esta distinción ayuda a comprender por qué no basta con enumerar a los integrantes de un equipo. Una persona puede asumir varias funciones, y una función puede requerir contribuciones de varias personas. El nombre de un cargo no permite deducir automáticamente qué responsabilidades o autoridad se han acordado para una intervención determinada.
+
+### Los seis roles mínimos de VALUE
+
+El [diseño integrado de VALUE](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039) identifica seis grupos de roles mínimos. La tabla siguiente desarrolla sus aportaciones, responsabilidades y límites.
+
+| Rol | Aportación y responsabilidad | Distinción y límite |
+|---|---|---|
+| **Patrocinador / responsable de decisión** | Define el reto y responde por la decisión. Contribuye a hacer explícitos el propósito, el alcance, los criterios, las condiciones del encargo y los fundamentos de las decisiones que le corresponden. | La condición de patrocinador no acredita por sí sola autoridad para autorizar una intervención determinada. Si esta corresponde a otra persona o instancia, o está pendiente de confirmación, debe quedar indicado en A1 y A6. |
+| **Facilitador VALUE** | Guía el proceso, cuida su rigor y trazabilidad, facilita la integración de perspectivas y contribuye a hacer visibles las discrepancias, los supuestos y las lagunas de conocimiento. | Facilitar el trabajo no equivale a decidir, verificar por sí mismo toda la evidencia o asumir la responsabilidad de ejecutar. |
+| **Participantes de dominio y operación** | Aportan conocimiento especializado o adquirido mediante la experiencia del funcionamiento del sistema; contrastan el modelo y contribuyen a examinar restricciones, supuestos y alternativas. | La experiencia no transforma automáticamente una inferencia en una observación ni confiere autoridad de decisión. Las diferencias de interpretación y sus fundamentos deben poder examinarse. |
+| **Personas afectadas / usuarios / clientes** | Aportan, cuando procede, sus necesidades, experiencias y evidencia pertinente para comprender qué valoran distintas personas, en qué condiciones y qué efectos podrían experimentar. | La participación de una persona no garantiza que represente a todo un grupo, ni le atribuye por sí misma autoridad de decisión o responsabilidad de ejecución. Su experiencia tampoco constituye una demostración causal. |
+| **Responsable de ejecución** | Responde del plan, la adopción, los riesgos y el seguimiento de la intervención cuando esta se autoriza. Hace explícitos los responsables de las actividades, su estado, las desviaciones y las cuestiones que deben revisarse. | Identificar un posible responsable o desarrollar un plan no autoriza ACT. La ejecución de las actividades planificadas tampoco demuestra por sí sola que se haya construido valor. |
+| **Apoyo analítico o IA** | Realiza tareas delimitadas, como organizar información, identificar lagunas o ayudar a documentar el análisis, manteniendo la procedencia de las aportaciones y su revisión y verificación humanas. | Una salida de IA no constituye por sí misma evidencia de los hechos que describe. Un sistema de IA no puede asumir la responsabilidad humana de decidir o ejecutar. Tampoco quien realiza el análisis adquiere por ello autoridad de decisión. |
+
+Los seis grupos no representan seis puestos de trabajo obligatoriamente distintos ni excluyen otras funciones que resulten pertinentes en un caso concreto. Su finalidad es hacer visibles las contribuciones y responsabilidades que sostienen el trabajo.
+
+En particular, hay que distinguir la aportación de conocimiento de la responsabilidad de verificar las afirmaciones que se incorporan a los registros. Un participante puede comunicar una dificultad que ha experimentado; otro puede contrastar la relación entre esa dificultad y una restricción del sistema mediante información de la que dispone legítimamente. La verificación requiere determinar quién tiene el conocimiento, acceso y responsabilidad apropiados para revisar la afirmación concreta y su fundamento. El facilitador puede ayudar a coordinar esta revisión, pero no sustituye automáticamente a quien debe realizarla.
+
+### Comprender las perspectivas de las personas afectadas
+
+La participación de las personas afectadas resulta especialmente relevante porque el valor que se pretende construir no puede comprenderse únicamente desde los objetivos de quien promueve una intervención.
+
+En una organización, por ejemplo, una alternativa podría parecer atractiva si facilita la coordinación de un proceso. Sin embargo, para examinar su posible contribución al valor habría que comprender también las necesidades de quienes utilizan el servicio, las tareas que realizan los profesionales implicados y los efectos que el cambio podría tener sobre unos y otros. La mejora de un aspecto del funcionamiento no permite concluir que todas las personas resultarán beneficiadas.
+
+Los participantes de dominio, el facilitador y el responsable de decisión contribuyen a comprender esas perspectivas, pero no cabe presumir que cualquiera de ellos pueda hablar en nombre de todas las personas afectadas. Tampoco la aportación de una experiencia individual permite atribuirla automáticamente a un colectivo.
+
+Escuchar a las personas afectadas y examinar su experiencia puede ayudar a identificar necesidades que no se habían considerado, revisar la delimitación de una oportunidad o precisar los criterios aplicables a una decisión. Ese conocimiento se incorpora al trabajo con las cautelas correspondientes sobre su alcance, procedencia, privacidad y representatividad. No equivale a demostrar una relación causal ni a transferir a esas personas la responsabilidad de decidir o ejecutar.
+
+### Combinar funciones sin perder claridad
+
+Un equipo pequeño puede combinar roles sin adoptar una estructura organizativa compleja. Una persona puede facilitar el trabajo y proporcionar apoyo analítico. Una persona con conocimiento de dominio puede asumir además la coordinación de una intervención, si se le asigna esa responsabilidad y dispone del mandato correspondiente. El patrocinador puede asumir la responsabilidad de una decisión cuando se haya confirmado su autoridad para adoptarla.
+
+Estas combinaciones pueden ser apropiadas, pero no hacen intercambiables las funciones. Por ejemplo, si quien facilita el trabajo también realiza un análisis, conviene identificar esa segunda contribución y quién puede contrastar las afirmaciones que de ella se derivan. Si la misma persona propone una alternativa y tiene autoridad para decidir sobre ella, las razones de la decisión y los límites de su autoridad deben seguir siendo explícitos.
+
+Para examinar una posible asignación de funciones, resulta útil formular cuatro preguntas:
+
+1. ¿Quién aporta conocimiento del sistema y quién puede verse afectado por las transformaciones que se consideran?
+2. ¿Quién contrasta las afirmaciones relevantes y la evidencia en la que se apoyan?
+3. ¿Quién tiene el mandato para adoptar la decisión concreta o autorizar la siguiente actuación?
+4. ¿Quién responde del trabajo acordado y, si llega a autorizarse la ejecución, de su plan, adopción, riesgos y seguimiento?
+
+Las respuestas no dependen de alcanzar un número determinado de personas, sino de que las responsabilidades estén claramente identificadas, de que las contribuciones puedan revisarse y de que cada actuación respete el mandato y las condiciones acordadas. Cuando las reglas del caso requieren una revisión adicional o reservan una decisión a una autoridad concreta, combinar funciones no permite eludir esas condiciones.
+
+Las [fichas maestras de los artefactos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040) permiten conservar esta información en los registros que ya conocemos.
+
+| Registro | Información relevante para identificar las responsabilidades |
+|---|---|
+| A1 | El encargo, las partes interesadas, los criterios, las condiciones acordadas y el responsable de decisión. |
+| A3 | La procedencia de las contribuciones al modelo, las distintas perspectivas y las lagunas o desacuerdos que requieren contraste. |
+| A5 | Las fuentes y autoría de la evidencia, sus limitaciones, el estado de verificación y la persona revisora. |
+| A6 | La autoridad responsable de decidir, los fundamentos de la decisión, el mandato y el alcance autorizado para la siguiente actuación. |
+| A7 | Los responsables de cada actividad, sus condiciones y estado, los riesgos, las desviaciones y el seguimiento del plan. |
+
+No es necesario crear otro artefacto para identificar estas funciones. Cada registro conserva además su responsable, autoría y contribuciones, que no necesariamente corresponden a la misma persona. Así se puede reconstruir quién elaboró una afirmación, quién aportó información, quién la revisó y cómo llegó a fundamentar una decisión.
+
+### Aplicación: las distintas perspectivas de la clínica
+
+Retomemos el [caso ficticio de la clínica ambulatoria](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041). Queremos comprender las demoras en el acceso a las citas y estudiar cómo mejorar el acceso oportuno preservando la calidad, las prioridades clínicas existentes y una carga de trabajo sostenible. No se ha establecido la causa de las demoras.
+
+Para orientar ese trabajo, interesa comprender las aportaciones de las personas que participan en el proceso y de quienes pueden experimentar sus efectos.
+
+| Perspectiva o función | Aportación que interesa comprender | Límite |
+|---|---|---|
+| Pacientes y cuidadores | Experiencias de acceso, incertidumbres y necesidades, recogidas cuando procede y respetando la privacidad. | No atribuir una experiencia particular a todos los pacientes ni presumir autorización de acceso a datos clínicos. |
+| Recepción y administración | Conocimiento de la gestión y coordinación de citas, de los registros y de posibles incidencias. | No atribuir causas a las incidencias sin evidencia ni delegar decisiones clínicas. |
+| Profesionales sanitarios y función de salvaguardas clínicas | Conocimiento de las restricciones asistenciales y de las condiciones que permiten preservar los criterios clínicos existentes. | Participar en el estudio no autoriza cambiar las prioridades clínicas o ejecutar una intervención. |
+| Dirección y operaciones | Conocimiento de las condiciones del encargo, los recursos y las decisiones; posible función de patrocinio. | Debe identificarse formalmente la autoridad competente para autorizar una eventual prueba. |
+| Coordinación del proceso de citas | Conocimiento del proceso y posible responsabilidad operativa del plan, si se asigna y autoriza. | No se ha iniciado ACT ni se han autorizado preparativos operativos. |
+
+A estas perspectivas podría añadirse, en una situación hipotética, una persona que facilite el estudio y apoye el análisis. Podría ayudar a relacionar las preguntas sobre el proceso con la información disponible, documentar las perspectivas divergentes y hacer visibles las cuestiones que requieren revisión. No podría sustituir por su propia interpretación el conocimiento de los profesionales, la experiencia de las personas afectadas o el mandato de quien deba decidir.
+
+La asignación de funciones en este ejemplo no representa nombramientos, permisos ni actividades efectivamente realizados. Sirve para examinar qué conocimientos y responsabilidades serían necesarios, cuáles pueden combinarse y qué cuestiones siguen pendientes antes de una eventual intervención.
+
+### Actividad formativa
+
+Imaginemos, como variante del caso ficticio, que el equipo está constituido por un representante de operaciones, una persona que combina facilitación y apoyo analítico y otra que conoce la coordinación del proceso de citas. Cuando sea pertinente y esté permitido, podrán consultarse pacientes y cuidadores, personal de recepción y administración y referentes clínicos.
+
+La autoridad para autorizar la ejecución no se ha confirmado formalmente. Una herramienta de IA ha producido un resumen de información que todavía no ha sido contrastado.
+
+1. ¿Qué funciones pueden combinarse en este equipo y qué aportaciones pueden realizar sus integrantes y las demás personas consultadas?
+2. ¿Quién debería contrastar las afirmaciones materiales del resumen y cómo quedaría constancia de la revisión?
+3. ¿Quién podría adoptar una decisión y quién respondería de una eventual ejecución?
+4. ¿Qué perspectivas, responsabilidades o mandatos requieren confirmación? ¿Qué actividades no cabe iniciar?
+
+**Respuesta razonada.** La persona que facilita el trabajo puede realizar también tareas de apoyo analítico, haciendo explícitas ambas funciones y sus aportaciones. La persona que conoce el proceso de citas puede contribuir al modelo y contrastar las afirmaciones correspondientes a su ámbito. Las personas afectadas, el personal de recepción y administración y los profesionales sanitarios pueden aportar perspectivas pertinentes respetando sus distintos ámbitos de conocimiento y las condiciones de participación.
+
+Los elementos materiales del resumen producido con IA deben ser contrastados por una persona con conocimiento pertinente y acceso legítimo a las fuentes. En A5 deben documentarse su procedencia, las limitaciones y el estado de revisión. No cabe presentar una afirmación generada por IA como una observación del sistema sin verificarla.
+
+El representante de operaciones puede contribuir a formular o fundamentar una decisión dentro del encargo que le corresponda, pero su autoridad concreta debe identificarse en A1 y A6. La persona conocedora de la coordinación podría asumir la responsabilidad operativa de un plan si esta se le asigna expresamente y dispone del mandato pertinente. Nada en el ejemplo acredita que ese nombramiento o esa autorización ya existan.
+
+Deberían confirmarse las perspectivas que necesitan incorporarse, las responsabilidades de revisión, las salvaguardas, la responsabilidad del eventual plan y la autoridad competente. Es posible continuar el trabajo de comprensión dentro del mandato vigente. No es legítimo iniciar una ejecución o preparativos operativos no autorizados. Pueden proponerse otras combinaciones de funciones siempre que se justifique quién contribuye, quién contrasta, quién decide y quién responde, y se mantenga explícito lo que sigue pendiente.
+
+Las personas que desempeñan estas funciones necesitan compartir y revisar conocimiento, preservar la procedencia de sus contribuciones y documentar las decisiones. Pueden hacerlo con soportes y herramientas distintos. ¿Qué elementos del trabajo deben mantenerse íntegros aunque cambien esas herramientas? Esta cuestión nos lleva al apartado siguiente.
 
 
 ## Referencias

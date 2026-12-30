@@ -5,9 +5,9 @@ title: "Introducing VALUE"
 language: en
 content_type: chapter
 status: draft
-version: 0.9
+version: 0.10
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-30
 authors: []
 reviewers: []
 summary: "Introduces the identity, purpose, principles and architecture of VALUE for coordinating deliberate value construction, distinguishing methodology, research and supporting technology."
@@ -774,6 +774,118 @@ To authorise the test, outstanding material questions would need to be resolved,
 If new information challenges an assumption on which the alternative materially depends, it is legitimate to reopen analysis of the hypothesis or system, reconsider the recorded decision, defer it or decide not to continue. The reasons and scope of the review should be made explicit.
 
 Understanding decision gates enables us to distinguish which work warrants undertaking from what would merely be possible to undertake. But the gate does not decide on its own. Who contributes knowledge, who verifies claims, who facilitates work, who may decide and who is accountable for execution? The next section addresses roles and responsibilities in a VALUE intervention.
+
+
+## 8.7 Roles and responsibilities in a VALUE intervention
+
+### The people who underpin methodological work
+
+The decision gates examined in Section 8.6 help identify what needs to be substantiated when deciding on the next action. But people are the ones who contribute knowledge, examine claims, guide the work and make decisions. To understand how VALUE is applied, we need to distinguish the functions people perform and the responsibilities they assume.
+
+In Part I we studied the relationships between a system and its [stakeholders](../../../glossary/en/stakeholder.md). A person may influence the operation of a system or be affected by it without belonging to the team exploring a value opportunity. In Chapter 7 we also saw that valuations can differ according to the needs, circumstances and perspectives of the people involved.
+
+These two ideas have important implications for organising work with VALUE. Those with the greatest capacity to influence a decision are not necessarily those who will experience its most significant effects. Someone who knows a task well may contribute essential information about its operation without knowing all its effects on others. And someone who facilitates shared understanding of a situation does not thereby acquire authority to decide which changes should be made.
+
+It is useful in this context to distinguish three aspects.
+
+- **Role:** the function a person or team is expected to perform in the work.
+- **Responsibility:** what a person is accountable for, such as the quality of a contribution, the grounds for a decision or the delivery of an agreed activity.
+- **Authority:** the mandate that permits a specific decision or authorisation of an action within defined limits.
+
+This distinction helps explain why listing team members is not sufficient. One person may assume several functions, and one function may require the contributions of several people. A job title does not automatically establish which responsibilities or authority have been agreed for a particular intervention.
+
+### The six minimum roles in VALUE
+
+The [integrated VALUE design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) identifies six groups of minimum roles. The following table develops their contributions, responsibilities and limits.
+
+| Role | Contribution and responsibility | Distinction and limit |
+|---|---|---|
+| **Sponsor / decision owner** | Defines the challenge and is accountable for the decision. Helps make explicit the purpose, scope, criteria, conditions of the engagement and grounds for decisions for which they are responsible. | Being a sponsor does not in itself establish authority to authorise a particular intervention. If that authority belongs to another person or body, or has yet to be confirmed, this must be stated in A1 and A6. |
+| **VALUE facilitator** | Guides the process, safeguards its rigour and traceability, helps integrate perspectives and makes disagreements, assumptions and knowledge gaps visible. | Facilitating the work is not equivalent to deciding, verifying all the evidence independently or taking accountability for execution. |
+| **Domain and operational participants** | Contribute specialist knowledge or knowledge gained through experience of the system's operation; challenge the model and help examine constraints, assumptions and alternatives. | Experience does not automatically turn an inference into an observation or confer decision authority. Differences of interpretation and their grounds need to be open to examination. |
+| **Affected people / users / customers** | Contribute, when appropriate, their needs, experiences and relevant evidence to help understand what different people value, under which conditions and what effects they may experience. | One person's participation does not guarantee representation of an entire group, confer decision authority or establish accountability for execution. Their experience is not a demonstration of causation either. |
+| **Execution owner** | Is accountable for the plan, adoption, risks and monitoring of the intervention when it is authorised. Makes action owners, activity status, deviations and matters requiring review explicit. | Identifying a potential owner or developing a plan does not authorise ACT. Executing planned activities does not in itself demonstrate value construction. |
+| **Analytical or AI support** | Performs bounded tasks, such as organising information, identifying gaps or helping document analysis, retaining the provenance of contributions and their human review and verification. | An AI output is not in itself evidence of the facts it describes. An AI system cannot assume human accountability for deciding or executing. Nor does performing analysis confer decision authority. |
+
+The six groups do not represent six mandatory separate job positions or exclude other functions relevant to a particular case. Their purpose is to make the contributions and responsibilities underpinning the work visible.
+
+In particular, contributing knowledge needs to be distinguished from responsibility for verifying the claims included in the records. One participant may report a difficulty they have experienced; another may examine the relationship between that difficulty and a constraint on the system using information to which they have legitimate access. Verification requires identifying who has the appropriate knowledge, access and accountability to review the particular claim and its grounds. The facilitator can help coordinate that review but does not automatically replace the person who needs to carry it out.
+
+### Understanding the perspectives of affected people
+
+Participation by affected people is particularly relevant because the value we seek to construct cannot be understood solely from the objectives of those promoting an intervention.
+
+For example, in an organisation, an alternative might seem attractive because it facilitates the coordination of a process. However, to examine its potential contribution to value, we would also need to understand the needs of those using the service, the tasks performed by the professionals involved and the effects the change might have on each group. Improvement in one aspect of operation does not establish that everyone will benefit.
+
+Domain participants, the facilitator and the decision owner contribute to understanding those perspectives, but we cannot assume that any of them can speak on behalf of all affected people. Nor does an individual's account of their experience automatically apply to an entire group.
+
+Listening to affected people and examining their experience may help identify previously unconsidered needs, revisit the framing of an opportunity or clarify the criteria applicable to a decision. This knowledge is incorporated into the work with due regard for its scope, provenance, privacy and representativeness. It is not equivalent to establishing a causal relationship or transferring accountability for deciding or executing to those people.
+
+### Combining roles without losing clarity
+
+A small team can combine roles without adopting a complex organisational structure. One person may facilitate the work and provide analytical support. A person with domain knowledge may also coordinate an intervention if that responsibility is assigned and the corresponding mandate established. The sponsor may own a decision when their authority to make it has been confirmed.
+
+These combinations may be appropriate, but they do not make the functions interchangeable. For example, if the person facilitating the work also performs an analysis, that second contribution and who can examine its resulting claims should be identified. If the same person proposes an alternative and has the authority to decide about it, the grounds for the decision and the limits of their authority still need to be explicit.
+
+To examine a possible allocation of functions, it is useful to ask four questions:
+
+1. Who contributes knowledge of the system and who may be affected by the transformations under consideration?
+2. Who examines the relevant claims and the evidence on which they rest?
+3. Who holds the mandate to make the specific decision or authorise the next action?
+4. Who is accountable for the agreed work and, if execution is authorised, its plan, adoption, risks and monitoring?
+
+The answers do not depend on achieving a given number of people, but on clearly identifying accountability, enabling contributions to be reviewed and ensuring that each action respects the agreed mandate and conditions. When the rules applicable to the case require additional review or reserve a decision for a specific authority, combining roles does not permit those conditions to be bypassed.
+
+The [artefact master specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) allow this information to be retained in the records with which we are already familiar.
+
+| Record | Information relevant to identifying accountability |
+|---|---|
+| A1 | The engagement, stakeholders, criteria, agreed conditions and decision owner. |
+| A3 | The provenance of contributions to the model, different perspectives, and gaps or disagreements requiring examination. |
+| A5 | The sources and authorship of evidence, its limitations, verification status and reviewer. |
+| A6 | The decision authority, grounds for the decision, mandate and authorised scope of the next action. |
+| A7 | The owners of each activity, its conditions and status, risks, deviations and monitoring of the plan. |
+
+There is no need to create another artefact to identify these functions. Each record also retains its accountable owner, authorship and contributions, which do not necessarily correspond to the same person. This makes it possible to reconstruct who formulated a claim, who contributed information, who reviewed it and how it came to inform a decision.
+
+### Application: different perspectives in the clinic
+
+Let us return to the [fictional outpatient clinic case](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041). We want to understand delays in access to appointments and examine how to improve timely access while preserving quality, existing clinical priorities and a sustainable workload. The cause of the delays has not been established.
+
+To guide this work, we need to understand the contributions of people participating in the process and of those who may experience its effects.
+
+| Perspective or function | Contribution to understand | Limit |
+|---|---|---|
+| Patients and carers | Experiences of access, uncertainties and needs, sought when appropriate and with due regard for privacy. | Do not attribute a particular experience to all patients or assume permission to access clinical data. |
+| Reception and administration | Knowledge of appointment management and coordination, records and possible incidents. | Do not attribute causes to incidents without evidence or delegate clinical decisions. |
+| Healthcare professionals and clinical safeguard function | Knowledge of healthcare constraints and the conditions needed to preserve existing clinical criteria. | Participating in the study does not authorise changing clinical priorities or executing an intervention. |
+| Management and operations | Knowledge of engagement conditions, resources and decisions; a possible sponsorship function. | The competent authority to authorise an eventual test needs to be formally identified. |
+| Appointment process coordination | Knowledge of the process and potential operational accountability for the plan if assigned and authorised. | ACT has not begun and operational preparations have not been authorised. |
+
+In a hypothetical situation, these perspectives might be joined by a person who facilitates the study and supports the analysis. They could help relate questions about the process to available information, document divergent perspectives and make matters requiring review visible. They could not replace the professionals' knowledge, affected people's experiences or the mandate of the appropriate decision authority with their own interpretation.
+
+The allocation of functions in this example does not represent actual appointments, permissions or activities performed. It helps examine which knowledge and responsibilities would be necessary, which might be combined and which matters remain outstanding before an eventual intervention.
+
+### Learning activity
+
+Imagine, as a variant of the fictional case, a team consisting of an operations representative, a person combining facilitation and analytical support, and another person familiar with appointment process coordination. Patients and carers, reception and administration staff and clinical representatives may be consulted where relevant and permitted.
+
+Authority to authorise execution has not been formally confirmed. An AI tool has summarised information that has not yet been checked.
+
+1. Which functions can be combined in this team, and what contributions can its members and the other people consulted make?
+2. Who should verify the material claims in the summary, and how should the review be recorded?
+3. Who could make a decision, and who would be accountable for eventual execution?
+4. Which perspectives, responsibilities or mandates require confirmation? Which activities cannot legitimately begin?
+
+**Reasoned answer.** The person facilitating the work may also perform analytical support tasks, keeping both functions and contributions explicit. The person familiar with the appointment process can contribute to the model and examine claims within their domain. Affected people, reception and administration staff and healthcare professionals may contribute relevant perspectives, respecting their different areas of knowledge and the conditions of participation.
+
+Material elements of the AI-produced summary must be checked by a person with relevant knowledge and legitimate access to the sources. A5 should document its provenance, limitations and review status. An AI-generated claim cannot be presented as an observation of the system without verification.
+
+The operations representative may help formulate or substantiate a decision within the relevant engagement, but their specific authority must be established in A1 and A6. The person familiar with coordination could take operational accountability for a plan if expressly assigned that responsibility and given the relevant mandate. Nothing in the example establishes that such an appointment or authorisation already exists.
+
+The perspectives that need to be incorporated, review responsibilities, safeguards, accountability for an eventual plan and the competent authority should be confirmed. Work to understand the situation may continue within the current mandate. Execution or unauthorised operational preparations must not begin. Other combinations of functions may be proposed provided it is clear who contributes, who checks, who decides and who is accountable, and what remains outstanding.
+
+The people performing these functions need to share and review knowledge, retain the provenance of their contributions and document decisions. They can do so using different media and tools. Which elements of the work need to remain intact even when those tools change? This question leads to the next section.
 
 
 ## References

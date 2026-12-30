@@ -1,8 +1,8 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.26  
-**Date:** 2026-12-28  
+**Version:** 0.27  
+**Date:** 2026-12-30  
 **Status:** §§2.1–2.7 APPROVED BY OWNER; documentary and design PASS, drafting explicitly authorised. Three paired methodological terms and four internal methodological references registered. First paired manuscript unit authorised; editorial acceptance, final illustration production and publication not yet approved.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 7 didactic design precedent](TV_CH_07_DIDACTIC_DESIGN_v0.1.md), [source authority reconciliation](TV_VALUE_SOURCE_AUTHORITY_RECONCILIATION_v0.1.md).
@@ -2155,3 +2155,13 @@ Dirección indicó expresamente «Apruebo 8.5» tras revisar los manuscritos ES/
 **Control editorial:** relectura bilingüe con cobertura de OA8.6 y secuencia del diseño; siete subtítulos, tres tablas y cuatro enlaces nuevos por idioma; 8/8 destinos y anclas verificados contra la base. Cuerpo autocontenido, bibliografía y texto anterior intactos salvo versión de front matter. No se introducen nuevos términos, fuentes, códigos internos de investigación, versiones documentales visibles ni nombres de herramientas prematuros. No se anticipa la alternativa concreta de capítulos posteriores ni se declaran resultados, autorización o umbrales reales. 47 pares de términos y 17 obligaciones de transferencia OPEN sin cambios. C8-ILL-PROP-04 conserva el diseño aprobado; producción, revisión visual e ID definitivo pendientes.
 
 **Disposición:** v0.9 candidato ES/EN de §8.6 para revisión de Dirección antes de 8.7. Sin cambios en fuentes, metodología, glosario, bibliografía, arquitectura o publicación. / Paired v0.9 manuscripts awaiting review of §8.6; no autonomous illustration production or subsequent section approval.
+
+### Owner approval of §8.6 and paired manuscript §8.7 / Aprobación de §8.6 y manuscritos de §8.7 — 2026-12-30
+
+Dirección indicó «Aprobado» en respuesta a la entrega de §8.6 en los manuscritos ES/EN v0.9, commit `4f6b3f4879c0ab0bbeb0198a4d0a63c2fba20cf8`. Queda aprobado el texto de §8.6 y se continúa con §8.7 conforme al flujo de revisión por apartados. La aprobación no se extiende a figuras definitivas ni unidades todavía no revisadas. / Owner approved §8.6 in the paired v0.9 manuscripts; progression to the next unit follows the agreed editorial workflow.
+
+**Manuscritos v0.10 ES/EN:** incorporación de §8.7 según diseño aprobado en §2.3.7. Se distinguen los seis grupos mínimos de roles del Lifecycle §9, función, responsabilidad y autoridad, pluralidad de perspectivas, verificación humana de afirmaciones materiales y límites de aportaciones de IA; combinación explícita de funciones y trazabilidad mediante A1/A3/A5/A6/A7; aplicación a las perspectivas documentadas de la clínica; equipo pequeño hipotético con microactividad y respuesta razonada. La autoridad no se deduce del cargo, la participación no implica representatividad universal ni mandato, y la ejecución no se inicia sin permiso expreso. Transición a §8.8 sin presentar herramientas específicas prematuramente.
+
+**Control editorial:** relectura bilingüe con cobertura de OA8.7, seis subtítulos, tres tablas y cuatro enlaces nuevos por idioma; 8/8 destinos y anclas verificados contra la base. Cuerpo autocontenido, bibliografía y texto anterior intactos salvo versión y fecha de actualización de front matter. No se introducen nuevos términos, fuentes, códigos internos de investigación, versiones documentales visibles, nombres de herramientas prematuros ni nueva matriz de responsabilidades. Caso explícitamente hipotético, sin opción anticipada, nombramiento, permiso o resultado real. 47 pares de términos y 17 obligaciones de transferencia OPEN sin cambios. No se propone figura autónoma para §8.7, según diseño aprobado.
+
+**Disposición:** v0.10 candidato ES/EN de §8.7 para revisión de Dirección antes de 8.8. Sin cambios en fuentes, metodología, glosario, bibliografía, arquitectura o publicación. / Paired v0.10 manuscripts awaiting review of §8.7; no subsequent section approval.
