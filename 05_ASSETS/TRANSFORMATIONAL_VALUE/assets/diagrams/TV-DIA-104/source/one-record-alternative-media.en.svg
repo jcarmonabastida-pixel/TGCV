@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="860" viewBox="0 0 1100 860" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">One record, different media and representations</title>
+<desc id="desc">One identified A2 record is shown as the common content of two alternative media, manual and digital, rather than two authoritative records. A summary view and capture template refer to the same record and version.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="860" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">One record, different media and representations</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="125" width="1020" height="104" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="160" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">A2 · Value opportunity record</text>
+<text x="550.0" y="191" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">One identity and one controlled reference version</text>
+<text x="550" y="259" text-anchor="middle" font-size="22" font-weight="500" fill="#52616B">Status · accountable person · sources · links · history and limits</text>
+<path d="M550 270 V289 H290 V303 M550 289 H810 V303" fill="none" stroke="#52616B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="303" width="500" height="440" rx="12" fill="#FFFFFF" stroke="#176B78" stroke-width="1.6"/>
+<rect x="560" y="303" width="500" height="440" rx="12" fill="#FFFFFF" stroke="#176B78" stroke-width="1.6"/>
+<text x="290" y="340" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Alternative media</text>
+<text x="810" y="340" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Ways to consult and capture</text>
+<rect x="60" y="373" width="460" height="134" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="290.0" y="408" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Manual medium</text>
+<text x="290.0" y="439" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Record sheet and traceable references</text>
+<text x="290" y="538" text-anchor="middle" font-size="26" font-weight="600" fill="#176B78">OR</text>
+<rect x="60" y="555" width="460" height="134" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="290.0" y="590" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Digital medium</text>
+<text x="290.0" y="621" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Same data and references</text>
+<text x="290" y="721" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Not two authoritative records</text>
+<rect x="580" y="373" width="460" height="134" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="810.0" y="408" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Summary view</text>
+<text x="810.0" y="439" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Refers to the same record and version</text>
+<rect x="580" y="555" width="460" height="134" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="810.0" y="590" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Capture template</text>
+<text x="810.0" y="621" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Helps develop the same record</text>
+<text x="810" y="721" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Not competing sources of truth</text>
+<text x="550" y="783" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Changing medium or view does not itself change evidence, status or acceptance.</text>
+</g></svg>

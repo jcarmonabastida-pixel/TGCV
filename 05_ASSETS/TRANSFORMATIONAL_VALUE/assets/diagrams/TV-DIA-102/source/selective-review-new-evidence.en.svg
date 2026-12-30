@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1020" viewBox="0 0 1100 1020" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Selective review in light of new evidence</title>
+<desc id="desc">An assumption about record coverage is confronted with hypothetical new information that some request states cannot be reconstructed. A5 records the limitation; examining dependencies may prompt revisiting questions and the same VSM in A2/A3 and, if dependent on the assumption, A4 hypotheses or an A6 decision. Identities, versions, sources and reasons are retained. The work may continue investigating, be revisited, deferred or stopped without authorising execution.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="1020" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Selective review in light of new evidence</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="550" y="125" text-anchor="middle" font-size="23" font-weight="500" fill="#9C542F">Hypothetical teaching variant · not observations from an actual clinic</text>
+<rect x="40" y="157" width="500" height="144" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="290.0" y="192" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Before · provisional assumption</text>
+<text x="290.0" y="223" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">The records would allow request states to be</text>
+<text x="290.0" y="251" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">reconstructed.</text>
+<rect x="560" y="157" width="500" height="144" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="810.0" y="192" text-anchor="middle" font-size="24" font-weight="600" fill="#9C542F">Hypothetical new information</text>
+<text x="810.0" y="223" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Some states cannot be reconstructed from</text>
+<text x="810.0" y="251" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">that source.</text>
+<rect x="40" y="327" width="1020" height="94" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="362" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">A5 · Update evidence and limitation</text>
+<text x="550.0" y="393" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Record provenance and scope; test the assumption</text>
+<text x="550" y="460" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Examine what depends on that assumption</text>
+<path d="M204 469 V485" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<rect x="40" y="487" width="328" height="168" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="204.0" y="522" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A2 / A3</text>
+<text x="204.0" y="553" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Revisit questions and the</text>
+<text x="204.0" y="581" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">same VSM if they depend on</text>
+<text x="204.0" y="609" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">coverage.</text>
+<path d="M550 469 V485" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<rect x="386" y="487" width="328" height="168" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="522" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A4</text>
+<text x="550.0" y="553" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Reconsider hypotheses if the</text>
+<text x="550.0" y="581" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">assumption affects them.</text>
+<path d="M896 469 V485" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<rect x="732" y="487" width="328" height="168" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="896.0" y="522" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A6</text>
+<text x="896.0" y="553" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">If a prior decision exists,</text>
+<text x="896.0" y="581" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">reconsider it if it depends on</text>
+<text x="896.0" y="609" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">the information.</text>
+<rect x="40" y="677" width="1020" height="94" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="712" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">History of all changed records</text>
+<text x="550.0" y="743" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Identity · versions · source · accountable person · date · reason</text>
+<rect x="40" y="795" width="1020" height="94" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="550.0" y="830" text-anchor="middle" font-size="24" font-weight="600" fill="#9C542F">Next justified action</text>
+<text x="550.0" y="861" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Continue investigating, revisit, defer or stop</text>
+<text x="550" y="930" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Reviewing dependencies implies neither causality nor ACT authorisation.</text>
+</g></svg>

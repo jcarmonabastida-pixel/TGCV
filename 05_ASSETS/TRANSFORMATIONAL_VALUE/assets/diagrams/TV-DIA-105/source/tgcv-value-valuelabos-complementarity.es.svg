@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="825" viewBox="0 0 1100 825" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Investigación, método y ecosistema: complementariedad y límites</title>
+<desc id="desc">Tres ámbitos separados: TGCV estudia transformaciones y contrasta hipótesis, VALUE organiza la intervención y ValueLabOS apoya aplicación y evaluación. La articulación entre investigación y método está por contrastar; el ecosistema no es requisito y ninguno demuestra causalidad por sí solo.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="825" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Investigación, método y ecosistema: complementariedad y límites</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="550" y="150" text-anchor="middle" font-size="26" font-weight="600" fill="#176B78">Tres ámbitos autónomos con funciones complementarias</text>
+<rect x="40" y="184" width="326" height="263" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="203" y="229" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">TGCV</text>
+<text x="203" y="270" text-anchor="middle" font-size="24" font-weight="600" fill="#242B31">Investigación</text>
+<text x="203" y="335" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Estudia posibilidades y</text>
+<text x="203" y="364" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">dinámicas de</text>
+<text x="203" y="393" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">transformación. Formula y</text>
+<text x="203" y="422" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">contrasta hipótesis.</text>
+<rect x="387" y="184" width="326" height="263" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550" y="229" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">VALUE</text>
+<text x="550" y="270" text-anchor="middle" font-size="24" font-weight="600" fill="#242B31">Metodología aplicada</text>
+<text x="550" y="335" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Organiza comprensión,</text>
+<text x="550" y="364" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">diseño, decisión, acción</text>
+<text x="550" y="393" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">autorizada y aprendizaje.</text>
+<rect x="734" y="184" width="326" height="263" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="897" y="229" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">ValueLabOS</text>
+<text x="897" y="270" text-anchor="middle" font-size="24" font-weight="600" fill="#242B31">Ecosistema de apoyo</text>
+<text x="897" y="335" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Facilita aplicación,</text>
+<text x="897" y="364" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">experimentación,</text>
+<text x="897" y="393" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">documentación, evaluación</text>
+<text x="897" y="422" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">y evolución.</text>
+<path d="M366 314 H387" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path d="M713 314 H734" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="472" width="500" height="135" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="290.0" y="507" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">TGCV — VALUE</text>
+<text x="290.0" y="539" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Puente de investigación por contrastar</text>
+<rect x="560" y="472" width="500" height="135" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="810.0" y="507" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">VALUE — ValueLabOS</text>
+<text x="810.0" y="539" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Implementación y apoyo; no requisito</text>
+<rect x="40" y="629" width="1020" height="125" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="550.0" y="664" text-anchor="middle" font-size="24" font-weight="600" fill="#9C542F">Límite compartido</text>
+<text x="550.0" y="695" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Aplicación, resultados o funcionamiento de una herramienta no demuestran por sí solos causalidad</text>
+<text x="550.0" y="723" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">ni validez científica.</text>
+</g></svg>

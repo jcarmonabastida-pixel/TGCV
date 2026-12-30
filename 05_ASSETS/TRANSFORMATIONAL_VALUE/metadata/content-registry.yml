@@ -2062,6 +2062,78 @@ content:
     related:
       - TV-CH-07
 
+  - content_id: TV-DIA-100
+    content_type: diagram
+    title:
+      es: "Arquitectura de VALUE: funciones relacionadas y capacidad objetivo"
+      en: "VALUE architecture: related functions and target capability"
+    sources:
+      es: assets/diagrams/TV-DIA-100/source/value-architecture-functions.es.svg
+      en: assets/diagrams/TV-DIA-100/source/value-architecture-functions.en.svg
+    status: approved
+    related:
+      - TV-CH-08
+
+  - content_id: TV-DIA-101
+    content_type: diagram
+    title:
+      es: "El ciclo VCF y sus artefactos"
+      en: "The VCF lifecycle and its artefacts"
+    sources:
+      es: assets/diagrams/TV-DIA-101/source/vcf-lifecycle-artefacts.es.svg
+      en: assets/diagrams/TV-DIA-101/source/vcf-lifecycle-artefacts.en.svg
+    status: approved
+    related:
+      - TV-CH-08
+
+  - content_id: TV-DIA-102
+    content_type: diagram
+    title:
+      es: "Revisión selectiva ante nueva evidencia"
+      en: "Selective review in light of new evidence"
+    sources:
+      es: assets/diagrams/TV-DIA-102/source/selective-review-new-evidence.es.svg
+      en: assets/diagrams/TV-DIA-102/source/selective-review-new-evidence.en.svg
+    status: approved
+    related:
+      - TV-CH-08
+
+  - content_id: TV-DIA-103
+    content_type: diagram
+    title:
+      es: "Separar la elección de una opción de la autorización de actuar"
+      en: "Separating option selection from authorisation to act"
+    sources:
+      es: assets/diagrams/TV-DIA-103/source/selection-and-authorisation.es.svg
+      en: assets/diagrams/TV-DIA-103/source/selection-and-authorisation.en.svg
+    status: approved
+    related:
+      - TV-CH-08
+
+  - content_id: TV-DIA-104
+    content_type: diagram
+    title:
+      es: "Un mismo registro, diferentes soportes y representaciones"
+      en: "One record, different media and representations"
+    sources:
+      es: assets/diagrams/TV-DIA-104/source/one-record-alternative-media.es.svg
+      en: assets/diagrams/TV-DIA-104/source/one-record-alternative-media.en.svg
+    status: approved
+    related:
+      - TV-CH-08
+
+  - content_id: TV-DIA-105
+    content_type: diagram
+    title:
+      es: "Investigación, método y ecosistema: complementariedad y límites"
+      en: "Research, methodology and ecosystem: complementary roles and limits"
+    sources:
+      es: assets/diagrams/TV-DIA-105/source/tgcv-value-valuelabos-complementarity.es.svg
+      en: assets/diagrams/TV-DIA-105/source/tgcv-value-valuelabos-complementarity.en.svg
+    status: approved
+    related:
+      - TV-CH-08
+
   - content_id: TV-TERM-028
     content_type: glossary_entry
     term:
@@ -2367,6 +2439,7 @@ content:
     # 2026-12-30: owner approved §8.9 (paired v0.12, commit 72c3c66e71de984bbfe11331addee0618405f8eb); paired v0.13 closing units drafted per §§2.5–2.6: one synthetic integrated case, six tasks, two outputs, reasoned solution, nine self-assessment checks, six synthesis insights, twelve reflection questions and transition. Review before chapter-level editorial verification and illustration production; no new terms, references, assets or transfer closures.
     # 2026-12-30: owner approved the v0.13 closing units at a96d3e1708ccdeafc899e8f4c49f33a63e889a8c; textual holistic review and paired v0.14 candidate recorded in metadata/reviews/TV_CH_08_HOLISTIC_EDITORIAL_REVIEW_v0.1.md. Targeted textual and link corrections; no new terms, references, assets, transfer closures or publication approval. Await owner review, graphic production authorisation and integrated acceptance.
     # 2026-12-30: owner accepted the paired v0.14 textual review at 30165d64c6e2851b3c4af47a6a42128ec1397624 and authorised production/review of six ES/EN figure pairs per approved graphic plan; visual approval and chapter closure pending.
+    # 2026-12-30: owner explicitly approved all six illustration pairs and authorised canonical integration of illustrated candidate v0.15 (commit bcd4cc02fd9dc89de430936ab2b9910ff6d2010e). TV-DIA-100–105 approved; chapter remains draft pending final whole-chapter editorial acceptance. Accepted source SVGs and unchanged paired illustrated manuscripts integrated, production evidence retained at the exact candidate commit; consolidated review TV_CH_08_ILLUSTRATED_EDITORIAL_REVIEW_v0.1.md. No closure of transfer obligations, publication or main changes.
 
   - content_id: TV-CASE-001
     content_type: case_study

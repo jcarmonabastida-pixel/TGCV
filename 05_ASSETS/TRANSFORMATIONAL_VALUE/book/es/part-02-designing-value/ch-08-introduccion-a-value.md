@@ -5,7 +5,7 @@ title: "Introducción a VALUE"
 language: es
 content_type: chapter
 status: draft
-version: 0.14
+version: 0.15
 created: 2026-12-28
 updated: 2026-12-30
 authors: []
@@ -272,6 +272,12 @@ El **índice de valor sistémico (IVS)** es una propuesta para evaluar aspectos 
 
 Esta distinción remite a lo aprendido en los apartados 7.5 y 7.7 sobre sostenibilidad, medición y evaluación: disponer de indicadores no equivale a desarrollar capacidades, y medir una propiedad no resuelve automáticamente su valoración. En el capítulo 17 retomaremos estas cuestiones con mayor profundidad.
 
+La figura 8.1 reúne las funciones de la arquitectura metodológica y las distingue de la capacidad que se pretende desarrollar.
+
+![Esquema de VALUE que vincula la construcción de valor a un diseño de conjunto en evolución: propósito, oportunidad, VCF como proceso, VSM como modelo único observado mediante varias vistas, decisiones, posible intervención y resultados esperados. Una zona separada distingue CCV como capacidad objetivo e IVS como medición exploratoria no obligatoria ni validada.](../../../assets/diagrams/TV-DIA-100/source/value-architecture-functions.es.svg)
+
+*Figura 8.1. Arquitectura de VALUE: funciones relacionadas y capacidad objetivo. VALUE relaciona el propósito y la oportunidad de valor con un proceso operativo (VCF) y un modelo compartido del sistema (VSM). Value Architecture es la noción de trabajo que integra estas funciones, mientras CCV representa la capacidad que se pretende desarrollar e IVS una propuesta exploratoria para evaluar aspectos de dicha capacidad. Las relaciones no implican una secuencia lineal ni valor garantizado.*
+
 ### Comprueba tu comprensión
 
 Considera estas tres descripciones del trabajo que podría realizarse en la clínica ficticia:
@@ -503,6 +509,12 @@ Mantener un único A7 permite reconocer la continuidad entre lo propuesto, lo au
 
 El aprendizaje se documenta en A8. Si en la clínica se llegara a una comprensión más fundada de la oportunidad durante la indagación, ese aprendizaje podría utilizarse aunque no se hubiera ejecutado una intervención. Pero no habría resultados observados de una intervención inexistente. Si se realizara una intervención autorizada, interesaría contrastar sus resultados con la intención y los criterios, examinar efectos previstos y no previstos y sus límites de atribución, y decidir qué mantener, adaptar, revisar o detener.
 
+La figura 8.2 permite relacionar la entrada de gobernanza, las seis fases de referencia y los registros canónicos.
+
+![ALIGN, separado del recorrido de seis fases, se asocia a A1; SENSE a A2, CONNECT al modelo evolutivo A3, DESIGN a A4, DECIDE a A6 y LEARN a A8. A5 aporta evidencia transversal, especialmente a diseño y decisión; A7 conecta propuesta, plan autorizado y lo realizado como único artefacto. ACT requiere autorización de ejecución explícita. Revisar, no avanzar o detener son alternativas, y se puede aprender sin ejecutar.](../../../assets/diagrams/TV-DIA-101/source/vcf-lifecycle-artefacts.es.svg)
+
+*Figura 8.2. El ciclo VCF y sus artefactos. ALIGN establece la entrada y gobernanza del VCF. Las seis fases relacionan preguntas y registros de referencia, sin obligar a avanzar. El modelo A3 evoluciona, A5 conserva evidencia durante el ciclo y A7 mantiene una sola identidad desde la propuesta hasta el plan autorizado y el registro de lo efectivamente realizado, si se autoriza y ejecuta.*
+
 ### Comprueba tu comprensión
 
 Considera las siguientes preguntas relativas al estudio de la clínica ficticia. Están deliberadamente desordenadas. Relaciona cada una con el artefacto canónico que mantiene la información pertinente y con su función en el ciclo.
@@ -615,6 +627,12 @@ Retomemos el [caso ficticio de mejora del acceso a citas](../back-matter/bm-06-r
 
 Imaginemos que una revisión legítima y acotada de la calidad de los datos revela que, para determinadas solicitudes, la información registrada no permite reconstruir su situación. El hallazgo es hipotético y se refiere a la aptitud de una fuente de información. No demuestra que exista un bloqueo en un punto determinado ni que una alternativa concreta vaya a reducir las demoras.
 
+La figura 8.3 representa esta revisión selectiva del razonamiento ante la nueva información.
+
+![Una suposición sobre la cobertura de registros se contrasta con nueva información hipotética de estados no reconstruibles. A5 registra la limitación; al examinar sus dependencias se revisan preguntas y el mismo VSM en A2/A3 y, si dependen del supuesto, hipótesis A4 o una decisión A6. Se conservan identidades, versiones, fuentes y motivos. Es posible seguir comprendiendo, revisar, aplazar o detenerse sin autorización de ejecución.](../../../assets/diagrams/TV-DIA-102/source/selective-review-new-evidence.es.svg)
+
+*Figura 8.3. Revisión selectiva ante nueva evidencia. Una nueva información puede cuestionar un supuesto y exigir revisar determinadas preguntas, modelos, hipótesis o decisiones. El retorno es selectivo y conserva procedencia, identidad, versiones y motivos; no obliga a reiniciar el ciclo ni autoriza a ejecutar.*
+
 Podemos examinar las repercusiones de esta información sin reiniciar todo el ciclo.
 
 | Antes de considerar la nueva información | Revisión justificada o cuestión pendiente | Qué conviene conservar |
@@ -722,6 +740,12 @@ Los cuatro actos no constituyen una secuencia adicional de fases ni de puertas. 
 Así, cabe desarrollar una propuesta A7 sin que haya sido autorizada para ejecución. Incluso pueden existir preparativos expresamente autorizados que no habiliten todavía la intervención. El mismo registro permite distinguir el estado de cada actividad: una acción propuesta no es una acción autorizada, y una acción autorizada no es una acción realizada.
 
 **Sin autorización expresa de ejecución, A7 permanece como propuesta y ACT no se inicia.** Cuando corresponde y se obtiene esa autorización, el mismo A7 pasa a recoger el plan de ejecución autorizado. Durante ACT se registra en él el trabajo realizado y sus desviaciones. Ni su aprobación como plan acredita que se haya ejecutado, ni la finalización de las tareas demuestra por sí sola el valor producido.
+
+La figura 8.4 distingue los actos y sus diferentes alcances, manteniendo un único registro A7.
+
+![Registro A6 relacionado con selección, permiso de diseño, permiso expreso de preparativos y permiso expreso de ejecución, sin flechas secuenciales entre estos actos. A7 sigue siendo propuesta sin autorización de ejecución; solo esta autorización habilita ACT dentro de su alcance.](../../../assets/diagrams/TV-DIA-103/source/selection-and-authorisation.es.svg)
+
+*Figura 8.4. Separar la elección de una opción de la autorización de actuar. Selección y autorizaciones de alcance diferente en una decisión VALUE; la ejecución solo puede iniciarse con autorización expresa y dentro de sus límites.*
 
 ### Reformular, aplazar o detener también son decisiones legítimas
 
@@ -966,6 +990,12 @@ Aunque cambie el modo de introducir y consultar la información, los elementos d
 
 La transcripción no implica que la oportunidad haya cambiado, que las preguntas hayan recibido respuesta o que el trabajo haya sido revisado. En particular, la sospecha sobre la coordinación debe conservar su carácter de hipótesis no confirmada. Tampoco puede asignarse un responsable ficticio o dar por realizada una revisión solo para que la representación parezca completa. Una vista resumida puede omitir algunos detalles de un registro completo, pero debe permitir identificar de dónde procede y conservar las incertidumbres pertinentes para no inducir a una interpretación incorrecta.
 
+La figura 8.5 muestra el mismo registro en soportes alternativos y sus formas de consulta y captura.
+
+![Un registro A2 identificado se muestra como contenido común de dos soportes alternativos, manual y digital, no como dos registros maestros. Una vista resumida y una plantilla de captura referencian el mismo registro y su versión.](../../../assets/diagrams/TV-DIA-104/source/one-record-alternative-media.es.svg)
+
+*Figura 8.5. Un mismo registro, diferentes soportes y representaciones. La forma de mantener o consultar un registro puede cambiar sin alterar su significado, siempre que se preserve su identidad, procedencia, estado y trazabilidad. Las vistas y plantillas no crean otras fuentes de verdad.*
+
 ### Herramientas analíticas, inteligencia artificial y revisión humana
 
 El noveno principio de VALUE, presentado en 8.3, establece que la tecnología y la inteligencia artificial apoyan el proceso, pero no sustituyen la verificación, el juicio ni la responsabilidad humana. Esta distinción se aplica tanto a la elaboración de los registros como al análisis del sistema y la exploración de alternativas.
@@ -1026,6 +1056,12 @@ La relación entre los tres ámbitos no representa una cadena de fases por las q
 Sin embargo, la posibilidad de establecer esas relaciones no equivale a demostrar que cada componente de VALUE se deriva de TGCV o que la experiencia de una intervención valida las hipótesis científicas. Para que la experiencia contribuya al contraste de una hipótesis es necesario determinar qué evidencia pertinente proporciona, en qué condiciones se obtuvo y mediante qué diseño de evaluación puede interpretarse.
 
 TGCV conserva su autonomía como programa de investigación y sus preguntas no quedan subordinadas al desarrollo de un producto o a la necesidad de justificar una propuesta metodológica. VALUE, por su parte, puede utilizarse para organizar una intervención sin que las hipótesis científicas abiertas de TGCV hayan sido confirmadas. Y, como vimos en 8.8, el método no depende de la utilización de ValueLabOS.
+
+La figura 8.6 sintetiza las funciones complementarias de los tres ámbitos y los límites de su relación.
+
+![Tres ámbitos separados: TGCV estudia transformaciones y contrasta hipótesis, VALUE organiza la intervención y ValueLabOS apoya aplicación y evaluación. La articulación entre investigación y método está por contrastar; el ecosistema no es requisito y ninguno demuestra causalidad por sí solo.](../../../assets/diagrams/TV-DIA-105/source/tgcv-value-valuelabos-complementarity.es.svg)
+
+*Figura 8.6. Investigación, método y ecosistema: complementariedad y límites. TGCV, VALUE y ValueLabOS cumplen funciones complementarias; el puente científico-metodológico debe contrastarse y la implementación no define ni valida el método.*
 
 ### ¿Qué podría aportar el análisis de las posibilidades de transformación?
 

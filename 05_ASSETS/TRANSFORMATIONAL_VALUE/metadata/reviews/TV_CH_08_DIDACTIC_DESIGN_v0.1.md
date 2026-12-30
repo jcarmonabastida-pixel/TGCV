@@ -1,9 +1,9 @@
 # Chapter 8 — Didactic Design / Capítulo 8 — Diseño didáctico
 
 **ID:** TV-CH-08-DESIGN-001  
-**Version:** 0.32  
+**Version:** 0.33  
 **Date:** 2026-12-30  
-**Status:** §§2.1–2.7 APPROVED BY OWNER; documentary and design PASS, drafting explicitly authorised. Three paired methodological terms and four internal methodological references registered. First paired manuscript unit authorised; editorial acceptance, final illustration production and publication not yet approved.  
+**Status:** §§2.1–2.7 APPROVED BY OWNER; documentary and design PASS, drafting explicitly authorised. Three paired methodological terms and four internal methodological references registered. Paired textual review and six illustration pairs approved by owner; canonical integration authorised. Whole-chapter final editorial acceptance and publication remain pending.  
 **Baseline:** `f9e37881599b24c12eb45dafd0c311cc9b5e7498`; [source map and terminology scope](TV_CH_08_SECTION_SOURCE_MAP_v0.1.md), proposal v0.1; approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 7 didactic design precedent](TV_CH_07_DIDACTIC_DESIGN_v0.1.md), [source authority reconciliation](TV_VALUE_SOURCE_AUTHORITY_RECONCILIATION_v0.1.md).
 
@@ -2207,3 +2207,12 @@ Dirección indicó «Aprobado» en respuesta a la entrega de §8.9 en los manusc
 ### Owner acceptance of textual holistic review and graphic production authorisation / Aprobación de revisión textual y autorización de producción gráfica — 2026-12-30
 
 Dirección respondió «Sí» a la pregunta expresa «¿Apruebas la revisión textual integral para pasar a las ilustraciones?» (candidato pareado v0.14 y revisión TV-CH-08-EDITORIAL-REVIEW-001, commit `30165d64c6e2851b3c4af47a6a42128ec1397624`). Se acepta la revisión textual; se autoriza producir y presentar las seis parejas ES/EN conforme a §§2.4.2–4 y TV-ILLUSTRATION-VALIDATION-001. No equivale a aprobación de las imágenes aún no producidas ni cierre final. Registro de base: 99 diagramas, directorios canónicos TV-DIA-100–105 no existentes (404 frente a la consulta de directorio conocido TV-DIA-099), por tanto rango candidato libre en la base. Los 17 anclajes permanecen OPEN y no se modifica el método, fuentes o glosario. / Textual review accepted, graphic production authorised; visual acceptance and integrated closure outstanding.
+
+
+### Owner approval and canonical integration of illustrations / Aprobación de Dirección e integración de ilustraciones — 2026-12-30
+
+Dirección respondió «Sí» a la pregunta expresa «¿Apruebas las ilustraciones y su integración definitiva en el capítulo 8?» tras recibir los dos manuscritos ilustrados y la galería del candidato `bcd4cc02fd9dc89de430936ab2b9910ff6d2010e` en `review/ch08-illustration-production-001`. Quedan aprobadas las seis parejas Fig. 8.1–8.6 y autorizada su incorporación canónica. No se interpreta esta respuesta como cierre editorial de todo el capítulo, cierre de las 17 obligaciones heredadas, publicación ni autorización de main.
+
+**Recepción y revisión:** la rama canónica permanecía idéntica a `c70b56ad327c7a124db6ec8e03d71feb91185f8c`. Se recuperaron los 30 activos del candidato (12 SVG, 12 PNG y seis láminas); sus identidades Git coinciden con el manifiesto. En salida nueva, los 12 SVG recuperados por identidad de hash reprodujeron exactamente las 12 sumas SHA-256 de los PNG y las seis de las láminas, con librsvg 2.60.0 API nativa, IBM Plex Sans 400/500/600 y salida de 1440 px. Sin cambio ni reinterpretación de los gráficos ya inspeccionados y aceptados. La comprobación de cada texto v0.15 ES/EN recupera literalmente v0.14 al retirar los seis bloques de figura y restaurar el número de versión. Las seis posiciones, pies, alt, 158 enlaces internos a 58 archivos y 66 ocurrencias de anclas explícitas quedan comprobados al nivel de archivo en la referencia candidata. El registro incorpora TV-DIA-100–105 como approved; los manuscritos mantienen status draft hasta aceptación integrada final. Se siguen las prácticas del CH07: SVG originales, manuscritos, registro, informe y manifiesto en rama editorial; PNG, láminas, scripts y evidencia completa conservados en el commit de revisión exacto, sin duplicar binarias. 
+
+**Registro consolidado:** [TV_CH_08_ILLUSTRATED_EDITORIAL_REVIEW_v0.1.md](TV_CH_08_ILLUSTRATED_EDITORIAL_REVIEW_v0.1.md). Control gráfico aceptado por Dirección; cierre de control condicionado a lectura remota tras integración. No se declara validación de la composición del libro/web, CLI rsvg-convert, workflow hospedado o validación científica.

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1100" viewBox="0 0 1100 1100" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Separating option selection from authorisation to act</title>
+<desc id="desc">A6 links to selection, design permission, explicit preparation permission and explicit execution permission, with no sequential arrows between these acts. A7 remains a proposal without execution authorisation; only this authorisation permits ACT within its scope.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="1100" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Separating option selection from authorisation to act</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="125" width="1020" height="102" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="160" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">A6 · Decision and authorised scope</text>
+<text x="550.0" y="191" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Four distinct acts, not a sequence or cumulative permissions</text>
+<rect x="40" y="249" width="500" height="150" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="290.0" y="284" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Option selection</text>
+<text x="290.0" y="315" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Does not itself authorise further activities.</text>
+<rect x="560" y="249" width="500" height="150" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="810.0" y="284" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Design authorisation</text>
+<text x="810.0" y="315" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Permits design development only within its</text>
+<text x="810.0" y="343" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">scope.</text>
+<rect x="40" y="411" width="500" height="150" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="290.0" y="446" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Explicit preparation authorisation</text>
+<text x="290.0" y="477" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Permits only the preparations specified.</text>
+<rect x="560" y="411" width="500" height="150" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="810.0" y="446" text-anchor="middle" font-size="25" font-weight="600" fill="#9C542F">Explicit execution authorisation</text>
+<text x="810.0" y="477" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Authority, scope, resources, conditions,</text>
+<text x="810.0" y="505" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">safeguards and limits.</text>
+<rect x="40" y="595" width="1020" height="280" rx="12" fill="#FFFFFF" stroke="#176B78" stroke-width="2"/>
+<text x="550" y="633" text-anchor="middle" font-size="27" font-weight="600" fill="#176B78">A7 · One record: identity and history</text>
+<rect x="64" y="661" width="472" height="180" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="300.0" y="696" text-anchor="middle" font-size="26" font-weight="600" fill="#176B78">Proposal</text>
+<text x="300.0" y="727" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Without execution authorisation. Design</text>
+<text x="300.0" y="755" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">and preparations only if explicitly</text>
+<text x="300.0" y="783" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">authorised.</text>
+<path d="M550 661 V841" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<rect x="564" y="661" width="472" height="180" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="800.0" y="696" text-anchor="middle" font-size="26" font-weight="600" fill="#9C542F">Authorised plan</text>
+<text x="800.0" y="727" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Only with explicit execution authorisation.</text>
+<text x="800.0" y="755" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Preserve status and record actual delivery if</text>
+<text x="800.0" y="783" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">it occurs.</text>
+<path d="M800 875 V902" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="560" y="908" width="500" height="95" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="810.0" y="943" text-anchor="middle" font-size="24" font-weight="600" fill="#9C542F">ACT · Execution permitted</text>
+<text x="810.0" y="973" text-anchor="middle" font-size="21" font-weight="400" fill="#242B31">Only within the authorised scope</text>
+<rect x="40" y="908" width="500" height="95" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="290.0" y="943" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">ACT does not begin</text>
+<text x="290.0" y="973" text-anchor="middle" font-size="21" font-weight="400" fill="#242B31">Without explicit execution authorisation</text>
+<text x="550" y="1041" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Permitting execution establishes neither actual delivery nor value construction.</text>
+</g></svg>

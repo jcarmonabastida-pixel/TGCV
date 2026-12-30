@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1310" viewBox="0 0 1100 1310" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">El ciclo VCF y sus artefactos</title>
+<desc id="desc">ALIGN, separado del recorrido de seis fases, se asocia a A1; SENSE a A2, CONNECT al modelo evolutivo A3, DESIGN a A4, DECIDE a A6 y LEARN a A8. A5 aporta evidencia transversal, especialmente a diseño y decisión; A7 conecta propuesta, plan autorizado y lo realizado como único artefacto. ACT requiere autorización de ejecución explícita. Revisar, no avanzar o detener son alternativas, y se puede aprender sin ejecutar.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="1310" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">El ciclo VCF y sus artefactos</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="110" width="1020" height="88" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="145" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">ALIGN · Entrada y marco de gobernanza</text>
+<text x="550.0" y="176" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">A1 · Intención de valor</text>
+<rect x="40" y="220" width="630" height="966" rx="12" fill="#FFFFFF" stroke="#176B78" stroke-width="1.6"/>
+<text x="355" y="256" text-anchor="middle" font-size="27" font-weight="600" fill="#176B78">VCF · Seis fases de referencia</text>
+<text x="355" y="288" text-anchor="middle" font-size="22" font-weight="500" fill="#52616B">Progresión no obligatoria</text>
+<rect x="64" y="308" width="582" height="104" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="355.0" y="343" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">SENSE · Percibir y descubrir</text>
+<text x="355.0" y="374" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">A2 · Oportunidad de valor</text>
+<path d="M355 412 V431" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="64" y="435" width="582" height="104" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="355.0" y="470" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">CONNECT · Comprender e integrar</text>
+<text x="355.0" y="501" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">A3 · VSM, un modelo que evoluciona</text>
+<path d="M355 539 V558" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="64" y="562" width="582" height="104" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="355.0" y="597" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">DESIGN · Diseñar alternativas</text>
+<text x="355.0" y="628" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">A4 · Hipótesis y alternativas; propuesta A7</text>
+<path d="M355 666 V685" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="64" y="689" width="582" height="104" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="355.0" y="724" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">DECIDE · Decidir con evidencia</text>
+<text x="355.0" y="755" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">A6 · Decisión y alcance autorizado</text>
+<rect x="64" y="874" width="582" height="104" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="355.0" y="909" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">ACT · Ejecutar y adoptar</text>
+<text x="355.0" y="940" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">A7 · Plan autorizado y registro de lo realizado</text>
+<rect x="64" y="1028" width="582" height="104" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="355.0" y="1063" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">LEARN · Aprender y renovar</text>
+<text x="355.0" y="1094" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">A8 · Aprendizaje</text>
+<path d="M355 793 V810" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="355" y="837" text-anchor="middle" font-size="22" font-weight="600" fill="#9C542F">Solo autorización expresa de ejecución</text>
+<path d="M355 850 V870" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M355 978 V1024" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="355" y="1160" text-anchor="middle" font-size="22" font-weight="500" fill="#52616B">El aprendizaje puede darse sin ACT.</text>
+<rect x="694" y="220" width="366" height="195" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="877.0" y="255" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">A5 · Registro de evidencia</text>
+<text x="877.0" y="286" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Transversal: informa ALIGN, las</text>
+<text x="877.0" y="314" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">fases y sus registros;</text>
+<text x="877.0" y="342" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">especialmente DESIGN y</text>
+<text x="877.0" y="370" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">DECIDE.</text>
+<path d="M684 306 V1134 M677 306 H691 M677 1134 H691 M684 316 H694" fill="none" stroke="#176B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<rect x="694" y="437" width="366" height="158" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="877.0" y="472" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">A3 · VSM evolutivo</text>
+<text x="877.0" y="503" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Se revisa cuando lo requieren</text>
+<text x="877.0" y="531" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">preguntas y evidencias.</text>
+<rect x="694" y="617" width="366" height="312" rx="12" fill="#FFFFFF" stroke="#176B78" stroke-width="1.6"/>
+<text x="877.0" y="652" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A7 · Una identidad y un</text>
+<text x="877.0" y="684" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">historial</text>
+<rect x="709" y="696" width="336" height="90" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="877.0" y="731" text-anchor="middle" font-size="22" font-weight="600" fill="#176B78">DESIGN</text>
+<text x="877.0" y="761" text-anchor="middle" font-size="21" font-weight="400" fill="#242B31">Diseño / propuesta</text>
+<rect x="709" y="801" width="336" height="112" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="877.0" y="836" text-anchor="middle" font-size="22" font-weight="600" fill="#9C542F">ACT · si se autoriza</text>
+<text x="877.0" y="866" text-anchor="middle" font-size="21" font-weight="400" fill="#242B31">Plan autorizado y registro de</text>
+<text x="877.0" y="893" text-anchor="middle" font-size="21" font-weight="400" fill="#242B31">ejecución</text>
+<rect x="694" y="951" width="366" height="235" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="877.0" y="986" text-anchor="middle" font-size="24" font-weight="600" fill="#9C542F">Alternativas legítimas</text>
+<text x="877.0" y="1017" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Revisar, investigar, aplazar o</text>
+<text x="877.0" y="1045" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">detener. No iniciar ACT sin</text>
+<text x="877.0" y="1073" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">permiso; el aprendizaje puede</text>
+<text x="877.0" y="1101" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">cambiar propósito y criterios.</text>
+<text x="550" y="1232" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">El mapa relaciona funciones y registros; no exige completar el recorrido.</text>
+</g></svg>
