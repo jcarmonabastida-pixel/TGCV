@@ -1,7 +1,7 @@
 # Capítulo 9 — Mapa de fuentes, alcance y reconciliación terminológica / Chapter 9 — Source map, scope and terminology reconciliation
 
 **ID:** TV-CH-09-SOURCE-MAP-001  
-**Versión:** 0.2  
+**Versión:** 0.3  
 **Fecha:** 2026-12-30  
 **Estado:** APROBADO POR DIRECCIÓN — mapa de fuentes, alcance y orientación terminológica; autoriza proponer el diseño didáctico, no redacción, registro definitivo de nuevos términos ni publicación.  
 **Baseline:** `23b2e5c8bfbfe1bc2c1bd7c35e2e718d423b66a3` — cierre editorial bilingüe de CH08, v0.15, status approved.  
@@ -165,3 +165,15 @@ Se han reutilizado pasajes acotados ya documentados en los mapas de CH06/CH07, n
 Dirección respondió «Sí» a la solicitud expresa de aprobación de la preparación documental del capítulo 9 para continuar con objetivos de aprendizaje y diseño didáctico. La propuesta aprobada es la v0.1, commit exacto `68bf027d71602fd0fe5edaec74011854ecc5dd55`, blob `bf9d6192205207a1cfc4d6a1820981d4d8edefa7`. Quedan aprobados el alcance estabilizado de los nueve apartados ES/EN, la jerarquía y límites de las fuentes, la orientación de candidatos terminológicos, las obligaciones primarias TR06-01/02 y secundarias TR06-10/15/16, y el tratamiento del caso ficticio. Se mantienen las 17 obligaciones OPEN; ninguna se declara satisfecha por el mapa. No se autoriza el registro de términos adicionales ni el cierre de decisiones metodológicas abiertas. Las fuentes externas se conservan dentro del alcance de los pasajes ya documentados, sin nueva auditoría integral. Las versiones de fuentes metodológicas se custodian en la traza interna y no se muestran como metadata en la bibliografía visible; los nombres de herramientas y técnicas solo se incorporarán con explicación pertinente. Se inicia el [diseño didáctico](TV_CH_09_DIDACTIC_DESIGN_v0.1.md) por §2.1, con propósito y objetivos en ambas lenguas. El diseño particular y la redacción bilingüe se someten a los correspondientes controles y aprobación ulterior; no se autoriza publicación.
 
 Owner approved the source map, its bounded documentary and terminology scope, inherited obligations and guidance for the fictional case. Proceed to the paired purpose and learning objectives proposal, not manuscript drafting or publication. No transfer or methodological design decision is closed by this approval.
+
+
+## 10. Resolución terminológica y registro de aprobación / Terminology decision — 2026-12-31
+
+Dirección respondió «Sí» a la solicitud conjunta explícita de aprobación del diseño de 9.1 y de incorporación al glosario de la definición de trabajo bilingüe de «intención de valor / value intent», presentada en [TV-CH-09-DESIGN-001 §2.3.1](TV_CH_09_DIDACTIC_DESIGN_v0.1.md) v0.3, commit exacto `4d0e137dab905b092df1208dff435a560b033a08`. Verificada ausencia de `TV-TERM-048` en [terminología](../terminology.yml) y [registro de contenidos](../content-registry.yml) en la base indicada, y ausencia de ambas rutas candidatas. Se incorpora el par TV-TERM-048 en ambos registros y las entradas [ES — intención de valor](../../glossary/es/intencion-de-valor.md) y [EN — value intent](../../glossary/en/value-intent.md), con definición y distinciones aprobadas sin cambios:
+
+- **ES:** Orientación explícita y revisable del esfuerzo de construcción de valor que establece qué se pretende conseguir, para quién, con qué criterios, dentro de qué alcance y restricciones, y qué decisión se pretende fundamentar y bajo qué autoridad.
+- **EN:** Explicit, revisable orientation of a value-construction effort that establishes what is sought, for whom, according to which criteria, within what scope and constraints, and which decision the work is intended to support and under whose authority.
+
+La definición constituye síntesis de trabajo metodológica VALUE basada en Lifecycle §§4.2–4.3,6 A1 y fichas §3, no cita literal, concepto del Core o validación científica. Distingue la orientación del esfuerzo del artefacto A1 que la documenta, de la oportunidad, de la solución, del valor esperado y de la autorización de ejecución. La definición se introduce en 9.1 y se reutiliza por enlace, sin repetición. Se conservan íntegramente los 47 pares previamente aprobados; el total pasa a 48 pares. Esta nueva entrada se añade a los 23 pares candidatos históricos de §6 (24 pertinentes para el diseño, sin obligar a que CH09 use todos); la primera mención y el registro de capítulo se completarán al autorizar su redacción. No se altera el alcance documental, la bibliografía visible, el caso ni los destinos y estado OPEN de las 17 obligaciones. No se registran otros términos ni se autoriza publicación.
+
+Owner approved the paired methodological working definition and glossary entry in addition to the design of §9.1. Preserve all prior terms, source scope, transfer obligations and approval gates. The canonical glossary and registries are updated as one coordinated editorial change; manuscript first use remains pending.

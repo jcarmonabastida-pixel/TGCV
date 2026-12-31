@@ -2374,6 +2374,18 @@ content:
       es: approved
       en: approved
 
+  - content_id: TV-TERM-048
+    content_type: glossary_entry
+    term:
+      es: "intención de valor"
+      en: "value intent"
+    paths:
+      es: glossary/es/intencion-de-valor.md
+      en: glossary/en/value-intent.md
+    status:
+      es: approved
+      en: approved
+
   - content_id: TV-CH-08
     content_type: chapter
     title:

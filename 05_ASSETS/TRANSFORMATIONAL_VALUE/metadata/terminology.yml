@@ -1394,3 +1394,34 @@ terms:
     related_terms: [TV-TERM-002, TV-TERM-003, TV-TERM-005, TV-TERM-007, TV-TERM-008, TV-TERM-010, TV-TERM-012, TV-TERM-028, TV-TERM-044, TV-TERM-045, TV-TERM-046]
     status: approved
     notes: "Owner-approved bilingual methodological working definition for the book, 2026-12-28; not a new Core ontological definition, scientific validation, or publication approval. Chapter 8 first-use and chapter-record links pending manuscript drafting."
+
+  - term_id: TV-TERM-048
+    concept: value_intent
+    preferred:
+      es: "intención de valor"
+      en: "value intent"
+    definition:
+      es: "Orientación explícita y revisable del esfuerzo de construcción de valor que establece qué se pretende conseguir, para quién, con qué criterios, dentro de qué alcance y restricciones, y qué decisión se pretende fundamentar y bajo qué autoridad."
+      en: "Explicit, revisable orientation of a value-construction effort that establishes what is sought, for whom, according to which criteria, within what scope and constraints, and which decision the work is intended to support and under whose authority."
+    accepted_synonyms:
+      es: []
+      en: []
+    review_status: author_approved
+    avoid_or_distinctions:
+      es:
+        - "La intención de valor orienta la exploración y el juicio posterior; no equivale a la oportunidad, al resultado deseado aisladamente, al valor esperado de una alternativa ni a una solución."
+        - "A1 Value Intent es el artefacto único en que se documenta la intención y sus condiciones, no el concepto mismo. Puede estar en borrador y contener incertidumbres, desacuerdos y condiciones por confirmar. El acuerdo mínimo sobre propósito y autoridad se requiere para aceptar el encargo; mantener un registro no acredita dicho acuerdo."
+        - "Puede revisarse ante cambios pertinentes en conocimientos, contexto, propósitos, criterios o mandato. No equivale a autorización de ejecución ni a valor realizado."
+      en:
+        - "Value intent guides inquiry and subsequent judgement; it is not equivalent to an opportunity, an isolated desired outcome, an alternative's anticipated value or a solution."
+        - "A1 Value Intent is the single artefact documenting the intent and its conditions, not the concept itself. It may be a draft containing uncertainty, disagreements and conditions to confirm. Minimum agreement on purpose and authority is needed to accept the engagement; maintaining a record does not establish such agreement."
+        - "It may be revised in light of relevant changes in knowledge, context, purposes, criteria or mandate. It does not constitute execution authorisation or realised value."
+    first_use_guidance:
+      es: "Introducir como definición de trabajo explícita en 9.1 y enlazar el glosario; aplicar y ampliar en 9.2–9.9 y capítulos posteriores sin repetir la definición. Distinguir del artefacto A1 Value Intent."
+      en: "Introduce as an explicit working definition in 9.1 and link the glossary; apply and develop it in 9.2–9.9 and later chapters without repeating the definition. Distinguish it from the A1 Value Intent artefact."
+    source_and_review:
+      source: "VALUE-STANDARD-ARCH-001 v0.4, 05_ASSETS/Business_Translation/VALUE_METHODOLOGY_LIFECYCLE_001.md, §§4.2–4.3,6 A1; VALUE-ARTIFACT-SPECS-001 v0.1, 05_ASSETS/Business_Translation/VALUE_ARTIFACT_MASTER_SPECS_v0.1.md, §3; TV-CH-09-SOURCE-MAP-001; TV-CH-09-DESIGN-001 §2.3.1 (owner-approved bilingual methodological synthesis, not a verbatim source definition); proposal commit 4d0e137dab905b092df1208dff435a560b033a08."
+      review_status: author_approved
+    related_terms: [TV-TERM-005, TV-TERM-012, TV-TERM-028, TV-TERM-030, TV-TERM-044, TV-TERM-045]
+    status: approved
+    notes: "Owner-approved bilingual methodological working definition for the book, 2026-12-31; not a new Core ontological definition, scientific validation, or publication approval. Chapter 9 first-use and chapter-record links pending manuscript drafting."
