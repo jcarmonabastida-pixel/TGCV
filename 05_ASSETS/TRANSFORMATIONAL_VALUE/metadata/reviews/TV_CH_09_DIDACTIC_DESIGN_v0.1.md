@@ -1,9 +1,9 @@
 # Chapter 9 — Didactic Design / Capítulo 9 — Diseño didáctico
 
 **ID:** TV-CH-09-DESIGN-001  
-**Version:** 0.4  
+**Version:** 0.5  
 **Date:** 2026-12-31  
-**Status:** SOURCE MAP AND §§2.1–2.2, §2.3.1 (9.1) APPROVED BY OWNER; PAIRED VALUE INTENT WORKING DEFINITION AND GLOSSARY ENTRY APPROVED AND REGISTERED; §2.3.2 next; drafting and publication NOT AUTHORISED.  
+**Status:** SOURCE MAP AND §§2.1–2.2, §2.3.1 (9.1) APPROVED BY OWNER; PAIRED VALUE INTENT WORKING DEFINITION AND GLOSSARY ENTRY APPROVED AND VERIFIED; §2.3.2 (9.2) AND ITS CONCEPTUAL ILLUSTRATION PROPOSED FOR OWNER REVIEW; drafting and publication NOT AUTHORISED.  
 **Baseline:** `68bf027d71602fd0fe5edaec74011854ecc5dd55`; [source map](TV_CH_09_SECTION_SOURCE_MAP_v0.1.md) v0.1 approved by owner «Sí», approval recorded in v0.2.  
 **Governing documents:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 8 didactic design](TV_CH_08_DIDACTIC_DESIGN_v0.1.md), [source authority reconciliation](TV_VALUE_SOURCE_AUTHORITY_RECONCILIATION_v0.1.md).
 
@@ -341,3 +341,158 @@ La propuesta satisface OA9.1 y conserva el título aprobado y la secuencia §2.2
 Dirección respondió «Sí» a la solicitud expresa y conjunta «¿Apruebas el diseño de 9.1 y la incorporación de la definición de intención de valor al glosario?» (propuesta §2.3.1 v0.3, commit `4d0e137dab905b092df1208dff435a560b033a08`, blob `6f1e6cc523c6f4462c9fd1562e43691fa41e0cc4`). Quedan aprobados el propósito, la secuencia didáctica, la formulación de ALIGN, la microactividad, la reutilización terminológica y la decisión razonada de no crear figura autónoma para 9.1, así como la formulación bilingüe de trabajo y su incorporación al glosario como concepto metodológico VALUE distinto del registro A1. No se alteran objetivos, estructura o fuentes metodológicas. El registro de aprobación de la propuesta histórica y la alta se reconcilian con [mapa de fuentes §10](TV_CH_09_SECTION_SOURCE_MAP_v0.1.md).
 
 **Alta coordinada:** `TV-TERM-048` verificado libre en terminología y registro de contenidos de la base indicada; ambas rutas libres. Se añaden [entrada ES](../../glossary/es/intencion-de-valor.md), [entrada EN](../../glossary/en/value-intent.md), [registro terminológico](../terminology.yml) y [registro de contenidos](../content-registry.yml). Se conservan exactamente las definiciones y tres distinciones ES/EN aprobadas, con clasificación de definición de trabajo metodológica, no definición formal Core o validación. 48 pares aprobados tras la incorporación; los 47 anteriores permanecen intactos. Se introducirá la definición y su enlace en el manuscrito de 9.1 cuando se autorice su redacción. Esta aprobación no autoriza el manuscrito, figuras, publicación ni nuevas entradas adicionales. Se continúa con §2.3.2 (9.2).
+
+
+### 2.3.2 — §9.2 Definir propósito y decisión que debe fundamentarse / Defining the purpose and the decision to be supported
+
+**Estado / Status:** PROPUESTA PARA APROBACIÓN DE DIRECCIÓN — 2026-12-31. [Mapa de fuentes](TV_CH_09_SECTION_SOURCE_MAP_v0.1.md) §9.2; §§2.1–2.2 y 9.1 aprobados. Definición bilingüe de intención de valor y cuatro archivos de glosario/registros aprobados y verificados, junto con diseño y mapa, en commit `b13410e9ecd7a900f3b881f80d9a77c56dc64908` (6/6 contenidos exactos, rama idéntica; 48 pares terminológicos, sin cambiar los 47 anteriores). Esta unidad propone diseño didáctico, no redacción o producción gráfica.
+
+#### Propósito y evidencia / Purpose and learning evidence
+
+**ES:** Enseñar al lector a convertir un reto, una necesidad, una aspiración o una petición prematura de solución en una orientación de trabajo que precise qué decisión se quiere fundamentar. Distinguir la razón de existencia declarada o atribuida del sistema de interés de sus funciones, qué resultado se desea mejorar o preservar, qué propósito tiene el encargo para comprender y decidir, qué pregunta debe responder y qué conocimiento sería necesario para respaldar la respuesta. Formular la pregunta de decisión de modo abierto y proporcionado, sin confundir la utilidad del trabajo con el éxito de una intervención ni atribuir autoridad a quien expresa una necesidad.
+
+**EN:** Teach readers to turn a challenge, need, aspiration or premature solution request into a direction for the work that specifies which decision is to be supported. Distinguish the declared or attributed reason for the system of interest's existence from its functions, which outcome is to be improved or preserved, the purpose of the engagement in understanding and deciding, which question it should answer, and which knowledge would be needed to support that answer. Frame an open, proportionate decision question without confusing the usefulness of the work with the success of an intervention or assuming that the person expressing a need has decision authority.
+
+**OA9.2 (aprobado, sin modificación):** Formular el propósito del trabajo y la decisión que debe fundamentarse a partir de un reto, una necesidad o una aspiración, distinguiendo el propósito del sistema, el resultado deseado y la información necesaria para decidir, sin convertir una solución propuesta en el objetivo del encargo. / Formulate the purpose of the work and the decision it should support from a challenge, need or aspiration, distinguishing the system's purpose, the desired outcome and the information needed for that decision, without turning a proposed solution into the objective of the engagement.
+
+**Evidencia de aprendizaje / proposed evidence of learning:** Reformular una petición de solución en una pregunta de decisión que permita considerar alternativas, incluida la posibilidad de no intervenir; identificar qué comprensión falta y distinguir el encuadre A1 de la caracterización posterior A2. / Reframe a solution request as a decision question that permits alternatives, including no intervention; identify gaps in understanding and distinguish the A1 framing from subsequent A2 characterisation.
+
+**Aportación adicional respecto de 9.1:** 9.1 explica por qué orientar el trabajo antes de prescribir. 9.2 enseña **cómo formular su propósito y alcance decisorio**. La tesis no consiste en volver a definir la intención de valor (se enlaza su entrada), sino en componer su componente de propósito, decisión e información pendiente de forma razonada. Se conecta con el propósito que orienta la selección del sistema en CH01 §1.2 y con la valoración contextual de CH06–07. Los actores y sus perspectivas se desarrollan en 9.3, los criterios operacionales en 9.4, fronteras y condiciones en 9.5, autoridad y responsabilidades en 9.6, el registro A1 completo en 9.7 y G0 en 9.8.
+
+#### 1. Secuencia interna y tratamiento didáctico / Internal progression
+
+| Unidad interna ES / EN | Desarrollo propuesto y control de profundidad |
+|---|---|
+| Distinguir el propósito del sistema del propósito del encargo / Distinguishing the system's purpose from the engagement's purpose | Recuperar el sistema de interés desde CH01: CH01 §1.2 distingue propósito del sistema (razón de existencia declarada o atribuida), función (actividad o contribución) y objetivos (resultados perseguidos); ninguno equivale al propósito del análisis. No atribuir una intención psicológica al sistema en abstracto ni una misión oficial al caso. En la clínica, se puede atribuir al proceso administrativo el propósito de facilitar el acceso organizado a las citas programadas; sus funciones comprenden gestionar solicitudes, priorizarlas conforme a reglas y asignar/comunicar citas. El propósito del encargo es comprender las demoras y fundamentar una actuación, no sustituir el propósito clínico/asistencial. Verificar qué diferencia es relevante para el trabajo, sin construir el VSM. |
+| Separar reto, resultado deseado y propósito del trabajo / Separating challenge, desired outcome and purpose of the work | Una señal, necesidad o aspiración explica por qué se inicia el encuadre; el resultado deseado hace comprensible qué mejora se busca o condición se pretende preservar; el propósito del trabajo especifica qué comprensión, contraste o fundamento se quiere obtener. Mostrar que «implantar una herramienta» describe un medio candidato, «mejorar el acceso oportuno preservando calidad» describe una mejora deseada con condiciones, «comprender las demoras para fundamentar qué actuación procede» describe el propósito del trabajo. Un encargo puede ser útil aunque concluya que no hay justificación para actuar; esto no acredita que el resultado deseado haya ocurrido. Se puede partir de una aspiración positiva, no solo de un problema. |
+| Formular la pregunta de decisión / Formulating the decision question | Identificar qué decisión concreta se pretende apoyar, respecto a qué ámbito, quién debe poder adoptarla y qué alternativas de siguiente actuación deben seguir abiertas (continuar investigando, intervenir, probar con autorización específica, aplazar o no cambiar). En una pregunta pueden expresarse el resultado buscado y condiciones a preservar, sin prescribir cuál es el cambio. Mostrar diferencias entre una pregunta operativa («¿qué herramienta instalamos?»), una pregunta puramente diagnóstica («¿por qué hay demoras?») y una pregunta de decisión que aprovecha el conocimiento sin prejuzgar la respuesta («¿qué actuación, si alguna, está justificada...?»). No excluir peticiones legítimas con decisiones ya limitadas: si una solución es un requisito realmente vinculante o existe una decisión previa, explicitar qué está decidido, quién y por qué, y qué margen de investigación o decisión queda; no inventar alternativas inviables ni ocultar la restricción. No convertir una referencia orientativa en requisito ni presuponer la autoridad de quien formula la petición. |
+| Precisar para qué necesitamos comprender / Clarifying why we need to understand | De la pregunta de decisión a qué conocimiento sería necesario para responderla: qué diferencias en acceso importan, qué condiciones podrían influir en demoras, cuáles son alternativas relevantes a nivel de decisión, qué referencia permitirá comparar después y qué información falta. Introducir proporcionalidad: no acumular datos por sí mismos; señalar las preguntas prioritarias para el propósito, sus límites y la incertidumbre que impediría justificar una actuación. Expresar las tres cuestiones de encuadre exigidas por el caso (posible camino crítico, estacionalidad de volumen y relación demanda–capacidad–restricciones) como líneas iniciales por explorar, sin análisis, datos, horizonte específico de SENSE ni conclusión. El criterio de suficiencia del trabajo y sus fuentes se revisarán a medida que se conozca la situación; no decidir todavía método de evaluación o construir A2. |
+| Integrar el encuadre y comprobar su neutralidad / Integrating the framing and checking its openness | Proponer una práctica breve y adaptable (no técnica o plantilla obligatoria): reconocer qué suscita el trabajo, identificar propósito atribuido o declarado del sistema y diferenciar sus funciones, resultado buscado y propósito del encargo, formular pregunta de decisión, señalar quién debe decidir y qué falta por comprender; comprobar si se han confundido medios, resultados y decisiones o excluido a afectados por su perspectiva. Integrar en A1 como encuadre preliminar; las señales contextualizadas, fuentes, diagnóstico y preguntas detalladas de descubrimiento pertenecen a A2. Si los resultados deseados son disputados, hacer visible la diferencia, no resolverla con una formulación única impuesta. Transición: ¿quiénes deben participar y qué perspectivas podrían cambiar la pregunta o los criterios? (9.3). |
+
+No se propone una secuencia universal de pasos ni una nueva técnica denominada. La práctica de reformular se explica desde el razonamiento y se adapta al caso; no requiere software ni plantilla adicional. No se repite la definición de intención de valor: se enlaza la entrada aprobada.
+
+#### 2. Aplicación conductora / Guiding application
+
+**Continuidad del caso.** Caso ficticio de la clínica, C §§2.1–2.4,4 (blob `8959089a7d9b3ec316137453737476fa85059c14`), y pasaje específico «Relación con A1» de §5 para las tres cuestiones de encuadre. 9.1 ya comparó una petición hipotética de herramienta con una formulación preliminar orientada por el valor, sin diagnosticar. Aquí se descompone ese segundo encuadre para aprender a formular el propósito y decisión. Los enunciados refinados son síntesis didácticas, no nuevo hecho, acuerdo formal, observación ni A1 aceptado. La misión oficial y autoridad real de una clínica no constan en la fuente; el propósito del proceso se infiere razonablemente de su función descrita, y se rotula como propósito atribuido al proceso del escenario, no confundido con sus funciones.
+
+**Precisión de autoridad documental:** C §2.2 pregunta «¿Qué cambio debería probar la clínica para mejorar el acceso a las citas sin deteriorar la calidad asistencial, sobrecargar al personal ni perjudicar a los pacientes con mayores necesidades?». C §4 explicita una decisión más abierta: elegir entre intervenir, probar una alternativa de forma limitada, investigar más o no cambiar todavía el proceso. Usar §4 como encuadre de ALIGN y reconocer que la pregunta de §2.2 es pertinente solo si resulta justificado considerar una prueba. No suprimir la posibilidad de no probar, ni convertir el texto de §2.2 en permiso de ejecución. La reformulación siguiente mantiene el propósito y las condiciones de la fuente y hace explícito el ámbito de decisión inicial.
+
+| Dimensión que el lector debe separar / Dimension readers should distinguish | Formulación ilustrativa ES / EN | Qué no implica / What it does not imply |
+|---|---|---|
+| Propósito atribuido al sistema de interés / Attributed purpose of the system of interest | Facilitar el acceso organizado a las citas programadas. / Enable organised access to scheduled appointments. | Razón de existencia atribuida al proceso administrativo en este ejemplo, no misión oficial de la clínica. |
+| Función del sistema / System function | Gestionar las solicitudes: recibirlas, registrarlas, priorizarlas conforme a reglas existentes, asignar y comunicar citas. / Manage requests: receive and register them, prioritise them under existing rules, assign and communicate appointments. | Actividades que contribuyen al propósito; no derecho a modificar prioridades o decisiones clínicas. |
+| Reto o señal motivadora / Motivating challenge or signal | Quejas por demoras y solicitudes pendientes; sospecha de coordinación insuficiente. / Complaints about delays and pending requests; suspected insufficient coordination. | No diagnóstico de causa ni magnitud acreditada; los hechos del escenario son ficticios. |
+| Resultado deseado y condiciones a preservar / Desired outcome and conditions to safeguard | Mejorar el acceso oportuno a las citas, preservando calidad, seguridad, equidad para pacientes con mayores necesidades y carga sostenible de trabajo. / Improve timely access to appointments while safeguarding quality, safety, equity for patients with greater needs and a sustainable workload. | No línea base, indicador, umbral, compromiso de resultado o compensación ya acordados. |
+| Propósito del encargo / Purpose of the engagement | Comprender las demoras, qué condiciones y perspectivas importan y si existen posibilidades de mejora justificadas, de modo que la clínica pueda fundamentar su siguiente decisión. / Understand the delays, which conditions and perspectives matter, and whether justified possibilities for improvement exist, so the clinic can ground its next decision. | No encargo de construir una herramienta, diagnosticar pacientes o realizar una prueba de manera automática. |
+| Pregunta de decisión / Decision question | ¿Qué actuación, si alguna, está justificada para mejorar el acceso oportuno a las citas sin deteriorar calidad y seguridad, perjudicar a pacientes con mayores necesidades ni generar una sobrecarga desproporcionada, o necesitamos investigar más antes de decidir? / What action, if any, is justified to improve timely access to appointments without compromising quality and safety, disadvantaging patients with greater needs, or creating disproportionate workload, or do we need further inquiry before deciding? | No opción elegida, puerta superada, mandato o autorización de actuación. |
+| Autoridad e información inicial pendiente / Authority and initial information needs | Identificar a la autoridad competente para adoptar la decisión; determinar qué falta por conocer acerca de diferencias de demoras, sus condiciones, demanda, capacidad, posibles restricciones y calidad/disponibilidad de información. / Identify the competent decision authority; determine what remains unknown about differences in delays, their conditions, demand, capacity, possible constraints and information quality/availability. | No autoridad formal asignada, evidencia recogida, causalidad ni permiso para acceder a datos reales de pacientes. |
+
+**Preguntas iniciales relacionadas con el propósito, no A2 desarrollado.** Incorporar explícitamente las obligaciones retrospectivas de la fuente C §5 (pasaje Relación con A1), en forma de preguntas:
+
+| Pregunta de encuadre ES / EN | Por qué afecta al propósito/decisión / Why it matters for purpose/decision |
+|---|---|
+| ¿Podría existir una secuencia de actividades o dependencias que limite el tiempo de resolución de las solicitudes (un posible camino crítico)? / Might there be a sequence of activities or dependencies that limits the time needed to resolve requests (a possible critical path)? | Importaría para decidir si cabe examinar esperas, dependencias o formas de coordinación. No se identifica camino crítico ni se aplica aún un procedimiento de análisis. |
+| ¿Podrían variar volumen o tipos de solicitudes según el periodo? / Might request volume or types vary by period? | Importaría para distinguir circunstancias de una mejora o empeoramiento y planificar el conocimiento necesario. No se declara estacionalidad ni se fija horizonte estadístico. |
+| ¿Cómo podrían relacionarse demanda, capacidad y restricciones del servicio? / How might demand, capacity and service constraints be related? | Importaría para reconocer qué posibilidad de mejora merece investigarse, sin asumir déficit de capacidad, recursos disponibles o una causa concreta. |
+
+La explicación de estas preguntas es sustantiva y local: no limitarse a enunciar «camino crítico» o «estacionalidad» sin decir qué significan y por qué interesan. No introducir técnica de cálculo, herramienta o fórmula; el detalle analítico corresponde a SENSE y CONNECT. Tampoco importar el horizonte de doce meses, supuestos, listas de hipótesis, datos o resultados de las fases posteriores.
+
+**Actividad formativa candidata.** Dar al lector la formulación hipotética «Necesitamos implantar un nuevo sistema de coordinación para resolver las demoras». Pedir: (1) identificar qué es señal, hipótesis o petición de medio, (2) distinguir propósito y función del proceso, resultado deseado y propósito del encargo con límites, (3) reformular la decisión que debe fundamentarse, dejando abierta la posibilidad de no intervenir y la autoridad pendiente, (4) proponer dos cuestiones cuyo conocimiento podría cambiar el juicio, sin desarrollar A2.
+
+**EN prompt:** “We need to implement a new coordination system to solve the delays.” Identify what is a signal, hypothesis or proposed means; distinguish system purpose and function, desired outcome and engagement purpose; reframe the decision question while retaining the possibility of no intervention and unresolved authority; suggest two questions whose answers might change the judgement without drafting A2.
+
+**Respuesta razonada propuesta:** El medio solicitado no acredita la causa ni la eficacia. Al proceso de citas se le atribuye facilitar el acceso organizado y sus funciones son gestionar solicitudes, priorizar y asignar/comunicar citas; el resultado deseado es acceso oportuno con las salvaguardas del caso, el encargo es comprender las demoras para fundamentar qué actuación (incluida ninguna por ahora) está justificada y quién puede decidir. Preguntar, por ejemplo, si los retrasos se concentran en determinadas circunstancias y si las condiciones de demanda/capacidad podrían contribuir a ellas. Habría que confirmar información y alcance pertinente. No es necesario ni posible concluir todavía que la herramienta es conveniente, que no lo es o que existe autorización. La respuesta debe reconocer el límite de conocimiento incluso si propone una acción futura. La misma distinción serviría para una aspiración positiva sin demora demostrada, p. ej., mejorar la facilidad de acceso a un servicio; no asumir que digitalizarlo sea la solución. Microactividad distinta del ejercicio integrado; no generar un registro adicional.
+
+#### 3. Orientación terminológica / Terminology scope
+
+| Términos aprobados a reutilizar | Registro y enlace |
+|---|---|
+| intención de valor / value intent | TV-TERM-048 · [ES](../../glossary/es/intencion-de-valor.md) · [EN](../../glossary/en/value-intent.md). Definición introducida en §9.1; enlazar sin repetir. |
+| sistema de interés / system of interest; contexto / context | TV-TERM-002 · [ES](../../glossary/es/sistema-de-interes.md) · [EN](../../glossary/en/system-of-interest.md); TV-TERM-005 · [ES](../../glossary/es/contexto.md) · [EN](../../glossary/en/context.md). |
+| oportunidad de valor / value opportunity; construcción de valor / value construction | TV-TERM-045 · [ES](../../glossary/es/oportunidad-de-valor.md) · [EN](../../glossary/en/value-opportunity.md); TV-TERM-044 · [ES](../../glossary/es/construccion-de-valor.md) · [EN](../../glossary/en/value-construction.md). |
+| parte interesada / stakeholder; restricción / constraint; supuesto / assumption | TV-TERM-028 · [ES](../../glossary/es/parte-interesada.md) · [EN](../../glossary/en/stakeholder.md); TV-TERM-012 · [ES](../../glossary/es/restriccion.md) · [EN](../../glossary/en/constraint.md); TV-TERM-010 · [ES](../../glossary/es/supuesto.md) · [EN](../../glossary/en/assumption.md). |
+
+Propósito del sistema, propósito del encargo, reto, pregunta de decisión, resultado deseado y necesidad de información son distinciones operativas contextualizadas; no equivalen a nuevos términos formales del Core ni exigen nuevas entradas de glosario. «Camino crítico», «estacionalidad» y demanda/capacidad se explican con el alcance introductorio de la pregunta de encuadre; no presentar métodos avanzados por nombre, como si fuesen requisito universal VALUE. Si una restricción o requisito se utiliza como concepto ya aprobado, enlazar en su contexto. No se modifica definición, registro de términos ni bibliografía en esta propuesta.
+
+#### 4. Fundamentación y transferencias / Source coverage and transfer anchors
+
+| Unidad de cobertura | Soporte contrastado y alcance | Aplicación y límite |
+|---|---|---|
+| Propósito y alcance decisorio del trabajo | Lifecycle §§4.2,6 A1 (blob `668870ae63d91c97813404f0356a6c639bb5ec75`); Fichas §3 (blob `01330ae01e1265a22c5e4947f620fb883b860af9`); §9.1 aprobado. | A1 acuerda propósito, reto, decisión y autoridad, perspectivas, resultados/criterios y restricciones; no presupone solución; distinguir A2. Práctica didáctica, no técnica obligatoria. |
+| Propósito, función y objetivos del sistema, resultados y valor | CH01 §1.2, pasaje «Propósito, función y objetivos» contrastado en ES y EN; CH06–07 y CH07 §§7.1,7.8; glosario aprobado, incluidos propósito contextual del análisis y valor esperado/realizado cuando proceda. | Recuperación de conceptos, sin nueva definición científica ni propósito universal. No confundir objetivo del encargo, propósito del sistema y valor realizado. |
+| Caso y pregunta abierta | C §§2.1–2.4,4, blob `8959089a7d9b3ec316137453737476fa85059c14` y §2.2.4 aprobado. | Contraste del alcance de la pregunta de prueba §2.2 con el encuadre decisorio más amplio de §4; síntesis didáctica respetuosa con ambas. Ningún cambio seleccionado, autoridad confirmada o resultado real. |
+| Preguntas iniciales que orientan SENSE | C §5 «Relación con A1»; §2.2.4 aprobado explícitamente. | Considerar camino crítico posible, estacionalidad de volumen y demanda–capacidad–restricciones en el encuadre sin anticipar análisis, hipótesis desarrolladas, datos o resultados de SENSE. |
+| Anclajes de la Parte I | [Registro de transferencias](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), mapa aprobado. | No destino primario de transferencia en 9.2. Preparar TR06-02/01 al poner perspectiva, referentes y condiciones en el propósito, no cumplir ni cerrar en este apartado. Mantener todos los destinos y 17 OPEN. |
+
+Fuentes metodológicas previstas: Lifecycle (039), fichas (040) y caso ficticio (041), con sus títulos descriptivos en bibliografía final de capítulo y enlaces BM-06 de cada lengua. Metadatos de versiones en registros internos, no visibles. No agregar referencias externas ajenas a este alcance; la fundamentación anterior ya fue contrastada en capítulos precedentes y será recuperada con enlaces pertinentes. Cuando se redacte, explicar todo lo necesario en el cuerpo de ambas versiones.
+
+#### 5. Propuesta de ilustración / Illustration proposal
+
+**C9-ILL-PROP-01 (etiqueta de planificación, no ID canónico): Del propósito del sistema a la pregunta de decisión / From system purpose to the decision question.**
+
+Se propone **una figura conceptual bilingüe**, con aplicación directa a la clínica, que muestre dos niveles que el lector debe mantener separados: propósito atribuido, función y resultado deseado en el sistema de interés; propósito del trabajo, conocimiento necesario y pregunta que se quiere fundamentar en el encargo. La aportación visual consiste en representar sus relaciones de orientación y fundamento, sin presentar una lista lineal de pasos, un modelo del proceso de citas, un diagrama del ciclo VCF, ni una relación causal entre propósito y resultado. La figura se coloca tras explicar las distinciones y antes de la reformulación del encuadre; los rótulos del ejemplo refuerzan la diferencia entre lo que se desea mejorar y la decisión que debe adoptar la autoridad. La tabla de aplicación añade detalle y cautelas; durante el diseño integrado deberá comprobarse que figura y tabla cumplen funciones complementarias, no duplican el contenido.
+
+**Boceto conceptual ES para revisión (Mermaid, no figura final):**
+
+```mermaid
+flowchart TB
+ subgraph SIS["Sistema de interés · gestión de citas"]
+  direction LR
+  S["Propósito atribuido<br/>Facilitar el acceso organizado a citas"]
+  F["Función<br/>Gestionar y asignar citas según reglas"]
+  R["Resultado deseado<br/>Acceso oportuno preservando<br/>calidad, seguridad, equidad y carga sostenible"]
+  S ---|"actividad que contribuye"| F
+  S ---|"orienta la mejora"| R
+ end
+ subgraph TR["Encargo de construcción de valor"]
+  direction TB
+  P["Propósito del trabajo<br/>Comprender las demoras y fundamentar<br/>la siguiente actuación"]
+  K["Qué necesitamos conocer<br/>Perspectivas, condiciones y lagunas"]
+  D["Pregunta de decisión<br/>¿Qué actuación, si alguna,<br/>está justificada?"]
+  P ---|"enfoca la indagación"| K
+  P ---|"delimita qué decisión apoyar"| D
+  K ---|"fundamento por contrastar"| D
+ end
+ R ---|"orienta el encargo"| P
+```
+
+**Conceptual EN sketch for review (Mermaid, not final artwork):**
+
+```mermaid
+flowchart TB
+ subgraph SIS["System of interest · appointment management"]
+  direction LR
+  S["Attributed purpose<br/>Enable organised access to appointments"]
+  F["Function<br/>Manage and assign appointments under existing rules"]
+  R["Desired outcome<br/>Timely access while safeguarding<br/>quality, safety, equity and sustainable workload"]
+  S ---|"contributing activity"| F
+  S ---|"guides improvement"| R
+ end
+ subgraph TR["Value-construction engagement"]
+  direction TB
+  P["Purpose of the work<br/>Understand delays and ground<br/>the next action"]
+  K["What we need to understand<br/>Perspectives, conditions and gaps"]
+  D["Decision question<br/>What action, if any,<br/>is justified?"]
+  P ---|"focuses inquiry"| K
+  P ---|"bounds the decision to support"| D
+  K ---|"grounds to be tested"| D
+ end
+ R ---|"guides the engagement"| P
+```
+
+**Semántica y control visual:** enlaces sin flecha, rotulados por función y no por causalidad o temporalidad; niveles visualmente diferenciados. El propósito atribuido y las funciones se distinguen del resultado deseado; paleta y tipografía coherentes con figuras aprobadas del libro, contraste y lectura suficiente, ninguna clave comunicada solo mediante color. El rótulo de la pregunta debe preservar «si alguna / if any», sin tratar la decisión como tomada; los términos «resultado deseado» y «fundamento por contrastar» evitan confundir aspiración con resultado observado o conocimiento ya validado. No mostrar un piloto, herramienta de coordinación, A2, dato, umbral ni autoridad determinada. Los dos bocetos poseen semántica y elementos equivalentes; layout, tamaños, accesibilidad, SVG, PNG y evidencia de inspección se definirán en el proceso de producción aprobado, no se afirma haber renderizado o inspeccionado una figura final.
+
+- **Pie ES (propuesta):** El propósito atribuido al sistema, distinto de sus funciones, ayuda a comprender qué mejora se pretende. El resultado deseado orienta el encargo, que delimita el propósito del trabajo, las cuestiones por comprender y la pregunta de decisión. No se establece de antemano una solución ni se presume que deba intervenirse.
+- **Caption EN (proposal):** The system's attributed purpose, distinct from its functions, helps clarify the desired improvement. The desired outcome guides the engagement, which specifies the purpose of the work, issues to understand and the decision question. No solution is established in advance, nor is intervention presumed necessary.
+- **Texto alternativo ES:** Esquema de dos niveles de la clínica ficticia: en el sistema de gestión de citas se distinguen su propósito atribuido y sus funciones del resultado deseado de acceso oportuno con salvaguardas. El resultado deseado orienta el encargo de comprender las demoras y fundamentar la siguiente actuación; el conocimiento pendiente de contraste se relaciona con la pregunta de qué actuación, si alguna, está justificada. Las conexiones expresan orientación, no causalidad, resultado observado o decisión tomada.
+- **Alt text EN:** Two-level diagram of the fictional clinic: the appointment-management system's attributed purpose and functions are distinguished from the desired outcome of timely access with safeguards. The desired outcome guides the engagement to understand delays and ground the next action; knowledge still to be tested relates to the question of what action, if any, is justified. Connections indicate orientation, not causality, an observed outcome or a decision already made.
+
+#### 6. Comprobación integrada y decisión / Integrated check and requested decision
+
+- OA9.2 cubierto de forma verificable: distinguir propósito y funciones del sistema, resultado deseado, propósito del encargo, decisión y conocimiento necesario, reformular una petición que prescribe solución y señalar comprensión necesaria y decisión abierta. Se recupera el criterio de 9.1 sin redundancia ni nueva definición; se usa el glosario aprobado.
+- Caso coherente con §2.2 y §4 de C y con las tres preguntas iniciales ratificadas en §2.2.4; no importar datos o conclusiones posteriores, ni declarar causas, solución, autoridad o autorización.
+- Resultados deseados, salvaguardas y propósito están suficientemente descritos para comprender, no operacionalizados todavía (9.4), ni se completa 9.3,9.5–9.8 o A2. Se preserva la posibilidad de no actuar y la proporcionalidad del encargo.
+- La figura aporta una distinción de niveles que no ofrece la arquitectura general de CH08; la semántica de relaciones es explícita. Bocetos para revisión, no figuras producidas ni ID canónico asignado. Se somete a comprobación global posterior.
+- Fuentes y términos trazables, límites de evidencia y transferencias intactos, bibliografía legible y sin metadatos de versiones. Explicación autocontenida en ambas lenguas; no se registra ningún término, referencia o artefacto adicional.
+
+**Decisión solicitada:** aprobar el diseño particular de 9.2, su secuencia, aplicación al caso (incluidas las tres preguntas iniciales), actividad, tratamiento terminológico y propuesta de una ilustración conceptual ES/EN con sus bocetos, pies y textos alternativos. Si se aprueba, persistir y proponer §2.3.3 — apartado 9.3, destino primario de identificación de partes interesadas y perspectivas. No autoriza redactar manuscritos, producir figuras, registrar nuevos términos ni publicar.
