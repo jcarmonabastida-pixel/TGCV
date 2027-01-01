@@ -5,7 +5,7 @@ title: "ALIGN: establecer la intención de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.3
+version: 0.4
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -15,12 +15,15 @@ part: TV-P2
 chapter: TV-CH-09
 concepts:
   - TV-TERM-002
+  - TV-TERM-003
   - TV-TERM-005
   - TV-TERM-010
   - TV-TERM-012
   - TV-TERM-028
   - TV-TERM-030
   - TV-TERM-031
+  - TV-TERM-036
+  - TV-TERM-041
   - TV-TERM-042
   - TV-TERM-044
   - TV-TERM-045
@@ -30,6 +33,11 @@ prerequisites:
   - TV-CH-07
   - TV-CH-06
 references:
+  - TV-REF-023
+  - TV-REF-026
+  - TV-REF-027
+  - TV-REF-028
+  - TV-REF-030
   - TV-REF-039
   - TV-REF-040
   - TV-REF-041
@@ -241,8 +249,133 @@ Dos preguntas que podrían cambiar ese juicio son si las demoras se concentran e
 
 Esta formulación nos permite avanzar, pero no determina por sí sola qué perspectivas deben estar presentes ni cómo se juzgará una mejora. En el siguiente apartado identificaremos a las personas y grupos para quienes importan las consecuencias de las posibilidades que examinemos.
 
+## 9.3 Identificación de actores, beneficiarios, evaluadores y afectados
+
+Una vez formulados el propósito y la decisión que debe fundamentarse, conviene preguntarnos de quién necesitamos conocer la perspectiva y para quién podrían importar las consecuencias de esa decisión. No basta con identificar a las personas que trabajan en el proceso ni a quienes solicitan la iniciativa. Una decisión sobre el proceso de citas podría afectar también a personas que no intervienen en su funcionamiento diario ni tienen facilidad para hacerse escuchar.
+
+### Dos vías complementarias de identificación
+
+Podemos comenzar la identificación de [partes interesadas](../../../glossary/es/parte-interesada.md) siguiendo dos vías:
+
+- **La participación y la influencia:** quién interviene en las actividades del sistema, dispone de conocimiento pertinente, puede aportar información, formular juicios o influir en las decisiones; quién puede adoptarlas, dentro de los límites de su autoridad.
+- **Las posibles consecuencias:** quién podría experimentar beneficios, costes, riesgos u otros efectos, favorables, adversos o de distinta naturaleza a la vez, aunque no participe directamente y aunque se encuentre fuera de la [frontera del sistema](../../../glossary/es/frontera-del-sistema.md).
+
+Ambas vías pueden conducirnos a las mismas personas o a otras diferentes. Al recuperar en el [apartado 6.2](../part-01-understanding-transformation/ch-06-transformacion-y-valor-las-distinciones-necesarias.md#62-contexto-partes-interesadas-resultados-y-horizontes-temporales) la distinción entre evaluadores, beneficiarios y afectados, vimos que los beneficiarios forman parte de quienes experimentan consecuencias, y que un evaluador puede verse afectado o no por ellas. En ALIGN llevamos esta distinción a la práctica preguntándonos:
+
+| Papel en relación con el encargo | Pregunta que permite identificarlo |
+|---|---|
+| Participación y aportación de conocimiento | ¿Quién conoce circunstancias, actividades o necesidades relevantes y puede contribuir a comprenderlas? |
+| Evaluación | ¿Quién puede formular criterios, aplicarlos o emitir juicios sobre los resultados y efectos? |
+| Decisión | ¿Quién podría adoptar la decisión que pretende fundamentarse y con qué autoridad, aún por confirmar si procede? |
+| Beneficio | ¿Quién podría obtener consecuencias que considere favorables? |
+| Costes, riesgos y otras consecuencias | ¿Quién podría soportar cargas, pérdidas o riesgos, o experimentar a la vez consecuencias favorables y desfavorables? |
+
+Estos papeles no son categorías excluyentes ni una asignación de responsabilidades. Un profesional de recepción puede aportar conocimiento sobre las solicitudes, evaluar la facilidad con que se realiza una tarea y verse afectado por cambios en ella, sin poder autorizar una actuación. Un responsable de operaciones puede contribuir a fundamentar una decisión sin experimentar la demora de un paciente. Además, los papeles pueden cambiar según la actuación que se considere y el horizonte en que se estudien sus consecuencias. Hablamos de posibles beneficiarios: identificar a alguien como tal no permite afirmar que ya se ha producido un beneficio.
+
+<!-- Ubicación prevista de la figura conceptual bilingüe aprobada: Dos vías complementarias para identificar partes interesadas. Incorporar el arte final únicamente tras su producción e inspección autorizadas. -->
+
+### Construir un mapa inicial de partes interesadas
+
+Veamos cómo aplicar estas preguntas a la clínica ficticia. El propósito es mejorar el acceso oportuno a las citas preservando la calidad y seguridad asistencial, la equidad para los pacientes con mayores necesidades y una carga de trabajo sostenible. El [caso conductor](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041) identifica inicialmente varios grupos relacionados con este propósito. Podemos diferenciarlos para plantear preguntas pertinentes, sin presuponer que constituyen grupos homogéneos ni que conocemos sus opiniones.
+
+| Grupo | Papeles posibles en el encargo | Perspectiva y posibles consecuencias que conviene indagar | Voz, información e incertidumbre pendiente |
+|---|---|---|---|
+| Pacientes | Afectados directos; posibles beneficiarios o perjudicados; pueden evaluar su experiencia y aportar conocimiento de sus necesidades. | ¿Qué significa acceder oportunamente en distintas circunstancias? ¿Podrían diferir las consecuencias según las necesidades, la prioridad clínica o las barreras de acceso? | Conocer sus perspectivas mediante formas de participación apropiadas y accesibles; no suponer que un promedio representa a todos. |
+| Cuidadores | Posibles afectados por las comunicaciones, la coordinación y la dedicación de tiempo; aportan conocimiento y pueden evaluar su experiencia. | ¿Qué información, esfuerzo y tiempo requieren para apoyar a la persona atendida? | No dar por hecho que todo paciente tiene cuidador ni que ambas perspectivas coinciden; examinar la representación pertinente. |
+| Personal de recepción | Contribuye a comprender la recepción y el registro de solicitudes, puede evaluar las condiciones de trabajo y verse afectado por cambios de tareas y carga. | ¿Qué dificultades, recursos, carga y requisitos de coordinación importan para realizar las tareas? | Conocer situaciones diferentes y posibles efectos de futuros cambios sin atribuirles la causa de las demoras. |
+| Personal administrativo y coordinación de citas | Aporta conocimiento sobre la gestión de solicitudes; puede coordinar, evaluar el funcionamiento y beneficiarse o soportar costes y riesgos. | ¿Cómo podrían cambiar las solicitudes pendientes, la disponibilidad de información, la repetición de tareas y la carga de coordinación? | Confirmar funciones y experiencia; identificar al responsable del proceso no le confiere automáticamente autoridad decisoria. |
+| Profesionales sanitarios | Aportan conocimiento sobre condiciones y reglas asistenciales, pueden evaluar salvaguardas pertinentes y verse afectados en su disponibilidad o carga. | ¿Qué debe preservarse de la priorización, la calidad y la seguridad conforme a las reglas existentes? | Confirmar quién puede contrastar las salvaguardas y con qué autoridad, sin proponer modificaciones de reglas clínicas. |
+| Dirección y responsables de operaciones | Posible patrocinio, evaluación de sostenibilidad y recursos, y participación en la decisión. | ¿Qué información permitiría fundamentar una actuación, con qué límites, costes, riesgos y horizonte? | Confirmar responsabilidades y autoridad competente; la dirección no representa automáticamente todas las perspectivas. |
+
+Este mapa propone relaciones y preguntas de trabajo, no reproduce una estructura organizativa comprobada ni recoge resultados de consultas. Nos permite descubrir quién podría faltar en función del propósito, en lugar de limitar la identificación al organigrama o a una lista fija. No necesitamos incluir indiscriminadamente cualquier persona u organización: debemos poder explicar por qué su participación, intereses o posibles efectos son pertinentes para el trabajo. Tampoco necesitamos esperar a conocer todas las relaciones del sistema para preparar una primera identificación revisable.
+
+### Caracterizar las perspectivas de valor
+
+Identificar a una parte interesada es solo un comienzo. Para comprender su perspectiva, recuperemos las seis dimensiones de valoración del apartado 6.2 y las [perspectivas de valor del capítulo 7](ch-07-comprender-la-construccion-de-valor.md#74-perspectivas-individuales-colectivas-organizativas-y-del-sistema). Nos interesa saber qué se valora, desde qué perspectiva y necesidades, en qué contexto, conforme a qué criterios, con respecto a qué referencia y durante qué horizonte temporal.
+
+La misma transformación candidata puede merecer juicios distintos según estas dimensiones, aun cuando no hayan cambiado sus condiciones de accesibilidad. Por ejemplo, un cambio en el proceso de citas podría ser examinado desde el acceso experimentado por un paciente y desde la sostenibilidad de las tareas del personal que coordina las citas. Ambos juicios podrían referirse a aspectos y periodos diferentes. Veamos cómo caracterizar esas dos perspectivas posibles antes de disponer de una valoración contrastada.
+
+| Dimensión | Pacientes con necesidades de acceso distintas | Equipo de gestión de citas |
+|---|---|---|
+| Objeto de valoración | El acceso a las citas programadas y la demora experimentada. | La gestión de solicitudes, las pendientes y la carga de trabajo. |
+| Perspectiva, necesidades y objetivos | Comprender cómo importa el tiempo de acceso y qué efectos podría tener la espera en cada circunstancia, sin atribuir el mismo juicio a todos. | Comprender qué condiciones permiten gestionar citas de forma fiable y sostenible y cómo valoraría el equipo los cambios. |
+| Contexto | Necesidades, prioridad conforme a las reglas vigentes, disponibilidad de canales y circunstancias de solicitud y espera, por conocer. | Volumen y tipos de solicitudes, disponibilidad, reglas, recursos y condiciones de las tareas, por conocer. |
+| Criterio inicial | Acceso oportuno sin perjudicar a personas con mayores necesidades; orientación del caso que debe precisarse. | Carga de trabajo sostenible y práctica operativa comprensible; orientación del caso que debe precisarse. |
+| Referencia de comparación | Condiciones actuales y plazo aplicable a la solicitud, cuya definición y datos han de confirmarse. | Condiciones actuales de trabajo y demanda pertinente, aún por documentar. |
+| Horizonte temporal | Periodo relevante para el acceso y las consecuencias de la espera, dependiente de la situación. | Periodos de trabajo relevantes para apreciar la carga y su sostenibilidad. |
+
+Los criterios iniciales proceden del encuadre del caso; las circunstancias y juicios concretos requieren conocimiento adicional. Habría que aclarar las referencias y horizontes pertinentes, conocer las perspectivas mediante canales adecuados y determinar si se dispone de información sobre demoras, carga y calidad. El perfil permite distinguir lo que sabemos del escenario, lo que proponemos como pregunta y lo que ignoramos. No fija todavía indicadores, plazos clínicos, umbrales o ponderaciones.
+
+Una discrepancia de perspectivas tampoco demuestra por sí sola un [compromiso entre objetivos](../../../glossary/es/compromiso-entre-objetivos.md): podrían existir transformaciones que mejorasen el acceso y la sostenibilidad del trabajo simultáneamente, otras que favoreciesen uno de estos objetivos en detrimento del otro, y otras con efectos distintos según los grupos y periodos. Será necesario identificar y examinar alternativas. Si las perspectivas discrepan sobre lo que importa o sobre el juicio, debemos conservar esa diferencia y su fundamento, no sustituirlos por una preferencia común supuesta.
+
+### Saliencia gerencial y perspectivas que podrían quedar sin representación
+
+Identificar a quienes pueden influir en las actuaciones de una organización ayuda a comprender cómo se toman y orientan algunas decisiones. Sin embargo, la influencia de una parte interesada no es una medida de los efectos que experimenta ni de la importancia que esos efectos tienen para ella.
+
+Un enfoque complementario permite profundizar en esta distinción. [Mitchell, Agle y Wood (1997)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-026) hablan de la **saliencia de las partes interesadas** para explicar la prioridad relativa de atención que la dirección presta a demandas concurrentes. Su modelo considera tres atributos que caracterizan las relaciones entre las partes interesadas y la organización:
+
+| Atributo | Sentido en el enfoque | Pregunta que ayuda a formular |
+|---|---|---|
+| Poder | Capacidad de influir en la actuación de otros en una relación determinada. | ¿Qué capacidad tiene este actor para lograr que la organización atienda o cambie una actuación? |
+| Legitimidad | Apreciación contextual de la pertinencia o adecuación de una demanda, actuación o relación conforme a normas, valores o expectativas sociales. | ¿Cómo se reconoce y contrasta la pertinencia de una demanda en este contexto? |
+| Urgencia | Necesidad de atención a una demanda según la importancia que tiene para quien la formula y su sensibilidad a una demora. | ¿Importa atender pronto esta demanda para esa parte interesada y por qué? |
+
+El enfoque ayuda a comprender qué demandas reciben atención y cuáles podrían quedar desplazadas. Los atributos dependen de las relaciones, el contexto y las apreciaciones de quienes intervienen, y pueden cambiar. La valoración de legitimidad no constituye por sí misma una sentencia moral o jurídica; la urgencia en el modelo tampoco es un criterio de prioridad clínica. Una parte interesada que plantea una demanda legítima y urgente puede carecer del poder necesario para conseguir que se atienda y depender de otros para hacerlo.
+
+Imaginemos, exclusivamente como contraste didáctico, que un responsable de un área puede plantear directamente a la dirección la necesidad de modificar la asignación de recursos, mientras que un paciente con mayores necesidades carece de un canal eficaz para hacerse oír y podría experimentar consecuencias relevantes de una demora. Incluso si la dirección prestase más atención a la primera demanda, no cabría deducir de ello que deba excluirse la segunda. No sabemos si estas circunstancias se dan en nuestra clínica ficticia; muestran por qué la saliencia gerencial y la relevancia de los efectos son cuestiones diferentes.
+
+Este enfoque descriptivo de las relaciones y la atención gerencial no es una regla de VALUE para establecer qué parte interesada debe prevalecer, asignar autoridad, calcular valor o puntuar prioridades. Tampoco sustituye las reglas asistenciales existentes. Su utilidad aquí consiste en reconocer un posible sesgo de identificación: que prestemos atención principalmente a quienes hacen valer sus demandas, dejando sin representación a quienes podrían experimentar consecuencias importantes.
+
+En la clínica, por ejemplo, la categoría «pacientes» podría ocultar diferencias entre personas que logran gestionar su cita y otras que encuentran dificultades para hacerlo o para plantear sus necesidades. Conviene preguntar si existen barreras de comunicación, acceso a canales, tiempo u otras condiciones que dificulten su participación. Son posibilidades por investigar, no perfiles confirmados. La falta de una queja registrada tampoco permite concluir que no exista una perspectiva relevante.
+
+### Preparar la participación y la información necesaria
+
+El mapa y los perfiles iniciales permiten decidir qué perspectivas necesitamos comprender y cómo podríamos hacerlo. La orientación de [ISO sobre responsabilidad social (2010)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-027) ayuda, en el contexto de las organizaciones, a reconocer intereses distintos y personas afectadas cuya representación puede ser limitada. La [OCDE (2021)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-023), en su orientación sobre evaluación de intervenciones, destaca la pertinencia respecto de las necesidades y la importancia de examinar diferencias entre grupos. Estas aportaciones complementan el razonamiento en ALIGN, sin determinar por sí solas el modo de participación o el juicio que corresponde a una clínica.
+
+Podemos combinar la consulta directa, la participación de representantes y fuentes de información indirecta, según su pertinencia y viabilidad. Una consulta directa permite conocer la perspectiva expresada por quienes intervienen; un representante puede aportar conocimiento y hacer visible una perspectiva, pero debemos comprender a quién representa y con qué límites; los registros u otras fuentes indirectas pueden informar sobre determinadas consecuencias sin sustituir automáticamente la valoración de quienes las experimentan. Conviene adaptar los canales a las circunstancias de las personas y respetar las autorizaciones y la confidencialidad pertinentes. En un ejercicio formativo ficticio no necesitamos acceder a información personal real.
+
+También necesitamos anticipar qué diferencias podrían quedar ocultas en una descripción agregada. Una hipotética mejora del acceso medio a las citas podría coexistir con un deterioro para algún grupo de pacientes, o con una carga adicional para quienes gestionan las solicitudes. Para preparar el análisis de la [distribución del valor](../../../glossary/es/distribucion-del-valor.md) no basta con observar un resultado agregado. En la evaluación de intervenciones públicas, el [Green Book](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-028) y el [Magenta Book](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-030) ofrecen orientaciones complementarias sobre efectos distributivos y planificación de la evaluación. Su aportación en este momento es ayudarnos a anticipar necesidades de información, sin trasladar sus procedimientos de evaluación pública a VALUE como requisitos universales.
+
+En nuestro caso, convendría mantener abiertas preguntas como estas:
+
+- ¿Qué grupos podrían beneficiarse de un cambio, soportar costes adicionales o experimentar riesgos distintos? ¿Quién podría quedar fuera de una descripción agregada?
+- ¿En qué parte del sistema, lugar o contexto (por ejemplo, canales de solicitud o ámbitos de atención, si existen y se confirman) y en qué horizonte podrían manifestarse esos efectos? ¿Debemos considerar consecuencias indirectas o posteriores?
+- ¿Qué información desagregada permitiría reconocer diferencias entre grupos, contextos y periodos? ¿Qué definiciones, limitaciones y autorizaciones habría que aclarar? ¿Quién podría aportar esa información o contribuir a contrastarla?
+
+No estamos afirmando que existan esas diferencias o que se hayan observado tales consecuencias. La previsión de información debe ser proporcionada al encargo y tener presente la representación de las personas afectadas. Todavía no estimamos ni comparamos la magnitud de los efectos, ni decidimos cómo agregarlos o si cabe compensarlos.
+
+### Revisar la identificación y preparar los criterios
+
+Antes de avanzar, podemos comprobar si la identificación inicial responde al propósito acordado, distingue los papeles y las perspectivas, incluye a quienes podrían experimentar consecuencias aunque apenas influyan, recoge las posibles discrepancias y hace visibles los juicios o datos pendientes de confirmación.
+
+El mapa, los perfiles y las preguntas de participación e información forman parte de la orientación inicial que documentamos en A1 Value Intent. No requieren un artefacto adicional ni constituyen todavía un modelo del sistema. Interesa conservar también quién podría contribuir a resolver cada cuestión pendiente; más adelante se establecerán las responsabilidades y los límites de autoridad. Durante el descubrimiento y el examen de alternativas podremos reconocer nuevas relaciones, grupos o efectos y revisar la identificación. Si afectan de forma relevante al encuadre acordado, habrá que reconsiderar la intención o las condiciones del trabajo.
+
+### Actividad formativa: reconocer perspectivas insuficientemente representadas
+
+Supongamos, solo para esta actividad, que la dirección de la clínica ha convocado al personal de recepción y administración para explorar las demoras, pero todavía no ha identificado cómo escuchar a pacientes y cuidadores ni quién puede contrastar las salvaguardas clínicas.
+
+1. Identifica los grupos relevantes y distingue quién podría aportar información, evaluar, decidir o verse afectado. Explica un solapamiento de papeles.
+2. Caracteriza dos perspectivas posibles sobre el acceso a citas, especificando objeto, perspectiva y necesidades, contexto, criterio inicial, referencia y horizonte. Distingue lo que proporciona el escenario de lo que queda por conocer.
+3. Identifica una perspectiva que podría quedar insuficientemente representada, explica por qué su escasa capacidad de influencia no implica consecuencias poco importantes y propón una forma apropiada de incorporar su perspectiva o información. Distingue influencia y saliencia de autoridad formal.
+4. Formula una pregunta que mantenga visible un posible efecto diferencial por grupo y periodo para los criterios del apartado siguiente, sin estimar resultados.
+
+**Respuesta razonada.** Recepción y administración pueden aportar conocimiento de las tareas, evaluarlas y experimentar cambios en su carga: sus papeles se solapan. Pacientes y cuidadores pueden aportar perspectivas propias y verse afectados por el acceso, la espera o la coordinación. El equipo asistencial podría aportar conocimiento y contrastar salvaguardas. La dirección puede patrocinar el trabajo y contribuir a la decisión, pero debe confirmarse quién tiene autoridad para adoptarla.
+
+Una perspectiva posible es la de pacientes con necesidades de acceso diferentes: el objeto es su acceso a las citas, el criterio inicial es la oportunidad del acceso sin perjudicar a quienes tienen mayores necesidades, el contexto incluye sus circunstancias y las reglas vigentes, la referencia sería la situación actual y el plazo aplicable, y el horizonte debe reflejar las posibles consecuencias de la espera. Otra es la del equipo de gestión: se valoraría la gestión y carga de trabajo desde la necesidad de una práctica sostenible y comprensible, en el contexto de las solicitudes y recursos relevantes, respecto de las condiciones actuales de trabajo y durante periodos pertinentes para valorar su sostenibilidad. Las orientaciones iniciales proceden del caso; las referencias, periodos y valoraciones concretas siguen pendientes. No sabemos si ambas perspectivas entran en conflicto.
+
+Una perspectiva que podría faltar es la de las personas que encuentran dificultades para participar o para gestionar una cita. Su posible falta de influencia no demuestra que las consecuencias sean pequeñas. Podríamos examinar con los responsables pertinentes si existen estas barreras y prever canales de consulta accesibles o representación apropiada, sin atribuir a otros la voz de esas personas ni utilizar datos sin autorización. Tampoco deduciríamos de la atención que presta la dirección a ciertas demandas quién tiene autoridad para decidir.
+
+Una pregunta útil sería: «¿Podría un cambio que mejora el acceso en conjunto tener consecuencias distintas según las necesidades de los pacientes y el periodo considerado, y qué información permitiría reconocerlas?». Esta pregunta conserva una incertidumbre relevante para los criterios, sin dar por comprobada una diferencia ni por justificada una actuación.
+
+Identificar las perspectivas nos permite comprender mejor para quién importa el propósito y qué diferencias debemos tener en cuenta. En el siguiente apartado aprenderemos a expresar estas orientaciones mediante criterios de valor, resultados deseados y señales que permitan fundamentar el juicio sobre las alternativas.
+
 ## Referencias
 
 - [VALUE — Diseño integrado del estándar metodológico](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039). Documento metodológico interno no publicado.
 - [VALUE — Fichas maestras de artefactos canónicos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040). Documento metodológico interno no publicado.
 - [VALUE — Caso ficticio integral: mejora del acceso a citas en una clínica](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041). Documento metodológico interno no publicado; caso exclusivamente ficticio.
+- OECD (2021). [Applying Evaluation Criteria Thoughtfully](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-023).
+- Mitchell, R. K., Agle, B. R., & Wood, D. J. (1997). [Toward a Theory of Stakeholder Identification and Salience: Defining the Principle of Who and What Really Counts](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-026). Academy of Management Review, 22(4), 853–886.
+- ISO (2010). [Guidance on social responsibility (ISO 26000:2010)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-027).
+- HM Treasury (2026). [The Green Book (2026)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-028).
+- HM Treasury & Evaluation Task Force (2026). [The Magenta Book: Central Government Guidance on Evaluation](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-030).

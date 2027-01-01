@@ -5,7 +5,7 @@ title: "ALIGN: Establishing Value Intent"
 language: en
 content_type: chapter
 status: draft
-version: 0.3
+version: 0.4
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -15,12 +15,15 @@ part: TV-P2
 chapter: TV-CH-09
 concepts:
   - TV-TERM-002
+  - TV-TERM-003
   - TV-TERM-005
   - TV-TERM-010
   - TV-TERM-012
   - TV-TERM-028
   - TV-TERM-030
   - TV-TERM-031
+  - TV-TERM-036
+  - TV-TERM-041
   - TV-TERM-042
   - TV-TERM-044
   - TV-TERM-045
@@ -30,6 +33,11 @@ prerequisites:
   - TV-CH-07
   - TV-CH-06
 references:
+  - TV-REF-023
+  - TV-REF-026
+  - TV-REF-027
+  - TV-REF-028
+  - TV-REF-030
   - TV-REF-039
   - TV-REF-040
   - TV-REF-041
@@ -241,8 +249,133 @@ Two questions that could change the judgement are whether delays concentrate in 
 
 This framing allows work to develop, but it does not itself determine which perspectives need to be present or how improvement should be judged. The next section identifies the people and groups for whom the consequences of the possibilities under examination matter.
 
+## 9.3 Identifying stakeholders, beneficiaries, evaluators and affected groups
+
+Once we have formulated the purpose and the decision to be supported, we need to ask whose perspectives we should understand and for whom the consequences of that decision could matter. Identifying the people who work within the process or those who have requested the initiative is not enough. A decision about the appointments process could also affect people who are not involved in its day-to-day operation and cannot easily make themselves heard.
+
+### Two complementary ways to identify stakeholders
+
+We can begin identifying [stakeholders](../../../glossary/en/stakeholder.md) by following two complementary routes:
+
+- **Participation and influence:** who is involved in the activities of the system, possesses relevant knowledge, can contribute information, make judgements or influence decisions; who may make those decisions, within the limits of their authority.
+- **Possible consequences:** who could experience benefits, costs, risks or other effects, whether favourable, adverse or mixed, even if they do not participate directly or lie outside the [system boundary](../../../glossary/en/system-boundary.md).
+
+Both routes may lead us to the same people or to different ones. Recall the distinction between evaluators, beneficiaries and affected parties in [Section 6.2](../part-01-understanding-transformation/ch-06-transformation-and-value-the-necessary-distinctions.md#62-context-stakeholders-outcomes-and-time-horizons): beneficiaries are among those who experience consequences, and an evaluator may or may not be affected by them. In ALIGN, we put that distinction into practice through the following questions.
+
+| Role in relation to the engagement | Question that helps identify it |
+|---|---|
+| Participation and knowledge contribution | Who knows relevant circumstances, activities or needs and can help us understand them? |
+| Evaluation | Who may formulate criteria, apply them or make judgements about outcomes and effects? |
+| Decision-making | Who may make the decision that the work is intended to support, and under what authority, still to be confirmed where necessary? |
+| Benefit | Who could experience consequences that they regard as favourable? |
+| Costs, risks and other consequences | Who could bear burdens, losses or risks, or experience both favourable and adverse consequences? |
+
+These roles are neither mutually exclusive categories nor an assignment of responsibilities. A member of reception staff may contribute knowledge of appointment requests, assess the ease with which a task is performed and be affected by changes to that task, without having the authority to approve an intervention. An operations lead may contribute to a decision without experiencing the delay faced by a patient. Roles may also vary according to the action under consideration and the time horizon over which its consequences are examined. We speak of potential beneficiaries: identifying someone as such does not establish that a benefit has already occurred.
+
+<!-- Planned placement for the approved bilingual conceptual figure: Two complementary ways to identify stakeholders. Insert final artwork only after authorised production and inspection. -->
+
+### Building an initial stakeholder map
+
+Let us apply these questions to the fictional clinic. The purpose is to improve timely access to appointments while safeguarding care quality and safety, equity for patients with greater needs and a sustainable workload. The [guiding case](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041) initially identifies several groups relevant to this purpose. We can distinguish them to ask pertinent questions without assuming that each group is homogeneous or that we know its members' opinions.
+
+| Group | Possible roles in the engagement | Perspectives and possible consequences to investigate | Voice, information and uncertainty to address |
+|---|---|---|---|
+| Patients | Directly affected; potential beneficiaries or adversely affected people; may evaluate their experience and contribute knowledge of their needs. | What does timely access mean in different circumstances? Could consequences differ by need, clinical priority or access barriers? | Understand their perspectives through appropriate and accessible forms of involvement; do not assume an average represents everyone. |
+| Carers | Potentially affected by communication, coordination and time commitments; contribute knowledge and may evaluate their experience. | What information, effort and time do they need to support the person receiving care? | Do not assume every patient has a carer or that their perspectives coincide; examine appropriate representation. |
+| Reception staff | Contribute to understanding receipt and registration of requests, may evaluate working conditions and may be affected by changes in tasks and workload. | Which difficulties, resources, workloads and coordination requirements matter for performing the tasks? | Understand different circumstances and possible effects of future changes without attributing the cause of the delays to them. |
+| Administrative and appointment coordination staff | Contribute knowledge about request management; may coordinate, evaluate operational performance, benefit or bear costs and risks. | How might pending requests, information availability, repeated tasks and coordination workload change? | Confirm functions and experience; identifying the process owner does not automatically confer decision-making authority. |
+| Clinical professionals | Contribute knowledge of clinical conditions and rules, may assess relevant safeguards and may be affected in terms of availability or workload. | What needs to be preserved in prioritisation, quality and safety under existing rules? | Confirm who can verify safeguards and with what authority, without proposing changes to clinical rules. |
+| Management and operations leads | Potential sponsorship, evaluation of sustainability and resources, and participation in the decision. | What information would support a justified action, with what limits, costs, risks and time horizon? | Confirm responsibilities and competent authority; management does not automatically represent every perspective. |
+
+This map proposes relationships and questions for the work; it neither reproduces a verified organisational structure nor reports the results of consultation. It helps us discover who might be missing in relation to the purpose rather than restrict identification to an organisation chart or a fixed list. We do not need to include every imaginable person or organisation indiscriminately: we should be able to explain why their participation, interests or possible consequences matter to the engagement. Nor do we need to know every relationship in the system before preparing a revisable initial identification.
+
+### Characterising value perspectives
+
+Identifying a stakeholder is only the beginning. To understand their perspective, recall the six dimensions of evaluation established in Section 6.2 and the [value perspectives discussed in Chapter 7](ch-07-understanding-value-construction.md#74-individual-collective-organisational-and-system-perspectives). We seek to understand what is evaluated, from which perspective and with which needs, in what context, against which criteria and comparison reference, and over what time horizon.
+
+The same candidate transformation may receive different judgements depending on these dimensions, even though its accessibility conditions have not changed. For example, a change to the appointments process could be examined from the perspective of a patient's experience of access and from that of the sustainability of appointment coordination work. The judgements may concern different aspects and periods. Let us characterise these two possible perspectives before a considered evaluation has been established.
+
+| Dimension | Patients with differing access needs | Appointment-management team |
+|---|---|---|
+| Object of evaluation | Access to scheduled appointments and the delay experienced. | Request management, pending requests and workload. |
+| Perspective, needs and objectives | Understand how the timing of access matters and what waiting may mean in each circumstance, without imputing a single judgement to everyone. | Understand the conditions for reliable and sustainable appointment management and how staff would view changes. |
+| Context | Needs, priority under existing rules, channel availability and circumstances of requesting and waiting, still to be understood. | Request volume and types, availability, rules, resources and task conditions, still to be understood. |
+| Initial criterion | Timely access without disadvantaging those with greater needs; an orientation from the case that requires clarification. | Sustainable workload and comprehensible operational practice; an orientation from the case that requires clarification. |
+| Comparison reference | Current conditions and the time reference applicable to the request, whose definition and supporting data remain to be confirmed. | Existing working conditions and relevant demand, not yet documented. |
+| Time horizon | The period relevant to access and the consequences of waiting, depending on the circumstances. | Working periods relevant to examining workload and sustainability. |
+
+The initial criteria come from the case framing; particular circumstances and judgements require further knowledge. We would need to clarify the relevant references and horizons, understand perspectives through appropriate channels and establish whether information about delays, workload and quality is available. The profiles distinguish what we know from the scenario, what we propose as a question and what remains unknown. They do not yet establish indicators, clinical time limits, thresholds or weights.
+
+A difference of perspective does not itself demonstrate a [trade-off](../../../glossary/en/trade-off.md). There may be transformations that improve both access and the sustainability of work, others that favour one objective at the expense of the other, and others whose effects differ across groups and periods. Alternatives need to be identified and examined. If perspectives differ about what matters or how it should be judged, we need to retain that difference and its grounds rather than replace them with a presumed shared preference.
+
+### Managerial salience and potentially underrepresented perspectives
+
+Identifying who can influence an organisation's actions helps explain how some decisions are shaped and taken. However, a stakeholder's influence is not a measure of the effects they experience or the importance of those effects to them.
+
+A complementary approach helps deepen this distinction. [Mitchell, Agle and Wood (1997)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-026) discuss **stakeholder salience** to explain the relative priority of attention that management gives to competing claims. Their model considers three attributes characterising relationships between stakeholders and the organisation.
+
+| Attribute | Meaning within the approach | Question it helps formulate |
+|---|---|---|
+| Power | The ability to influence others' conduct in a given relationship. | What ability does this actor have to secure the organisation's attention or change its action? |
+| Legitimacy | A contextual perception of the appropriateness of a claim, conduct or relationship under social norms, values or expectations. | How is the appropriateness of a claim recognised and examined in this context? |
+| Urgency | The need to attend to a claim according to its importance to the claimant and sensitivity to delay. | Does this stakeholder need the claim to be addressed promptly, and why? |
+
+The approach helps us understand which claims receive attention and which might be displaced. The attributes depend on relationships, context and the perceptions of those involved, and may change. Perceived legitimacy does not itself constitute a moral or legal verdict; urgency in this model is not a clinical prioritisation criterion. A stakeholder with a legitimate and urgent claim may lack the power needed to secure attention and depend on others to do so.
+
+Imagine, solely as an illustrative contrast, that the head of an operational area can approach management directly about the need to change resource allocation, while a patient with greater needs lacks an effective means of being heard and could experience significant consequences from a delay. Even if management gave greater attention to the first claim, it would not follow that the second could be excluded. We do not know whether these circumstances arise in our fictional clinic; they illustrate why managerial salience and the significance of effects are different matters.
+
+This descriptive approach to relationships and managerial attention is not a VALUE rule for determining which stakeholder should prevail, assigning authority, calculating value or scoring priorities. Nor does it replace existing clinical rules. Its usefulness here is to recognise a possible identification bias: paying attention mainly to those who can press their claims while leaving people who could experience significant consequences without representation.
+
+In the clinic, for instance, the category 'patients' might conceal differences between people who manage to arrange appointments and others who encounter difficulties doing so or communicating their needs. We should ask whether barriers relating to communication, channel access, time or other conditions hinder participation. These are possibilities to investigate, not confirmed profiles. The absence of a recorded complaint does not establish the absence of a relevant perspective.
+
+### Preparing appropriate involvement and information
+
+The initial map and profiles help us decide which perspectives we need to understand and how we might do so. [ISO's guidance on social responsibility (2010)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-027) helps, in an organisational context, to recognise differing interests and affected people whose representation may be limited. The [OECD (2021)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023), in its guidance on evaluating interventions, emphasises relevance to needs and examining differences between groups. These contributions complement reasoning in ALIGN without themselves determining the appropriate form of involvement or judgement for a clinic.
+
+We may combine direct consultation, the involvement of representatives and indirect information sources according to their relevance and feasibility. Direct consultation helps us understand the perspectives expressed by participants; a representative may contribute knowledge and make a perspective visible, but we need to understand whom they represent and the limits of that representation; records and other indirect sources may inform us about certain consequences without automatically substituting for the evaluations of those who experience them. Channels should be appropriate to people's circumstances, with relevant authorisation and confidentiality safeguards. A fictional learning exercise does not require access to real personal information.
+
+We also need to anticipate differences that an aggregate account might conceal. A hypothetical improvement in average appointment access could coexist with deterioration for one group of patients or an additional workload for the people managing requests. To prepare an examination of [value distribution](../../../glossary/en/value-distribution.md), observing an aggregate outcome is not enough. In the appraisal and evaluation of public interventions, the [Green Book](../back-matter/bm-06-references-and-further-reading.md#tv-ref-028) and the [Magenta Book](../back-matter/bm-06-references-and-further-reading.md#tv-ref-030) provide complementary guidance on distributional effects and evaluation planning. Here they help us anticipate information needs, without transferring their public evaluation procedures into VALUE as universal requirements.
+
+In our case, useful questions to keep open include:
+
+- Which groups might benefit from a change, bear additional costs or experience different risks? Who might be missed in an aggregate account?
+- In which part of the system, setting or location (for example, request channels or areas of service, if they exist and are confirmed) and over what horizon might such effects arise? Do we need to consider indirect or later consequences?
+- What disaggregated information would help recognise differences across groups, settings and periods? Which definitions, limitations and authorisations need clarification? Who could contribute information or help verify it?
+
+We are not claiming that such differences exist or that these consequences have been observed. The anticipated information needs should be proportionate to the engagement and attentive to representation of affected people. We are not yet estimating or comparing the magnitude of effects, deciding how to aggregate them or determining whether they can be offset.
+
+### Reviewing identification and preparing the criteria
+
+Before moving on, we can check whether the initial identification relates to the agreed purpose, distinguishes roles and perspectives, includes those who may experience consequences despite having little influence, captures possible disagreements and makes outstanding judgements or information needs visible.
+
+The map, profiles and questions about involvement and information form part of the initial orientation documented in A1 Value Intent. They require no additional artefact and do not yet constitute a model of the system. We should also retain information about who might help resolve each open question; responsibilities and limits of authority will be established later. Discovery and examination of alternatives may reveal new relationships, groups or effects and lead us to revise the identification. If they materially affect the agreed framing, intent or the conditions of the engagement will need reconsideration.
+
+### Learning activity: recognising underrepresented perspectives
+
+Suppose, for this activity only, that the clinic's management has invited reception and administrative staff to explore delays, but has not yet established how to hear patients and carers or who can verify relevant clinical safeguards.
+
+1. Identify the relevant groups and distinguish who might contribute information, evaluate, decide or be affected. Explain an overlap of roles.
+2. Characterise two possible perspectives on appointment access, specifying object, perspective and needs, context, initial criterion, comparison reference and time horizon. Distinguish what the scenario provides from what remains to be understood.
+3. Identify a potentially underrepresented perspective, explain why limited influence is not evidence of insignificant consequences and propose an appropriate way to hear that perspective or obtain information. Distinguish influence and salience from formal authority.
+4. Formulate a question that keeps a possible difference in effects across groups and periods visible for the next section's criteria, without estimating outcomes.
+
+**Reasoned response.** Reception and administrative staff can contribute knowledge of tasks, evaluate them and experience changes in workload: the roles overlap. Patients and carers may contribute their own perspectives and be affected by access, waiting or coordination. The clinical team could contribute knowledge and verify safeguards. Management may sponsor the work and contribute to the decision, but the authority to make it still needs confirmation.
+
+One possible perspective is that of patients with differing access needs: the object is access to appointments, the initial criterion is timely access without disadvantaging those with greater needs, the context includes their circumstances and existing rules, the reference would be current conditions and the applicable time reference, and the horizon needs to reflect possible consequences of waiting. Another is that of the appointment-management team: request management and workload would be evaluated from the need for a sustainable and comprehensible practice, in the context of relevant requests and resources, relative to existing working conditions and over periods appropriate to assessing sustainability. The initial orientations come from the case; the specific references, periods and judgements remain unknown. We do not know whether these two perspectives are in conflict.
+
+An overlooked perspective might be that of people who encounter difficulties participating or arranging appointments. Their potentially limited influence does not establish that the consequences are small. We could examine with the relevant people whether such barriers exist and plan accessible channels of consultation or appropriate representation, without attributing those people's voices to others or using information without authorisation. Nor would we infer who has decision-making authority from the attention management gives to particular claims.
+
+A useful question would be: 'Could a change that improves access overall have different consequences according to patients' needs and the period examined, and what information would reveal those differences?' This retains an uncertainty relevant to the criteria without assuming that a difference has been established or an action justified.
+
+Identifying perspectives helps us understand for whom the purpose matters and which differences need consideration. In the next section, we will learn to express these orientations through value criteria, desired outcomes and signals that help support judgements about alternatives.
+
 ## References
 
 - [VALUE — Diseño integrado del estándar metodológico](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039). Unpublished internal methodological document.
 - [VALUE — Fichas maestras de artefactos canónicos](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040). Unpublished internal methodological document.
 - [VALUE — Caso ficticio integral: mejora del acceso a citas en una clínica](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041). Unpublished internal methodological document; exclusively fictional case.
+- OECD (2021). [Applying Evaluation Criteria Thoughtfully](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023).
+- Mitchell, R. K., Agle, B. R., & Wood, D. J. (1997). [Toward a Theory of Stakeholder Identification and Salience: Defining the Principle of Who and What Really Counts](../back-matter/bm-06-references-and-further-reading.md#tv-ref-026). Academy of Management Review, 22(4), 853–886.
+- ISO (2010). [Guidance on social responsibility (ISO 26000:2010)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-027).
+- HM Treasury (2026). [The Green Book (2026)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-028).
+- HM Treasury & Evaluation Task Force (2026). [The Magenta Book: Central Government Guidance on Evaluation](../back-matter/bm-06-references-and-further-reading.md#tv-ref-030).
