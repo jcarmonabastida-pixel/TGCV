@@ -2455,6 +2455,34 @@ content:
     # 2026-12-30: canonical integration verified at 83a56e5021814a8f57076a951b79df024e64a6c0; 18/18 remote contents matched; 12 approved SVG originals and two manuscripts unchanged from candidate. Graphic control closed within Markdown editorial scope; final owner chapter acceptance pending.
     # 2026-12-30: owner explicitly approved final illustrated Chapter 8 editorial closure in response “Sí” after receiving both exact v0.15 manuscripts at 812f91d49b39aa681acce5a73473d54f7105944e. Paired statuses become approved, no body/version/asset/transfer change. Proceed to Chapter 9 source and terminology preparation, then separately approved didactic design; no publication authorisation.
 
+  - content_id: TV-CH-09
+    content_type: chapter
+    title:
+      es: "ALIGN: establecer la intención de valor"
+      en: "ALIGN: Establishing Value Intent"
+    paths:
+      es: book/es/part-02-designing-value/ch-09-align-establecer-la-intencion-de-valor.md
+      en: book/en/part-02-designing-value/ch-09-align-establishing-value-intent.md
+    status:
+      es: draft
+      en: draft
+    source_readiness: bounded_drafting_ready
+    prerequisites:
+      - TV-CH-08
+      - TV-CH-07
+      - TV-CH-06
+    glossary_terms:
+      - TV-TERM-028
+      - TV-TERM-042
+      - TV-TERM-044
+      - TV-TERM-045
+      - TV-TERM-048
+    references:
+      - TV-REF-039
+      - TV-REF-040
+      - TV-REF-041
+    # 2027-01-01: design and native parallel ES/EN drafting explicitly authorised in eb3d83b875c9cb1f948656a41980edb45726274d; first paired draft v0.1 (objectives and introduction) awaiting review before §9.1. Concept scope records the four linked prior terms and the approved working definition of value intent for first substantive introduction in §9.1; expand glossary and references with actual use as drafting proceeds. No graphic ID or later section authorised by first-unit review.
+
   - content_id: TV-CASE-001
     content_type: case_study
     title:
