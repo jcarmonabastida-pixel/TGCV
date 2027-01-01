@@ -5,7 +5,7 @@ title: "ALIGN: Establishing Value Intent"
 language: en
 content_type: chapter
 status: draft
-version: 0.10
+version: 0.11
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -1215,6 +1215,140 @@ For self-assessment, check that you distinguish changes in knowledge, condition,
 Aligning value intent establishes what we want to understand, for whom and according to which criteria and conditions possibilities can be assessed. It does not yet tell us which opportunity warrants attention or what explains it. The intent and agreements guiding the work can be revisited when understanding of the system or its circumstances warrants it.
 
 The next chapter develops SENSE: how to examine initial signals, needs and questions to characterise a value opportunity in context. Work proceeds within the relevant mandate, retaining explicit limits, sources, assumptions and uncertainties that may require reframing.
+
+## Application exercise
+
+### From a requested solution to a value intent that can be agreed
+
+The purpose of this exercise is to bring together what we have learned in the chapter: prepare a proportionate A1, justify the judgement about engagement acceptance at G0 and explain how to revisit intent in light of new information. The aim is not to complete a form to establish alignment, guess causes or recommend technology.
+
+Work individually or in a group. Allow roughly 45–60 minutes. Attempt the tasks before consulting the reasoned solution, then use the self-assessment to review your answers. You do not need software or external information.
+
+### Case information
+
+Consider a learning variant of the [fictional clinic case](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041), independent of the preceding examples. The tool request and subsequent warning are introduced exclusively for this exercise; they are neither new facts about the guiding case nor evidence of outcomes.
+
+At a medium-sized outpatient clinic, appointment requests are received, registered, prioritised under existing clinical rules, allocated and communicated. There are complaints about delays and requests that remain pending. The operations lead suspects that coordination between reception, administration and clinicians may be insufficient and proposes: “I want us to install an appointment coordination tool to reduce delays.” There is no substantiated explanation of the delays, verified measurement or comparison of alternatives yet. The request has not become an accepted engagement and is not authority to buy, install, access data or run a trial.
+
+The intended work should pursue five outcomes: reduce requests exceeding the applicable internal deadline; avoid worsening access for clinically prioritised patients; preserve quality and safety rules and safeguards; avoid disproportionate staff burden; and achieve a sustainable, comprehensible operating practice. These are proposed initial criteria, not established agreement. Relevant perspectives include patients and carers, reception staff, administrators, clinicians and management. The operations lead is the proposed sponsor, appointment coordination owns the process and a designated clinician may be proposed for clinical safeguards. Authority to accept the specific discovery engagement and authority to approve a real trial are not identified; participant availability, internal deadlines, capacity, legitimate access and record quality, resources and working conditions remain unconfirmed.
+
+The proposed work includes understanding delays and relevant actors, rules, resources and relationships and, where appropriate under a suitable mandate, comparing low-risk alternatives and defining a possible limited, reversible, supervised trial. It excludes patient diagnosis or treatment, changes to clinical rules, automation of clinical decisions and unsupported root-cause claims. No intervention is authorised. Among the open questions are where waiting time accumulates along a request's trajectory, whether demand varies over time and how demand, capacity and constraints relate. No answers or invented data are supplied.
+
+### Tasks
+
+Produce two connected deliverables: one draft A1 Value Intent and a reasoned acceptance/review note referring to it. Do not duplicate information in independent artefacts. Use what is known; explicitly distinguish proposals, unagreed matters, assumptions and matters requiring confirmation. Do not invent permissions, measures, numerical targets or causes.
+
+1. Reframe the request as a challenge and decision question. Distinguish purpose and functions of the appointment system, desired outcome, engagement purpose, information needed and decision options, including not intervening. Explain in one sentence ALIGN's role as revisable orientation and governance.
+2. Identify perspectives, beneficiaries, participants, evaluators, accountable roles, people bearing costs or risks and potentially missing voices. Make relevant context, reference and time horizon explicit and explain how to address at least one potential disagreement without treating it as observed.
+3. Translate the five initial outcomes into criteria: specify signals, reference, expected direction, horizon, source/quality controls, judgement rule or constraint and who needs to confirm them. Develop an auditable quantitative definition for overdue requests and a qualitative definition for comprehensible practice, without invented figures. Explain why aggregate improvement cannot justify deteriorating prioritised access or breaching safeguards.
+4. Delimit system, environment, context, study inclusions/exclusions and proposed mandate; assign or flag unresolved responsibilities for agreement, facilitation, contribution and verification, decision and authorisation. Distinguish engagement acceptance authority from authority for later action.
+5. Integrate the above in A1. Cover the eleven common and ten specific fields of the studied specification, proportionately and with internal cross-references where they avoid repetition; do not pretend every field is confirmed. Explain provenance and record status.
+6. Justify the G0 judgement across challenge, scope, accountable owner, participants and working conditions. Indicate what remains necessary to establish agreement, what questions may remain open and what activities are not authorised. If minimum agreement on purpose or authority is absent, register the material blockage and propose how to clarify it. Do not treat G0 as passed merely because A1 is complete.
+7. **Hypothetical update, after the initial answer:** a records role warns that the extract originally envisaged for measuring access excludes requests classified as clinical priority. Coverage has not been verified and no alternative source supplied. Explain what you would revisit in the same A1, what to retain, which G0 matter needs reconsideration, who must agree the revision and what dependent records or decisions need examination if they exist. Do not infer patient outcomes or recalculate using incompatible denominators.
+
+### Reasoned solution
+
+Parts A, B and C present a single proposed A1 Value Intent. The note in Parts D and E substantiates the acceptance judgement and proposed revision of that same A1. Labels 0.1 and 0.2 are used only to illustrate history in this variant; they are not versions of the guiding A1 presented in 9.7.
+
+#### A. Reframing and perspectives
+
+The appointment system's purpose is timely, appropriate access under clinical rules; receiving, registering, prioritising, allocating and communicating are functions, not by themselves value outcomes. The engagement aims to understand and inform a decision: “What change, if any, merits investigation or a limited trial to improve appointment access without worsening clinically prioritised access, quality and safety or imposing disproportionate staff burden?” The decision remains open to further investigation, later design of an alternative, a trial only under its own authorisation, or no process change. The tool is an initial idea with neither mechanism nor suitability established. ALIGN establishes for whom, what, under which criteria and limits the inquiry would proceed, revisable as understanding or conditions change. It is not a diagnosis of the opportunity.
+
+| Perspective | Interest, reference and possible effect | Proposed participation/evaluation |
+|---|---|---|
+| Patients and carers, including higher-need patients and those unable to access usual channels easily | Timeliness, applicable priority, clarity and effort to obtain information; compare with applicable deadline and experience by group, not just averages. | Seek accessible representative experiences, including voices poorly represented by registered complaints; no presumed representation or consent. |
+| Reception and administration | Task clarity, load, interruptions and duplication relative to current workflow and workload, including high-demand periods. | Describe practice and examine measurement feasibility; do not assign blame for delays. |
+| Clinicians | Needs-based access, current rules and safeguards, effort and continuity across agreed horizon. | Examine rules, limits and signals by priority; designation and competence pending. |
+| Management, operations and appointment coordination | Service quality, capacity, sustainability and resources relative to current practice and agreed work horizon. | Sponsor and process ownership, prepare decision; title does not establish authority or mandate. |
+
+Potential disagreement, not observed: reducing aggregate delay could increase workload or displace priority care. Record perspectives and assessment criterion, seek affected groups' and staff input, retain non-compensable safeguards and obtain competent agreement; unresolved disagreement remains visible with implications for the decision. Do not aggregate group value or assume it coincides with management's perspective.
+
+#### B. Operational criteria
+
+The table forms part of the proposed A1. Indicators and rules are candidates for agreement and verification, not observations or real targets. No baseline or numerical horizon has been adopted. The proposed reference is comparable prior practice with identified rules and request composition; periods are to be agreed before comparison. Access, burden and comprehensibility criteria are considered together without presuming a common scale; binding safeguards cannot be compensated by gains elsewhere.
+
+| Outcome/criterion | Signal, reference and direction of judgement | Source, quality, horizon and confirmation needed |
+|---|---|---|
+| Reduce overdue requests | Percentage of assessable eligible requests outside their applicable timeframe, in a defined cohort of received requests whose timeframe has elapsed at the cut-off. Numerator: assessable requests allocated late or verifiably overdue and pending. Denominator: all assessable eligible requests in that cohort, including those allocated on time. Percentage = 100 × numerator / denominator, if the denominator is positive. With zero denominator or insufficient information, non-assessable. Report ineligible requests, unelapsed timeframes, non-assessable cases, exclusions and coverage; do not impute compliance. A lower percentage than the comparable reference is favourable only under comparable conditions. No threshold set. | Receipt/allocation records and actually applicable deadline rules; check eligibility, start of measurement, timeframe and allocation event, dates, identity, duplicates, cancellations, reclassifications, rule changes, exclusions and priority coverage; coordination and a data role to be designated examine definition, cohort and period; participants and competent authority agree the judgement rule. |
+| Avoid worsening clinically prioritised access | Same logic disaggregated by priority classes and applicable deadlines; examine potentially hidden delays. Aggregate improvement does not demonstrate non-deterioration. Comparison condition requiring an explicit non-deterioration rule and adequate evidence, not arithmetic compensation. | Current records and clinical rules; confirm coverage/classification, group/period comparability and non-deterioration criterion with competent safeguards role and relevant groups. If coverage insufficient, judgement not established. |
+| Maintain quality and safety | Check compliance with applicable rules and safeguards during work and any subsequently authorised trial. Breach cannot be compensated by speed. Do not replace clinical rules with volume indicators. | Applicable rules, authorised procedure and relevant review records; competent clinician confirms applicable safeguards, checks and stopping/escalation conditions. No inferred permission to consult clinical data or change rules. |
+| Avoid disproportionate burden | Signals of additional time, interruptions and displaced tasks by role; compare normal load and comparable periods, examine who bears burden; judge against agreed limits not yet established. | Legitimately available activity records and staff accounts; check role/shift coverage and demand changes; process owner and participants agree horizon and reasonable limits with competent authority. |
+| Sustainable and comprehensible practice | Qualitative criterion: affected people can explain what happens to their request, next step and responsibility without extraordinary clarification; staff can explain how to sustain practice under current resources/rules. Compare accounts and task demonstrations with reference practice; apply the descriptive rule of 9.4: understandable in the examined scenario, clarification required or non-assessable; state reasons and disagreements before judging. Comprehensibility alone does not establish sustainability. | Agreed accessible consultation and task demonstrations without identifying patients; cover relevant roles/contexts, record disagreements and representativeness limits; coordination, staff and patient representatives agree horizon and criterion; sustainability also requires verifying resources. |
+
+These operational definitions do not imply that references, thresholds, authority or sources are valid for real use. Retain open questions and evidence checks for later work. Do not calculate a proportion from §9.4 synthetic examples as though they measured this case.
+
+#### C. One A1 draft
+
+Parts A and B are sections of the same A1, not additional records. The following tables complete all minimum fields by reference within that record. This is a didactic tabular representation, not a software template or new methodological requirement.
+
+| Common field | Illustrative content |
+|---|---|
+| Record ID | CLINIC-001-A1 (identifier of the exemplar methodological record). |
+| Version | 0.1, illustrative label for this exercise draft. |
+| Status | Proposed draft; unagreed, G0 not established. |
+| Case / initiative | Timely appointment access at a fictional outpatient clinic. |
+| Accountable owner | Appointment coordination proposed to maintain/review A1; explicit acceptance and engagement ownership pending. |
+| Creation and last-update dates | Initial exercise point; real dates not applicable. Record actual dates in real application. |
+| Authorship and contributions | Exercise respondent; sponsor, affected people and staff contributions to be sought, not obtained. |
+| Sources / provenance | Fictional prompt, hypothetical request and initial case criteria; no verified measurements. Definitions/signals are proposals. |
+| Related artefacts | No A2–A8 established for this variant; G0 note refers to this A1; retain links to later records if created. |
+| Relevant changes and reasons | Initial framing: open decision question instead of unjustified tool request; no modification of canonical case. |
+| Open matters / limitations | Authority, agreements, resources, access, deadlines, capacity, safeguards, participation, quality/coverage, disagreement and causes remain open; see A, B and G0 note. |
+
+| Specific field | Illustrative content |
+|---|---|
+| Context and sponsor | Outpatient clinic; reported symptoms and untested suspicion. Operations lead as proposed sponsor. |
+| Purpose and challenge motivating the work | A: understand appointment delays and inform an access improvement decision without prescribing a solution. |
+| Affected people/groups and relevant stakeholders | A: patients/carers, clinically prioritised, people with limited access or representation, reception, administration, clinicians and management/coordination. |
+| Desired outcomes and value criteria | The five in B; proposed references and rules, pending agreement. |
+| Constraints, scope boundaries and non-negotiable conditions | System of interest: request reception through communication, and relevant relationships with clinical availability and rules. Analytical boundary does not exclude interfaces with clinician availability, patient channels and organisational environment. Context: clinic, capacity, possible varying demand and current rules. Proposed study: understand delays, demand/capacity/rule and availability questions without asserting cause; compare low-risk alternatives or design a trial only once relevant mandates exist. Excludes diagnosis/treatment, changes to priority rules, clinical automation and installing a tool; binding safeguards and legitimate access; resources, deadlines, availability and specific constraints pending. |
+| Decision to be supported and responsible authority | Investigate further, consider justified change, eventual limited trial or no change. Authority to accept study unidentified; trial authority distinct and pending. Challenge/engagement ownership to confirm. |
+| Time horizon and urgency, where relevant | Delays concerning according to fictional complaints; urgency priority, deadline and duration not established. Agree study horizon and reference/comparison periods before measuring. |
+| Indicators or signals to be observed, without imposing universal metrics | B; no baseline, numerical target, outcome data or validated measurement. |
+| Initial disagreements, uncertainties and assumptions | Suspected coordination problem is a hypothesis, not a conclusion. Potential tension between speed, priority and burden, not observed disagreement. Questions about trajectory, temporal variation and demand/capacity/constraints remain open. No presumed permission, quality, resources or representation. |
+| Conditions for reviewing the intent | Revisit on material new evidence, insufficient coverage, capability/rule changes, context changes or conflicting perspectives; determine effects and authority to agree changes; preserve history. |
+
+**Proposed responsibilities within A1:** operations is the proposed sponsor; coordination could maintain the record and is the proposed process owner, which does not establish authority to accept; designate a facilitator for deliberation; reception, administration, clinicians and affected people contribute perspectives and data under agreed conditions; identify a data role verifying coverage, provenance and quality; competent clinician confirms safeguards within mandate; explicitly identify and confirm acceptance authority, challenge ownership and eventual trial authority. Record disagreements, origin, impact, response and competent resolution or blockage; never resolve difference through silence or filling a cell.
+
+**Draft quality check.** The challenge does not presuppose the tool; the framing retains questions for A2 without anticipating the answers. Relevant perspectives are identified, although participation and who agrees the criteria need confirmation; the criteria guide comparison, but their references, sources and rules require confirmation. Constraints, possible disagreements and mandate gaps remain visible. Examining the five quality criteria in 9.7 shows why this A1 serves a framing function, not why G0 would be established.
+
+#### D. G0 judgement linked to A1
+
+| Agreement matter | Reading the draft and necessary action |
+|---|---|
+| Challenge | Plausible intent and proposed criteria; require agreement by accountable parties and relevant perspectives. Perceived need is not agreement. |
+| Scope | Boundary and inclusions/exclusions proposed; agree the particular inquiry and exclusions. Do not treat trial or tool as permission. |
+| Accountable owner | Proposed sponsor and process owner; acceptance authority unidentified and engagement ownership unagreed. Material gap. |
+| Participants | Affected groups and roles identified; participation, availability, representation and contributions to agree. |
+| Working conditions | Rules, legitimate access, quality, resources, availability, safeguards and disagreement handling to confirm where material to the particular engagement. |
+
+**Conclusion:** G0 not established; keep A1 in draft and defer acceptance of the engagement as framed. A plausible purpose is not equivalent to minimum agreement; without identified acceptance authority and material agreements, no permission is presumed. Record in the draft the material gap blocking acceptance and propose identifying authority, ownership, participants and proportionate study conditions; no universal formal mechanism prescribed. If competent authority were subsequently identified and a bounded discovery mandate agreed, questions about causes, temporal patterns and demand–capacity relationships could remain open: they are the object of inquiry. Authority for a later trial may remain unresolved if outside that mandate, unlike authority needed for work now proposed. Without legitimate access to essential data or resources, do not access or do that work; an expressly agreed alternative scope could be proposed. Engagement acceptance (G0) is not a justified decision about an option (G4); neither this draft nor later study acceptance authorises installing, purchasing, changing rules, selecting an intervention or running a trial. The acceptance note preserves the A1 link and status; it is not a new methodological artefact.
+
+#### E. Review after the hypothetical warning
+
+The warning identifies a possible limitation in the proposed source's coverage, awaiting verification; it does not demonstrate worse or better priority access, or establish coordination as cause. Review signals, sources, coverage and comparability; retain non-deterioration criterion, purpose and scope unless explicit grounds warrant change. Do not use the extract to establish a whole-system judgement or combine numerators and denominators from different populations. Propose that the data role, with the appropriate mandate and legitimate access, verifies coverage and the extraction rule, and that the competent clinical role confirms classes, deadlines and safeguards. If that information was essential to intended discovery scope, reconsider G0 scope and working conditions: establish a legitimate, adequate evidence route, reframe engagement without claiming unobserved priority access, or retain blockage. Do not weaken a safeguard to fit available data.
+
+Register a **proposed revision of the same A1** CLINIC-001-A1: exercise-only illustrative label 0.2 linked to retained 0.1, relative date “exercise review point”, proposing authorship, source and unverified status of warning, proposed provenance/quality and open-question changes, reasons, unchanged elements and outstanding agreements/authority. The confirmed record owner would coordinate with affected participants, data and safeguards roles; competent authority must agree modified scope/conditions. Do not claim G0 accepted or change approved. If A2 (description and coverage questions), A3 (flows/data representation), A4 (hypotheses and options using the measure), A5 (evidence and gaps), A6 (justification/mandate), A7 (plan and safeguards) or A8 (learning) existed, examine claims and decisions depending on the source and whether revision is needed; do not invalidate them all automatically or invent them. None is established here. This would guide SENSE questions about coverage and sources without yet developing A2 Value Opportunity Brief.
+
+**Acceptable alternatives.** Other decision questions, role allocations, indicators or proportionate formats are valid if they respect scope, traceability, comparability, distinctions and safeguards, introduce no facts or permissions and justify judgement. Another cohort/unit is legitimate if population, deadlines, cut-off, exclusions and rule are defined; no universal metric. On these facts, G0 cannot be established; a hypothetical acceptance must state changed information/agreement.
+
+### Formative self-assessment
+
+Compare your response with the reasoned solution and use “reasoned”, “to complete” or “to reconsider” as qualitative prompts, not a score or automated gate. Identify the part requiring revision and the chapter section that can help you improve it.
+
+| Section | Self-assessment question |
+|---|---|
+| 9.1 | Have I explained why ALIGN guides discovery and is revisable without deciding cause, solution or need for intervention? |
+| 9.2 | Do I distinguish system purpose, functions, outcome, engagement purpose, necessary knowledge and decision question/options? |
+| 9.3 | Do I identify perspectives, beneficiaries, cost/risk bearers, evaluators and decision-makers, context/reference/horizon, missing voices and disagreement without inventing facts? |
+| 9.4 | Are five criteria, signals, references, sources, horizons and rules comprehensible and checkable without compensating safeguards or using fiction as real data? |
+| 9.5 | Do I distinguish boundary/context/environment, inquiry and mandate, constraints, assumptions and unresolved conditions? |
+| 9.6 | Do I distinguish sponsorship, challenge ownership, maintenance/facilitation, contribution/verification, decision and authorisation, and address disagreement/unassigned roles? |
+| 9.7 | Is A1 one proportionate draft with eleven common and ten specific fields, explicit identity, provenance and status? Do I avoid duplication or treating pending matters as agreement? |
+| 9.8 | Do I examine the five G0 matters, justify insufficiency and blockage, distinguish open questions from essential conditions and avoid inferred trial authorisation? |
+| 9.9 | Does the warning trigger reasoned review of source and mandate, preserve identity, history, competent review and dependencies without asserting unobserved effects or new authority? |
+
+Also examine the five A1 quality criteria: challenge without a presumed solution; initial framing without replacing future A2; identifying who defines value and who may be affected; clear criteria for later comparison; and visible constraints and disagreements. Considering them does not by itself establish that G0 has been passed.
 
 ## References
 

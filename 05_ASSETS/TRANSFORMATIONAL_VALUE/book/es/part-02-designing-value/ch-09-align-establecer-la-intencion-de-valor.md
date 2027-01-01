@@ -5,7 +5,7 @@ title: "ALIGN: establecer la intención de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.10
+version: 0.11
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -1215,6 +1215,140 @@ Como autoevaluación, comprueba que distingues los cambios de conocimiento, cond
 Alinear la intención de valor permite establecer qué queremos comprender, para quién y con qué criterios y condiciones podremos juzgar las posibilidades. No nos dice todavía qué oportunidad merece atención ni qué la explica. La intención y los acuerdos que orientan el trabajo pueden revisarse cuando la comprensión del sistema o sus circunstancias lo requieran.
 
 El siguiente capítulo desarrolla SENSE: cómo examinar las señales, necesidades y preguntas iniciales para caracterizar una oportunidad de valor en su contexto. El trabajo se desarrolla dentro del mandato pertinente, conservando explícitos los límites, fuentes, supuestos e incertidumbres que puedan requerir revisar el encuadre.
+
+## Ejercicio de aplicación
+
+### De una solución solicitada a una intención de valor acordable
+
+El propósito de este ejercicio es integrar lo aprendido en el capítulo: elaborar un A1 proporcionado, fundamentar el juicio sobre la aceptación del encargo en G0 y explicar cómo revisar la intención ante nueva información. No se trata de rellenar una ficha para acreditar alineamiento, adivinar causas o recomendar una tecnología.
+
+Puedes realizarlo individualmente o en grupo. Dedica, de forma orientativa, entre 45 y 60 minutos. Intenta resolver las tareas antes de consultar la solución razonada y utiliza después la autoevaluación para revisar tus respuestas. No necesitas herramientas informáticas ni información externa.
+
+### Información del caso
+
+Considera una variante didáctica del [caso ficticio de la clínica](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041), independiente de los ejemplos anteriores. La petición de la herramienta y la advertencia posterior se introducen exclusivamente para este ejercicio; no son hechos nuevos del caso conductor ni evidencia de resultados.
+
+En una clínica ambulatoria de tamaño medio, las solicitudes de cita se reciben, registran, priorizan conforme a reglas clínicas vigentes, asignan y comunican. Hay quejas por demoras y solicitudes que permanecen pendientes. El responsable de operaciones sospecha que la coordinación entre recepción, administración y equipo asistencial podría ser insuficiente. Propone: «Quiero que instalemos una herramienta de coordinación de citas para reducir las demoras». No dispone todavía de una explicación contrastada de las demoras, de mediciones verificadas ni de una comparación de alternativas. La petición no se ha convertido en un encargo aceptado ni constituye autorización de compra, instalación, acceso a datos o prueba.
+
+El trabajo debería orientarse a cinco resultados: reducir las solicitudes que superan el plazo interno aplicable; no deteriorar el acceso de pacientes con prioridad clínica; mantener las reglas y salvaguardas de calidad y seguridad; evitar una sobrecarga desproporcionada al personal; y lograr una práctica sostenible y comprensible. Son criterios iniciales propuestos, no un acuerdo acreditado. Interesan las perspectivas de pacientes y cuidadores, recepción, administración, profesionales sanitarios y dirección. El responsable de operaciones es el patrocinador propuesto, coordinación de citas es responsable del proceso y puede proponerse un profesional designado para las salvaguardas clínicas. No se sabe quién está facultado para aceptar el encargo concreto de descubrimiento ni quién podría autorizar una prueba real; tampoco están confirmados la disponibilidad de participantes, plazos internos, capacidad, acceso legítimo y calidad de registros, recursos y condiciones de trabajo.
+
+El trabajo que se desea plantear incluye comprender las demoras y los actores, reglas, recursos y relaciones pertinentes, y, cuando corresponda y exista un mandato apropiado, comparar alternativas de bajo riesgo y definir una posible prueba limitada, reversible y supervisada. No incluye diagnóstico o tratamiento de pacientes, cambiar reglas clínicas, automatizar decisiones clínicas ni declarar una causa raíz sin evidencia. No se ha autorizado una intervención. Se mantienen abiertas, entre otras, las preguntas de dónde se concentran los tiempos de espera en la trayectoria de una solicitud, si hay variaciones temporales de la demanda y qué relación guardan demanda, capacidad y restricciones. No se ofrecen respuestas ni datos inventados para contestarlas.
+
+### Tareas
+
+Elabora dos entregables relacionados: un único borrador de A1 Value Intent y una nota razonada de aceptación/revisión que remita a ese A1. No duplicar la misma información en artefactos independientes. Utiliza lo que se conoce; identifica expresamente lo propuesto, lo no acordado, los supuestos y lo que requiere confirmación. No inventes permisos, medidas, objetivos numéricos ni causas.
+
+1. Reformula la petición como reto y pregunta de decisión. Distingue propósito y funciones del sistema de citas, resultado deseado, propósito del encargo, información necesaria y opciones de decisión, incluida no intervenir. Explica en una frase la función de ALIGN como orientación y gobernanza revisable.
+2. Identifica perspectivas, beneficiarios, participantes, evaluadores, responsables, personas que soportarían costes o riesgos y voces que podrían faltar. Explicita la referencia, contexto y horizonte pertinentes y cómo abordar al menos una posible discrepancia sin convertirla en conflicto observado.
+3. Traduce los cinco resultados iniciales a criterios: indicar señales, referencia, sentido esperado, horizonte, fuente/control de calidad, regla de juicio o restricción y quién debe confirmarlos. Desarrolla una definición cuantitativa auditable para las solicitudes fuera de plazo y una cualitativa para práctica comprensible, sin inventar cifras. Explica por qué no basta una mejora global para aceptar deterioro de prioridad o incumplimientos de salvaguardas.
+4. Delimita sistema, entorno, contexto, inclusiones/exclusiones del estudio y límites del mandato propuesto; asigna o deja pendientes responsabilidades de acuerdo, facilitación, aportación y verificación, decisión y autorización. Distingue la autoridad de aceptación del encargo y autoridad para una actuación posterior.
+5. Integra todo lo anterior en A1. Cubre los once campos comunes y los diez específicos de la ficha estudiada, con detalle proporcionado y referencias cruzadas internas cuando eviten repetición; no presupongas que cada campo dispone de información confirmada. Explicita la procedencia y el estado del registro.
+6. Justifica el dictamen G0 revisando reto, alcance, responsable, participantes y condiciones de trabajo. Indica qué falta para acreditar el acuerdo, qué preguntas pueden continuar abiertas y qué actuaciones no quedan autorizadas. Si falta acuerdo mínimo sobre propósito o autoridad, registra el bloqueo material y propón cómo aclararlo. No des G0 por superada por el mero hecho de completar A1.
+7. **Actualización hipotética, posterior a la primera respuesta:** una persona responsable de los registros advierte que el extracto inicialmente previsto para medir el acceso no incluye las solicitudes clasificadas con prioridad clínica. No ha proporcionado aún una verificación de cobertura ni una fuente alternativa. Explica qué revisarías en el mismo A1, qué conservarías, qué cuestión de G0 habría que reconsiderar, quién tendría que acordar la revisión y qué registros o decisiones dependientes habría que examinar si existieran. No infieras resultados para los pacientes ni recalcules con denominadores incompatibles.
+
+### Solución razonada
+
+Las partes A, B y C presentan una única propuesta de A1 Value Intent. La nota de las partes D y E fundamenta el juicio de aceptación y la propuesta de revisión del mismo A1. Las etiquetas 0.1 y 0.2 se utilizan únicamente para mostrar el historial en esta variante, no son versiones del A1 conductor presentado en 9.7.
+
+#### A. Reformulación y perspectivas
+
+El propósito del sistema es facilitar acceso oportuno y adecuado a citas conforme a las reglas clínicas; recibir, registrar, priorizar, asignar y comunicar son funciones, no por sí mismas resultados de valor. El propósito del encargo es comprender y fundamentar una decisión: «¿Qué cambio, si alguno, merece investigarse o probarse de manera limitada para mejorar el acceso a citas sin deteriorar el acceso prioritario, la calidad y seguridad ni trasladar una carga desproporcionada al personal?». La decisión permanece abierta a investigar más, formular posteriormente una alternativa, probarla solo con su propia autorización o no cambiar el proceso. La herramienta es una idea inicial sin mecanismo o conveniencia acreditados. ALIGN establece para quién, qué, bajo qué criterios y límites se investigaría; se revisará cuando cambien comprensión o condiciones. No es diagnóstico de la oportunidad.
+
+| Perspectiva | Interés, referencia y posible efecto | Participación/evaluación a proponer |
+|---|---|---|
+| Pacientes y cuidadores, incluidos los de mayor necesidad y quienes no pueden acceder fácilmente a canales habituales | Oportunidad, prioridad aplicable, claridad y esfuerzo para recibir información; comparación con plazo vigente y experiencia por grupos (no solo media). | Consultar experiencias representativas y accesibles; incluir a quienes no están bien representados por quejas registradas; no presupone representación o consentimiento. |
+| Recepción y administración | Claridad de tareas, carga, interrupciones y duplicidades; referencia a flujo y carga de trabajo habituales, incluyendo momentos de mayor demanda. | Describir práctica y contrastar factibilidad de medición; no asignarles solos responsabilidad por las demoras. |
+| Profesionales sanitarios | Acceso según necesidad, reglas y salvaguardas vigentes, esfuerzo y continuidad asistencial durante horizonte acordado. | Contrastar reglas, límites y señales por prioridad; designación/competencia por confirmar. |
+| Dirección y responsables de operaciones/coordinación | Calidad de servicio, capacidad, sostenibilidad y recursos frente a práctica vigente y horizonte de trabajo acordado. | Patrocinio y titularidad del proceso, preparar decisión; autoridad y mandato no se deducen del cargo. |
+
+Posible discrepancia, no observada: reducir el retraso agregado podría incrementar carga o desplazar la atención prioritaria. Registrar perspectivas y criterio de contraste, buscar información de grupos y personal afectados, mantener salvaguardas no compensables y solicitar acuerdo explícito de quien tenga competencia; si no se resuelve, mantener visible el desacuerdo y su efecto sobre la decisión. No sumar las valoraciones de los grupos ni asumir que coincide con la perspectiva directiva.
+
+#### B. Criterios operables
+
+La tabla es parte del A1 propuesto. Los indicadores y reglas son candidatos para acuerdo y comprobación, no observaciones ni metas reales. No existe aún línea base ni horizonte numérico adoptado. La referencia propuesta es la práctica previa comparable, con reglas y composición de solicitudes identificadas; el periodo se acordará antes de comparar. Los criterios de acceso, carga y comprensibilidad se evalúan conjuntamente sin presuponer una escala común; las salvaguardas vinculantes no se compensan con mejoras de otros resultados.
+
+| Resultado/criterio | Señal, referencia y sentido de juicio | Fuente, calidad, horizonte y confirmación necesarios |
+|---|---|---|
+| Reducir solicitudes fuera de plazo | Porcentaje de solicitudes elegibles evaluables fuera de plazo, en una cohorte definida de solicitudes recibidas y cuyo plazo aplicable haya transcurrido al corte. Numerador: solicitudes evaluables asignadas tarde o pendientes con plazo superado verificable. Denominador: todas las solicitudes elegibles evaluables de esa cohorte, incluidas las asignadas dentro de plazo. Porcentaje = 100 × numerador / denominador, si el denominador es positivo. Con denominador cero o información insuficiente, no evaluable. Informar no elegibles, plazo no transcurrido, casos no evaluables, exclusiones y cobertura; no imputarles cumplimiento. Menor porcentaje que la referencia comparable es favorable solo bajo condiciones comparables. No hay umbral fijado. | Registro de recepción/asignación y reglas de plazo efectivamente aplicables; verificar elegibilidad, inicio del cómputo, plazo y evento de asignación, fechas, identidad, duplicados, cancelaciones, reclasificaciones, cambios de regla, exclusiones y cobertura por prioridad; coordinación y responsable de datos por designar contrastan definición, cohorte y periodo; participantes y autoridad competente acuerdan la regla de valoración. |
+| No deteriorar el acceso con prioridad clínica | Misma lógica, desagregada por clases de prioridad y sus plazos aplicables, y revisión de posibles demoras ocultas; no aceptar una mejora global como demostración de no deterioro. Condición de comparación que requiere regla de no deterioro explícita y suficiente evidencia, no compensación aritmética. | Registros y reglas clínicas vigentes; confirmar cobertura y clasificación, comparabilidad de grupos/periodos y criterio de no deterioro con responsable competente de salvaguardas y grupos pertinentes. Si cobertura insuficiente, declarar juicio no establecido. |
+| Mantener calidad y seguridad | Verificación de cumplimiento de reglas aplicables y salvaguardas durante las actividades y, si se autoriza más adelante, eventual prueba; incumplimiento no se compensa por rapidez. No sustituir reglas clínicas por indicadores de volumen. | Reglas vigentes, procedimiento autorizado y constancias de revisión pertinentes; profesional competente confirma cuáles aplican, cómo verificar y cuándo detener/escalar. No hay permiso de consultar datos clínicos ni reglas nuevas inferido. |
+| Evitar sobrecarga desproporcionada | Señales de dedicación adicional, interrupciones y tareas desplazadas por rol; comparar con carga habitual y periodos equivalentes, considerar quién soporta carga; juzgar frente a límites acordados, aún desconocidos. | Registros legítimos de actividad y contraste con personal, cobertura de roles y turnos, cambios de demanda; responsables de proceso y participantes acuerdan horizonte y límites razonables con autoridad competente. |
+| Práctica sostenible y comprensible | Criterio cualitativo: personas afectadas pueden explicar qué sucede con la solicitud, próximo paso y responsabilidad sin depender de aclaraciones extraordinarias; personal puede describir cómo sostener la práctica con recursos y reglas vigentes. Contrastar relatos y demostraciones de tareas con la práctica de referencia; aplicar la regla descriptiva de 9.4: comprensible en el escenario examinado, requiere aclaración o no evaluable; explicitar razones y discrepancias antes de juzgar. La comprensión por sí sola no acredita sostenibilidad. | Consultas accesibles y demostraciones de tareas acordadas, sin identificar pacientes; muestrear roles y contextos relevantes, registrar desacuerdos y límites de representatividad; coordinación, personal y representantes de pacientes acuerdan horizonte y criterio; sostenibilidad requiere además verificar recursos. |
+
+Esta formulación operacional no supone que las definiciones, referencia, umbrales, autoridad o fuentes ya sean válidos para uso real. Las preguntas abiertas y controles de evidencia se preservan para el trabajo posterior. No calcular una proporción con los ejemplos sintéticos de 9.4 como si fueran medición del caso.
+
+#### C. Un único borrador A1
+
+Las partes A y B son secciones del mismo A1, no registros adicionales. Los cuadros siguientes completan todos los campos mínimos mediante remisión dentro de ese registro. Es una representación didáctica tabular, no plantilla de software ni nuevo requisito metodológico.
+
+| Campo común | Contenido ilustrativo |
+|---|---|
+| ID del registro | CLINIC-001-A1 (identificador de la instancia metodológica ejemplificada). |
+| Versión | 0.1, etiqueta ilustrativa de este borrador del ejercicio. |
+| Estado | Borrador propuesto; no acordado, G0 no acreditada. |
+| Caso / iniciativa | Acceso oportuno a citas en clínica ambulatoria ficticia. |
+| Responsable | Coordinación de citas propuesta para custodiar/revisar A1; aceptación expresa y titularidad del encargo pendientes. |
+| Fecha de creación y última actualización | Momento inicial del ejercicio; fechas reales no aplican. Registrar fechas efectivas en una aplicación real. |
+| Autoría y contribuciones | Quien elabora este ejercicio; contribuciones de patrocinio, afectados y personal por solicitar, no efectuadas. |
+| Fuentes / procedencia | Enunciado ficticio, petición hipotética y criterios iniciales del caso; ninguna medición verificada. Las definiciones/señales son propuestas de trabajo. |
+| Artefactos relacionados | No consta ningún A2–A8 de esta variante; la nota de G0 remite a este A1; se conservará relación con registros posteriores si llegan a existir. |
+| Cambios relevantes y motivo | Primera formulación: abrir la pregunta de decisión frente a una petición de herramienta sin justificación; no modificación del caso canónico. |
+| Cuestiones abiertas / limitaciones | Autoridades, acuerdos, recursos, acceso, plazos, capacidad, salvaguardas, participantes, calidad/cobertura, discrepancias y causas abiertas; véanse apartados A, B y nota G0. |
+
+| Campo específico | Contenido ilustrativo |
+|---|---|
+| Contexto y patrocinador | Clínica ambulatoria; síntomas comunicados y sospecha no contrastada. Responsable de operaciones como patrocinador propuesto. |
+| Propósito y reto que motiva el trabajo | Apartado A: comprender por qué se demoran solicitudes y fundamentar una decisión de mejora de acceso sin prescribir solución. |
+| Personas/grupos afectados y partes interesadas relevantes | Apartado A: pacientes/cuidadores, prioridad clínica, grupos con acceso o representación limitada, recepción, administración, profesionales y dirección/coordinación. |
+| Resultados deseados y criterios de valor | Los cinco del apartado B; referencias y reglas propuestas, pendientes de acordar. |
+| Restricciones, límites de alcance y condiciones no negociables | Sistema de interés: proceso de recepción a comunicación de citas y sus relaciones pertinentes con capacidad asistencial y reglas. Frontera analítica no excluye considerar interfaces con disponibilidad de profesionales, pacientes/canales y entorno organizativo. Contexto: clínica, capacidad, demanda variable posible y reglas vigentes. Propuesta de estudio: comprender demoras, preguntas de demanda/capacidad/reglas y disponibilidad, sin afirmar causas; comparar alternativas de bajo riesgo o diseñar una prueba solo cuando se establezcan los mandatos correspondientes. No incluye diagnóstico/tratamiento, cambios de priorización, automatización clínica ni instalar herramienta; salvaguardas y acceso legítimo vinculantes; recursos, plazos, disponibilidad y restricciones específicas pendientes. |
+| Decisión que se pretende apoyar y autoridad responsable | Investigar más, considerar cambio justificado, eventual prueba limitada o no cambiar. Autoridad para aceptar el estudio aún sin identificar; autoridad de prueba distinta y pendiente. Titularidad del reto/encargo debe confirmarse. |
+| Horizonte temporal y urgencia, si son pertinentes | Demoras preocupantes según quejas del escenario; no se ha acreditado prioridad de urgencia, fecha límite o duración. Acordar horizonte de estudio y periodos de referencia/contraste antes de medir. |
+| Indicadores o señales que se observarán, sin imponer métricas universales | Apartado B; no línea base, objetivo numérico, dato de resultado ni medición validada. |
+| Desacuerdos, incertidumbres y supuestos iniciales | Sospecha de coordinación como hipótesis; no conclusión. Posible tensión entre rapidez, prioridad y carga, no desacuerdo constatado. Preguntas sobre trayectoria, variación temporal y demanda/capacidad/restricciones permanecen abiertas. No se presume autorización, calidad, recursos o representatividad. |
+| Condiciones para revisar la intención | Revisar ante nueva evidencia material, cobertura insuficiente, cambios de capacidad/reglas, variación del contexto o conflicto de perspectivas; determinar efectos y autoridad para acordar cambios y conservar historial. |
+
+**Responsabilidades propuestas dentro del A1:** operaciones figura como patrocinador propuesto; coordinación podría custodiar el registro y asume la responsabilidad del proceso en la propuesta de gobernanza, sin que ello acredite autoridad para aceptar; facilitador por designar organiza deliberación; recepción, administración, profesionales y afectados aportan perspectivas y datos bajo condiciones acordadas; responsable de datos por identificar verifica cobertura, procedencia y calidad; profesional clínico competente confirma salvaguardas según mandato; autoridad de aceptación, titularidad del reto y autoridad de una eventual prueba se identifican y confirman explícitamente. Registrar discrepancias, origen, repercusión, respuesta y resolución o bloqueo por autoridad competente; nunca resolver diferencias mediante silencio o completar una celda.
+
+**Comprobación de calidad del borrador.** El reto no presupone la herramienta; el encuadre conserva las preguntas para A2 sin anticipar sus respuestas. Se identifican perspectivas relevantes, aunque falta confirmar la participación y quién acuerda los criterios; estos orientan la comparación, pero sus referencias, fuentes y reglas necesitan confirmación. Las restricciones, posibles discrepancias y carencias de mandato se mantienen visibles. El examen de los cinco criterios de calidad de 9.7 muestra por qué este A1 cumple una función de encuadre, no acredita G0.
+
+#### D. Juicio sobre G0 vinculado a A1
+
+| Materia de acuerdo | Lectura del borrador y actuación necesaria |
+|---|---|
+| Reto | Intención plausible y criterios propuestos; requerir acuerdo por quienes tienen responsabilidad y perspectivas pertinentes. No equiparar necesidad sentida y acuerdo. |
+| Alcance | Frontera, inclusiones/exclusiones propuestas; acordar qué indagación concreta se acepta y qué queda fuera. No interpretar prueba o herramienta como permiso. |
+| Responsable | Patrocinador y titular del proceso propuestos; no autoridad de aceptación identificada ni titularidad del encargo aceptada. Carencia material. |
+| Participantes | Afectados y roles identificados; participación, disponibilidad, representación y contribuciones por acordar. |
+| Condiciones de trabajo | Reglas, acceso legítimo, calidad, recursos, disponibilidad, salvaguardas y tratamiento de discrepancias por confirmar en lo material para el encargo concreto. |
+
+**Conclusión:** G0 no acreditada; mantener A1 en borrador y aplazar la aceptación del encargo tal como está planteado. Un propósito plausible no equivale al acuerdo mínimo; sin autoridad de aceptación identificada y acuerdos materiales acreditados no se presume permiso. Registrar en el borrador la carencia material que bloquea la aceptación y proponer identificación de autoridad, titularidad, participantes y condiciones de estudio proporcionado; no imponer un mecanismo formal universal. Si posteriormente se identificase autoridad competente y se acordase un mandato de descubrimiento acotado, podrían permanecer abiertas las preguntas sobre causas, distribución temporal y relación demanda-capacidad: son el objeto de indagación. La autoridad de una eventual prueba puede seguir pendiente si queda fuera de ese mandato, no la autoridad necesaria para el trabajo que se pretende realizar ahora. Sin permiso legítimo para datos o recursos indispensables, no acceder ni realizar ese trabajo; cabe proponer alcance alternativo expresamente acordado. La aceptación del encargo (G0) no equivale a una decisión justificada sobre una alternativa (G4); ni este borrador ni una futura aceptación del estudio autorizan instalar, comprar, cambiar reglas, seleccionar una intervención o ejecutar una prueba. La nota de aceptación conserva el vínculo y estado de A1; no constituye un artefacto metodológico nuevo.
+
+#### E. Revisión tras el aviso hipotético
+
+La advertencia señala una posible limitación de cobertura de la fuente propuesta, pendiente de verificar; no demuestra que haya empeorado o mejorado el acceso prioritario, ni que la coordinación sea la causa. Revisar la sección de señales, fuentes, cobertura y comparabilidad, conservar criterio de no deterioro, propósito y alcance salvo motivo explícito para cambiarlos. No usar el extracto para sostener un juicio sobre todo el sistema; tampoco combinar numeradores y denominadores de poblaciones distintas. Proponer que el responsable de datos, con mandato y acceso legítimo, verifique la cobertura y la regla de extracción y que el responsable clínico competente confirme clases, plazos y salvaguardas. Si esa información era imprescindible para el alcance de descubrimiento pretendido, reconsiderar alcance y condiciones de G0: o confirmar una vía de evidencia legítima y suficiente, o reformular el encargo sin predicar acceso prioritario no observado, o mantener bloqueo. No rebajar una salvaguarda para encajar con los datos.
+
+Registrar una **propuesta de revisión del mismo A1** CLINIC-001-A1: etiqueta exclusivamente ilustrativa del ejercicio 0.2, enlazada a 0.1, que se conserva, fecha relativa «momento de revisión del ejercicio», autoría de quien propone, origen y estado no verificado de la advertencia, cambio propuesto en procedencia/calidad y preguntas abiertas, motivos, elementos no modificados y acuerdos/autoridad aún pendientes. La persona que se confirme como responsable del registro coordinaría con participantes afectados, responsable de datos y salvaguardas; la autoridad competente debe acordar el alcance/condiciones modificados. No afirmar G0 aceptada ni cambio aprobado. Si se hubieran producido A2 (descripción y preguntas sobre cobertura), A3 (representación de flujos y datos), A4 (hipótesis y alternativas que usen esa medida), A5 (evidencia y lagunas), A6 (justificación/mandato), A7 (plan y salvaguardas) o A8 (aprendizajes), examinar qué afirmaciones y decisiones dependen de la fuente y si requieren revisión, no invalidar todos de forma automática ni crearlos ficticiamente. Aquí no consta ninguno. Así quedarían orientadas las preguntas de SENSE sobre cobertura y fuentes sin elaborar todavía A2 Value Opportunity Brief.
+
+**Alternativas de respuesta admisibles.** Otras preguntas de decisión, funciones, definiciones de indicador o formatos proporcionales son válidos si respetan alcance, trazabilidad, comparabilidad, distinciones y salvaguardas, no introducen hechos ni permisos, y justifican el juicio. Por ejemplo, otra cohorte o unidad de análisis puede ser legítima si se define población, plazos, corte, exclusiones y regla; no utilizar una métrica universal. El dictamen con estos datos no puede dar por establecido G0; una aceptación hipotética requiere declarar qué información/acuerdo adicional ha cambiado.
+
+### Autoevaluación formativa
+
+Contrasta tu respuesta con la solución razonada y utiliza «argumentado», «por completar» o «por reconsiderar» como orientaciones cualitativas, no como puntuación ni puerta automatizada. Identifica el fragmento que necesita revisión y el apartado del capítulo que te ayudará a mejorarlo.
+
+| Apartado | Pregunta de autoevaluación |
+|---|---|
+| 9.1 | ¿He explicado por qué ALIGN orienta descubrimiento y puede revisarse, sin decidir causa, solución o necesidad de intervención? |
+| 9.2 | ¿Diferencio propósito del sistema, funciones, resultado, propósito del trabajo, conocimiento necesario y pregunta/alternativas de decisión? |
+| 9.3 | ¿Identifico perspectivas, beneficiarios, afectados por costes/riesgos, quién valora y decide, contexto/referencia/horizonte, voces ausentes y desacuerdos sin atribuirles hechos? |
+| 9.4 | ¿Mis cinco criterios, señales, referencias, fuentes, horizontes y reglas son comprensibles y comprobables, sin compensar salvaguardas o usar datos ficticios como reales? |
+| 9.5 | ¿Distingo frontera/contexto/entorno, estudio y mandato, restricciones, supuestos y condiciones pendientes? |
+| 9.6 | ¿Diferencio patrocinio, propiedad del reto, mantenimiento/facilitación, contribución/verificación, decisión y autorización, y trato discrepancias y roles pendientes? |
+| 9.7 | ¿El A1 es un único borrador proporcional con once campos comunes y diez específicos, identidad, procedencia y estado explícitos? ¿Evito duplicarlo o convertir lo pendiente en acuerdo? |
+| 9.8 | ¿Examino las cinco materias de G0, justifico la insuficiencia del acuerdo y el bloqueo, distingo las incógnitas de las condiciones indispensables y evito inferir autorización de prueba? |
+| 9.9 | ¿La advertencia genera revisión razonada de fuente y mandato, preserva identidad, historial, revisión competente y dependencias sin afirmar efectos no observados ni nueva autorización? |
+
+Comprueba también los cinco criterios de calidad de A1: reto sin solución presupuesta, encuadre inicial sin sustituir el futuro A2, identificación de quién define valor y quién puede resultar afectado, criterios claros para orientar la comparación posterior y restricciones y desacuerdos visibles. Considerarlos no permite declarar por sí solo que G0 se ha superado.
 
 ## Referencias
 
