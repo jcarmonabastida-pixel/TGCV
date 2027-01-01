@@ -5,7 +5,7 @@ title: "ALIGN: Establishing Value Intent"
 language: en
 content_type: chapter
 status: draft
-version: 0.8
+version: 0.9
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -928,6 +928,137 @@ The quality check should justify that the challenge presupposes no solution, the
 For self-assessment, check the eleven common fields, ten specific fields and five quality criteria with reasons, not a score. Also check that a single A1 is preserved, open matters have a recognisable status and relationships with A2 and A5 have not become duplications, conclusions or permissions.
 
 We have learned to preserve an explicit, coherent and revisable value intent. The next question is whether A1 reflects sufficient agreements and conditions to accept the engagement and what action is appropriate if it does not. Section 9.8 addresses that transition without confusing it with authorisation of an intervention.
+
+## 9.8 G0: accepting and bounding the engagement
+
+The A1 developed in the preceding section allows us to examine value intent and its conditions together. A question remains that is distinct from the quality of its formulation: are there sufficient agreements and authority to undertake the proposed work, and how far may that work extend?
+
+### From documenting intent to agreeing the work
+
+In [Section 8.6](ch-08-introducing-value.md#86-decision-gates-and-legitimate-stopping-points), we saw that a decision gate is a point of review at which we examine whether sufficient grounds exist for a specific decision. G0 corresponds to the entry and governance function of ALIGN. The [integrated VALUE design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) calls it **Engagement accepted** and establishes five matters of agreement: challenge, scope, accountable owner, participants and working conditions.
+
+This name expresses what the review seeks to establish, not a mandatory outcome. G0 asks whether the engagement can be accepted within defined limits. It does not yet ask whether the opportunity has been adequately characterised, which alternative should be selected or whether a transformation can be carried out. A1 supports and retains agreement about the work, but its existence, length or completed fields do not demonstrate that agreement has been reached.
+
+An organisation, for instance, may recognise that difficulties accessing a service warrant attention and have a well-articulated description of the challenge. It still needs to agree who is accountable for the engagement, what will be studied, who will participate and under what conditions. Sufficient agreement to investigate can be reached without resolving the very question that motivates the investigation. What we cannot do is presume that activities required for the investigation are permitted if the corresponding mandate has not been established.
+
+### The five matters of agreement
+
+Let us review the G0 matters in relation to A1. This is not about ticking five boxes, but recognising what needs to be agreed and how that agreement can be substantiated.
+
+| Agreement matter | What we need to examine in A1 |
+|---|---|
+| Challenge | What purpose and decision question will guide the engagement, for whom and according to which initial value criteria? Has it been agreed to investigate the matter without imposing a solution? Review context, purpose, perspectives, criteria and the open decision question. Plausible framing is not agreement. |
+| Scope | Which system and relationships will be considered, what do we seek to understand and within which boundaries, inclusions, exclusions, horizons and work products? Which activities will the mandate cover and which will be excluded? Recall the distinctions in 9.5: bounding the system, bounding the study and specifying what can be done are not equivalent operations. |
+| Accountable owner | Who is accountable for the engagement and who has authority to accept its conditions if they are not the same person or function? Who will maintain and review A1? Identify grounds and limits of the mandate instead of inferring it from title, sponsorship, authorship of the record or a recommendation. |
+| Participants | Who will contribute, be consulted or examine material matters, and under what conditions? Which perspectives remain to be included and how will they be addressed? A map of affected groups or proposed roles does not establish agreed participation, universal representation or availability. |
+| Working conditions | With what time, resources, legitimate information access, safeguards, rules, limits and means of addressing uncertainty and disagreement is work agreed? Distinguish the conditions that must be confirmed for the intended work from matters to be discovered or conditions of future activities. |
+
+Value criteria, constraints and authority are not examined in isolation from the other matters. They affect the agreements as a whole. If preserving service quality is part of the purpose, for example, pertinent safeguards must be respected in delimiting work, establishing its conditions and assigning responsibilities. Sponsorship of the initiative cannot substitute for authority to agree those limits.
+
+For each matter, we need to distinguish what has been formulated, what has been agreed, who can confirm it, what record substantiates agreement and what remains open. The depth of review depends on the decision and its possible consequences. A simple engagement may require brief documentation; one involving several functions and constraints may need more detailed agreements. VALUE does not prescribe a single medium, digital signature, contract, meeting or committee. It does require grounds, competence and scope of agreement to be reconstructable, with applicable organisational rules respected.
+
+### What we need to know before acceptance and what we can learn later
+
+Sufficiency of agreement must be examined in relation to the act we want to undertake. If the engagement is to understand why certain appointment requests accumulate, not knowing the cause is precisely one reason to propose that engagement. The same does not apply if it is unknown who holds authority to agree access to the information that the work intends to examine.
+
+The following distinction helps us assess open matters without turning them into a universal list of acceptance conditions.
+
+| Nature of the outstanding matter | Consequence for the engagement |
+|---|---|
+| Question motivating discovery | For example, where and why delays accumulate. Not yet having an answer does not in itself prevent agreement on legitimate inquiry. Retain the question in A1 and develop it in SENSE. |
+| Condition that must be confirmed for the proposed activity | For example, authority to accept the work, legitimate access to information to be consulted or indispensable participant availability. While the condition is absent, do not undertake that activity. Clarify it or examine a different scope that must be expressly agreed. If the relevant minimum agreement is absent, record blockage. |
+| Condition of a later activity outside the current engagement | For example, authority to approve an actual trial or safeguards specific to a still-undetermined option. It may remain outstanding if it does not condition the bounded study and the later activity is explicitly excluded until separately justified and authorised. |
+
+A matter does not always belong to the same category. Suppose process descriptions and permitted contributions can be used to understand administrative flow. Permission to access individual records may not be necessary for that specific inquiry. If the work subsequently seeks to consult those records, such permission becomes a condition of the proposed activity. A need for information differs from authorisation to obtain it.
+
+Changing the scope of work may therefore change what information and conditions are needed to agree it; it does not allow an indispensable condition to be conveniently moved onto the list of unknowns to investigate later. Nor may an applicable safeguard be excluded from an inquiry merely because another safeguard, specific to a possible future intervention, cannot yet be specified.
+
+### Justifying the decision and its limits
+
+Recall the three matters considered at decision gates: **justification, authority, and conditions and limits**. At G0, justification concerns acceptance and delimitation of a specific piece of value-oriented work. We should be able to explain why it makes sense to undertake it, which agreements substantiate it and which open matters can be addressed within its mandate; who may accept the engagement; and exactly what the agreement covers.
+
+We can illustrate three families of decisions without turning them into new formal states or mandatory routes in VALUE:
+
+- **Accept the bounded engagement.** Sufficient agreements on the five matters are established, with appropriate authority to adopt them. Make the included activities, their conditions and limits and the matters to be addressed within the mandate explicit. Acceptance does not presume a solution or authorise an intervention.
+- **Clarify, reframe or defer.** Material matters remain unresolved, proposed conditions conflict or a different scope needs to be defined. Record what is missing, its consequences, who can resolve it and what would allow the engagement to be reconsidered. The [artefact master specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) establish that, if minimum agreement on purpose or decision authority is absent, blockage must be recorded rather than simulating alignment. An engagement cannot be treated as accepted while awaiting the authority that could accept it. If a smaller scope is proposed, it will need its own agreement.
+- **Decline or stop.** Purpose may lack sufficient justification, conditions may not be agreeable, the work may be impossible to undertake responsibly within applicable limits, or competent authority may decide not to proceed. Document the reason. Stopping can be a legitimate decision; by itself it is neither failure, success nor value construction. Nor does every disagreement require abandoning the work.
+
+<!-- Planned placement for the approved bilingual conceptual figure: G0: agreeing the work, not authorising intervention. Insert final artwork only after authorised production and inspection. -->
+
+It is important to distinguish the object of this decision from those that may arise later.
+
+| Act | What it permits and does not permit |
+|---|---|
+| Accept the engagement (G0) | Undertake only the work covered by agreed conditions, resources and scope. This may include expressly specified discovery or analysis. It does not establish that the opportunity is already understood or permit out-of-scope information access or intervention execution. |
+| Make a justified decision about an option or action (DECIDE/G4) | Evidence supports a specific decision or reveals the uncertainty preventing it. A6, the decision record, retains reasons and scope of the decision. Selecting an option, authorising development of its design, expressly authorising operational preparations and authorising execution are distinct acts; none confers the permissions of the others by inference. |
+| Authorise eventual execution | Competent authority expressly permits a bounded intervention or trial with its resources, conditions, safeguards and limits. It does not follow from G0, option selection or a documented design. Nor does it establish that the action has been carried out or that value has been constructed. |
+
+We are not adding gates or establishing a rigid sequence. These distinctions concern the acts, their grounds and authorisations. As we learned in Part I, recognising possibilities is not equivalent to establishing their realisation. Within this methodological framework, we also need to distinguish what is justified and authorised. Engagement acceptance does not establish the accessibility or reachability of possible transformations or anticipate their outcomes.
+
+### Application: examining the clinic's A1
+
+Return to the A1 in illustrative draft status from 9.7, corresponding to the [fictional clinic case](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041). Its purpose is sufficiently defined to guide exploration, but the scenario leaves decision authority, actual reference timeframes, capacity and safeguards outstanding. The governance described is a proposal of roles. Our didactic development of the form's content does not establish a new agreement.
+
+| Matter | What the A1 draft supports | Material gap and proposed treatment |
+|---|---|---|
+| Challenge | Purpose of improving timely access while preserving quality and safety, equity for patients with greater needs and sustainable workload; open decision question and initial untested suspicion about coordination. | Confirm agreement with appropriate parties on purpose, challenge and the five initial criteria presented in 9.7, recognise relevant perspectives and preserve discovery questions. Framing the challenge does not establish that the engagement has been accepted. |
+| Scope | Proposal to understand administrative appointment management and its interfaces; consider alternatives under a future mandate without predetermining a solution. Case exclusions concerning diagnosis, treatment, clinical criteria, automation of clinical decisions and unsubstantiated claims. | Confirm initial work boundaries, products, horizon, resources and covered acts. Do not presume that comparison of alternatives, development of a trial or information access has been authorised. Maintain clinical rules and interfaces. |
+| Accountable owner | Proposed operations sponsorship, process ownership and clinical safeguard function. | Identify competent authority to accept the engagement and assign concrete accountabilities, including A1 stewardship. Clarify who may decide later. Sponsorship does not establish the required mandate. |
+| Participants | Proposal to include reception, administration and care staff representatives; patients, carers and other perspectives recognised. | Agree participation and availability, means of consultation and review and access conditions. Distinguish affected people from confirmed participants. Do not presume consultation or representativeness. |
+| Working conditions | Initial safeguards and constraints recognised. Reference timeframes, records and quality, availability and capacity, time and budget outstanding. | Specify requirements for the proposed exploration; confirm indispensable resources, access and safeguards before undertaking it. Distinguish these from questions the study seeks to answer and conditions of an eventual intervention, whose authorisation is the subject of a separate decision. |
+
+The draft allows pertinent work to be proposed to investigate delays, including the possible existence of a limiting sequence, temporal variation in requests and relationships between demand, capacity and constraints. Resolving those three questions is not required in order to accept a discovery engagement. However, the agreements and authority that would permit that specific work under admissible conditions need to be established.
+
+**Conclusion of the example:** sufficient agreements and authority to declare G0 passed are not documented. A1 retains its illustrative draft status and open matters. We cannot claim that the engagement has been accepted or that clarification, additional exploration, a trial or its operational preparation has been authorised. Authority not being documented does not demonstrate that such authority is absent in an actual organisation. If absence of minimum agreement on purpose or authority is confirmed, blockage must be recorded.
+
+The action we can propose is to identify competent authority and clarify and agree the actual scope and conditions. If a mandate already existed for a clarification activity, it could be undertaken only within its limits and applicable conditions; the case does not establish one. Changes to clinical rules, unauthorised information access, trial preparations and execution are not authorised.
+
+### Contrasting variants: when would the judgement change?
+
+Consider three hypothetical variants, independent of the source case. Each deliberately changes a condition to help us reason about it; none adds agreements or decisions to the clinic's record.
+
+| Hypothetical variant | Judgement and scope |
+|---|---|
+| A. Bounded discovery mandate | Suppose competent authority agrees and documents initial challenge and criteria, scope limited to understanding administrative flow from process documentation and permitted contributions, available accountable owner and participants, time and resources, privacy, clinical rules and working conditions. Where requests accumulate and whether records permit timeliness assessment remain open. Accessing individual records without permission, operational preparation and trial execution are excluded. **In this variant**, the engagement is acceptable within these bounds because the agreements are established; remaining unknowns are the subject of inquiry or relate to excluded acts. If analysis requires information whose access is not authorised, review the limits and obtain applicable permission before access. |
+| B. Complete A1 without established authority | Suppose all fields are filled and the sponsor says the engagement has already been approved, but authority to accept it has not been established and sufficient access and availability agreements are undocumented. G0 is not established. Clarify competence and conditions or propose reframing. If minimum agreement on authority is absent, record blockage. “Accepted” status or an AI recommendation does not substitute for agreement. |
+| C. Engagement incompatible with a non-negotiable condition | Suppose changing clinical prioritisation rules without authority to do so is demanded as a condition of accepting the study. Purpose may remain relevant, but the engagement as framed conflicts with the applicable exclusion and safeguard. It could be reframed to understand and improve the process while respecting the rules, and appropriate authority identified. If admissible agreement cannot be reached, decline or stop. Voting cannot override the rule, nor can purportedly improved delays compensate for noncompliance. |
+
+The first variant shows why uncertainty may be compatible with a legitimately agreed engagement. The second shows that the degree to which the form is developed does not resolve a gap in authority. In the third, an inadmissible condition requires reconsideration of the engagement itself. Judgement depends on agreements and the nature of open matters, not on a completeness score.
+
+### Retaining the outcome in the same A1
+
+Because G0 examines acceptance of an engagement guided by value intent, the result of the review should be reconstructable from the same A1 and its relevant sources. We can present it in a brief view of the record relating:
+
+- The specific decision and agreements supporting it, with their provenance.
+- Competent authority, its mandate and accountabilities.
+- Included and excluded activities, working conditions and limits.
+- Open matters, their materiality and how they will be addressed.
+- Record status, reasons for the judgement, accountable person and date where recorded, sources and conditions for reconsideration.
+
+This is not a new set of mandatory fields. These aspects are preserved through the familiar entries for purpose, decision and authority, scope, conditions, sources, status, accountable owner, changes, limitations and review. If evidence of agreement exists, retain its provenance and link to the relevant source or an A5 entry where appropriate, without keeping inconsistent copies. No G0 artefact is created and initial acceptance is not duplicated in A6.
+
+In the fictional clinic, we do not add a nonexistent date, signature, approval or source. Retain the draft and the reason why acceptance is not established. If absence of minimum agreement were established, we would record blockage and what would allow review of the judgement. When a different decision was legitimately made, preserve the change and its rationale in a revision of the same A1.
+
+### Learning activity: assessing whether work may be undertaken
+
+Imagine a variant independent of the clinic case. A team has developed A1 and considers it complete. It proposes studying delays from individual records and performing a task-redistribution trial. The sponsor expresses agreement with the purpose. It is not recorded who holds authority to accept the engagement or authorise access to those records. Participant availability and safeguards remain unconfirmed; the cause of delays is unknown.
+
+1. Review the five G0 agreement matters and identify what is framed, what is agreed and what remains to be established.
+2. Distinguish discovery unknowns from the conditions necessary for undertaking the proposed work or a subsequent trial.
+3. Propose a reasoned decision and, if appropriate, an alternative scope capable of agreement, stating who needs to confirm it and what activities cannot be undertaken.
+4. Explain how you would retain the judgement in A1 without automatically declaring G0 passed or creating another form.
+
+**Reasoned answer.** The challenge is framed and the sponsor expresses agreement with purpose. This does not establish sufficient agreement on purpose and criteria by competent parties or authority to accept the engagement. The proposed scope mixes inquiry with a possible intervention and needs to distinguish them. Accountable owner or authority's mandate and agreements regarding available participants, access, working conditions and safeguards are not established.
+
+The unknown cause is a discovery question, not by itself a reason to block legitimate inquiry. Authority, permitted access and indispensable conditions for the proposed work are matters requiring clarification before the work is undertaken. The trial is a separate, later activity requiring its own decision and express authorisation.
+
+We would not declare acceptance. Clarify authority and conditions; if minimum agreement on purpose or authority is absent, record blockage. A more limited scope could be proposed to understand the process using permitted sources and contributions, excluding access to individual records and the trial until relevant permission exists. Accepting it would require documentation of sufficient agreements on the five matters and appropriate authority. Proposing that clarification is not permission to undertake additional work.
+
+The same A1 would retain status, grounds for the judgement, open matters, accountabilities to be confirmed, sources, limits of the possible mandate and conditions for reconsideration. We would not claim causes, data, agreements or completed activities that have not been established.
+
+For self-assessment, check that you have examined the five matters and cross-cutting authority; distinguished framing, established agreement and outstanding matters; differentiated inquiry unknowns, indispensable conditions and out-of-scope activities; justified the decision and limits without automation; preserved the grounds in A1; and kept G0 acceptance, G4 justified decision and express execution authorisation distinct.
+
+An accepted engagement remains revisable. If knowledge of the opportunity evolves, conditions change or the work is to be extended, we need to examine which aspects of the intent and agreement require reconsideration. Acceptance does not grant indefinite permissions. Section 9.9 develops the revision of value intent as our understanding changes.
 
 ## References
 

@@ -5,7 +5,7 @@ title: "ALIGN: establecer la intención de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.8
+version: 0.9
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -928,6 +928,137 @@ La comprobación de calidad debe justificar que el reto no presupone una soluci�
 Como autoevaluación, comprueba los once campos comunes, los diez específicos y los cinco criterios de calidad con razones, no con una puntuación. Comprueba también que se conserva un solo A1, que los asuntos pendientes tienen un estado reconocible y que las relaciones con A2 y A5 no se han convertido en duplicaciones, conclusiones o permisos.
 
 Hemos aprendido a conservar una intención de valor explícita, coherente y revisable. La cuestión siguiente es determinar si el A1 refleja acuerdos y condiciones suficientes para aceptar el encargo y qué actuación corresponde si no es así. El apartado 9.8 se ocupa de esa transición, sin confundirla con la autorización de una intervención.
+
+## 9.8 G0: aceptación y delimitación del encargo
+
+El A1 elaborado en el apartado anterior nos permite examinar conjuntamente la intención de valor y sus condiciones. Queda una cuestión distinta de la calidad de su formulación: ¿existen acuerdos suficientes y autoridad para emprender el trabajo que se propone, y hasta dónde puede llegar ese trabajo?
+
+### De documentar la intención a acordar el trabajo
+
+En el [apartado 8.6](ch-08-introduccion-a-value.md#86-puertas-de-decisión-y-puntos-legítimos-de-detención) vimos que una puerta de decisión es un punto de revisión en el que se examina si existen fundamentos suficientes para una decisión concreta. G0 corresponde a la entrada y función de gobierno de ALIGN. El [diseño integrado de VALUE](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039) la denomina **Encargo aceptado** y establece cinco materias de acuerdo: reto, alcance, responsable, participantes y condiciones de trabajo.
+
+Esta denominación expresa lo que se pretende establecer, no un resultado obligatorio. La pregunta de G0 es si se puede aceptar el encargo dentro de determinados límites. No se pregunta todavía si se ha caracterizado suficientemente la oportunidad, qué alternativa conviene elegir o si se puede ejecutar una transformación. El A1 permite fundamentar y conservar el acuerdo sobre el trabajo, pero su existencia, su extensión o la cumplimentación de todos sus campos no prueban que se haya alcanzado ese acuerdo.
+
+Por ejemplo, una organización puede reconocer que las dificultades de acceso a un servicio merecen atención y disponer de una descripción bien articulada del reto. Todavía necesita acordar quién responde del encargo, qué se va a estudiar, quién participará y bajo qué condiciones. Se puede llegar a un acuerdo suficiente para investigar sin haber resuelto la cuestión que motiva precisamente la investigación. Lo que no cabe es dar por permitidas las actuaciones necesarias para esa investigación si no se ha establecido el mandato correspondiente.
+
+### Los cinco objetos del acuerdo
+
+Revisemos las materias de G0 en relación con el A1. No se trata de comprobar cinco casillas, sino de reconocer qué debe quedar acordado y cómo se puede sustentar ese acuerdo.
+
+| Materia de acuerdo | Qué debemos examinar en el A1 |
+|---|---|
+| Reto | ¿Qué propósito y cuestión de decisión orientarán el encargo, para quién y conforme a qué criterios de valor iniciales? ¿Se ha acordado estudiar la cuestión sin imponer una solución? Revisar contexto, propósito, perspectivas, criterios y decisión abierta. Una formulación plausible no equivale a acuerdo. |
+| Alcance | ¿Qué sistema y relaciones se considerarán, qué se pretende comprender y con qué fronteras, inclusiones, exclusiones, horizontes y productos del trabajo? ¿Qué actuaciones comprenderá el mandato y cuáles quedarán fuera? Recuperar las distinciones de 9.5: delimitar el sistema, delimitar el estudio y precisar lo que puede hacerse no son operaciones equivalentes. |
+| Responsable | ¿Quién responde del encargo y quién tiene autoridad para aceptar sus condiciones, si no son la misma persona o función? ¿Quién mantendrá y revisará A1? Identificar el fundamento y los límites del mandato, sin inferirlo del cargo, el patrocinio, la autoría del registro o una recomendación. |
+| Participantes | ¿Quién contribuirá, será consultado o contrastará aspectos materiales, y en qué condiciones? ¿Qué perspectivas quedan por incorporar y cómo se tratarán? Un mapa de afectados o una lista de roles propuestos no acredita participación acordada, representación universal ni disponibilidad. |
+| Condiciones de trabajo | ¿Con qué tiempo, recursos, acceso legítimo a información, salvaguardas, reglas, límites y medios para tratar incertidumbres y discrepancias se acuerda trabajar? Distinguir las condiciones que deben confirmarse para el trabajo previsto de los asuntos que se trata de descubrir o de las condiciones de actuaciones futuras. |
+
+Los criterios de valor, las restricciones y la autoridad no son elementos que se comprueben aisladamente del resto. Afectan al conjunto de los acuerdos. Por ejemplo, si el propósito incluye preservar la calidad de un servicio, las salvaguardas pertinentes deben respetarse al delimitar el trabajo, establecer sus condiciones y asignar las responsabilidades. El patrocinio de la iniciativa no puede sustituir la autoridad necesaria para convenir esos límites.
+
+Para cada materia necesitamos distinguir qué se ha formulado, qué se ha acordado, quién puede confirmarlo, qué constancia sustenta el acuerdo y qué permanece abierto. La profundidad de esta revisión depende de la decisión y de sus posibles consecuencias. Un encargo sencillo puede requerir una documentación breve; otro con varias funciones y restricciones puede precisar acuerdos más detallados. VALUE no impone un mismo soporte, firma digital, contrato, reunión o comité. Sí exige que se puedan reconstruir el fundamento, la competencia y el alcance del acuerdo, respetando las reglas aplicables en cada organización.
+
+### Qué necesitamos saber antes de aceptar y qué podemos aprender después
+
+La suficiencia del acuerdo debe examinarse en relación con el acto que se quiere realizar. Si el encargo consiste en comprender por qué se acumulan determinadas solicitudes de cita, desconocer la causa es precisamente una de las razones para proponerlo. No sucede lo mismo si se desconoce quién tiene autoridad para acordar el acceso a la información que se pretende estudiar.
+
+La siguiente distinción ayuda a valorar los asuntos pendientes sin convertirlos en una lista universal de condiciones de aceptación.
+
+| Naturaleza de la cuestión pendiente | Consecuencia para el encargo |
+|---|---|
+| Pregunta que motiva el descubrimiento | Por ejemplo, dónde y por qué se acumulan las demoras. No tener todavía una respuesta no impide por sí solo acordar una indagación legítima. Se conserva la pregunta en A1 y se desarrolla en SENSE. |
+| Condición cuya confirmación es indispensable para la actuación propuesta | Por ejemplo, la autoridad para aceptar el trabajo, el acceso legítimo a la información que se quiere consultar o la disponibilidad imprescindible de las personas. Mientras falte la condición, no realizar esa actuación. Aclararla o examinar un alcance diferente que deberá acordarse expresamente. Si falta el acuerdo mínimo pertinente, registrar el bloqueo. |
+| Condición de una actuación posterior, ajena al encargo actual | Por ejemplo, la autoridad para aprobar una prueba real o las salvaguardas específicas de una alternativa todavía desconocida. Puede permanecer pendiente si no condiciona el estudio acotado y la actuación posterior queda explícitamente excluida hasta su propia justificación y autorización. |
+
+Una cuestión no pertenece siempre a la misma clase. Supongamos que pueden emplearse descripciones de procedimientos y aportaciones permitidas para comprender el flujo administrativo. El permiso de acceso a registros individuales puede no ser necesario para ese estudio concreto. Si posteriormente se pretende consultar tales registros, dicho permiso se convierte en una condición de la actuación propuesta. La necesidad de información es distinta de la autorización para obtenerla.
+
+Por tanto, cambiar el alcance del trabajo puede cambiar qué información y condiciones son necesarias para acordarlo; no permite trasladar por conveniencia una condición indispensable a la lista de incógnitas que se investigarán después. Tampoco cabe excluir del estudio una salvaguarda aplicable solo porque otra salvaguarda, específica de una posible intervención futura, aún no pueda concretarse.
+
+### Justificar la decisión y sus límites
+
+Recuperemos las tres cuestiones de las puertas de decisión: **justificación, autoridad y condiciones y límites**. Para G0, la justificación se refiere a aceptar y delimitar un determinado trabajo orientado por valor. Debemos poder explicar por qué tiene sentido realizarlo, qué acuerdos lo fundamentan y qué asuntos pueden tratarse dentro de ese mandato; quién puede aceptar el encargo; y exactamente qué comprende el acuerdo.
+
+Podemos ilustrar tres familias de decisiones, sin convertirlas en nuevos estados formales o rutas obligatorias de VALUE:
+
+- **Aceptar el encargo delimitado.** Existen acuerdos suficientes sobre las cinco materias y autoridad pertinente para adoptarlos. Explicitar las actividades comprendidas, sus condiciones y límites y las cuestiones que se abordarán dentro del mandato. La aceptación no presupone una solución ni autoriza una intervención.
+- **Aclarar, reformular o aplazar.** Quedan cuestiones materiales por resolver, las condiciones propuestas son incompatibles o se precisa definir otro alcance. Hacer constar qué falta, sus consecuencias, quién puede resolverlo y qué permitiría reconsiderar el encargo. Las [fichas maestras de los artefactos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040) establecen que, si falta el acuerdo mínimo sobre el propósito o la autoridad de decisión, debe registrarse el bloqueo en lugar de simular alineamiento. No cabe considerar aceptado un encargo pendiente de que aparezca la autoridad que podría aceptarlo. Si se propone un alcance menor, habrá que acordarlo.
+- **No aceptar o no continuar.** El propósito puede carecer de justificación suficiente, las condiciones no resultar acordables, el trabajo no poder realizarse responsablemente dentro de los límites pertinentes o la autoridad competente decidir no proseguir. Documentar la razón. Detenerse puede ser una decisión legítima; no constituye por sí mismo un fracaso, un logro o una construcción de valor. Tampoco toda discrepancia requiere abandonar el trabajo.
+
+<!-- Ubicación prevista de la figura conceptual bilingüe aprobada: G0: acordar el trabajo, no autorizar la intervención. Incorporar el arte final únicamente tras su producción e inspección autorizadas. -->
+
+Conviene distinguir el objeto de esta decisión del de otras que se podrían plantear posteriormente.
+
+| Acto | Qué permite y qué no |
+|---|---|
+| Aceptar el encargo (G0) | Realizar exclusivamente el trabajo comprendido en las condiciones, recursos y alcance acordados. Puede incluir descubrimiento o análisis expresamente previstos. No establece que la oportunidad esté ya comprendida ni permite acceder a información fuera del mandato o ejecutar una intervención. |
+| Adoptar una decisión justificada sobre una alternativa o actuación (DECIDE/G4) | La evidencia sustenta una decisión concreta o revela qué incertidumbre impide decidir. A6, el registro de decisión, conserva las razones y el alcance de lo decidido. Seleccionar una alternativa, autorizar el desarrollo de su diseño, autorizar preparativos operativos expresos y autorizar su ejecución son actos diferentes; ninguno concede por inferencia los permisos de los demás. |
+| Autorizar una eventual ejecución | La autoridad competente permite explícitamente una intervención o prueba delimitada con sus recursos, condiciones, salvaguardas y límites. No se deduce de G0, de la selección de una alternativa o de un diseño documentado. Tampoco acredita que se haya realizado la actuación ni que se haya construido valor. |
+
+No estamos añadiendo puertas ni estableciendo una secuencia rígida. Estas distinciones se refieren a los actos, sus fundamentos y sus autorizaciones. Como aprendimos en la Parte I, reconocer posibilidades no equivale a establecer su realización. En este marco metodológico debemos distinguir además qué está justificado y autorizado. La aceptación del encargo no acredita accesibilidad o alcanzabilidad de las posibles transformaciones ni anticipa sus resultados.
+
+### Aplicación: examinar el A1 de la clínica
+
+Volvamos al A1 en borrador ilustrativo de 9.7, correspondiente al [caso ficticio de la clínica](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041). Su propósito está suficientemente definido para orientar la exploración, pero el escenario deja pendientes la autoridad decisora, los plazos reales de referencia, la capacidad y las salvaguardas. La gobernanza descrita es una propuesta de funciones. No consta un nuevo acuerdo porque hayamos desarrollado didácticamente los contenidos de la ficha.
+
+| Materia | Qué sustenta el borrador A1 | Carencia material y tratamiento propuesto |
+|---|---|---|
+| Reto | Propósito de mejorar el acceso oportuno preservando calidad y seguridad, equidad para pacientes con mayores necesidades y carga de trabajo sostenible; decisión abierta y sospecha inicial de coordinación aún no contrastada. | Confirmar con quienes corresponda el acuerdo sobre propósito, reto y los cinco criterios iniciales presentados en 9.7, reconocer las perspectivas pertinentes y conservar las preguntas de descubrimiento. Formular el reto no acredita que el encargo se haya aceptado. |
+| Alcance | Propuesta de comprender la gestión administrativa de citas y sus interfaces; considerar alternativas bajo el futuro mandato sin predeterminar una solución. Exclusiones del caso relativas a diagnóstico, tratamiento, criterios clínicos, automatización de decisiones clínicas y afirmaciones no fundamentadas. | Confirmar límites del trabajo inicial, productos, horizonte, recursos y actos comprendidos. No presuponer que se ha autorizado comparar alternativas, desarrollar una prueba o acceder a información. Mantener las reglas e interfaces clínicas. |
+| Responsable | Patrocinio de operaciones, responsabilidad del proceso y función de salvaguardas clínicas propuestos. | Identificar la autoridad competente para aceptar el encargo y asignar las responsabilidades concretas, incluida la custodia de A1. Aclarar quién podrá decidir después. El patrocinio no acredita el mandato necesario. |
+| Participantes | Propuesta de incorporar representantes de recepción, administración y equipo asistencial; pacientes, cuidadores y otras perspectivas reconocidos. | Acordar participación y disponibilidad, los medios de consulta y contraste y las condiciones de acceso. Distinguir afectados de participantes confirmados. No presumir consultas o representatividad. |
+| Condiciones de trabajo | Salvaguardas y restricciones iniciales reconocidas. Plazos de referencia, registros y calidad, disponibilidad y capacidad, tiempo y presupuesto por comprobar. | Precisar qué se necesita para la exploración propuesta; confirmar los recursos, acceso y salvaguardas indispensables antes de realizarla. Distinguirlos de las preguntas que el estudio quiere responder y las condiciones de una eventual intervención, cuya autorización será objeto de otra decisión. |
+
+El borrador permite proponer un trabajo pertinente para investigar las demoras, incluida la posible existencia de una secuencia limitante, la variación temporal de solicitudes y las relaciones entre demanda, capacidad y restricciones. No se exige haber resuelto esas tres cuestiones para aceptar un encargo de descubrimiento. En cambio, hay que acreditar los acuerdos y la autoridad que permitirían realizar ese trabajo concreto en condiciones admisibles.
+
+**Conclusión del ejemplo:** no constan acuerdos y autoridad suficientes para declarar G0 superada. El A1 conserva su estado de borrador ilustrativo y las cuestiones pendientes. No podemos afirmar que el encargo esté aceptado ni que se hayan autorizado una aclaración, una exploración adicional, una prueba o su preparación operativa. Que no se haya documentado la autoridad no demuestra que esa autoridad no exista en una organización real. Si se confirma la ausencia de acuerdo mínimo sobre propósito o autoridad, corresponde registrar el bloqueo.
+
+La actuación que cabe proponer es identificar a la autoridad competente, clarificar y acordar el alcance y las condiciones concretas. Si ya existiera un mandato para una actividad de aclaración, podría realizarse únicamente en sus límites y con las condiciones aplicables; el caso no lo acredita. No se autorizan cambios de reglas clínicas, acceso no permitido a información ni preparación o ejecución de pruebas.
+
+### Variantes de contraste: ¿cuándo cambiaría el juicio?
+
+Consideremos tres variantes hipotéticas, independientes del caso fuente. Cada una modifica deliberadamente alguna condición para aprender a razonar sobre ella; ninguna añade acuerdos o decisiones a la ficha de la clínica.
+
+| Variante hipotética | Juicio y alcance |
+|---|---|
+| A. Mandato acotado de descubrimiento | Supongamos que la autoridad competente acuerda y documenta el reto y criterios iniciales, un alcance limitado a comprender el flujo administrativo mediante documentación de procesos y aportaciones permitidas, responsable y participantes disponibles, tiempo y recursos, privacidad, reglas clínicas y condiciones de trabajo. Quedan por descubrir dónde se acumulan las solicitudes y si los registros permitirían evaluar plazos. Se excluye consultar registros individuales sin permiso, preparar o ejecutar pruebas. **En esta variante**, puede aceptarse el encargo así acotado porque sus acuerdos están acreditados; las incógnitas restantes son objeto del estudio o pertenecen a actos excluidos. Si el análisis necesita información cuyo acceso no está autorizado, habrá que revisar los límites y obtener el permiso aplicable antes de acceder. |
+| B. A1 completo sin autoridad acreditada | Supongamos que se han cumplimentado todos los campos y el patrocinador afirma que el encargo ya está aprobado, pero no está establecida la autoridad para aceptarlo ni constan acuerdos suficientes sobre acceso y disponibilidad. No se acredita G0. Aclarar competencia y condiciones o proponer una reformulación. Si falta el acuerdo mínimo sobre autoridad, registrar el bloqueo. El estado «aceptado» o una recomendación de IA no sustituyen ese acuerdo. |
+| C. Encargo incompatible con una condición no negociable | Supongamos que se exige cambiar las reglas clínicas de priorización sin autoridad para ello como condición de aceptar el estudio. La finalidad puede seguir siendo relevante, pero el encargo así planteado es incompatible con la exclusión y la salvaguarda aplicable. Se podría reformular para comprender y mejorar el proceso respetando las reglas e identificar la autoridad pertinente. Si no cabe un acuerdo admisible, no aceptar o detener. No se puede eludir la regla por votación ni compensar su incumplimiento mediante una supuesta mejora en las demoras. |
+
+La primera variante muestra por qué la incertidumbre puede ser compatible con un encargo legítimamente acordado. La segunda muestra que el grado de desarrollo de la ficha no resuelve una carencia de autoridad. En la tercera, una condición inadmisible requiere reconsiderar el propio encargo. El juicio depende de los acuerdos y de la naturaleza de los pendientes, no de una puntuación de la completitud.
+
+### Conservar el resultado en el mismo A1
+
+Puesto que G0 examina la aceptación de un encargo orientado por la intención de valor, el resultado de la revisión debe poder reconstruirse a partir del mismo A1 y sus fuentes pertinentes. Podemos mostrarlo en una vista breve del registro que relacione:
+
+- La decisión concreta y los acuerdos en que se sustenta, con su procedencia.
+- La autoridad competente, su mandato y responsabilidades.
+- Las actividades incluidas y excluidas, las condiciones y límites del trabajo.
+- Los asuntos que permanecen abiertos, su materialidad y cómo se tratarán.
+- El estado del registro, el motivo del juicio, el responsable y la fecha cuando consten, las fuentes y las condiciones de reconsideración.
+
+No es un nuevo conjunto de campos obligatorios. Estos aspectos se conservan mediante las entradas de propósito, decisión y autoridad, alcance, condiciones, fuentes, estado, responsable, cambios, limitaciones y revisión que ya conocemos. Si hay evidencia de un acuerdo, debe conservarse su procedencia y enlazarse a la fuente pertinente o a la entrada en A5 cuando corresponda, sin mantener copias divergentes. No se crea un artefacto G0 ni se duplica la aceptación inicial en A6.
+
+En la clínica ficticia, no añadimos una fecha, firma, aprobación o fuente inexistente. Conservamos el borrador y la razón por la que no se acredita la aceptación. En caso de constatar la falta de acuerdo mínimo, registraríamos el bloqueo y qué permitiría revisar el juicio. Cuando se adoptase legítimamente una decisión distinta, conservaríamos la modificación y su fundamento en una revisión del mismo A1.
+
+### Actividad formativa: valorar si el trabajo puede emprenderse
+
+Imaginemos una variante independiente del caso de la clínica. Un equipo ha elaborado el A1 y lo considera completo. Propone estudiar las demoras a partir de registros individuales y realizar una prueba de redistribución de tareas. La persona patrocinadora manifiesta su acuerdo con el propósito. No consta quién tiene autoridad para aceptar el encargo ni para autorizar el acceso a esos registros. Falta confirmar disponibilidad de los participantes y salvaguardas; se desconoce la causa de las demoras.
+
+1. Revisa las cinco materias de acuerdo de G0 e identifica qué está formulado, qué está acordado y qué falta acreditar.
+2. Distingue las incógnitas de descubrimiento de las condiciones necesarias para realizar el trabajo propuesto o una prueba posterior.
+3. Propón una decisión razonada y, si procede, un alcance alternativo susceptible de acuerdo, indicando quién debe confirmarlo y qué actuaciones no podrían realizarse.
+4. Explica cómo conservarías el juicio en A1 sin declarar automáticamente G0 superada ni crear otra ficha.
+
+**Respuesta razonada.** El reto está formulado y el patrocinador manifiesta acuerdo con el propósito. Esto no acredita un acuerdo suficiente de las personas competentes sobre el propósito y los criterios ni autoridad para aceptar el encargo. El alcance propuesto mezcla el estudio con una eventual intervención y necesita distinguirlos. No consta el mandato del responsable o de la autoridad, ni el acuerdo sobre los participantes disponibles y las condiciones de acceso, trabajo y salvaguardas.
+
+La causa desconocida es una pregunta propia del descubrimiento, no una razón por sí sola para impedir un estudio legítimo. La autoridad, el acceso permitido y las condiciones indispensables para el trabajo propuesto sí son asuntos que deben aclararse antes de emprenderlo. La prueba es una actuación posterior que requiere una decisión y autorización explícita propias.
+
+No declararíamos la aceptación. Conviene aclarar autoridad y condiciones; si falta el acuerdo mínimo sobre propósito o autoridad, corresponde registrar el bloqueo. Podría proponerse un alcance más limitado para comprender el proceso mediante fuentes y aportaciones permitidas, excluyendo el acceso a registros individuales y la prueba hasta que se obtengan los permisos correspondientes. Para aceptarlo habría que documentar acuerdos suficientes sobre las cinco materias y la autoridad pertinente. Proponer esa aclaración no equivale a tener permiso para efectuar el trabajo adicional.
+
+El mismo A1 conservaría el estado, los fundamentos del juicio, las cuestiones abiertas, las responsabilidades por confirmar, las fuentes, los límites del posible mandato y qué condiciones permitirían reconsiderarlo. No atribuiríamos causas, datos, acuerdos ni realización de actuaciones que no se han acreditado.
+
+Como autoevaluación, comprueba que has examinado las cinco materias y la autoridad transversal; distinguido formulación, acuerdo acreditado y cuestión pendiente; diferenciado incógnitas del estudio, condiciones indispensables y actuaciones ajenas al alcance; justificado la decisión y sus límites sin automatismos; conservado el fundamento en A1; y mantenido distintas la aceptación G0, la decisión justificada G4 y la autorización explícita de ejecución.
+
+Un encargo aceptado conserva su carácter revisable. Si se modifica el conocimiento de la oportunidad, cambian las condiciones o se pretende ampliar el trabajo, debemos examinar qué aspectos de la intención y del acuerdo necesitan reconsiderarse. La aceptación no otorga permisos indefinidos. El apartado 9.9 desarrolla la revisión de la intención de valor a medida que cambia nuestra comprensión.
 
 ## Referencias
 
