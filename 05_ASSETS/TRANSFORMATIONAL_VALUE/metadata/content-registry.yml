@@ -2474,12 +2474,17 @@ content:
     glossary_terms:
       - TV-TERM-002
       - TV-TERM-003
+      - TV-TERM-004
       - TV-TERM-005
+      - TV-TERM-007
+      - TV-TERM-008
       - TV-TERM-010
+      - TV-TERM-011
       - TV-TERM-012
       - TV-TERM-014
       - TV-TERM-015
       - TV-TERM-016
+      - TV-TERM-024
       - TV-TERM-028
       - TV-TERM-030
       - TV-TERM-031
@@ -2507,6 +2512,7 @@ content:
     # 2027-01-01: owner approved §9.1 (commit 1fd94ba2167106bc38eec852fb5fa32f620e0bb7); paired v0.3 adds §9.2 and actual glossary use for system of interest. Figure planned, no allocated ID or artwork. Review pending before §9.3.
     # 2027-01-01: owner approved §9.2 (commit 839c91e17b0e724d0dccdeab006cc4a2095ea3f4); paired v0.4 adds §9.3 with actual use of three previously approved glossary terms and five already registered references. Planned figure only; no artwork or ID. Review pending before §9.4.
     # 2027-01-01: owner approved §9.3 (commit 63b89bae16f88d1e364f6d6c5ff41c33e7250b85); paired v0.5 adds §9.4, three previously approved glossary terms and four registered references. Two planned figure positions only; no artwork or IDs. Review pending before §9.5.
+    # 2027-01-01: owner approved §9.4 (commit 562b8550b3df35b99a96f7a09c80f6770cf15ef7); paired v0.6 adds §9.5 and five previously approved glossary terms actually linked. Same 12 references. One planned figure position only; no artwork or ID. Review pending before §9.6.
 
   - content_id: TV-CASE-001
     content_type: case_study

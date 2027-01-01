@@ -5,7 +5,7 @@ title: "ALIGN: Establishing Value Intent"
 language: en
 content_type: chapter
 status: draft
-version: 0.5
+version: 0.6
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -16,12 +16,17 @@ chapter: TV-CH-09
 concepts:
   - TV-TERM-002
   - TV-TERM-003
+  - TV-TERM-004
   - TV-TERM-005
+  - TV-TERM-007
+  - TV-TERM-008
   - TV-TERM-010
+  - TV-TERM-011
   - TV-TERM-012
   - TV-TERM-014
   - TV-TERM-015
   - TV-TERM-016
+  - TV-TERM-024
   - TV-TERM-028
   - TV-TERM-030
   - TV-TERM-031
@@ -535,6 +540,119 @@ A qualitative proposal might examine whether relevant roles understand how to pr
 Neither a favourable aggregate outcome nor a preference for an alternative establishes that a mandatory safeguard is met or that an underrepresented group is not disadvantaged. Relevant reference and assessment rules, disaggregated information with adequate coverage and verification of applicable conditions by competent authority are needed. We would not decide to offset a requirement through improvement in the indicator. In A1, retain definitions, unresolved references, accountabilities, sources and the reasons and dates of each review without silently modifying the rule to favour a conclusion. The calculation exercise would not become evidence about the clinic.
 
 Formulating criteria helps us understand what information is needed and also raises questions about the boundaries of the work: which system and circumstances should be examined, which constraints delimit possibilities and which assumptions need confirmation? The next section addresses how to establish that scope.
+
+## 9.5 Scope, boundaries, constraints and assumptions
+
+The purpose, perspectives and criteria we have formulated guide value construction. They also help us identify what we need to understand to support a decision: not every matter concerning an organisation is equally pertinent to an engagement. In the fictional clinic, we seek to understand appointment-management delays without losing sight of what conditions access, quality and safety of care, the distribution of consequences and workload. How far should the inquiry extend, and what limits apply to the work that may be considered?
+
+### Setting boundaries in relation to purpose
+
+Choosing administrative management of scheduled appointments as the system of interest does not automatically establish which elements, activities and relationships we need to examine. A delimitation that considers only internal reception tasks might omit an interface on which appointment assignment depends or a circumstance affecting patients. Conversely, studying every clinical service in detail might divert time and resources from the decision to be supported. We seek not a universally correct boundary but a proportionate, reasoned delimitation for that decision, to be revisited when new understanding calls it into question.
+
+In [Section 1.2](../part-01-understanding-transformation/ch-01-thinking-in-systems.md#12-purpose-boundary-environment-and-context), we distinguished the system of interest, boundary, environment and context. In applying this to the engagement, we need to consider the functional boundary of the process and recognise relevant interactions with its [environment](../../../glossary/en/environment.md): which external elements, systems and conditions interact with it, condition it or experience consequences of its operation. The context in which we seek to understand it and evaluate its transformations includes both internal and external circumstances, such as patient needs and the demand, coordination and availability conditions under which the process operates. As established in Part I, we use environment and context in this operational sense rather than presupposing two physical perimeters or a universal convention across disciplines.
+
+### Three related but distinct delimitations
+
+Besides selecting a boundary for the system of interest, we need to establish the scope of the engagement and distinguish it from the limits of mandate and authorisation. All three are directed towards the same purpose, but they address different questions.
+
+| Delimitation | Question we need to resolve | Implication for the work |
+|---|---|---|
+| Boundary of the system of interest | Which elements, relationships, processes and aspects do we consider part of the system under study? Which interfaces with its environment need recognition? | Selecting a functional, operational, spatial or temporal boundary appropriate to the purpose does not imply control over all its elements or exhaustive knowledge of their operation. |
+| Scope of inquiry | Which questions should be answered, with what inclusions and exclusions, level of detail, time horizon, resources, sources and outputs of the work? | We may examine a relevant external interaction, consequence or dependency without representing the external system in its entirety. A justified exclusion does not mean there are no effects, nor is it equivalent to being unaware of them. |
+| Decision scope and limits of mandate and authorisation | Which decision should be supported and, separately, what work or action may be authorised, by whom and with what resources and safeguards? | An action may be considered to support a decision without having been authorised. Identifying responsibilities or including a possibility in the purpose does not confer permission to investigate or execute it. |
+
+Consider the relationship between administrative appointment management and clinical prioritisation rules. Understanding how applicable rules condition the administrative tasks may be necessary to evaluate access. It does not oblige us to include diagnosis and treatment in the inquiry or confer authority to change those rules. We may need information about an interface we do not control. Likewise, recognising that a potential transformation might affect people outside the system boundary does not require us to include all their activities in the model; it does require considering relevant consequences for them.
+
+Decision scope cannot automatically be inferred from our choice of system either. In the case, the question formulated in 9.2 is what action, if any, warrants consideration. The options of further inquiry, no intervention, considering an intervention or proposing a limited trial if the evidence warrants it remain open. Being able to consider a trial is not equivalent to being authorised to carry it out. Decision responsibilities, resource availability and other necessary conditions for acting need to be established and confirmed.
+
+<!-- Planned placement for the approved bilingual conceptual figure: Three distinct delimitations. Insert final artwork only after authorised production and inspection. -->
+
+### Applying the delimitations to the clinic
+
+The [guiding case](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041) describes a fictional outpatient clinic where complaints about appointment assignment delays have been raised. It stipulates a purpose and inclusions and exclusions for the work, but provides no empirical confirmation of its operation, resources or relevant authority. The following proposal helps specify what we initially seek to study and what remains to be clarified; it does not constitute a model of the process or formal acceptance of the engagement.
+
+| Aspect | Proposed delimitation | Rationale and outstanding questions |
+|---|---|---|
+| System of interest | Administrative management of scheduled appointment requests: receipt, registration, interaction with prioritisation under existing rules, assignment, communication and relevant handling of pending requests. | Understand assignment delays and their relationship with access, not the entire organisation or clinical activity. Confirm flow, start and end, interfaces and responsibilities. |
+| Boundary and interfaces | Include administrative tasks and relationships relevant to assignment; recognise interactions with patients and carers, clinical professionals, prioritisation rules, care availability, records and resource decisions. | The boundary is functional and provisional. It does not physically classify patients or professionals as being inside or outside the entire clinic; they may perform functions in the process or relate to it through interfaces. Do not represent diagnosis and treatment in detail. |
+| Environment and context | Consider elements and systems outside the selected process that interact with, condition or experience consequences of its operation; situate the inquiry in patient needs, rules, demand, availability and internal and external operating conditions. | Examine, for example, interfaces with relevant care services without asserting unverified dependencies or constraints. Clarify location, periods and references. |
+| Inquiry scope | Understand how delays arise and accumulate, which conditions and perspectives warrant examination and which questions and sources should be considered. Future authorised work could include examining low-risk intervention options and specifying a limited, reversible and supervised trial if justified. | Do not promise identification of a single cause, complete comparison or execution. Preserve perspectives and criteria on access, priority, quality, safety, equity and workload. Detailed discovery and modelling come later. |
+| Explicit exclusions | Do not diagnose or treat patients, alter clinical prioritisation criteria, automate clinical decisions or assert a root cause without evidence. Do not present fictional figures as real or validated data or use the exercise to claim validation of the method or theory. | These are express limits of the scenario. They do not exclude considering applicable rules, interfaces and consequences for patients. Do not presume extended operating hours or inclusion of other processes. |
+| Horizon and level of detail | Consider time periods relevant to understanding delays, demand, circumstances and group differences, with the necessary level of information detail. | Agree observation period, references, criterion horizons and available time and budget for the engagement. Do not fix durations or granularity in advance. |
+| Resources and working conditions | Identify collaboration, staff time, competencies, relevant information and records, access and permissions, budget and necessary operating rules. | Confirm capacity and availability, rules, records and quality, time, budget and authority. Separate resources for understanding from those that might subsequently be needed to act. |
+| Decision scope and authorisation | Ground what action, if any, is warranted: inquire further, consider an intervention or limited trial if justified and authorised, defer or leave the process unchanged. | The ability to study or consider a trial does not authorise preparing or conducting it. Applicable authority and conditions remain to be confirmed, both for accepting the engagement and for subsequent decisions. Respect limits on information and action. |
+
+A proportionate delimitation should preserve the relevance of the perspectives identified in 9.3 and the criteria in 9.4. For example, although carers do not perform administrative tasks, they may be affected by waiting or appointment coordination. In considering such possible consequences, we should retain the relevant object of evaluation, perspective, circumstances, criteria, comparison reference and time horizon. We do not need to represent all their activities to hear their voices or investigate consequences they might experience. If a perspective or effect requires new information, examine whether recognising an interface is sufficient or whether the boundary or scope of inquiry needs review; neither action itself extends the mandate.
+
+### Time horizons, resources and questions that condition the work
+
+Temporal bounds deserve particular attention. In 9.4, we distinguished the deadline applicable to an appointment request from the horizons relevant to evaluating access and workload sustainability. These must also be distinguished from the information or observation period needed to examine delays, the time available for the engagement, and the horizon of future consequences of a possible action. The last of these may extend beyond the time available for studying the problem. No specific duration has yet been established for these periods. Decisions about what to observe and for how long need justification in light of questions, criteria, circumstances and available information.
+
+Bounding the inquiry also means recognising its possible [dependencies](../../../glossary/en/dependency.md). As explored in [Sections 4.2](../part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md#42-resources-capabilities-and-dependencies) and [4.3](../part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md#43-knowledge-and-information-conditions), it is useful to distinguish different aspects: the existence of particular means, resources and information does not establish that they are available, can legitimately be mobilised or enable an activity under the relevant conditions.
+
+For example, the existence of a request-recording system does not establish that the team can access the information required, that definitions are comparable or that the data suffice to examine consequences across groups. Likewise, the presence of professionals or other staff with particular competencies does not establish that they have the time or can coordinate under the conditions required for a trial. As developed in [Section 7.3](ch-07-understanding-value-construction.md#73-needs-outcomes-capabilities-and-constraints), starting from a desired outcome helps identify contributions that might enable it, without establishing that the required capabilities are available. [System capability](../../../glossary/en/system-capability.md), as examined in Part I, cannot be inferred merely from the presence of resources or the abilities of an isolated component or actor. The people involved contribute knowledge, capability to act and perspectives of their own; they are not interchangeable resources.
+
+In establishing what is pertinent to study, recall the three framing questions from Section 9.2. We now consider them in relation to the boundaries, horizons and sources of information that may be needed.
+
+| Question to investigate | Potential implication for delimiting the work |
+|---|---|
+| Could there be a sequence of activities and dependencies that limits the time needed to resolve requests (a possible critical path)? | We may need to understand not only administrative tasks but also interfaces, waiting, request statuses, the start and end of events, and contributions conditioning resolution. We are not claiming that such a limiting sequence exists. |
+| Could the volume or composition of requests vary across periods, including a possible seasonal volume pattern? | Relevant periods, comparable definitions and sources with adequate coverage would need consideration, distinguishing possible contextual differences. No analysis horizon is specified or seasonal pattern presumed. |
+| How might demand, capacity and service constraints relate? | It may be necessary to examine interfaces with care availability, operating rules and conditions, and determine what information and contributions could help understand those relationships. We do not assume a capacity shortfall, available resources or an effective constraint has been established. |
+
+These questions guide the selection of what should be studied. They are neither assumptions adopted as valid nor findings of an inquiry. It may be necessary to modify them or introduce others upon discovering relevant conditions or relationships. Detailed characterisation of the opportunity and system will be developed in SENSE and CONNECT; for now we need to identify the necessary information and the conditions under which it could legitimately be obtained.
+
+### Distinguishing constraints, assumptions, unknowns and limits of authorisation
+
+Not everything that might limit the work constitutes a constraint whose existence, applicability and effect have been established. Recall the distinctions from [Section 1.7](../part-01-understanding-transformation/ch-01-thinking-in-systems.md#17-system-descriptions-are-models-scope-assumptions-and-omissions) and [Section 4.6](../part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md#46-constraints-bottlenecks-and-competing-requirements), along with the distinction between constraints, requirements, objectives and preferences that we applied when formulating criteria.
+
+To record an established constraint, we need to identify what it limits, under which conditions, in relation to what purpose or possibility and with what evidence. A mandatory condition of the engagement or of acceptance requires recognition of its source, applicability and authority, and may not be offset by other advantages where binding. The fact that an objective might be affected or that a preference is not satisfied does not itself make either a constraint on possibilities. When describing an outstanding condition, make clear what remains to be confirmed; if we adopt a working assumption, state the proposition, why it is adopted, the uncertainty it introduces and the condition for revisiting it. A hypothesis about what is happening requires examination rather than conveniently turning it into an established fact.
+
+The following examples can be distinguished in the fictional clinic. The case source stipulates certain boundaries for the exercise; it does not demonstrate that a constraint exists in a real organisation. The explicit assumption added in the table is solely didactic.
+
+| Nature | Example | Implication and outstanding verification |
+|---|---|---|
+| Explicit scope condition and requirement or safeguard to clarify | The scenario excludes changing clinical prioritisation criteria and directs the work towards maintaining quality and safety and avoiding deterioration in access for clinically prioritised patients. | Respect that delimitation and identify applicable rules and acceptance conditions, their sources, authority and necessary evidence. Do not claim compliance or invent clinical thresholds or margins. |
+| Possible constraint or outstanding condition | Capacity and availability of professionals, existing rules, records and quality, staff time, budget and authority for a trial remain to be confirmed in the case. | These may condition the inquiry or future action. Determine existence, magnitude, applicability, availability and effect in relation to the pertinent question; establish who might verify each condition. |
+| Mandate or authorisation limit | Formal authority to authorise a real trial has not been identified. | This is not equivalent to a technical constraint or physical impossibility of a trial; nor does it demonstrate that authorisation does not exist. Do not presume permission for execution or data access. If minimum necessary agreement or authority is lacking, record the blockage. |
+| Initial hypothesis | Insufficient coordination might help explain delays; it originates in the case's initial suspicion. | Grounds questions that warrant examination, but not a verified cause, constraint or bottleneck. |
+| Unknown information or condition | We do not know whether records enable deadlines and statuses to be reconstructed comparably across relevant groups. | Does not imply absence of records or absence of bias. Does not justify assuming that every request is assessable. Examine sources, authorised access, quality and coverage. |
+| Hypothetical, provisional working assumption | Solely for a teaching exercise: 'Suppose provisionally that request status definitions are comparable across periods while we plan what to check.' | It helps orient the initial questions. Record that it originates in the exercise and confirm comparability with those familiar with definitions and responsible for verifying records. Revisit it if differences exist and limit or reformulate comparisons if comparability is not established. It is not evidence. |
+| Justified [deliberate omission](../../../glossary/en/deliberate-omission.md) | Do not represent in detail how clinical diagnosis is made because it falls outside the purpose of the administrative inquiry. | Recognise it as a different process; retain relevant rule interfaces and potentially affected groups. This does not imply that its effects are absent, that we are unaware of the process or that we have adopted a proposition about it. |
+
+In particular, we do not know whether status definitions are comparable until sufficient information is available. Explicitly adopting comparability as a didactic assumption does not turn that lack of knowledge into knowledge; it permits conditional reasoning about an analytical question. Nor is missing information about an aspect a deliberate omission: the latter involves a conscious and justified choice to exclude something known or recognised.
+
+Return to the concept of an [accessible transformation](../../../glossary/en/accessible-transformation.md). To assess a transformation's accessibility, we need to specify the candidate transformation, the system and its configuration, relevant conditions and accessibility criterion, with sufficient grounds for judging whether the criterion is met. In ALIGN we have not yet developed and tested an alternative. Even if we assumed that a particular record was usable or some staff had time available, it would not demonstrate that contributions needed for a transformation were jointly available, that an alternative was accessible or reachable, that it could be authorised or that it would produce a particular outcome. As discussed in [Section 4.8](../part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md#48-changes-in-conditions-and-the-reconfiguration-of-possibilities), changes in conditions must be assessed in relation to the pertinent transformation and context. Neither accessibility nor inaccessibility, much less value constructed, can automatically be inferred from an isolated condition.
+
+### Keeping the delimitations and conditions of the engagement revisable
+
+The initial boundaries form part of A1 Value Intent. It should retain the rationale for choosing the system and boundary, agreed or proposed scope, exclusions and reasons for them, mandate limits, relevant conditions and assumptions, their provenance and status, and outstanding questions, with appropriate responsibilities and review conditions. The [integrated VALUE design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) and its [master artefact specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) develop this role of A1 in more detail. The working tables in this section help elaborate and examine its content; they are not another independent deliverable.
+
+Suppose, solely to illustrate why review matters, that during inquiry we discovered that assignment delays could not be interpreted because request records did not reflect a relevant prioritisation interface, or because status definitions differed across periods. These are not findings from the fictional clinic. We would need to examine which question, source or contextual condition had been missed, whether an interface needs representation or the boundary or inquiry scope needs reconsideration, and whether the timeliness indicator definition, its reference or comparative use from 9.4 needs revision. Understanding an interaction better and broadening the evidence might be sufficient, without studying medical diagnosis or changing clinical rules.
+
+If the new matter required extending the bounds of the work, we would need to justify its relevance to the purpose, implications for perspectives and criteria, and necessary information and resources. Relevant agreements and new limits would need review with the people authorised to make them. New funding, staff availability, information access or permission to act are not presumed. If evidence is insufficient, the aspect examined remains unresolved; neither absence of the problem nor satisfaction of a safeguard is presumed. If the purpose, scope and available conditions prove incompatible or cannot be agreed, the engagement should be reframed or the blockage recorded rather than treated as accepted.
+
+Reviewing A1 preserves traceability of the boundaries, reasons, sources and assumptions on which the work rests. A boundary or authorisation condition is not silently replaced. Later we will learn how to document and formally deal with changes in intent.
+
+### Learning activity: bounding inquiry without confusing it with authorisation
+
+Consider the following hypothetical proposal, made solely for this exercise in the clinic: 'Let us study delays only within reception and administration. Assume the records are comparable and start a trial immediately once we identify a cause. Prioritisation rules, patients and staff time are outside scope.'
+
+1. Select a system of interest and justify a boundary, distinguishing environment, context and interfaces. Explain what you would include and exclude from inquiry without overlooking perspectives of affected people outside the process.
+2. Distinguish the decision to be supported from mandate and authorisation limits. Identify what availability or authority is improperly presumed and which conditions of the scenario need respect.
+3. Classify an explicit condition of the source, an outstanding condition, a provisional working assumption and a hypothesis. Specify their provenance, status, means of verification and what should be revisited if they do not hold.
+4. Explain which time horizons, resources and sources require clarification and retain the three initial framing questions, without resolving them.
+5. If new information about an interface or the records emerged, what parts of the framing might need review? Justify what would remain outside inquiry and when the relevant authority would need to be involved.
+
+**Reasoned response.** The system of interest can be the administrative process for managing scheduled appointments. Reception and administrative tasks matter, but the boundary needs to recognise relevant interfaces with clinical professionals, prioritisation rules, care availability, patients and carers. Context includes their needs and the circumstances under which requests are received and handled. There is no need to model the entire clinic; diagnosis and treatment, changes to clinical prioritisation criteria and automation of clinical decisions would remain outside scope. Considering those interfaces and affected perspectives does not imply intervening in them.
+
+The decision to be supported remains open: consider an intervention, a limited trial if justified and authorised, inquire further or make no change. Even identifying a cause, if it were established, would not confer permission, resources or capability to conduct a trial. An explicit condition of the scenario is that prioritisation rules are not changed; applicable rules and safeguards require verification. Staff availability, records, budget and authority remain outstanding. Record comparability is an assumption of the exercise, which needs justification and checking against relevant definitions and sources before informing judgements; insufficient coordination as an explanation for delays is an initial hypothesis of the case, not an established cause.
+
+We would need to clarify the horizons for evaluation of access and workload, relevant information periods and the time and resources available for the inquiry; anticipate sources, permissions, collaboration and competencies. Retain the framing questions about a possible limiting sequence or critical path, possible variations in volume across periods and the relationship between demand, capacity and constraints. None would be diagnosed at this stage.
+
+If an unrecognised interface or differences between recording definitions emerged, we would examine whether they affect relevant questions, criteria, references or perspectives. Including a source or recognising an interface may be enough, or the boundary or scope of inquiry may need extending. We should document the reason, its implications and new conditions requiring agreement, without inferring new permissions. Matters outside the mandate would be raised with the appropriate authority; no clinical rules would be changed or trial conducted by inference. Bounding the engagement in this way does not establish accessibility, acceptability or value of an alternative.
+
+We have specified what we intend to study, the boundaries that must be respected and conditions that need clarification. One necessary question remains: who may agree those limits, who contributes and verifies information, who takes responsibility and who has authority to decide? The next section examines that governance.
 
 ## References
 
