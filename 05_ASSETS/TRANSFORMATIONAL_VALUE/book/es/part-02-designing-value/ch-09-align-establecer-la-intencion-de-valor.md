@@ -5,7 +5,7 @@ title: "ALIGN: establecer la intención de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.9
+version: 0.10
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -1059,6 +1059,162 @@ El mismo A1 conservaría el estado, los fundamentos del juicio, las cuestiones a
 Como autoevaluación, comprueba que has examinado las cinco materias y la autoridad transversal; distinguido formulación, acuerdo acreditado y cuestión pendiente; diferenciado incógnitas del estudio, condiciones indispensables y actuaciones ajenas al alcance; justificado la decisión y sus límites sin automatismos; conservado el fundamento en A1; y mantenido distintas la aceptación G0, la decisión justificada G4 y la autorización explícita de ejecución.
 
 Un encargo aceptado conserva su carácter revisable. Si se modifica el conocimiento de la oportunidad, cambian las condiciones o se pretende ampliar el trabajo, debemos examinar qué aspectos de la intención y del acuerdo necesitan reconsiderarse. La aceptación no otorga permisos indefinidos. El apartado 9.9 desarrolla la revisión de la intención de valor a medida que cambia nuestra comprensión.
+
+## 9.9 Revisar la intención a medida que cambia la comprensión
+
+Alinear la intención de valor permite orientar el trabajo sin tener que anticipar todo el conocimiento que este puede aportar. A medida que comprendamos mejor la oportunidad y el sistema en que se inscribe, podremos descubrir aspectos que requieren precisar o reconsiderar la orientación inicial. También pueden cambiar las circunstancias bajo las que se acordó el trabajo.
+
+Revisar la [intención de valor](../../../glossary/es/intencion-de-valor.md) no significa necesariamente formular un propósito distinto. Puede consistir en actualizar el fundamento de un criterio, explicitar una limitación, incorporar una perspectiva hasta entonces insuficientemente considerada o precisar una condición del encargo. Lo que necesitamos determinar es cuándo conviene conservar la orientación vigente, cuándo procede proponer una modificación y qué acuerdos habría que reconsiderar.
+
+### Comprender qué ha cambiado y qué depende de ello
+
+En el [apartado 8.5](ch-08-introduccion-a-value.md#85-iteración-realimentación-y-progresión-no-lineal) aprendimos que el trabajo con VALUE puede reexaminarse a la luz de lo que vamos comprendiendo. El [diseño integrado de VALUE](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039) identifica tres circunstancias que pueden justificar una reapertura: nueva evidencia, un cambio de contexto y la pérdida de fundamento de un supuesto crítico.
+
+Veamos cómo aplicar esas circunstancias específicamente a A1 y al encargo que documenta.
+
+| Circunstancia | Pregunta sobre A1 | Posibles consecuencias |
+|---|---|---|
+| Nueva evidencia | ¿Precisa una señal que nos permite comprender mejor el sistema, o cuestiona alguna perspectiva, criterio, fuente, referencia, frontera o condición del encargo? | Conservar la intención y desarrollar la información pertinente en A2 o A5 cuando corresponda; si afecta a A1, explicitar una limitación o revisar el fundamento, el encuadre o los criterios pertinentes. |
+| Cambio de contexto | ¿Han cambiado necesidades, condiciones del sistema, perspectivas, recursos o límites de decisión? ¿Qué elementos de la intención o del acuerdo dependían de esas circunstancias? | Reexaminar horizontes, inclusiones, condiciones, recursos, responsabilidades o mandato afectados. Conservar los elementos independientes; no deducir automáticamente accesibilidad, valor o permiso. |
+| Un supuesto pierde fundamento | ¿Qué contenido o acuerdo A1 se apoyaba en ese supuesto? ¿Qué información lo cuestiona, en qué condiciones y qué incertidumbre permanece? | Revisar el supuesto y las conclusiones dependientes, explicitar lo que se desconoce y cómo podría comprobarse. Que el supuesto deje de sostenerse no demuestra su contrario. |
+
+Las circunstancias pueden coincidir. Por ejemplo, una nueva evidencia acerca de la disponibilidad de un recurso puede cuestionar el supuesto sobre el que se había delimitado un estudio e indicar que sus condiciones han cambiado. Para decidir qué hacer con A1 importa distinguir aquello que la información respalda, aquello que cuestiona y aquello sobre lo que aún no permite pronunciarse.
+
+En el [apartado 1.7](../part-01-understanding-transformation/ch-01-pensar-en-sistemas.md#17-las-descripciones-de-sistemas-son-modelos-alcance-supuestos-y-omisiones) aprendimos que representar un sistema implica seleccionar aspectos pertinentes para una pregunta, con un alcance, un nivel de detalle, supuestos y omisiones explícitos. Al revisar la intención, recuperamos esa disciplina: si aparece una dependencia o una perspectiva que no se había considerado, preguntamos si resulta relevante para el propósito y si cuestiona los límites o criterios adoptados. Una dependencia desconocida no era una dependencia demostrablemente inexistente; una perspectiva no consultada no equivale a una preferencia compartida.
+
+Podemos orientar el examen mediante tres preguntas:
+
+1. ¿Qué sabemos ahora que no sabíamos antes, o qué condición ha cambiado? ¿Cuál es la procedencia y el alcance de esa información?
+2. ¿Qué aspectos de la orientación y del acuerdo dependían de aquello que se cuestiona? ¿Es relevante para la decisión o el trabajo que se pretende realizar?
+3. ¿Qué debe conservarse, aclararse o revisarse, con quién y dentro de qué límites?
+
+Una evidencia puede resolver una pregunta de descubrimiento sin modificar la intención. Otra puede requerir precisar en el mismo A1 una fuente, una limitación o una pregunta inicial. Y una tercera puede poner en cuestión un criterio de valor, una frontera del sistema o una condición material del mandato. Estas distinciones no constituyen nuevos estados formales del registro ni umbrales universales de revisión. Si todavía no sabemos en qué medida un aspecto material resulta afectado, conservamos explícita esa incertidumbre, sin afirmar que todo ha cambiado ni dar por vigente un fundamento desconocido.
+
+### Distinguir cambios de conocimiento, de condiciones y de valoración
+
+Al examinar un cambio, conviene identificar qué es lo que cambia realmente. Consideremos una clínica que descubre que una fuente de información omite solicitudes pendientes. Esto puede modificar la comprensión de la cobertura de sus registros sin que haya variado la forma en que gestiona las citas. Igualmente, si se cambia la regla de cómputo de los plazos, pueden obtenerse proporciones diferentes de solicitudes fuera de plazo sin que haya cambiado la atención prestada.
+
+El [apartado 4.8](../part-01-understanding-transformation/ch-04-condiciones-relaciones-y-restricciones.md#48-cambios-en-las-condiciones-y-reconfiguración-de-las-posibilidades) mostró la importancia de distinguir las modificaciones de una configuración de las del criterio con el que evaluamos la accesibilidad de una transformación candidata. Aplicamos aquí el mismo rigor comparativo, sin identificar el criterio de accesibilidad con el criterio de valor. Examinar una revisión de A1 exige distinguir, al menos, los siguientes objetos:
+
+| Objeto que examinamos | Qué debemos evitar |
+|---|---|
+| Comprensión o evidencia del sistema | Confundir una información más completa con un cambio efectivo del funcionamiento, una explicación causal o una construcción de valor. |
+| Condición efectiva del sistema o del trabajo | Inferir cambios de accesibilidad o alcanzabilidad de una transformación, de su realización o de su valor sin precisar qué sistema, candidata, criterio y condiciones se consideran y qué evidencia permite la conclusión correspondiente. |
+| Resultado deseado o criterio de valor | Sustituir una condición vinculante por conveniencia, omitir afectados o tratar una nueva preferencia como acuerdo sin haber examinado su procedencia y las perspectivas pertinentes. |
+| Indicador, regla, cobertura, referencia u horizonte | Comparar directamente lecturas con poblaciones, definiciones, periodos o referencias diferentes sin justificar su comparabilidad; ajustar retrospectivamente la regla para favorecer un juicio. |
+| Alcance y mandato del encargo | Asumir que incluir una cuestión, aceptar una propuesta analítica o actualizar una descripción amplía la autoridad, las condiciones o los recursos del trabajo. |
+
+La misma información puede afectar a varios objetos. Por ejemplo, una consulta puede poner de manifiesto una barrera de acceso insuficientemente representada por los criterios iniciales, y estudiar esa barrera puede requerir revisar el alcance. Conviene distinguir el contenido y las limitaciones de dicha consulta, la propuesta de modificación del criterio y la eventual decisión competente de ampliar el trabajo. No se deduce una de las otras.
+
+La revisión legítima de un criterio o de su referencia puede contribuir a formular mejor la intención. No se exige que todos los criterios permanezcan invariables durante el ciclo. Se exige identificar qué se propone modificar y por qué, qué acuerdo corresponde, desde cuándo y en qué condiciones se aplicaría y qué comparaciones se pueden mantener.
+
+Si dos mediciones utilizan distintas definiciones de la población, la fecha de corte o el plazo de referencia, no basta con disponer de ambas cifras para afirmar que el desempeño ha variado. Se debe examinar si es posible reconstruir las lecturas con definiciones compatibles, comparar grupos efectivamente equivalentes o expresar la limitación que impide una comparación fundada. Y si deja de ser posible evaluar una salvaguarda exigida, no podemos considerarla satisfecha ni sustituirla por una mejora agregada de otro indicador.
+
+### Revisar el mismo registro y los acuerdos a los que se refiere
+
+La intención y el A1 que la documenta no son equivalentes, como vimos en 9.7. Una nueva versión del registro no constituye por sí misma una nueva iniciativa ni demuestra que se haya acordado una nueva orientación. Para el mismo encargo mantenemos la identidad del A1, preservando la trazabilidad de las revisiones conforme a las [fichas maestras de los artefactos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040).
+
+Reexaminar una intención significa valorar si su fundamento sigue siendo suficiente; actualizar el registro significa modificar un contenido con su motivo y estado; acordar una modificación material exige la intervención de quien tiene autoridad para hacerlo. Una propuesta puede quedar en revisión, mantenerse el encuadre previo con razones o acordarse una orientación distinta. No se sobrescribe silenciosamente una decisión anterior, ni se presenta una propuesta como acuerdo. Al mismo tiempo, un mandato anterior que ha dejado de ser aplicable no conserva su vigencia simplemente porque figure en el historial.
+
+Podemos organizar una vista de revisión del A1 mediante los campos comunes y los específicos afectados. Conviene conservar:
+
+- Identidad del registro, versión anterior identificable y versión de revisión, estado, autoría, responsable y fecha cuando consten.
+- Información o condición que motiva el examen, procedencia, método cuando corresponda, alcance, calidad y límites; distinguir hechos comprobados, hipótesis e inferencias.
+- Formulación anterior, modificación que se propone o razón para mantenerla, fundamento, perspectivas, limitaciones y desacuerdos.
+- Implicaciones sobre propósito, criterios y sus referencias, fronteras, alcance, condiciones, autoridades y registros o decisiones dependientes; cuestiones y comprobaciones pendientes.
+- Acuerdo que necesita revisión, estado de la propuesta, autoridad competente, límites de permiso, actuaciones que no se encuentran justificadas o autorizadas y condiciones de reconsideración; enlazar las fuentes de la decisión cuando existan.
+
+Esta vista utiliza las entradas del mismo registro: no es otra instancia, otro artefacto ni un conjunto nuevo de campos obligatorios. Puede organizarse con el soporte y detalle adecuados al trabajo.
+
+Si el cambio cuestiona el fundamento de los acuerdos de G0, debemos examinar cuáles resultan afectados: reto, alcance, responsable, participantes o condiciones de trabajo. Por ejemplo, si deja de estar disponible un recurso indispensable para el estudio que había sido acordado, quizá sea posible reorganizarlo respetando sus límites. Si se propone un alcance distinto, debe acordarse con la autoridad pertinente. No cabe considerar vigente el permiso para la actuación afectada si ya no se sabe que sus condiciones se cumplen.
+
+La reconsideración de una condición no exige revalidar automáticamente todo lo anterior. Si falta el acuerdo mínimo sobre propósito o autoridad, registramos el bloqueo; si el efecto de la nueva información sobre el mandato aún es desconocido, no afirmamos que se haya aceptado la modificación. Y si corresponde no continuar, conservamos la decisión y sus razones, no reiniciamos el historial mediante otro identificador.
+
+### Examinar las dependencias, no reiniciar el ciclo
+
+La revisión selectiva que estudiamos en el capítulo 8 puede aplicarse al contenido de A1. La [explicación y figura 8.3](ch-08-introduccion-a-value.md#85-iteración-realimentación-y-progresión-no-lineal) muestran cómo examinar los fundamentos afectados por nueva evidencia. Aquí centramos el examen en los registros que dependen de la intención, sus criterios, referencias o condiciones de trabajo.
+
+| Registro, cuando exista | Qué conviene examinar si depende de la intención revisada |
+|---|---|
+| A2 — Value Opportunity Brief | Encuadre, contexto, grupos afectados, señales y preguntas de descubrimiento que se apoyan en el propósito, criterio, fuente o alcance de A1. |
+| A3 — Value System Model | Frontera, componentes, relaciones, capacidades, dependencias, condiciones y omisiones pertinentes para la pregunta revisada. Actualizar selectivamente el mismo modelo si procede. |
+| A4 — Value Hypothesis & Options Record | Hipótesis, opciones, supuestos, requisitos y criterios de comparación afectados. Revisar su fundamento no equivale a seleccionar una nueva alternativa. |
+| A5 — Evidence Record | Procedencia, métodos, alcance, calidad y límites de la nueva información y de las afirmaciones que dependan de ella. Conservar fuentes previas y estado de verificación, sin sobrescribir observaciones. |
+| A6 — Value Decision Record | Razones, criterios, límites, incertidumbres y autorización concreta de cualquier decisión que dependa de la orientación modificada. Reexaminarla con la autoridad competente, sin inferir que se traslada la autorización. |
+| A7 — Value Blueprint & Delivery Plan | Condiciones, recursos, salvaguardas y responsabilidades de la propuesta o plan afectados. Si hubiera una ejecución legítima, preservar qué se realizó y en qué condiciones. Un ajuste del plan no amplía por sí mismo el permiso. |
+| A8 — Value Learning Record | Criterios y referencias aplicables al aprendizaje, límites de interpretación y preguntas que podrían llevar a reconsiderar la intención. Conservar los resultados observados, si existen, y la versión de las referencias con las que fueron examinados. |
+
+El examen empieza por una pregunta: ¿utiliza ese registro la formulación, criterio, referencia, condición o mandato que cambia? Si así ocurre, necesitamos justificar qué parte queda cuestionada y si requiere actualización. Si no depende de la modificación, podemos conservarla y explicar por qué. Si la relación todavía no puede establecerse, hacemos constar la cuestión abierta.
+
+Por ejemplo, cambiar la definición de una señal no obliga a modificar un modelo que no depende de ella. En cambio, una comparación de alternativas que sí la utilizaba puede requerir revisar su fundamento, y una decisión basada en esa comparación puede requerir ser reconsiderada por quien tiene autoridad. Los enlaces entre registros representan procedencia y dependencia, no relaciones causales ni obligación de recorrer todas las funciones del ciclo. Cuando un registro aún no existe podemos identificar una pregunta para su futura elaboración; no se crea para simular una revisión de contenido inexistente.
+
+### Aplicación: una fuente que no cubre las solicitudes prioritarias
+
+Recuperemos el A1 elaborado en 9.7 para el [caso ficticio de la clínica](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041), cuyo estado sigue siendo borrador ilustrativo según el juicio de 9.8.
+
+En una **variante hipotética e independiente del caso fuente**, supongamos que una revisión legítima de la cobertura de la fuente propuesta para medir la oportunidad de asignación de citas mostrase que no incluye las solicitudes con prioridad clínica. No afirmamos que se haya realizado esa revisión, que exista evidencia real del hallazgo ni que haya permiso para consultar registros. Examinamos qué implicaciones tendría tal información si se obtuviera legítimamente.
+
+Lo que cambia en la variante es el fundamento de la operacionalización y de la cobertura por grupos, no el propósito de mejorar el acceso oportuno ni una condición observada del funcionamiento de la clínica. No sabemos si las solicitudes prioritarias se asignaron en plazo, si el acceso empeoró o mejoró, ni si se incumplieron reglas. La omisión no demuestra que esas solicitudes no existan.
+
+Una proporción de solicitudes fuera de plazo calculada correctamente sobre las solicitudes cubiertas por esa fuente no representa necesariamente a todos los elegibles. No permite examinar adecuadamente el criterio de no deteriorar el acceso prioritario. Tampoco podemos imputar las solicitudes excluidas como oportunas ni eliminarlas de la población objetivo para que resulte más fácil calcular el indicador.
+
+Si se consiguiera otra fuente con diferente cobertura, no cabría comparar directamente una nueva proporción con una referencia construida a partir de la anterior, como si ambas describiesen una misma población, definición, periodo y corte. Habría que comprobar su comparabilidad, declarar el límite o reconstruir una referencia coherente cuando resultara posible y legítimo. No consta que exista una fuente alternativa suficiente, ni que se disponga de ella o haya autorización de acceso.
+
+Veamos cómo documentar la propuesta de revisión sin crear otro A1 y distinguiendo lo que se conserva de lo que podría cambiar.
+
+**Vista ilustrativa de revisión — CLINIC-001-A1.** La situación de partida y la propuesta de revisión representan dos lecturas del mismo borrador en esta variante, no dos versiones aprobadas ni dos estados de desempeño de la clínica.
+
+| Elemento | Formulación de partida y propuesta de revisión |
+|---|---|
+| Identidad, versión y estado | **Se conserva:** CLINIC-001-A1, borrador ilustrativo. No consta el número de versión de la instancia inicial. En uso efectivo se identificarían la versión anterior y la revisión conforme al control existente. En este ejercicio se distingue borrador de partida y propuesta de revisión, sin inventar números oficiales de versión, fechas, autoría o acuerdos. No pasa a aceptado. |
+| Motivo y procedencia | **Se propone explicitar:** limitación hipotética de cobertura de la fuente propuesta que omitiría las solicitudes con prioridad clínica. En caso de obtener legítimamente esta comprobación, registrar su fecha, fuente, alcance, método y limitaciones en A5 cuando corresponda, y enlazarla. No se aporta una comprobación real. |
+| Propósito, reto y perspectivas | **Se conservan:** mejorar el acceso oportuno, preservar calidad y seguridad, equidad para mayores necesidades y carga sostenible. Los pacientes con prioridad y cuidadores siguen siendo grupos afectados relevantes. No se atribuyen nuevas preferencias ni se decide una intervención. |
+| Resultados deseados y criterios | **Se conservan:** los cinco criterios de A1, en particular no deteriorar el acceso prioritario. **Se propone revisar:** la posibilidad de operacionalizarlos con fuentes adecuadas; reconocer que el criterio de prioridad no puede evaluarse directamente con la fuente limitada, sin cambiarlo ni declarar cumplimiento favorable. |
+| Indicadores, fuentes, referencia y horizonte | **Antes:** proporción propuesta de solicitudes elegibles evaluables fuera de plazo, con reglas, cobertura, plazo aplicable, periodo, corte y referencia por confirmar, según 9.4 y 9.7. **Revisión propuesta:** especificar la omisión hipotética, población y grupos que cubriría la fuente, limitaciones, posibles fuentes y reglas adecuadas sin excluir el grupo. Examinar comparabilidad antes de comparar cifras de poblaciones distintas. No se incorporan lecturas o líneas base. |
+| Alcance, condiciones y mandato | **Antes:** gestión administrativa e interfaces clínicas, acceso y condiciones de trabajo por confirmar; sin cambio de reglas, prueba o acceso adicional autorizado. **Revisión propuesta:** reconsiderar fuentes pertinentes, condiciones de acceso, tiempo, recursos y responsabilidades para comprobar la cobertura. Toda ampliación material requiere acuerdo y permiso aplicable; no se da G0 por superada. |
+| Responsabilidades, participación y estado de revisión | **Propuesta:** coordinación y personas conocedoras de los registros podrían aportar información y quien tuviera competencia y acceso legítimo comprobar la cobertura; incorporar perspectivas clínicas y de afectados respetando la privacidad. Identificar quién custodia y revisa A1 y quién puede acordar una modificación. Los responsables y autoridad siguen pendientes donde no consten. No se declara actividad realizada o autorizada. |
+| Preguntas y condiciones de reconsideración | **Se conservan** las tres preguntas iniciales sobre posibles secuencias limitantes, variación temporal de solicitudes y demanda, capacidad y restricciones. **Se precisa:** ¿qué solicitudes y estados recoge cada fuente, incluidas las prioritarias? ¿Podemos identificar plazos aplicables y coberturas comparables, con qué definiciones, permisos y recursos? Orientar A2 y documentar una comprobación en A5 si se llega a obtener. Reexaminar A1 y G0 si se modifica una condición del posible encargo. |
+
+El criterio de protección se conserva: no se reduce su alcance para compensar una laguna de información. Lo que procede es proponer una revisión de fuentes, cobertura, señales y condiciones de evaluación. Si para comprobar estas cuestiones se necesitase cambiar el alcance, el acceso, el tiempo o los recursos acordables, habría que examinar también las condiciones del encargo con quien tuviera autoridad. Si no es posible examinar una salvaguarda material, no se puede afirmar que esté satisfecha ni justificar una actuación que la requiera.
+
+Las preguntas precisadas en A1 orientarían el descubrimiento de A2 cuando procediera; A5 conservaría las comprobaciones que se obtuvieran legítimamente, con su alcance y límites. En otra situación, si existieran A3–A8, se examinaría qué modelos, hipótesis, decisiones, planes o aprendizajes dependían de la cobertura cuestionada. En el encuadre ALIGN de este caso no se han acreditado esas instancias, decisiones, intervenciones o resultados; no creamos versiones futuras ni simulamos su revisión.
+
+### Otras situaciones: conservar o revisar
+
+Comparemos la variante anterior con otras tres situaciones hipotéticas, igualmente independientes del caso fuente.
+
+| Variante | Juicio sobre A1 y sus acuerdos |
+|---|---|
+| Información adicional sin cambio material | Supongamos que se confirma qué tarea administrativa recibe una solicitud y que con ello se responde a una pregunta de descubrimiento dentro del propósito, grupos, criterios, alcance y condiciones ya formulados. Conservar la intención; registrar la información en A2 o A5 cuando corresponda, o precisar su referencia en A1 sin revisar materialmente el acuerdo. No declarar nuevo valor. |
+| Cambio de una condición de trabajo | Supongamos que en un encargo acotado y legítimamente aceptado deja de estar disponible una persona cuya contribución era indispensable para verificar registros. El propósito y criterios pueden mantenerse, pero la condición y el alcance o tiempo acordados requieren reexamen con la autoridad pertinente. Reorganizar o acordar otro alcance legítimo si es posible; aplazar o bloquear el trabajo afectado si no se puede satisfacer lo imprescindible. Una herramienta de IA no sustituye la competencia o el permiso necesarios. |
+| Perspectiva ausente | Supongamos que una consulta pertinente revela una barrera de acceso no considerada en el encuadre, cuya extensión todavía se desconoce. Examinar si requiere ampliar los grupos considerados, modificar un criterio, pregunta o frontera y revisar las condiciones del trabajo. Preservar procedencia y límites, consultar a los afectados pertinentes dentro del mandato y acordar las modificaciones materiales. No presumir preferencias comunes ni ampliar automáticamente el alcance o autorizar una intervención. |
+
+Las tres situaciones muestran que la materialidad depende del contenido y fundamento del encargo. Puede ser suficiente conservar la orientación; puede ser necesario precisar cómo se conocerá o evaluará algo; o puede ser preciso reconsiderar el alcance o los criterios y sus acuerdos. No es el mero hecho de recibir información lo que determina cuál de estas actuaciones resulta pertinente.
+
+### Actividad formativa: documentar y justificar una revisión
+
+En la variante hipotética de cobertura de las solicitudes prioritarias, una persona propone retirar del A1 el criterio de no deteriorar el acceso de pacientes con prioridad clínica porque la fuente propuesta no incluye sus solicitudes. Afirma que la nueva proporción global de demoras será menor si se utilizan exclusivamente solicitudes con registros disponibles, y propone acceder a otra fuente con información individual sin aclarar el mandato. No se aportan observaciones reales, mediciones de resultado ni autorizaciones adicionales. El A1 de partida es el borrador ilustrativo de 9.7, no el registro de un encargo aceptado.
+
+1. Identifica qué información cambia en la variante, qué sigue en duda y a qué campos o condiciones de A1 afecta.
+2. Justifica qué debe conservarse y qué revisión se debería proponer; explica por qué una proporción con otra cobertura o población no demuestra mejora ni cumplimiento del criterio de prioridad.
+3. Prepara una anotación de revisión del mismo A1 con identidad, versión, estado, motivo, procedencia, propuesta, responsabilidades y límites. Distingue lo que requeriría confirmación y acuerdo, utilizando como guía la vista del ejemplo sin inventar una revisión efectiva.
+4. Indica qué preguntas orientarías a A2, qué se documentaría en A5 si hubiera evidencia y qué dependencias examinarías si existieran A3–A8. Señala cuándo reconsiderar los acuerdos G0, qué actuación requeriría permiso y cuál no podría iniciarse.
+
+**Respuesta razonada.** El cambio hipotético se refiere a la cobertura de la fuente, no a una modificación acreditada de las necesidades, funcionamiento o resultados. No permite inferir la ausencia de solicitudes prioritarias, la seguridad asistencial ni el cumplimiento de la condición de no deterioro. Conservaríamos el propósito, perspectivas, cinco criterios y exclusiones; propondríamos revisar la operacionalización, fuentes, cobertura por grupos y limitaciones, sin eliminar un criterio material de protección.
+
+Si cambia el indicador o su referencia, se deben precisar población, regla, horizonte, cobertura y comparabilidad. Una proporción menor con denominador o grupos distintos no demuestra mejora; en el supuesto descrito, sin datos, ni siquiera podemos dar por hecho que la proporción sería menor.
+
+La vista de revisión del ejemplo muestra cómo conservar la identidad CLINIC-001-A1, la versión anterior y una propuesta de revisión conforme al control disponible, el estado de borrador, la procedencia hipotética, el motivo, los campos afectados y sus límites, y el responsable, revisor y autoridad por confirmar. No inventaríamos versión oficial del caso, fecha, firma o aprobación. Las cuestiones de cobertura y plazos orientan SENSE; las comprobaciones obtenidas legítimamente con sus fuentes y limitaciones se conservarían en A5. Si otros registros existieran y dependieran de la información modificada, se reexaminarían selectivamente en los términos expuestos.
+
+Si cambian las condiciones de trabajo, el acceso o el alcance del posible encargo, debe reconsiderarse G0 con la autoridad pertinente. El propósito orienta la exploración, pero no acredita aceptación. No podemos consultar otra fuente con información individual fuera de permisos, ni iniciar preparativos o una intervención. La actuación adecuada sería proponer la revisión y las comprobaciones legítimas, dejando visibles las condiciones y acuerdos por resolver.
+
+Como autoevaluación, comprueba que distingues los cambios de conocimiento, condición, criterio, referencia y resultado; justificas qué se conserva o revisa; preservas las salvaguardas y la comparabilidad; mantienes identidad, versiones, estado, razones, responsabilidades y autoridad; y examinas dependencias sin inventar registros ni inferir autorización o G0 superada.
+
+### De la intención de valor al descubrimiento de la oportunidad
+
+Alinear la intención de valor permite establecer qué queremos comprender, para quién y con qué criterios y condiciones podremos juzgar las posibilidades. No nos dice todavía qué oportunidad merece atención ni qué la explica. La intención y los acuerdos que orientan el trabajo pueden revisarse cuando la comprensión del sistema o sus circunstancias lo requieran.
+
+El siguiente capítulo desarrolla SENSE: cómo examinar las señales, necesidades y preguntas iniciales para caracterizar una oportunidad de valor en su contexto. El trabajo se desarrolla dentro del mandato pertinente, conservando explícitos los límites, fuentes, supuestos e incertidumbres que puedan requerir revisar el encuadre.
 
 ## Referencias
 

@@ -5,7 +5,7 @@ title: "ALIGN: Establishing Value Intent"
 language: en
 content_type: chapter
 status: draft
-version: 0.9
+version: 0.10
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -1059,6 +1059,162 @@ The same A1 would retain status, grounds for the judgement, open matters, accoun
 For self-assessment, check that you have examined the five matters and cross-cutting authority; distinguished framing, established agreement and outstanding matters; differentiated inquiry unknowns, indispensable conditions and out-of-scope activities; justified the decision and limits without automation; preserved the grounds in A1; and kept G0 acceptance, G4 justified decision and express execution authorisation distinct.
 
 An accepted engagement remains revisable. If knowledge of the opportunity evolves, conditions change or the work is to be extended, we need to examine which aspects of the intent and agreement require reconsideration. Acceptance does not grant indefinite permissions. Section 9.9 develops the revision of value intent as our understanding changes.
+
+## 9.9 Reviewing and updating intent as understanding changes
+
+Aligning value intent allows us to guide the work without having to anticipate all the knowledge it may yield. As we come to understand the opportunity and the system in which it arises more deeply, we may discover aspects that warrant clarifying or reconsidering the initial orientation. The circumstances under which the work was agreed may also change.
+
+Reviewing [value intent](../../../glossary/en/value-intent.md) does not necessarily mean formulating a different purpose. It may involve updating a criterion's basis, making a limitation explicit, including a previously underrepresented perspective or specifying an engagement condition. We need to determine when the current orientation should be retained, when a modification should be proposed and which agreements would need reconsideration.
+
+### Understanding what has changed and what depends on it
+
+In [Section 8.5](ch-08-introducing-value.md#85-iteration-feedback-and-non-linear-progression), we learned that VALUE work may be revisited in light of what we come to understand. The [integrated VALUE design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) identifies three circumstances that may warrant reopening: new evidence, changed context and loss of support for a critical assumption.
+
+Let us apply those circumstances specifically to A1 and the engagement it documents.
+
+| Circumstance | Question about A1 | Possible implications |
+|---|---|---|
+| New evidence | Does it clarify a signal that helps us understand the system, or call into question a perspective, criterion, source, reference, boundary or engagement condition? | Retain intent and develop relevant information in A2 or A5 as appropriate; if A1 is affected, make a limitation explicit or revisit the pertinent grounds, framing or criteria. |
+| Changed context | Have needs, system conditions, perspectives, resources or decision boundaries changed? Which elements of intent or agreement depended on those circumstances? | Re-examine affected horizons, inclusions, conditions, resources, accountabilities or mandate. Retain independent elements; do not automatically infer accessibility, value or permission. |
+| An assumption loses support | Which A1 content or agreement relied on that assumption? What information challenges it, under what conditions and what uncertainty remains? | Revisit the assumption and dependent conclusions, state what remains unknown and how it might be checked. An unsupported assumption does not establish its opposite. |
+
+These circumstances may overlap. New evidence about resource availability, for example, may challenge an assumption used to delimit a study and indicate that its conditions have changed. In deciding what to do with A1, it matters to distinguish what the information supports, what it challenges and what it does not yet allow us to conclude.
+
+In [Section 1.7](../part-01-understanding-transformation/ch-01-thinking-in-systems.md#17-system-descriptions-are-models-scope-assumptions-and-omissions), we learned that representing a system involves selecting aspects pertinent to a question, with explicit scope, level of detail, assumptions and omissions. We apply that discipline when revisiting intent: if a previously unconsidered dependency or perspective emerges, ask whether it matters to the purpose and challenges the adopted boundaries or criteria. An unknown dependency was not a demonstrably absent one; an unconsulted perspective is not equivalent to a shared preference.
+
+Three questions can guide the examination:
+
+1. What do we know now that we did not know before, or which condition has changed? What are the provenance and scope of that information?
+2. Which aspects of orientation and agreement depended on what has been called into question? Is it relevant to the intended decision or work?
+3. What should be retained, clarified or revised, with whom and within which limits?
+
+Evidence may resolve a discovery question without altering intent. Other evidence may warrant clarifying a source, limitation or initial question within the same A1. Still other information may call into question a value criterion, system boundary or material condition of the mandate. These distinctions are not new formal record states or universal revision thresholds. If the extent to which a material aspect is affected remains unknown, retain that uncertainty explicitly, without claiming everything has changed or treating an unknown basis as still valid.
+
+### Distinguishing changes in knowledge, conditions and valuation
+
+When examining a change, identify what has actually changed. Consider a clinic that discovers an information source omits pending requests. This may change our understanding of record coverage without any change in how appointments are managed. Similarly, changing the rule for calculating timeframes can produce different proportions of overdue requests without any change in the care provided.
+
+[Section 4.8](../part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md#48-changes-in-conditions-and-the-reconfiguration-of-possibilities) showed the importance of distinguishing changes to a configuration from changes to the criterion used to assess accessibility of a candidate transformation. Here we apply the same comparative rigour without equating an accessibility criterion with a value criterion. Examining an A1 revision requires distinguishing at least the following objects:
+
+| Object under examination | What we need to avoid |
+|---|---|
+| Understanding or evidence about the system | Conflating more complete information with actual changed operation, causal explanation or value construction. |
+| Actual condition of the system or work | Inferring changes in accessibility or reachability of a transformation, its realisation or its value without specifying the system, candidate, criterion and conditions and what evidence supports the respective conclusion. |
+| Desired outcome or value criterion | Replacing a binding condition for convenience, omitting affected groups or treating a new preference as agreement without examining its provenance and relevant perspectives. |
+| Indicator, rule, coverage, reference or horizon | Directly comparing readings with different populations, definitions, periods or references without substantiating comparability; retrospectively adjusting the rule to favour a judgement. |
+| Engagement scope and mandate | Assuming that including a question, accepting an analytical proposal or updating a description extends authority, conditions or resources for the work. |
+
+The same information may affect multiple objects. A consultation, for instance, may reveal an access barrier insufficiently represented by the initial criteria, and investigating it may require revisiting scope. We should distinguish the consultation's content and limitations, the proposed change to the criterion and any competent decision to expand the work. One is not inferred from the others.
+
+Legitimate revision of a criterion or its reference may help formulate intent more appropriately. Criteria are not required to remain permanently fixed throughout the lifecycle. What is required is identifying the proposed change and its reasons, the corresponding agreement, when and under what conditions it would apply and which comparisons remain valid.
+
+If two measurements use different population definitions, cut-off dates or reference timeframes, having both figures is not sufficient to claim performance has changed. Examine whether readings can be reconstructed using compatible definitions, whether effectively equivalent groups can be compared or whether a limitation prevents a substantiated comparison. And if assessment of a required safeguard becomes impossible, we cannot deem it satisfied or substitute aggregate improvement in another indicator for it.
+
+### Revising the same record and the agreements to which it refers
+
+Intent and the A1 documenting it are not equivalent, as we saw in 9.7. A new record version is not in itself a new initiative or evidence that a new orientation has been agreed. For the same engagement, retain A1's identity and the traceability of its revisions in accordance with the [artefact master specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040).
+
+Re-examining intent means assessing whether its basis remains sufficient; updating the record means changing content with its reason and status; agreeing a material change requires involvement of the person or body with authority to do so. A proposal may remain under review, the previous framing may be retained with reasons, or a different orientation may be agreed. A previous decision is not silently overwritten, nor is a proposal presented as agreement. At the same time, a previous mandate that no longer applies does not keep granting permission merely by appearing in the history.
+
+We can organise a review view of A1 using common fields and affected specific fields. It is useful to retain:
+
+- Record identity, identifiable prior version and revision version, status, authorship, accountable person and date where recorded.
+- Information or condition motivating the review, provenance, method where appropriate, scope, quality and limits; distinguish checked facts, hypotheses and inferences.
+- Previous wording, proposed modification or reason for retention, grounds, perspectives, limitations and disagreements.
+- Implications for purpose, criteria and references, boundaries, scope, conditions, authorities and dependent records or decisions; outstanding questions and checks.
+- Agreement needing review, proposal status, competent authority, permission limits, actions not substantiated or authorised and conditions for reconsideration; link to decision sources where they exist.
+
+This view uses entries in the same record: it is neither another instance, another artefact nor a new set of mandatory fields. It may be organised with media and depth appropriate to the work.
+
+If the change challenges the grounds for G0 agreements, examine which matters are affected: challenge, scope, accountable owner, participants or working conditions. If a resource essential to an agreed study becomes unavailable, for example, it may be possible to reorganise work within agreed limits. If a different scope is proposed, it must be agreed with the relevant authority. We cannot treat permission for the affected activity as current if the satisfaction of its conditions is no longer established.
+
+Reconsidering a condition does not require automatic revalidation of everything previously agreed. If minimum agreement on purpose or authority is absent, record blockage; if the implications of new information for the mandate are still unknown, do not claim the modification has been accepted. And if the decision is not to continue, preserve that decision and its reasons rather than restarting history with another identifier.
+
+### Examining dependencies without restarting the lifecycle
+
+The selective review studied in Chapter 8 can be applied to A1 content. The [explanation and Figure 8.3](ch-08-introducing-value.md#85-iteration-feedback-and-non-linear-progression) show how grounds affected by new evidence can be examined. Here we focus on records that depend on intent, its criteria, references or working conditions.
+
+| Record, where it exists | What to examine if it depends on revised intent |
+|---|---|
+| A2 — Value Opportunity Brief | Framing, context, affected groups, signals and discovery questions relying on A1 purpose, criterion, source or scope. |
+| A3 — Value System Model | Boundary, components, relationships, capabilities, dependencies, conditions and omissions pertinent to the revised question. Update the same model selectively if appropriate. |
+| A4 — Value Hypothesis & Options Record | Affected hypotheses, options, assumptions, requirements and comparison criteria. Revisiting their grounds is not equivalent to selecting a new alternative. |
+| A5 — Evidence Record | Provenance, methods, scope, quality and limitations of new information and claims that depend on it. Retain prior sources and verification status without overwriting observations. |
+| A6 — Value Decision Record | Grounds, criteria, limits, uncertainties and specific authorisation of any decision depending on revised orientation. Re-examine it with competent authority, without assuming that authorisation transfers. |
+| A7 — Value Blueprint & Delivery Plan | Affected conditions, resources, safeguards and accountabilities of the proposal or plan. If legitimate execution had occurred, preserve what was performed and under what conditions. A plan adjustment does not in itself extend permission. |
+| A8 — Value Learning Record | Criteria and references applicable to learning, interpretation limits and questions that may warrant revisiting intent. Preserve observed outcomes where they exist and the version of the references against which they were examined. |
+
+Examination starts with a question: does this record use the formulation, criterion, reference, condition or mandate that has changed? If so, justify which part is called into question and whether it requires updating. If it does not depend on the change, we can retain it and explain why. If the relationship cannot yet be established, retain the open matter.
+
+Changing a signal definition, for example, does not require modifying a model that does not depend on it. In contrast, a comparison of alternatives that did use the signal may require revisiting its grounds, and a decision based on that comparison may require reconsideration by competent authority. Links between records represent provenance and dependency, not causal relationships or compulsory traversal of all lifecycle functions. Where a record does not yet exist, we can identify a question for its future development; we do not create it to simulate review of nonexistent content.
+
+### Application: a source that does not cover priority requests
+
+Return to the A1 developed in 9.7 for the [fictional clinic case](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041), which remains in illustrative draft status according to the judgement in 9.8.
+
+In a **hypothetical variant independent of the source case**, suppose a legitimate review of the proposed data source's coverage for assessing appointment allocation timeliness found that requests with clinical priority were not included. We are not claiming that the review has been carried out, that actual evidence of the finding exists or that access to records is permitted. We examine what implications such information would have if legitimately obtained.
+
+What changes in the variant is the basis for operationalisation and coverage of groups, not the purpose of improving timely access or an observed condition of clinic operation. We do not know whether priority requests were allocated within their timeframes, whether access worsened or improved, or whether rules were breached. The omission does not demonstrate that such requests do not exist.
+
+A proportion of overdue requests correctly calculated from requests covered by that source does not necessarily represent all eligible requests. It does not adequately allow the criterion of avoiding deterioration in priority access to be examined. Nor can excluded requests be imputed as timely or removed from the target population to make the indicator easier to calculate.
+
+If another source with different coverage were obtained, a new proportion could not be directly compared with a reference built from the earlier source as if both described the same population, definition, period and cut-off. Check comparability, state the limitation or reconstruct a consistent reference where feasible and legitimate. The existence of a sufficient alternative source, its availability and permission to access it are not established.
+
+Let us see how to document the proposed revision without creating another A1, distinguishing what is retained from what might change.
+
+**Illustrative review view — CLINIC-001-A1.** The initial situation and proposed revision represent two readings of the same draft within this variant, not two approved versions or two clinic performance states.
+
+| Element | Initial formulation and proposed revision |
+|---|---|
+| Identity, version and status | **Retained:** CLINIC-001-A1, illustrative draft. The initial instance's version number is unspecified. In actual use, identify the prior version and revision using existing revision control. This exercise distinguishes the initial draft from the proposed revision without inventing official version numbers, dates, authorship or agreements. Status does not become accepted. |
+| Reason and provenance | **Proposed clarification:** hypothetical coverage limitation of the proposed source, which would omit requests with clinical priority. If this check were legitimately obtained, record its date, source, scope, method and limitations in A5 where appropriate, and link to it. No actual check is provided. |
+| Purpose, challenge and perspectives | **Retained:** improve timely access, preserve quality and safety, equity for greater needs and sustainable workload. Priority patients and carers remain relevant affected groups. No new preferences are attributed and no intervention is decided. |
+| Desired outcomes and criteria | **Retained:** the five A1 criteria, particularly avoiding deterioration in priority access. **Proposed review:** whether they can be operationalised with appropriate sources; acknowledge inability to assess the priority criterion directly from the limited source, without changing it or declaring favourable compliance. |
+| Indicators, sources, reference and horizon | **Before:** proposed proportion of assessable eligible requests outside their timeframe, with rules, coverage, applicable timeframe, period, cut-off and reference to confirm, as in 9.4 and 9.7. **Proposed revision:** specify hypothetical omission, population and groups the source would cover, limitations, possible appropriate sources and rules without excluding the group. Examine comparability before comparing figures from different populations. No readings or baselines are introduced. |
+| Scope, conditions and mandate | **Before:** administrative management and clinical interfaces, access and working conditions to be confirmed; no authorised rule changes, trial or additional access. **Proposed revision:** reconsider relevant sources, access conditions, time, resources and accountabilities needed to check coverage. Any material expansion requires applicable agreement and permission; G0 is not deemed passed. |
+| Accountabilities, participation and review status | **Proposed:** coordination and people familiar with records could contribute information and the party with competence and legitimate access could check coverage; include clinical and affected perspectives while respecting privacy. Identify who maintains and reviews A1 and who can agree a modification. Accountable people and authority remain pending where undocumented. No activity is declared performed or authorised. |
+| Questions and review conditions | **Retained:** the three initial questions about possible limiting sequences, temporal variation in requests, and demand, capacity and constraints. **Clarified:** which requests and states does each source contain, including priority requests? Can applicable timeframes and comparable coverage be identified, under which definitions, permissions and resources? Guide A2 and document a check in A5 if obtained. Re-examine A1 and G0 if a condition of the prospective engagement changes. |
+
+The protective criterion is retained: its scope is not reduced to offset an information gap. What is appropriate is to propose revisiting sources, coverage, signals and assessment conditions. If checking these matters required changing the prospective scope, access, time or resources, engagement conditions would also need examination with competent authority. If a material safeguard cannot be assessed, we cannot declare it satisfied or justify an action requiring it.
+
+The questions clarified in A1 would guide discovery in A2 when appropriate; A5 would retain legitimately obtained checks, with their scope and limitations. In another situation, if A3–A8 existed, examine which models, hypotheses, decisions, plans or learning depended on the questioned coverage. In the ALIGN framing of this case, such instances, decisions, interventions and outcomes are not established; we do not create future versions or simulate their review.
+
+### Other situations: retaining or revisiting intent
+
+Compare the preceding variant with three other hypothetical situations, also independent of the source case.
+
+| Variant | Judgement about A1 and its agreements |
+|---|---|
+| Additional information without material change | Suppose it is confirmed which administrative task receives a request and this answers a discovery question within the purpose, groups, criteria, scope and conditions already framed. Retain intent; record information in A2 or A5 as appropriate, or clarify its reference in A1 without materially revising agreement. Do not claim new value. |
+| Change in a working condition | Suppose that in a bounded, legitimately accepted engagement a person's contribution essential for checking records becomes unavailable. Purpose and criteria may remain, but the condition and agreed scope or time need reconsideration with competent authority. Reorganise or agree another legitimate scope if possible; defer or block affected work if essential conditions cannot be met. An AI tool does not substitute for necessary competence or permission. |
+| Omitted perspective | Suppose a relevant consultation reveals an access barrier not considered in framing, whose extent remains unknown. Examine whether groups considered should be expanded, a criterion, question or boundary should change and working conditions should be revisited. Retain provenance and limits, consult relevant affected people within the mandate and agree material changes. Do not presume common preferences or automatically expand scope or authorise an intervention. |
+
+These situations show that materiality depends on the engagement's content and grounds. Retaining orientation may be sufficient; how something will be understood or evaluated may need clarification; or the scope or criteria and their agreements may require reconsideration. The mere fact of receiving information does not determine which of these actions is appropriate.
+
+### Learning activity: documenting and justifying a revision
+
+In the hypothetical variant involving coverage of priority requests, someone proposes removing the A1 criterion of avoiding deterioration in access for patients with clinical priority because the proposed source does not include their requests. They claim the new overall delay proportion will be lower if using only requests with available records, and propose accessing another source of individual information without clarifying the mandate. No actual observations, outcome measurements or additional authorisations are provided. The initial A1 is the illustrative draft in 9.7, not a record of an accepted engagement.
+
+1. Identify what information changes in the variant, what remains uncertain and which A1 fields or conditions are affected.
+2. Justify what should be retained and what revision should be proposed; explain why a proportion with different coverage or population does not demonstrate improvement or compliance with the priority criterion.
+3. Prepare a revision note for the same A1 with identity, version, status, reason, provenance, proposal, accountabilities and limits. Distinguish what requires confirmation and agreement, using the example view as a guide without inventing an actual revision.
+4. Identify questions you would direct to A2, what A5 would document if evidence existed and what dependencies you would examine if A3–A8 existed. State when to reconsider G0 agreements, which action would require permission and which could not begin.
+
+**Reasoned answer.** The hypothetical change concerns source coverage, not an established change in needs, operation or outcomes. It does not establish absence of priority requests, safety of care or compliance with the non-deterioration condition. We would retain purpose, perspectives, five criteria and exclusions; propose revisiting operationalisation, sources, coverage across groups and limitations without removing a material protective criterion.
+
+If the indicator or its reference changes, specify population, rule, horizon, coverage and comparability. A smaller proportion with a different denominator or groups does not establish improvement; in the described scenario, without data, we cannot even presume that the proportion would be lower.
+
+The example review view shows how to retain identity CLINIC-001-A1, the prior version and a proposed revision using available revision control, draft status, hypothetical provenance, rationale, affected fields and limits, and accountable person, reviewer and authority to be confirmed. We would not invent an official version of the case, date, signature or approval. Coverage and timeframe questions guide SENSE; legitimately obtained checks with sources and limitations would be retained in A5. If other records existed and depended on the changed information, they would be selectively re-examined as described.
+
+If working conditions, access or scope of the prospective engagement change, G0 must be reconsidered with relevant authority. Purpose guides exploration but does not establish acceptance. We cannot consult another source of individual information outside permissions, or begin preparations or an intervention. Appropriate action would be to propose revision and legitimate checks, keeping unresolved conditions and agreements visible.
+
+For self-assessment, check that you distinguish changes in knowledge, condition, criterion, reference and outcome; justify what is retained or revised; preserve safeguards and comparability; retain identity, versions, status, grounds, accountability and authority; and examine dependencies without inventing records or inferring authorisation or G0 passed.
+
+### From value intent to opportunity discovery
+
+Aligning value intent establishes what we want to understand, for whom and according to which criteria and conditions possibilities can be assessed. It does not yet tell us which opportunity warrants attention or what explains it. The intent and agreements guiding the work can be revisited when understanding of the system or its circumstances warrants it.
+
+The next chapter develops SENSE: how to examine initial signals, needs and questions to characterise a value opportunity in context. Work proceeds within the relevant mandate, retaining explicit limits, sources, assumptions and uncertainties that may require reframing.
 
 ## References
 
