@@ -2513,6 +2513,7 @@ content:
     # 2027-01-01: owner approved §9.2 (commit 839c91e17b0e724d0dccdeab006cc4a2095ea3f4); paired v0.4 adds §9.3 with actual use of three previously approved glossary terms and five already registered references. Planned figure only; no artwork or ID. Review pending before §9.4.
     # 2027-01-01: owner approved §9.3 (commit 63b89bae16f88d1e364f6d6c5ff41c33e7250b85); paired v0.5 adds §9.4, three previously approved glossary terms and four registered references. Two planned figure positions only; no artwork or IDs. Review pending before §9.5.
     # 2027-01-01: owner approved §9.4 (commit 562b8550b3df35b99a96f7a09c80f6770cf15ef7); paired v0.6 adds §9.5 and five previously approved glossary terms actually linked. Same 12 references. One planned figure position only; no artwork or ID. Review pending before §9.6.
+    # 2027-01-01: owner approved §9.5 (commit c400e45e07a9869546a0d2772d07f1f4b8b06944); paired v0.7 adds §9.6. Same 22 glossary terms and 12 references. Table-based treatment as approved; no standalone artwork or ID. Review pending before §9.7.
 
   - content_id: TV-CASE-001
     content_type: case_study

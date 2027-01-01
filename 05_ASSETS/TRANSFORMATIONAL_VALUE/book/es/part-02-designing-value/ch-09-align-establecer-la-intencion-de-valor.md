@@ -5,7 +5,7 @@ title: "ALIGN: establecer la intención de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.6
+version: 0.7
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -653,6 +653,130 @@ Necesitaríamos aclarar los horizontes de valoración del acceso y la carga, los
 Si apareciese una interfaz no reconocida o descubriéramos diferencias en las definiciones de registro, revisaríamos si afectan a las preguntas, los criterios, las referencias o las perspectivas relevantes. Podría bastar con incluir una fuente o reconocer la interfaz, o ser necesario ampliar la frontera o el alcance del estudio. Deberíamos documentar el motivo, sus consecuencias y las nuevas condiciones que requerirían acuerdo, sin inferir nuevos permisos. Si la cuestión quedara fuera del mandato, se plantearía a la autoridad adecuada; no se modificarían reglas clínicas ni se ejecutaría una prueba por inferencia. Delimitar el trabajo de este modo no demuestra la accesibilidad, aceptabilidad o valor de una alternativa.
 
 Hemos precisado qué pretendemos estudiar, qué límites debe respetar el trabajo y qué condiciones necesitamos esclarecer. Queda una cuestión imprescindible: quién puede acordar los límites, quién aporta y verifica la información, quién asume las responsabilidades y quién tiene autoridad para decidir. El apartado siguiente se ocupa de esa gobernanza.
+
+## 9.6 Autoridad, patrocinio y responsabilidades
+
+En los apartados anteriores hemos formulado el propósito del encargo, identificado las perspectivas y criterios relevantes y delimitado el trabajo. Pero saber qué se necesita comprender y qué decisión se pretende fundamentar no significa que estén reunidas las condiciones para hacerlo. Hace falta organizar las contribuciones de las personas implicadas, determinar de qué debe responder cada una y establecer quién puede acordar los límites del trabajo y autorizar las actuaciones que correspondan.
+
+### Del alcance del encargo a la organización del trabajo
+
+En el [apartado 8.7](ch-08-introduccion-a-value.md#87-roles-y-responsabilidades-en-una-intervención-value) distinguimos los roles, las responsabilidades y la autoridad. Podemos emplear los grupos de roles de VALUE para orientar la organización del encargo sin presuponer un número determinado de personas, una estructura jerárquica o unas denominaciones de puestos obligatorias. Una misma persona puede asumir varias funciones si se acuerdan explícitamente y dispone de las competencias y el mandato pertinentes.
+
+Recordemos asimismo lo aprendido acerca de las relaciones sociales, organizativas e institucionales en el [apartado 4.4](../part-01-understanding-transformation/ch-04-condiciones-relaciones-y-restricciones.md#44-relaciones-sociales-organizativas-e-institucionales) y de las relaciones de coordinación en el [apartado 4.5](../part-01-understanding-transformation/ch-04-condiciones-relaciones-y-restricciones.md#45-coordinación-interfaces-e-interdependencias). En el [apartado 1.4](../part-01-understanding-transformation/ch-01-pensar-en-sistemas.md#14-actores-capacidades-recursos-y-dependencias) ya distinguimos las competencias (conocimientos y habilidades), las capacidades que dependen también de medios y condiciones, y su disponibilidad efectiva en un momento y contexto concretos. Al asignar responsabilidades necesitamos atender a las tres cuestiones. La existencia de una relación de autoridad no demuestra que su alcance cubra cualquier decisión; identificar a una persona que coordina un proceso no demuestra que disponga de los recursos o la capacidad necesaria para acometer otra actividad. Tampoco una descripción de las responsabilidades acredita que estas se hayan acordado ni que las contribuciones puedan realizarse cuando se requieren.
+
+Organizar el trabajo en ALIGN consiste en trasladar estas distinciones a los asuntos y decisiones de los que depende el encargo. En lugar de comenzar por asignar puestos, podemos preguntarnos qué trabajo y qué acuerdos son necesarios, quién puede contribuir a ellos y qué capacidad, responsabilidad y autoridad se deben confirmar.
+
+### Del patrocinio a las responsabilidades concretas
+
+En el [diseño integrado de VALUE](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039), el patrocinador y el responsable de decisión forman un grupo de roles orientado a definir el reto y responder por la decisión. No se exige separar ambos en cargos distintos. Es necesario, sin embargo, aclarar en cada caso qué responsabilidad se ha asumido y qué autoridad corresponde a cada decisión.
+
+Una persona puede promover una iniciativa, aportar recursos o buscar acuerdos necesarios para acometerla, sin que por ello pueda adoptar todas las decisiones relativas a la iniciativa. Identificar quién responde del reto tampoco equivale a determinar quién responde por el funcionamiento del proceso que se estudia o por la coherencia y trazabilidad del registro A1. Para hacer explícitas estas diferencias en el encargo conviene examinar las siguientes cuestiones:
+
+| Asunto | Qué conviene establecer |
+|---|---|
+| Promoción y responsabilidad sobre el reto | Quién promueve la iniciativa y sostiene la responsabilidad del reto; qué decisión le corresponde, si se le ha conferido autoridad, y con qué mandato. |
+| Mantenimiento de A1 y coordinación | Quién responde de la coherencia, procedencia, cambios y cuestiones abiertas del registro; quién facilita el acuerdo y coordina las contribuciones. Elaborar o mantener el registro no equivale a aprobarlo. |
+| Proceso existente y condiciones de funcionamiento | Quién conoce el proceso y quién responde de su funcionamiento; quién puede confirmar capacidad, reglas, registros, calidad de información, recursos y salvaguardas en su ámbito. No presumir que controla todos los recursos. |
+| Decisión sobre el encargo | Quién tiene el mandato para acordar finalidad, alcance, participantes y condiciones del trabajo y qué aspectos falta resolver antes de aceptar. |
+| Decisión que el trabajo fundamentará y eventual autorización | Quién podrá adoptar cada decisión concreta y con qué mandato: seleccionar una opción, continuar su diseño, preparar determinadas actividades o ejecutarlas, según proceda. No asumir que una autorización comprende todas ellas. |
+
+La responsabilidad sobre alguno de estos asuntos puede recaer en la misma persona. La conveniencia de combinar funciones depende del caso. Lo importante es que podamos establecer cuál es la función que desempeña en cada asunto, qué debe aportar o responder y cuáles son los límites de su autoridad.
+
+### Organizar las contribuciones, la verificación y la participación
+
+Supongamos que en la clínica necesitamos conocer si los registros de citas permiten examinar las demoras y las diferencias entre grupos de pacientes. El personal de recepción y administración puede explicar qué se registra durante la tramitación de una solicitud. Para contrastar la cobertura de los registros necesitamos identificar además quién conoce las definiciones y las fuentes, dispone de competencia y acceso legítimo a la información, y puede comprobar sus limitaciones. Otra cuestión distinta es quién tiene autoridad para permitir ese acceso y bajo qué condiciones. No basta con asignar la tarea genéricamente a quienes gestionan las citas.
+
+Para traducir los roles en responsabilidades concretas, resulta útil desarrollar una asignación por asunto. Podemos utilizar las siguientes preguntas:
+
+- **Asunto o decisión:** ¿qué cuestión necesita tratarse y qué aportación, comprobación o acuerdo esperamos obtener?
+- **Contribuciones y consultas:** ¿quién puede aportar el conocimiento pertinente y qué personas o grupos necesitan ser consultados?
+- **Responsabilidad:** ¿quién responde de que el asunto se atienda y se documente, aun cuando necesite contribuciones y verificaciones de otras personas?
+- **Verificación o decisión:** ¿qué persona o instancia tiene la competencia y, cuando corresponda, el acceso o la autoridad necesarios para verificar la afirmación o adoptar la decisión concreta?
+- **Fundamento y estado del mandato:** ¿qué responsabilidad o autoridad se ha propuesto, cuál se ha confirmado y con qué procedencia y alcance?
+- **Límites y cuestiones pendientes:** ¿qué falta asignar o verificar, qué condiciones de participación, tiempo, recursos o permisos siguen pendientes y cuándo conviene volver a examinar el asunto?
+
+No se prescribe una matriz de gestión con un número fijo de columnas o una clasificación obligatoria de puestos. Un encargo sencillo puede requerir solo unas líneas explícitas en A1; en otro más complejo puede resultar útil una tabla de trabajo. Interesa que se pueda distinguir si una responsabilidad está propuesta, confirmada o acordada con fundamento identificable, pendiente de verificación o asignación, o si no resulta aplicable al asunto. Estas indicaciones describen el estado de cada cuestión; no son nuevos estados del artefacto A1.
+
+Una asignación confirmada debe identificar la persona o instancia competente, la procedencia del acuerdo, el objeto de la responsabilidad o mandato, sus condiciones y límites. No presupone por sí sola disponibilidad efectiva de las capacidades necesarias. La responsabilidad de conseguir que se realice una comprobación tampoco implica poder realizarla personalmente, disponer de todos los medios o garantizar de antemano su resultado.
+
+En ciertos casos, la misma persona que aporta conocimiento puede contrastar una afirmación dentro de su ámbito y con fuentes pertinentes. En otros, las condiciones del encargo pueden exigir una revisión adicional o separada. No se impone una independencia universal de todas las funciones, pero tampoco debemos confundir participar en el análisis con verificar sus afirmaciones. Y las perspectivas de quienes podrían experimentar efectos no se agotan en el equipo de trabajo: debemos determinar cómo escuchar a las personas afectadas, con qué condiciones y qué límites tiene su representación. Haber sido consultado no atribuye por sí solo responsabilidad sobre la decisión o la ejecución.
+
+### Distinguir las decisiones y sus autorizaciones
+
+Al delimitar el trabajo en 9.5 reconocimos que podemos plantear cuestiones cuya resolución no está bajo nuestra autoridad. Ahora necesitamos identificar qué autoridad es necesaria para cada acto, no simplemente quién ocupa una posición directiva.
+
+El acuerdo del encargo permite establecer su propósito, alcance, responsabilidades, participantes y condiciones de trabajo. En VALUE, G0 se refiere a la aceptación del encargo, no a la autorización de una futura intervención. La autoridad que acepta el trabajo puede coincidir o no con quien deberá adoptar la decisión que se pretende fundamentar. Y esta decisión podría tener por objeto investigar más, no intervenir, seleccionar una alternativa o acordar qué actividad posterior se autoriza.
+
+Como vimos en el [apartado 8.6](ch-08-introduccion-a-value.md#86-puertas-de-decisión-y-puntos-legítimos-de-detención), seleccionar una alternativa no autoriza por sí solo continuar su diseño, realizar preparativos operativos o ejecutarla. Cada autorización debe explicitar qué se puede hacer, por quién y bajo qué condiciones, recursos, salvaguardas y límites. Si se delega alguna decisión o responsabilidad, necesitamos identificar qué comprende la delegación y cómo se acredita; una firma, un título o una expresión de conformidad genérica no bastan para deducir un mandato más amplio. Si no está identificado quién tiene autoridad para decidir, esa carencia debe mantenerse visible.
+
+### Aplicar las responsabilidades al caso de la clínica
+
+El [caso conductor](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041) propone una gobernanza mínima: el responsable de operaciones como patrocinador, la coordinación de citas como responsable del proceso, una función de salvaguardas clínicas que desempeñaría un profesional designado por la clínica y representantes de recepción, administración y equipo asistencial. No se ha identificado formalmente la autoridad que autorizaría una prueba real, y deben confirmarse la autoridad decisora, los plazos, la capacidad y las salvaguardas. El propósito es mejorar el acceso oportuno preservando la calidad y seguridad asistencial, la equidad para los pacientes con mayores necesidades y una carga de trabajo sostenible; la causa de las demoras sigue por esclarecer.
+
+Podemos elaborar una asignación inicial por asuntos a partir de esa gobernanza propuesta y de las perspectivas, criterios y límites de 9.3–9.5. La tabla distingue las contribuciones y responsabilidades que podrían corresponder de los acuerdos, verificaciones y permisos que todavía necesitan confirmarse. No documenta nombramientos, consultas realizadas ni autorizaciones efectivamente concedidas.
+
+| Asunto | Contribución y responsabilidad propuesta | Qué falta confirmar y qué límites se deben respetar |
+|---|---|---|
+| Reto, finalidad y condiciones del encargo | Responsable de operaciones como patrocinador propuesto; recabar las perspectivas de coordinación, profesionales, pacientes y cuidadores cuando corresponda. | Confirmar quién responde del reto, quién puede acordar el encargo, los recursos, participación y límites. No inferir autorización de una prueba a partir del patrocinio. |
+| Funcionamiento administrativo y registros | Coordinación de citas como responsable propuesto del proceso; recepción y administración aportan conocimiento de la tramitación y fuentes disponibles. | Identificar quién puede verificar la cobertura, calidad y plazos de referencia con competencia y acceso legítimo. La disponibilidad, permiso y evidencia siguen pendientes. No acreditar causalidad. |
+| Reglas vigentes y salvaguardas | Función clínica propuesta; profesionales competentes explican y contrastan requisitos en su ámbito. | Confirmar función, reglas, autoridad y vía de revisión; no modificar prioridades, automatizar decisiones clínicas ni dar salvaguardas por satisfechas. |
+| Capacidad y carga sostenible | Coordinación y representantes de recepción, administración y asistencia aportan conocimiento de las condiciones de trabajo; el patrocinador ayuda a identificar recursos y responsables. | Verificar disponibilidad efectiva, tiempo y presupuesto con quienes puedan confirmarlos. No inferirlos de la propuesta de gobernanza. |
+| Perspectivas de acceso y equidad | Recoger aportaciones pertinentes de pacientes y cuidadores, incluidas necesidades y barreras insuficientemente representadas; designar quién coordina la consulta. | Participación, condiciones de privacidad, representatividad y alcance pendientes. La consulta no confiere autoridad clínica o decisoria. |
+| Facilitación, verificación y custodia de A1 | Acordar quién organiza el trabajo, mantiene la coherencia del registro y vincula las comprobaciones con su fuente y persona revisora. | El caso todavía no asigna formalmente estas funciones; deben proponerse y confirmarse, no inventarse nombres o permisos. |
+| Aceptación del alcance de trabajo | Identificar a la persona o instancia con autoridad para acordar el encargo, no simplemente a quien cumplimenta, mantiene o presenta A1. | Confirmar autoridad y condiciones y obtener el acuerdo mínimo pertinente o registrar el bloqueo. Que el propósito permita orientar la exploración no demuestra que G0 se haya superado. |
+| Eventual decisión sobre una prueba | La decisión que se pretende fundamentar puede ser intervenir, realizar una prueba limitada si se justifica y autoriza, investigar más o no cambiar todavía. | La autoridad para autorizar una prueba real no está acreditada; no se ha seleccionado una opción ni se autorizan preparativos o ejecución. Una posible responsabilidad de ejecución se determinará cuando proceda, con el mandato correspondiente. |
+
+Para cada asunto interesa conservar la propuesta y lo que se conoce de su fundamento. En el caso, la descripción de la gobernanza es la fuente de las funciones propuestas; no acredita el mandato. Podríamos señalar, por ejemplo, que la coordinación de citas es una posible responsable del proceso, mientras que la responsabilidad de contrastar la cobertura de los registros y la autoridad para permitir su consulta siguen pendientes de asignación o verificación. Esto resulta más informativo que completar la tabla con un cargo cuya autoridad real se desconoce.
+
+### Hacer tratables los desacuerdos y las cuestiones pendientes
+
+En el transcurso de ALIGN pueden surgir discrepancias acerca de lo que se sabe, de lo que se considera valioso, del alcance legítimo del trabajo o de las contribuciones que se necesitan. No es suficiente registrarlas como una ausencia genérica de consenso. Necesitamos saber qué se discute, qué perspectivas y condiciones están implicadas, cómo afecta al encargo, qué información adicional puede ayudar y quién puede resolver o revisar la cuestión.
+
+| Naturaleza del desacuerdo o asunto pendiente | Forma de abordarlo |
+|---|---|
+| Sobre hechos o interpretaciones | Identificar afirmaciones, fuentes, diferencias de interpretación y limitaciones. Determinar quién puede contrastarlas con información pertinente. |
+| Sobre el significado de un criterio, su referencia u horizonte | Recuperar las perspectivas y necesidades pertinentes; revisar con las personas competentes qué se pretende juzgar y en qué condiciones, sin atribuirles un acuerdo inexistente. |
+| Sobre preferencias o compromisos entre objetivos | Hacer visible qué importa a cada parte y qué diferencias podrían afectar a la decisión. No imponer una ponderación ni afirmar un compromiso inevitable entre objetivos. |
+| Sobre una condición no negociable o la autoridad para decidir | Identificar la regla, su aplicabilidad y la persona o instancia competente. No sustituir el cumplimiento de una condición obligatoria por una votación mayoritaria o una compensación. |
+| Sobre una responsabilidad sin asignar o la disponibilidad de recursos | Identificar quién puede asignarla o confirmar los recursos y condiciones necesarios. Mantener el asunto pendiente hasta contar con fundamento suficiente. |
+
+**Escalar una cuestión** significa plantearla a la persona o instancia que tiene competencia o autoridad para tratarla cuando no puede resolverse dentro de las responsabilidades y el mandato existentes. No requiere establecer una jerarquía universal: según el asunto, puede ser necesario contrastar conocimiento especializado, consultar a personas afectadas, revisar un acuerdo con quien responde del encargo o recurrir a la autoridad que puede resolver un límite de actuación. Conviene precisar qué se necesita resolver, qué fundamento está disponible y qué se mantendrá pendiente hasta obtener respuesta.
+
+Imaginemos, exclusivamente como ejemplo didáctico, que el patrocinador propone estudiar únicamente el promedio de espera y un representante asistencial advierte que podría ocultar demoras de pacientes con prioridad clínica. No afirmamos que se haya producido este desacuerdo en el caso ni atribuimos opiniones a personas reales. Podemos registrar ambas propuestas y explicar sus consecuencias para los criterios de 9.4. Habría que identificar quién puede explicar y verificar los requisitos de prioridad vigentes y qué evidencia desagregada permitiría examinar las diferencias de acceso. El facilitador podría ayudar a reformular el estudio y recoger las perspectivas pertinentes. No le corresponde resolverlo mediante su propia preferencia, ni se puede votar para dejar de lado una condición obligatoria.
+
+Puede haber desacuerdos que permanezcan visibles sin impedir un acuerdo mínimo legítimo, siempre que se identifique cómo se tratarán y qué límites imponen al trabajo. Si no puede acordarse el encargo sin desconocer una salvaguarda aplicable o si falta el acuerdo mínimo sobre el propósito o la autoridad decisora, corresponde registrar el bloqueo y plantear una revisión, reformulación, aplazamiento o detención; no proceder como si se hubiera aceptado.
+
+### Documentar las responsabilidades y conservar sus límites
+
+Los acuerdos y las propuestas de asignación forman parte de A1. Deben permitir reconstruir de qué responde cada persona, quién aporta y revisa la información, cuáles son los mandatos y límites, qué aspectos se han confirmado y cuáles siguen pendientes, quién necesita ser consultado y cómo se tratarán los desacuerdos. Las [fichas maestras de los artefactos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040) establecen que los registros preservan su responsabilidad, autoría, contribuciones, fuentes y cambios relevantes. La responsabilidad de mantener A1 no se confunde con la de aceptar el encargo. Las comprobaciones que se realicen podrán vincularse con sus fuentes y, cuando corresponda, con la evidencia registrada en A5, sin duplicar registros.
+
+Tal como estudiamos en el [apartado 8.8](ch-08-introduccion-a-value.md#88-aplicar-value-con-o-sin-herramientas-digitales), podemos ayudarnos de medios de apoyo analítico o de inteligencia artificial (IA) para organizar contribuciones, elaborar preguntas o detectar asuntos sin responsable. Los resultados de estos apoyos deben conservar su procedencia y las afirmaciones materiales necesitan revisión humana. Una herramienta no es autoridad competente para adoptar la decisión o firmar el acuerdo; no acredita por sí sola el mandato, la disponibilidad de recursos ni las preferencias de quienes no han sido consultados. Una recomendación tampoco amplía legítimamente los permisos. Los medios que se elijan no alteran las responsabilidades humanas, los límites del mandato o las condiciones de acceso.
+
+Conservar esas distinciones permite que la intención de valor siga siendo revisable. Si se modifica una responsabilidad, una condición o un límite, interesa conocer su fundamento y qué acuerdos y partes del trabajo pueden verse afectados. No debemos tratar una propuesta como nombramiento ni completar un asunto pendiente mediante una suposición conveniente.
+
+### Actividad formativa: del visto bueno a un mandato explícito
+
+Considera la siguiente situación hipotética, formulada solo para esta actividad. El patrocinador propuesto afirma: «Tenemos el visto bueno para mejorar la coordinación». Se ha propuesto que la coordinación de citas responda de aclarar cómo funciona el proceso. Falta designar a quien contrasta la cobertura de los datos y confirmar el mandato de quien acepta el encargo. Una herramienta de IA propone incluir una prueba piloto y sugiere que las reglas clínicas pueden flexibilizarse. Las reglas existentes y el límite de las decisiones clínicas se mantienen, y no consta autorización específica para una prueba.
+
+1. Elabora una asignación breve para tres asuntos: delimitación y aceptación del encargo, cobertura de los registros y salvaguardas clínicas. Señala contribuciones, responsabilidad, autoridad pertinente, fundamento y estado.
+2. ¿Qué significa y qué no significa el visto bueno genérico? ¿Puede el patrocinador autorizar la prueba o modificar las reglas? ¿Qué cuestiones requieren escalado?
+3. ¿Cómo tratarías la salida de IA y la propuesta de prueba? ¿Qué conservarías en A1 y qué trabajo podría realizarse únicamente si ya está comprendido en un mandato legítimo?
+
+**Respuesta razonada.** Una asignación inicial podría ser la siguiente:
+
+| Asunto | Asignación y contribuciones que cabe proponer | Estado, fundamento y autoridad por confirmar |
+|---|---|---|
+| Delimitación y aceptación del encargo | El patrocinador contribuye a aclarar el reto, alcance y recursos; la coordinación y las perspectivas pertinentes ayudan a establecer las condiciones. | Patrocinio propuesto en el escenario; se desconoce quién tiene el mandato para aceptar el encargo y qué comprende el visto bueno. Confirmarlo con la instancia competente. |
+| Cobertura de los registros | Coordinación, recepción y administración aportan conocimiento de la tramitación y los registros. La coordinación podría responder de que se aclare el proceso. | Responsabilidad propuesta; falta identificar quién puede contrastar la cobertura con competencia, acceso legítimo, tiempo y responsabilidad pertinentes. Confirmar autorización de acceso con quien corresponda. |
+| Salvaguardas clínicas | Referente clínico propuesto y profesionales competentes identifican las reglas aplicables y ayudan a establecer su verificación. Escuchar las perspectivas de pacientes y cuidadores cuando proceda. | Función de salvaguardas propuesta; quedan pendientes responsable, reglas aplicables y comprobación. No se presume competencia para alterar reglas, ni su modificación está en el alcance del encargo. |
+
+El visto bueno comunica una conformidad genérica que hay que aclarar. Interesa conocer quién lo otorgó, con qué autoridad, para qué actividad y con qué condiciones; no equivale por sí solo a aceptación formal del encargo, ni autorización de diseño, preparativos o ejecución de una prueba. Tampoco permite cambiar reglas excluidas del alcance. La cuestión de la autoridad para aceptar el encargo debe plantearse a la persona o instancia competente, y la verificación de salvaguardas y permisos de información a quienes puedan confirmarlos. Los criterios o desacuerdos se tratan con las perspectivas y autoridad apropiadas, sin compensar condiciones obligatorias aplicables.
+
+La salida de IA es una propuesta no verificada, no evidencia ni permiso. Puede examinarse y conservarse como propuesta, indicando su procedencia y necesidad de revisión humana, sin convertir la prueba o la flexibilización de reglas en parte de un mandato. En A1 mantendríamos las asignaciones propuestas, los acuerdos que puedan acreditarse, sus límites, los asuntos y responsabilidades pendientes, los desacuerdos y las condiciones para resolverlos. Si falta acuerdo mínimo sobre la autoridad decisora, registraremos el bloqueo. Solo el trabajo estrictamente comprendido en un mandato vigente y verificado podría continuar; no afirmamos que exista tal mandato en el escenario. No cabe iniciar preparativos o una prueba ni declarar G0 superada. Otras asignaciones son admisibles si se justifican y respetan las mismas distinciones y condiciones.
+
+Para revisar tu respuesta, comprueba si has hecho explícita la diferencia entre contribuir, verificar, responder, decidir y autorizar, si has identificado las responsabilidades y capacidades pendientes, y si has previsto cómo tratar una discrepancia sin eludir una salvaguarda. La descripción de funciones no debe convertirse en una declaración de autoridad o aceptación del encargo.
+
+Hemos examinado los elementos que permiten organizar y gobernar un encargo: propósito, perspectivas, criterios, delimitaciones, condiciones, funciones y autoridad. En el siguiente apartado aprenderemos a integrarlos en el artefacto A1 Value Intent, sin confundir su elaboración documental con la aceptación efectiva del encargo.
 
 ## Referencias
 

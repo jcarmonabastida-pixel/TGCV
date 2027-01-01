@@ -5,7 +5,7 @@ title: "ALIGN: Establishing Value Intent"
 language: en
 content_type: chapter
 status: draft
-version: 0.6
+version: 0.7
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -653,6 +653,130 @@ We would need to clarify the horizons for evaluation of access and workload, rel
 If an unrecognised interface or differences between recording definitions emerged, we would examine whether they affect relevant questions, criteria, references or perspectives. Including a source or recognising an interface may be enough, or the boundary or scope of inquiry may need extending. We should document the reason, its implications and new conditions requiring agreement, without inferring new permissions. Matters outside the mandate would be raised with the appropriate authority; no clinical rules would be changed or trial conducted by inference. Bounding the engagement in this way does not establish accessibility, acceptability or value of an alternative.
 
 We have specified what we intend to study, the boundaries that must be respected and conditions that need clarification. One necessary question remains: who may agree those limits, who contributes and verifies information, who takes responsibility and who has authority to decide? The next section examines that governance.
+
+## 9.6 Authority, sponsorship and responsibilities
+
+In the preceding sections we formulated the purpose of the engagement, identified relevant perspectives and criteria, and bounded the work. But knowing what needs to be understood and which decision we seek to support does not mean that the conditions for doing so are in place. We need to organise the contributions of those involved, establish what each is accountable for, and determine who can agree the limits of the work and authorise the relevant actions.
+
+### From engagement scope to organising the work
+
+In [Section 8.7](ch-08-introducing-value.md#87-roles-and-responsibilities-in-a-value-intervention), we distinguished roles, responsibilities and authority. The VALUE role groups can guide the organisation of an engagement without presupposing a particular number of people, hierarchy or mandatory job titles. One person may perform several functions if these are explicitly agreed and the relevant competence and mandate are in place.
+
+Recall also what we learned about social, organisational and institutional relations in [Section 4.4](../part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md#44-social-organisational-and-institutional-relations) and coordination in [Section 4.5](../part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md#45-coordination-interfaces-and-interdependence). In [Section 1.4](../part-01-understanding-transformation/ch-01-thinking-in-systems.md#14-actors-capabilities-resources-and-dependencies), we distinguished competencies (knowledge and skills), capabilities that also depend on means and conditions, and their effective availability at a particular time and in a particular context. All three matter when allocating responsibilities. The existence of an authority relationship does not establish that its scope covers any decision; identifying a person who coordinates a process does not establish that they have the resources or capability to undertake another activity. Nor does a description of responsibilities demonstrate that these have been agreed or that contributions can be made when needed.
+
+Organising the work during ALIGN means applying these distinctions to the matters and decisions on which the engagement depends. Rather than starting by assigning posts, we can ask what work and agreements are needed, who can contribute to them, and which capabilities, responsibilities and authority require confirmation.
+
+### From sponsorship to concrete responsibilities
+
+In the [integrated VALUE design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039), the sponsor and decision owner form a role group directed towards defining the challenge and being accountable for the decision. There is no requirement to separate the two into distinct posts. However, each engagement needs clarity about which responsibilities have been assumed and what authority relates to each decision.
+
+A person may promote an initiative, provide resources or seek agreements necessary to pursue it without thereby being able to make every decision relating to it. Identifying who owns the challenge is also not the same as determining who is accountable for the operation of the process under study or for the coherence and traceability of the A1 record. To make these distinctions explicit, consider the following matters.
+
+| Matter | What needs to be established |
+|---|---|
+| Sponsorship and ownership of the challenge | Who promotes the initiative and is accountable for the challenge; if authority has been granted, which decision it covers and under what mandate. |
+| Maintaining A1 and coordinating | Who safeguards the record's coherence, provenance, changes and open matters; who facilitates agreement and coordinates contributions. Preparing or maintaining the record is not equivalent to approving it. |
+| Existing process and operating conditions | Who knows the process and who is accountable for its operation; who can confirm capacity, rules, records, information quality, resources and safeguards within their domain. Do not assume control of all resources. |
+| Decision about the engagement | Who holds the mandate to agree purpose, scope, participants and working conditions, and which matters need resolution before acceptance. |
+| Decision the work will support and possible authorisation | Who will be able to make each specific decision and under what mandate: selecting an option, continuing its design, preparing particular activities or executing them, as appropriate. Do not assume one authorisation covers them all. |
+
+Accountability for some of these matters may rest with the same person. Whether functions should be combined depends on the case. What matters is that we can establish the function that person performs in relation to each matter, what they must contribute or be accountable for, and the limits of their authority.
+
+### Organising contributions, verification and involvement
+
+Suppose that in the clinic we need to establish whether appointment records enable examination of delays and differences across patient groups. Reception and administrative staff can explain what is recorded when a request is processed. To examine record coverage, we also need to identify who understands the definitions and sources, has the relevant competence and legitimate access to information, and can examine its limitations. Another distinct matter is who has authority to permit that access and under which conditions. Assigning the task generically to those who manage appointments is insufficient.
+
+To translate roles into concrete responsibilities, it is useful to develop a matter-based allocation. We can use the following questions.
+
+- **Matter or decision:** Which issue needs to be addressed and which contribution, check or agreement do we seek?
+- **Contributions and consultations:** Who can provide relevant knowledge, and which people or groups need to be consulted?
+- **Accountability:** Who is accountable for ensuring that the matter is addressed and documented, even if contributions and verification by others are needed?
+- **Verification or decision:** Which person or body has the competence and, where appropriate, the access or authority necessary to verify the claim or make the specific decision?
+- **Grounds and status of the mandate:** Which responsibility or authority has been proposed, which has been confirmed, and with what provenance and scope?
+- **Limits and outstanding matters:** What remains to be assigned or verified, which conditions of involvement, time, resources or permission are outstanding, and when should the issue be revisited?
+
+No management matrix with a fixed number of columns or mandatory classification of posts is prescribed. A simple engagement may need only a few explicit lines in A1; a more complex one may benefit from a working table. What matters is distinguishing whether a responsibility is proposed, confirmed or agreed on identifiable grounds, pending verification or assignment, or not applicable to the matter. These descriptions concern the status of each matter; they are not new states of the A1 artefact.
+
+A confirmed allocation should identify the competent person or body, the provenance of the agreement, the object of the responsibility or mandate, and its conditions and limits. It does not in itself establish that the required capabilities are effectively available. Accountability for obtaining a check also does not imply the ability to perform it personally, control all the means or guarantee its outcome in advance.
+
+In some cases, the person who contributes knowledge may also examine a claim within their domain using relevant sources. In others, the engagement's conditions may require an additional or separate review. Universal independence of every function is not imposed, but participation in the analysis must not be confused with verification of its claims. And the perspectives of people who may experience effects extend beyond the working team: we need to establish how to hear affected people, under which conditions and with what limits of representation. Being consulted does not itself confer accountability for the decision or execution.
+
+### Distinguishing decisions and their authorisations
+
+When bounding the work in 9.5, we recognised that we may raise questions whose resolution is outside our authority. We now need to identify the authority required for each act, rather than merely who occupies a managerial position.
+
+Agreement on the engagement establishes its purpose, scope, responsibilities, participants and working conditions. In VALUE, G0 concerns acceptance of the engagement, not authorisation of a future intervention. The authority that accepts the work may or may not coincide with the authority that makes the decision it is intended to support. That decision might be to inquire further, not intervene, select an alternative or agree which subsequent activity is authorised.
+
+As we saw in [Section 8.6](ch-08-introducing-value.md#86-decision-gates-and-legitimate-stopping-points), selecting an alternative does not in itself authorise continuing its design, undertaking operational preparations or executing it. Each authorisation should make explicit what may be done, by whom and under which conditions, resources, safeguards and limits. If a decision or responsibility is delegated, we need to identify what the delegation covers and how it is substantiated; a signature, title or general expression of support is not sufficient to infer a wider mandate. If the person with decision-making authority has not been identified, that gap needs to remain visible.
+
+### Applying responsibilities to the clinic case
+
+The [guiding case](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041) proposes minimum governance: the operations lead as sponsor, appointment coordination as process owner, a clinical safeguard function to be performed by a clinician designated by the clinic, and representatives of reception, administration and clinical staff. The authority that would authorise an actual trial has not been formally identified, and decision authority, reference timeframes, capacity and safeguards still need confirmation. The purpose is to improve timely access while preserving quality and safety of care, equity for patients with greater needs and a sustainable workload; the cause of the delays remains to be understood.
+
+We can develop an initial matter-based allocation using that proposed governance and the perspectives, criteria and limits in 9.3–9.5. The table distinguishes potential contributions and accountabilities from agreements, checks and permissions that still need confirmation. It does not document appointments, consultations conducted or authorisations actually granted.
+
+| Matter | Proposed contribution and accountability | Outstanding confirmations and limits to respect |
+|---|---|---|
+| Challenge, purpose and engagement conditions | Operations lead as proposed sponsor; seek appointment coordination, clinicians, patients' and carers' perspectives where appropriate. | Confirm who owns the challenge and who may agree the engagement, resources, involvement and limits. Do not infer trial authorisation from sponsorship. |
+| Administrative operation and records | Appointment coordination as proposed process owner; reception and administration contribute knowledge of handling and available sources. | Identify who can verify coverage, quality and reference timeframes with competence and legitimate access. Availability, permission and evidence remain outstanding. Do not establish causation. |
+| Existing rules and safeguards | Proposed clinical safeguard function; competent clinicians explain and examine requirements within their domain. | Confirm function, rules, authority and review route; do not change priorities, automate clinical decisions or assume safeguards are satisfied. |
+| Capacity and sustainable workload | Coordination and reception, administrative and clinical representatives contribute knowledge of working conditions; the sponsor helps identify resources and accountable parties. | Verify effective availability, time and budget with those able to confirm them. Do not infer them from proposed governance. |
+| Access and equity perspectives | Seek relevant patient and carer contributions, including underrepresented needs and barriers; identify who will coordinate consultation. | Involvement, privacy conditions, representativeness and scope remain outstanding. Consultation does not confer clinical or decision-making authority. |
+| Facilitation, verification and A1 stewardship | Agree who organises the work, maintains the coherence of the record and links checks to their source and reviewer. | The case does not formally assign these functions yet; they should be proposed and confirmed rather than inventing names or permissions. |
+| Acceptance of the scope of work | Identify the person or body with authority to agree the engagement, not merely whoever completes, maintains or presents A1. | Confirm authority and conditions and obtain the relevant minimum agreement or record the blockage. The purpose being sufficient to orient exploration does not establish that G0 has been passed. |
+| Eventual decision about a trial | The decision to be supported may be intervention, a limited trial if justified and authorised, further inquiry or no change for now. | Authority to authorise an actual trial is not established; no option has been selected and operational preparation or execution is not authorised. Possible execution accountability will be established when appropriate under the relevant mandate. |
+
+For each matter we should retain the proposal and what is known of its grounds. In the case, the governance description is the source of the proposed functions; it does not substantiate the mandate. For example, we could indicate that appointment coordination is a prospective process owner, while accountability for checking record coverage and authority to permit access remain pending assignment or verification. This is more informative than filling the table with a job title whose actual authority is unknown.
+
+### Making disagreements and outstanding matters actionable
+
+During ALIGN, differences may emerge about what is known, what is considered valuable, the legitimate scope of work or the contributions required. Recording them as a generic lack of consensus is insufficient. We need to identify what is disputed, which perspectives and conditions are involved, how the matter affects the engagement, what additional information may help and who can resolve or review it.
+
+| Nature of the disagreement or outstanding matter | How to address it |
+|---|---|
+| About facts or interpretations | Identify claims, sources, differences in interpretation and limitations. Establish who can examine them using relevant information. |
+| About the meaning of a criterion, its reference or time horizon | Return to relevant perspectives and needs; revisit with the appropriate people what is to be judged and under which conditions without imputing an agreement that does not exist. |
+| About preferences or trade-offs | Make explicit what matters to each party and which differences could affect the decision. Do not impose weights or assert an inevitable trade-off. |
+| About a non-negotiable condition or decision-making authority | Identify the rule, its applicability and the competent person or body. Do not substitute majority voting or compensation for satisfaction of a mandatory condition. |
+| About unassigned accountability or resource availability | Identify who can make the assignment or confirm the necessary resources and conditions. Retain the matter as outstanding until sufficient grounds are available. |
+
+**Escalating a matter** means raising it with the person or body competent or authorised to address it when it cannot be resolved within existing responsibilities and mandate. This does not require establishing a universal hierarchy: depending on the matter, specialised knowledge may need checking, affected people may need to be consulted, agreement may need review with the engagement owner, or an authority capable of resolving an action limit may need to be involved. Make clear what needs resolution, which grounds exist and what remains outstanding until a response is obtained.
+
+Imagine, solely as a didactic example, that the sponsor proposes studying only mean waiting time and a clinical representative warns that it could conceal delays experienced by patients with clinical priority. We are not claiming this disagreement occurred in the case or imputing opinions to real people. We can record both proposals and explain their consequences for the Section 9.4 criteria. It would be necessary to establish who can explain and verify existing prioritisation requirements and which disaggregated evidence would enable differences in access to be examined. The facilitator could help reframe the inquiry and gather relevant perspectives. It is not for them to resolve it through their own preference, nor can a vote override a mandatory condition.
+
+Some disagreements may remain visible without preventing a legitimate minimum agreement, provided it is clear how they will be addressed and what limits they impose on the work. If the engagement cannot be agreed without setting aside an applicable safeguard or if minimum agreement on purpose or decision-making authority is missing, record the blockage and consider review, reframing, deferral or stopping, rather than proceeding as though acceptance had occurred.
+
+### Documenting responsibilities and preserving their limits
+
+Agreements and proposed allocations form part of A1. They should make it possible to reconstruct what each person is accountable for, who contributes and reviews information, which mandates and limits apply, what has been confirmed and remains outstanding, who needs consultation and how disagreements will be addressed. The [master artefact specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) establish that the records retain their accountability, authorship, contributions, sources and relevant changes. Accountability for maintaining A1 is not the same as authority to accept the engagement. Checks that are undertaken may be linked to their sources and, where appropriate, to evidence recorded in A5 without duplicating records.
+
+As discussed in [Section 8.8](ch-08-introducing-value.md#88-applying-value-with-or-without-digital-tools), analytical or artificial intelligence (AI) support may help organise contributions, prepare questions or identify unassigned matters. Outputs from such support need to retain their provenance, and material claims require human review. A tool is not a competent authority for making a decision or signing an agreement; it does not itself establish a mandate, resource availability or the preferences of people who have not been consulted. A recommendation does not legitimately extend permissions either. The means chosen do not change human responsibilities, mandate limits or conditions of access.
+
+Retaining these distinctions allows value intent to remain revisable. If a responsibility, condition or limit is changed, we need to understand its grounds and which agreements and parts of the work may be affected. A proposal must not be treated as an appointment or an outstanding matter filled by a convenient assumption.
+
+### Learning activity: from a green light to an explicit mandate
+
+Consider the following hypothetical situation, introduced solely for this activity. The proposed sponsor states, 'We have the green light to improve coordination.' Appointment coordination has been proposed as accountable for clarifying how the process operates. The person to examine data coverage remains unassigned and the mandate of whoever accepts the engagement requires confirmation. An AI tool proposes including a pilot trial and suggests clinical rules can be relaxed. Existing rules and the boundary excluding clinical decisions remain, and no specific trial authorisation is recorded.
+
+1. Develop a brief allocation for three matters: delimitation and acceptance of the engagement, coverage of records and clinical safeguards. Identify contributions, accountability, relevant authority, grounds and status.
+2. What does the generic green light mean and not mean? Can the sponsor authorise the trial or change the rules? Which matters need escalation?
+3. How would you treat the AI output and the trial proposal? What would you retain in A1, and what work could be undertaken only if already within a legitimate mandate?
+
+**Reasoned response.** One possible initial allocation would be:
+
+| Matter | Allocation and contributions that may be proposed | Status, grounds and authority to confirm |
+|---|---|---|
+| Delimitation and acceptance of the engagement | Sponsor helps clarify the challenge, scope and resources; appointment coordination and relevant perspectives help establish conditions. | Sponsorship proposed in the scenario; who holds the mandate to accept the engagement and what the green light covers are unknown. Confirm these with the competent body. |
+| Record coverage | Appointment coordination, reception and administration contribute knowledge of request handling and records. Appointment coordination could be accountable for ensuring the process is clarified. | Proposed accountability; the person who can examine coverage with relevant competence, legitimate access, time and accountability is unassigned. Confirm permission for access with the appropriate authority. |
+| Clinical safeguards | Proposed clinical representative and competent professionals identify applicable rules and help establish how to verify them. Hear patients' and carers' perspectives where appropriate. | Proposed safeguard function; accountable party, applicable rules and verification remain outstanding. Authority to change rules is not presumed, and changing them falls outside scope. |
+
+The green light communicates general support that needs clarification. We need to know who gave it, with what authority, for which activity and subject to what conditions; it does not itself amount to formal acceptance of the engagement or authorisation of trial design, preparation or execution. Nor does it permit changes to rules excluded from scope. The authority to accept the engagement must be raised with the competent person or body, and safeguard verification and information permissions with those able to confirm them. Criteria or disagreements should be addressed with appropriate perspectives and authority without compensating for applicable mandatory conditions.
+
+The AI output is an unverified proposal, not evidence or permission. It may be examined and retained as a proposal, with provenance and the need for human review, without turning a trial or relaxation of rules into part of a mandate. A1 would retain proposed allocations, agreements that can be substantiated, their limits, outstanding matters and responsibilities, disagreements and conditions for addressing them. If minimum agreement on decision-making authority is absent, record the blockage. Only work strictly within an existing, verified mandate could continue; no such mandate is asserted in the scenario. Neither operational preparations nor a trial can begin, and G0 cannot be declared passed. Other allocations are admissible if justified and consistent with the same distinctions and conditions.
+
+To review your response, check whether you have made explicit the difference between contributing, verifying, being accountable, deciding and authorising, identified outstanding responsibilities and capabilities, and anticipated how to address a disagreement without bypassing a safeguard. A description of functions must not become a declaration of authority or acceptance of the engagement.
+
+We have examined the elements needed to organise and govern an engagement: purpose, perspectives, criteria, boundaries, conditions, functions and authority. In the next section, we will learn how to integrate them into the A1 Value Intent artefact without confusing its documentation with actual acceptance of the engagement.
 
 ## References
 
