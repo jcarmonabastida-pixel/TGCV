@@ -2472,7 +2472,12 @@ content:
       - TV-CH-07
       - TV-CH-06
     glossary_terms:
+      - TV-TERM-005
+      - TV-TERM-010
+      - TV-TERM-012
       - TV-TERM-028
+      - TV-TERM-030
+      - TV-TERM-031
       - TV-TERM-042
       - TV-TERM-044
       - TV-TERM-045
@@ -2482,6 +2487,7 @@ content:
       - TV-REF-040
       - TV-REF-041
     # 2027-01-01: design and native parallel ES/EN drafting explicitly authorised in eb3d83b875c9cb1f948656a41980edb45726274d; first paired draft v0.1 (objectives and introduction) awaiting review before §9.1. Concept scope records the four linked prior terms and the approved working definition of value intent for first substantive introduction in §9.1; expand glossary and references with actual use as drafting proceeds. No graphic ID or later section authorised by first-unit review.
+    # 2027-01-01: owner approved first paired v0.1 (commit d93275c2683a35cd0e5162c43405046986651aed); paired v0.2 adds approved §9.1 and actual glossary use for context, assumptions, constraints, anticipated and realised value. Definition of value intent introduced verbatim with paired glossary links; review pending before §9.2. No new reference, term or illustration.
 
   - content_id: TV-CASE-001
     content_type: case_study
