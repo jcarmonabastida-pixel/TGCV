@@ -5,7 +5,7 @@ title: "ALIGN: establecer la intención de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.7
+version: 0.8
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -777,6 +777,157 @@ La salida de IA es una propuesta no verificada, no evidencia ni permiso. Puede e
 Para revisar tu respuesta, comprueba si has hecho explícita la diferencia entre contribuir, verificar, responder, decidir y autorizar, si has identificado las responsabilidades y capacidades pendientes, y si has previsto cómo tratar una discrepancia sin eludir una salvaguarda. La descripción de funciones no debe convertirse en una declaración de autoridad o aceptación del encargo.
 
 Hemos examinado los elementos que permiten organizar y gobernar un encargo: propósito, perspectivas, criterios, delimitaciones, condiciones, funciones y autoridad. En el siguiente apartado aprenderemos a integrarlos en el artefacto A1 Value Intent, sin confundir su elaboración documental con la aceptación efectiva del encargo.
+
+## 9.7 El artefacto A1 Value Intent
+
+A lo largo del capítulo hemos aprendido a formular el propósito de un encargo y la decisión que debe fundamentarse, caracterizar las perspectivas relevantes, establecer criterios de valor, delimitar el trabajo y precisar sus responsabilidades y condiciones de autoridad. Ahora necesitamos integrar esos elementos, de manera que podamos examinar su coherencia, compartir sus fundamentos, reconocer lo que permanece abierto y revisarlos a medida que aprendemos.
+
+### De la intención de valor a un registro único
+
+La [intención de valor](../../../glossary/es/intencion-de-valor.md) orienta el trabajo; A1 Value Intent es el artefacto que la documenta junto con las condiciones que le dan sentido. No son conceptos equivalentes. Por ejemplo, podemos haber formulado una orientación inicial suficientemente precisa para identificar qué conocimiento necesitamos, pero no haber alcanzado todavía el acuerdo necesario sobre el encargo. A1 debe conservar ambos aspectos explícitamente, no presentar la orientación propuesta como una intención ya acordada.
+
+El [diseño integrado de VALUE](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039) establece un único registro canónico para esta función. Conforme a lo estudiado en el [apartado 8.8](ch-08-introduccion-a-value.md#88-aplicar-value-con-o-sin-herramientas-digitales), podemos elaborarlo mediante un soporte físico o digital, y presentar partes de su contenido en formularios, tablas o vistas adaptadas a diferentes participantes. Por ejemplo, una reunión podría emplear una vista resumida de las perspectivas y los criterios, mientras que quienes deben verificar la información necesitan consultar el detalle de las definiciones y fuentes. Ambas representaciones deben referirse al mismo A1 y no convertirse en registros independientes con contenidos, decisiones o historiales distintos.
+
+La proporcionalidad consiste en desarrollar los elementos necesarios con la profundidad que requiera el propósito, la decisión y las posibles consecuencias del encargo. Un registro breve puede ser adecuado si comparte de manera explícita y trazable la orientación y sus límites; uno extenso puede resultar insuficiente si oculta una discrepancia o da por confirmada una autoridad desconocida. No se prescribe un soporte, una aplicación, un número de páginas ni un documento separado por campo. Tampoco se elimina un campo necesario por conveniencia: si determinada información no está disponible o una cuestión no es aplicable, debe indicarse y justificarse según corresponda.
+
+### Los campos comunes: identidad, responsabilidad y trazabilidad
+
+Las [fichas maestras de los artefactos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040) establecen un conjunto de campos comunes a todos los registros canónicos de VALUE. Conviene comprender su función, porque permiten reconocer a qué instancia corresponde la información, quién responde de ella, de dónde procede y cómo se puede revisar.
+
+| Campo común | Función |
+|---|---|
+| ID del registro | Identifica de manera estable la instancia del artefacto, independientemente de su versión, soporte o forma de presentación. |
+| Versión | Identifica una revisión del mismo registro. Cambiar de soporte no exige empezar otra instancia y tener una nueva versión no acredita que el encargo se haya aceptado. |
+| Estado | Hace visible la situación del registro: borrador, en revisión, aceptado, bloqueado o retirado. El estado no se deduce de haber cumplimentado los campos. «Aceptado» se refiere a ese caso, no a una validación universal. |
+| Caso / iniciativa | Identifica el encargo para el que se formula la intención. El título de una iniciativa no sustituye la formulación de su propósito. |
+| Responsable | Identifica a quien responde de mantener el registro coherente, actualizado y revisable. No se confunde necesariamente con quien tiene autoridad para adoptar la decisión. |
+| Fecha de creación y última actualización | Sitúa el registro y sus revisiones en el tiempo. Las fechas de una publicación que contiene un ejemplo no acreditan las fechas de la instancia que se ilustra. |
+| Autoría y contribuciones | Permite reconocer quién ha elaborado, aportado o revisado la información, conforme a las responsabilidades acordadas. La autoría no equivale a aprobación. |
+| Fuentes / procedencia | Identifica el origen de la información y su estado: documentación de origen, aportación de un participante, supuesto, hipótesis, inferencia o evidencia contrastada, entre otros. Conserva alcance y limitaciones pertinentes. |
+| Artefactos relacionados | Permite enlazar las instancias identificables que corresponda sin copiar sus contenidos. Si se prevé una relación con un registro aún no elaborado, se hace constar sin inventar un enlace. |
+| Cambios relevantes y motivo | Conserva una historia recuperable de las modificaciones, con su fundamento y responsabilidad. No se sobrescriben silenciosamente decisiones o condiciones anteriores. |
+| Cuestiones abiertas / limitaciones | Hace visibles las lagunas, sus posibles consecuencias y las cuestiones que deben tratarse. Permite distinguir una condición pendiente de confirmar de una condición no aplicable. |
+
+Los campos comunes no son metadatos decorativos. Por ejemplo, conocer la versión de A1 que fundamentó una decisión posterior permitirá saber qué propósito, criterios y condiciones se habían considerado en ese momento, aunque después se modifique la intención. Del mismo modo, documentar quién aportó una afirmación acerca de una restricción no demuestra que esa persona la haya verificado ni que haya autoridad para modificarla.
+
+### Los campos específicos de A1: integrar la orientación y sus condiciones
+
+A los campos comunes se añaden los específicos del artefacto. Los apartados 9.1–9.6 han preparado el contenido que ahora necesitamos relacionar y conservar en un solo registro.
+
+| Campo específico | Qué debe permitir comprender |
+|---|---|
+| Contexto y patrocinador | Qué circunstancias suscitan inicialmente el trabajo, qué organización o proceso se considera y quién promueve la iniciativa, sin presentar un diagnóstico anticipado. |
+| Propósito y reto que motiva el trabajo | Qué se pretende conseguir o preservar y qué necesidad, reto o aspiración se quiere comprender, distinguiéndolos de una solución propuesta. |
+| Personas/grupos afectados y partes interesadas relevantes | Quién podría contribuir, evaluar, decidir, beneficiarse o experimentar costes y riesgos; qué perspectivas importan, cuáles podrían quedar insuficientemente representadas y qué consultas se requieren. |
+| Resultados deseados y criterios de valor | Qué aspectos del resultado se pretende mejorar o preservar y cómo se juzgarán en el contexto de las perspectivas pertinentes, sin identificar un indicador con todo el valor. |
+| Restricciones, límites de alcance y condiciones no negociables | Qué sistema se estudia, qué se incluye y excluye, qué límites y condiciones afectan al trabajo y a las posibles actuaciones, qué salvaguardas se aplican y qué falta verificar. |
+| Decisión que se pretende apoyar y autoridad responsable | Qué decisión se quiere fundamentar y quién tiene mandato para adoptarla; distinguir la aceptación del encargo de una eventual autorización posterior. |
+| Horizonte temporal y urgencia, si son pertinentes | Qué periodos y circunstancias temporales interesan a la valoración, al análisis y al trabajo, y qué urgencia o limitación temporal es pertinente y está fundamentada. |
+| Indicadores o señales que se observarán, sin imponer métricas universales | Qué información se necesita para examinar los criterios, cómo se especifica, en qué condiciones podrá obtenerse e interpretarse y cuáles de esas condiciones aún deben establecerse. |
+| Desacuerdos, incertidumbres y supuestos iniciales | Qué divergencias y proposiciones de trabajo existen, qué se desconoce, qué implicaciones tiene y cómo se podrían tratar o contrastar esas cuestiones. |
+| Condiciones para revisar la intención | Qué cambios de conocimiento, propósito, contexto, perspectivas, criterios, restricciones o autoridad podrían justificar una revisión. |
+
+Estos campos no constituyen una sucesión de tareas independientes. Por ejemplo, los criterios de valor deben relacionarse con los resultados deseados y con las perspectivas de quienes los juzgarán o experimentarán sus consecuencias. Las señales deben corresponder a los criterios y especificarse en función de las referencias y los horizontes pertinentes. Las restricciones y los límites de autoridad delimitan las actuaciones que se pueden considerar, acordar o autorizar, pero no eliminan la necesidad de reconocer a quienes pueden verse afectados.
+
+También necesitamos distinguir el estado del registro del estado de la información que contiene. Una entrada como «plazo de referencia: por confirmar; se necesita identificar la regla aplicable y la fuente legítima; responsable competente por determinar» expresa una cuestión útil, aunque no permita todavía evaluar la oportunidad de asignación. Si consta un acuerdo, debe conservarse su procedencia y alcance; si solo se ha formulado una propuesta, debe señalarse como tal. Una condición desconocida no equivale a una condición inexistente, cumplida o no aplicable. Si se considera no aplicable, debemos poder explicar el porqué.
+
+Es posible relacionar entre sí las entradas del mismo A1. Por ejemplo, el campo común de cuestiones abiertas puede ofrecer una síntesis de las condiciones pendientes que se detallan junto a los criterios o el alcance. No es necesario mantener dos listas diferentes. De manera análoga, una definición operacional puede conservarse con la señal correspondiente, mientras que el criterio de valor remite a ella. Al diferenciar las entradas por su función mantenemos visible la incertidumbre sin fragmentar la intención.
+
+### Ejemplo integrador: elaborar el A1 de la clínica
+
+Retomemos la [clínica ficticia](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041). La descripción inicial del escenario, sus convenciones de evidencia y sus condiciones de ALIGN son el punto de partida del ejemplo. Lo que hemos desarrollado a lo largo del capítulo nos permite ampliar de forma didáctica la formulación de esa intención, haciendo explícitas las preguntas y distinciones pertinentes.
+
+La ficha siguiente se presenta como un **único A1 en borrador ilustrativo**, con dos bloques de lectura. Conserva el identificador de instancia empleado en el caso para mostrar cómo se mantiene la identidad del registro. Las circunstancias estipuladas son ficticias, las formulaciones adicionales son propuestas didácticas y las condiciones cuya confirmación no consta quedan pendientes. No se modifica el caso fuente ni se atribuyen a la clínica acuerdos, observaciones o resultados no proporcionados.
+
+**A1 Value Intent — CLINIC-001-A1 — Borrador ilustrativo**
+
+#### Campos comunes
+
+| Campo | Contenido ilustrativo y estado |
+|---|---|
+| ID del registro | CLINIC-001-A1, identificador estipulado en la sección ALIGN del caso ficticio. |
+| Versión | No especificada para la instancia inicial. En uso efectivo se asignaría y conservaría la versión del registro; no se sustituye por la versión del documento que contiene el caso. |
+| Estado | Borrador ilustrativo, según el caso. El propósito permite orientar la exploración, pero no constan los acuerdos y la autoridad necesarios para afirmar que se ha aceptado el encargo. |
+| Caso / iniciativa | Mejora del acceso a citas programadas en una clínica ambulatoria ficticia. |
+| Responsable | Pendiente de asignación o confirmación de la custodia de A1. El responsable de operaciones figura como patrocinador propuesto, lo que no acredita esta responsabilidad ni un mandato decisorio. |
+| Fecha de creación y última actualización | No especificadas para la instancia inicial; pendientes de documentar en uso efectivo. No utilizar las fechas del caso publicado o del libro como fechas del registro. |
+| Autoría y contribuciones | Roles ficticios propuestos. No se acredita autoría de la instancia, aportaciones efectivamente realizadas ni revisión; identificar las funciones de facilitación, custodia, contribución y verificación. |
+| Fuentes / procedencia | Escenario y convenciones de evidencia y trazabilidad del caso ficticio; su A1 de partida. Las formulaciones de 9.2–9.6 son propuestas de desarrollo didáctico, no hechos observados ni acuerdos nuevos. No hay observaciones reales verificadas ni fuentes de registros de la clínica contrastadas. |
+| Artefactos relacionados | Se prevé desarrollar A2 a partir de esta intención cuando corresponda y conservar en A5 las fuentes, comprobaciones y limitaciones pertinentes cuando exista material que documentar. No se incorporan las instancias de otras etapas del caso ni se inventan enlaces a entradas de evidencia. |
+| Cambios relevantes y motivo | No se proporciona historial de revisiones de la instancia inicial. En uso efectivo deben conservarse versión anterior, cambio, motivo, responsable y fecha; la elaboración didáctica de este libro no es una revisión aprobada del caso. |
+| Cuestiones abiertas / limitaciones | Autoridad de decisión y de eventual prueba, participación, plazos y referencias, capacidad y disponibilidad, salvaguardas, registros y calidad, presupuesto y tiempo del personal. Se detallan en los campos específicos. No hay causa establecida ni permiso acreditado. |
+
+#### Campos específicos del mismo registro
+
+| Campo | Contenido y distinción de estados |
+|---|---|
+| Contexto y patrocinador | **Escenario ficticio:** clínica ambulatoria de tamaño medio. Proceso de recepción, registro, priorización según reglas clínicas existentes, asignación y comunicación de citas. Quejas por demoras y solicitudes pendientes; la sospecha inicial de insuficiente coordinación no es una causa establecida. **Propuesto:** responsable de operaciones como patrocinador; mandato pendiente. |
+| Propósito y reto que motiva el trabajo | **Propósito del caso:** mejorar el acceso oportuno preservando calidad y seguridad asistencial, equidad para pacientes con mayores necesidades y carga de trabajo sostenible. **Encuadre propuesto:** comprender las demoras y fundamentar qué actuación, si alguna, conviene considerar, sin presuponer una solución. Preguntas iniciales: ¿podría existir una secuencia o dependencia que limite el tiempo de resolución (posible camino crítico)? ¿Podrían variar volumen o composición de las solicitudes por periodo, incluida una posible estacionalidad de volumen? ¿Cómo podrían relacionarse demanda, capacidad y restricciones del servicio? Son preguntas por investigar, no conclusiones. |
+| Personas/grupos afectados y partes interesadas relevantes | **Grupos del escenario:** pacientes y cuidadores, personal de recepción, administrativo, profesionales sanitarios, dirección y responsables de operaciones. **Perspectivas por conocer:** acceso oportuno y equidad, necesidades y barreras de pacientes y cuidadores, condiciones y carga de trabajo, calidad, seguridad y sostenibilidad. Los papeles pueden coincidir: quienes aportan información también pueden experimentar consecuencias. Se requiere considerar afectados con poca voz y cómo incorporar su perspectiva; no constan consulta, preferencias particulares ni consenso. |
+| Resultados deseados y criterios de valor | **Cinco criterios iniciales del caso, por precisar:** (1) reducir las solicitudes que superan el plazo interno de referencia aplicable; (2) no deteriorar el acceso de pacientes con prioridad clínica; (3) mantener reglas y salvaguardas de calidad y seguridad; (4) no generar una sobrecarga desproporcionada; (5) conseguir una práctica operativa sostenible y comprensible. Estas orientaciones no establecen umbrales o ponderaciones, ni acreditan mejora. Se relacionan con el campo de indicadores y señales de este mismo A1. |
+| Restricciones, límites de alcance y condiciones no negociables | **Delimitación propuesta:** gestión administrativa de citas programadas e interfaces relevantes, no la totalidad de la clínica; comprender demoras, actores, recursos, reglas y relaciones, considerar en el trabajo futuro autorizado opciones de bajo riesgo y el posible diseño de una prueba limitada, reversible y supervisada si se justifica. Mantener perspectivas de afectados y dependencias externas. **Exclusiones del escenario:** diagnóstico y tratamiento, cambio de criterios clínicos de priorización, automatización de decisiones clínicas, afirmación de causa raíz sin evidencia, presentación de datos ficticios como reales o validación de VALUE/TGCV por el ejercicio. Calidad, seguridad y reglas existentes son salvaguardas del encuadre; precisar condiciones obligatorias concretas y su verificación. **Pendiente:** capacidad y disponibilidad, reglas, registros y calidad, tiempo, presupuesto, acceso y permisos. Considerar una intervención no autoriza preparativos o ejecución. |
+| Decisión que se pretende apoyar y autoridad responsable | **Decisión abierta:** fundamentar si procede intervenir, considerar una prueba limitada si se justifica y autoriza, investigar más o no cambiar todavía. **Gobernanza propuesta:** responsable de operaciones (patrocinador), coordinación de citas (responsable del proceso), función clínica responsable de salvaguardas y representantes de recepción, administración y equipo asistencial. Acordar quién facilita, mantiene A1, verifica información y coordina la participación. **Pendiente:** autoridad competente para aceptar el encargo, adoptar la decisión y autorizar una eventual prueba; identificar mandato, fuente, condiciones y límites de cada acto. |
+| Horizonte temporal y urgencia, si son pertinentes | **Pendiente:** horizontes de los criterios, periodo y definición de la cohorte de solicitudes, punto de corte y momentos de valoración; tiempo disponible y recursos del estudio; horizonte de posibles actuaciones. Las quejas motivan el reto, pero no establecen una urgencia o duración determinada. |
+| Indicadores o señales que se observarán, sin imponer métricas universales | **Propuestas de 9.4:** (1) proporción de solicitudes elegibles evaluables no asignadas dentro de su plazo, incluyendo pendientes verificablemente fuera de plazo; definir inicio de cómputo, plazo, evento de asignación, cohorte, corte, numerador y denominador, informar no evaluables, no elegibles, plazo no transcurrido y cobertura; menor porcentaje bajo condiciones comparables; (2) oportunidad de acceso por grupos y prioridad aplicable, con regla de no deterioro y referencia por acordar; (3) evidencia de verificación de reglas y salvaguardas vigentes por autoridad competente; (4) tareas, carga y condiciones por función y horizonte, con referencia y límite de desproporción por precisar; (5) evidencia cualitativa de comprensión de tareas, responsabilidades e incidencias mediante escenarios y regla razonada de comprensible, requiere aclaración o no evaluable; sostenibilidad también requiere información de carga y recursos. **Pendiente:** confirmar definiciones, referencias, horizonte, fuentes legítimas, cobertura/calidad, reglas de juicio y responsables. No se consignan lecturas, líneas base, objetivos numéricos ni cumplimiento. No compensar una salvaguarda obligatoria con una mejora agregada, ni sumar métricas incompatibles. |
+| Desacuerdos, incertidumbres y supuestos iniciales | **Hipótesis inicial:** posible insuficiencia de coordinación; no se conoce su contribución a las demoras. No constan desacuerdos efectivos ni consenso de afectados. Comparabilidad y cobertura de registros son cuestiones por confirmar, no supuestos establecidos. Si se adopta un supuesto de trabajo, documentar propósito, fundamento, condiciones y cómo verificarlo. Tratar discrepancias sobre criterios, reglas o autoridad con las personas competentes, según 9.6; no imponer pesos ni relajar salvaguardas. |
+| Condiciones para revisar la intención | **Propuesta didáctica:** reconsiderar la delimitación si nuevas perspectivas, interfaces o evidencias cuestionan propósito, fronteras, criterios, referencias o comparabilidad. Revisar si cambian condiciones relevantes de capacidad, recursos, reglas, participación, salvaguardas, autoridad o supuestos. Preservar identidad, fuentes e historial, acordar los cambios con la autoridad pertinente y no ampliar permisos por inferencia. |
+
+La ficha reúne el encuadre desarrollado en 9.2–9.6. En particular, el campo de señales conserva los elementos de la operacionalización y su estado, sin repetir todas las explicaciones y ejercicios del apartado 9.4. Las cantidades utilizadas en aquella demostración de cálculo no forman parte del caso. Si el trabajo requiriese más detalle de una definición o de la asignación de responsabilidades, podría elaborarse en una vista del mismo registro, enlazada con los criterios o condiciones que correspondan.
+
+Es importante observar lo que la ficha no contiene: no hay plazos clínicos o metas numéricas inventadas, fecha o versión anterior atribuida al registro, personas formalmente nombradas, evidencia de un cambio realizado ni juicio de aceptación. No podemos convertir el estado en «aceptado» solamente por haber considerado los campos. Hay preguntas pendientes que corresponden al descubrimiento y otras que afectan a los acuerdos y la autoridad requeridos para emprender el trabajo. Será necesario distinguirlas.
+
+### A1 orienta el descubrimiento y se relaciona con la evidencia
+
+En los apartados [8.4](ch-08-introduccion-a-value.md#84-el-ciclo-vcf-align-como-entrada-y-gobernanza-seguido-de-seis-fases) y [8.5](ch-08-introduccion-a-value.md#85-iteración-realimentación-y-progresión-no-lineal) examinamos los artefactos y sus relaciones en un recorrido iterativo. La intención documentada en A1 orienta el trabajo que posteriormente desarrolla A2 Value Opportunity Brief, cuyo propósito es caracterizar la oportunidad: examinar con mayor profundidad la situación y el contexto, las necesidades y personas afectadas, las señales disponibles, las preguntas y las fuentes de conocimiento. A2 debe poder relacionarse con el propósito y los criterios pertinentes del mismo A1; no es una nueva formulación independiente de la intención.
+
+A5 Evidence Record es transversal. Cuando exista material pertinente, permitirá conservar la afirmación que se examina, su fuente, el método y las condiciones de obtención, la calidad, las limitaciones, posibles discrepancias y su estado de verificación. A1 puede identificar la necesidad de comprobar una condición antes de disponer de evidencia. No necesita fingir que la comprobación ya se ha realizado ni sustituir la pregunta por una observación favorable.
+
+| Asunto | A1: orientación | A2: descubrimiento posterior | A5: evidencia cuando exista |
+|---|---|---|---|
+| Demoras y criterio de oportunidad | Propósito, criterio, plazo y regla por confirmar, señal propuesta y pregunta sobre una posible secuencia limitante. | Caracterizar dónde y bajo qué condiciones se producen las demoras, sus señales, contextos y preguntas de descubrimiento. | Documentar procedencia, método, cobertura, calidad y límites de la información obtenida legítimamente que fundamente las afirmaciones. |
+| Perspectivas de acceso y prioridad | Grupos afectados y propósito de preservar el acceso de pacientes con prioridad clínica; no cambiar las reglas. | Profundizar en necesidades, circunstancias, barreras y preguntas, sin presuponer representación o solución. | Conservar alcance, fuente y revisión de información consultada, desagregación y limitaciones, sin inventar consultas. |
+| Posibles carencias de los registros (variante hipotética) | Reconocer que comparabilidad y cobertura condicionan el criterio; registrar el pendiente y en qué condiciones se revisaría. | Preguntar qué estados y eventos se registran y cuáles pueden reconstruirse si se autoriza el análisis. | Si se obtiene una comprobación, registrar resultado, fuente, método, alcance, responsable, revisión y limitaciones. |
+
+Las relaciones entre los registros permiten reconocer la procedencia y las dependencias entre sus contenidos; no acreditan causalidad ni obligan a elaborar cada registro en un momento fijo. Por ejemplo, si se obtuviera información autorizada que mostrase diferencias en las definiciones de los estados de las solicitudes, podría ser necesario reconsiderar la definición del indicador en A1 y conservar en A5 el fundamento de esa revisión. La creación de A2 o la incorporación de evidencia no implica comenzar otro A1 para la misma instancia; debemos mantener explícita la relación con la intención que se revisa.
+
+### Comprobar la calidad del A1
+
+Antes de examinar si podemos aceptar el encargo, conviene revisar si el A1 cumple su función. Los criterios de calidad del registro, establecidos en las fichas maestras, son distintos de los criterios de valor que emplearemos para juzgar alternativas y resultados en el caso. Los primeros nos permiten examinar si la formulación es adecuada para orientar el trabajo; los segundos forman parte de esa orientación.
+
+| Criterio de calidad de A1 | Aplicación al borrador de la clínica |
+|---|---|
+| El reto no presupone una solución concreta sin justificación. | La decisión permanece abierta a investigar, considerar alternativas o no intervenir; la sospecha de coordinación no se toma por diagnóstico. |
+| La oportunidad se mantiene en un nivel inicial de encuadre, sin duplicar A2. | Conservamos las señales del escenario y las preguntas iniciales, no una caracterización íntegra de las demoras o los datos de descubrimiento. |
+| Se identifica quién define el valor y quién puede verse afectado. | Se han identificado perspectivas y funciones propuestas. Queda por acordar la participación y quién puede definir, contrastar y acordar los criterios; no se presume representatividad. |
+| Los criterios son suficientemente claros para orientar la comparación posterior. | Se han articulado las cinco orientaciones y señales pertinentes. Deben confirmarse definiciones, reglas, referencias y fuentes. El borrador permite plantear esas necesidades, no acredita que puedan compararse ya las alternativas. |
+| Las restricciones y desacuerdos importantes son visibles. | Se explicitan las exclusiones, salvaguardas, condiciones pendientes e incertidumbres; no se afirma que consten desacuerdos o acuerdos efectivos no documentados. |
+
+Además, debemos comprobar la coherencia de los campos comunes y sus relaciones: identidad y versión, responsable, autoría, fechas y fuentes identificados o explícitamente pendientes; correspondencia entre propósito, perspectivas, criterios, límites y mandato; enlaces reales cuando existan; y motivos e historial de revisión recuperables. Si detectamos una carencia material, conviene registrar qué falta, su consecuencia y qué actuación sería necesaria para resolverla.
+
+Estos controles no se reducen a un índice de calidad. Considerar los veintiún campos y examinar los cinco criterios de calidad no permite decidir automáticamente que el trabajo puede emprenderse. Por ejemplo, una autoridad todavía desconocida impide afirmar un acuerdo legítimo aunque el resto del encuadre esté bien articulado. Las condiciones pendientes de investigación también deben conservarse, sin fingir conocimiento que corresponde obtener después.
+
+### Actividad formativa: elaborar un A1 coherente a partir de una ficha deficiente
+
+Supongamos que en una variante didáctica de la clínica se presenta el siguiente borrador: «Objetivo: instalar un sistema de coordinación para reducir un 20 % las demoras. Las quejas prueban que recepción no coordina bien. La dirección aprueba el piloto. Indicador: citas cerradas. Autor: IA. Estado: aceptado». No se aporta fuente de la cifra, mandato, datos, definición de plazo, consulta, versión ni condiciones de revisión. El resto del escenario es el caso ficticio que hemos estudiado; esta ficha deficiente es una invención exclusivamente para el ejercicio.
+
+1. Reconstruye un A1 breve que considere los once campos comunes y los diez específicos, distinguiendo lo que se puede conservar de lo que permanece pendiente.
+2. Identifica al menos cuatro contradicciones o inferencias injustificadas y explica cómo corregirlas sin inventar datos.
+3. Identifica preguntas que orientaría A1, cuáles desarrollaría A2 y qué necesidades de comprobación podrían dar lugar a entradas en A5.
+4. Examina el resultado conforme a los cinco criterios de calidad de A1. Distingue las lagunas de conocimiento que requieren indagación de las carencias de acuerdo o autoridad, sin resolver todavía la aceptación del encargo.
+
+**Respuesta razonada.** La ficha ilustrativa desarrollada en este apartado proporciona una reconstrucción de referencia. Si trabajamos sobre la misma instancia, conservamos su identidad; debemos identificar responsable, autoría, procedencia, fechas, versión y cambios, dejando explícito lo que no consta. La información aportada por la herramienta de IA es una propuesta cuya procedencia se debe conservar, no una aprobación ni un sustituto de la responsabilidad y revisión humanas.
+
+La instalación de un sistema de coordinación es una solución anticipada, no el propósito. Habría que volver a formular la necesidad y la pregunta de decisión de forma abierta. El objetivo del 20 % carece de base y acuerdo que lo sustenten, por lo que no puede tratarse como meta acordada. Las quejas son señales estipuladas en el escenario, no prueban una causa; la sospecha sobre la coordinación orienta una pregunta por contrastar. La afirmación acerca de la aprobación del piloto no acredita el mandato y el estado «aceptado» carece de fundamento; corresponde aclarar quién tiene autoridad y registrar bloqueo si falta el acuerdo mínimo pertinente.
+
+El indicador «citas cerradas» no define qué aspecto de la oportunidad temporal se examina y podría excluir precisamente las solicitudes pendientes. La propuesta de 9.4 permite conservar una señal mejor especificada: proporción de solicitudes elegibles evaluables sin asignación en plazo, considerando pendientes verificables, con periodo, corte, referencia, cobertura, fuente, regla y responsables por confirmar. Esto no autoriza calcular una lectura con datos desconocidos.
+
+La reconstrucción debe conservar las perspectivas, los cinco criterios iniciales y las salvaguardas, delimitar el trabajo administrativo, identificar las funciones propuestas y hacer visibles sus pendientes y condiciones de revisión. A1 mantendría las preguntas iniciales sobre una posible secuencia limitante, variación temporal de volumen o composición y demanda, capacidad y restricciones; A2 desarrollaría el contexto, las señales y esas preguntas. Las comprobaciones que se llegasen a realizar, por ejemplo sobre cobertura y comparabilidad de registros autorizados, se documentarían con su fundamento y límites en A5. No se deben simular registros de evidencia.
+
+La comprobación de calidad debe justificar que el reto no presupone una solución, que se conserva el encuadre sin duplicar A2, que se reconocen perspectivas y funciones, que se han formulado criterios que orientan el trabajo y que las restricciones y discrepancias se mantienen visibles. Identificar qué falta para acreditar comparabilidad o conocer causas no permite pasar por alto la ausencia de autoridad. El borrador no acredita que G0 se haya superado, que exista autorización de una prueba ni que se haya construido valor.
+
+Como autoevaluación, comprueba los once campos comunes, los diez específicos y los cinco criterios de calidad con razones, no con una puntuación. Comprueba también que se conserva un solo A1, que los asuntos pendientes tienen un estado reconocible y que las relaciones con A2 y A5 no se han convertido en duplicaciones, conclusiones o permisos.
+
+Hemos aprendido a conservar una intención de valor explícita, coherente y revisable. La cuestión siguiente es determinar si el A1 refleja acuerdos y condiciones suficientes para aceptar el encargo y qué actuación corresponde si no es así. El apartado 9.8 se ocupa de esa transición, sin confundirla con la autorización de una intervención.
 
 ## Referencias
 

@@ -5,7 +5,7 @@ title: "ALIGN: Establishing Value Intent"
 language: en
 content_type: chapter
 status: draft
-version: 0.7
+version: 0.8
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -777,6 +777,157 @@ The AI output is an unverified proposal, not evidence or permission. It may be e
 To review your response, check whether you have made explicit the difference between contributing, verifying, being accountable, deciding and authorising, identified outstanding responsibilities and capabilities, and anticipated how to address a disagreement without bypassing a safeguard. A description of functions must not become a declaration of authority or acceptance of the engagement.
 
 We have examined the elements needed to organise and govern an engagement: purpose, perspectives, criteria, boundaries, conditions, functions and authority. In the next section, we will learn how to integrate them into the A1 Value Intent artefact without confusing its documentation with actual acceptance of the engagement.
+
+## 9.7 The A1 Value Intent artefact
+
+Throughout this chapter, we have learned to formulate the purpose of an engagement and the decision it should support, characterise relevant perspectives, establish value criteria, delimit the work and clarify responsibilities and conditions of authority. We now need to integrate these elements so that we can examine their coherence, share their rationale, recognise what remains open and revise them as we learn.
+
+### From value intent to a single record
+
+[Value intent](../../../glossary/en/value-intent.md) guides the work; A1 Value Intent is the artefact that documents it together with the conditions that give it meaning. The two concepts are not equivalent. For example, an initial orientation may be precise enough to identify what knowledge we need, even though we have not yet reached the agreement required for the engagement. A1 must make both aspects explicit rather than presenting a proposed orientation as an agreed intent.
+
+The [integrated design of VALUE](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) establishes a single canonical record for this function. As discussed in [Section 8.8](ch-08-introducing-value.md#88-applying-value-with-or-without-digital-tools), we can develop it using physical or digital media and present parts of its content in forms, tables or views suited to different participants. A meeting, for instance, might use a summary of perspectives and criteria, whereas those verifying information need the detailed definitions and sources. Both representations must refer to the same A1 rather than becoming independent records with different content, decisions or histories.
+
+Proportionality means developing the necessary elements to the depth required by the purpose, decision and possible consequences of the engagement. A brief record may be appropriate if it communicates the orientation and its limits explicitly and traceably; a lengthy one may be inadequate if it conceals a disagreement or treats unknown authority as confirmed. No particular medium, application, page count or separate document for each field is prescribed. Nor should a necessary field be omitted for convenience: where information is unavailable or a matter is not applicable, this should be indicated and justified as appropriate.
+
+### The common fields: identity, accountability and traceability
+
+The [artefact master specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) establish fields common to all VALUE canonical records. Understanding their function matters because they allow us to identify the instance to which information belongs, who is accountable for it, where it comes from and how it can be reviewed.
+
+| Common field | Function |
+|---|---|
+| Record ID | Identifies the artefact instance consistently, irrespective of its version, medium or presentation. |
+| Version | Identifies a revision of the same record. Changing medium does not require a new instance, and a new version does not establish that the engagement has been accepted. |
+| Status | Makes the situation of the record visible: draft, under review, accepted, blocked or withdrawn. Completing the fields does not determine the status. “Accepted” concerns the particular case, not universal validation. |
+| Case / initiative | Identifies the engagement for which the intent is formulated. An initiative's name does not substitute for its purpose. |
+| Accountable owner | Identifies who is accountable for keeping the record coherent, current and reviewable. This need not be the person with authority to make the decision. |
+| Creation and last-update dates | Situate the record and its revisions in time. The publication dates of an example do not establish the dates of the instance illustrated. |
+| Authorship and contributions | Identify who has prepared, contributed to or reviewed the information, in accordance with agreed responsibilities. Authorship is not approval. |
+| Sources / provenance | Identify the information's origin and status, such as source documentation, participant contribution, assumption, hypothesis, inference or checked evidence. Preserve relevant scope and limitations. |
+| Related artefacts | Link identifiable instances where appropriate without copying their content. A prospective relationship to a record not yet prepared should be noted without inventing a link. |
+| Relevant changes and reasons | Preserve a recoverable history of changes, their rationale and accountability. Earlier decisions or conditions are not silently overwritten. |
+| Open matters / limitations | Make gaps, possible consequences and matters to be addressed visible. Distinguish a condition awaiting confirmation from one that is not applicable. |
+
+The common fields are not decorative metadata. Knowing which version of A1 informed a subsequent decision, for example, allows us to identify the purpose, criteria and conditions considered at that time, even if the intent changes later. Likewise, documenting who contributed a statement about a constraint does not demonstrate that they verified it or possess authority to change it.
+
+### The specific fields of A1: integrating the orientation and its conditions
+
+The common fields are supplemented by artefact-specific fields. Sections 9.1–9.6 have prepared the content we now need to relate and preserve in a single record.
+
+| Specific field | What it should make understandable |
+|---|---|
+| Context and sponsor | The circumstances initially prompting the work, the organisation or process under consideration and who sponsors the initiative, without presenting a premature diagnosis. |
+| Purpose and challenge motivating the work | What is to be achieved or preserved and what need, challenge or aspiration is to be understood, distinguishing these from a proposed solution. |
+| Affected people/groups and relevant stakeholders | Who might contribute, evaluate, decide, benefit or experience costs and risks; which perspectives matter, which might be underrepresented and what consultation is required. |
+| Desired outcomes and value criteria | Which aspects of outcomes are to be improved or preserved and how they will be judged in the context of relevant perspectives, without equating an indicator with the entirety of value. |
+| Constraints, scope boundaries and non-negotiable conditions | The system under study, inclusions and exclusions, limits and conditions affecting the work and possible action, applicable safeguards and what remains to be verified. |
+| Decision to be supported and responsible authority | Which decision the engagement should inform and who has the mandate to make it; distinguish acceptance of the engagement from any later authorisation. |
+| Time horizon and urgency, where relevant | The periods and temporal circumstances relevant to assessment, analysis and work, and any relevant, substantiated urgency or time limitation. |
+| Indicators or signals to be observed, without imposing universal metrics | What information is needed to examine the criteria, how it is specified, the conditions under which it can be obtained and interpreted, and which of these conditions remain to be established. |
+| Initial disagreements, uncertainties and assumptions | Existing divergences and working propositions, what is unknown, the implications and how these matters might be addressed or checked. |
+| Conditions for reviewing the intent | What changes in knowledge, purpose, context, perspectives, criteria, constraints or authority might warrant a revision. |
+
+These fields are not a succession of independent tasks. Value criteria, for instance, need to relate to the desired outcomes and to the perspectives of those who will judge them or experience their consequences. Signals must correspond to the criteria and be specified in relation to relevant references and time horizons. Constraints and boundaries of authority delimit actions that may be considered, agreed or authorised, but do not eliminate the need to identify affected people.
+
+We must also distinguish the status of the record from the status of the information it contains. An entry such as “reference timeframe: to be confirmed; the applicable rule and legitimate source must be identified; competent owner to be determined” expresses a useful open matter, although it does not yet allow timely allocation to be assessed. Where agreement exists, preserve its provenance and scope; where something is only a proposal, identify it accordingly. An unknown condition is not an absent, satisfied or inapplicable condition. If it is considered inapplicable, we should be able to explain why.
+
+Entries in the same A1 may refer to one another. The common field for open matters, for example, may summarise outstanding conditions detailed alongside the criteria or scope. There is no need to maintain two different lists. Similarly, an operational definition may be preserved with the corresponding signal, with the value criterion referring to it. Distinguishing entries by function keeps uncertainty visible without fragmenting the intent.
+
+### Integrative example: preparing the clinic's A1
+
+Let us return to the [fictional clinic](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041). The scenario's initial description, evidence conventions and ALIGN conditions provide the starting point. What we have developed throughout this chapter enables us to elaborate that intent for learning purposes, making the relevant questions and distinctions explicit.
+
+The following form is presented as a **single A1 in illustrative draft status**, with two blocks for ease of reading. It preserves the instance identifier used in the case to show how the identity of the record is maintained. The stipulated circumstances are fictional, additional formulations are didactic proposals and conditions for which confirmation is not provided remain open. The source case is not modified, and no agreements, observations or results absent from it are attributed to the clinic.
+
+**A1 Value Intent — CLINIC-001-A1 — Illustrative draft**
+
+#### Common fields
+
+| Field | Illustrative content and status |
+|---|---|
+| Record ID | CLINIC-001-A1, identifier stipulated in the ALIGN section of the fictional case. |
+| Version | Not specified for the initial instance. In actual use, a version of the record would be assigned and preserved; the version of the document containing the case does not substitute for it. |
+| Status | Illustrative draft, as in the case. The purpose can guide exploration, but the agreements and authority required to establish acceptance of the engagement are not documented. |
+| Case / initiative | Improving access to scheduled appointments in a fictional outpatient clinic. |
+| Accountable owner | Assignment or confirmation of A1 stewardship is pending. The operations lead is the proposed sponsor, which does not establish this responsibility or a decision-making mandate. |
+| Creation and last-update dates | Not specified for the initial instance; to be documented in actual use. Do not use the publication dates of the case or book as record dates. |
+| Authorship and contributions | Proposed fictional roles. Authorship of the instance, actual contributions and review are not established; identify facilitation, stewardship, contribution and verification responsibilities. |
+| Sources / provenance | Scenario and evidence and traceability conventions of the fictional case; its initial A1. Formulations from 9.2–9.6 are didactic proposals, not observed facts or new agreements. No verified real observations or checked sources of clinic records are provided. |
+| Related artefacts | A2 is expected to be developed from this intent when appropriate, and relevant sources, checks and limitations preserved in A5 when there is material to document. Instances from other stages of the case are not incorporated, nor are links to evidence entries invented. |
+| Relevant changes and reasons | No revision history is provided for the initial instance. In actual use, preserve the previous version, change, reason, accountable person and date; the didactic development in this book is not an approved revision of the case. |
+| Open matters / limitations | Authority to decide and for any trial, participation, timeframes and references, capacity and availability, safeguards, records and quality, budget and staff time. Detailed in the specific fields. No cause or permission has been established. |
+
+#### Specific fields of the same record
+
+| Field | Content and status distinctions |
+|---|---|
+| Context and sponsor | **Fictional scenario:** medium-sized outpatient clinic. Receiving, recording, prioritising under existing clinical rules, allocating and communicating appointments. Complaints about delays and pending requests; the initial suspicion of insufficient coordination is not an established cause. **Proposed:** operations lead as sponsor; mandate pending. |
+| Purpose and challenge motivating the work | **Purpose of the case:** improve timely access while preserving quality and safety of care, equity for patients with greater needs and sustainable workload. **Proposed framing:** understand delays and inform what action, if any, should be considered, without presupposing a solution. Initial questions: might a sequence or dependency constrain resolution time (a possible critical path)? Might the volume or composition of requests vary by period, including possible seasonality in volume? How might demand, capacity and service constraints relate? These are questions to investigate, not conclusions. |
+| Affected people/groups and relevant stakeholders | **Groups in the scenario:** patients and carers, reception and administrative staff, healthcare professionals, management and operations leads. **Perspectives to understand:** timely access and equity, needs and barriers of patients and carers, working conditions and workload, quality, safety and sustainability. Roles may overlap: those contributing information may also experience consequences. Consider people with limited voice and how to include their perspectives; consultation, specific preferences and consensus are not established. |
+| Desired outcomes and value criteria | **Five initial case criteria, to be specified:** (1) reduce requests exceeding the applicable internal reference timeframe; (2) avoid worsening access for patients with clinical priority; (3) maintain quality and safety rules and safeguards; (4) avoid disproportionate workload; (5) achieve a sustainable and understandable operating practice. These orientations do not establish thresholds or weights, or demonstrate improvement. They relate to the indicators and signals field of this same A1. |
+| Constraints, scope boundaries and non-negotiable conditions | **Proposed scope:** administrative management of scheduled appointments and relevant interfaces, not the entire clinic; understand delays, actors, resources, rules and relationships, consider low-risk options in future authorised work and possible design of a limited, reversible and supervised trial if justified. Preserve affected perspectives and external dependencies. **Scenario exclusions:** diagnosis and treatment, changes to clinical prioritisation criteria, automation of clinical decisions, claims of root cause without evidence, presenting fictional data as real or treating the exercise as validation of VALUE/TGCV. Quality, safety and existing rules are safeguards of the framing; specify concrete mandatory conditions and their verification. **Pending:** capacity and availability, rules, records and quality, time, budget, access and permissions. Considering an intervention does not authorise preparations or execution. |
+| Decision to be supported and responsible authority | **Open decision:** inform whether intervention is warranted, consider a limited trial if justified and authorised, investigate further or make no change yet. **Proposed governance:** operations lead (sponsor), appointment coordination (process owner), clinical function accountable for safeguards, and representatives of reception, administration and care staff. Agree who facilitates, maintains A1, verifies information and coordinates participation. **Pending:** competent authority to accept the engagement, make the decision and authorise any trial; identify mandate, source, conditions and limits for each act. |
+| Time horizon and urgency, where relevant | **Pending:** horizons for the criteria, period and definition of the request cohort, cut-off and assessment times; available time and resources for the study; horizon of possible actions. Complaints motivate the challenge but do not establish a particular urgency or duration. |
+| Indicators or signals to be observed, without imposing universal metrics | **Proposals from 9.4:** (1) proportion of assessable eligible requests not allocated within their applicable timeframe, including verifiably overdue pending requests; define start of measurement, timeframe, allocation event, cohort, cut-off, numerator and denominator; report non-assessable and ineligible requests, unelapsed timeframes and coverage; lower proportion under comparable conditions; (2) timeliness of access by group and applicable priority, with a non-deterioration rule and reference to be agreed; (3) evidence that current rules and safeguards have been verified by competent authority; (4) tasks, workload and conditions by role and horizon, with reference and boundary of disproportionate workload to be specified; (5) qualitative evidence of understanding tasks, responsibilities and incidents through scenarios and a reasoned rule of understandable, clarification required or non-assessable; sustainability also requires workload and resource information. **Pending:** confirm definitions, references, horizon, legitimate sources, coverage/quality, judgement rules and accountable people. No readings, baselines, quantitative targets or compliance are recorded. Do not offset a mandatory safeguard with aggregate improvement or add incompatible metrics. |
+| Initial disagreements, uncertainties and assumptions | **Initial hypothesis:** possible insufficient coordination; its contribution to delays is unknown. Actual disagreements and consensus among affected people are not established. Comparability and record coverage are matters to confirm, not established assumptions. If a working assumption is adopted, document its purpose, rationale, conditions and how it can be verified. Address disagreements about criteria, rules or authority with competent people, as in 9.6; do not impose weights or relax safeguards. |
+| Conditions for reviewing the intent | **Didactic proposal:** reconsider scope if new perspectives, interfaces or evidence challenge purpose, boundaries, criteria, references or comparability. Review when relevant conditions of capacity, resources, rules, participation, safeguards, authority or assumptions change. Preserve identity, sources and history, agree changes with the relevant authority and do not extend permissions through inference. |
+
+The form brings together the framing developed in 9.2–9.6. In particular, the signals field preserves elements of operationalisation and their status without repeating all the explanations and exercises in Section 9.4. The figures used in that calculation demonstration do not form part of the case. If the work required greater detail about a definition or responsibility allocation, it could be elaborated in a view of the same record linked to the pertinent criteria or conditions.
+
+Notice what the form does not contain: invented clinical timeframes or quantitative targets, a date or previous version attributed to the record, formally appointed people, evidence of an implemented change or a judgement of acceptance. We cannot change the status to “accepted” merely because the fields have been considered. Some open questions belong to discovery; others concern the agreements and authority required to undertake the work. We need to distinguish these.
+
+### A1 guides discovery and relates to evidence
+
+In Sections [8.4](ch-08-introducing-value.md#84-the-vcf-lifecycle-align-as-entry-and-governance-followed-by-six-phases) and [8.5](ch-08-introducing-value.md#85-iteration-feedback-and-non-linear-progression), we examined artefacts and their relationships within an iterative journey. The intent documented in A1 guides work subsequently developed in A2 Value Opportunity Brief, whose purpose is to characterise the opportunity: examine the situation and context, needs and affected people, available signals, questions and sources of knowledge in greater depth. A2 must relate to the pertinent purpose and criteria of the same A1; it is not an independent reformulation of the intent.
+
+A5 Evidence Record is cross-cutting. When relevant material exists, it allows the claim under examination, its source, method and conditions of collection, quality, limitations, possible discrepancies and verification status to be preserved. A1 can identify the need to check a condition before evidence exists. It need not pretend the check has already occurred or replace the question with a favourable observation.
+
+| Matter | A1: orientation | A2: subsequent discovery | A5: evidence when available |
+|---|---|---|---|
+| Delays and timeliness criterion | Purpose, criterion, timeframe and rule to be confirmed, proposed signal and question about a possible limiting sequence. | Characterise where and under what conditions delays occur, their signals, contexts and discovery questions. | Document provenance, method, coverage, quality and limits of legitimately obtained information that supports claims. |
+| Access and priority perspectives | Affected groups and purpose of preserving access for patients with clinical priority; do not change the rules. | Explore needs, circumstances, barriers and questions more deeply without presupposing representation or solution. | Preserve scope, source and review of information consulted, disaggregation and limitations, without inventing consultations. |
+| Possible gaps in records (hypothetical variation) | Recognise that comparability and coverage condition the criterion; record the open matter and conditions for revision. | Ask what states and events are recorded and which could be reconstructed if analysis is authorised. | If a check is obtained, record result, source, method, scope, accountable person, review and limitations. |
+
+Relationships between records make the provenance and dependencies of their contents recognisable; they do not establish causality or require each record to be prepared at a fixed point. If authorised information revealed differences in definitions of request states, for instance, the indicator definition in A1 might need to be reconsidered and the rationale for that revision preserved in A5. Creating A2 or incorporating evidence does not entail starting another A1 for the same instance; we must maintain the explicit relationship to the intent under review.
+
+### Checking the quality of A1
+
+Before examining whether we can accept the engagement, we should review whether A1 fulfils its function. The record's quality criteria, established by the master specifications, differ from the value criteria we use to judge alternatives and outcomes in the case. The former allow us to examine whether the formulation can appropriately guide the work; the latter form part of that orientation.
+
+| A1 quality criterion | Application to the clinic draft |
+|---|---|
+| The challenge does not presuppose a particular solution without justification. | The decision remains open to investigation, consideration of alternatives or no intervention; the coordination suspicion is not taken as a diagnosis. |
+| The opportunity remains at the initial framing level, without duplicating A2. | We preserve scenario signals and initial questions, not a complete characterisation of delays or discovery data. |
+| Those who define value and those who may be affected are identified. | Perspectives and proposed roles are identified. Participation and who can define, examine and agree criteria remain to be settled; representativeness is not presumed. |
+| Criteria are sufficiently clear to guide subsequent comparison. | The five orientations and relevant signals have been articulated. Definitions, rules, references and sources need confirmation. The draft identifies these needs rather than establishing that alternatives can already be compared. |
+| Important constraints and disagreements are visible. | Exclusions, safeguards, outstanding conditions and uncertainties are explicit; no undocumented actual disagreements or agreements are claimed. |
+
+We also need to check coherence across common fields and their relationships: identity and version, accountable owner, authorship, dates and sources identified or explicitly pending; correspondence between purpose, perspectives, criteria, boundaries and mandate; genuine links where they exist; and recoverable revision history and rationale. If we identify a material gap, record what is missing, its consequence and what action would be required to resolve it.
+
+These checks cannot be reduced to a quality index. Considering all twenty-one fields and examining the five quality criteria does not automatically determine that work can be undertaken. Unknown authority, for instance, prevents us from asserting legitimate agreement even if the rest of the framing is well articulated. Conditions awaiting investigation must also be preserved without pretending to have knowledge that needs to be obtained later.
+
+### Learning activity: preparing a coherent A1 from a deficient form
+
+Suppose a didactic variation of the clinic presents this draft: “Objective: install a coordination system to reduce delays by 20%. Complaints prove that reception coordinates poorly. Management approves the trial. Indicator: closed appointments. Author: AI. Status: accepted.” No source for the figure, mandate, data, timeframe definition, consultation, version or review conditions is provided. The rest of the scenario is the fictional case we have studied; this deficient form is invented exclusively for the exercise.
+
+1. Reconstruct a brief A1 considering all eleven common and ten specific fields, distinguishing what can be preserved from what remains pending.
+2. Identify at least four contradictions or unjustified inferences and explain how to correct them without inventing data.
+3. Identify questions that A1 would guide, which A2 would develop and what verification needs might lead to A5 entries.
+4. Examine the result against the five A1 quality criteria. Distinguish knowledge gaps requiring investigation from gaps in agreement or authority, without yet resolving engagement acceptance.
+
+**Reasoned answer.** The illustrative form developed in this section provides a reference reconstruction. If working on the same instance, preserve its identity; identify accountable owner, authorship, provenance, dates, version and changes, making explicitly clear what is not established. Information contributed by the AI tool is a proposal whose provenance should be preserved, not approval or a substitute for human accountability and review.
+
+Installing a coordination system is a solution selected prematurely, not the purpose. Reformulate the need and decision question openly. The 20% target lacks a supporting basis and agreement, so it cannot be treated as an agreed target. Complaints are stipulated scenario signals, not proof of cause; the suspicion about coordination guides a question to test. The statement about approval of a trial does not establish a mandate and “accepted” status lacks grounds; clarify who has authority and record a blockage if the relevant minimum agreement is absent.
+
+The “closed appointments” indicator does not define the aspect of timeliness being examined and could exclude precisely the pending requests. The proposal in 9.4 preserves a better-specified signal: the proportion of assessable eligible requests without timely allocation, including verifiable pending requests, with period, cut-off, reference, coverage, source, judgement rule and accountable people to be confirmed. This does not authorise calculating a reading from unknown data.
+
+The reconstruction should preserve perspectives, the five initial criteria and safeguards, delimit administrative work, identify proposed roles and make outstanding matters and review conditions visible. A1 would retain initial questions about a possible limiting sequence, temporal variation in volume or composition, and demand, capacity and constraints; A2 would develop the context, signals and those questions. Checks actually carried out, for example about coverage and comparability of authorised records, would be documented with their basis and limitations in A5. Evidence records should not be simulated.
+
+The quality check should justify that the challenge presupposes no solution, the initial framing is preserved without duplicating A2, perspectives and roles are recognised, criteria that guide work are formulated and constraints and discrepancies remain visible. Identifying what is missing to establish comparability or understand causes does not allow us to overlook absent authority. The draft does not establish that G0 has been passed, that a trial is authorised or that value has been constructed.
+
+For self-assessment, check the eleven common fields, ten specific fields and five quality criteria with reasons, not a score. Also check that a single A1 is preserved, open matters have a recognisable status and relationships with A2 and A5 have not become duplications, conclusions or permissions.
+
+We have learned to preserve an explicit, coherent and revisable value intent. The next question is whether A1 reflects sufficient agreements and conditions to accept the engagement and what action is appropriate if it does not. Section 9.8 addresses that transition without confusing it with authorisation of an intervention.
 
 ## References
 
