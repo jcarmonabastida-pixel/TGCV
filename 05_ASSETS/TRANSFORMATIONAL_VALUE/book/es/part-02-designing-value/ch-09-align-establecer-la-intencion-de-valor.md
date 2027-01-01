@@ -5,7 +5,7 @@ title: "ALIGN: establecer la intención de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.2
+version: 0.3
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -14,6 +14,7 @@ summary: "Desarrolla la intención de valor como orientación revisable del esfu
 part: TV-P2
 chapter: TV-CH-09
 concepts:
+  - TV-TERM-002
   - TV-TERM-005
   - TV-TERM-010
   - TV-TERM-012
@@ -141,6 +142,104 @@ Consideremos dos maneras de plantear la situación de la clínica. La petición 
 **Respuesta razonada.** En ambos encuadres podría encontrarse información inesperada. La diferencia es que el segundo mantiene explícitamente abiertas la explicación y la posible solución. Permite orientar las preguntas y su contraste en relación con el propósito, los afectados y los límites acordables, en lugar de concentrar el trabajo en elegir e introducir una herramienta. Si se identificara una perspectiva importante que hubiera quedado omitida, cabría reconsiderar los criterios, el alcance o la representación de ese grupo, con la participación y autoridad pertinentes. No habría que modificar automáticamente toda la intención. El ejemplo hipotético de pacientes con prioridad clínica muestra por qué sería necesario revisar las preguntas o los criterios afectados, sin presentar un hallazgo, una intervención autorizada o un resultado real.
 
 La utilidad de ALIGN reside en orientar el trabajo sin cerrarlo prematuramente. Para aplicar esta distinción necesitamos precisar el propósito del trabajo y la pregunta de decisión que lo justifica. Esa será la cuestión que abordaremos en el apartado siguiente.
+
+## 9.2 Definir propósito y decisión que debe fundamentarse
+
+El apartado anterior mostró que una preocupación no determina por sí sola el trabajo que conviene emprender. Formular una [intención de valor](../../../glossary/es/intencion-de-valor.md) exige pasar de aquello que suscita interés a un propósito del encargo y a una decisión que merezca ser fundamentada. Para ello necesitamos separar varios planos.
+
+### Distinguir el propósito del sistema del propósito del encargo
+
+En el [capítulo 1](../part-01-understanding-transformation/ch-01-pensar-en-sistemas.md#propósito-función-y-objetivos) distinguimos el propósito del sistema, sus funciones, sus objetivos y el propósito del análisis. Esta distinción adquiere una importancia práctica al encuadrar un trabajo con VALUE.
+
+En la clínica ficticia, consideremos como [sistema de interés](../../../glossary/es/sistema-de-interes.md) el proceso administrativo de gestión de citas programadas. Podemos atribuirle el propósito de facilitar el acceso organizado a las citas. Esta es una interpretación de la razón de existencia del proceso, no una declaración oficial de la misión de la clínica. Sus funciones comprenden recibir y registrar solicitudes, priorizarlas conforme a reglas clínicas existentes y asignar y comunicar las citas; que desempeñe estas funciones no implica que sus resultados sean satisfactorios para todas las personas afectadas.
+
+El **propósito del encargo**, por el contrario, expresa para qué realizamos el trabajo de comprensión y decisión. En este caso queremos comprender las demoras y fundamentar qué actuación, si alguna, conviene realizar para mejorar el acceso. No queremos sustituir la finalidad asistencial del sistema ni asumir competencias para el diagnóstico, el tratamiento o la modificación de criterios clínicos.
+
+Distinguir ambos propósitos ayuda a seleccionar qué aspectos del sistema son relevantes para el encargo. Los recursos y las condiciones que influyen en la gestión de citas pueden incluir elementos externos al proceso administrativo que debemos comprender sin que ello nos otorgue autoridad para modificarlos. El alcance del encargo se delimitará con mayor precisión en 9.5.
+
+### Separar reto, resultado deseado y propósito del trabajo
+
+Una preocupación, necesidad o aspiración explica por qué tiene sentido considerar un encargo, pero no especifica todavía lo que se quiere conseguir ni qué deberá aportar el trabajo para tomar una decisión. En la clínica, las quejas por las demoras y las solicitudes pendientes suscitan el reto. El resultado que se desea mejorar es el acceso oportuno a las citas, preservando la calidad y seguridad, la equidad para los pacientes con mayores necesidades y una carga de trabajo sostenible.
+
+Si alguien propone implantar una herramienta de coordinación, está sugiriendo un **medio** para alcanzar un resultado. Mejorar el acceso oportuno con las condiciones anteriores expresa el **resultado deseado**. Comprender las demoras, las condiciones que pueden influir en ellas y las perspectivas pertinentes para fundamentar qué actuación procede expresa el **propósito del trabajo**.
+
+La diferencia tiene una consecuencia importante. Si el encargo concluyera que todavía no existe fundamento suficiente para intervenir o que es preferible mantener el proceso actual, podría haber cumplido su propósito al aportar conocimiento útil para la decisión. Ello no demostraría que se haya mejorado el acceso a las citas ni que se haya realizado el valor deseado. La utilidad del trabajo para decidir y los resultados de una eventual intervención deben examinarse por separado.
+
+El mismo razonamiento se aplica a una aspiración positiva. Facilitar el acceso a un servicio no requiere presuponer que su funcionamiento sea deficiente ni que digitalizarlo sea la solución. El propósito del trabajo puede consistir en comprender qué posibilidades existen y cuáles merecen ser examinadas.
+
+<!-- Ubicación prevista de la figura conceptual bilingüe aprobada: Del propósito del sistema a la pregunta de decisión. Incorporar el arte final únicamente tras su producción e inspección autorizadas. -->
+
+### Formular la pregunta de decisión
+
+Un encargo necesita aclarar qué decisión deberá ayudar a fundamentar. Consideremos tres maneras de formular la cuestión de la clínica:
+
+- «¿Qué herramienta de coordinación instalamos?» delimita inmediatamente la respuesta a la elección de una herramienta y presupone que instalarla es pertinente.
+- «¿Por qué hay demoras?» abre una pregunta de comprensión necesaria, pero no expresa por sí sola qué decisión deberá adoptar la clínica a partir de las posibles respuestas.
+- «¿Qué actuación, si alguna, está justificada para mejorar el acceso sin perjudicar las condiciones que deben preservarse?» expresa la decisión que se pretende fundamentar y las condiciones que importan, sin establecer de antemano qué solución sería adecuada.
+
+La tercera formulación permite aprovechar las respuestas a las preguntas de comprensión. Mantiene abiertas distintas posibilidades de actuación: seguir investigando, intervenir, considerar una prueba limitada que requeriría su propia autorización, aplazar la actuación o no modificar todavía el proceso. No se trata de enumerar alternativas de diseño antes de comprender qué es plausible, sino de identificar qué tipos de decisión siguen siendo legítimos dentro del encargo.
+
+En la clínica podría ser pertinente preguntarse qué cambio conviene probar para mejorar el acceso, como plantea el [caso ficticio de acceso a citas](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041). Pero esa pregunta tiene sentido cuando existe fundamento para considerar una prueba. En el encuadre inicial la decisión es más abierta: no sabemos aún si se justifica probar algún cambio, intervenir de otra manera, investigar más o mantener el proceso sin modificaciones. No cabe inferir un permiso de actuación del modo en que se ha formulado la pregunta. La autoridad que pueda adoptar la decisión también debe identificarse; expresar una necesidad o patrocinar una iniciativa no otorga por sí mismo esa autoridad.
+
+Esto no significa que toda decisión deba permanecer indefinidamente abierta. En algunos encargos puede existir una decisión previa legítimamente adoptada o un requisito vinculante que delimite lo que cabe considerar. Por ejemplo, si una actuación debe mantener unas reglas de priorización vigentes, no tiene sentido presentar como alternativa un cambio de esas reglas fuera del mandato. Lo importante es hacer explícito qué está decidido, quién ha decidido y por qué, qué condiciones son vinculantes y qué margen de comprensión y decisión continúa abierto. No debemos tratar una preferencia o una propuesta no acordada como si fuera un requisito ineludible.
+
+En el caso conductor podemos ordenar las distinciones de esta manera. La tabla desarrolla el encuadre preliminar sin atribuir acuerdos, resultados o decisiones que no constan en la fuente.
+
+| Dimensión | Formulación ilustrativa en la clínica | Qué no implica |
+|---|---|---|
+| Propósito atribuido al sistema de interés | Facilitar el acceso organizado a las citas programadas. | Que esta sea una misión institucional declarada. |
+| Función del sistema | Recibir y registrar solicitudes, priorizarlas según reglas existentes, asignar y comunicar citas. | Que el proceso administrativo tenga autoridad para cambiar prioridades o decisiones clínicas. |
+| Reto o señal motivadora | Quejas por demoras y solicitudes pendientes; sospecha de coordinación insuficiente. | Una causa o una magnitud de las demoras acreditadas. |
+| Resultado deseado y condiciones a preservar | Mejorar el acceso oportuno a las citas, preservando calidad, seguridad, equidad para pacientes con mayores necesidades y carga sostenible de trabajo. | Una línea base, un indicador, un umbral de aceptación o un resultado comprometido y acordado. |
+| Propósito del encargo | Comprender las demoras, qué condiciones y perspectivas importan y si existen posibilidades de mejora justificadas, de modo que la clínica pueda fundamentar su siguiente decisión. | Que haya que construir una herramienta, diagnosticar pacientes o realizar una prueba de manera automática. |
+| Pregunta de decisión | ¿Qué actuación, si alguna, está justificada para mejorar el acceso oportuno a las citas sin deteriorar calidad y seguridad, perjudicar a pacientes con mayores necesidades ni generar una sobrecarga desproporcionada, o necesitamos investigar más antes de decidir? | Una opción elegida, una puerta de decisión superada, un mandato o autorización de actuación. |
+| Autoridad e información inicial pendiente | Identificar a la autoridad competente y determinar qué falta por conocer sobre demoras, sus condiciones, demanda, capacidad, posibles restricciones y calidad y disponibilidad de la información. | Una autoridad formal asignada, evidencia recogida, causalidad o permiso para acceder a datos reales de pacientes. |
+
+### Precisar para qué necesitamos comprender
+
+La pregunta de decisión orienta las necesidades de información. En el caso de la clínica, nos interesa conocer qué diferencias en el acceso resultan importantes para distintos grupos, bajo qué condiciones pueden producirse demoras y qué referencia permitiría examinar posteriormente si una propuesta responde a los resultados deseados. Si no dispusiéramos de conocimiento suficiente sobre estas cuestiones, podría no estar justificada una decisión sobre cómo modificar el proceso.
+
+No hace falta intentar comprender todas las actividades y relaciones del sistema con idéntico detalle. La información que interesa depende de lo que se pretende fundamentar y de las consecuencias y condiciones de esa decisión. Formular las primeras preguntas ayuda a delimitar un esfuerzo proporcionado, identificar las incertidumbres que podrían impedir decidir y examinar después qué fuentes son pertinentes y qué acceso a ellas sería legítimo.
+
+El encuadre de la clínica debe considerar tres cuestiones iniciales que podrían influir en la comprensión de las demoras:
+
+| Pregunta de encuadre | Por qué es relevante para fundamentar la decisión |
+|---|---|
+| ¿Podría existir una secuencia de actividades o dependencias que limite el tiempo de resolución de las solicitudes (un posible camino crítico)? | Si determinadas tareas dependen unas de otras, podría haber una secuencia cuya duración condicionara el tiempo necesario para resolver solicitudes. Comprenderla ayudaría a orientar la indagación hacia esperas, dependencias o formas de coordinación relevantes. No sabemos si existe ese camino ni cuáles serían sus actividades. |
+| ¿Podrían variar el volumen o los tipos de solicitudes según el periodo? | Si hubiera variaciones recurrentes del volumen según el periodo, hablaríamos de una posible estacionalidad; observar diferencias en distintos momentos no basta por sí solo para establecerla. Una variación de la composición o la cantidad de solicitudes también puede importar al comparar circunstancias. Conviene distinguir estas posibilidades antes de interpretar una diferencia de demoras como mejora o deterioro del proceso. |
+| ¿Cómo podrían relacionarse la demanda, la capacidad y las restricciones del servicio? | La demanda representa las solicitudes que requieren atención, y la capacidad se refiere aquí a lo que puede gestionar el servicio bajo determinadas condiciones. Reglas, disponibilidad de personal u otros límites podrían influir en esa relación. Puede ser relevante comprender cómo se combinan estos factores sin asumir que falta capacidad, que hay recursos disponibles o que uno de ellos explica las demoras. |
+
+Estas preguntas no son resultados de un análisis ni una caracterización de la oportunidad. No estamos calculando un camino crítico, demostrando estacionalidad o estimando la demanda y la capacidad. Estamos identificando aspectos que podrían merecer indagación en función del propósito. Su importancia y las fuentes de conocimiento correspondientes se examinarán durante el descubrimiento; a medida que cambie nuestra comprensión, podríamos reconocer que alguna pregunta deja de ser prioritaria o que falta considerar otra.
+
+### Integrar el encuadre y comprobar su apertura
+
+Para formular el componente de propósito y decisión de un encargo podemos recorrer, con la profundidad que requiera el caso, las siguientes cuestiones:
+
+- ¿Qué suscita el trabajo: una necesidad, un reto, una aspiración o una petición que contiene ya una solución?
+- ¿Qué propósito tiene el sistema y qué funciones realiza? ¿Qué resultado se pretende mejorar o preservar y qué comprensión se busca obtener mediante el encargo?
+- ¿Qué pregunta de decisión permite aprovechar esa comprensión sin prescribir una respuesta ni desconocer decisiones y condiciones ya acordadas?
+- ¿Quién debe poder adoptar la decisión y qué preguntas de conocimiento podrían cambiarla? ¿Qué perspectivas o discrepancias podrían alterar el encuadre?
+
+Estas preguntas constituyen una práctica de razonamiento adaptable, no una secuencia obligatoria de acciones. Nos permiten comprobar, entre otras cosas, si hemos confundido el medio propuesto con un resultado, si hemos descartado la posibilidad de no intervenir sin justificación o si hemos ignorado alguna perspectiva relevante. Si distintos participantes discrepan acerca del resultado buscado o de la pregunta de decisión, debe hacerse visible esa diferencia para examinarla, no eliminarla mediante una formulación única impuesta.
+
+El propósito del trabajo, el encuadre inicial, la decisión a fundamentar, las perspectivas y condiciones pertinentes y las cuestiones pendientes pasan a formar parte de A1 Value Intent. En el [diseño integrado de VALUE](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039) y en sus [fichas maestras de artefactos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040) se desarrolla la función de ese registro. No se trata de elaborar ya el A1 completo en este apartado ni de resolver las incógnitas mediante una descripción detallada de la oportunidad. Durante SENSE, A2 desarrollará esa caracterización, sus observaciones, fuentes y preguntas de descubrimiento en relación con el propósito acordado, sin duplicar la orientación inicial. Si no hay acuerdo o autoridad suficientes para el trabajo propuesto, esa carencia debe seguir explícita.
+
+### Actividad formativa: reformular una petición de solución
+
+Considera la siguiente petición hipotética en la clínica ficticia: «Necesitamos implantar un nuevo sistema de coordinación para resolver las demoras».
+
+1. Identifica qué corresponde a una señal, una hipótesis o la propuesta de un medio.
+2. Distingue el propósito y las funciones del proceso de citas, el resultado deseado y el propósito del encargo, atendiendo a sus límites.
+3. Reformula qué decisión debe fundamentar el trabajo, dejando abierta la posibilidad de no intervenir y la identificación de la autoridad pertinente.
+4. Propón dos preguntas cuyo conocimiento podría cambiar el juicio, sin elaborar A2.
+
+**Respuesta razonada.** Las demoras motivan la preocupación, pero la interpretación de que proceden de una insuficiente coordinación sigue siendo una hipótesis; implantar un sistema de coordinación es el medio solicitado, no una explicación contrastada ni un resultado logrado.
+
+Al proceso administrativo se le puede atribuir el propósito de facilitar el acceso organizado a citas programadas. Sus funciones consisten en gestionar las solicitudes, priorizarlas conforme a reglas vigentes y asignar y comunicar citas. El resultado deseado es mejorar el acceso oportuno preservando calidad, seguridad, equidad y carga sostenible. El propósito del encargo consiste en comprender las demoras y fundamentar qué actuación, incluida ninguna por ahora, merece considerarse dentro de esos límites. Una pregunta de decisión admisible sería: «¿Qué actuación, si alguna, está justificada para mejorar ese acceso sin comprometer las condiciones que deben preservarse, o necesitamos investigar más?». La autoridad pertinente sigue por identificar.
+
+Dos preguntas que podrían cambiar ese juicio son si las demoras se concentran en determinadas circunstancias o periodos y dónde pueden existir relaciones relevantes entre demanda, capacidad y restricciones. Habría que aclarar qué información se necesita, el alcance pertinente y sus límites antes de obtenerla. Todavía no podemos concluir que el sistema de coordinación sea conveniente o inconveniente, ni que se haya autorizado una actuación. Si la preocupación estuviera formulada como una aspiración de facilitar el acceso a un servicio, el mismo razonamiento permitiría plantear el propósito y la decisión sin convertir automáticamente una solución propuesta en objetivo.
+
+Esta formulación nos permite avanzar, pero no determina por sí sola qué perspectivas deben estar presentes ni cómo se juzgará una mejora. En el siguiente apartado identificaremos a las personas y grupos para quienes importan las consecuencias de las posibilidades que examinemos.
 
 ## Referencias
 

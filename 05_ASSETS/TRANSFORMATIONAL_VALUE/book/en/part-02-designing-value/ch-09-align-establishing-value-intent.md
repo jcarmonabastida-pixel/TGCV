@@ -5,7 +5,7 @@ title: "ALIGN: Establishing Value Intent"
 language: en
 content_type: chapter
 status: draft
-version: 0.2
+version: 0.3
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -14,6 +14,7 @@ summary: "Develops value intent as a revisable orientation for value-constructio
 part: TV-P2
 chapter: TV-CH-09
 concepts:
+  - TV-TERM-002
   - TV-TERM-005
   - TV-TERM-010
   - TV-TERM-012
@@ -141,6 +142,104 @@ Consider two ways of framing the clinic's situation. The request in the first co
 **Reasoned answer.** Both framings could reveal unexpected information. The second explicitly keeps the explanation and possible solution open. It allows questions and their examination to be directed by the purpose, affected people and boundaries to agree, rather than concentrating the work on selecting and introducing a tool. Identifying an important omitted perspective could require reconsidering criteria, scope or representation of that group, with appropriate participation and authority. The entire intent would not have to change automatically. The hypothetical clinical-priority example shows why relevant questions or criteria may need examination without claiming a finding, an authorised intervention or a real outcome.
 
 ALIGN's contribution is to direct work without closing it down prematurely. To put this distinction into practice, we need to clarify the work's purpose and the decision question that gives rise to it. That is the subject of the next section.
+
+## 9.2 Defining the purpose and the decision to be supported
+
+The previous section showed that a concern does not itself determine what work should be undertaken. Formulating a [value intent](../../../glossary/en/value-intent.md) requires moving from what prompts interest to a purpose for the engagement and a decision worth supporting. To do so, we need to distinguish several levels.
+
+### Distinguishing the system's purpose from the engagement's purpose
+
+In [Chapter 1](../part-01-understanding-transformation/ch-01-thinking-in-systems.md#purpose-function-and-objectives), we distinguished the system's purpose, its functions, its objectives and the purpose of the analysis. This distinction has practical significance when framing work with VALUE.
+
+In the fictional clinic, let us take the administrative process for managing scheduled appointments as our [system of interest](../../../glossary/en/system-of-interest.md). We can attribute to it the purpose of enabling organised access to appointments. This is an interpretation of the process's reason for existing, not a declaration of the clinic's official mission. Its functions include receiving and registering requests, prioritising them under existing clinical rules, and allocating and communicating appointments. It can perform these functions without achieving satisfactory outcomes for everyone affected.
+
+The **purpose of the engagement**, by contrast, states why we undertake the work of understanding and deciding. Here we aim to understand the delays and substantiate what action, if any, would be appropriate to improve access. We are not seeking to replace the system's care-related purpose or acquire authority to diagnose, treat or modify clinical criteria.
+
+Keeping these purposes distinct helps us select which aspects of the system matter to the engagement. Resources and conditions influencing appointment management may include elements outside the administrative process that we need to understand, but that does not give us authority to change them. Section 9.5 will examine engagement scope in more detail.
+
+### Separating challenge, desired outcome and purpose of the work
+
+A concern, need or aspiration explains why an engagement may be worth considering, but it does not yet specify what is sought or what the work should contribute to a decision. In the clinic, complaints about delays and pending requests motivate the challenge. The desired outcome is improved timely access to appointments while safeguarding quality, safety, equity for patients with greater needs and a sustainable workload.
+
+When someone suggests introducing an appointment coordination tool, they are proposing a **means** of achieving an outcome. Improving timely access subject to those conditions expresses the **desired outcome**. Understanding the delays, the conditions that might influence them and the relevant perspectives in order to establish what action is warranted expresses the **purpose of the work**.
+
+The distinction has an important implication. If the engagement concluded that there was still insufficient justification to intervene, or that maintaining the current process was preferable, it could have fulfilled its purpose by providing useful knowledge for that decision. This would not establish that access to appointments had improved or that the intended value had been realised. The usefulness of the work for decision-making and the outcomes of a possible intervention need to be considered separately.
+
+The same reasoning applies to a positive aspiration. Making a service easier to access does not require us to presume that its current operation is deficient or that digitising it is the solution. The engagement may seek to understand what possibilities exist and which warrant examination.
+
+<!-- Planned placement for the approved bilingual conceptual figure: From system purpose to the decision question. Insert final artwork only after authorised production and inspection. -->
+
+### Formulating the decision question
+
+An engagement needs to clarify which decision it should support. Consider three ways of framing the clinic's question:
+
+- “Which coordination tool should we install?” immediately narrows the answer to choosing a tool, presuming that installing one is appropriate.
+- “Why are there delays?” opens up a necessary question of understanding, but does not itself specify the decision the clinic should make in light of possible answers.
+- “What action, if any, is justified to improve access without compromising the conditions to be safeguarded?” expresses the decision to be supported and the conditions that matter, without specifying the appropriate solution in advance.
+
+The third formulation allows us to use answers to questions of understanding. It retains different possible courses of action: further inquiry, intervention, consideration of a limited trial requiring its own authorisation, deferral or leaving the process unchanged for now. This is not about listing design alternatives before understanding what is plausible, but about identifying which kinds of decision remain legitimate within the engagement.
+
+In the clinic, it may be appropriate to ask what change should be tried to improve access, as the [fictional clinic appointment-access case](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041) suggests. But that question makes sense when there is justification for considering a trial. In the initial framing, the decision is more open: we do not yet know whether a trial, another kind of intervention, further inquiry or retaining the process unchanged is warranted. No permission to act can be inferred from the wording of the question. The authority to make the decision also needs to be identified. Expressing a need or sponsoring an initiative does not in itself confer that authority.
+
+This does not mean every decision must remain open indefinitely. Some engagements may be bounded by a legitimately adopted prior decision or binding requirement. For example, if an intervention must preserve existing prioritisation rules, it makes little sense to present changing those rules outside the mandate as an available alternative. What matters is making explicit what has been decided, who has decided and why, which conditions are binding and what scope for inquiry and decision remains. A preference or unagreed proposal must not be treated as an unavoidable requirement.
+
+For the guiding case, we can organise the distinctions as follows. The table develops the preliminary framing without attributing agreements, outcomes or decisions not established in the source.
+
+| Dimension | Illustrative formulation for the clinic | What it does not imply |
+|---|---|---|
+| Attributed purpose of the system of interest | Enable organised access to scheduled appointments. | That this is a declared institutional mission. |
+| System function | Receive and register requests, prioritise them under existing rules, assign and communicate appointments. | That the administrative process has authority to change priorities or clinical decisions. |
+| Motivating challenge or signal | Complaints about delays and pending requests; suspected insufficient coordination. | An established cause or magnitude of delays. |
+| Desired outcome and conditions to safeguard | Improve timely access to appointments while safeguarding quality, safety, equity for patients with greater needs and a sustainable workload. | An agreed baseline, indicator, acceptance threshold or commitment to an outcome. |
+| Purpose of the engagement | Understand the delays, which conditions and perspectives matter, and whether justified possibilities for improvement exist, so the clinic can ground its next decision. | An obligation to build a tool, diagnose patients or automatically carry out a trial. |
+| Decision question | What action, if any, is justified to improve timely access to appointments without compromising quality and safety, disadvantaging patients with greater needs, or creating disproportionate workload, or do we need further inquiry before deciding? | A selected option, a passed decision gate, a mandate or permission to act. |
+| Authority and initial information needs | Identify the competent decision authority and determine what remains unknown about delays, their conditions, demand, capacity, possible constraints and information quality and availability. | An appointed authority, collected evidence, causality or permission to access real patient data. |
+
+### Clarifying why we need to understand
+
+The decision question helps us determine what information we need. In the clinic, we want to know which differences in access matter for different groups, under which conditions delays might occur and what reference would subsequently allow us to judge whether a proposal addresses the desired outcomes. Without sufficient knowledge about these matters, a decision to change the process might not be justified.
+
+We do not have to understand every activity and relationship in the system in equal detail. Which information matters depends on the decision to be supported and its consequences and conditions. Formulating initial questions helps bound a proportionate inquiry, identify uncertainties that could prevent a decision, and later examine what sources are relevant and what access to them would be legitimate.
+
+The clinic's initial framing needs to consider three questions that could matter to an understanding of the delays:
+
+| Framing question | Why it matters for the decision |
+|---|---|
+| Might there be a sequence of activities or dependencies that limits the time needed to resolve requests (a possible critical path)? | If certain tasks depend on one another, there may be a sequence whose duration governs the overall time needed to resolve requests. Understanding it could direct inquiry towards relevant waits, dependencies or coordination arrangements. We do not know whether such a path exists or which activities it would involve. |
+| Might request volume or types vary by period? | Recurrent variation in volume by period could indicate seasonality; observing differences at different times is not sufficient to establish it. Variations in the composition or quantity of requests may also matter when comparing circumstances. We need to distinguish these possibilities before interpreting a change in delays as improved or worsened performance. |
+| How might demand, capacity and service constraints be related? | Demand represents the requests requiring attention, while capacity here concerns what the service can manage under particular conditions. Rules, staff availability and other limits could influence this relationship. It may be relevant to understand how these factors interact without assuming a shortage of capacity, available resources or that one factor accounts for the delays. |
+
+These questions are not analytical findings or an opportunity characterisation. We are not calculating a critical path, establishing seasonality or estimating demand and capacity. We are identifying matters worth examining in relation to the purpose. Their importance and the relevant sources of knowledge will be examined during discovery. As understanding develops, some questions may become less pressing while others need to be added.
+
+### Integrating the framing and checking its openness
+
+To formulate the purpose and decision component of an engagement, we can explore the following questions to the depth the particular situation requires:
+
+- What prompts the work: a need, a challenge, an aspiration or a request that already contains a solution?
+- What is the system's purpose and what functions does it perform? Which outcome is sought or needs to be preserved, and what understanding should the engagement provide?
+- What decision question can use that understanding without prescribing an answer or disregarding decisions and conditions already agreed?
+- Who should be able to make the decision, and what unanswered questions could change it? Which perspectives or disagreements could affect the framing?
+
+These questions provide an adaptable reasoning practice, not a compulsory sequence of actions. They help us check whether a proposed means has been confused with an outcome, whether non-intervention has been excluded without justification, or whether a relevant perspective has been overlooked. If participants disagree about the desired outcome or decision question, that difference needs to be made visible for examination rather than erased by imposing a single formulation.
+
+The engagement purpose, initial opportunity framing, decision to support, relevant perspectives and conditions, and outstanding questions become part of A1 Value Intent. Its role is developed in VALUE's [integrated methodology design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) and [master artefact specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040). We are not yet completing A1 or resolving uncertainties by producing a detailed opportunity description. During SENSE, A2 will develop that characterisation, including observations, sources and discovery questions, in relation to the agreed purpose without duplicating the initial orientation. If sufficient agreement or authority for the proposed work is lacking, that gap needs to remain explicit.
+
+### Formative activity: reframing a solution request
+
+Consider the following hypothetical request in the fictional clinic: “We need to implement a new coordination system to solve the delays.”
+
+1. Identify what is a signal, hypothesis or proposed means.
+2. Distinguish the appointment process's purpose and functions, desired outcome and engagement purpose, taking account of its limits.
+3. Reframe the decision question while retaining the possibility of no intervention and unresolved authority.
+4. Propose two questions whose answers might change the judgement without drafting A2.
+
+**Reasoned answer.** The delays prompt concern, but the idea that they arise from insufficient coordination remains a hypothesis. Introducing a coordination system is the requested means, not a tested explanation or an achieved outcome.
+
+The administrative appointment process can be understood as seeking to enable organised access to scheduled appointments. Its functions include managing requests, prioritising them under existing rules and allocating and communicating appointments. The desired outcome is timely access while preserving quality, safety, equity and a sustainable workload. The engagement aims to understand the delays and establish what action, including none for now, warrants consideration within those limits. A legitimate decision question would be: “What action, if any, is justified to improve access without compromising the conditions to be preserved, or do we need further inquiry?” The relevant authority remains to be identified.
+
+Two questions that could change the judgement are whether delays concentrate in particular circumstances or periods, and where relationships between demand, capacity and constraints might be relevant. The information needed, pertinent scope and limits would need clarification before obtaining it. We cannot yet conclude whether introducing a coordination system would be appropriate or inappropriate, or that action has been authorised. If the concern were instead expressed as an aspiration to make service access easier, the same reasoning would help formulate the purpose and decision without automatically adopting a proposed solution as the objective.
+
+This framing allows work to develop, but it does not itself determine which perspectives need to be present or how improvement should be judged. The next section identifies the people and groups for whom the consequences of the possibilities under examination matter.
 
 ## References
 
