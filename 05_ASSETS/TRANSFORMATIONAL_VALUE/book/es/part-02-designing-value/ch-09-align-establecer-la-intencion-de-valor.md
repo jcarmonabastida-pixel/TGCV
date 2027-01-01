@@ -5,7 +5,7 @@ title: "ALIGN: establecer la intención de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.4
+version: 0.5
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -19,6 +19,9 @@ concepts:
   - TV-TERM-005
   - TV-TERM-010
   - TV-TERM-012
+  - TV-TERM-014
+  - TV-TERM-015
+  - TV-TERM-016
   - TV-TERM-028
   - TV-TERM-030
   - TV-TERM-031
@@ -33,7 +36,11 @@ prerequisites:
   - TV-CH-07
   - TV-CH-06
 references:
+  - TV-REF-009
+  - TV-REF-021
+  - TV-REF-022
   - TV-REF-023
+  - TV-REF-024
   - TV-REF-026
   - TV-REF-027
   - TV-REF-028
@@ -369,6 +376,166 @@ Una pregunta útil sería: «¿Podría un cambio que mejora el acceso en conjunt
 
 Identificar las perspectivas nos permite comprender mejor para quién importa el propósito y qué diferencias debemos tener en cuenta. En el siguiente apartado aprenderemos a expresar estas orientaciones mediante criterios de valor, resultados deseados y señales que permitan fundamentar el juicio sobre las alternativas.
 
+## 9.4 Criterios de valor, resultados deseados y su operacionalización
+
+La identificación de las partes interesadas y sus perspectivas nos proporciona una orientación necesaria, pero todavía insuficiente para juzgar las alternativas de transformación. En la clínica ficticia deseamos mejorar la oportunidad del acceso a las citas, preservar las condiciones asistenciales y evitar trasladar cargas desproporcionadas al personal. Antes de estudiar qué cambios podrían contribuir a ello necesitamos precisar qué aspectos importan, cómo podríamos examinarlos y en qué condiciones sería razonable emitir un juicio.
+
+### De las perspectivas a los criterios de juicio
+
+Un resultado deseado expresa aquello que se pretende mejorar o preservar, no la intervención mediante la cual se espera conseguirlo. En el [apartado 7.7](ch-07-comprender-la-construccion-de-valor.md#77-construir-evaluar-y-medir-valor-distinciones-necesarias) distinguimos medir y evaluar, así como los elementos que permiten fundamentar un juicio. Ahora los utilizaremos para construir criterios operables. En este contexto, **operacionalizar un criterio** consiste en especificar tanto cómo se obtendrá información pertinente sobre el aspecto que queremos juzgar como la manera en que se interpretará, teniendo en cuenta sus límites.
+
+| Elemento | Pregunta que debemos resolver |
+|---|---|
+| Propósito y perspectiva | ¿Por qué importa este juicio, para quién y en relación con qué decisión? |
+| Resultado deseado | ¿Qué cambio favorable se busca o qué condición se desea preservar? |
+| Criterio de juicio | ¿Qué aspecto del objeto interesa valorar en relación con ese resultado? |
+| Indicador o señal | ¿Qué propiedad representada o información permite examinar ese aspecto? |
+| Definición operacional y lectura o evidencia | ¿Qué observaremos, cómo, en qué unidades o categorías y en qué casos? ¿Qué dato o evidencia obtendremos conforme a esa definición? |
+| Referencia y horizonte | ¿Respecto a qué situación comparable y en qué periodo interesa formular el juicio? |
+| Regla de juicio, dirección y estatuto | ¿Cómo se interpretará la evidencia? ¿En qué sentido sería favorable un cambio? ¿Se trata de un objetivo, una preferencia o una condición obligatoria? ¿Procede establecer algún umbral? |
+| Fuente, calidad, responsabilidad y revisión | ¿De dónde procederá la información y qué cobertura y limitaciones tendrá? ¿Quién puede definir, verificar y acordar el criterio, y en qué circunstancias debe revisarse? |
+
+Por ejemplo, la oportunidad temporal de asignación de citas es un criterio que responde al resultado deseado de mejorar el acceso. La proporción de solicitudes no asignadas dentro de su plazo aplicable podría ser uno de sus indicadores. El porcentaje obtenido según la definición del indicador sería una lectura, no el juicio sobre la oportunidad ni una medida del valor construido. Para interpretar esa lectura habría que conocer las condiciones de comparación, la calidad de la información y la regla de valoración. Puede ser necesario utilizar varias señales para un criterio, y una misma señal puede informar varios criterios relacionados; no debemos contabilizar dos veces el mismo efecto.
+
+Las distinciones entre evaluación y medición, que ya examinamos con ayuda de las normas [ISO 56000](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-021) e [ISO 55000](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-022) en sus respectivos ámbitos de gestión de la innovación y de activos, resultan útiles también aquí. No se trata de trasladar esas normas a la clínica ni de exigir que toda evaluación sea numérica. Un criterio cualitativo necesita una definición y una regla explícitas, del mismo modo que uno cuantitativo requiere algo más que una fórmula.
+
+<!-- Ubicación prevista de la figura conceptual bilingüe aprobada: Del resultado deseado al criterio operable. Incorporar el arte final únicamente tras su producción e inspección autorizadas. -->
+
+### Referencias, reglas de interpretación y condiciones de aceptación
+
+Conviene distinguir la situación de referencia con la que se comparará una condición o resultado, la línea base —los datos de partida definidos y verificados cuando estén disponibles—, el nivel de rendimiento que deseamos alcanzar y el umbral que, si se justifica, establece una condición de juicio o aceptación. No podemos deducir uno de otro. Cumplir un umbral no demuestra una mejora respecto de la situación inicial; obtener una lectura menor que otra tampoco demuestra que las condiciones de comparación sean equivalentes.
+
+En el caso de las citas, el plazo interno aplicable a cada solicitud permitiría clasificar si se asignó a tiempo. El porcentaje de solicitudes fuera de plazo en una situación comparable proporcionaría una posible línea base. Otra cuestión distinta es qué porcentaje se considera deseable o aceptable y quién tiene autoridad para acordarlo. Ninguno de esos referentes debe inventarse cuando no lo conocemos.
+
+Recuperemos las distinciones del [apartado 1.8](../part-01-understanding-transformation/ch-01-pensar-en-sistemas.md#18-de-la-optimización-de-componentes-al-razonamiento-a-escala-de-sistema) y del [apartado 4.6](../part-01-understanding-transformation/ch-04-condiciones-relaciones-y-restricciones.md#46-restricciones-cuellos-de-botella-y-requisitos-en-competencia):
+
+- Una [restricción](../../../glossary/es/restriccion.md) limita las posibilidades del sistema o del trabajo.
+- Un [requisito](../../../glossary/es/requisito.md) aplicable establece una condición que debe satisfacerse. Cuando su cumplimiento es obligatorio para aceptar una alternativa, un mejor desempeño en otro aspecto no compensa su incumplimiento.
+- Un [objetivo de rendimiento](../../../glossary/es/objetivo-de-rendimiento.md) puede admitir diferentes grados de consecución que nos interesa valorar.
+- Una [preferencia](../../../glossary/es/preferencia.md) permite expresar qué características o resultados se consideran preferibles al comparar alternativas que satisfacen los requisitos aplicables, sin convertirla automáticamente en una exigencia de aceptación.
+
+En ingeniería de sistemas, el [manual de la NASA](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009) distingue criterios obligatorios y criterios que permiten apreciar mejoras en el análisis de decisiones. Esta distinción complementa nuestro razonamiento: antes de comparar alternativas necesitamos conocer el estatuto de los criterios, sin adoptar el procedimiento de la NASA como requisito de VALUE ni como norma asistencial. En la clínica, respetar las reglas clínicas vigentes y los límites de autoridad forma parte del encuadre. Las condiciones obligatorias específicas, sus fuentes y su modo de verificación deberán confirmarse. Si varias condiciones vinculantes resultan incompatibles, habría que examinar la situación, las alternativas y los límites pertinentes con la autoridad competente, no eliminar la incompatibilidad mediante una ponderación.
+
+### Formular los criterios iniciales de la clínica
+
+El [caso conductor](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-041) proporciona cinco orientaciones iniciales. La identificación de perspectivas del apartado anterior nos permite explicitar para quién importan y qué información necesitaríamos para desarrollarlas. La tabla propone una operacionalización didáctica revisable; no recoge acuerdos de una organización real ni valoraciones efectivamente realizadas.
+
+| Resultado o condición deseada | Criterio candidato y perspectivas pertinentes | Señal inicial y cuestiones por confirmar |
+|---|---|---|
+| Mejorar el acceso oportuno | Oportunidad de asignación en relación con las necesidades de los pacientes y el trabajo de gestión de citas. | Proporción de solicitudes evaluables sin asignación en plazo: definición de eventos, plazos, referencia, periodo y cobertura por confirmar. No mide la atención recibida ni la salud. |
+| No deteriorar el acceso de pacientes con prioridad clínica | Consecuencias para pacientes con distintas necesidades y prioridades conforme a reglas vigentes; perspectivas de pacientes y profesionales competentes. | Evidencia desagregada por las categorías aplicables, referencia comparable y regla de no deterioro por acordar. No establecer nuevos plazos ni categorías clínicas. |
+| Mantener la calidad y seguridad | Respeto de las condiciones y salvaguardas aplicables, con participación de quienes las conocen, verifican o experimentan sus consecuencias. | Identificar las reglas, el modo de verificar su cumplimiento y la autoridad pertinente. No compensar un incumplimiento obligatorio con mejora en otro criterio. |
+| Evitar una sobrecarga desproporcionada | Sostenibilidad de la carga por función y horizonte, considerando los posibles costes y riesgos para equipos y operación. | Registros pertinentes y perspectivas del personal, con desglose y contexto de demanda y capacidad. Precisar qué se consideraría desproporción y si existe algún límite vinculante. |
+| Conseguir una práctica sostenible y comprensible | Comprensión de tareas, responsabilidades y tratamiento de incidencias desde las perspectivas de quienes las realizan; sostenibilidad también desde recursos y carga. | Evidencia cualitativa de escenarios de trabajo, explicaciones y documentación pertinente, con una regla explícita. La comprensión por sí sola no demuestra sostenibilidad. |
+
+Las tres aplicaciones siguientes profundizan en cómo definir una señal cuantitativa, un criterio cualitativo y una salvaguarda. Las relaciones entre las distintas medidas, la verificación de fuentes y las capacidades del sistema se desarrollarán durante las etapas posteriores.
+
+### Ejemplo cuantitativo: oportunidad de asignación de citas
+
+Supongamos que deseamos disponer de una medida que informe si las solicitudes de cita se asignan oportunamente. No basta con indicar que calcularemos el porcentaje de retrasos: debemos saber qué solicitudes se cuentan, qué evento consideramos asignación y cuándo se considera que ha transcurrido su plazo. Excluir las solicitudes todavía pendientes podría ocultar precisamente una parte del problema que queremos comprender.
+
+| Campo | Especificación inicial propuesta |
+|---|---|
+| Propósito y perspectivas | Mejorar el acceso oportuno, atendiendo a pacientes y cuidadores, personal de gestión de citas y profesionales competentes en salvaguardas. |
+| Criterio | Oportunidad temporal de la asignación respecto al plazo interno aplicable a la solicitud. |
+| Indicador | Proporción de solicitudes elegibles evaluables que no se asignaron dentro del plazo aplicable. |
+| Unidad de análisis y cohorte | Una solicitud elegible de cita programada, registrada durante un periodo de entrada especificado y cuyo plazo aplicable haya transcurrido al punto de corte de observación. Confirmar elegibilidad, comienzo del cómputo, plazo y evento de asignación. Contar cada solicitud una vez; no confundir solicitudes con personas, visitas o tiempo hasta recibir asistencia. |
+| Numerador | Solicitudes evaluables de esa cohorte asignadas después del plazo o todavía pendientes al corte con plazo superado verificable. Una asignación dentro del plazo, incluido su límite si la regla aplicable lo admite, no se incluye. |
+| Denominador | Total de solicitudes elegibles evaluables de la cohorte cuyo plazo transcurrió al corte: asignadas a tiempo, asignadas tarde y pendientes verificablemente fuera de plazo. Distinguir las no elegibles, aquellas cuyo plazo todavía no transcurrió y las no evaluables. Informar sus cantidades, motivos de exclusión y cobertura; precisar el tratamiento de cancelaciones, duplicados, reclasificaciones y plazos no verificables. |
+| Unidad, cálculo y dirección | Porcentaje = 100 × numerador / denominador, si el denominador es positivo. Un porcentaje menor informa de mejor oportunidad temporal bajo definiciones y condiciones comparables, no de una mejora global. Si el denominador es cero o la información es insuficiente, el indicador no es evaluable; no se asigna automáticamente un 0 %. |
+| Referencia y horizonte | Condiciones comparables del proceso actual u otra situación pertinente, aún por documentar. Especificar periodo de entrada, seguimiento suficiente para el transcurso del plazo, fecha de corte y contexto de demanda y capacidad. El plazo individual no es la línea base del porcentaje. El ejemplo de cálculo tampoco lo es. |
+| Regla, objetivo y umbral | El plazo aplicable a cada solicitud determina su clasificación temporal. Debe acordarse por separado cualquier objetivo o umbral de evaluación o aceptación del porcentaje, cuando proceda, con las perspectivas y autoridad pertinentes. No se fija ninguno aquí. |
+| Fuente, calidad y cobertura | Registros autorizados de solicitudes, fechas, estados, plazo aplicable y asignación. Comprobar completitud, definiciones, consistencia y duplicidades, así como posibles diferencias de cobertura y datos faltantes por grupo y periodo. No inferir puntualidad cuando falta información ni acceder a datos personales sin autorización. |
+| Responsabilidad y revisión | La coordinación de citas podría contribuir a definir eventos y registros; el personal pertinente comprobaría las fuentes y calidad, y la autoridad competente acordaría criterios y límites. Sin nombramientos confirmados. Revisar si aparecen plazos o categorías diferentes, fuentes insuficientes, definiciones no comparables o perspectivas omitidas; registrar motivo, fuente, responsable y versión de A1. |
+
+La propuesta permite entender qué se mediría, pero no afirmar que la medición puede efectuarse con los registros disponibles. Tampoco proporciona el umbral de aceptación ni la línea base. Si cambia el plazo, la composición de una cohorte o la definición de asignación, habrá que comprobar si la comparación sigue siendo pertinente.
+
+**Comprobación de cálculo.** Para practicar exclusivamente la definición anterior, consideremos una cohorte inventada de 20 solicitudes elegibles cuyo plazo aplicable ya transcurrió al corte. Estas cantidades no proceden del caso conductor, no son una línea base de la clínica ni describen un resultado real o simulado de una actuación del caso.
+
+| Estado de las solicitudes en el ejercicio | Número | Tratamiento |
+|---|---:|---|
+| Asignadas dentro de plazo | 12 | Solo denominador. |
+| Asignadas tarde | 4 | Numerador y denominador. |
+| Pendientes con plazo superado verificable | 2 | Numerador y denominador. |
+| No evaluables: no se conoce de forma fiable si se asignaron a tiempo | 2 | Informar como desconocidas y examinar cobertura; no imputar cumplimiento ni incumplimiento. |
+| Total elegible de la cohorte | 20 | Referente para calcular la cobertura del ejercicio. |
+
+El numerador es 4 + 2 = 6 y el denominador evaluable es 12 + 4 + 2 = 18. El porcentaje para las solicitudes evaluables es:
+
+**6 / 18 × 100 ≈ 33,3 %** (redondeado a una decimal).
+
+La cobertura es 18 / 20 × 100 = 90 %. Dos solicitudes de la cohorte no pudieron evaluarse. Si contásemos solamente las solicitudes asignadas, obtendríamos 4 / 16 × 100 = 25 %, que responde a otra población y omite las pendientes con plazo superado verificable. Si dividiéramos seis entre veinte como si las dos desconocidas hubieran cumplido el plazo, mezclaríamos casos observados y no evaluados. El 33,3 % describe el subconjunto evaluable, no la proporción exacta de toda la cohorte; conocer la cobertura no garantiza que no exista sesgo.
+
+<!-- Ubicación prevista de la figura conceptual bilingüe aprobada: Contar correctamente: solicitudes evaluables, pendientes y desconocidas. Incorporar el arte final únicamente tras su producción e inspección autorizadas. -->
+
+Hemos obtenido una lectura hipotética aplicando una definición. No podemos afirmar si es favorable o aceptable: faltan una referencia y una regla de juicio acordadas, así como información sobre grupos, calidad, riesgos y salvaguardas. Tampoco se ha analizado una actuación de la que se pueda inferir una causa. El indicador no permite deducir el valor construido ni se incorpora esta lectura al A1 del caso.
+
+### Ejemplo cualitativo: comprensibilidad de la práctica
+
+Otro criterio del caso se refiere a que las personas puedan comprender y utilizar la práctica de gestión de citas. Una posible fuente de evidencia es examinar, con roles pertinentes, cómo explicarían qué hacer en un escenario de gestión de solicitudes. No estamos proponiendo un ensayo clínico, una prueba ya efectuada ni un método que requiera valorar numéricamente las respuestas.
+
+| Campo | Especificación inicial propuesta |
+|---|---|
+| Resultado y perspectivas | Una práctica comprensible por quienes gestionan citas: recepción, administración, coordinación y profesionales en las interfaces pertinentes. |
+| Criterio, señal y objeto | Comprensibilidad: claridad sobre la tarea, información necesaria, responsabilidades y forma de proceder o escalar una incidencia conforme a las reglas. Evidencia: explicación razonada de un escenario y examen de documentación y condiciones aplicables. |
+| Definición operacional | Establecer escenarios y condiciones comparables, participantes y preguntas comunes: ¿qué hay que hacer?, ¿con qué información y responsabilidad?, ¿cómo proceder si falta información o se necesita una decisión de otro rol? Conservar razones y diferencias entre roles. |
+| Regla descriptiva | **Comprensible en el escenario examinado:** evidencia razonada suficiente para reconocer tareas, responsabilidades, información y manera de proceder respetando límites. **Requiere aclaración:** dudas, contradicciones o diferencias relevantes que dificultan comprender la tarea o responsabilidad. **No evaluable:** evidencia, cobertura o circunstancias insuficientes. Estas categorías son juicios limitados al escenario, no una escala universal ni una condición obligatoria de aceptación. |
+| Referencia, horizonte y dirección | Práctica actual u otra referencia comparable por describir; horizonte en que se utilizaría la práctica y condiciones del escenario especificadas antes del examen. Favorecer la aclaración de ambigüedades relevantes, no aumentar artificialmente el número de respuestas favorables. |
+| Fuente, calidad y participación | Explicaciones u observaciones documentadas y fuentes aplicables; cobertura por rol, diferencias, representatividad y límites. No inferir comprensión general por la existencia de un manual, una opinión directiva o una persona que conoce el procedimiento. |
+| Responsabilidad y revisión | Acordar la definición con los roles pertinentes; el responsable del proceso podría facilitarla y las personas competentes verificar las reglas, sin nombramientos confirmados. Revisar ante cambios de tarea, interfaces, reglas, roles o dudas puestas de manifiesto. |
+
+Imaginemos que en un escenario hipotético una persona de recepción sabe cómo registrar una solicitud, pero no sabe a quién escalar una incidencia que requiere valoración clínica. Conforme a la regla propuesta, el aspecto examinado requiere aclaración. Esto nos indica dónde ampliar conocimiento, sin generalizar a todo el equipo ni declarar incumplida una regla clínica sin verificar cuál se aplica. Si no dispusiéramos de respuestas de los participantes pertinentes, registraríamos el juicio como no evaluable. La existencia de evidencia de comprensión no demuestra por sí misma adopción, sostenibilidad de carga, seguridad ni eficacia.
+
+### Ejemplo de salvaguarda: calidad, seguridad y acceso conforme a prioridad clínica
+
+El encuadre excluye modificar criterios clínicos de priorización o automatizar decisiones clínicas. Esto delimita el trabajo que se puede plantear. Debemos distinguir ese límite del posible requisito obligatorio de aceptación que resulte aplicable a una alternativa y del criterio de no deterioro del acceso de los pacientes con prioridad clínica, cuya formulación y estatuto concretos deben acordarse. No estamos estableciendo reglas clínicas nuevas.
+
+| Campo | Especificación inicial propuesta |
+|---|---|
+| Propósito y perspectivas | Preservar el acceso conforme a la prioridad clínica aplicable y a las reglas y salvaguardas de calidad y seguridad; pacientes, cuidadores y responsables competentes. |
+| Criterio y señal | Examinar el cumplimiento de las condiciones obligatorias aplicables y las diferencias relevantes de acceso por grupos. Posibles fuentes: reglas vigentes verificadas y evidencia de cumplimiento, datos desagregados de oportunidad y juicio de las personas competentes. |
+| Referencia, horizonte y regla | Identificar la condición de aceptación, fuente, aplicabilidad, responsabilidad, evidencia suficiente y momento de verificación. Precisar la regla de no deterioro respecto a una referencia comparable sin inventar margen o umbral clínico. Si falta definición o información suficiente, registrar pendiente o no evaluable; la ausencia de evidencia adversa no demuestra cumplimiento. |
+| Tratamiento decisorio | Una condición obligatoria aplicable no se compensa reduciendo el porcentaje global de demoras u obteniendo otra ventaja. Si no puede verificarse, no se declara admisible la actuación; si hay conflicto, revisar alcance, condiciones, alternativas o autoridad pertinente. |
+| Responsabilidad y revisión | Identificar y confirmar autoridad y responsables de salvaguardas, fuente de las reglas y condiciones de revisión ante cambios de información o contexto, sin suponer nombramientos o acuerdos. |
+
+Si hipotéticamente disminuyesen las demoras agregadas pero faltase cobertura de solicitudes con prioridad clínica y no estuviese comprobada una salvaguarda obligatoria, la mejora del indicador global no permitiría afirmar que la condición se cumple ni que todos los grupos se benefician. Habría que resolver las lagunas de definición y evidencia, considerar las consecuencias por grupo y recurrir a la autoridad competente. No afirmamos que se haya producido ninguna de esas circunstancias en la clínica.
+
+### Conservar la pluralidad de criterios y la distribución de consecuencias
+
+Al definir criterios operables estamos preparando las comparaciones posteriores. Necesitamos que cada criterio mantenga una definición, contexto, referencia, horizonte y dirección de valoración consistentes. Sin embargo, poder expresar dos resultados como porcentajes no los hace conmensurables; tampoco cabe sumarlos o promediarlos sin justificar qué representan y cómo se relacionan. Un criterio puede ser favorable y otro desfavorable, pero ello no demuestra por sí solo un compromiso inevitable entre objetivos. Debemos evitar contabilizar varias veces un mismo efecto y separar las condiciones obligatorias de objetivos y preferencias.
+
+En la formulación de criterios conviene conservar la información necesaria para examinar la [distribución del valor](../../../glossary/es/distribucion-del-valor.md). Por ejemplo, podríamos necesitar desagregar las demoras por necesidades y prioridades aplicables, examinar cambios en la carga por función y reconocer diferencias entre contextos y periodos, incluidos grupos que podrían no estar suficientemente representados. Las orientaciones de la [OCDE (2021)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-023) y del [Green Book](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-028), en sus ámbitos de evaluación de intervenciones y evaluación pública, ayudan a reconocer la importancia de esas diferencias. La información puede ser cualitativa, cuantitativa no monetaria o monetaria, según lo que sea pertinente y trazable; no hay obligación de convertir todos los efectos en dinero. Cuando no podamos desagregar de manera fiable y proporcionada, registraremos esa limitación, sin confundir la falta de datos con la inexistencia de diferencias.
+
+La [equidad](../../../glossary/es/equidad.md) requiere explicitar qué principios y criterios normativos se consideran pertinentes y qué circunstancias de las partes interesadas importan. La igualdad de porcentajes entre dos grupos no demuestra por sí sola que exista equidad. El enfoque de capacidades humanas de [Sen (1993)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-024) ofrece una perspectiva complementaria sobre el interés de las oportunidades y circunstancias de las personas en la valoración de su bienestar, no una identificación de esas capacidades con la accesibilidad de transformaciones de TGCV. En el caso, el principio orientador del caso es preservar el acceso de pacientes con mayores necesidades conforme a las reglas y salvaguardas pertinentes. No se admite simplemente que una ventaja agregada o una compensación hipotética equivalga a proteger a un grupo, ni que pueda compensar el incumplimiento de una condición vinculante.
+
+Los métodos de comparación integrada y de examen de compromisos y efectos distributivos se desarrollarán más adelante. Aquí necesitamos conservar la pluralidad y las condiciones de cada juicio, las perspectivas, preguntas de evidencia y desacuerdos, sin asignar todavía ponderaciones, agregaciones o una medida común del valor.
+
+### Documentar y revisar los criterios
+
+Los criterios iniciales forman parte de A1 Value Intent junto con la información que orienta el encargo. Para cada uno debemos registrar su procedencia y estado, la definición, referencias y condiciones conocidas, las responsabilidades pertinentes y las cuestiones que falta resolver. En la clínica, quedarían pendientes, entre otras, la confirmación de los plazos, la situación de comparación, los horizontes, las fuentes y su calidad, las responsabilidades y los límites de aceptación. No se incorporarían como lecturas del caso las cantidades del ejercicio anterior.
+
+No todos los campos tienen que estar resueltos definitivamente antes de comenzar a descubrir, siempre que sea posible delimitar y gestionar las incógnitas sin dar por comprobadas salvaguardas o acuerdos desconocidos. Las tablas de trabajo son soportes vinculados al mismo registro, no un artefacto adicional. El [diseño integrado de VALUE](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039) y sus [fichas maestras de artefactos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040) desarrollan la función de estos registros. El conocimiento obtenido al caracterizar la oportunidad y el sistema en A2 y A3 podrá fundamentar las revisiones; A5 conservará la evidencia pertinente cuando exista.
+
+Supongamos que al conocer mejor los registros descubrimos que una definición de evento no permite distinguir de manera comparable a los pacientes con prioridad clínica. Revisar la definición o buscar otras fuentes podría ser legítimo y necesario. Habría que documentar qué cambió, cuándo, por qué, con qué fuente y responsabilidad, preservar la definición anterior y explicitar si las lecturas resultantes son comparables. No sería legítimo mover retrospectivamente un umbral simplemente para que una lectura resulte favorable. Si no disponemos de evidencia suficiente, debemos reconocer que no podemos juzgar ese aspecto; en particular, no se considera satisfecha una salvaguarda obligatoria sin fundamento.
+
+### Actividad formativa: del criterio a un juicio fundamentado
+
+Utiliza exclusivamente el ejemplo inventado de las veinte solicitudes de este apartado: doce asignadas a tiempo, cuatro tarde, dos pendientes con plazo superado verificable y dos no evaluables.
+
+1. Distingue el resultado deseado, el criterio, el indicador, la lectura, la situación de referencia y la regla. Explica la diferencia entre el plazo individual y un objetivo o umbral agregado.
+2. Calcula el porcentaje evaluable y la cobertura. ¿A qué población pertenece la lectura y por qué cambia si se excluyen las solicitudes pendientes o se computan las desconocidas como cumplidas?
+3. Propón un criterio cualitativo para examinar una carencia de comprensión operativa, con evidencia, regla, referencia, horizonte, fuente, responsabilidad y condición de revisión.
+4. Si hipotéticamente una lectura agregada fuese favorable, pero faltase información de pacientes prioritarios o evidencia para verificar una salvaguarda obligatoria, ¿permitiría afirmar que la actuación es aceptable o que se ha construido valor? ¿Qué faltaría?
+5. Explica cómo conservarías las definiciones y los asuntos pendientes en A1 y cómo los revisarías si apareciera nueva información.
+
+**Respuesta razonada.** El resultado deseado es mejorar el acceso oportuno; el criterio es la oportunidad temporal de la asignación; el indicador, la proporción de solicitudes elegibles evaluables no asignadas a tiempo. La lectura es 33,3 % (6 / 18 × 100), con cobertura del 90 % (18 / 20). Se aplica la regla del plazo correspondiente a cada solicitud, pero el ejercicio no define una situación de referencia real o un umbral agregado acordado. La lectura corresponde a dieciocho solicitudes evaluables: excluir las dos pendientes verificables produciría el 25 % entre las dieciséis asignadas, mientras que tratar las dos desconocidas como a tiempo confundiría desconocimiento con cumplimiento.
+
+Una propuesta cualitativa podría examinar si los roles pertinentes comprenden cómo proceder cuando falta información en una solicitud. A partir de escenarios y una práctica comparable por describir, conservaríamos las explicaciones documentadas y sus diferencias por rol; en el horizonte de utilización previsto aplicaríamos una regla que distinguiera comprensión suficiente, necesidad de aclaración y falta de evidencia para el escenario. El responsable del proceso podría facilitar el examen y las personas competentes contrastar las reglas y responsabilidades, cuyos acuerdos seguirían pendientes. Revisaríamos la definición si cambiasen las tareas o apareciesen nuevas dudas. Una puntuación no es necesaria para fundamentar ese juicio.
+
+Ni un resultado agregado favorable ni una preferencia por una alternativa establecen que se satisfaga una salvaguarda obligatoria o que no se perjudique a un grupo insuficientemente representado. Necesitamos una referencia y regla pertinentes, información desagregada con cobertura suficiente y verificación de las condiciones aplicables por la autoridad competente. No decidiríamos compensar un requisito por la mejora del indicador. En A1 conservaríamos las definiciones, referencias pendientes, responsabilidades, fuentes y el motivo y fecha de cada revisión, sin modificar silenciosamente la regla para favorecer una conclusión. El ejercicio de cálculo no pasaría a ser evidencia de la clínica.
+
+Formular los criterios nos ayuda a comprender qué información se necesita y también plantea cuestiones sobre los límites del trabajo: ¿qué sistema y circunstancias debemos estudiar?, ¿qué restricciones delimitan las posibilidades y qué supuestos debemos confirmar? El apartado siguiente se ocupa de establecer ese alcance.
+
 ## Referencias
 
 - [VALUE — Diseño integrado del estándar metodológico](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-039). Documento metodológico interno no publicado.
@@ -379,3 +546,7 @@ Identificar las perspectivas nos permite comprender mejor para quién importa el
 - ISO (2010). [Guidance on social responsibility (ISO 26000:2010)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-027).
 - HM Treasury (2026). [The Green Book (2026)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-028).
 - HM Treasury & Evaluation Task Force (2026). [The Magenta Book: Central Government Guidance on Evaluation](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-030).
+- Hirshorn, S. R., Voss, L. D. y Bromley, L. K. (2016). [*NASA Systems Engineering Handbook*](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-009) (NASA/SP-2016-6105 Rev. 2). National Aeronautics and Space Administration.
+- ISO (2025). [Innovation management — Fundamentals and vocabulary (ISO 56000:2025)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-021).
+- ISO (2024). [Asset management — Vocabulary, overview and principles (ISO 55000:2024)](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-022).
+- Sen, A. (1993). [Capability and Well-Being](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-024). In M. C. Nussbaum & A. Sen (eds.), The Quality of Life, pp. 30–53. Oxford University Press.

@@ -5,7 +5,7 @@ title: "ALIGN: Establishing Value Intent"
 language: en
 content_type: chapter
 status: draft
-version: 0.4
+version: 0.5
 created: 2027-01-01
 updated: 2027-01-01
 authors: []
@@ -19,6 +19,9 @@ concepts:
   - TV-TERM-005
   - TV-TERM-010
   - TV-TERM-012
+  - TV-TERM-014
+  - TV-TERM-015
+  - TV-TERM-016
   - TV-TERM-028
   - TV-TERM-030
   - TV-TERM-031
@@ -33,7 +36,11 @@ prerequisites:
   - TV-CH-07
   - TV-CH-06
 references:
+  - TV-REF-009
+  - TV-REF-021
+  - TV-REF-022
   - TV-REF-023
+  - TV-REF-024
   - TV-REF-026
   - TV-REF-027
   - TV-REF-028
@@ -369,6 +376,166 @@ A useful question would be: 'Could a change that improves access overall have di
 
 Identifying perspectives helps us understand for whom the purpose matters and which differences need consideration. In the next section, we will learn to express these orientations through value criteria, desired outcomes and signals that help support judgements about alternatives.
 
+## 9.4 Establishing and operationalising value criteria and desired outcomes
+
+Identifying stakeholders and their perspectives provides necessary orientation, but is not yet enough to judge transformation alternatives. In the fictional clinic, we seek more timely access to appointments, preservation of clinical conditions and avoidance of disproportionate burdens on staff. Before studying what changes might contribute to those aims, we need to specify which aspects matter, how we could examine them and under what conditions a judgement would be justified.
+
+### From perspectives to judgement criteria
+
+A desired outcome expresses what we seek to improve or safeguard, not the intervention through which we expect to achieve it. In [Section 7.7](ch-07-understanding-value-construction.md#77-constructing-evaluating-and-measuring-value-necessary-distinctions), we distinguished measurement and evaluation and the elements that support a reasoned judgement. We now use them to construct operational criteria. In this context, **operationalising a criterion** means specifying both how relevant information about the aspect to be judged will be obtained and how it will be interpreted, taking its limitations into account.
+
+| Element | Question we need to resolve |
+|---|---|
+| Purpose and perspective | Why does this judgement matter, to whom and in relation to which decision? |
+| Desired outcome | What favourable change is sought or condition to be safeguarded? |
+| Judgement criterion | Which aspect of the object matters for evaluation in relation to that outcome? |
+| Indicator or signal | What represented property or information enables us to examine that aspect? |
+| Operational definition and reading or evidence | What will we observe, how, in which units or categories and in which cases? What datum or evidence will be obtained under that definition? |
+| Reference and time horizon | Against which comparable situation and over which period will the judgement be made? |
+| Assessment rule, direction and status | How will the evidence be interpreted? In which direction would a change be favourable? Is this an objective, a preference or a mandatory condition? Is a threshold appropriate? |
+| Source, quality, accountability and review | Where will the information come from and what coverage and limitations will it have? Who may define, verify and agree the criterion, and under what circumstances should it be revisited? |
+
+For example, the timeliness of appointment assignment is a criterion that relates to the desired outcome of improved access. The proportion of requests not assigned within their applicable deadline could be one of its indicators. The percentage obtained under that definition would be a reading, not a judgement of timeliness or a measure of value constructed. To interpret it, we would need to understand comparison conditions, the quality of information and the assessment rule. A criterion may require several signals, and one signal may inform several related criteria; the same effect should not be counted twice.
+
+The distinctions between evaluation and measurement already examined with help from [ISO 56000](../back-matter/bm-06-references-and-further-reading.md#tv-ref-021) and [ISO 55000](../back-matter/bm-06-references-and-further-reading.md#tv-ref-022) in their respective fields of innovation and asset management are helpful here too. This does not transfer those standards to the clinic or require every evaluation to be numerical. A qualitative criterion needs an explicit definition and rule, just as a quantitative criterion needs more than a formula.
+
+<!-- Planned placement for the approved bilingual conceptual figure: From desired outcome to an operational criterion. Insert final artwork only after authorised production and inspection. -->
+
+### References, interpretation rules and acceptance conditions
+
+We need to distinguish the reference situation against which a condition or outcome will be compared, the baseline — defined and verified starting information where available — the performance level we seek to achieve and a threshold which, where justified, establishes a condition for judgement or acceptance. None can be inferred from the others. Meeting a threshold does not demonstrate improvement relative to the starting situation; obtaining a lower reading than another does not establish that the comparison conditions are equivalent.
+
+In the appointments case, the internal deadline applicable to each request would enable us to classify whether it was assigned on time. The percentage of requests outside the deadline in a comparable situation would provide a possible baseline. A separate matter is what percentage is considered desirable or acceptable and who has authority to agree it. None of these references should be invented if it is unknown.
+
+Recall the distinctions from [Section 1.8](../part-01-understanding-transformation/ch-01-thinking-in-systems.md#18-from-component-optimisation-to-system-level-reasoning) and [Section 4.6](../part-01-understanding-transformation/ch-04-conditions-relations-and-constraints.md#46-constraints-bottlenecks-and-competing-requirements).
+
+- A [constraint](../../../glossary/en/constraint.md) limits the possibilities of the system or engagement.
+- An applicable [requirement](../../../glossary/en/requirement.md) specifies a condition to be satisfied. Where compliance is mandatory for accepting an alternative, better performance in another respect cannot offset failure to meet it.
+- A [performance objective](../../../glossary/en/performance-objective.md) may admit different degrees of achievement that matter for evaluation.
+- A [preference](../../../glossary/en/preference.md) expresses which characteristics or outcomes are considered preferable when comparing alternatives that meet the applicable requirements, without automatically turning it into an acceptance requirement.
+
+In systems engineering, the [NASA handbook](../back-matter/bm-06-references-and-further-reading.md#tv-ref-009) distinguishes mandatory criteria from those used to assess improvements in decision analysis. This complements our reasoning: before comparing alternatives, we need to establish the status of the criteria, without adopting NASA's procedure as a VALUE requirement or a clinical standard. In the clinic, respecting existing clinical rules and limits of authority is part of the framing. Specific mandatory conditions, their sources and means of verification still need confirmation. If several binding conditions prove incompatible, the situation, alternatives and relevant boundaries should be examined with the competent authority rather than removing the incompatibility through weighting.
+
+### Formulating the clinic's initial criteria
+
+The [guiding case](../back-matter/bm-06-references-and-further-reading.md#tv-ref-041) provides five initial orientations. The stakeholder perspectives identified in the preceding section help us make explicit to whom they matter and what information would be needed to develop them. The table proposes revisable didactic specifications; it neither records agreements reached in a real organisation nor reports assessments that have been performed.
+
+| Desired outcome or condition | Candidate criterion and relevant perspectives | Initial signal and matters to confirm |
+|---|---|---|
+| Improve timely access | Timeliness of assignment in relation to patients' needs and appointment-management work. | Proportion of assessable requests not assigned within deadline: event definitions, applicable deadlines, reference, period and coverage to confirm. Does not measure care received or health. |
+| Avoid worsening access for patients with clinical priority | Consequences for patients with differing needs and priorities under existing rules; patient and competent clinical perspectives. | Disaggregated evidence for applicable categories, comparable reference and a no-deterioration rule to be agreed. Do not establish new clinical time limits or categories. |
+| Maintain quality and safety | Respect for applicable conditions and safeguards, with the involvement of those who know, verify or experience their consequences. | Identify rules, means of verifying compliance and relevant authority. An improvement on another criterion cannot offset failure to meet a mandatory condition. |
+| Avoid disproportionate staff workload | Workload sustainability by role and time horizon, considering potential costs and risks to teams and operations. | Relevant records and staff perspectives, appropriately disaggregated and situated in the context of demand and capacity. Specify what would constitute disproportionate burden and whether a binding limit applies. |
+| Achieve a sustainable and comprehensible practice | Understanding of tasks, responsibilities and responses to issues from the perspectives of those who perform them; sustainability also considered in terms of resources and workload. | Qualitative evidence from work scenarios, accounts and relevant documentation, with an explicit rule. Comprehension alone does not demonstrate sustainability. |
+
+The next three applications explore how to define a quantitative signal, a qualitative criterion and a safeguard in more depth. Relationships among measures, verification of sources and system capabilities will be developed in later stages.
+
+### Quantitative example: timeliness of appointment assignment
+
+Suppose we want a measure that informs us about whether appointment requests are assigned in a timely way. Saying that we will calculate the percentage of delays is not enough: we need to understand which requests are counted, what event constitutes assignment and when a request's deadline has elapsed. Excluding requests that are still pending could conceal part of the very problem we seek to understand.
+
+| Field | Proposed initial specification |
+|---|---|
+| Purpose and perspectives | Improve timely access, attending to patients and carers, appointment-management staff and clinical professionals responsible for safeguards. |
+| Criterion | Timeliness of assignment relative to the internal deadline applicable to the request. |
+| Indicator | Proportion of assessable eligible requests not assigned within their applicable deadline. |
+| Unit of analysis and cohort | One eligible scheduled appointment request registered during a specified intake period and whose applicable deadline has elapsed at the observation cut-off. Confirm eligibility, start of the clock, deadline and assignment event. Count each request once; do not confuse requests with people, visits or time until care is received. |
+| Numerator | Assessable requests in that cohort assigned after the deadline or still pending at cut-off with missed deadline verifiable. Assignment within the deadline, including its boundary if the applicable rule permits, is not included. |
+| Denominator | Total assessable eligible requests in the cohort whose deadline has elapsed at cut-off: assigned on time, assigned late and verifiably pending beyond deadline. Distinguish ineligible requests, those not yet due and unassessable cases. Report counts, exclusion reasons and coverage; specify the treatment of cancellations, duplicates, reclassifications and unverified deadlines. |
+| Unit, calculation and direction | Percentage = 100 × numerator / denominator, if the denominator is positive. A lower percentage informs better timeliness under comparable definitions and conditions, not overall improvement. If the denominator is zero or information insufficient, the indicator is not assessable; do not automatically assign 0%. |
+| Reference and time horizon | Comparable conditions of the current process or another relevant situation, still to be documented. Specify intake period, sufficient follow-up for deadlines to elapse, cut-off date and demand and capacity context. The individual deadline is not the percentage baseline. Neither is the calculation example. |
+| Rule, objective and threshold | The applicable deadline determines the classification of each request's timeliness. Any objective or aggregate assessment/acceptance threshold must be agreed separately where appropriate, with the relevant perspectives and authority. None is set here. |
+| Source, quality and coverage | Authorised request records, dates, status, applicable deadline and assignment event. Check completeness, definitions, consistency and duplicates, as well as possible differences in coverage and missing data by group and period. Do not infer timeliness when information is missing or access real personal data without authorisation. |
+| Accountability and review | Appointment coordination could help define events and recording; relevant personnel would verify source and quality, and the competent authority agree criteria and limits. No confirmed appointments. Revisit when different deadlines or categories, inadequate sources, incomparable definitions or omitted perspectives emerge; record the reason, source, accountable role and A1 version. |
+
+The specification explains what would be measured but does not establish that the measurement can be made from available records. It provides neither an acceptance threshold nor a baseline. If the deadline, cohort composition or assignment definition changes, we must examine whether a comparison remains pertinent.
+
+**Calculation check.** Solely to practise the definition above, consider an invented cohort of 20 eligible requests whose applicable deadlines have elapsed at cut-off. These counts do not come from the guiding case, are not a clinic baseline and do not describe an actual or simulated outcome of an intervention in the case.
+
+| Request status in the exercise | Count | Treatment |
+|---|---:|---|
+| Assigned within deadline | 12 | Denominator only. |
+| Assigned late | 4 | Numerator and denominator. |
+| Still pending with verified missed deadline | 2 | Numerator and denominator. |
+| Unassessable: whether assignment occurred within deadline cannot reliably be established | 2 | Report as unknown and examine coverage; do not impute compliance or failure. |
+| Total eligible in cohort | 20 | Reference for calculating coverage in the exercise. |
+
+The numerator is 4 + 2 = 6 and the assessable denominator is 12 + 4 + 2 = 18. The percentage for assessable requests is:
+
+**6 / 18 × 100 ≈ 33.3%** (rounded to one decimal place).
+
+Coverage is 18 / 20 × 100 = 90%. Two requests in the cohort could not be assessed. If we counted assigned requests only, the result would be 4 / 16 × 100 = 25%, which refers to a different population and omits the verifiably overdue pending requests. Dividing six by twenty as if the two unknown cases had met their deadlines would mix observed and unassessed cases. The 33.3% describes the assessable subset, not the exact proportion for the entire cohort; knowing the coverage does not guarantee absence of bias.
+
+<!-- Planned placement for the approved bilingual conceptual figure: Counting correctly: assessable, pending and unknown requests. Insert final artwork only after authorised production and inspection. -->
+
+We have obtained a hypothetical reading by applying a definition. We cannot say whether it is favourable or acceptable: an agreed comparison reference and assessment rule are missing, as is information about groups, quality, risks and safeguards. Nor has an intervention been examined from which a cause might be inferred. The indicator does not establish value constructed, and we do not enter this reading in the case's A1.
+
+### Qualitative example: comprehensibility of the practice
+
+Another criterion in the case concerns whether people can understand and use the appointment-management practice. One possible source of evidence is to examine, with relevant roles, how they would explain what to do in a request-management scenario. We are not proposing a clinical trial, a test already conducted or a method requiring numerical scores for responses.
+
+| Field | Proposed initial specification |
+|---|---|
+| Outcome and perspectives | A practice understandable to those managing appointments: reception, administration, coordination and clinical professionals at relevant interfaces. |
+| Criterion, signal and object | Comprehensibility: clarity about the task, information needed, responsibilities and how to proceed or escalate an issue under applicable rules. Evidence: reasoned accounts of a scenario and examination of applicable documentation and conditions. |
+| Operational definition | Establish comparable scenarios and examination conditions, participants and shared questions: what needs to be done, with what information and responsibility, and what if information is missing or another role's decision is needed? Retain reasoning and differences by role. |
+| Descriptive rule | **Comprehensible in the examined scenario:** sufficient reasoned evidence to recognise tasks, responsibilities, information and how to proceed within relevant limits. **Requires clarification:** material doubts, contradictions or differences that hinder understanding a task or responsibility. **Not assessable:** evidence, coverage or circumstances are insufficient. These categories describe judgements bounded by the scenario, not a universal scale or a mandatory acceptance condition. |
+| Reference, horizon and direction | Current practice or another comparable reference to be described; the horizon over which practice would be used and scenario conditions specified before examination. Favour clarifying material ambiguities, not artificially increasing the number of favourable responses. |
+| Source, quality and involvement | Documented accounts or observations and applicable sources; coverage by role, differences, representativeness and limits. Do not infer general understanding from a manager's view, a manual or one knowledgeable person. |
+| Accountability and review | Agree the definition with relevant roles; the process owner could facilitate and competent people verify applicable rules, with no appointments confirmed. Revisit after changes to tasks, interfaces, rules or roles, or when doubts are revealed. |
+
+Imagine that in a hypothetical scenario a member of reception staff knows how to register a request but does not know to whom an issue requiring clinical assessment should be escalated. Under the proposed rule, the aspect examined requires clarification. This directs further inquiry without generalising to the entire team or declaring a clinical rule breached without verifying its applicability. If we lacked responses from relevant participants, the judgement would be recorded as not assessable. Evidence of comprehension does not by itself establish adoption, sustainable workload, safety or effectiveness.
+
+### Safeguard example: quality, safety and access according to clinical priority
+
+The framing excludes changing clinical prioritisation criteria or automating clinical decisions. This bounds the work that may be considered. We must distinguish that boundary from any applicable mandatory acceptance requirement for an alternative and from the no-deterioration criterion concerning access for patients with clinical priority, whose specific formulation and status remain to be agreed. We are not establishing new clinical rules.
+
+| Field | Proposed initial specification |
+|---|---|
+| Purpose and perspectives | Safeguard access in accordance with applicable clinical priority and quality and safety rules and safeguards; patients, carers and competent safeguard-responsible roles. |
+| Criterion and signal | Examine respect for applicable mandatory conditions and relevant differences in access between groups. Potential sources: verified current rules and compliance evidence, disaggregated timeliness information and assessment by competent people. |
+| Reference, horizon and rule | Identify the acceptance condition, source, applicability, accountability, sufficient evidence and point of verification. Clarify a no-deterioration rule relative to a comparable reference without inventing a clinical margin or threshold. If definition or sufficient evidence is missing, record pending or not assessable; absence of adverse evidence does not establish compliance. |
+| Decision treatment | An applicable mandatory condition is not offset by a reduced overall delay percentage or another advantage. If it cannot be verified, do not claim the action is admissible; if conditions conflict, revisit scope, conditions, alternatives or relevant authority. |
+| Accountability and review | Identify and confirm the competent authority and safeguard-responsible roles, source of rules and conditions for review as information or context changes, without assuming appointments or agreements. |
+
+If overall delays hypothetically fell but coverage of requests with clinical priority were missing and a mandatory safeguard had not been verified, the favourable aggregate indicator would not establish that the condition was met or that every group benefited. We would need to address gaps in definition and evidence, consider consequences across groups and involve the competent authority. We are not claiming that any such circumstances have occurred in the clinic.
+
+### Preserving plural criteria and the distribution of consequences
+
+By defining operational criteria we prepare for later comparisons. Each criterion needs consistent definition, context, reference, time horizon and direction of assessment. But expressing two outcomes as percentages does not make them commensurable; nor may they be added or averaged without justifying what they represent and how they relate. One criterion could be favourable and another unfavourable, but that does not in itself demonstrate an inevitable trade-off. Avoid double counting the same effect and keep mandatory conditions separate from objectives and preferences.
+
+When formulating criteria, preserve information needed to examine [value distribution](../../../glossary/en/value-distribution.md). For example, we may need to disaggregate delays by relevant needs and priorities, examine changes in workload by role and recognise differences across settings and periods, including groups that might be inadequately represented. Guidance from the [OECD (2021)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-023) and the [Green Book](../back-matter/bm-06-references-and-further-reading.md#tv-ref-028), in their respective domains of intervention evaluation and public appraisal, helps us recognise the importance of such differences. Information may be qualitative, non-monetary quantitative or monetary, depending on relevance and traceability; there is no obligation to convert every consequence into money. Where reliable and proportionate disaggregation is not possible, we record the limitation rather than confuse missing data with absence of differences.
+
+[Equity](../../../glossary/en/equity.md) requires making explicit the relevant normative principles and criteria and which circumstances of stakeholders matter. Equal percentages for two groups do not themselves establish equity. [Sen's (1993)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-024) human capability approach offers a complementary perspective on the significance of people's opportunities and circumstances in evaluating well-being; it does not identify those capabilities with accessibility of transformations in TGCV. In the case, the guiding principle is to safeguard access for patients with greater needs under relevant rules and safeguards. An aggregate advantage or hypothetical compensation cannot simply be regarded as protection of a group, nor can it offset failure to meet a binding requirement.
+
+Methods for integrated comparison, trade-offs and distributional effects will be developed later. Here we retain the plurality and conditions of each judgement, perspectives, evidence questions and disagreements, without yet assigning weights, aggregation or a common measure of value.
+
+### Documenting and revising criteria
+
+Initial criteria belong in A1 Value Intent alongside the information that orients the engagement. For each criterion, record its provenance and status, definition, known references and conditions, relevant responsibilities and matters still to resolve. In the clinic these would include confirmation of deadlines, comparison situation, horizons, sources and quality, responsibilities and acceptance limits. Counts from the preceding exercise would not be recorded as case readings.
+
+Not every field must be definitively resolved before discovery begins, provided uncertainties can be bounded and managed without treating unknown safeguards or agreements as verified. Working tables are supports linked to the same record, not another artefact. The [integrated VALUE design](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039) and its [master artefact specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) develop the role of these records. Knowledge from characterising the opportunity and system in A2 and A3 may support revisions; A5 retains relevant evidence when it exists.
+
+Suppose that, as we understand the records better, we discover that an event definition does not allow clinically prioritised patients to be distinguished comparably. Revising the definition or seeking other sources might be legitimate and necessary. Document what changed, when, why, with which source and accountability, preserve the original definition and make clear whether resulting readings are comparable. It would not be legitimate to move a threshold retrospectively simply to make a reading favourable. If evidence is insufficient, we must recognise that we cannot judge that aspect; in particular, a mandatory safeguard is not regarded as satisfied without adequate grounds.
+
+### Learning activity: from a criterion to a reasoned judgement
+
+Use only the invented example of twenty requests in this section: twelve assigned on time, four late, two still pending with verified missed deadlines and two unassessable.
+
+1. Distinguish the desired outcome, criterion, indicator, reading, reference situation and rule. Explain the difference between the individual deadline and an aggregate objective or threshold.
+2. Calculate the assessable percentage and coverage. To which population does the reading refer, and why does it change if pending requests are excluded or unknown cases are counted as timely?
+3. Propose a qualitative criterion for examining a shortfall in operational understanding, with evidence, judgement rule, reference, horizon, source, accountability and review condition.
+4. If an aggregate reading were hypothetically favourable but information about clinically prioritised patients or evidence verifying a mandatory safeguard were missing, could we claim the action was acceptable or that value had been constructed? What would be missing?
+5. Explain how you would retain definitions and outstanding matters in A1 and how you would review them if new information emerged.
+
+**Reasoned response.** The desired outcome is improved timely access; the criterion is timeliness of assignment; the indicator is the proportion of assessable eligible requests not assigned on time. The reading is 33.3% (6 / 18 × 100), with coverage of 90% (18 / 20). The applicable deadline rule is used for each request, but the exercise establishes neither a real reference situation nor an agreed aggregate threshold. The reading concerns eighteen assessable requests: excluding the two verifiably pending requests would give 25% among the sixteen assigned, while treating the two unknown cases as timely would confuse lack of knowledge with compliance.
+
+A qualitative proposal might examine whether relevant roles understand how to proceed when information is missing from a request. Using scenarios and a comparable practice still to be described, we would preserve documented accounts and differences by role; over the planned period of use, apply a rule distinguishing sufficient understanding, need for clarification and insufficient evidence in the scenario. The process owner could facilitate the inquiry and competent people verify applicable rules and responsibilities, whose agreement would remain outstanding. Revisit the definition when tasks change or new uncertainties arise. A numerical score is not needed to substantiate that judgement.
+
+Neither a favourable aggregate outcome nor a preference for an alternative establishes that a mandatory safeguard is met or that an underrepresented group is not disadvantaged. Relevant reference and assessment rules, disaggregated information with adequate coverage and verification of applicable conditions by competent authority are needed. We would not decide to offset a requirement through improvement in the indicator. In A1, retain definitions, unresolved references, accountabilities, sources and the reasons and dates of each review without silently modifying the rule to favour a conclusion. The calculation exercise would not become evidence about the clinic.
+
+Formulating criteria helps us understand what information is needed and also raises questions about the boundaries of the work: which system and circumstances should be examined, which constraints delimit possibilities and which assumptions need confirmation? The next section addresses how to establish that scope.
+
 ## References
 
 - [VALUE — Diseño integrado del estándar metodológico](../back-matter/bm-06-references-and-further-reading.md#tv-ref-039). Unpublished internal methodological document.
@@ -379,3 +546,7 @@ Identifying perspectives helps us understand for whom the purpose matters and wh
 - ISO (2010). [Guidance on social responsibility (ISO 26000:2010)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-027).
 - HM Treasury (2026). [The Green Book (2026)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-028).
 - HM Treasury & Evaluation Task Force (2026). [The Magenta Book: Central Government Guidance on Evaluation](../back-matter/bm-06-references-and-further-reading.md#tv-ref-030).
+- Hirshorn, S. R., Voss, L. D., & Bromley, L. K. (2016). [*NASA Systems Engineering Handbook*](../back-matter/bm-06-references-and-further-reading.md#tv-ref-009) (NASA/SP-2016-6105 Rev. 2). National Aeronautics and Space Administration.
+- ISO (2025). [Innovation management — Fundamentals and vocabulary (ISO 56000:2025)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-021).
+- ISO (2024). [Asset management — Vocabulary, overview and principles (ISO 55000:2024)](../back-matter/bm-06-references-and-further-reading.md#tv-ref-022).
+- Sen, A. (1993). [Capability and Well-Being](../back-matter/bm-06-references-and-further-reading.md#tv-ref-024). In M. C. Nussbaum & A. Sen (eds.), The Quality of Life, pp. 30–53. Oxford University Press.
