@@ -5,9 +5,9 @@ title: "ALIGN: establecer la intención de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.11
+version: 0.12
 created: 2027-01-01
-updated: 2027-01-01
+updated: 2027-01-02
 authors: []
 reviewers: []
 summary: "Desarrolla la intención de valor como orientación revisable del esfuerzo de construcción de valor, integrando propósito, perspectivas, criterios, alcance, responsabilidades, A1 y aceptación del encargo."
@@ -1210,12 +1210,6 @@ Si cambian las condiciones de trabajo, el acceso o el alcance del posible encarg
 
 Como autoevaluación, comprueba que distingues los cambios de conocimiento, condición, criterio, referencia y resultado; justificas qué se conserva o revisa; preservas las salvaguardas y la comparabilidad; mantienes identidad, versiones, estado, razones, responsabilidades y autoridad; y examinas dependencias sin inventar registros ni inferir autorización o G0 superada.
 
-### De la intención de valor al descubrimiento de la oportunidad
-
-Alinear la intención de valor permite establecer qué queremos comprender, para quién y con qué criterios y condiciones podremos juzgar las posibilidades. No nos dice todavía qué oportunidad merece atención ni qué la explica. La intención y los acuerdos que orientan el trabajo pueden revisarse cuando la comprensión del sistema o sus circunstancias lo requieran.
-
-El siguiente capítulo desarrolla SENSE: cómo examinar las señales, necesidades y preguntas iniciales para caracterizar una oportunidad de valor en su contexto. El trabajo se desarrolla dentro del mandato pertinente, conservando explícitos los límites, fuentes, supuestos e incertidumbres que puedan requerir revisar el encuadre.
-
 ## Ejercicio de aplicación
 
 ### De una solución solicitada a una intención de valor acordable
@@ -1349,6 +1343,56 @@ Contrasta tu respuesta con la solución razonada y utiliza «argumentado», «po
 | 9.9 | ¿La advertencia genera revisión razonada de fuente y mandato, preserva identidad, historial, revisión competente y dependencias sin afirmar efectos no observados ni nueva autorización? |
 
 Comprueba también los cinco criterios de calidad de A1: reto sin solución presupuesta, encuadre inicial sin sustituir el futuro A2, identificación de quién define valor y quién puede resultar afectado, criterios claros para orientar la comparación posterior y restricciones y desacuerdos visibles. Considerarlos no permite declarar por sí solo que G0 se ha superado.
+
+## Síntesis: orientar la construcción de valor a partir de una intención revisable
+
+¿Qué valor buscamos, para quién, bajo qué condiciones y qué decisión debe fundamentar nuestro trabajo? Responder a estas preguntas permite dar sentido a un esfuerzo de construcción de valor antes de comprometerse con una solución. Distinguir el propósito del sistema, las funciones que realiza, los resultados deseados y el propósito del encargo ayuda a transformar una necesidad, reto o aspiración en preguntas que merece la pena investigar. Una solución solicitada puede sugerir una posibilidad de actuación, pero no constituye por sí misma el objetivo. ALIGN establece una orientación revisable y las condiciones de gobernanza del trabajo, sin predeterminar qué explica la situación, dónde está la oportunidad o si es conveniente intervenir.
+
+Esa orientación necesita reconocer el carácter contextual del valor. Un mismo cambio puede tener consecuencias distintas para quienes utilizan un servicio, participan en su prestación, aportan recursos, evalúan sus resultados o soportan sus costes y riesgos. Las perspectivas no son necesariamente coincidentes y pueden depender de referencias y horizontes diferentes. Hacer visibles las personas y grupos poco representados, sus posibles discrepancias y las responsabilidades de quienes contribuyen a establecer los criterios permite identificar qué hay que comprender y acordar. La influencia de un actor no determina por sí sola la legitimidad o prioridad de su perspectiva.
+
+Para que una aspiración pueda orientar decisiones posteriores, necesitamos precisar cómo se juzgarán los resultados. Definir los criterios de valor, las señales que permiten observarlos, sus referencias, horizontes, fuentes y reglas de valoración hace posible examinar las propuestas y, cuando existan, los resultados observados. Un indicador no representa por sí solo todo el valor. Una mejora agregada puede ocultar un deterioro para ciertos grupos y no compensa el incumplimiento de una salvaguarda no negociable. Si no existen condiciones suficientes para una comparación fundada, esa limitación debe permanecer explícita. No es necesario imponer una escala común, monetizar los resultados o asignar ponderaciones universales para reconocer su relevancia.
+
+Saber qué se pretende comprender no equivale a delimitar qué se puede hacer. La frontera del sistema de interés organiza el análisis sin eliminar sus relaciones con el entorno. El alcance del encargo precisa qué trabajo se propone, bajo qué supuestos, restricciones, recursos y condiciones, mientras que el mandato determina qué actuaciones están autorizadas. Patrocinar una iniciativa, responder del reto, facilitar el trabajo, participar, aportar y verificar información, decidir y autorizar son responsabilidades diferentes, aunque puedan coincidir en una misma persona. Aclararlas permite tratar discrepancias y evitar que el deseo de mejorar una situación o la disponibilidad de recursos se conviertan en permisos implícitos.
+
+A1 Value Intent conserva la orientación y sus fundamentos en un único registro, con identidad, procedencia, versión, criterios, límites, responsabilidades, acuerdos y cuestiones abiertas. La calidad del registro permite examinar lo formulado, pero no sustituye el acuerdo de quienes tienen competencia para adoptarlo. G0 examina si existen acuerdos suficientes sobre reto, alcance, responsable, participantes y condiciones de trabajo para el encargo concreto. Las causas aún desconocidas pueden ser precisamente el objeto de una indagación legítima; las carencias materiales de acuerdo o autoridad pueden requerir aclarar, reformular, aplazar o bloquear el encargo, o decidir no aceptarlo. Aceptar un trabajo de descubrimiento no equivale a seleccionar una alternativa ni concede por inferencia autorización para desarrollar su diseño, preparar una prueba o ejecutarla.
+
+La coherencia del trabajo tampoco exige mantener invariable todo lo que se formuló inicialmente. La nueva evidencia, los cambios de contexto o la pérdida de fundamento de un supuesto pueden requerir reconsiderar criterios, referencias, alcance y acuerdos, pero no todo hallazgo exige modificar la intención. Conviene conservar lo que sigue justificado, explicitar qué se propone revisar y por qué, y distinguir una modificación de la forma de evaluar de un cambio observado en el sistema. Las revisiones del mismo A1 conservan sus fundamentos, versiones, responsables y estado; examinar selectivamente sus dependencias y reconsiderar los acuerdos pertinentes permite aprender sin borrar lo anterior ni ampliar automáticamente los permisos.
+
+La intención de valor aporta así una orientación común para estudiar las posibilidades de transformación y juzgar su relevancia, sin confundirlas con transformaciones realizadas o con valor construido. El A1 documenta esa orientación, no una oportunidad ya caracterizada, y G0 examina si el alcance y las demás condiciones del encargo están suficientemente acordados, no acredita sus resultados. Reconocer una posibilidad accesible o alcanzable tampoco demuestra que esté justificada o autorizada su realización. El trabajo posterior debe hacer explícito qué sabemos, qué necesitamos comprender y con qué criterios y condiciones podemos avanzar.
+
+### Preguntas de reflexión y transferencia
+
+Utiliza estas preguntas para conectar lo estudiado con situaciones de sistemas que conozcas. No tienen una única respuesta predeterminada. Justifica tus conclusiones distinguiendo propósito, perspectivas, criterios, referencias, condiciones y autoridad cuando corresponda. Considera si la información disponible es suficiente para la afirmación que haces y si la actuación cabe en el mandato. Puedes examinar situaciones cotidianas, de equipos u organizaciones sin compartir datos sensibles ni ejecutar cambios. No necesitas elaborar otro A1 completo ni resolver de nuevo el ejercicio.
+
+#### Del propósito a una orientación común
+
+1. En un sistema que conozcas, elige una solicitud de mejora que se haya formulado en términos de una solución. ¿Qué diferencias habría entre adoptar esa solución como objetivo y acordar primero qué valor se busca? ¿Qué preguntas nuevas podrían surgir y en qué caso sería razonable no intervenir?
+2. Una organización logra que un proceso cumpla su función con mayor rapidez. ¿Por qué eso no basta para concluir que se ha cumplido el propósito del encargo o construido valor? ¿Qué distinguirías entre función, resultado deseado, criterio de juicio y decisión que debe fundamentarse?
+3. Dos equipos comparten la misma aspiración, pero uno pretende decidir si merece la pena investigar y el otro pretende elegir ya una intervención. ¿Qué diferencias habría en las preguntas, condiciones y autoridad que necesitan explicitar? ¿Por qué la intención inicial no resuelve por sí sola ninguna de esas decisiones?
+
+#### Perspectivas, criterios y límites de comparación
+
+4. En un servicio que utilicen grupos con distintas necesidades, ¿cómo podría una mejora apreciada por el grupo más visible resultar poco valiosa o perjudicial para otro? ¿Cómo identificarías perspectivas ausentes sin confundir su falta de representación con ausencia de efectos?
+5. Supón que dos equipos utilizan el mismo indicador para juzgar un resultado, pero emplean referencias temporales o poblaciones distintas. ¿Qué puede significar una diferencia entre sus cifras y qué no? ¿Qué habría que hacer explícito antes de utilizarlas para comparar posibilidades de actuación?
+6. ¿Cómo distinguirías una preferencia que admite valorar ventajas y desventajas de una condición no negociable? Piensa en una situación en la que obtener un valor favorable en un indicador podría ocultar el incumplimiento de una salvaguarda. ¿Quién debería participar en definir y comprobar ambas?
+
+#### Delimitación del encargo, responsabilidades y acuerdo
+
+7. Elige un proceso de un sistema conocido que dependa de un recurso o servicio de su entorno. ¿Por qué delimitar la frontera del sistema de interés no permite ignorar esa dependencia? ¿Qué diferencias establecerías entre lo que conviene comprender, lo que el encargo incluye y lo que se está autorizado a modificar?
+8. Si quien patrocina una iniciativa posee recursos y expresa una preferencia, pero no tiene autoridad para comprometer una actuación que afectará a otros, ¿qué diferencia harías entre patrocinio, titularidad del reto, participación, decisión y autorización? ¿Cómo mantendrías visible un desacuerdo material?
+9. Compara una intención documentada de forma exhaustiva pero aún no acordada con una intención proporcionada cuyo mandato ha sido expresamente acordado y conserva preguntas abiertas. ¿Qué aporta cada documento a la comprensión? ¿Qué necesitarías examinar para fundamentar G0 sin confundir completitud con acuerdo ni incertidumbre con ausencia de mandato?
+
+#### Mantener el sentido del trabajo y preparar el descubrimiento
+
+10. Imagina que, durante una indagación, cambia una restricción de recursos y se identifica además una nueva necesidad de un grupo afectado. ¿Qué circunstancias podrían justificar mantener la intención, revisar solo determinadas condiciones o volver a acordar el alcance y los criterios? ¿Qué información y razones habría que conservar?
+11. Si cambia una referencia o un criterio de valoración después de que se hayan comparado alternativas, ¿por qué revisar el mismo A1 no permite sostener automáticamente que una alternativa sería mejor o que el trabajo anterior queda invalidado? ¿Qué vínculos, evidencias, decisiones y acuerdos pertinentes habría que examinar?
+12. Elige una intención de valor para un sistema que conozcas, sin prescribir solución. Aunque el propósito, las perspectivas, los criterios y las condiciones pertinentes estuvieran acordados, ¿qué seguirías sin saber acerca de dónde hay una oportunidad de construir valor? ¿Qué señales, necesidades o preguntas merece la pena examinar dentro de ese mandato, y qué no sería legítimo dar por demostrado todavía?
+
+### Hacia el capítulo 10
+
+Alinear la intención de valor permite establecer qué queremos comprender, para quién y con qué criterios y condiciones podremos juzgar las posibilidades. No nos dice todavía qué oportunidad merece atención ni qué la explica. La intención y los acuerdos que orientan el trabajo pueden revisarse cuando la comprensión del sistema o sus circunstancias lo requieran.
+
+El siguiente capítulo desarrolla SENSE: cómo examinar las señales, necesidades y preguntas iniciales para caracterizar una oportunidad de valor en su contexto. El trabajo se desarrolla dentro del mandato pertinente, conservando explícitos los límites, fuentes, supuestos e incertidumbres que puedan requerir revisar el encuadre.
 
 ## Referencias
 

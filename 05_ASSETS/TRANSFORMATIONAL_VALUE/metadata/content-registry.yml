@@ -2518,6 +2518,7 @@ content:
     # 2027-01-01: owner approved §9.7 (commit 3ffc2d8e2ccc5c510196b6a6ea816230afc1b7a9); paired v0.9 adds §9.8. Same 22 glossary terms and 12 references. One approved conceptual figure placement only; no artwork or ID. Review pending before §9.9.
     # 2027-01-01: owner approved §9.8 (commit 571450da8a766ee953c378aed34091f7cfc23c60); paired v0.10 adds §9.9. Same 22 glossary terms and 12 references. Table-based treatment as approved; no standalone artwork or ID. Review pending before the integrated activity and synthesis/reflection.
     # 2027-01-01: owner approved §9.9 (commit 7f6c0e9a1615d831dee257db6edea360d9c529e0); paired v0.11 adds the approved-design integrated application exercise. Same 22 glossary terms and 12 references; no new figure or artefact. Review pending before synthesis/reflection.
+    # 2027-01-02: owner approved the integrated exercise and reasoned solution (commit db177092af0ce01615559fe107563f26cfc8406c); paired v0.12 adds synthesis/reflection and relocates the approved transition verbatim to its sole closing position. Same 22 glossary terms and 12 references; no new figure. First textual draft complete, pending approval of closure and holistic editorial reread.
 
   - content_id: TV-CASE-001
     content_type: case_study

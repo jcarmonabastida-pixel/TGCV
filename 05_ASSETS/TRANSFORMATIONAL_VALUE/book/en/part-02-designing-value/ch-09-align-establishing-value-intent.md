@@ -5,9 +5,9 @@ title: "ALIGN: Establishing Value Intent"
 language: en
 content_type: chapter
 status: draft
-version: 0.11
+version: 0.12
 created: 2027-01-01
-updated: 2027-01-01
+updated: 2027-01-02
 authors: []
 reviewers: []
 summary: "Develops value intent as a revisable orientation for value-construction work, integrating purpose, perspectives, criteria, scope, accountability, A1 and engagement acceptance."
@@ -1210,12 +1210,6 @@ If working conditions, access or scope of the prospective engagement change, G0 
 
 For self-assessment, check that you distinguish changes in knowledge, condition, criterion, reference and outcome; justify what is retained or revised; preserve safeguards and comparability; retain identity, versions, status, grounds, accountability and authority; and examine dependencies without inventing records or inferring authorisation or G0 passed.
 
-### From value intent to opportunity discovery
-
-Aligning value intent establishes what we want to understand, for whom and according to which criteria and conditions possibilities can be assessed. It does not yet tell us which opportunity warrants attention or what explains it. The intent and agreements guiding the work can be revisited when understanding of the system or its circumstances warrants it.
-
-The next chapter develops SENSE: how to examine initial signals, needs and questions to characterise a value opportunity in context. Work proceeds within the relevant mandate, retaining explicit limits, sources, assumptions and uncertainties that may require reframing.
-
 ## Application exercise
 
 ### From a requested solution to a value intent that can be agreed
@@ -1349,6 +1343,56 @@ Compare your response with the reasoned solution and use “reasoned”, “to c
 | 9.9 | Does the warning trigger reasoned review of source and mandate, preserve identity, history, competent review and dependencies without asserting unobserved effects or new authority? |
 
 Also examine the five A1 quality criteria: challenge without a presumed solution; initial framing without replacing future A2; identifying who defines value and who may be affected; clear criteria for later comparison; and visible constraints and disagreements. Considering them does not by itself establish that G0 has been passed.
+
+## Synthesis: guiding value construction through a revisable intent
+
+What value are we seeking, for whom, under what conditions, and what decision should our work support? Answering these questions gives direction to a value-construction effort before committing to a solution. Distinguishing the system's purpose, the functions it performs, desired outcomes and the engagement's purpose helps turn a need, challenge or aspiration into questions worth investigating. A requested solution may suggest a possible action, but is not in itself the objective. ALIGN establishes a revisable orientation and conditions for governing the work, without predetermining what explains the situation, where the opportunity lies or whether intervention is warranted.
+
+That orientation needs to recognise the contextual nature of value. The same change may have different consequences for those who use a service, contribute to its delivery, provide resources, evaluate outcomes or bear costs and risks. Perspectives need not coincide and may depend on different references and horizons. Making underrepresented people and groups, potential disagreements and the accountabilities of those contributing to defining criteria visible helps identify what needs to be understood and agreed. An actor's influence does not in itself determine the legitimacy or priority of their perspective.
+
+For an aspiration to guide subsequent decisions, we need to specify how outcomes will be judged. Defining value criteria, observable signals, references, horizons, sources and assessment rules makes it possible to examine proposals and, where available, observed outcomes. An indicator alone does not represent the whole of value. Aggregate improvement may conceal deterioration for particular groups and does not compensate for breaching a non-negotiable safeguard. Where conditions for substantiated comparison are insufficient, the limitation must remain explicit. A common scale, monetisation of outcomes or universal weightings need not be imposed to recognise their significance.
+
+Knowing what we seek to understand is not equivalent to delimiting what we may do. The boundary of the system of interest organises analysis without eliminating its relationships with the environment. Engagement scope specifies what work is proposed, under which assumptions, constraints, resources and conditions, while the mandate determines which actions are authorised. Sponsoring an initiative, owning the challenge, facilitating the work, participating, contributing and verifying information, deciding and authorising are distinct accountabilities, even where they coincide in one person. Clarifying them helps address disagreements and avoids turning the desire to improve a situation or availability of resources into implicit permissions.
+
+A1 Value Intent preserves the orientation and its grounds in a single record, with identity, provenance, version, criteria, boundaries, accountability, agreements and open matters. Record quality supports examination of what has been formulated but cannot replace agreement by the competent parties. G0 examines whether challenge, scope, accountable owner, participants and working conditions are sufficiently agreed for the particular engagement. Unknown causes may be the very object of legitimate inquiry; material gaps in agreement or authority may require clarification, reframing, deferral or blockage, or a decision to decline the engagement. Accepting discovery work is not equivalent to selecting an option and does not confer inferred authorisation to develop its design, prepare a trial or execute it.
+
+Coherence of the work does not require everything initially formulated to remain unchanged, either. New evidence, changed context or loss of support for an assumption may warrant reconsidering criteria, references, scope and agreements, but not every finding requires intent to change. Retain what remains justified, make explicit what is proposed for revision and why, and distinguish a change to the way something is assessed from an observed change in the system. Revisions to the same A1 retain its grounds, versions, accountable roles and status; selectively examining its dependencies and reconsidering relevant agreements allows learning without erasing earlier work or automatically extending permissions.
+
+Value intent thus provides a common orientation for studying transformation possibilities and assessing their relevance, without conflating them with realised transformations or constructed value. A1 documents this orientation, not a fully characterised opportunity, and G0 examines whether the engagement's scope and other conditions are sufficiently agreed rather than establishing its outcomes. Recognising an accessible or reachable possibility also does not establish that its realisation is justified or authorised. Subsequent work needs to make explicit what we know, what we need to understand and under what criteria and conditions we can proceed.
+
+### Reflection and transfer questions
+
+Use these questions to connect what you have studied with familiar systems. They need not have a single predetermined answer. Justify your conclusions by distinguishing purpose, perspectives, criteria, references, conditions and authority where appropriate. Consider whether available information suffices for the claim you make and whether the action falls within the mandate. You may examine everyday, team or organisational situations without sharing sensitive data or implementing change. You do not need to prepare another complete A1 or solve the exercise again.
+
+#### From purpose to shared orientation
+
+1. In a system you know, choose an improvement request expressed as a solution. What differences would there be between adopting that solution as the objective and first agreeing what value is sought? What new questions might arise, and when might not intervening be reasonable?
+2. An organisation makes a process perform its function faster. Why is that insufficient to conclude that the engagement's purpose has been achieved or value constructed? How would you distinguish function, desired outcome, judgement criterion and decision to support?
+3. Two teams share the same aspiration, but one seeks to decide whether investigation is worthwhile and the other already seeks to select an intervention. What differences would there be in the questions, conditions and authority they need to make explicit? Why does initial intent alone settle neither decision?
+
+#### Perspectives, criteria and limits of comparison
+
+4. In a service used by groups with different needs, how might an improvement valued by the most visible group be of little value or harmful to another? How would you identify missing perspectives without treating lack of representation as absence of effects?
+5. Suppose two teams use the same numerical measure to assess an outcome but use different temporal references or populations. What might a difference in their figures mean, and what might it not mean? What should be explicit before using them to compare possible actions?
+6. How would you distinguish a preference that permits consideration of advantages and disadvantages from a non-negotiable condition? Think of a situation where obtaining a favourable indicator reading might hide a safeguard breach. Who should participate in defining and checking both?
+
+#### Engagement boundaries, accountability and agreement
+
+7. Choose a process in a familiar system that depends on an external resource or service. Why does bounding the system of interest not allow that dependency to be ignored? How would you distinguish what needs understanding, what the engagement covers and what may be modified under its authority?
+8. If an initiative's sponsor has resources and expresses a preference but lacks authority to commit to an action affecting others, how would you distinguish sponsorship, challenge ownership, participation, decision and authorisation? How would you keep a material disagreement visible?
+9. Compare an exhaustively documented but unagreed intent with a proportionate intent whose mandate has been expressly agreed and which retains open questions. What does each record contribute to understanding? What would you need to examine to substantiate G0 without confusing completeness with agreement or uncertainty with absence of mandate?
+
+#### Sustaining the work's purpose and preparing discovery
+
+10. Imagine that during an inquiry a resource constraint changes and a new need of an affected group is identified. What circumstances could justify retaining intent, revising only certain conditions or renegotiating scope and criteria? What information and reasoning should be retained?
+11. If a reference or assessment criterion changes after alternatives have been compared, why does revising the same A1 not automatically establish that an option would be better or that earlier work is invalid? Which relevant links, evidence, decisions and agreements need examination?
+12. Choose a value intent for a familiar system without prescribing a solution. Even if purpose, perspectives, criteria and relevant conditions were agreed, what would remain unknown about where an opportunity for value construction lies? Which signals, needs or questions would be worth examining within that mandate, and what would not be legitimate to treat as established yet?
+
+### Towards Chapter 10
+
+Aligning value intent establishes what we want to understand, for whom and according to which criteria and conditions possibilities can be assessed. It does not yet tell us which opportunity warrants attention or what explains it. The intent and agreements guiding the work can be revisited when understanding of the system or its circumstances warrants it.
+
+The next chapter develops SENSE: how to examine initial signals, needs and questions to characterise a value opportunity in context. Work proceeds within the relevant mandate, retaining explicit limits, sources, assumptions and uncertainties that may require reframing.
 
 ## References
 
