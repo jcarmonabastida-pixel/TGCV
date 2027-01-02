@@ -1,9 +1,9 @@
 # Capítulo 10 — Mapa de fuentes, alcance y reconciliación terminológica / Chapter 10 — Source map, scope and terminology reconciliation
 
 **ID:** TV-CH-10-SOURCE-MAP-001  
-**Versión:** 0.1  
+**Versión:** 0.2  
 **Fecha:** 2027-01-02  
-**Estado:** PROPUESTA PARA REVISIÓN DE DIRECCIÓN — preparación documental y terminológica; no redacción, no nuevo registro definitivo de términos, no publicación.  
+**Estado:** APROBADO POR DIRECCIÓN — mapa de fuentes y anclajes y orientación de §10.4; preparación del diseño didáctico autorizada. No redacción, altas terminológicas, cierre de transferencias ni publicación.  
 **Baseline:** `7b9fb1acead5bba0aa4f067efff6d41f45772dd7` — cierre editorial bilingüe de CH09, v0.14 approved.  
 **Capítulo:** 10 — SENSE: descubrir oportunidades de valor / SENSE: Discovering Value Opportunities.
 
@@ -154,6 +154,6 @@ Mantener C §5 en relación explícita con A1 de CH09. El problema no es todaví
 | Fuente crítica | Hanemann ecuaciones (4)–(5) en p.6 y contraste de p.21 localizados como fragmentos indexados; texto oficial Green Book y pasaje Sen recuperados. Suficientes para el ámbito acotado en §4; acceso directo íntegro a Hanemann no logrado en esta sesión, no se afirma lectura de todo el documento. Cualquier ampliación requiere comprobar su respaldo. |
 | Terminología | 48 parejas existentes; 25 pares comprobados por pertinencia preliminar. Sin cambios en términos, referencias o registro. |
 | Actividad final prevista | Variante de señales contradictorias: delimitar oportunidad, comparar perspectivas, separar evidencia/interpretación/hipótesis y disponibilidad/beneficios de uso, formular preguntas, elaborar A2 y razonar G1. Una ficha única y solución razonada; concretar tras aprobación del diseño. |
-| Próximo paso | Aprobar mapa y orientación de 10.4, después preparar objetivos de aprendizaje y diseño didáctico particular; tratamiento de ilustraciones, ejemplos, actividad/síntesis y relectura integral se verifican en puertas posteriores. |
+| Próximo paso | Mapa y orientación de 10.4 aprobados. Preparar objetivos de aprendizaje y diseño didáctico particular; tratamiento de ilustraciones, ejemplos, actividad/síntesis y relectura integral se verifican en puertas posteriores. |
 
-**Decisión solicitada:** aprobar el mapa de fuentes y anclajes y su orientación terminológica y económica para iniciar **diseño didáctico** de CH10. No autoriza redacción, nuevas entradas terminológicas, producción gráfica, modificación del caso/estándar, cierre de transferencias ni publicación.
+**Decisión de Dirección — 2027-01-02:** «Si» en respuesta a la solicitud de aprobación del mapa de fuentes y anclajes para comenzar el diseño didáctico del capítulo 10 (propuesta en commit `5cb025e2866d2fa8f8a2c18eba2f6e08bf054574`). Se aprueba el mapa y la orientación terminológica y económica de §10.4 para iniciar el diseño didáctico. No autoriza redacción, nuevas entradas terminológicas, producción gráfica, modificación del caso/estándar, cierre de transferencias ni publicación.
