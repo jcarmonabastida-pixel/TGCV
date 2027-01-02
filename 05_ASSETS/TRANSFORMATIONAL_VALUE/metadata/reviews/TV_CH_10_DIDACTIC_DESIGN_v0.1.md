@@ -1261,7 +1261,7 @@ No nuevas fuentes disciplinares: el razonamiento es cualitativo y deriva del cri
 
 **Control propuesto:** OA10.9 preservado; tres motivos de reconsideración L §4.2 más cambios de intención/mandato y condiciones de indagación; distinguir conocimiento, condiciones, criterio, alcance y cambio material, conservar salvaguardas; justificar aclaración, reformulación, aplazamiento y detención proporcional de una línea o de la exploración completa, atender consecuencias de no actuar sin atribuir valor; cursos no estados ni puertas; no inferir contrarios, causalidad, accesibilidad, alcanzabilidad, resultados, valor realizado o permisos; revisión selectiva y coherencia de A2 único, A1/G0, G1, A5 y otros registros existentes condicionados, preservar identidad, estado, versión/historial y fuentes en uso real, sin inventar fecha/responsabilidad/validación ni fabricar A3–A8; cuatro variantes clínicas independientes, anotación hipotética parcial y actividad independiente con solución razonada ES/EN, mantienen estado de C y no importan hallazgos posteriores, doce preguntas/seis hipótesis conservadas como referencia; tratamiento mediante tablas justificado, libro autocontenido enriquecido, transición intelectual a comprensión del sistema sin duplicar cierre ni adelantar CH11. 17 obligaciones OPEN.
 
-**Decisión de Dirección — 2027-01-02:** «Si» en respuesta a la solicitud de aprobación del diseño de 10.9 en commit `cd60e4812f2264a0c532af0570e89e4612979c1d`. Aprobadas cuatro variantes de reconsideración, anotación parcial de revisión, coherencia y trazabilidad, actividad y presentación mediante tablas sin nueva ilustración independiente. No autoriza manuscritos, producción gráfica, modificación de VALUE/caso/glosario/transferencias ni publicación. Siguiente unidad: diseño de la actividad integradora, síntesis, reflexión y cierre de CH10, con reconciliación del plan de ejemplos e ilustraciones según el flujo editorial aprobado.
+**Decisión de Dirección — 2027-01-02:** «Si» en respuesta a la solicitud de aprobación del diseño de 10.9 en commit `cd60e4812f2264a0c532af0570e89e4612979c1d`. Se aprueban las cuatro variantes de reconsideración, la anotación parcial de revisión, la coherencia y trazabilidad, la actividad y la presentación mediante tablas sin nueva ilustración independiente. No autoriza manuscritos, producción gráfica, modificación de VALUE/caso/glosario/transferencias ni publicación. Siguiente unidad: diseño de la actividad integradora, síntesis, reflexión y cierre de CH10, con reconciliación del plan de ejemplos e ilustraciones según el flujo editorial aprobado.
 
 ## 2.4 — Integrated examples and graphic plan / Plan integrado de ejemplos e ilustraciones
 
@@ -1444,9 +1444,9 @@ Las partes A y B forman parte del mismo registro ilustrativo; referencias intern
 
 #### D. Práctica económica separada / Separate economic practice
 
-Utilizar las definiciones de 10.4: (p_s) probabilidad supuesta; (C_s) disposición a pagar condicionada a conocer el estado s por la misma comparación; (C_{EP}) expectativa ex ante de disposiciones a pagar condicionadas ex post; (C_{EA}) precio de opción ex ante dado como supuesto independiente. No confundir valor esperado TGCV con la esperanza matemática. Notación LaTeX nativa en manuscritos ES/EN.
+Utilizar las definiciones de 10.4: $p_s$ probabilidad supuesta; $C_s$ disposición a pagar condicionada a conocer el estado s por la misma comparación; $C_{EP}$ expectativa ex ante de disposiciones a pagar condicionadas ex post; $C_{EA}$ precio de opción ex ante dado como supuesto independiente. No confundir valor esperado TGCV con la esperanza matemática. Notación LaTeX nativa en manuscritos ES/EN.
 
-| Estado / State | Probabilidad / Probability | (C_s) u.m. / MU | (p_s C_s) |
+| Estado / State | Probabilidad / Probability | $C_s$ u.m. / MU | $p_s C_s$ |
 |---|---:|---:|---:|
 | Menor necesidad / Lower need | 0,75 / 0.75 | 12 | 9 |
 | Mayor necesidad / Higher need | 0,25 / 0.25 | 60 | 15 |
@@ -1456,7 +1456,7 @@ $$C_{EP}=0.75(12)+0.25(60)=9+15=24$$
 
 $$OV_{SBG}=C_{EA}-C_{EP}=21-24=-3$$
 
-Identidad: (C_{EP}+OV_{SBG}=24-3=21=C_{EA}).
+Identidad: $C_{EP}+OV_{SBG}=24-3=21=C_{EA}$.
 
 **ES:** Aquí el precio de opción ex ante es tres unidades monetarias menor que la media de valoraciones condicionadas. El residual negativo no establece que conservar acceso carezca de valor, ni es coste de mantenimiento o pérdida realizada; ambas disposiciones a pagar son positivas y se refieren a una comparación estipulada. No sumar 24 y 21 (45): dos medidas alternativas de la misma comparación, no beneficios separados. Tampoco restar de nuevo 3 a 21. No se deduce 21 de los datos por estado: faltan preferencias/valoración coherente ex ante, por eso es un supuesto independiente. El signo puede variar; no extrapolar a todo el centro, no inferir disposición a pagar real, resultado o selección de alternativa. El cálculo no valora automáticamente los costes de disponibilidad y no es necesario monetizar otras perspectivas o salvaguardas.
 
