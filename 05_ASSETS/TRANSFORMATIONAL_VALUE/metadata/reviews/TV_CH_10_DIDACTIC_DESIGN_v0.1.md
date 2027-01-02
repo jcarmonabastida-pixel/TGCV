@@ -1,9 +1,9 @@
 # Chapter 10 — Didactic Design / Capítulo 10 — Diseño didáctico
 
 **ID:** TV-CH-10-DESIGN-001  
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 2027-01-02  
-**Status:** SOURCE MAP APPROVED BY OWNER; §§2.1–2.2 PROPOSED FOR OWNER REVIEW; NO MANUSCRIPT OR PRODUCTION AUTHORISATION.  
+**Status:** SOURCE MAP AND §§2.1–2.2 APPROVED BY OWNER; §2.3.1 (10.1) AND ITS VISUAL TREATMENT PROPOSED FOR OWNER REVIEW; NO MANUSCRIPT OR PRODUCTION AUTHORISATION.  
 **Baseline:** `071708c361396fbdbf0ff9eda6a890bf2d6fb2f5`; [source map / mapa de fuentes](TV_CH_10_SECTION_SOURCE_MAP_v0.1.md) v0.2, approved by Dirección («Si») on 2027-01-02.  
 **Governing documents:** [Detailed TOC](../../TRANSFORMATIONAL_VALUE_DETAILED_TOC_v0.1.md), [approved Part II structure](TV_PART_II_DETAILED_STRUCTURE_STABILISATION_v0.1.md), [conceptual programme](TV_PART_II_CONCEPTUAL_PROGRAMME_v0.1.md), [narrative continuity](TV_PART_II_NARRATIVE_CONTINUITY_v0.1.md), [editorial workflow](../../TRANSFORMATIONAL_VALUE_CONTENT_MODEL_EDITORIAL_WORKFLOW_v0.1.md), [transfer register](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), [Chapter 9 didactic design](TV_CH_09_DIDACTIC_DESIGN_v0.1.md), [source authority reconciliation](TV_VALUE_SOURCE_AUTHORITY_RECONCILIATION_v0.1.md).
 
@@ -23,7 +23,7 @@ The chapter develops SENSE as VALUE's opportunity discovery and contextualisatio
 
 **Progresión / Progression:** CH09 establece una intención de valor y las condiciones revisables del encargo; CH10 caracteriza la oportunidad; CH11 comprende el sistema relevante mediante A3. OA-II-04 es el objetivo principal: identificar y caracterizar oportunidades sin presuponer soluciones. OA-II-13 es transversal: aplicación de VALUE de forma integrada, iterativa y adaptada al contexto. TR06-03 tiene su destino primario en §10.4, con destinos secundarios previamente establecidos en §§7.2,12.5,14.3. Las 17 obligaciones se mantienen abiertas: diseñar no supone satisfacerlas. Los objetivos propuestos no redefinen VALUE ni TGCV.
 
-### Proposed learning objectives / Objetivos de aprendizaje propuestos
+### Approved learning objectives / Objetivos de aprendizaje aprobados
 
 Al finalizar el capítulo, el lector debería ser capaz de / By the end of the chapter, readers should be able to:
 
@@ -182,4 +182,105 @@ Mapa de dependencias de aprendizaje, no nuevo ciclo VCF, ni ilustración final. 
 
 ### 2.2.5 Decisión editorial / Editorial decision
 
-**Propuesta para Dirección:** aprobar propósito, nueve objetivos de aprendizaje (§2.1), programación conceptual e hilo conductor (§2.2) para comenzar el diseño particular de 10.1–10.9. Las secciones §2.3 (diseño particular con ilustraciones justificadas), §2.4 (plan integrado de ejemplos y gráficos), §2.5 (ejercicio), §2.6 (síntesis y reflexión) y §2.7 (verificación integral y autorización expresa de redacción) permanecen pendientes. Esta aprobación no adelanta el diseño de 10.4, no autoriza manuscritos, no modifica el registro de términos o de transferencias y no acredita G0/G1 o ejecución.
+**Decisión de Dirección — 2027-01-02:** «Si» en respuesta a la solicitud de aprobación de los objetivos de aprendizaje, programación conceptual e hilo conductor para comenzar el diseño particular de 10.1 (propuesta v0.1 en commit `201da96ddfa475c1220b56e7fd559b65f8856338`). Quedan aprobados propósito, nueve objetivos (§2.1), programación conceptual e hilo conductor (§2.2). Se autoriza desarrollar el diseño particular, empezando por 10.1, no se aprueban por anticipado los apartados, sus figuras, el plan de ejemplos, ejercicio, síntesis o manuscritos. Se conservan alcance, términos, transferencias y condiciones de autorización anteriores; no acredita G0/G1 o ejecución.
+
+
+## 2.3 Detailed section design / Diseño particular por apartado
+
+### 2.3.1 — §10.1 Señales, observaciones, necesidades y tensiones / Signals, observations, needs and tensions
+
+**Estado / Status:** PROPUESTA PARA REVISIÓN DE DIRECCIÓN — 2027-01-02. Gobernado por §§2.1–2.2 aprobados y [mapa de fuentes](TV_CH_10_SECTION_SOURCE_MAP_v0.1.md) §10.1. No es manuscrito ni autoriza cambios al caso, estándar o glosario.
+
+#### Propósito y evidencia / Purpose and learning evidence
+
+**ES:** Enseñar al lector a reconocer qué puede suscitar una indagación orientada por una intención de valor y a distinguir el contenido y el estatuto de una señal. El interés de SENSE no es acumular síntomas, sino desarrollar una comprensión inicial contextualizada que permita preguntar qué sucede, a quién afecta, por qué podría importar y qué falta para entenderlo. Diferenciar la observación directa del informe de otra persona, la interpretación o hipótesis explicativa, y la necesidad o tensión que requiere ser comprendida. Una señal puede invitar a indagar sin constituir prueba de una necesidad generalizada, su magnitud, causa o solución. También puede señalar una posibilidad nueva, no necesariamente una deficiencia.
+
+**EN:** Teach readers to recognise what may prompt inquiry guided by value intent and to distinguish a signal's content from its evidential status. SENSE is not about collecting symptoms, but developing an initial contextual understanding that allows readers to ask what is happening, who is affected, why it may matter, and what remains to be understood. Distinguish direct observation from someone else's report, interpretation or explanatory hypothesis, and the need or tension to be understood. A signal may warrant inquiry without demonstrating a widespread need, its magnitude, its cause or a solution. It may also point to a new possibility rather than a deficiency.
+
+**OA10.1 (aprobado, sin modificación):** Identificar e interpretar señales, observaciones, necesidades y tensiones de un sistema, distinguiendo lo observado, lo comunicado por otras personas y lo inferido, y reconociendo sus límites como fundamento para caracterizar una oportunidad. / Identify and interpret signals, observations, needs and tensions in a system, distinguishing what has been observed, what others have reported and what has been inferred, and recognising their limitations as a basis for characterising an opportunity.
+
+**Evidencia de aprendizaje / proposed evidence of learning:** Clasificar enunciados del escenario ficticio por naturaleza y alcance; formular una pregunta abierta ante una señal ambigua, sin convertir una queja en una causa demostrada. / Classify statements from the fictional setting by nature and scope; formulate an open question in response to an ambiguous signal without turning a complaint into an established cause.
+
+**Aportación adicional:** CH07 ya explicó necesidades, perspectivas, oportunidades y valor contextual; CH08 situó SENSE y A2 en VALUE; CH09 estableció la orientación revisable de la indagación y discutió la prescripción prematura de soluciones. Aquí el salto consiste en examinar cómo se construyen afirmaciones iniciales sobre la situación: distinguir contenido comunicado, observación, interpretación, necesidad y pregunta; asociarles fuente y alcance, sin repetir el ejercicio de encuadres de 9.1. 10.2 desarrollará la reformulación de una petición de solución; 10.3 profundizará en la escucha; 10.4 en hipótesis de oportunidad y valor; 10.5 en fuentes, incertidumbre y preguntas; 10.7 integrará A2.
+
+#### 1. Secuencia interna y tratamiento didáctico / Internal progression
+
+| Unidad interna ES / EN | Desarrollo propuesto y control de profundidad |
+|---|---|
+| Percibir desde una intención de valor / Noticing through the lens of value intent | Abrir con el contraste entre querer mejorar el acceso oportuno y saber realmente qué está sucediendo. A1 orienta qué señales podrían ser relevantes, pero no descarta otras perspectivas ni presupone G0 aceptada. SENSE contextualiza, no parte necesariamente de cero. Explicar por qué una queja, una acumulación de trabajo, una discrepancia o una capacidad emergente pueden suscitar preguntas, sin que demuestren un problema generalizado. |
+| Separar señal, fuente y afirmación / Distinguishing signal, source and claim | Enseñar: señal es un indicio que suscita atención por su posible relevancia; observación es una descripción de algo observado mediante un método y en condiciones identificables; testimonio o comunicación es lo que otra persona informa; interpretación es el sentido o explicación que atribuimos; hipótesis explicativa es una afirmación provisional contrastable; supuesto, una condición adoptada para razonar que requiere explicitarse y revisarse. Una señal puede ser una observación o un testimonio, o surgir de un contraste entre ambos: no son categorías mutuamente excluyentes. Registrar qué se afirma, de dónde procede, respecto de qué contexto, intervalo o grupo y qué sigue sin conocerse. Una queja recibida puede constatarse, sin que todo su contenido quede verificado. |
+| Necesidades y tensiones, sin identificar valor con señal / Needs and tensions without equating value with signals | Recuperar perspectiva, criterios y referencia. Una necesidad puede ser explícita o requerir comprensión; distinguir la experiencia o aspiración comunicada de lo que inferimos sobre ella. Una tensión expresa demandas, condiciones o consecuencias que pueden competir o requerir conciliación, no necesariamente una incompatibilidad demostrada. En la clínica, acceso oportuno, calidad, seguridad, equidad y carga sostenible orientan preguntas; no afirmar que efectivamente entren en conflicto, ni asignar pesos o priorizar. El contenido debe mostrar cómo los distintos grupos pueden señalar consecuencias diferentes. |
+| Formular preguntas sin convertirlas en conclusiones / Asking questions without treating them as conclusions | Explicar que una señal seleccionada por relevancia es motivo de investigación y no prueba causal o estimación de magnitud. Para cada señal, identificar fuente, contexto, a quién afecta o puede afectar y qué información permitiría precisar la situación; las explicaciones alternativas son posibilidades, no causas. Distinguir existencia de una queja, frecuencia de quejas y frecuencia real de demoras; la ausencia de quejas no prueba ausencia de dificultades y la frecuencia de reclamaciones no mide por sí sola el valor. Evitar la falsa dicotomía entre observación y relato: el testimonio puede ser evidencia pertinente de la experiencia comunicada, no necesariamente representativa o corroboración causal. Tratar cobertura y selección cualitativamente, sin adelantar técnicas de CH13. |
+| De la señal a una oportunidad abierta / From signal to an open opportunity | La oportunidad de valor ya definida en CH07 requiere contextualizar una posibilidad plausible de construir valor; no equivale a una señal ni a una petición de acción. Presentar cómo conservar la afirmación con su fuente, la interpretación diferenciada, la necesidad o tensión por comprender y preguntas abiertas. No convertir este ejercicio en nuevo artefacto ni duplicar A2. Cerrar preguntando cómo formular una oportunidad que siga siendo relevante si se descarta la primera interpretación o solución imaginada (10.2). |
+
+Las formulaciones anteriores son distinciones operativas para el aprendizaje, sustentadas en la separación de observaciones, testimonios, inferencias y supuestos de F §4. No son una taxonomía formal TGCV ni nuevas definiciones canónicas, no implican una secuencia lineal ni que todo testimonio sea de calidad inferior a toda observación.
+
+#### 2. Aplicación conductora y microactividad / Guiding application and formative task
+
+**Fuente y situación:** C §§2.1,3–5 (clínica ambulatoria ficticia), A1 borrador en CH09 y A2 ilustrativo aún no presentado íntegramente. Se conservan quejas por demora y solicitudes pendientes como antecedentes inventados, sospecha inicial de coordinación entre recepción, administración y equipo asistencial, distribución de demoras y disponibilidad/calidad de datos aún desconocidas. El objetivo es que el lector distinga clases de afirmaciones y su alcance, no demostrar que el proceso falla o decidir cómo modificarlo.
+
+| Enunciado que se examina ES / EN | Naturaleza, fuente y alcance | Pregunta que permite avanzar ES / EN |
+|---|---|---|
+| Se reciben quejas por demoras en la asignación de citas. / Complaints are received about delays in appointment allocation. | Antecedente del escenario ficticio C §§2.1 y 5. Señal basada en quejas; se conoce su existencia en el relato, no número, distribución, duración de las demoras ni representatividad. | ¿En qué etapas y para qué solicitudes se producen las demoras que importan a las personas afectadas? / At which stages and for which requests do delays that matter to affected people arise? |
+| Hay solicitudes que permanecen pendientes. / Some requests remain pending. | Síntoma del escenario C §2.1; no se ha recuperado ni analizado un registro real y no todo pendiente implica demora fuera del plazo pertinente. No asumir volumen, etapas o causas. | ¿Dónde se acumulan las solicitudes pendientes y cómo se relacionan los tiempos y estados con el plazo de referencia? / Where do pending requests accumulate, and how do timing and status relate to the reference timeframe? |
+| La dirección sospecha una coordinación insuficiente. / Management suspects insufficient coordination. | El hecho narrativo es que existe la sospecha; su contenido es interpretación provisional, no hecho observado sobre la causa. C §§2.1,5. | ¿Qué otras explicaciones podrían ser compatibles con las señales y qué información permitiría distinguirlas? / What other explanations might be consistent with the signals, and what information would help distinguish them? |
+| Mejorar el acceso oportuno preservando calidad, seguridad, equidad y carga sostenible. / Improve timely access while preserving quality, safety, equity and sustainable workload. | Orientación de valor del borrador A1 (C §4), no resultado medido ni tensión empíricamente comprobada. Puede orientar qué consecuencias interesa comprender y qué salvaguardas deben mantenerse. | ¿Qué necesidades o consecuencias pueden diferir según las personas afectadas y qué desconocemos de esas diferencias? / Which needs or consequences may differ across affected people, and what do we not yet know about those differences? |
+
+**Pregunta formativa ES:** Un lector afirma: «Las quejas demuestran que la coordinación es la causa de las demoras». ¿Qué dos afirmaciones de distinto estatuto está confundiendo? ¿Qué puede concluir, qué no y qué pregunta formularía para continuar?
+
+**EN:** A reader says: “The complaints demonstrate that coordination is causing the delays.” Which two claims of different evidential status are being conflated? What may the reader conclude, what may they not conclude, and what question would they ask next?
+
+**Solución razonada ES:** En el escenario, la existencia de quejas está estipulada y la coordinación insuficiente es una sospecha explicativa. La primera justifica examinar una experiencia comunicada; no demuestra la magnitud ni la explicación de las demoras. Para caracterizar la oportunidad habría que preguntar, por ejemplo, en qué etapas se acumulan las solicitudes y qué condiciones pueden explicar sus distintas esperas, contrastando información pertinente y legítimamente obtenida, sin presuponer que coordinación sea la única explicación. Una necesidad comunicada merece atención también cuando aún no se puede estimar su frecuencia. La decisión de intervenir no se sigue de esta indagación.
+
+**Reasoned answer EN:** In the setting, the existence of complaints is stipulated, while insufficient coordination is a suspected explanation. The former warrants examining a reported experience; it establishes neither the extent nor the explanation of delays. To characterise the opportunity, one could ask, for example, at which stages requests accumulate and what conditions may explain different waiting times, examining relevant and legitimately obtained information without assuming that coordination is the only explanation. A reported need warrants attention even when its prevalence cannot yet be estimated. A decision to intervene does not follow from this inquiry.
+
+**Breve contraste complementario, no clínica:** si una organización incorpora una capacidad antes no disponible, podría suscitar una investigación sobre nuevas posibilidades de prestar un servicio para personas antes no atendidas aun cuando no exista una queja previa. La capacidad no demuestra accesibilidad, valor ni necesidad; formular una pregunta sobre qué posibilidades relevantes permitiría y para quién. Ejemplo estrictamente hipotético, sin datos ni nuevo caso conductor; evita enseñar SENSE como diagnóstico correctivo exclusivamente.
+
+#### 3. Orientación terminológica / Terminology scope
+
+Reutilizar enlaces del mapa §6 a [contexto](../../glossary/es/contexto.md) / [context](../../glossary/en/context.md), [intención de valor](../../glossary/es/intencion-de-valor.md) / [value intent](../../glossary/en/value-intent.md), [oportunidad de valor](../../glossary/es/oportunidad-de-valor.md) / [value opportunity](../../glossary/en/value-opportunity.md), [parte interesada](../../glossary/es/parte-interesada.md) / [stakeholder](../../glossary/en/stakeholder.md), [supuesto](../../glossary/es/supuesto.md) / [assumption](../../glossary/en/assumption.md) y, solo si corresponde al desarrollo, [construcción de valor](../../glossary/es/construccion-de-valor.md) / [value construction](../../glossary/en/value-construction.md). No repetir definiciones ya aprobadas. Señal/signal, observación/observation, testimonio/account or testimony, interpretación/interpretation, inferencia/inference, necesidad/need, tensión/tension e hipótesis explicativa/explanatory hypothesis se explicarán operativamente con ejemplos y límites. No se propone alta de glosario ni se reduce la definición de oportunidad a una dificultad. Reservar hipótesis de oportunidad para 10.4. No introducir técnicas con nombre propio, instrumentos de puntuación ni vocabulario interno de investigación.
+
+#### 4. Fundamentación y transferencias / Source coverage and transfer anchors
+
+| Unidad | Soporte contrastado y alcance | Aplicación y límite |
+|---|---|---|
+| Función de SENSE y contextualización | L §4.2 y §6 A2 (blob `668870ae63d91c97813404f0356a6c639bb5ec75`); CH08, CH09; CH07 §§7.1,7.3. | Orientación revisable, descubrimiento, preguntas. No prescribir solución, construir VSM, emitir G1 ni validar método. |
+| Diferenciar observaciones, testimonios, inferencias y supuestos | F §4 (blob `01330ae01e1265a22c5e4947f620fb883b860af9`), exige fuente, contexto, afectados y preguntas; C §3. | Las distinciones operativas y ejemplo desarrollan el criterio de calidad y no agregan campos ni reglas canónicas. |
+| Caso y aplicación | C §§2.1,3–5 (blob `8959089a7d9b3ec316137453737476fa85059c14`), solo pasajes anteriores a CONNECT; CH09 §§9.1–3. | Datos estipulados/hipótesis/pendientes; ninguna cifra, entrevista, permiso, métrica, causa o resultado de fases posteriores. |
+| Continuidad y anclaje | [Registro de transferencias](TV_CH_06_PART_II_TRANSFER_REGISTER_v0.1.md), mapa §4. | 10.1 no es el destino primario de una transferencia; preparar la distinción de posibilidades y valor para 10.4, sin desarrollar antes de tiempo su modelo económico. 17 obligaciones OPEN. |
+
+Referencias al cierre del capítulo con títulos descriptivos ya registrados y enlaces contextuales dentro del texto; versiones técnicas y claves internas solo en trazabilidad editorial. Las explicaciones no se remiten íntegramente a ningún enlace.
+
+#### 5. Tratamiento visual propuesto / Proposed visual treatment
+
+**Recomendación:** una ilustración conceptual bilingüe (una pareja ES/EN), no una segunda tabla de clasificación ni un diagrama del ciclo VALUE. Su valor didáctico es mostrar que una misma señal admite más de una explicación provisional y que la indagación se abre en lugar de cerrarse en la primera. Ubicación: después de explicar la relación señal–interpretación–pregunta, antes de la microactividad. No reservar numeración ni ID gráfico todavía; propuesta sujeta a plan integrado y posterior producción.
+
+Esquema de contenido (no arte final, no grafo causal):
+
+```mermaid
+flowchart TD
+ S["SEÑAL / SIGNAL<br/>Quejas por demoras / Complaints about delays"]
+ I1["Interpretación provisional / Provisional interpretation<br/>¿Problemas de coordinación? / Coordination issues?"]
+ I2["Otra explicación posible / Another possible explanation<br/>¿Demanda y capacidad no ajustadas? / Demand–capacity mismatch?"]
+ Q["Preguntas abiertas / Open questions<br/>¿Dónde se acumulan solicitudes?<br/>¿Para quién y en qué condiciones?<br/>Where do requests accumulate?<br/>For whom and under what conditions?"]
+ S -. "podría sugerir / might suggest" .-> I1
+ S -. "podría sugerir / might suggest" .-> I2
+ I1 -. "contrastar / examine" .-> Q
+ I2 -. "contrastar / examine" .-> Q
+```
+
+**Dirección visual:** una tarjeta de señal con procedencia «escenario ficticio»; dos ramas equivalentes de interpretaciones interrogativas, un conector hacia preguntas abiertas, sin flecha causal, sin orden de preferencia, respuesta definitiva o exclusión de otras explicaciones. Incluir en la propia figura o pie «Las dos explicaciones son ejemplos, no causas demostradas ni exhaustivas». Una interrogación sobre demanda/capacidad es compatible con hipótesis inicial H3 de C §5; no afirmar datos de capacidad o estacionalidad ni adelantar su análisis. Usar jerarquía tipográfica y contraste legibles, formas y texto además del color para expresar distinción; mantener composición, sentido y alt equivalentes ES/EN. Revisar la lectura en móvil y escritorio en fase de producción.
+
+**Pie ES propuesto:** Una señal puede suscitar distintas interpretaciones provisionales. Las preguntas abiertas orientan su contraste sin convertirlas en causas demostradas ni excluir otras explicaciones.
+
+**Caption EN:** A signal may prompt different provisional interpretations. Open questions guide their examination without turning them into established causes or ruling out other explanations.
+
+**Alt ES:** Diagrama con las quejas por demoras como señal ficticia; dos ramas plantean posibles explicaciones de coordinación o de relación demanda–capacidad. Ambas conducen a preguntas abiertas sobre acumulación de solicitudes, personas afectadas y condiciones, sin establecer causación.
+
+**Alt EN:** A diagram begins with delay complaints as a fictional signal; two branches pose possible explanations involving coordination or demand and capacity. Both lead to open questions about request accumulation, affected people and conditions, without establishing causation.
+
+#### 6. Revisión y decisión / Review and decision
+
+**Control propuesto:** cobertura de OA10.1; separación entre contenido y estatuto de afirmaciones; necesidad/tensión y posibilidad nueva, no solo síntomas; continuidad de A1 sin aceptación acreditada; fuentes y preguntas explícitas, caso ficticio sin magnitudes y sin resultados; ilustración con relaciones no causales, equivalencia ES/EN, independiente de la tabla y producida después de aprobación; transición a 10.2 sin prescripción.
+
+**Decisión solicitada:** aprobar el diseño particular de 10.1, incluida la propuesta de ilustración conceptual, para elaborar 10.2. No es aprobación de una figura final o de manuscritos, no introduce nuevos términos canónicos y no cierra transferencias.
