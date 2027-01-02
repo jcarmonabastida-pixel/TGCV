@@ -5,7 +5,7 @@ title: "ALIGN: Establishing Value Intent"
 language: en
 content_type: chapter
 status: draft
-version: 0.13
+version: 0.14
 created: 2027-01-01
 updated: 2027-01-02
 authors: []
@@ -187,7 +187,9 @@ The distinction has an important implication. If the engagement concluded that t
 
 The same reasoning applies to a positive aspiration. Making a service easier to access does not require us to presume that its current operation is deficient or that digitising it is the solution. The engagement may seek to understand what possibilities exist and which warrant examination.
 
-<!-- Planned placement for the approved bilingual conceptual figure: From system purpose to the decision question. Insert final artwork only after authorised production and inspection. -->
+![Two-level diagram of the fictional clinic: the appointment-management system's attributed purpose and functions are distinguished from the desired outcome of timely access with safeguards. The desired outcome guides the engagement to understand delays and ground the next action; knowledge still to be tested relates to the question of what action, if any, is justified. Connections indicate orientation, not causality, an observed outcome or a decision already made.](../../../assets/diagrams/TV-DIA-106/source/system-purpose-decision-question.en.svg)
+
+*Figure 9.1. From system purpose to the decision question. The system's attributed purpose, distinct from its functions, helps clarify the desired improvement. The desired outcome guides the engagement, which specifies the purpose of the work, issues to understand and the decision question. No solution is established in advance, nor is intervention presumed necessary.*
 
 ### Formulating the decision question
 
@@ -284,7 +286,9 @@ Both routes may lead us to the same people or to different ones. Recall the dist
 
 These roles are neither mutually exclusive categories nor an assignment of responsibilities. A member of reception staff may contribute knowledge of appointment requests, assess the ease with which a task is performed and be affected by changes to that task, without having the authority to approve an intervention. An operations lead may contribute to a decision without experiencing the delay faced by a patient. Roles may also vary according to the action under consideration and the time horizon over which its consequences are examined. We speak of potential beneficiaries: identifying someone as such does not establish that a benefit has already occurred.
 
-<!-- Planned placement for the approved bilingual conceptual figure: Two complementary ways to identify stakeholders. Insert final artwork only after authorised production and inspection. -->
+![Diagram with two routes from the intent to improve timely access with safeguards: participation and influence, illustrated by reception, administration, clinical team and management; and possible consequences, illustrated by patients, carers and staff. They converge in revisable stakeholder identification with overlapping roles; perspectives are characterised through object, perspective, context, initial criteria, reference and horizon, coverage of unheard voices and missing information is checked, and perspectives, differences and open matters are retained for A1 and criteria.](../../../assets/diagrams/TV-DIA-107/source/stakeholder-identification-routes.en.svg)
+
+*Figure 9.2. Two complementary ways to identify stakeholders. Identifying stakeholders entails considering both those who participate, possess knowledge, evaluate or may decide and those who could experience the consequences of a transformation. The two routes complement each other; characterising perspectives and checking representation helps prepare intent and criteria without assigning exclusive roles or presuming a distribution of value.*
 
 ### Building an initial stakeholder map
 
@@ -404,7 +408,9 @@ For example, the timeliness of appointment assignment is a criterion that relate
 
 The distinctions between evaluation and measurement already examined with help from [ISO 56000](../back-matter/bm-06-references-and-further-reading.md#tv-ref-021) and [ISO 55000](../back-matter/bm-06-references-and-further-reading.md#tv-ref-022) in their respective fields of innovation and asset management are helpful here too. This does not transfer those standards to the clinic or require every evaluation to be numerical. A qualitative criterion needs an explicit definition and rule, just as a quantitative criterion needs more than a formula.
 
-<!-- Planned placement for the approved bilingual conceptual figure: From desired outcome to an operational criterion. Insert final artwork only after authorised production and inspection. -->
+![Diagram of timely access with safeguards, the desired outcome of improved access and the timeliness-of-assignment criterion. Two branches separate the proportion of assessable eligible requests whose applicable deadlines have elapsed at cut-off and which were not assigned by those deadlines, defined by cohort, event, unit, source and coverage, from the interpretation rule with reference, direction, horizon, status and threshold if applicable. Future reading/evidence and the rule relate to a criterion-bounded judgement only if sufficiently founded. No reading or observed outcome is shown.](../../../assets/diagrams/TV-DIA-108/source/operational-value-criterion.en.svg)
+
+*Figure 9.3. From desired outcome to an operational criterion. Intent and desired outcomes guide the judgement criterion. Operationalising it requires defining both the information to observe and how it will be interpreted. A reading supports only a criterion-bounded judgement when reference and evidence suffice; it is not realised value on its own.*
 
 ### References, interpretation rules and acceptance conditions
 
@@ -471,7 +477,9 @@ The numerator is 4 + 2 = 6 and the assessable denominator is 12 + 4 + 2 = 18. Th
 
 Coverage is 18 / 20 × 100 = 90%. Two requests in the cohort could not be assessed. If we counted assigned requests only, the result would be 4 / 16 × 100 = 25%, which refers to a different population and omits the verifiably overdue pending requests. Dividing six by twenty as if the two unknown cases had met their deadlines would mix observed and unassessed cases. The 33.3% describes the assessable subset, not the exact proportion for the entire cohort; knowing the coverage does not guarantee absence of bias.
 
-<!-- Planned placement for the approved bilingual conceptual figure: Counting correctly: assessable, pending and unknown requests. Insert final artwork only after authorised production and inspection. -->
+![Diagram of a synthetic exercise with 20 eligible requests whose applicable deadline has elapsed at cut-off: 18 assessable (12 on time, 4 late and 2 pending with verifiably missed deadline) and 2 unassessable. The numerator includes the 4 late and 2 pending; 6 divided by 18 equals 33.3% among assessable requests. Coverage: 18 of 20, 90%. Unknown cases are not imputed; no baseline or observed outcome is shown.](../../../assets/diagrams/TV-DIA-109/source/assessable-pending-unknown-requests.en.svg)
+
+*Figure 9.4. Counting correctly: assessable, pending and unknown requests. Exercise with invented counts to learn how to calculate an indicator. The assessable denominator includes requests assigned on time, assigned late and still-pending requests with a verifiably missed deadline. The two unassessable requests are reported separately: 6 out of 18, 33.3%, with 90% coverage. These are not clinic data, a baseline or a judgement of improvement.*
 
 We have obtained a hypothetical reading by applying a definition. We cannot say whether it is favourable or acceptable: an agreed comparison reference and assessment rule are missing, as is information about groups, quality, risks and safeguards. Nor has an intervention been examined from which a cause might be inferred. The indicator does not establish value constructed, and we do not enter this reading in the case's A1.
 
@@ -567,7 +575,9 @@ Consider the relationship between administrative appointment management and clin
 
 Decision scope cannot automatically be inferred from our choice of system either. In the case, the question formulated in 9.2 is what action, if any, warrants consideration. The options of further inquiry, no intervention, considering an intervention or proposing a limited trial if the evidence warrants it remain open. Being able to consider a trial is not equivalent to being authorised to carry it out. Decision responsibilities, resource availability and other necessary conditions for acting need to be established and confirmed.
 
-<!-- Planned placement for the approved bilingual conceptual figure: Three distinct delimitations. Insert final artwork only after authorised production and inspection. -->
+![Diagram of three related delimitations in the fictional clinic: a proposed functional boundary of administrative appointment management and interfaces with its environment; inquiry into delays, conditions and perspectives with diagnosis/treatment outside scope and period/resources to confirm; decision on what action, if any, is warranted, with authority to confirm and no trial permission. Context includes internal and external circumstances and guides understanding. Connections indicate that examining an interface does not authorise changing it, and supporting a decision does not constitute authorisation.](../../../assets/diagrams/TV-DIA-110/source/three-distinct-delimitations.en.svg)
+
+*Figure 9.5. Three distinct delimitations. The system boundary, scope of inquiry and mandate limits address different questions. In appointment management, understanding the relationship with prioritisation rules and affected groups may be necessary even when changing those rules falls outside the engagement. Context guides understanding; supporting a decision does not confer authority to act.*
 
 ### Applying the delimitations to the clinic
 
@@ -985,7 +995,9 @@ We can illustrate three families of decisions without turning them into new form
 - **Clarify, reframe or defer.** Material matters remain unresolved, proposed conditions conflict or a different scope needs to be defined. Record what is missing, its consequences, who can resolve it and what would allow the engagement to be reconsidered. The [artefact master specifications](../back-matter/bm-06-references-and-further-reading.md#tv-ref-040) establish that, if minimum agreement on purpose or decision authority is absent, blockage must be recorded rather than simulating alignment. An engagement cannot be treated as accepted while awaiting the authority that could accept it. If a smaller scope is proposed, it will need its own agreement.
 - **Decline or stop.** Purpose may lack sufficient justification, conditions may not be agreeable, the work may be impossible to undertake responsibly within applicable limits, or competent authority may decide not to proceed. Document the reason. Stopping can be a legitimate decision; by itself it is neither failure, success nor value construction. Nor does every disagreement require abandoning the work.
 
-<!-- Planned placement for the approved bilingual conceptual figure: G0: agreeing the work, not authorising intervention. Insert final artwork only after authorised production and inspection. -->
+![A1 is reviewed at G0 in relation to challenge, scope, accountable owner, participants and working conditions, considering agreement, grounds and authority jointly. The judgement may yield three illustrative dispositions: accept the bounded engagement, clarify/reframe/defer (record blockage if minimum agreement on purpose or authority is absent), or decline/stop. The first permits only expressly agreed work, not a trial or intervention. When judgement needs revisiting or conditions or knowledge change, the same A1 is reconsidered.](../../../assets/diagrams/TV-DIA-111/source/g0-bounded-engagement.en.svg)
+
+*Figure 9.6. G0: agreeing the work, not authorising intervention. G0 review of agreements enabling engagement acceptance and delimitation. Acceptance permits only agreed work within its conditions; material gaps may require clarification, reframing, deferral or blockage. Declining or stopping are legitimate dispositions. Engagement acceptance does not authorise a subsequent trial or intervention.*
 
 It is important to distinguish the object of this decision from those that may arise later.
 

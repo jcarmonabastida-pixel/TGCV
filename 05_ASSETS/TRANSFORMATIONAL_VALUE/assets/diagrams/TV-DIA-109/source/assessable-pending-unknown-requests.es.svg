@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="880" viewBox="0 0 1100 880" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Contar correctamente: solicitudes evaluables, pendientes y desconocidas</title>
+<desc id="desc">Diagrama de un ejercicio sintético con 20 solicitudes elegibles cuyo plazo aplicable ha transcurrido al corte: 18 evaluables (12 asignadas a tiempo, 4 tarde y 2 pendientes con plazo superado verificable) y 2 no evaluables. El numerador incluye las 4 tardías y las 2 pendientes; 6 dividido entre 18 equivale a 33,3 % entre evaluables. Cobertura: 18 de 20, 90 %. Las desconocidas no se imputan y no hay línea base ni resultado real.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="880" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Contar correctamente: solicitudes evaluables, pendientes y</text>
+<text x="550" y="82" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">desconocidas</text>
+<path d="M40 108 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="550" y="145" text-anchor="middle" font-size="25" font-weight="600" fill="#9C542F">Ejercicio inventado, independiente del caso</text>
+<text x="550" y="187" text-anchor="middle" font-size="24" font-weight="500" fill="#242B31">20 solicitudes elegibles cuyo plazo aplicable ha transcurrido al corte</text>
+<rect x="62" y="320" width="42" height="66" rx="5" fill="#EAF4F5" stroke="#176B78" stroke-width="2"/>
+<text x="83.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A</text>
+<rect x="111" y="320" width="42" height="66" rx="5" fill="#EAF4F5" stroke="#176B78" stroke-width="2"/>
+<text x="132.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A</text>
+<rect x="160" y="320" width="42" height="66" rx="5" fill="#EAF4F5" stroke="#176B78" stroke-width="2"/>
+<text x="181.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A</text>
+<rect x="209" y="320" width="42" height="66" rx="5" fill="#EAF4F5" stroke="#176B78" stroke-width="2"/>
+<text x="230.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A</text>
+<rect x="258" y="320" width="42" height="66" rx="5" fill="#EAF4F5" stroke="#176B78" stroke-width="2"/>
+<text x="279.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A</text>
+<rect x="307" y="320" width="42" height="66" rx="5" fill="#EAF4F5" stroke="#176B78" stroke-width="2"/>
+<text x="328.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A</text>
+<rect x="356" y="320" width="42" height="66" rx="5" fill="#EAF4F5" stroke="#176B78" stroke-width="2"/>
+<text x="377.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A</text>
+<rect x="405" y="320" width="42" height="66" rx="5" fill="#EAF4F5" stroke="#176B78" stroke-width="2"/>
+<text x="426.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A</text>
+<rect x="454" y="320" width="42" height="66" rx="5" fill="#EAF4F5" stroke="#176B78" stroke-width="2"/>
+<text x="475.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A</text>
+<rect x="503" y="320" width="42" height="66" rx="5" fill="#EAF4F5" stroke="#176B78" stroke-width="2"/>
+<text x="524.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A</text>
+<rect x="552" y="320" width="42" height="66" rx="5" fill="#EAF4F5" stroke="#176B78" stroke-width="2"/>
+<text x="573.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A</text>
+<rect x="601" y="320" width="42" height="66" rx="5" fill="#EAF4F5" stroke="#176B78" stroke-width="2"/>
+<text x="622.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">A</text>
+<rect x="650" y="320" width="42" height="66" rx="5" fill="#F7EEE8" stroke="#9C542F" stroke-width="2"/>
+<text x="671.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#9C542F">B</text>
+<rect x="699" y="320" width="42" height="66" rx="5" fill="#F7EEE8" stroke="#9C542F" stroke-width="2"/>
+<text x="720.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#9C542F">B</text>
+<rect x="748" y="320" width="42" height="66" rx="5" fill="#F7EEE8" stroke="#9C542F" stroke-width="2"/>
+<text x="769.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#9C542F">B</text>
+<rect x="797" y="320" width="42" height="66" rx="5" fill="#F7EEE8" stroke="#9C542F" stroke-width="2"/>
+<text x="818.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#9C542F">B</text>
+<rect x="846" y="320" width="42" height="66" rx="5" fill="#F7EEE8" stroke="#9C542F" stroke-width="2"/>
+<text x="867.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#9C542F">C</text>
+<rect x="895" y="320" width="42" height="66" rx="5" fill="#F7EEE8" stroke="#9C542F" stroke-width="2"/>
+<text x="916.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#9C542F">C</text>
+<rect x="944" y="320" width="42" height="66" rx="5" fill="#F4F6F7" stroke="#52616B" stroke-width="2"/>
+<text x="965.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#52616B">D</text>
+<rect x="993" y="320" width="42" height="66" rx="5" fill="#F4F6F7" stroke="#52616B" stroke-width="2"/>
+<text x="1014.0" y="361" text-anchor="middle" font-size="25" font-weight="600" fill="#52616B">D</text>
+<path d="M62 277 V265 H937 V277" fill="none" stroke="#176B78" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="499.5" y="250" text-anchor="middle" font-size="27" font-weight="600" fill="#176B78">Denominador: 18 evaluables</text>
+<path d="M650 409 V421 H937 V409" fill="none" stroke="#9C542F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="793.5" y="451" text-anchor="middle" font-size="25" font-weight="600" fill="#9C542F">Numerador: 4 + 2 = 6</text>
+<path d="M944 277 V265 H1035 V277" fill="none" stroke="#52616B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="988" y="225" text-anchor="middle" font-size="18" font-weight="500" fill="#52616B">Fuera de</text>
+<text x="988" y="247" text-anchor="middle" font-size="18" font-weight="500" fill="#52616B">denominador</text>
+<rect x="40" y="493" width="500" height="80" rx="12" fill="#FFFFFF" stroke="#B7C7CA" stroke-width="1.6"/>
+<rect x="52" y="508" width="53" height="50" rx="5" fill="#EAF4F5" stroke="#176B78" stroke-width="2"/>
+<text x="78" y="540" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">A</text>
+<text x="124" y="524" text-anchor="start" font-size="26" font-weight="600" fill="#242B31">12</text>
+<text x="171" y="524" text-anchor="start" font-size="22" font-weight="400" fill="#242B31">Asignadas a tiempo</text>
+<rect x="560" y="493" width="500" height="80" rx="12" fill="#FFFFFF" stroke="#B7C7CA" stroke-width="1.6"/>
+<rect x="572" y="508" width="53" height="50" rx="5" fill="#F7EEE8" stroke="#9C542F" stroke-width="2"/>
+<text x="598" y="540" text-anchor="middle" font-size="24" font-weight="600" fill="#9C542F">B</text>
+<text x="644" y="524" text-anchor="start" font-size="26" font-weight="600" fill="#242B31">4</text>
+<text x="691" y="524" text-anchor="start" font-size="22" font-weight="400" fill="#242B31">Asignadas tarde</text>
+<rect x="40" y="586" width="500" height="80" rx="12" fill="#FFFFFF" stroke="#B7C7CA" stroke-width="1.6"/>
+<rect x="52" y="601" width="53" height="50" rx="5" fill="#F7EEE8" stroke="#9C542F" stroke-width="2"/>
+<text x="78" y="633" text-anchor="middle" font-size="24" font-weight="600" fill="#9C542F">C</text>
+<text x="124" y="617" text-anchor="start" font-size="26" font-weight="600" fill="#242B31">2</text>
+<text x="171" y="617" text-anchor="start" font-size="22" font-weight="400" fill="#242B31">Pendientes con plazo superado</text>
+<text x="171" y="645" text-anchor="start" font-size="22" font-weight="400" fill="#242B31">verificable</text>
+<rect x="560" y="586" width="500" height="80" rx="12" fill="#FFFFFF" stroke="#B7C7CA" stroke-width="1.6"/>
+<rect x="572" y="601" width="53" height="50" rx="5" fill="#F4F6F7" stroke="#52616B" stroke-width="2"/>
+<text x="598" y="633" text-anchor="middle" font-size="24" font-weight="600" fill="#52616B">D</text>
+<text x="644" y="617" text-anchor="start" font-size="26" font-weight="600" fill="#242B31">2</text>
+<text x="691" y="617" text-anchor="start" font-size="22" font-weight="400" fill="#242B31">No evaluables: estado</text>
+<text x="691" y="645" text-anchor="start" font-size="22" font-weight="400" fill="#242B31">desconocido; no imputar</text>
+<rect x="40" y="700" width="500" height="115" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="290.0" y="735" text-anchor="middle" font-size="31" font-weight="600" fill="#9C542F">6 / 18 ≈ 33,3 %</text>
+<text x="290.0" y="766" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Proporción entre evaluables</text>
+<rect x="560" y="700" width="500" height="115" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="810.0" y="735" text-anchor="middle" font-size="31" font-weight="600" fill="#176B78">18 / 20 = 90 %</text>
+<text x="810.0" y="766" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Cobertura de la cohorte</text>
+<text x="550" y="853" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">No son datos de la clínica, una línea base ni un juicio de mejora.</text>
+</g></svg>

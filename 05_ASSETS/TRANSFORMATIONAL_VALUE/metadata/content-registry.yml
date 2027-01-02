@@ -2134,6 +2134,78 @@ content:
     related:
       - TV-CH-08
 
+  - content_id: TV-DIA-106
+    content_type: diagram
+    title:
+      es: "Del propósito del sistema a la pregunta de decisión"
+      en: "From system purpose to the decision question"
+    sources:
+      es: assets/diagrams/TV-DIA-106/source/system-purpose-decision-question.es.svg
+      en: assets/diagrams/TV-DIA-106/source/system-purpose-decision-question.en.svg
+    status: draft
+    related:
+      - TV-CH-09
+
+  - content_id: TV-DIA-107
+    content_type: diagram
+    title:
+      es: "Dos vías complementarias para identificar partes interesadas"
+      en: "Two complementary ways to identify stakeholders"
+    sources:
+      es: assets/diagrams/TV-DIA-107/source/stakeholder-identification-routes.es.svg
+      en: assets/diagrams/TV-DIA-107/source/stakeholder-identification-routes.en.svg
+    status: draft
+    related:
+      - TV-CH-09
+
+  - content_id: TV-DIA-108
+    content_type: diagram
+    title:
+      es: "Del resultado deseado al criterio operable"
+      en: "From desired outcome to an operational criterion"
+    sources:
+      es: assets/diagrams/TV-DIA-108/source/operational-value-criterion.es.svg
+      en: assets/diagrams/TV-DIA-108/source/operational-value-criterion.en.svg
+    status: draft
+    related:
+      - TV-CH-09
+
+  - content_id: TV-DIA-109
+    content_type: diagram
+    title:
+      es: "Contar correctamente: solicitudes evaluables, pendientes y desconocidas"
+      en: "Counting correctly: assessable, pending and unknown requests"
+    sources:
+      es: assets/diagrams/TV-DIA-109/source/assessable-pending-unknown-requests.es.svg
+      en: assets/diagrams/TV-DIA-109/source/assessable-pending-unknown-requests.en.svg
+    status: draft
+    related:
+      - TV-CH-09
+
+  - content_id: TV-DIA-110
+    content_type: diagram
+    title:
+      es: "Tres delimitaciones no equivalentes"
+      en: "Three distinct delimitations"
+    sources:
+      es: assets/diagrams/TV-DIA-110/source/three-distinct-delimitations.es.svg
+      en: assets/diagrams/TV-DIA-110/source/three-distinct-delimitations.en.svg
+    status: draft
+    related:
+      - TV-CH-09
+
+  - content_id: TV-DIA-111
+    content_type: diagram
+    title:
+      es: "G0: acordar el trabajo, no autorizar la intervención"
+      en: "G0: agreeing the work, not authorising intervention"
+    sources:
+      es: assets/diagrams/TV-DIA-111/source/g0-bounded-engagement.es.svg
+      en: assets/diagrams/TV-DIA-111/source/g0-bounded-engagement.en.svg
+    status: draft
+    related:
+      - TV-CH-09
+
   - content_id: TV-TERM-028
     content_type: glossary_entry
     term:

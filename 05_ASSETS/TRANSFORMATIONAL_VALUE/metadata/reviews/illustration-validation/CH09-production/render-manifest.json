@@ -1,0 +1,122 @@
+[
+  {
+    "file": "TV-DIA-106-system-purpose-decision-question.en.svg",
+    "svg_sha256": "d47c8ccc8178e1b590571647051f600ca03089f3db43d1916fa33bd3249ebdae",
+    "png": "TV-DIA-106-system-purpose-decision-question.en.png",
+    "png_sha256": "1238255a739ad4d16134961382cddf86e9640f57d1779a1ce67f4ffde8e9fab9",
+    "size": [
+      1440,
+      1480
+    ]
+  },
+  {
+    "file": "TV-DIA-106-system-purpose-decision-question.es.svg",
+    "svg_sha256": "d699f92c0a6c9d2ae5917c909bcecac9aca7375eaffd48fa1b5528fcc4fc825e",
+    "png": "TV-DIA-106-system-purpose-decision-question.es.png",
+    "png_sha256": "4a2b58c99cbbaada1671f6578392dcb25236fb53b1028a9110b907ca572a2a4f",
+    "size": [
+      1440,
+      1480
+    ]
+  },
+  {
+    "file": "TV-DIA-107-stakeholder-identification-routes.en.svg",
+    "svg_sha256": "819b2e2db037d8fa3785c3a8cb261d7015f906d01586c6778695ebb46d08479c",
+    "png": "TV-DIA-107-stakeholder-identification-routes.en.png",
+    "png_sha256": "65b21dd50372bd7f7d008c51eaf21a3b7d01eed4fd9209e81fb8e29169f9e217",
+    "size": [
+      1440,
+      1506
+    ]
+  },
+  {
+    "file": "TV-DIA-107-stakeholder-identification-routes.es.svg",
+    "svg_sha256": "b14849d9c73abb1993a45586cf17e013a99ee7fbe3a43ff8a8b7d6d41aff54ca",
+    "png": "TV-DIA-107-stakeholder-identification-routes.es.png",
+    "png_sha256": "3af6640016d37183aef1eaa23e1d23ea4e0494cd31a3b98810d518dbb3218996",
+    "size": [
+      1440,
+      1506
+    ]
+  },
+  {
+    "file": "TV-DIA-108-operational-value-criterion.en.svg",
+    "svg_sha256": "2f178c8bba3b59206611f45e371496fbfee898a18b459494b8ef74628e2c0cf5",
+    "png": "TV-DIA-108-operational-value-criterion.en.png",
+    "png_sha256": "ba78d1a5a6d1b895aa5411f327bcdcd00f6ac2f791f04565c3642028dfc585d9",
+    "size": [
+      1440,
+      1499
+    ]
+  },
+  {
+    "file": "TV-DIA-108-operational-value-criterion.es.svg",
+    "svg_sha256": "8c4d57571c1b4a542a5927e6c2b0568d90220368036880c2b518dad71853400b",
+    "png": "TV-DIA-108-operational-value-criterion.es.png",
+    "png_sha256": "a26115db9dd3ab629b95f1e95bb39a6e67ef7647c0e609f654917cd51939eae1",
+    "size": [
+      1440,
+      1499
+    ]
+  },
+  {
+    "file": "TV-DIA-109-assessable-pending-unknown-requests.en.svg",
+    "svg_sha256": "e99475ce5d183e775970ecbdeb704e5b28bdfbfd55027e66a9a11dd40e514464",
+    "png": "TV-DIA-109-assessable-pending-unknown-requests.en.png",
+    "png_sha256": "bff047b1c922126f3d0793456cbc35b08d83c978ae98c396864b5a100f6688cf",
+    "size": [
+      1440,
+      1152
+    ]
+  },
+  {
+    "file": "TV-DIA-109-assessable-pending-unknown-requests.es.svg",
+    "svg_sha256": "d53bdd9ea445f022c63135e888b24bfcf4440d1752dd8db1245348c3e49109b5",
+    "png": "TV-DIA-109-assessable-pending-unknown-requests.es.png",
+    "png_sha256": "1243b1052859aec999265415266855ff42a6d856884df544fe7fb3e2469ea934",
+    "size": [
+      1440,
+      1152
+    ]
+  },
+  {
+    "file": "TV-DIA-110-three-distinct-delimitations.en.svg",
+    "svg_sha256": "dc2d42a8670264f5e8430cad06100af4b18e6f31166f1d7b25c29c8cf4dcb84e",
+    "png": "TV-DIA-110-three-distinct-delimitations.en.png",
+    "png_sha256": "3f922f6dc2b1b0a2a883a62ee5cb88c409b0579c1a216c40232b878749ccc37d",
+    "size": [
+      1440,
+      1473
+    ]
+  },
+  {
+    "file": "TV-DIA-110-three-distinct-delimitations.es.svg",
+    "svg_sha256": "93472a4b943f80e72814e00605d4f3457ce8b8179136d4b457971bce398ad717",
+    "png": "TV-DIA-110-three-distinct-delimitations.es.png",
+    "png_sha256": "e72f218729d874f909ebafb6ef87eccd6c1c69bc95ff297726605f2473f81919",
+    "size": [
+      1440,
+      1473
+    ]
+  },
+  {
+    "file": "TV-DIA-111-g0-bounded-engagement.en.svg",
+    "svg_sha256": "afcc3ae1ea4aec571b364d44ebfe6179a6d881d8aca215f04c694b8d8cfee05e",
+    "png": "TV-DIA-111-g0-bounded-engagement.en.png",
+    "png_sha256": "50785a651b2303948f5a1bc5f2bfd91f3c34850d1b3b8da66f63805f085bf38d",
+    "size": [
+      1440,
+      1506
+    ]
+  },
+  {
+    "file": "TV-DIA-111-g0-bounded-engagement.es.svg",
+    "svg_sha256": "7d73db1a053421659cbf477ac6a1bf35011974b5193a3b9051d26c3b0239380e",
+    "png": "TV-DIA-111-g0-bounded-engagement.es.png",
+    "png_sha256": "2037ec921710d737a4eb7d003fe4836e598210324e4886d87e13c81915bad9a6",
+    "size": [
+      1440,
+      1506
+    ]
+  }
+]

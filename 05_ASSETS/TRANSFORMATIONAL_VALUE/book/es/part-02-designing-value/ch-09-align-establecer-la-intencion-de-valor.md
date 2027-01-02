@@ -5,7 +5,7 @@ title: "ALIGN: establecer la intención de valor"
 language: es
 content_type: chapter
 status: draft
-version: 0.13
+version: 0.14
 created: 2027-01-01
 updated: 2027-01-02
 authors: []
@@ -187,7 +187,9 @@ La diferencia tiene una consecuencia importante. Si el encargo concluyera que to
 
 El mismo razonamiento se aplica a una aspiración positiva. Facilitar el acceso a un servicio no requiere presuponer que su funcionamiento sea deficiente ni que digitalizarlo sea la solución. El propósito del trabajo puede consistir en comprender qué posibilidades existen y cuáles merecen ser examinadas.
 
-<!-- Ubicación prevista de la figura conceptual bilingüe aprobada: Del propósito del sistema a la pregunta de decisión. Incorporar el arte final únicamente tras su producción e inspección autorizadas. -->
+![Esquema de dos niveles de la clínica ficticia: en el sistema de gestión de citas se distinguen su propósito atribuido y sus funciones del resultado deseado de acceso oportuno con salvaguardas. El resultado deseado orienta el encargo de comprender las demoras y fundamentar la siguiente actuación; el conocimiento pendiente de contraste se relaciona con la pregunta de qué actuación, si alguna, está justificada. Las conexiones expresan orientación, no causalidad, resultado observado o decisión tomada.](../../../assets/diagrams/TV-DIA-106/source/system-purpose-decision-question.es.svg)
+
+*Figura 9.1. Del propósito del sistema a la pregunta de decisión. El propósito atribuido al sistema, distinto de sus funciones, ayuda a comprender qué mejora se pretende. El resultado deseado orienta el encargo, que delimita el propósito del trabajo, las cuestiones por comprender y la pregunta de decisión. No se establece de antemano una solución ni se presume que deba intervenirse.*
 
 ### Formular la pregunta de decisión
 
@@ -284,7 +286,9 @@ Ambas vías pueden conducirnos a las mismas personas o a otras diferentes. Al re
 
 Estos papeles no son categorías excluyentes ni una asignación de responsabilidades. Un profesional de recepción puede aportar conocimiento sobre las solicitudes, evaluar la facilidad con que se realiza una tarea y verse afectado por cambios en ella, sin poder autorizar una actuación. Un responsable de operaciones puede contribuir a fundamentar una decisión sin experimentar la demora de un paciente. Además, los papeles pueden cambiar según la actuación que se considere y el horizonte en que se estudien sus consecuencias. Hablamos de posibles beneficiarios: identificar a alguien como tal no permite afirmar que ya se ha producido un beneficio.
 
-<!-- Ubicación prevista de la figura conceptual bilingüe aprobada: Dos vías complementarias para identificar partes interesadas. Incorporar el arte final únicamente tras su producción e inspección autorizadas. -->
+![Esquema de dos vías desde la intención de acceso oportuno con salvaguardas: participación e influencia, ilustrada por recepción, administración, equipo asistencial y dirección; y posibles consecuencias, ilustradas por pacientes, cuidadores y personal. Convergen en una identificación revisable con roles solapados; se caracterizan las perspectivas mediante objeto, perspectiva, contexto, criterios iniciales, referencia y horizonte, se comprueba quién podría quedar sin voz y qué información falta, y se conservan perspectivas, diferencias y cuestiones pendientes para A1 y criterios.](../../../assets/diagrams/TV-DIA-107/source/stakeholder-identification-routes.es.svg)
+
+*Figura 9.2. Dos vías complementarias para identificar partes interesadas. Identificar a las partes interesadas supone mirar tanto a quienes participan, conocen, evalúan o pueden decidir como a quienes podrían experimentar las consecuencias de una transformación. Las dos vías se complementan; caracterizar sus perspectivas y comprobar la representación permite preparar la intención y los criterios sin atribuir papeles exclusivos ni presumir un reparto de valor.*
 
 ### Construir un mapa inicial de partes interesadas
 
@@ -404,7 +408,9 @@ Por ejemplo, la oportunidad temporal de asignación de citas es un criterio que 
 
 Las distinciones entre evaluación y medición, que ya examinamos con ayuda de las normas [ISO 56000](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-021) e [ISO 55000](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-022) en sus respectivos ámbitos de gestión de la innovación y de activos, resultan útiles también aquí. No se trata de trasladar esas normas a la clínica ni de exigir que toda evaluación sea numérica. Un criterio cualitativo necesita una definición y una regla explícitas, del mismo modo que uno cuantitativo requiere algo más que una fórmula.
 
-<!-- Ubicación prevista de la figura conceptual bilingüe aprobada: Del resultado deseado al criterio operable. Incorporar el arte final únicamente tras su producción e inspección autorizadas. -->
+![Esquema del acceso oportuno con salvaguardas, resultado deseado de mejorar el acceso y criterio de oportunidad de asignación. Dos ramas distinguen la proporción de solicitudes elegibles evaluables cuyo plazo aplicable ha transcurrido al corte y que no se asignaron dentro de dicho plazo, con definición de cohorte, evento, unidad, fuente y cobertura, de la regla de interpretación con referencia, dirección, horizonte, estatuto y umbral si procede. La lectura o evidencia futura y la regla se relacionan con un juicio limitado al criterio solo si existe fundamento suficiente. No hay lecturas ni resultado observado.](../../../assets/diagrams/TV-DIA-108/source/operational-value-criterion.es.svg)
+
+*Figura 9.3. Del resultado deseado al criterio operable. La intención y los resultados deseados orientan el criterio de juicio. Su puesta en práctica exige tanto definir la información que se observará como establecer cómo se interpretará. Una lectura solo permite un juicio limitado al criterio con referencia y evidencia suficientes; no constituye por sí misma valor realizado.*
 
 ### Referencias, reglas de interpretación y condiciones de aceptación
 
@@ -471,7 +477,9 @@ El numerador es 4 + 2 = 6 y el denominador evaluable es 12 + 4 + 2 = 18. El porc
 
 La cobertura es 18 / 20 × 100 = 90 %. Dos solicitudes de la cohorte no pudieron evaluarse. Si contásemos solamente las solicitudes asignadas, obtendríamos 4 / 16 × 100 = 25 %, que responde a otra población y omite las pendientes con plazo superado verificable. Si dividiéramos seis entre veinte como si las dos desconocidas hubieran cumplido el plazo, mezclaríamos casos observados y no evaluados. El 33,3 % describe el subconjunto evaluable, no la proporción exacta de toda la cohorte; conocer la cobertura no garantiza que no exista sesgo.
 
-<!-- Ubicación prevista de la figura conceptual bilingüe aprobada: Contar correctamente: solicitudes evaluables, pendientes y desconocidas. Incorporar el arte final únicamente tras su producción e inspección autorizadas. -->
+![Diagrama de un ejercicio sintético con 20 solicitudes elegibles cuyo plazo aplicable ha transcurrido al corte: 18 evaluables (12 asignadas a tiempo, 4 tarde y 2 pendientes con plazo superado verificable) y 2 no evaluables. El numerador incluye las 4 tardías y las 2 pendientes; 6 dividido entre 18 equivale a 33,3 % entre evaluables. Cobertura: 18 de 20, 90 %. Las desconocidas no se imputan y no hay línea base ni resultado real.](../../../assets/diagrams/TV-DIA-109/source/assessable-pending-unknown-requests.es.svg)
+
+*Figura 9.4. Contar correctamente: solicitudes evaluables, pendientes y desconocidas. Ejercicio con cantidades inventadas para aprender a calcular un indicador. El denominador evaluable incluye solicitudes asignadas a tiempo, asignadas tarde y pendientes cuyo plazo se ha superado de forma verificable. Las dos solicitudes no evaluables se informan aparte: 6 de 18, 33,3 %, con cobertura del 90 %. No son datos de la clínica, una línea base ni un juicio de mejora.*
 
 Hemos obtenido una lectura hipotética aplicando una definición. No podemos afirmar si es favorable o aceptable: faltan una referencia y una regla de juicio acordadas, así como información sobre grupos, calidad, riesgos y salvaguardas. Tampoco se ha analizado una actuación de la que se pueda inferir una causa. El indicador no permite deducir el valor construido ni se incorpora esta lectura al A1 del caso.
 
@@ -567,7 +575,9 @@ Consideremos la relación de la gestión administrativa de citas con las reglas 
 
 El alcance decisorio tampoco se deriva automáticamente de nuestra selección del sistema. En el caso, la cuestión formulada en 9.2 es qué actuación, si alguna, conviene considerar. Se mantiene la posibilidad de investigar más, no intervenir, considerar una intervención o plantear una prueba limitada si la evidencia lo justifica. La posibilidad de considerar una prueba no equivale a tener autorización para realizarla. Las responsabilidades de decisión, la disponibilidad de recursos y las condiciones necesarias para actuar deben determinarse y confirmarse.
 
-<!-- Ubicación prevista de la figura conceptual bilingüe aprobada: Tres delimitaciones no equivalentes. Incorporar el arte final únicamente tras su producción e inspección autorizadas. -->
+![Esquema de tres delimitaciones relacionadas de la clínica ficticia: frontera funcional propuesta de gestión administrativa de citas e interfaces con el entorno; alcance de estudio de demoras, condiciones y perspectivas con diagnóstico/tratamiento fuera de alcance y periodo y recursos pendientes; decisión sobre qué actuación, si alguna, conviene, con autoridad por confirmar y sin permiso de prueba. El contexto contiene circunstancias internas y externas y orienta la comprensión. Las conexiones indican que examinar una interfaz no autoriza modificarla y fundamentar una decisión no equivale a autorización.](../../../assets/diagrams/TV-DIA-110/source/three-distinct-delimitations.es.svg)
+
+*Figura 9.5. Tres delimitaciones no equivalentes. La frontera del sistema, el alcance del estudio y los límites del mandato responden a preguntas distintas. En la gestión de citas, entender la relación con las reglas de prioridad y los afectados puede ser necesario aun cuando modificar esas reglas quede fuera del encargo. El contexto orienta la comprensión; fundamentar una decisión no concede autorización para actuar.*
 
 ### Aplicar las delimitaciones a la clínica
 
@@ -985,7 +995,9 @@ Podemos ilustrar tres familias de decisiones, sin convertirlas en nuevos estados
 - **Aclarar, reformular o aplazar.** Quedan cuestiones materiales por resolver, las condiciones propuestas son incompatibles o se precisa definir otro alcance. Hacer constar qué falta, sus consecuencias, quién puede resolverlo y qué permitiría reconsiderar el encargo. Las [fichas maestras de los artefactos](../back-matter/bm-06-referencias-y-lecturas-adicionales.md#tv-ref-040) establecen que, si falta el acuerdo mínimo sobre el propósito o la autoridad de decisión, debe registrarse el bloqueo en lugar de simular alineamiento. No cabe considerar aceptado un encargo pendiente de que aparezca la autoridad que podría aceptarlo. Si se propone un alcance menor, habrá que acordarlo.
 - **No aceptar o no continuar.** El propósito puede carecer de justificación suficiente, las condiciones no resultar acordables, el trabajo no poder realizarse responsablemente dentro de los límites pertinentes o la autoridad competente decidir no proseguir. Documentar la razón. Detenerse puede ser una decisión legítima; no constituye por sí mismo un fracaso, un logro o una construcción de valor. Tampoco toda discrepancia requiere abandonar el trabajo.
 
-<!-- Ubicación prevista de la figura conceptual bilingüe aprobada: G0: acordar el trabajo, no autorizar la intervención. Incorporar el arte final únicamente tras su producción e inspección autorizadas. -->
+![El A1 se revisa en G0 respecto a reto, alcance, responsable, participantes y condiciones de trabajo, considerando conjuntamente acuerdo, fundamento y autoridad. Del juicio pueden resultar tres disposiciones ilustrativas: aceptar el encargo delimitado, aclarar/reformular/aplazar (registrando bloqueo si falta acuerdo mínimo sobre propósito o autoridad), o no aceptar/no continuar. La primera permite únicamente trabajo expresamente acordado, no una prueba o intervención. Si procede revisar el juicio o cambian las condiciones o conocimientos, se reconsidera el mismo A1.](../../../assets/diagrams/TV-DIA-111/source/g0-bounded-engagement.es.svg)
+
+*Figura 9.6. G0: acordar el trabajo, no autorizar la intervención. Revisión de G0 sobre los acuerdos que permiten aceptar y delimitar un encargo. Aceptar autoriza únicamente el trabajo acordado dentro de sus condiciones; las cuestiones materiales pendientes pueden requerir aclaración, reformulación, aplazamiento o bloqueo. No aceptar o detener el trabajo son disposiciones legítimas. La aceptación del encargo no autoriza una prueba o intervención posterior.*
 
 Conviene distinguir el objeto de esta decisión del de otras que se podrían plantear posteriormente.
 

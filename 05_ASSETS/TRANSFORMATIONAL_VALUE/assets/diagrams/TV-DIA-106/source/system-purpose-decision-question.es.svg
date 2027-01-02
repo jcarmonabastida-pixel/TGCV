@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1130" viewBox="0 0 1100 1130" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Del propósito del sistema a la pregunta de decisión</title>
+<desc id="desc">Esquema de dos niveles de la clínica ficticia: en el sistema de gestión de citas se distinguen su propósito atribuido y sus funciones del resultado deseado de acceso oportuno con salvaguardas. El resultado deseado orienta el encargo de comprender las demoras y fundamentar la siguiente actuación; el conocimiento pendiente de contraste se relaciona con la pregunta de qué actuación, si alguna, está justificada. Las conexiones expresan orientación, no causalidad, resultado observado o decisión tomada.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="1130" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Del propósito del sistema a la pregunta de decisión</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="120" width="1020" height="400" rx="12" fill="#FFFFFF" stroke="#176B78" stroke-width="1.6"/>
+<text x="550" y="158" text-anchor="middle" font-size="28" font-weight="600" fill="#176B78">Sistema de interés · gestión de citas</text>
+<rect x="65" y="185" width="470" height="140" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="300.0" y="220" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Propósito atribuido</text>
+<text x="300.0" y="253" text-anchor="middle" font-size="24" font-weight="400" fill="#242B31">Facilitar el acceso organizado a citas</text>
+<rect x="565" y="185" width="470" height="140" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="800.0" y="220" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Función</text>
+<text x="800.0" y="253" text-anchor="middle" font-size="24" font-weight="400" fill="#242B31">Gestionar y asignar citas según reglas</text>
+<path d="M535 255 H565" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 325 V372 H550 V392" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="455" y="359" text-anchor="middle" font-size="22" font-weight="500" fill="#52616B">orienta la mejora</text>
+<rect x="65" y="392" width="970" height="104" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="427" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Resultado deseado</text>
+<text x="550.0" y="459" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Acceso oportuno preservando calidad, seguridad, equidad y carga sostenible</text>
+<path d="M550 520 V547 M550 575 V601" fill="none" stroke="#176B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="550" y="570" text-anchor="middle" font-size="23" font-weight="500" fill="#176B78">Orientación del encargo, no efecto causal</text>
+<rect x="40" y="601" width="1020" height="430" rx="12" fill="#FFFFFF" stroke="#176B78" stroke-width="1.6"/>
+<text x="550" y="639" text-anchor="middle" font-size="28" font-weight="600" fill="#176B78">Encargo de construcción de valor</text>
+<rect x="65" y="665" width="970" height="105" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="700" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Propósito del trabajo</text>
+<text x="550.0" y="732" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Comprender las demoras y fundamentar la siguiente actuación</text>
+<path d="M550 770 V801 H300 V820 M550 801 H800 V820" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="65" y="820" width="470" height="174" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="300.0" y="855" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Qué necesitamos conocer</text>
+<text x="300.0" y="887" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Perspectivas, condiciones y lagunas.</text>
+<text x="300.0" y="916" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Fundamento aún por contrastar.</text>
+<rect x="565" y="820" width="470" height="174" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="800.0" y="855" text-anchor="middle" font-size="25" font-weight="600" fill="#9C542F">Pregunta de decisión</text>
+<text x="800.0" y="888" text-anchor="middle" font-size="24" font-weight="400" fill="#242B31">¿Qué actuación, si alguna, está</text>
+<text x="800.0" y="918" text-anchor="middle" font-size="24" font-weight="400" fill="#242B31">justificada?</text>
+<path d="M535 905 H565" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="550" y="1070" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Caso ficticio: las relaciones no establecen una mejora observada ni una decisión tomada.</text>
+</g></svg>

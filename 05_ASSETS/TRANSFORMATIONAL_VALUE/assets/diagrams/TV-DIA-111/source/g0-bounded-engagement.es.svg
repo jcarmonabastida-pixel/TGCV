@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1150" viewBox="0 0 1100 1150" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">G0: acordar el trabajo, no autorizar la intervención</title>
+<desc id="desc">El A1 se revisa en G0 respecto a reto, alcance, responsable, participantes y condiciones de trabajo, considerando conjuntamente acuerdo, fundamento y autoridad. Del juicio pueden resultar tres disposiciones ilustrativas: aceptar el encargo delimitado, aclarar/reformular/aplazar (registrando bloqueo si falta acuerdo mínimo sobre propósito o autoridad), o no aceptar/no continuar. La primera permite únicamente trabajo expresamente acordado, no una prueba o intervención. Si procede revisar el juicio o cambian las condiciones o conocimientos, se reconsidera el mismo A1.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="1150" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">G0: acordar el trabajo, no autorizar la intervención</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="135" width="1020" height="69" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="170" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">A1 · Intención y condiciones del encargo</text>
+<path d="M550 204 V230" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="230" width="1020" height="300" rx="12" fill="#FFFFFF" stroke="#176B78" stroke-width="2"/>
+<text x="550" y="270" text-anchor="middle" font-size="29" font-weight="600" fill="#176B78">G0 · Revisión humana fundamentada</text>
+<rect x="62" y="292" width="320" height="65" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="222.0" y="327" text-anchor="middle" font-size="23" font-weight="600" fill="#176B78">Reto</text>
+<rect x="390" y="292" width="320" height="65" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="327" text-anchor="middle" font-size="23" font-weight="600" fill="#176B78">Alcance</text>
+<rect x="718" y="292" width="320" height="65" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="878.0" y="327" text-anchor="middle" font-size="23" font-weight="600" fill="#176B78">Responsable</text>
+<rect x="62" y="370" width="484" height="65" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="304.0" y="405" text-anchor="middle" font-size="23" font-weight="600" fill="#176B78">Participantes</text>
+<rect x="554" y="370" width="484" height="65" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="796.0" y="405" text-anchor="middle" font-size="23" font-weight="600" fill="#176B78">Condiciones de trabajo</text>
+<rect x="62" y="450" width="976" height="60" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="485" text-anchor="middle" font-size="23" font-weight="600" fill="#176B78">Acuerdo, fundamento y autoridad se consideran conjuntamente</text>
+<text x="550" y="565" text-anchor="middle" font-size="24" font-weight="500" fill="#52616B">Disposiciones posibles, no resultados automáticos</text>
+<path d="M550 530 V540 M550 578 V594 H203 V616 M550 594 V616 M550 594 H897 V616" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="616" width="326" height="294" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="203.0" y="651" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Aceptar el encargo</text>
+<text x="203.0" y="683" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">delimitado</text>
+<text x="203.0" y="715" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Acuerdo suficiente para</text>
+<text x="203.0" y="744" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">este mandato.</text>
+<text x="203.0" y="773" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Solo trabajo expresamente</text>
+<text x="203.0" y="802" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">acordado. No autoriza una</text>
+<text x="203.0" y="831" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">prueba o intervención.</text>
+<rect x="387" y="616" width="326" height="294" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="550.0" y="651" text-anchor="middle" font-size="25" font-weight="600" fill="#9C542F">Aclarar, reformular o</text>
+<text x="550.0" y="683" text-anchor="middle" font-size="25" font-weight="600" fill="#9C542F">aplazar</text>
+<text x="550.0" y="715" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Cuestiones materiales</text>
+<text x="550.0" y="744" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">pendientes. Bloqueo si falta</text>
+<text x="550.0" y="773" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">acuerdo mínimo sobre</text>
+<text x="550.0" y="802" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">propósito o autoridad.</text>
+<rect x="734" y="616" width="326" height="294" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="897.0" y="651" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">No aceptar o no</text>
+<text x="897.0" y="683" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">continuar</text>
+<text x="897.0" y="715" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">No procede o no cabe un</text>
+<text x="897.0" y="744" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">acuerdo admisible.</text>
+<path d="M203 910 V930 H550 M550 910 V930 V946" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<rect x="40" y="946" width="1020" height="120" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="981" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Reexaminar el mismo A1 cuando proceda</text>
+<text x="550.0" y="1012" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Ante cambios de condiciones o conocimiento, o al aclarar cuestiones materiales; conservar el</text>
+<text x="550.0" y="1040" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">fundamento y los límites.</text>
+<path d="M40 1006 H20 V169 H40" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+<text x="550" y="1110" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Aceptar el encargo no acredita una intervención autorizada ni un resultado obtenido.</text>
+</g></svg>
