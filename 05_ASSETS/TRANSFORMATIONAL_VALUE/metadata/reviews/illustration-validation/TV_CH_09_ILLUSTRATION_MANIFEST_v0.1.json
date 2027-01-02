@@ -1,0 +1,430 @@
+{
+  "id": "TV-CH-09-ILLUSTRATION-PRODUCTION-001",
+  "base": "f8a86bb23e2a10eef542a4a333d6ad38f06d76c4",
+  "accepted_text": "68fd8dd6119636f9277be9f0d04f7a0a0ad6ae42",
+  "version": "0.14",
+  "status": "owner-approved evidence; canonical SVG integration; chapter draft",
+  "figures": [
+    {
+      "id": "TV-DIA-106",
+      "fig": "9.1",
+      "section": "9.2",
+      "slug": "system-purpose-decision-question",
+      "title": {
+        "es": "Del propósito del sistema a la pregunta de decisión",
+        "en": "From system purpose to the decision question"
+      },
+      "caption": {
+        "es": "El propósito atribuido al sistema, distinto de sus funciones, ayuda a comprender qué mejora se pretende. El resultado deseado orienta el encargo, que delimita el propósito del trabajo, las cuestiones por comprender y la pregunta de decisión. No se establece de antemano una solución ni se presume que deba intervenirse.",
+        "en": "The system's attributed purpose, distinct from its functions, helps clarify the desired improvement. The desired outcome guides the engagement, which specifies the purpose of the work, issues to understand and the decision question. No solution is established in advance, nor is intervention presumed necessary."
+      },
+      "alt": {
+        "es": "Esquema de dos niveles de la clínica ficticia: en el sistema de gestión de citas se distinguen su propósito atribuido y sus funciones del resultado deseado de acceso oportuno con salvaguardas. El resultado deseado orienta el encargo de comprender las demoras y fundamentar la siguiente actuación; el conocimiento pendiente de contraste se relaciona con la pregunta de qué actuación, si alguna, está justificada. Las conexiones expresan orientación, no causalidad, resultado observado o decisión tomada.",
+        "en": "Two-level diagram of the fictional clinic: the appointment-management system's attributed purpose and functions are distinguished from the desired outcome of timely access with safeguards. The desired outcome guides the engagement to understand delays and ground the next action; knowledge still to be tested relates to the question of what action, if any, is justified. Connections indicate orientation, not causality, an observed outcome or a decision already made."
+      }
+    },
+    {
+      "id": "TV-DIA-107",
+      "fig": "9.2",
+      "section": "9.3",
+      "slug": "stakeholder-identification-routes",
+      "title": {
+        "es": "Dos vías complementarias para identificar partes interesadas",
+        "en": "Two complementary ways to identify stakeholders"
+      },
+      "caption": {
+        "es": "Identificar a las partes interesadas supone mirar tanto a quienes participan, conocen, evalúan o pueden decidir como a quienes podrían experimentar las consecuencias de una transformación. Las dos vías se complementan; caracterizar sus perspectivas y comprobar la representación permite preparar la intención y los criterios sin atribuir papeles exclusivos ni presumir un reparto de valor.",
+        "en": "Identifying stakeholders entails considering both those who participate, possess knowledge, evaluate or may decide and those who could experience the consequences of a transformation. The two routes complement each other; characterising perspectives and checking representation helps prepare intent and criteria without assigning exclusive roles or presuming a distribution of value."
+      },
+      "alt": {
+        "es": "Esquema de dos vías desde la intención de acceso oportuno con salvaguardas: participación e influencia, ilustrada por recepción, administración, equipo asistencial y dirección; y posibles consecuencias, ilustradas por pacientes, cuidadores y personal. Convergen en una identificación revisable con roles solapados; se caracterizan las perspectivas mediante objeto, perspectiva, contexto, criterios iniciales, referencia y horizonte, se comprueba quién podría quedar sin voz y qué información falta, y se conservan perspectivas, diferencias y cuestiones pendientes para A1 y criterios.",
+        "en": "Diagram with two routes from the intent to improve timely access with safeguards: participation and influence, illustrated by reception, administration, clinical team and management; and possible consequences, illustrated by patients, carers and staff. They converge in revisable stakeholder identification with overlapping roles; perspectives are characterised through object, perspective, context, initial criteria, reference and horizon, coverage of unheard voices and missing information is checked, and perspectives, differences and open matters are retained for A1 and criteria."
+      }
+    },
+    {
+      "id": "TV-DIA-108",
+      "fig": "9.3",
+      "section": "9.4",
+      "slug": "operational-value-criterion",
+      "title": {
+        "es": "Del resultado deseado al criterio operable",
+        "en": "From desired outcome to an operational criterion"
+      },
+      "caption": {
+        "es": "La intención y los resultados deseados orientan el criterio de juicio. Su puesta en práctica exige tanto definir la información que se observará como establecer cómo se interpretará. Una lectura solo permite un juicio limitado al criterio con referencia y evidencia suficientes; no constituye por sí misma valor realizado.",
+        "en": "Intent and desired outcomes guide the judgement criterion. Operationalising it requires defining both the information to observe and how it will be interpreted. A reading supports only a criterion-bounded judgement when reference and evidence suffice; it is not realised value on its own."
+      },
+      "alt": {
+        "es": "Esquema del acceso oportuno con salvaguardas, resultado deseado de mejorar el acceso y criterio de oportunidad de asignación. Dos ramas distinguen la proporción de solicitudes elegibles evaluables cuyo plazo aplicable ha transcurrido al corte y que no se asignaron dentro de dicho plazo, con definición de cohorte, evento, unidad, fuente y cobertura, de la regla de interpretación con referencia, dirección, horizonte, estatuto y umbral si procede. La lectura o evidencia futura y la regla se relacionan con un juicio limitado al criterio solo si existe fundamento suficiente. No hay lecturas ni resultado observado.",
+        "en": "Diagram of timely access with safeguards, the desired outcome of improved access and the timeliness-of-assignment criterion. Two branches separate the proportion of assessable eligible requests whose applicable deadlines have elapsed at cut-off and which were not assigned by those deadlines, defined by cohort, event, unit, source and coverage, from the interpretation rule with reference, direction, horizon, status and threshold if applicable. Future reading/evidence and the rule relate to a criterion-bounded judgement only if sufficiently founded. No reading or observed outcome is shown."
+      }
+    },
+    {
+      "id": "TV-DIA-109",
+      "fig": "9.4",
+      "section": "9.4",
+      "slug": "assessable-pending-unknown-requests",
+      "title": {
+        "es": "Contar correctamente: solicitudes evaluables, pendientes y desconocidas",
+        "en": "Counting correctly: assessable, pending and unknown requests"
+      },
+      "caption": {
+        "es": "Ejercicio con cantidades inventadas para aprender a calcular un indicador. El denominador evaluable incluye solicitudes asignadas a tiempo, asignadas tarde y pendientes cuyo plazo se ha superado de forma verificable. Las dos solicitudes no evaluables se informan aparte: 6 de 18, 33,3 %, con cobertura del 90 %. No son datos de la clínica, una línea base ni un juicio de mejora.",
+        "en": "Exercise with invented counts to learn how to calculate an indicator. The assessable denominator includes requests assigned on time, assigned late and still-pending requests with a verifiably missed deadline. The two unassessable requests are reported separately: 6 out of 18, 33.3%, with 90% coverage. These are not clinic data, a baseline or a judgement of improvement."
+      },
+      "alt": {
+        "es": "Diagrama de un ejercicio sintético con 20 solicitudes elegibles cuyo plazo aplicable ha transcurrido al corte: 18 evaluables (12 asignadas a tiempo, 4 tarde y 2 pendientes con plazo superado verificable) y 2 no evaluables. El numerador incluye las 4 tardías y las 2 pendientes; 6 dividido entre 18 equivale a 33,3 % entre evaluables. Cobertura: 18 de 20, 90 %. Las desconocidas no se imputan y no hay línea base ni resultado real.",
+        "en": "Diagram of a synthetic exercise with 20 eligible requests whose applicable deadline has elapsed at cut-off: 18 assessable (12 on time, 4 late and 2 pending with verifiably missed deadline) and 2 unassessable. The numerator includes the 4 late and 2 pending; 6 divided by 18 equals 33.3% among assessable requests. Coverage: 18 of 20, 90%. Unknown cases are not imputed; no baseline or observed outcome is shown."
+      }
+    },
+    {
+      "id": "TV-DIA-110",
+      "fig": "9.5",
+      "section": "9.5",
+      "slug": "three-distinct-delimitations",
+      "title": {
+        "es": "Tres delimitaciones no equivalentes",
+        "en": "Three distinct delimitations"
+      },
+      "caption": {
+        "es": "La frontera del sistema, el alcance del estudio y los límites del mandato responden a preguntas distintas. En la gestión de citas, entender la relación con las reglas de prioridad y los afectados puede ser necesario aun cuando modificar esas reglas quede fuera del encargo. El contexto orienta la comprensión; fundamentar una decisión no concede autorización para actuar.",
+        "en": "The system boundary, scope of inquiry and mandate limits address different questions. In appointment management, understanding the relationship with prioritisation rules and affected groups may be necessary even when changing those rules falls outside the engagement. Context guides understanding; supporting a decision does not confer authority to act."
+      },
+      "alt": {
+        "es": "Esquema de tres delimitaciones relacionadas de la clínica ficticia: frontera funcional propuesta de gestión administrativa de citas e interfaces con el entorno; alcance de estudio de demoras, condiciones y perspectivas con diagnóstico/tratamiento fuera de alcance y periodo y recursos pendientes; decisión sobre qué actuación, si alguna, conviene, con autoridad por confirmar y sin permiso de prueba. El contexto contiene circunstancias internas y externas y orienta la comprensión. Las conexiones indican que examinar una interfaz no autoriza modificarla y fundamentar una decisión no equivale a autorización.",
+        "en": "Diagram of three related delimitations in the fictional clinic: a proposed functional boundary of administrative appointment management and interfaces with its environment; inquiry into delays, conditions and perspectives with diagnosis/treatment outside scope and period/resources to confirm; decision on what action, if any, is warranted, with authority to confirm and no trial permission. Context includes internal and external circumstances and guides understanding. Connections indicate that examining an interface does not authorise changing it, and supporting a decision does not constitute authorisation."
+      }
+    },
+    {
+      "id": "TV-DIA-111",
+      "fig": "9.6",
+      "section": "9.8",
+      "slug": "g0-bounded-engagement",
+      "title": {
+        "es": "G0: acordar el trabajo, no autorizar la intervención",
+        "en": "G0: agreeing the work, not authorising intervention"
+      },
+      "caption": {
+        "es": "Revisión de G0 sobre los acuerdos que permiten aceptar y delimitar un encargo. Aceptar autoriza únicamente el trabajo acordado dentro de sus condiciones; las cuestiones materiales pendientes pueden requerir aclaración, reformulación, aplazamiento o bloqueo. No aceptar o detener el trabajo son disposiciones legítimas. La aceptación del encargo no autoriza una prueba o intervención posterior.",
+        "en": "G0 review of agreements enabling engagement acceptance and delimitation. Acceptance permits only agreed work within its conditions; material gaps may require clarification, reframing, deferral or blockage. Declining or stopping are legitimate dispositions. Engagement acceptance does not authorise a subsequent trial or intervention."
+      },
+      "alt": {
+        "es": "El A1 se revisa en G0 respecto a reto, alcance, responsable, participantes y condiciones de trabajo, considerando conjuntamente acuerdo, fundamento y autoridad. Del juicio pueden resultar tres disposiciones ilustrativas: aceptar el encargo delimitado, aclarar/reformular/aplazar (registrando bloqueo si falta acuerdo mínimo sobre propósito o autoridad), o no aceptar/no continuar. La primera permite únicamente trabajo expresamente acordado, no una prueba o intervención. Si procede revisar el juicio o cambian las condiciones o conocimientos, se reconsidera el mismo A1.",
+        "en": "A1 is reviewed at G0 in relation to challenge, scope, accountable owner, participants and working conditions, considering agreement, grounds and authority jointly. The judgement may yield three illustrative dispositions: accept the bounded engagement, clarify/reframe/defer (record blockage if minimum agreement on purpose or authority is absent), or decline/stop. The first permits only expressly agreed work, not a trial or intervention. When judgement needs revisiting or conditions or knowledge change, the same A1 is reconsidered."
+      }
+    }
+  ],
+  "renderer": {
+    "name": "librsvg native API",
+    "version": "2.60.0",
+    "width_px": 1440,
+    "fonts": [
+      {
+        "file": "IBMPlexSans-Regular.ttf",
+        "weight": 400,
+        "sha256": "b47ebd72b5ce53b60f909033ff84d6fc12358cc147e2981f8c321ad3f36246b6"
+      },
+      {
+        "file": "IBMPlexSans-Medium.ttf",
+        "weight": 500,
+        "sha256": "a494d5a69fa094f7071a9ffbc98e86c85337d1a29f3fc1ff7c2e1c46161ddf27"
+      },
+      {
+        "file": "IBMPlexSans-SemiBold.ttf",
+        "weight": 600,
+        "sha256": "c51119b25f4a296da2b66edf3201b9aa1735091ed7efc1fca0313346f3851a4d"
+      }
+    ]
+  },
+  "assets": [
+    {
+      "path": "assets/diagrams/TV-DIA-106/source/system-purpose-decision-question.en.svg",
+      "file": "TV-DIA-106-system-purpose-decision-question.en.svg",
+      "type": "svg",
+      "size": 5584,
+      "sha256": "d47c8ccc8178e1b590571647051f600ca03089f3db43d1916fa33bd3249ebdae",
+      "git_sha": "9c3d26ea1fa1e4828593fde7d092c2903076017d"
+    },
+    {
+      "path": "assets/diagrams/TV-DIA-106/source/system-purpose-decision-question.es.svg",
+      "file": "TV-DIA-106-system-purpose-decision-question.es.svg",
+      "type": "svg",
+      "size": 5452,
+      "sha256": "d699f92c0a6c9d2ae5917c909bcecac9aca7375eaffd48fa1b5528fcc4fc825e",
+      "git_sha": "59254a44bdcb8b8ea1896d64f722fedda414d753"
+    },
+    {
+      "path": "assets/diagrams/TV-DIA-107/source/stakeholder-identification-routes.en.svg",
+      "file": "TV-DIA-107-stakeholder-identification-routes.en.svg",
+      "type": "svg",
+      "size": 5820,
+      "sha256": "819b2e2db037d8fa3785c3a8cb261d7015f906d01586c6778695ebb46d08479c",
+      "git_sha": "9455da2726011771280b274d7512e0a418e760e4"
+    },
+    {
+      "path": "assets/diagrams/TV-DIA-107/source/stakeholder-identification-routes.es.svg",
+      "file": "TV-DIA-107-stakeholder-identification-routes.es.svg",
+      "type": "svg",
+      "size": 5945,
+      "sha256": "b14849d9c73abb1993a45586cf17e013a99ee7fbe3a43ff8a8b7d6d41aff54ca",
+      "git_sha": "caf909d0b5494e6801c97e9dc79724d63729c80d"
+    },
+    {
+      "path": "assets/diagrams/TV-DIA-108/source/operational-value-criterion.en.svg",
+      "file": "TV-DIA-108-operational-value-criterion.en.svg",
+      "type": "svg",
+      "size": 5398,
+      "sha256": "2f178c8bba3b59206611f45e371496fbfee898a18b459494b8ef74628e2c0cf5",
+      "git_sha": "96c62fddba47a5fbcab7cc69ab33af4b97c77204"
+    },
+    {
+      "path": "assets/diagrams/TV-DIA-108/source/operational-value-criterion.es.svg",
+      "file": "TV-DIA-108-operational-value-criterion.es.svg",
+      "type": "svg",
+      "size": 5540,
+      "sha256": "8c4d57571c1b4a542a5927e6c2b0568d90220368036880c2b518dad71853400b",
+      "git_sha": "3a5c189b136a92bc1cd16323ac84b5a1f4667645"
+    },
+    {
+      "path": "assets/diagrams/TV-DIA-109/source/assessable-pending-unknown-requests.en.svg",
+      "file": "TV-DIA-109-assessable-pending-unknown-requests.en.svg",
+      "type": "svg",
+      "size": 9645,
+      "sha256": "e99475ce5d183e775970ecbdeb704e5b28bdfbfd55027e66a9a11dd40e514464",
+      "git_sha": "86069a78d189565aa78e69458667fea5c913e0a9"
+    },
+    {
+      "path": "assets/diagrams/TV-DIA-109/source/assessable-pending-unknown-requests.es.svg",
+      "file": "TV-DIA-109-assessable-pending-unknown-requests.es.svg",
+      "type": "svg",
+      "size": 9901,
+      "sha256": "d53bdd9ea445f022c63135e888b24bfcf4440d1752dd8db1245348c3e49109b5",
+      "git_sha": "df8074a8312dfc700173149975e03b5f2751b181"
+    },
+    {
+      "path": "assets/diagrams/TV-DIA-110/source/three-distinct-delimitations.en.svg",
+      "file": "TV-DIA-110-three-distinct-delimitations.en.svg",
+      "type": "svg",
+      "size": 7931,
+      "sha256": "dc2d42a8670264f5e8430cad06100af4b18e6f31166f1d7b25c29c8cf4dcb84e",
+      "git_sha": "541f269755abcc21d6b41a79ee5047c6a711d7e7"
+    },
+    {
+      "path": "assets/diagrams/TV-DIA-110/source/three-distinct-delimitations.es.svg",
+      "file": "TV-DIA-110-three-distinct-delimitations.es.svg",
+      "type": "svg",
+      "size": 7808,
+      "sha256": "93472a4b943f80e72814e00605d4f3457ce8b8179136d4b457971bce398ad717",
+      "git_sha": "18583570c2aa1625852df30276ad26ab238998f0"
+    },
+    {
+      "path": "assets/diagrams/TV-DIA-111/source/g0-bounded-engagement.en.svg",
+      "file": "TV-DIA-111-g0-bounded-engagement.en.svg",
+      "type": "svg",
+      "size": 7015,
+      "sha256": "afcc3ae1ea4aec571b364d44ebfe6179a6d881d8aca215f04c694b8d8cfee05e",
+      "git_sha": "19e2bae388b556e4cb536dabe743af1484d679ac"
+    },
+    {
+      "path": "assets/diagrams/TV-DIA-111/source/g0-bounded-engagement.es.svg",
+      "file": "TV-DIA-111-g0-bounded-engagement.es.svg",
+      "type": "svg",
+      "size": 7192,
+      "sha256": "7d73db1a053421659cbf477ac6a1bf35011974b5193a3b9051d26c3b0239380e",
+      "git_sha": "7fe54cf52eeb528128f3a976c6120f23c62a95c8"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/png/TV-DIA-106-system-purpose-decision-question.en.png",
+      "file": "TV-DIA-106-system-purpose-decision-question.en.png",
+      "type": "png",
+      "size": 264047,
+      "sha256": "1238255a739ad4d16134961382cddf86e9640f57d1779a1ce67f4ffde8e9fab9",
+      "git_sha": "7b0f6eb63d10e95f71378ab5bdf31c7ab8b9c0bf"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/png/TV-DIA-106-system-purpose-decision-question.es.png",
+      "file": "TV-DIA-106-system-purpose-decision-question.es.png",
+      "type": "png",
+      "size": 268018,
+      "sha256": "4a2b58c99cbbaada1671f6578392dcb25236fb53b1028a9110b907ca572a2a4f",
+      "git_sha": "0e81b8c47f7ff924280e7b2319f72bd9d3d287e7"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/png/TV-DIA-107-stakeholder-identification-routes.en.png",
+      "file": "TV-DIA-107-stakeholder-identification-routes.en.png",
+      "type": "png",
+      "size": 290804,
+      "sha256": "65b21dd50372bd7f7d008c51eaf21a3b7d01eed4fd9209e81fb8e29169f9e217",
+      "git_sha": "f5f74ba49a9a8354fc564f8341eefdc245b99129"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/png/TV-DIA-107-stakeholder-identification-routes.es.png",
+      "file": "TV-DIA-107-stakeholder-identification-routes.es.png",
+      "type": "png",
+      "size": 316155,
+      "sha256": "3af6640016d37183aef1eaa23e1d23ea4e0494cd31a3b98810d518dbb3218996",
+      "git_sha": "85214d06733f1c0c03ed56ece6593c0b23457ab8"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/png/TV-DIA-108-operational-value-criterion.en.png",
+      "file": "TV-DIA-108-operational-value-criterion.en.png",
+      "type": "png",
+      "size": 239139,
+      "sha256": "ba78d1a5a6d1b895aa5411f327bcdcd00f6ac2f791f04565c3642028dfc585d9",
+      "git_sha": "b769d20c686f4136b038575d96fc8f40ba7e40aa"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/png/TV-DIA-108-operational-value-criterion.es.png",
+      "file": "TV-DIA-108-operational-value-criterion.es.png",
+      "type": "png",
+      "size": 247786,
+      "sha256": "a26115db9dd3ab629b95f1e95bb39a6e67ef7647c0e609f654917cd51939eae1",
+      "git_sha": "18e38fa5fb8214fcfd4cad7e31c04c2d5ab8fc55"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/png/TV-DIA-109-assessable-pending-unknown-requests.en.png",
+      "file": "TV-DIA-109-assessable-pending-unknown-requests.en.png",
+      "type": "png",
+      "size": 203664,
+      "sha256": "bff047b1c922126f3d0793456cbc35b08d83c978ae98c396864b5a100f6688cf",
+      "git_sha": "903c60f8a7b4b34dc6c225d6b5847d094acd2824"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/png/TV-DIA-109-assessable-pending-unknown-requests.es.png",
+      "file": "TV-DIA-109-assessable-pending-unknown-requests.es.png",
+      "type": "png",
+      "size": 208704,
+      "sha256": "1243b1052859aec999265415266855ff42a6d856884df544fe7fb3e2469ea934",
+      "git_sha": "4807e3f82708bca0cb2791109f6df80bc3946d3f"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/png/TV-DIA-110-three-distinct-delimitations.en.png",
+      "file": "TV-DIA-110-three-distinct-delimitations.en.png",
+      "type": "png",
+      "size": 316691,
+      "sha256": "3f922f6dc2b1b0a2a883a62ee5cb88c409b0579c1a216c40232b878749ccc37d",
+      "git_sha": "5ab74be889c84c723ad8eaf5287c121387fc4ecd"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/png/TV-DIA-110-three-distinct-delimitations.es.png",
+      "file": "TV-DIA-110-three-distinct-delimitations.es.png",
+      "type": "png",
+      "size": 335527,
+      "sha256": "e72f218729d874f909ebafb6ef87eccd6c1c69bc95ff297726605f2473f81919",
+      "git_sha": "fb78f437a6104079d364c433f40c069f28b29e67"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/png/TV-DIA-111-g0-bounded-engagement.en.png",
+      "file": "TV-DIA-111-g0-bounded-engagement.en.png",
+      "type": "png",
+      "size": 316591,
+      "sha256": "50785a651b2303948f5a1bc5f2bfd91f3c34850d1b3b8da66f63805f085bf38d",
+      "git_sha": "3f369ce19770c89a862ae7048abb9765c423abb3"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/png/TV-DIA-111-g0-bounded-engagement.es.png",
+      "file": "TV-DIA-111-g0-bounded-engagement.es.png",
+      "type": "png",
+      "size": 321298,
+      "sha256": "2037ec921710d737a4eb7d003fe4836e598210324e4886d87e13c81915bad9a6",
+      "git_sha": "1b65e0fdfff96987455c58e573034caac68fdecc"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/sheets/TV-DIA-106-pair.png",
+      "file": "TV-DIA-106-pair.png",
+      "type": "sheets",
+      "size": 468454,
+      "sha256": "1332b54181f9cbf162f81c3fdb2d1ba1a8c8e1008a4bc8ec102a9a8246b173c2",
+      "git_sha": "d3cf266f0182f3b8a918c74b4c10b37455b94734"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/sheets/TV-DIA-107-pair.png",
+      "file": "TV-DIA-107-pair.png",
+      "type": "sheets",
+      "size": 530960,
+      "sha256": "a67c5b685f1e5bbb6ceb8409e4abb31dba4292534b3d99a8cb59ee0b7fd749c9",
+      "git_sha": "dbcaf0ecaafde627c85c8b1beb310eaeab75ffd3"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/sheets/TV-DIA-108-pair.png",
+      "file": "TV-DIA-108-pair.png",
+      "type": "sheets",
+      "size": 426605,
+      "sha256": "9f9b3f77032a0b100f7eea2f6c308e3dddece9f41846b50545e16ebbeda5a05a",
+      "git_sha": "a75cdd3e3be2071c0a4faaf8d70a63771e28d764"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/sheets/TV-DIA-109-pair.png",
+      "file": "TV-DIA-109-pair.png",
+      "type": "sheets",
+      "size": 370784,
+      "sha256": "f33a6454c72540a6e265fedf7ff354497d829d19d106b2b1f9e51de19140cc76",
+      "git_sha": "7a67d7c36f6332eda6a5a790a7e5db329bb06dbc"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/sheets/TV-DIA-110-pair.png",
+      "file": "TV-DIA-110-pair.png",
+      "type": "sheets",
+      "size": 568427,
+      "sha256": "8e6e86287bd0232082be913ef9f42ade48e194e84cba7788156d2345d9dfe331",
+      "git_sha": "1cd75fae1adeffb33a559c85032b0d3d4e92f943"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/sheets/TV-DIA-111-pair.png",
+      "file": "TV-DIA-111-pair.png",
+      "type": "sheets",
+      "size": 556238,
+      "sha256": "11aeb54832407879385dadbe539bdf07aca7645445aad1a5d20fe2b8f340cb10",
+      "git_sha": "6e3812308caba09468a4f13b5d35fc507d44cec0"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/produce.py",
+      "file": "produce.py",
+      "size": 19952,
+      "sha256": "fe6888a78ae0db986560ea4f59f0770bae62ef9b4e7136b85ddac19fd4f6c677",
+      "git_sha": "211edc56ed782e2146ed3c8e82e4cfbf5d74845a"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/render.py",
+      "file": "render.py",
+      "size": 2599,
+      "sha256": "78fb4acbf8fca5f52a413c3ac91ba4f9ec2cf5b15b2eb4e1fc40177ae428f6b0",
+      "git_sha": "43c5b92c1dbb6c993447291e00db2eb65d91da1a"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/render-manifest.json",
+      "file": "render-manifest.json",
+      "size": 4199,
+      "sha256": "7053a2da70fb56df823cf1ffacd3c1e5911e6401c6857bbc0966984408622ffd",
+      "git_sha": "e6a778bff5d17718dc272302ba80165be0fefa31"
+    },
+    {
+      "path": "metadata/reviews/illustration-validation/CH09-production/metadata.json",
+      "file": "metadata.json",
+      "size": 13055,
+      "sha256": "db04553b76ffb6f034bf8391b7050c170fb7a7511375bad626948817974f407b",
+      "git_sha": "034f25475d09f9f60cf58723feb45189300d48dd"
+    }
+  ],
+  "candidate_commit": "6d897f75c4088181f5edce38448cea5f7ab6b6c1",
+  "canonical_base": "f8a86bb23e2a10eef542a4a333d6ad38f06d76c4",
+  "accepted_response": "Si — approval of six pairs and definitive integration",
+  "evidence_custody": {
+    "repository": "jcarmonabastida-pixel/TGCV",
+    "commit": "6d897f75c4088181f5edce38448cea5f7ab6b6c1",
+    "root": "05_ASSETS/TRANSFORMATIONAL_VALUE/metadata/reviews/illustration-validation/CH09-production/"
+  },
+  "reproduction": {
+    "renderer": "librsvg 2.60.0 native API, 1440px",
+    "svg": "12/12 byte-identical",
+    "png": "12/12 byte-identical",
+    "sheets": "6/6 byte-identical",
+    "git_hashes": "30/30",
+    "render_manifest": "identical",
+    "fonts": "3/3 SHA-256, OS/2 weight and fontconfig verified",
+    "remote_assets": "30/30 Git identities verified"
+  },
+  "scope": "12 SVG and two v0.14 manuscripts canonical; originals not modified; evidence binaries and scripts retained in immutable candidate commit; chapter not final approved or published"
+}

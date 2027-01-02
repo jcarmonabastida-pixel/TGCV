@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1125" viewBox="0 0 1100 1125" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Tres delimitaciones no equivalentes</title>
+<desc id="desc">Esquema de tres delimitaciones relacionadas de la clínica ficticia: frontera funcional propuesta de gestión administrativa de citas e interfaces con el entorno; alcance de estudio de demoras, condiciones y perspectivas con diagnóstico/tratamiento fuera de alcance y periodo y recursos pendientes; decisión sobre qué actuación, si alguna, conviene, con autoridad por confirmar y sin permiso de prueba. El contexto contiene circunstancias internas y externas y orienta la comprensión. Las conexiones indican que examinar una interfaz no autoriza modificarla y fundamentar una decisión no equivale a autorización.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="1125" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Tres delimitaciones no equivalentes</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="125" width="1020" height="100" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="160" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Intención de valor y decisión por fundamentar</text>
+<text x="550.0" y="191" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Acceso oportuno con salvaguardas</text>
+<rect x="40" y="255" width="326" height="660" rx="12" fill="#FFFFFF" stroke="#176B78" stroke-width="1.6"/>
+<rect x="387" y="255" width="326" height="660" rx="12" fill="#FFFFFF" stroke="#176B78" stroke-width="1.6"/>
+<rect x="734" y="255" width="326" height="660" rx="12" fill="#FFFFFF" stroke="#176B78" stroke-width="1.6"/>
+<text x="203" y="291" text-anchor="middle" font-size="26" font-weight="600" fill="#176B78">Sistema y entorno</text>
+<text x="550" y="291" text-anchor="middle" font-size="26" font-weight="600" fill="#176B78">Alcance del estudio</text>
+<text x="897" y="291" text-anchor="middle" font-size="26" font-weight="600" fill="#176B78">Decisión y mandato</text>
+<rect x="55" y="354" width="296" height="198" rx="10" fill="#EAF4F5" stroke="#176B78" stroke-width="2.5"/>
+<text x="203" y="388" text-anchor="middle" font-size="23" font-weight="600" fill="#176B78">Frontera funcional</text>
+<text x="203" y="417" text-anchor="middle" font-size="23" font-weight="600" fill="#176B78">propuesta</text>
+<text x="203" y="468" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Gestión administrativa de</text>
+<text x="203" y="496" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">solicitudes de citas</text>
+<path d="M203 552 V584" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="55" y="584" width="296" height="188" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="203.0" y="619" text-anchor="middle" font-size="23" font-weight="600" fill="#176B78">Interfaces con el</text>
+<text x="203.0" y="648" text-anchor="middle" font-size="23" font-weight="600" fill="#176B78">entorno</text>
+<text x="203.0" y="679" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Pacientes, reglas clínicas</text>
+<text x="203.0" y="707" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">de prioridad y servicios</text>
+<text x="203.0" y="735" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">pertinentes</text>
+<text x="203" y="815" text-anchor="middle" font-size="22" font-weight="500" fill="#52616B">Interacciones y</text>
+<text x="203" y="843" text-anchor="middle" font-size="22" font-weight="500" fill="#52616B">condicionantes</text>
+<rect x="402" y="354" width="296" height="160" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="389" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Comprender</text>
+<text x="550.0" y="420" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Demoras, condiciones,</text>
+<text x="550.0" y="448" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">perspectivas y reglas de</text>
+<text x="550.0" y="476" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">prioridad</text>
+<rect x="402" y="533" width="296" height="160" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="568" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Excluir</text>
+<text x="550.0" y="599" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Diagnóstico y tratamiento;</text>
+<text x="550.0" y="627" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">cambiar reglas clínicas</text>
+<rect x="402" y="712" width="296" height="160" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="747" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Por confirmar</text>
+<text x="550.0" y="778" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Periodo, recursos y</text>
+<text x="550.0" y="806" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">condiciones de acceso</text>
+<rect x="749" y="354" width="296" height="160" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="897.0" y="389" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Pregunta abierta</text>
+<text x="897.0" y="420" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">¿Qué actuación, si alguna,</text>
+<text x="897.0" y="448" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">conviene?</text>
+<rect x="749" y="533" width="296" height="160" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="897.0" y="568" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Por confirmar</text>
+<text x="897.0" y="599" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Autoridad, condiciones y</text>
+<text x="897.0" y="627" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">alcance del mandato</text>
+<rect x="749" y="712" width="296" height="160" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="897.0" y="747" text-anchor="middle" font-size="25" font-weight="600" fill="#9C542F">Límite</text>
+<text x="897.0" y="778" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">No autoriza modificar</text>
+<text x="897.0" y="806" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">reglas de prioridad ni</text>
+<text x="897.0" y="834" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">realizar una prueba</text>
+<rect x="40" y="939" width="1020" height="112" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="974" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Contexto pertinente, dentro y fuera de la frontera</text>
+<text x="550.0" y="1005" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Necesidades · reglas · demanda · disponibilidad; sitúa la comprensión y orienta las preguntas</text>
+<text x="550" y="1091" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Conocer una interfaz no permite modificarla; fundamentar una decisión no equivale a autorizar.</text>
+</g></svg>

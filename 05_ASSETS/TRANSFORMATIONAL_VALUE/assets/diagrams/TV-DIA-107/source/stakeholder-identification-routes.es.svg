@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1150" viewBox="0 0 1100 1150" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Dos vías complementarias para identificar partes interesadas</title>
+<desc id="desc">Esquema de dos vías desde la intención de acceso oportuno con salvaguardas: participación e influencia, ilustrada por recepción, administración, equipo asistencial y dirección; y posibles consecuencias, ilustradas por pacientes, cuidadores y personal. Convergen en una identificación revisable con roles solapados; se caracterizan las perspectivas mediante objeto, perspectiva, contexto, criterios iniciales, referencia y horizonte, se comprueba quién podría quedar sin voz y qué información falta, y se conservan perspectivas, diferencias y cuestiones pendientes para A1 y criterios.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="1150" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Dos vías complementarias para identificar partes interesadas</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="135" width="1020" height="100" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="170" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Intención de valor y decisión por fundamentar</text>
+<text x="550.0" y="201" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Acceso oportuno con salvaguardas</text>
+<path d="M550 235 V255 H290 V276 M550 255 H810 V276" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="276" width="500" height="230" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="290.0" y="311" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Seguir la participación e influencia</text>
+<text x="290.0" y="343" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">¿Quién conoce, participa, evalúa o decide?</text>
+<text x="290.0" y="372" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Ej.: recepción, administración, equipo</text>
+<text x="290.0" y="401" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">asistencial, dirección</text>
+<rect x="560" y="276" width="500" height="230" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="810.0" y="311" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Seguir las consecuencias posibles</text>
+<text x="810.0" y="343" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">¿Quién podría beneficiarse o soportar costes</text>
+<text x="810.0" y="372" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">y riesgos?</text>
+<text x="810.0" y="401" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Ej.: pacientes, cuidadores y personal</text>
+<path d="M290 506 V526 H550 V546 M810 506 V526 H550" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="546" width="1020" height="99" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="581" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Identificación única y revisable</text>
+<text x="550.0" y="612" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Partes interesadas con papeles que pueden coincidir</text>
+<path d="M550 645 V668" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="675" width="1020" height="99" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="710" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Caracterizar perspectivas</text>
+<text x="550.0" y="741" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Objeto · perspectiva · contexto · criterios iniciales · referencia · horizonte</text>
+<path d="M550 774 V797" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="803" width="1020" height="112" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="838" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Comprobar cobertura y participación</text>
+<text x="550.0" y="870" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">¿Quién podría quedar sin voz? ¿Qué información y perspectiva faltan?</text>
+<path d="M40 855 H20 V596 H40" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+<text x="550" y="900" text-anchor="middle" font-size="21" font-weight="500" fill="#52616B">Retorno punteado: revisar la identificación si procede</text>
+<path d="M550 915 V964" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="964" width="1020" height="100" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="550.0" y="999" text-anchor="middle" font-size="24" font-weight="600" fill="#9C542F">Aportación a A1 y al diseño de criterios</text>
+<text x="550.0" y="1030" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Perspectivas, diferencias y cuestiones pendientes</text>
+<text x="550" y="1105" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">Las dos vías se complementan; no clasifican ni ordenan a las personas.</text>
+</g></svg>

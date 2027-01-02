@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1145" viewBox="0 0 1100 1145" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="es">
+<title id="title">Del resultado deseado al criterio operable</title>
+<desc id="desc">Esquema del acceso oportuno con salvaguardas, resultado deseado de mejorar el acceso y criterio de oportunidad de asignación. Dos ramas distinguen la proporción de solicitudes elegibles evaluables cuyo plazo aplicable ha transcurrido al corte y que no se asignaron dentro de dicho plazo, con definición de cohorte, evento, unidad, fuente y cobertura, de la regla de interpretación con referencia, dirección, horizonte, estatuto y umbral si procede. La lectura o evidencia futura y la regla se relacionan con un juicio limitado al criterio solo si existe fundamento suficiente. No hay lecturas ni resultado observado.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="1145" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Del resultado deseado al criterio operable</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="125" width="1020" height="101" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="160" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Intención y perspectivas</text>
+<text x="550.0" y="192" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Acceso oportuno con salvaguardas</text>
+<path d="M550 226 V248" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="248" width="1020" height="90" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="283" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Resultado deseado</text>
+<text x="550.0" y="315" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Mejorar el acceso oportuno</text>
+<path d="M550 338 V360" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="360" width="1020" height="94" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="395" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Criterio de juicio</text>
+<text x="550.0" y="427" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Oportunidad de asignación</text>
+<path d="M550 454 V475 H290 V495 M550 475 H810 V495" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="495" width="500" height="280" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="290.0" y="530" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Indicador y definición operacional</text>
+<text x="290.0" y="562" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Proporción de solicitudes elegibles</text>
+<text x="290.0" y="591" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">evaluables cuyo plazo aplicable ha</text>
+<text x="290.0" y="620" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">transcurrido al corte y no asignadas a</text>
+<text x="290.0" y="649" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">tiempo.</text>
+<text x="290.0" y="678" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Cohorte · evento · unidad · fuente · cobertura</text>
+<rect x="560" y="495" width="500" height="280" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="810.0" y="530" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Regla de interpretación</text>
+<text x="810.0" y="562" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Dirección · referencia · horizonte · estatuto</text>
+<text x="810.0" y="591" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">del criterio · umbral, si procede</text>
+<path d="M290 775 V795" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="795" width="500" height="135" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="290.0" y="830" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Lectura o evidencia futura</text>
+<text x="290.0" y="862" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Según definición y calidad verificadas</text>
+<path d="M290 930 V953 H550 V975 M810 775 V953 H550" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="975" width="1020" height="112" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="550.0" y="1010" text-anchor="middle" font-size="26" font-weight="600" fill="#9C542F">Juicio limitado al criterio</text>
+<text x="550.0" y="1042" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Solo cuando información y regla ofrecen fundamento suficiente</text>
+<text x="550" y="1126" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">No hay lectura observada ni valor realizado.</text>
+</g></svg>

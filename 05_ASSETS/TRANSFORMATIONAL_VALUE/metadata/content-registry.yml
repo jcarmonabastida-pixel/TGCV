@@ -2134,6 +2134,78 @@ content:
     related:
       - TV-CH-08
 
+  - content_id: TV-DIA-106
+    content_type: diagram
+    title:
+      es: "Del propósito del sistema a la pregunta de decisión"
+      en: "From system purpose to the decision question"
+    sources:
+      es: assets/diagrams/TV-DIA-106/source/system-purpose-decision-question.es.svg
+      en: assets/diagrams/TV-DIA-106/source/system-purpose-decision-question.en.svg
+    status: approved
+    related:
+      - TV-CH-09
+
+  - content_id: TV-DIA-107
+    content_type: diagram
+    title:
+      es: "Dos vías complementarias para identificar partes interesadas"
+      en: "Two complementary ways to identify stakeholders"
+    sources:
+      es: assets/diagrams/TV-DIA-107/source/stakeholder-identification-routes.es.svg
+      en: assets/diagrams/TV-DIA-107/source/stakeholder-identification-routes.en.svg
+    status: approved
+    related:
+      - TV-CH-09
+
+  - content_id: TV-DIA-108
+    content_type: diagram
+    title:
+      es: "Del resultado deseado al criterio operable"
+      en: "From desired outcome to an operational criterion"
+    sources:
+      es: assets/diagrams/TV-DIA-108/source/operational-value-criterion.es.svg
+      en: assets/diagrams/TV-DIA-108/source/operational-value-criterion.en.svg
+    status: approved
+    related:
+      - TV-CH-09
+
+  - content_id: TV-DIA-109
+    content_type: diagram
+    title:
+      es: "Contar correctamente: solicitudes evaluables, pendientes y desconocidas"
+      en: "Counting correctly: assessable, pending and unknown requests"
+    sources:
+      es: assets/diagrams/TV-DIA-109/source/assessable-pending-unknown-requests.es.svg
+      en: assets/diagrams/TV-DIA-109/source/assessable-pending-unknown-requests.en.svg
+    status: approved
+    related:
+      - TV-CH-09
+
+  - content_id: TV-DIA-110
+    content_type: diagram
+    title:
+      es: "Tres delimitaciones no equivalentes"
+      en: "Three distinct delimitations"
+    sources:
+      es: assets/diagrams/TV-DIA-110/source/three-distinct-delimitations.es.svg
+      en: assets/diagrams/TV-DIA-110/source/three-distinct-delimitations.en.svg
+    status: approved
+    related:
+      - TV-CH-09
+
+  - content_id: TV-DIA-111
+    content_type: diagram
+    title:
+      es: "G0: acordar el trabajo, no autorizar la intervención"
+      en: "G0: agreeing the work, not authorising intervention"
+    sources:
+      es: assets/diagrams/TV-DIA-111/source/g0-bounded-engagement.es.svg
+      en: assets/diagrams/TV-DIA-111/source/g0-bounded-engagement.en.svg
+    status: approved
+    related:
+      - TV-CH-09
+
   - content_id: TV-TERM-028
     content_type: glossary_entry
     term:
@@ -2520,6 +2592,7 @@ content:
     # 2027-01-01: owner approved §9.9 (commit 7f6c0e9a1615d831dee257db6edea360d9c529e0); paired v0.11 adds the approved-design integrated application exercise. Same 22 glossary terms and 12 references; no new figure or artefact. Review pending before synthesis/reflection.
     # 2027-01-02: owner approved the integrated exercise and reasoned solution (commit db177092af0ce01615559fe107563f26cfc8406c); paired v0.12 adds synthesis/reflection and relocates the approved transition verbatim to its sole closing position. Same 22 glossary terms and 12 references; no new figure. First textual draft complete, pending approval of closure and holistic editorial reread.
     # 2027-01-02: owner approved the closing units of paired v0.12 (commit bec446551702bb38c078c743452a6c984e989225); paired v0.13 incorporates first-draft textual holistic review TV-CH-09-EDITORIAL-REVIEW-001. Same 22 glossary terms, 12 references and six planned figure positions; remains draft pending owner review, graphic production and integrated final acceptance.
+    # 2027-01-02: owner approved the six bilingual figures and definitive canonical integration at candidate commit 6d897f75c4088181f5edce38448cea5f7ab6b6c1; paired illustrated v0.14, chapter status draft pending final integrated owner acceptance. Graphics TV-DIA-106–111 approved. Same 22 glossary terms and 12 references; no publication authorisation.
 
   - content_id: TV-CASE-001
     content_type: case_study

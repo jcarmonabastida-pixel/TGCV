@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1150" viewBox="0 0 1100 1150" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Two complementary ways to identify stakeholders</title>
+<desc id="desc">Diagram with two routes from the intent to improve timely access with safeguards: participation and influence, illustrated by reception, administration, clinical team and management; and possible consequences, illustrated by patients, carers and staff. They converge in revisable stakeholder identification with overlapping roles; perspectives are characterised through object, perspective, context, initial criteria, reference and horizon, coverage of unheard voices and missing information is checked, and perspectives, differences and open matters are retained for A1 and criteria.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#52616B" stroke-width="1.5"/></marker></defs>
+<g font-family="IBM Plex Sans, Arial, sans-serif">
+<rect width="1100" height="1150" fill="white"/>
+<text x="550" y="42" text-anchor="middle" font-size="32" font-weight="600" fill="#176B78">Two complementary ways to identify stakeholders</text>
+<path d="M40 72 H1060" fill="none" stroke="#B7C7CA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="135" width="1020" height="100" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="170" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Value intent and decision to support</text>
+<text x="550.0" y="201" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Timely access with safeguards</text>
+<path d="M550 235 V255 H290 V276 M550 255 H810 V276" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="276" width="500" height="230" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="290.0" y="311" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Follow participation and influence</text>
+<text x="290.0" y="343" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Who knows, participates, evaluates or</text>
+<text x="290.0" y="372" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">decides?</text>
+<text x="290.0" y="401" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">E.g. reception, administration, clinical team,</text>
+<text x="290.0" y="430" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">management</text>
+<rect x="560" y="276" width="500" height="230" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="810.0" y="311" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Follow possible consequences</text>
+<text x="810.0" y="343" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Who might benefit or bear costs and risks?</text>
+<text x="810.0" y="372" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">E.g. patients, carers and staff</text>
+<path d="M290 506 V526 H550 V546 M810 506 V526 H550" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="546" width="1020" height="99" rx="12" fill="#EAF4F5" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="581" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Single, revisable identification</text>
+<text x="550.0" y="612" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Stakeholders with potentially overlapping roles</text>
+<path d="M550 645 V668" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="675" width="1020" height="99" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="710" text-anchor="middle" font-size="24" font-weight="600" fill="#176B78">Characterise perspectives</text>
+<text x="550.0" y="741" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Object · perspective · context · initial criteria · reference · horizon</text>
+<path d="M550 774 V797" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="803" width="1020" height="112" rx="12" fill="#F4F6F7" stroke="#176B78" stroke-width="1.6"/>
+<text x="550.0" y="838" text-anchor="middle" font-size="25" font-weight="600" fill="#176B78">Check coverage and participation</text>
+<text x="550.0" y="870" text-anchor="middle" font-size="23" font-weight="400" fill="#242B31">Who may be unheard? Which information and perspectives are missing?</text>
+<path d="M40 855 H20 V596 H40" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+<text x="550" y="900" text-anchor="middle" font-size="21" font-weight="500" fill="#52616B">Dashed return: revisit identification where needed</text>
+<path d="M550 915 V964" fill="none" stroke="#52616B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="964" width="1020" height="100" rx="12" fill="#F7EEE8" stroke="#9C542F" stroke-width="1.6"/>
+<text x="550.0" y="999" text-anchor="middle" font-size="24" font-weight="600" fill="#9C542F">Contribution to A1 and criteria design</text>
+<text x="550.0" y="1030" text-anchor="middle" font-size="22" font-weight="400" fill="#242B31">Perspectives, differences and open matters</text>
+<text x="550" y="1105" text-anchor="middle" font-size="22" font-weight="500" fill="#9C542F">The two routes complement one another; they do not classify or rank people.</text>
+</g></svg>
