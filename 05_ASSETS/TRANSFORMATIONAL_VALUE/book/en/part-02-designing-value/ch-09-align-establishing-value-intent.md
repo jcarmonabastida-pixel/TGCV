@@ -4,7 +4,7 @@ language_pair_id: TV-CH-09
 title: "ALIGN: Establishing Value Intent"
 language: en
 content_type: chapter
-status: draft
+status: approved
 version: 0.14
 created: 2027-01-01
 updated: 2027-01-02

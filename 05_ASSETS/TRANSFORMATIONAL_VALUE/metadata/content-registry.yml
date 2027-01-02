@@ -2536,8 +2536,8 @@ content:
       es: book/es/part-02-designing-value/ch-09-align-establecer-la-intencion-de-valor.md
       en: book/en/part-02-designing-value/ch-09-align-establishing-value-intent.md
     status:
-      es: draft
-      en: draft
+      es: approved
+      en: approved
     source_readiness: bounded_drafting_ready
     prerequisites:
       - TV-CH-08
@@ -2593,6 +2593,7 @@ content:
     # 2027-01-02: owner approved the integrated exercise and reasoned solution (commit db177092af0ce01615559fe107563f26cfc8406c); paired v0.12 adds synthesis/reflection and relocates the approved transition verbatim to its sole closing position. Same 22 glossary terms and 12 references; no new figure. First textual draft complete, pending approval of closure and holistic editorial reread.
     # 2027-01-02: owner approved the closing units of paired v0.12 (commit bec446551702bb38c078c743452a6c984e989225); paired v0.13 incorporates first-draft textual holistic review TV-CH-09-EDITORIAL-REVIEW-001. Same 22 glossary terms, 12 references and six planned figure positions; remains draft pending owner review, graphic production and integrated final acceptance.
     # 2027-01-02: owner approved the six bilingual figures and definitive canonical integration at candidate commit 6d897f75c4088181f5edce38448cea5f7ab6b6c1; paired illustrated v0.14, chapter status draft pending final integrated owner acceptance. Graphics TV-DIA-106–111 approved. Same 22 glossary terms and 12 references; no publication authorisation.
+    # 2027-01-02: owner approved final editorial closure at ca552635bb1bb5d42cd50516ec6f4cc202f02ba6; illustrated v0.14 ES/EN and six pairs remain unchanged, chapter approved. Proceed to Chapter 10 documentary preparation; no publication authorisation.
 
   - content_id: TV-CASE-001
     content_type: case_study
