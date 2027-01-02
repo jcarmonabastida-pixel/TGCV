@@ -1,6 +1,6 @@
 # TV-CH-09-ILLUSTRATED-EDITORIAL-REVIEW-001 — Revisión editorial integrada
 
-**Fecha:** 2027-01-02. **Alcance:** integración canónica de ilustraciones expresamente aceptadas. **Control gráfico aceptado por Dirección; cierre del control condicionado a verificación remota de la integración. Capítulo pendiente de conformidad final.**
+**Fecha:** 2027-01-02. **Alcance:** integración canónica de ilustraciones expresamente aceptadas. **Control gráfico cerrado y verificado. Capítulo pendiente de conformidad final de Dirección.**
 
 ## 1. Aprobaciones y referencias
 
@@ -41,3 +41,8 @@ Se integra exclusivamente el contenido aprobado (dos manuscritos v0.14, 12 SVG),
 
 - [Manuscrito ES](../../book/es/part-02-designing-value/ch-09-align-establecer-la-intencion-de-valor.md)
 - [Manuscrito EN](../../book/en/part-02-designing-value/ch-09-align-establishing-value-intent.md)
+
+
+## 5. Verificación remota y cierre del control gráfico
+
+Commit de integración `3b96420c31a6295b084130f87de844d1a759c8e6` en `strategy/transformational-value-learning`. Comparación exacta con la base autorizada `f8a86bb23e2a10eef542a4a333d6ad38f06d76c4`: 18 archivos, 14 añadidos y cuatro modificados, todos dentro del conjunto previsto. Lectura remota a referencia inmutable: 18/18 identidades Git y contenidos documentales concordantes; actualización de rama sin force y comparación posterior idéntica. Los dos manuscritos y 12 SVG recuperados coinciden exactamente con el candidato aceptado. Los 30 activos de evidencia se verificaron en la entrega inmutable y se reprodujeron las sumas SHA-256 de las 12 imágenes y seis láminas en salida nueva. Los 234 enlaces conservan sus destinos: originales nuevos exactos y resto de árbol no modificado fuera de los 18 archivos autorizados. No se modifican fuentes, glosario ni registro de transferencias. **Control 5 (ilustraciones): cerrado con aprobación de Dirección y verificación remota, dentro del alcance del manuscrito Markdown.** La aceptación final del capítulo completo y la composición web/libro/móvil permanecen pendientes.
